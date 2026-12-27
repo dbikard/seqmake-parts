@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "slug": "P1TDP",
+  "locus": "P1TDP",
+  "id": "P1TDP",
+  "description": "Promoter for Bacteroides that is switched on by anhydrotetracycline (aTc). It needs the repressor TetR in the same cell; without TetR it is always on.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TTTTGCACCCGCTTTCCAAGAGAAGAAAGCCTTGTTAAATTGACTTAGTGTAAAAGCGCAGTACTGCTTGACCATAAGAACAAAAAAATCTCTATCACTGATAGGGATAAAGTTTGGAAGATAAAGCTAAAAGTTCTTATCTTTGCAGTCTCCCTATCAGTGATAGAGACG",
+  "references": [
+    {
+      "authors": "Lim B, Zimmermann M, Barry NA, Goodman AL",
+      "title": "Engineered Regulatory Systems Modulate Gene Expression of Human Commensals in the Gut.",
+      "journal": "Cell. 2017;169(3):547-558.e15",
+      "pubmed_id": "28431252",
+      "comment": "doi:10.1016/j.cell.2017.03.045"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 171,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "P1TDP"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:MN991287.1"
+        ],
+        "synonym": [
+          "P1T-DP promoter",
+          "P1T_DP",
+          "aTc-inducible Bacteroides promoter P1TDP"
+        ],
+        "regulated_by": [
+          "tetR"
+        ],
+        "note": [
+          "The P1 promoter of a 16S rRNA gene of Bacteroides thetaiotaomicron with two tet operators, one upstream of the -33 box and one downstream of the transcription start."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 88,
+      "end": 107,
+      "strand": -1,
+      "qualifiers": {
+        "label": [
+          "tetO2"
+        ],
+        "parent": [
+          "P1TDP"
+        ],
+        "note": [
+          "Binding site for TetR."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "TetR"
+        ],
+        "regulated_by": [
+          "TetR"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 150,
+      "end": 169,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tetO2"
+        ],
+        "parent": [
+          "P1TDP"
+        ],
+        "note": [
+          "Binding site for TetR."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "TetR"
+        ],
+        "regulated_by": [
+          "TetR"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteroides"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank MN991287.1 (plasmid for Bacteroides thetaiotaomicron, 2020) 3138..3308, identical over 171 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "induction",
+      "type": "inducer",
+      "label": "With TetR in the cell, anhydrotetracycline raises its activity in Bacteroides thetaiotaomicron more than 2,000-fold.",
+      "value": {
+        "inducer": "anhydrotetracycline"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28431252",
+        "quote": "increases luminescence over 2,000-fold in response to the inducer",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1016/j.cell.2017.03.045"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how well it switches",
+      "source_read": "full_text"
+    },
+    {
+      "id": "operators",
+      "type": "sequence_feature",
+      "label": "It holds a tetO2 operator on both sides of the core promoter.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "28431252",
+        "quote": "We also created an additional promoter containing the tetO2 operator in both the distal and proximal regions",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1016/j.cell.2017.03.045"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why TetR blocks it",
+      "source_read": "full_text"
+    }
+  ]
+}

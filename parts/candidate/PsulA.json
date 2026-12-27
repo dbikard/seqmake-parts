@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "slug": "PsulA",
+  "locus": "PsulA",
+  "id": "PsulA",
+  "description": "E. coli promoter switched on by DNA damage, used in tests for compounds that damage DNA, such as the SOS chromotest. The repressor LexA of the cell holds it off until the SOS response starts. The gene is also called sfiA.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CGAGGCTCTTTCCGAAAATAGGGTTGATCTTTGTTGTCACTGGATGTACTGTACATCCATACAGTA",
+  "references": [
+    {
+      "authors": "Mizusawa S, Court D, Gottesman S",
+      "title": "Transcription of the sulA gene and repression by LexA.",
+      "journal": "J Mol Biol. 1983;171(3):337-43",
+      "pubmed_id": "6317868",
+      "comment": "doi:10.1016/0022-2836(83)90097-9"
+    },
+    {
+      "authors": "Quillardet P, Huisman O, D'Ari R, Hofnung M",
+      "title": "SOS chromotest, a direct assay of induction of an SOS function in Escherichia coli K-12 to measure genotoxicity.",
+      "journal": "Proc Natl Acad Sci U S A. 1982;79(19):5971-5",
+      "pubmed_id": "6821127",
+      "comment": "doi:10.1073/pnas.79.19.5971"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 66,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PsulA"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:U00096.3"
+        ],
+        "synonym": [
+          "sulA promoter",
+          "sfiA promoter"
+        ],
+        "regulated_by": [
+          "LexA"
+        ],
+        "note": [
+          "From base -60 to the end of the LexA site, which covers the transcription start. The sulA gene and its ribosome binding site are not included."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 46,
+      "end": 66,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SOS box"
+        ],
+        "parent": [
+          "PsulA"
+        ],
+        "note": [
+          "Binding site for LexA."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "LexA"
+        ],
+        "regulated_by": [
+          "LexA"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(1020942..1021007), identical over 66 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "lexa",
+      "type": "regulation",
+      "label": "In the test tube, purified LexA of Escherichia coli stops transcription from the sulA promoter.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "6317868",
+        "quote": "Purified LexA protein completely abolishes this transcription",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1016/0022-2836(83)90097-9"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what controls it",
+      "source_read": "abstract"
+    },
+    {
+      "id": "chromotest",
+      "type": "application",
+      "label": "The SOS chromotest for DNA-damaging agents reads the sfiA (sulA) promoter of Escherichia coli through lacZ.",
+      "value": {
+        "inducer": "DNA damage"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6821127",
+        "quote": "whose level of expression is monitored by means of a sfiA::lacZ operon fusion",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1073/pnas.79.19.5971"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what it is used for",
+      "source_read": "abstract"
+    }
+  ]
+}

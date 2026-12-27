@@ -196,6 +196,8 @@ ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
     "the same protein of two species, 98% identical; neither is made from the other")
 ALLOW_PAIRS[frozenset(("VEEV nsP1-4", "Shine-Dalgarno sequence"))] = (
     "nine bases inside a viral gene of 7,482 match by chance; the virus has no Shine-Dalgarno site")
+ALLOW_PAIRS[frozenset(("neurod1 promoter (zebrafish)", "Shine-Dalgarno sequence"))] = (
+    "nine bases inside 5 kb of zebrafish genome match by chance")
 ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
     "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
 for _other in ("IgG2 heavy constant region (human)", "IgG4 S228P heavy constant region (human)"):

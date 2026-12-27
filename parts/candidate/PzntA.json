@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "slug": "PzntA",
+  "locus": "PzntA",
+  "id": "PzntA",
+  "description": "E. coli promoter switched on by zinc, cadmium and lead, most strongly by cadmium; used in metal biosensors. It needs the activator ZntR, which E. coli has.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CTCGCTGTATCTCTGATAAAACTTGACTCTGGAGTCGACTCCAGAGTGTATCCTTCGGTTA",
+  "references": [
+    {
+      "authors": "Outten CE, Outten FW, O'Halloran TV",
+      "title": "DNA distortion mechanism for transcriptional activation by ZntR, a Zn(II)-responsive MerR homologue in Escherichia coli.",
+      "journal": "J Biol Chem. 1999;274(53):37517-24",
+      "pubmed_id": "10608803",
+      "comment": "doi:10.1074/jbc.274.53.37517"
+    },
+    {
+      "authors": "Brocklehurst KR, Hobman JL, Lawley B, Blank L, Marshall SJ, Brown NL, Morby AP",
+      "title": "ZntR is a Zn(II)-responsive MerR-like transcriptional regulator of zntA in Escherichia coli.",
+      "journal": "Mol Microbiol. 1999;31(3):893-902",
+      "pubmed_id": "10048032",
+      "comment": "doi:10.1046/j.1365-2958.1999.01229.x"
+    },
+    {
+      "authors": "Binet MR, Poole RK",
+      "title": "Cd(II), Pb(II) and Zn(II) ions regulate expression of the metal-transporting P-type ATPase ZntA in Escherichia coli.",
+      "journal": "FEBS Lett. 2000;473(1):67-70",
+      "pubmed_id": "10802061",
+      "comment": "doi:10.1016/s0014-5793(00)01509-x"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 61,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PzntA"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:U00096.3"
+        ],
+        "synonym": [
+          "zntA promoter"
+        ],
+        "regulated_by": [
+          "ZntR"
+        ],
+        "note": [
+          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 25,
+      "end": 47,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ZntR site"
+        ],
+        "parent": [
+          "PzntA"
+        ],
+        "note": [
+          "Binding site for ZntR."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "ZntR"
+        ],
+        "regulated_by": [
+          "ZntR"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 3606362..3606422, identical over 61 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "cadmium",
+      "type": "inducer",
+      "label": "Cadmium is the strongest inducer of the zntA promoter of Escherichia coli; lead induces it too.",
+      "value": {
+        "inducer": "cadmium"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "10802061",
+        "quote": "Cd(II) is the most effective inducer of zntA, which is also induced significantly by Pb(II)",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1016/s0014-5793(00)01509-x"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the strongest inducer",
+      "source_read": "abstract"
+    },
+    {
+      "id": "zinc",
+      "type": "inducer",
+      "label": "Zinc switches on the zntA promoter of Escherichia coli.",
+      "value": {
+        "inducer": "zinc"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "10048032",
+        "quote": "Zn(II) is the primary inducer of expression of this Zn(II)/Cd(II) export gene",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1046/j.1365-2958.1999.01229.x"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the inducer",
+      "source_read": "abstract"
+    },
+    {
+      "id": "site",
+      "type": "sequence_feature",
+      "label": "ZntR binds in the 20 base spacer of the promoter.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "10608803",
+        "quote": "apo-ZntR binds in the atypical 20-base pair spacer region of the promoter",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1074/jbc.274.53.37517"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "do not change the spacer",
+      "source_read": "abstract"
+    }
+  ]
+}

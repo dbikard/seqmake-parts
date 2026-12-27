@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "slug": "PsoxS",
+  "locus": "PsoxS",
+  "id": "PsoxS",
+  "description": "E. coli promoter switched on by compounds that cause redox stress, such as paraquat. It needs the activator SoxR, which E. coli has.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TAATTTCTTTTCCATAAATCGCTTTACCTCAAGTTAACTTGAGGAATTATACTCCCCAACA",
+  "references": [
+    {
+      "authors": "Hidalgo E, Leautaud V, Demple B",
+      "title": "The redox-regulated SoxR protein acts from a single DNA site as a repressor and an allosteric activator.",
+      "journal": "EMBO J. 1998;17(9):2629-36",
+      "pubmed_id": "9564045",
+      "comment": "doi:10.1093/emboj/17.9.2629"
+    },
+    {
+      "authors": "Wu J, Weiss B",
+      "title": "Two divergently transcribed genes, soxR and soxS, control a superoxide response regulon of Escherichia coli.",
+      "journal": "J Bacteriol. 1991;173(9):2864-71",
+      "pubmed_id": "1708380",
+      "comment": "doi:10.1128/jb.173.9.2864-2871.1991"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 61,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PsoxS"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:U00096.3"
+        ],
+        "synonym": [
+          "soxS promoter"
+        ],
+        "regulated_by": [
+          "SoxR"
+        ],
+        "note": [
+          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 26,
+      "end": 44,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SoxR site"
+        ],
+        "parent": [
+          "PsoxS"
+        ],
+        "note": [
+          "Binding site for SoxR."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "SoxR"
+        ],
+        "regulated_by": [
+          "SoxR"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(4277423..4277483), identical over 61 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "paraquat",
+      "type": "inducer",
+      "label": "Paraquat switches on the response of Escherichia coli through soxR and soxS.",
+      "value": {
+        "inducer": "paraquat"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1708380",
+        "quote": "Induction by paraquat (methyl viologen) requires both soxR and a new gene, soxS.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1128/jb.173.9.2864-2871.1991"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the inducer",
+      "source_read": "abstract"
+    },
+    {
+      "id": "site",
+      "type": "sequence_feature",
+      "label": "The only SoxR site lies between the -10 and -35 boxes of the soxS promoter.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "9564045",
+        "quote": "the single SoxR-binding site is located in the -10/-35 spacer of the soxS promoter",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1093/emboj/17.9.2629"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what controls it",
+      "source_read": "abstract"
+    }
+  ]
+}
