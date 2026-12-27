@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "slug": "ACT1_terminator_C_albicans",
+  "locus": "ACT1_terminator_C_albicans",
+  "id": "ACT1_terminator_C_albicans",
+  "description": "Terminator of the actin gene of Candida albicans, placed behind genes expressed in this yeast. In the SAT1 flipper it stands behind the recombinase FLP. The baker's yeast ACT1 terminator is a different sequence.",
+  "molecule_type": "DNA",
+  "part_type": "terminator",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GAGTGAAATTCTGGAAATCTGGAAATCTGGTTTTGTATTCTTGTTATTCTTCTTTTTGTTATTACATATATAACTTGTTACTTTTTTAAAAAAATCTTTGTATATTTTATAAATATATAAAACTAAATTTAAGAAAAAGAGAAAAATGTTTTATTTGAGAGATTGAAATTTTACTTGAATTTAGCTTAGCTTTTATAAAGTATTATTATGTAAAAAAACAAAACAAATATACATTAAAAAGTTAAGACTATAAAATAGCCACCCAAGGCATTTCTATATCTTGTTGTTGTTGTTTTCATCTTCTGTATCAGAGGAACTTATTTTATTATTTTCGTCACGGGTATTTTCTCTTGTTTGATGATTCATCCCATTCATTCCATCATAAAAT",
+  "references": [
+    {
+      "authors": "Reuss O, Vik A, Kolter R, Morschhäuser J",
+      "title": "The SAT1 flipper, an optimized tool for gene disruption in Candida albicans.",
+      "journal": "Gene. 2004;341:119-27",
+      "pubmed_id": "15474295",
+      "comment": "doi:10.1016/j.gene.2004.06.021"
+    },
+    {
+      "authors": "Liu J, Vogel AK, Miao J, Carnahan JA, Lowes DJ, Rybak JM, Peters BM",
+      "title": "Rapid Hypothesis Testing in Candida albicans Clinical Isolates Using a Cloning-Free, Modular, and Recyclable System for CRISPR-Cas9 Mediated Mutant and Revertant Construction.",
+      "journal": "Microbiol Spectr. 2022;10(3):e0263021",
+      "pubmed_id": "35612314",
+      "comment": "doi:10.1128/spectrum.02630-21"
+    },
+    {
+      "authors": "Teli BB, Nagar P, Priyadarshini Y, Poonia P, Natarajan K",
+      "title": "A CUG codon-adapted anchor-away toolkit for functional analysis of genes in Candida albicans.",
+      "journal": "mSphere. 2024;9(2):e0070323",
+      "pubmed_id": "38251906",
+      "comment": "doi:10.1128/msphere.00703-23"
+    }
+  ],
+  "features": [
+    {
+      "type": "terminator",
+      "start": 0,
+      "end": 388,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ACT1 terminator (C. albicans)"
+        ],
+        "synonym": [
+          "CaACT1 terminator",
+          "ACT1t (C. albicans)"
+        ],
+        "db_xref": [
+          "SO:0000141",
+          "GenBank:AY524979"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "yeast"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AY524979 (gene disruption vector SAT1-flipper; Reuss et al. 2004) 1886..2273, the span its authors annotate as this terminator, identical over 388 bp. Same bases in MK427053 (pSFS2A-mScarlet) 2589..2976."
+  },
+  "functional_claims": [
+    {
+      "id": "flipper",
+      "type": "application",
+      "label": "The SAT1 flipper cassette carries it behind the recombinase FLP, in front of the ACT1 promoter.",
+      "value": {
+        "host": "Candida albicans",
+        "gene": "FLP"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35612314",
+        "doi": "10.1128/spectrum.02630-21",
+        "quote": "This reaction generated a fragment containing the flip recombinase coding sequence (FLP), ACT1 terminator (ACT1t), and ACT1 promoter (PrACT1)",
+        "quote_source": "primary",
+        "section": "methods"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it is met",
+      "source_read": "full_text"
+    },
+    {
+      "id": "fusion",
+      "type": "application",
+      "label": "It was also placed behind other genes in vectors for Candida albicans.",
+      "value": {
+        "host": "Candida albicans",
+        "gene": "FRB"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "38251906",
+        "doi": "10.1128/msphere.00703-23",
+        "quote": "The FRB-ACT1t fragment was PCR-amplified",
+        "quote_source": "primary",
+        "section": "methods"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "use behind other genes",
+      "source_read": "full_text"
+    },
+    {
+      "id": "cassette",
+      "type": "application",
+      "label": "FLP from this cassette cuts the marker out again in Candida albicans after a few hours without selection.",
+      "value": {
+        "host": "Candida albicans"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15474295",
+        "doi": "10.1016/j.gene.2004.06.021",
+        "quote": "FLP-mediated excision of the SAT1 flipper cassette is achieved by simply growing the transformants for a few hours in medium without selective pressure",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "the cassette it serves in",
+      "source_read": "abstract"
+    }
+  ]
+}

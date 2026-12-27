@@ -202,6 +202,8 @@ for _other in ("IgG2 heavy constant region (human)", "IgG4 S228P heavy constant 
 for _sensor in ("GCaMP6s", "jGCaMP7f"):
     ALLOW_PAIRS[frozenset(("Calmodulin (human)", _sensor))] = (
         "the calcium sensor holds an engineered calmodulin with several changes, not a copy of the natural protein")
+ALLOW_PAIRS[frozenset(("MoMSV R-U5", "MSCV 5' LTR"))] = (
+    "the same LTR region of two related mouse retroviruses; neither is made from the other")
 ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
     "two Gateway specificities that do not recombine with each other: the few core bases that "
     "differ are what tells them apart, and neither derives from the other")
@@ -219,6 +221,7 @@ _ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP)
 ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
     for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2", "Gateway attL2 (ORFeome)",
+                 "Gateway attL2 (pENTR223)",
                  "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
                  "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")

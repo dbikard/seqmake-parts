@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "slug": "luxR-luxI_intergenic_region",
+  "locus": "luxR-luxI_intergenic_region",
+  "id": "luxR-luxI_intergenic_region",
+  "description": "Two promoters back to back from Vibrio fischeri: one reads luxR, the other luxI and the light genes. LuxR and the signal 3OC6-HSL (AHL) switch on the luxI side. Plux is the luxI side alone.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "ACCCATCTCTTTATCCTTACCTATTGTTTGTCGCAAGTTTTGCGTGTTATATATCATTAAAACGGTAATGGATTGACATTTGATTCTAATAAATTGGATTTTTGTCACACTATTGTATCGCTGGGAATACAATTACTTAACATAAGCACCTGTAGGATCGTACAGGTTTACGCAAGAAAATGGTTTGTTATAGTCGAATAAACGCAAGGGAGGTTGGT",
+  "references": [
+    {
+      "authors": "Dunlap PV, Kuo A",
+      "title": "Cell density-dependent modulation of the Vibrio fischeri luminescence system in the absence of autoinducer and LuxR protein.",
+      "journal": "J Bacteriol. 1992;174(8):2440-8",
+      "pubmed_id": "1313412",
+      "comment": "doi:10.1128/jb.174.8.2440-2448.1992"
+    },
+    {
+      "authors": "Bose JL, Wollenberg MS, Colton DM, Mandel MJ, Septer AN, Dunn AK, Stabb EV",
+      "title": "Contribution of rapid evolution of the luxR-luxI intergenic region to the diverse bioluminescence outputs of Vibrio fischeri strains isolated from different environments.",
+      "journal": "Appl Environ Microbiol. 2011;77(7):2445-57",
+      "pubmed_id": "21317265",
+      "comment": "doi:10.1128/AEM.02643-10"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 218,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "luxR-luxI intergenic region"
+        ],
+        "synonym": [
+          "luxR-luxI promoter region",
+          "lux bidirectional promoter",
+          "luxR-luxI intergenic sequence"
+        ],
+        "note": [
+          "Read here in the direction of luxI; luxR is read from the other strand. The ribosome binding sites of both genes are included."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AF170104"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "component": [
+          "Plux",
+          "lux box"
+        ],
+        "regulated_by": [
+          "LuxR"
+        ]
+      }
+    },
+    {
+      "type": "promoter",
+      "start": 147,
+      "end": 202,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Plux"
+        ],
+        "parent": [
+          "luxR-luxI intergenic region"
+        ],
+        "db_xref": [
+          "SO:0000167"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 147,
+      "end": 167,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "lux box"
+        ],
+        "parent": [
+          "luxR-luxI intergenic region"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AF170104 (V. fischeri luxR gene and luxICDABEG operon) 969..1186, all bases between the two genes, identical over 218 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "ecoli",
+      "type": "regulation",
+      "label": "In E. coli, the signal (autoinducer) and LuxR switch on the luxI side; cyclic AMP and its receptor protein CRP switch on the luxR side.",
+      "value": {
+        "luxI_side": [
+          "LuxR",
+          "3OC6-HSL"
+        ],
+        "luxR_side": [
+          "cAMP",
+          "CRP"
+        ],
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1313412",
+        "doi": "10.1128/jb.174.8.2440-2448.1992",
+        "quote": "in Escherichia coli requires autoinducer (N-3-oxohexanoyl homoserine lactone) and LuxR protein, which activate transcription of luxICDABEG",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what each side responds to",
+      "source_read": "abstract"
+    },
+    {
+      "id": "glucose",
+      "type": "caveat",
+      "label": "Glucose delays the switching on of the light genes, in E. coli and in Vibrio fischeri.",
+      "value": {
+        "factor": "glucose"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1313412",
+        "doi": "10.1128/jb.174.8.2440-2448.1992",
+        "quote": "induction of luxICDABEG transcription (called autoinduction) is delayed by glucose, whereas it is promoted by iron restriction",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "mind the medium",
+      "source_read": "abstract"
+    },
+    {
+      "id": "strains",
+      "type": "sequence_variant",
+      "label": "This region differs between Vibrio fischeri strains, and with it the strength of the luxI side.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "21317265",
+        "doi": "10.1128/AEM.02643-10",
+        "quote": "expression of P(luxI)-lacZ but not P(luxR)-lacZ transcriptional reporters correlated with the luminescence output of the strains from which the promoters originated",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "another strain, another strength",
+      "source_read": "abstract"
+    }
+  ]
+}
