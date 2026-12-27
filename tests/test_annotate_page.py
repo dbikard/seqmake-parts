@@ -821,11 +821,11 @@ def test_a_tag_behind_the_stop_codon_is_said_to_be_off_the_protein(page, flip):
 
 
 @engine
-def test_a_long_fusion_name_leads_with_the_protein(page):
+def test_a_long_fusion_name_keeps_the_tag_in_front(page):
     nls, cas = _changed("NLS_nucleoplasmin"), _changed("dCas9")
     r = _annotate(page, _filler(300, 211) + "ATG" + _coded(nls + cas + _changed("VP64")) + _filler(300, 212))
     top = [f for f in r["molecule"]["features"] if f["type"] == "CDS" and "VP64" in f["label"]]
-    assert [f["label"] for f in top] == ["dCas9-VP64"]
+    assert [f["label"] for f in top] == ["NLS (nucleoplasmin)-dCas9-VP64"]
     assert any(f["label"].startswith("NLS (nucleoplasmin)") for f in r["molecule"]["features"])
     r = _annotate(page, _filler(300, 213) + "ATG" + "CATCAC" * 3 + _coded(_changed("MBP") + _changed("EGFP")) + _filler(300, 214))
     assert any(f["label"].startswith("6xHis-") for f in r["molecule"]["features"])
