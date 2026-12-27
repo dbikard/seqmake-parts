@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "slug": "LC3B_human",
+  "locus": "LC3B_human",
+  "id": "LC3B_human",
+  "description": "Human protein that is attached to the membranes of autophagosomes, so a fluorescent fusion shows them as dots. Put the tag at the N-terminus: the glycine near the other end is where it is attached. Overexpressed fusions can also clump without autophagy.",
+  "molecule_type": "protein",
+  "part_type": "localization",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MPSEKTFKQRRTFEQRVEDVRLIREQHPTKIPVIIERYKGEKQLPVLDKTKFLVPDHVNMSELIKIIRRRLQLNANQAFFLLVNGHSMVSVSTPISEVYESEKDEDGFLYMVYASQETFGMKLSV",
+  "references": [
+    {
+      "authors": "Tanida I, Yamaji T, Ueno T, Ishiura S, Kominami E, Hanada K",
+      "title": "Consideration about negative controls for LC3 and expression vectors for four colored fluorescent protein-LC3 negative controls.",
+      "journal": "Autophagy. 2008;4(1):131-4",
+      "pubmed_id": "18000393",
+      "comment": "doi:10.4161/auto.5233"
+    },
+    {
+      "authors": "Kabeya Y, Mizushima N, Ueno T, Yamamoto A, Kirisako T, Noda T, Kominami E, Ohsumi Y, Yoshimori T",
+      "title": "LC3, a mammalian homologue of yeast Apg8p, is localized in autophagosome membranes after processing.",
+      "journal": "EMBO J. 2000;19(21):5720-8",
+      "pubmed_id": "11060023",
+      "comment": "doi:10.1093/emboj/19.21.5720"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 125,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "LC3B (human)"
+        ],
+        "synonym": [
+          "LC3B",
+          "MAP1LC3B",
+          "LC3"
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:Q9GZQ8"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q9GZQ8 (MLP3B_HUMAN), the whole 125 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "gly120",
+      "type": "mechanism",
+      "label": "Glycine 120 is essential for the attachment of LC3 to lipid; LC3 without it is a negative control.",
+      "value": {
+        "residue": "Gly120"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18000393",
+        "quote": "a mutant human LC3DeltaG protein in which the C-terminal Gly(120) essential for LC3-lipidation is deleted",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.4161/auto.5233"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-26"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a shortened LC3B no longer marks autophagosomes"
+    },
+    {
+      "id": "aggregates",
+      "type": "caveat",
+      "label": "GFP-LC3 can aggregate without being attached to lipid, above all in transient expression.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "18000393",
+        "quote": "GFP-LC3 can aggregate without being conjugated to phosphatidylethanolamine, especially when GFP-LC3 is transiently expressed",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.4161/auto.5233"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-26"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "dots are not always autophagosomes"
+    }
+  ],
+  "uniprot_features": [
+    {
+      "type": "propeptide",
+      "start": 120,
+      "end": 125,
+      "label": "Propeptide: Removed in mature form",
+      "so_term": "SO:0001062",
+      "description": "Removed in mature form",
+      "uniprot_type": "Propeptide"
+    },
+    {
+      "type": "misc_feature",
+      "start": 119,
+      "end": 121,
+      "label": "Site: Cleavage; by ATG4B (120-121)",
+      "so_term": "SO:0000110",
+      "description": "Cleavage; by ATG4B",
+      "uniprot_type": "Site"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-26",
+    "accession": "UniProt:Q9GZQ8",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 225
+  }
+}
