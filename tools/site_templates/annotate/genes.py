@@ -524,6 +524,8 @@ def same_colour_in_exons(rec, cards: dict, seqs: dict) -> None:
     pieces = [(f, slug_of(f), piece_range(str(f.qualifiers["label"][0]))) for f in top_parts(rec) if glows(cards.get(slug_of(f), {}))]
     pieces = [(f, slug, span, (seqs.get(slug) or ("", ""))[1]) for f, slug, span in pieces if span]
     for f, slug, (a, b), own in pieces:
+        if a > 9:
+            continue
         for g, other, (x, y), theirs in pieces:
             part = own[(a + 1) // 3:b // 3]
             if other != slug and (y <= a + 6 or b <= x + 6) and len(part) >= 30 \
