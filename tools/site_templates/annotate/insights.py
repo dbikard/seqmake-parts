@@ -20,7 +20,7 @@ from record import _label, _names, piece_range, _overlap, _size, bounds, own_lab
 from compare import map_check
 from facts import profile, stories_for
 from naming import changes_in_fusions, full_names, lead_with_the_protein, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
-from genes import exon_chains, spliced_genes, whole_genes
+from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
@@ -84,6 +84,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     starts_a_protein(rec, own, cards)
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
+    same_colour_in_exons(rec, cards, seqs or {})
     split = proven + exon_chains(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})

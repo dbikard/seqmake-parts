@@ -11,7 +11,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     glows, _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _join, _names, _overlap, _overlap_span, _pct,
-    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, paper_numbers, slug_of, top_parts)
+    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, paper_numbers, rename, slug_of, top_parts)
 from naming import colour
 
 
@@ -516,6 +516,22 @@ def _joined(ring: str, exons: list, q: str) -> str:
     text += ring[at:exons[-1][1]]
     read = str(Seq(text[:len(text) // 3 * 3]).translate())
     return read + q[len(read):] if "*" not in read and 0 <= len(q) - len(read) <= 2 else ""
+
+
+def same_colour_in_exons(rec, cards: dict, seqs: dict) -> None:
+    """The first residues of GFP, CFP and YFP are the same. Where the rest of YFP stands on the map, on
+    either strand (Cre and Flp turn such exons round), the first exon is YFP's too, not that of a relative."""
+    pieces = [(f, slug_of(f), piece_range(str(f.qualifiers["label"][0]))) for f in top_parts(rec) if glows(cards.get(slug_of(f), {}))]
+    pieces = [(f, slug, span, (seqs.get(slug) or ("", ""))[1]) for f, slug, span in pieces if span]
+    for f, slug, (a, b), own in pieces:
+        for g, other, (x, y), theirs in pieces:
+            part = own[(a + 1) // 3:b // 3]
+            if other != slug and (y <= a + 6 or b <= x + 6) and len(part) >= 30 \
+                    and len(own) == len(theirs) and part == theirs[(a + 1) // 3:b // 3] \
+                    and own[(x + 1) // 3:y // 3] != theirs[(x + 1) // 3:y // 3]:
+                f.qualifiers["db_xref"] = [PART_IRI + other] + [r for r in f.qualifiers.get("db_xref", []) if str(r).startswith("SO:")]
+                rename(rec, f, f"{cards[other]['name']} ({a}-{b})")
+                break
 
 
 def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
