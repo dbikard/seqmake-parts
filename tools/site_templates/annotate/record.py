@@ -1,6 +1,7 @@
 """What every other module reads from an annotated record: a feature's part, place, size and name."""
 from __future__ import annotations
 
+import os
 import re
 
 from seqmake.annotate.label_format import piece_range
@@ -198,6 +199,36 @@ def same_share(a: str, b: str) -> float:
     a, b = clean(a), clean(b)
     best = al.align(a, b)[0]
     return sum(x == y for (s, e), (t, _) in zip(*best.aligned) for x, y in zip(a[s:e], b[t:t + e - s])) / max(len(a), len(b))
+
+
+def open_intron(dna: str, prot: str) -> tuple[int, int] | None:
+    """The bases (from, to) of an intron that happens to be open in the frame of the gene: with GT...AG taken out,
+    the gene reads as the protein again."""
+    from Bio.Seq import Seq
+    more = len(dna) - len(dna) % 3 - 3 * len(prot) - (3 if dna[-3:] in ("TAA", "TAG", "TGA") else 0)
+    if more < 36:
+        return None
+    got = str(Seq(dna[:len(dna) - len(dna) % 3]).translate())
+    same = 3 * len(os.path.commonprefix([got[1:], prot[1:]])) + 3
+    for i in range(max(0, same - 12), same + 6):
+        if dna[i:i + 2] == "GT" and dna[i + more - 2:i + more] == "AG" \
+                and str(Seq(dna[:i] + dna[i + more:]).translate()).rstrip("*")[1:] == prot[1:]:
+            return i, i + more
+    return None
+
+
+def count_changes(a: str, b: str, start: bool = True) -> int:
+    """Residues that differ between two proteins aligned end to end; a stretch left out or put in counts once,
+    and the residue of the start codon (``start``: the first one is) not at all."""
+    from Bio.Align import PairwiseAligner, substitution_matrices
+    al = PairwiseAligner(mode="global", open_gap_score=-11, extend_gap_score=-1)
+    al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    clean = lambda s: re.sub("[^ACDEFGHIKLMNPQRSTVWY]", "X", s)
+    a, b = clean(a), clean(b)
+    ta, tb = al.align(a, b)[0].aligned
+    k = sum(x != y and "X" not in (x, y) and not (start and (s + i, t + i) == (0, 0)) for (s, e), (t, _) in zip(ta, tb) for i, (x, y) in enumerate(zip(a[s:e], b[t:t + e - s])))
+    ends = [(0, 0), *((e, v) for (_, e), (_, v) in zip(ta, tb))], [*((s, u) for (s, _), (u, _) in zip(ta, tb)), (len(a), len(b))]
+    return k + sum((s > e) + (u > v) for (e, v), (s, u) in zip(*ends))
 
 
 def glows(card: dict) -> bool:

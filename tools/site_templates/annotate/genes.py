@@ -10,6 +10,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
+    open_intron,
     glows, _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _join, _names, _overlap, _overlap_span, _pct,
     _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, paper_numbers, rename, slug_of, top_parts)
 from naming import colour
@@ -40,21 +41,6 @@ def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
 
 
 _WORDS: dict[int, dict] = {}         # the 7-residue words of the catalog's proteins, made once per catalog
-
-
-def _open_intron(dna: str, prot: str) -> tuple[int, int] | None:
-    """The bases (from, to) of an intron that happens to be open in the frame of the gene: with GT...AG taken out,
-    the gene reads as the protein again."""
-    more = len(dna) - len(dna) % 3 - 3 * len(prot) - (3 if dna[-3:] in ("TAA", "TAG", "TGA") else 0)
-    if more < 36:
-        return None
-    got = str(Seq(dna[:len(dna) - len(dna) % 3]).translate())
-    same = 3 * len(os.path.commonprefix([got[1:], prot[1:]])) + 3
-    for i in range(max(0, same - 12), same + 6):
-        if dna[i:i + 2] == "GT" and dna[i + more - 2:i + more] == "AG" \
-                and str(Seq(dna[:i] + dna[i + more:]).translate()).rstrip("*")[1:] == prot[1:]:
-            return i, i + more
-    return None
 
 
 def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -182,7 +168,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             elif not label.endswith("form]"):
                 pass                    # ``differences`` tells of its changes
             elif (put := max(((m[q] - m[p] - 1 - (q - p - 1), p + 1) for p, q in zip(keys, keys[1:]) if q - p <= 4), default=(0, 0)))[0] >= 10 \
-                    and abs(len(got) - put[0] - len(prot)) <= 5 and len(m) >= 0.97 * len(prot) and not _open_intron(str(f.extract(rec.seq)).upper(), prot):
+                    and abs(len(got) - put[0] - len(prot)) <= 5 and len(m) >= 0.97 * len(prot) and not open_intron(str(f.extract(rec.seq)).upper(), prot):
                 label = f"{c.get('name', slug)} [{put[0]} residues put in]"
                 out.append({**row, "kind": "difference", "tone": "found", "minor": False, "score": 60,
                             "title": f"{name} with {put[0]} other residues put in",
@@ -215,7 +201,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                      f"It is read in one frame, {len(got):,} residues against {len(prot):,} in the catalog's part. ")
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
                                        f"About {_pct(share)} of the protein is the same as the catalog's.")})
-                if f.location.strand in (1, -1) and (cut := _open_intron(str(f.extract(rec.seq)).upper(), prot)):
+                if f.location.strand in (1, -1) and (cut := open_intron(str(f.extract(rec.seq)).upper(), prot)):
                     u, v = (s + cut[0] + 1, s + cut[1]) if f.location.strand == 1 else (e - cut[1] + 1, e - cut[0])
                     out[-1] |= {"title": f"{name} with an intron",
                                 "text": f"Bases {u:,}\u2013{v:,} begin with GT and end with AG, as introns do. Without them the gene codes for exactly the catalog's protein."}

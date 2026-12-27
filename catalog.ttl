@@ -14362,6 +14362,91 @@ part:Sox2_mouse a sbol:Component ;
     cat:slug "Sox2_mouse" ;
     cat:sourceAccession "NCBI:NP_035573.3" .
 
+part:SpCas9-NG a sbol:Component ;
+    rdfs:label "SpCas9-NG" ;
+    dcterms:description "SpCas9 changed at seven residues so that it needs only NG beside its target, where the original needs NGG. It opens sites that SpCas9 cannot reach, and is found in nucleases and base editors." ;
+    dcterms:references pubmed:30166441 ;
+    dcterms:title "SpCas9-NG" ;
+    sbol:displayId "SpCas9-NG" ;
+    sbol:hasFeature part:SpCas9-NG_feature_0,
+        part:SpCas9-NG_feature_1,
+        part:SpCas9-NG_feature_2,
+        part:SpCas9-NG_feature_3,
+        part:SpCas9-NG_feature_4,
+        part:SpCas9-NG_feature_5,
+        part:SpCas9-NG_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SpCas9-NG_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "Cas9-NG",
+        "SpCas9 NG" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SpCas9-NG_claim_pam ;
+    cat:host "any" ;
+    cat:partType "editing" ;
+    cat:slug "SpCas9-NG" ;
+    cat:sourceAccession "UniParc:UPI0021EE0677" .
+
+part:SpG a sbol:Component ;
+    rdfs:label "SpG" ;
+    dcterms:description "SpCas9 changed at six residues so that it accepts targets followed by NGN, where the original needs NGG. It was the step before SpRY, which accepts nearly any PAM." ;
+    dcterms:references pubmed:32217751 ;
+    dcterms:title "SpG" ;
+    sbol:displayId "SpG" ;
+    sbol:hasFeature part:SpG_feature_0,
+        part:SpG_feature_1,
+        part:SpG_feature_2,
+        part:SpG_feature_3,
+        part:SpG_feature_4,
+        part:SpG_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SpG_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "SpCas9-SpG",
+        "SpG Cas9" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SpG_claim_pam ;
+    cat:host "any" ;
+    cat:partType "editing" ;
+    cat:slug "SpG" ;
+    cat:sourceAccession "UniParc:UPI002FBF83E9" .
+
+part:SpRY a sbol:Component ;
+    rdfs:label "SpRY" ;
+    dcterms:description "SpCas9 changed at eleven residues so that it hardly needs a PAM. It works best where NRN follows the target (R is A or G) and less well with NYN (Y is C or T)." ;
+    dcterms:references pubmed:32217751 ;
+    dcterms:title "SpRY" ;
+    sbol:displayId "SpRY" ;
+    sbol:hasFeature part:SpRY_feature_0,
+        part:SpRY_feature_1,
+        part:SpRY_feature_10,
+        part:SpRY_feature_2,
+        part:SpRY_feature_3,
+        part:SpRY_feature_4,
+        part:SpRY_feature_5,
+        part:SpRY_feature_6,
+        part:SpRY_feature_7,
+        part:SpRY_feature_8,
+        part:SpRY_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SpRY_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "Cas9-SpRY",
+        "SpCas9-SpRY",
+        "SpRY Cas9" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SpRY_claim_pam ;
+    cat:host "any" ;
+    cat:partType "editing" ;
+    cat:slug "SpRY" ;
+    cat:sourceAccession "UniParc:UPI002FBF64F5" .
+
 part:SpecR a sbol:Component ;
     rdfs:label "ant(9)-Ib" ;
     dcterms:description "Spectinomycin resistance gene from Enterococcus faecalis, the full-length form. The enzyme inactivates spectinomycin by attaching AMP to it. The spectinomycin gene of Staphylococcus aureus, ant(9)-Ia, encodes a different enzyme." ;
@@ -90431,6 +90516,357 @@ part:SoxR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SpCas9-NG_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "SpCas9-NG recognizes relaxed NG PAMs." ;
+    dcterms:references pubmed:30166441 ;
+    prov:wasDerivedFrom pubmed:30166441 ;
+    prov:wasGeneratedBy part:SpCas9-NG_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"pam\": \"NG\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Here, we report a rationally engineered SpCas9 variant (SpCas9-NG) that can recognize relaxed NG PAMs." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells which targets can be chosen" .
+
+part:SpCas9-NG_claim_pam_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SpCas9-NG_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "L1111R" ;
+    sbol:displayId "SpCas9-NG_feature_0" ;
+    sbol:hasLocation part:SpCas9-NG_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_0_range a sbol:Range ;
+    sbol:end 1111 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1111 .
+
+part:SpCas9-NG_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "D1135V" ;
+    sbol:displayId "SpCas9-NG_feature_1" ;
+    sbol:hasLocation part:SpCas9-NG_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_1_range a sbol:Range ;
+    sbol:end 1135 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1135 .
+
+part:SpCas9-NG_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "G1218R" ;
+    sbol:displayId "SpCas9-NG_feature_2" ;
+    sbol:hasLocation part:SpCas9-NG_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_2_range a sbol:Range ;
+    sbol:end 1218 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1218 .
+
+part:SpCas9-NG_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "E1219F" ;
+    sbol:displayId "SpCas9-NG_feature_3" ;
+    sbol:hasLocation part:SpCas9-NG_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_3_range a sbol:Range ;
+    sbol:end 1219 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1219 .
+
+part:SpCas9-NG_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "A1322R" ;
+    sbol:displayId "SpCas9-NG_feature_4" ;
+    sbol:hasLocation part:SpCas9-NG_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_4_range a sbol:Range ;
+    sbol:end 1322 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1322 .
+
+part:SpCas9-NG_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "R1335V" ;
+    sbol:displayId "SpCas9-NG_feature_5" ;
+    sbol:hasLocation part:SpCas9-NG_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_5_range a sbol:Range ;
+    sbol:end 1335 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1335 .
+
+part:SpCas9-NG_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "T1337R" ;
+    sbol:displayId "SpCas9-NG_feature_6" ;
+    sbol:hasLocation part:SpCas9-NG_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:SpCas9-NG_feature_6_range a sbol:Range ;
+    sbol:end 1337 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpCas9-NG_sequence ;
+    sbol:start 1337 .
+
+part:SpG_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "SpG targets an expanded set of NGN PAMs." ;
+    dcterms:references pubmed:32217751 ;
+    prov:wasDerivedFrom pubmed:32217751 ;
+    prov:wasGeneratedBy part:SpG_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"pam\": \"NGN\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We developed a variant named SpG that is capable of targeting an expanded set of NGN PAMs" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells which targets can be chosen" .
+
+part:SpG_claim_pam_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SpG_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "D1135L" ;
+    sbol:displayId "SpG_feature_0" ;
+    sbol:hasLocation part:SpG_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_0_range a sbol:Range ;
+    sbol:end 1135 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1135 .
+
+part:SpG_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "S1136W" ;
+    sbol:displayId "SpG_feature_1" ;
+    sbol:hasLocation part:SpG_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_1_range a sbol:Range ;
+    sbol:end 1136 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1136 .
+
+part:SpG_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "G1218K" ;
+    sbol:displayId "SpG_feature_2" ;
+    sbol:hasLocation part:SpG_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_2_range a sbol:Range ;
+    sbol:end 1218 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1218 .
+
+part:SpG_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "E1219Q" ;
+    sbol:displayId "SpG_feature_3" ;
+    sbol:hasLocation part:SpG_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_3_range a sbol:Range ;
+    sbol:end 1219 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1219 .
+
+part:SpG_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "R1335Q" ;
+    sbol:displayId "SpG_feature_4" ;
+    sbol:hasLocation part:SpG_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_4_range a sbol:Range ;
+    sbol:end 1335 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1335 .
+
+part:SpG_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "T1337R" ;
+    sbol:displayId "SpG_feature_5" ;
+    sbol:hasLocation part:SpG_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:SpG_feature_5_range a sbol:Range ;
+    sbol:end 1337 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpG_sequence ;
+    sbol:start 1337 .
+
+part:SpRY_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "SpRY targets almost all PAMs: NRN well, and NYN to a lesser extent." ;
+    dcterms:references pubmed:32217751 ;
+    prov:wasDerivedFrom pubmed:32217751 ;
+    prov:wasGeneratedBy part:SpRY_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"pam\": \"NRN, NYN (weaker)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "near-PAMless SpCas9 variant named SpRY (NRN and to a lesser extent NYN PAMs)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells which targets can be chosen" .
+
+part:SpRY_claim_pam_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SpRY_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "A61R" ;
+    sbol:displayId "SpRY_feature_0" ;
+    sbol:hasLocation part:SpRY_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_0_range a sbol:Range ;
+    sbol:end 61 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 61 .
+
+part:SpRY_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "L1111R" ;
+    sbol:displayId "SpRY_feature_1" ;
+    sbol:hasLocation part:SpRY_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_10 a sbol:SequenceFeature ;
+    dcterms:title "T1337R" ;
+    sbol:displayId "SpRY_feature_10" ;
+    sbol:hasLocation part:SpRY_feature_10_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_10_range a sbol:Range ;
+    sbol:end 1337 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1337 .
+
+part:SpRY_feature_1_range a sbol:Range ;
+    sbol:end 1111 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1111 .
+
+part:SpRY_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "D1135L" ;
+    sbol:displayId "SpRY_feature_2" ;
+    sbol:hasLocation part:SpRY_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_2_range a sbol:Range ;
+    sbol:end 1135 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1135 .
+
+part:SpRY_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "S1136W" ;
+    sbol:displayId "SpRY_feature_3" ;
+    sbol:hasLocation part:SpRY_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_3_range a sbol:Range ;
+    sbol:end 1136 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1136 .
+
+part:SpRY_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "G1218K" ;
+    sbol:displayId "SpRY_feature_4" ;
+    sbol:hasLocation part:SpRY_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_4_range a sbol:Range ;
+    sbol:end 1218 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1218 .
+
+part:SpRY_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "E1219Q" ;
+    sbol:displayId "SpRY_feature_5" ;
+    sbol:hasLocation part:SpRY_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_5_range a sbol:Range ;
+    sbol:end 1219 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1219 .
+
+part:SpRY_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "N1317R" ;
+    sbol:displayId "SpRY_feature_6" ;
+    sbol:hasLocation part:SpRY_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_6_range a sbol:Range ;
+    sbol:end 1317 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1317 .
+
+part:SpRY_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "A1322R" ;
+    sbol:displayId "SpRY_feature_7" ;
+    sbol:hasLocation part:SpRY_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_7_range a sbol:Range ;
+    sbol:end 1322 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1322 .
+
+part:SpRY_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "R1333P" ;
+    sbol:displayId "SpRY_feature_8" ;
+    sbol:hasLocation part:SpRY_feature_8_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_8_range a sbol:Range ;
+    sbol:end 1333 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1333 .
+
+part:SpRY_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "R1335Q" ;
+    sbol:displayId "SpRY_feature_9" ;
+    sbol:hasLocation part:SpRY_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:SpRY_feature_9_range a sbol:Range ;
+    sbol:end 1335 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpRY_sequence ;
+    sbol:start 1335 .
+
 part:SpecR_224_claim_selection_marker a cat:FunctionalClaim ;
     rdfs:label "pLZ12spec, whose deposited sequence (KC112384) encodes only this form of SpecR, gives transformants selected on 200 ug/mL spectinomycin (Photobacterium damselae subsp. piscicida, 10^5-10^6 CFU/ug DNA)." ;
     dcterms:references pubmed:37642481 ;
@@ -154552,6 +154988,12 @@ part:Sec61-beta_human_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SpG_sequence a sbol:Sequence ;
+    sbol:displayId "SpG_sequence" ;
+    sbol:elements "MDKKYSIGLDIGTNSVGWAVITDEYKVPSKKFKVLGNTDRHSIKKNLIGALLFDSGETAEATRLKRTARRRYTRRKNRICYLQEIFSNEMAKVDDSFFHRLEESFLVEEDKKHERHPIFGNIVDEVAYHEKYPTIYHLRKKLVDSTDKADLRLIYLALAHMIKFRGHFLIEGDLNPDNSDVDKLFIQLVQTYNQLFEENPINASGVDAKAILSARLSKSRRLENLIAQLPGEKKNGLFGNLIALSLGLTPNFKSNFDLAEDAKLQLSKDTYDDDLDNLLAQIGDQYADLFLAAKNLSDAILLSDILRVNTEITKAPLSASMIKRYDEHHQDLTLLKALVRQQLPEKYKEIFFDQSKNGYAGYIDGGASQEEFYKFIKPILEKMDGTEELLVKLNREDLLRKQRTFDNGSIPHQIHLGELHAILRRQEDFYPFLKDNREKIEKILTFRIPYYVGPLARGNSRFAWMTRKSEETITPWNFEEVVDKGASAQSFIERMTNFDKNLPNEKVLPKHSLLYEYFTVYNELTKVKYVTEGMRKPAFLSGEQKKAIVDLLFKTNRKVTVKQLKEDYFKKIECFDSVEISGVEDRFNASLGTYHDLLKIIKDKDFLDNEENEDILEDIVLTLTLFEDREMIEERLKTYAHLFDDKVMKQLKRRRYTGWGRLSRKLINGIRDKQSGKTILDFLKSDGFANRNFMQLIHDDSLTFKEDIQKAQVSGQGDSLHEHIANLAGSPAIKKGILQTVKVVDELVKVMGRHKPENIVIEMARENQTTQKGQKNSRERMKRIEEGIKELGSQILKEHPVENTQLQNEKLYLYYLQNGRDMYVDQELDINRLSDYDVDHIVPQSFLKDDSIDNKVLTRSDKNRGKSDNVPSEEVVKKMKNYWRQLLNAKLITQRKFDNLTKAERGGLSELDKAGFIKRQLVETRQITKHVAQILDSRMNTKYDENDKLIREVKVITLKSKLVSDFRKDFQFYKVREINNYHHAHDAYLNAVVGTALIKKYPKLESEFVYGDYKVYDVRKMIAKSEQEIGKATAKYFFYSNIMNFFKTEITLANGEIRKRPLIETNGETGEIVWDKGRDFATVRKVLSMPQVNIVKKTEVQTGGFSKESILPKRNSDKLIARKKDWDPKKYGGFLWPTVAYSVLVVAKVEKGKSKKLKSVKELLGITIMERSSFEKNPIDFLEAKGYKEVKKDLIIKLPKYSLFELENGRKRMLASAKQLQKGNELALPSKYVNFLYLASHYEKLKGSPEDNEQKQLFVEQHKHYLDEIIEQISEFSKRVILADANLDKVLSAYNKHRDKPIREQAENIIHLFTLTNLGAPAAFKYFDTTIDRKQYRSTKEVLDATLIHQSITGLYETRIDLSQLGGD" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:T7_lysozyme_sequence a sbol:Sequence ;
     sbol:displayId "T7_lysozyme_sequence" ;
     sbol:elements "MARVQFKQRESTDAIFVHCSATKPSQNVGVREIRQWHKEQGWLDVGYHFIIKRDGTVEAGRDEMAVGSHAKGYNHNSIGVCLVGGIDDKGKFDANFTPAQMQSLRSLLVTLLAKYEGAVLRAHHEVAPKACPSFDLKRWWEKNELVTSDRG" ;
@@ -154896,6 +155338,12 @@ part:ParaBAD_sequence a sbol:Sequence ;
 part:SYFP2_sequence a sbol:Sequence ;
     sbol:displayId "SYFP2_sequence" ;
     sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKLICTTGKLPVPWPTLVTTLGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKANFKIRHNIEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSYQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SpCas9-NG_sequence a sbol:Sequence ;
+    sbol:displayId "SpCas9-NG_sequence" ;
+    sbol:elements "MDKKYSIGLDIGTNSVGWAVITDEYKVPSKKFKVLGNTDRHSIKKNLIGALLFDSGETAEATRLKRTARRRYTRRKNRICYLQEIFSNEMAKVDDSFFHRLEESFLVEEDKKHERHPIFGNIVDEVAYHEKYPTIYHLRKKLVDSTDKADLRLIYLALAHMIKFRGHFLIEGDLNPDNSDVDKLFIQLVQTYNQLFEENPINASGVDAKAILSARLSKSRRLENLIAQLPGEKKNGLFGNLIALSLGLTPNFKSNFDLAEDAKLQLSKDTYDDDLDNLLAQIGDQYADLFLAAKNLSDAILLSDILRVNTEITKAPLSASMIKRYDEHHQDLTLLKALVRQQLPEKYKEIFFDQSKNGYAGYIDGGASQEEFYKFIKPILEKMDGTEELLVKLNREDLLRKQRTFDNGSIPHQIHLGELHAILRRQEDFYPFLKDNREKIEKILTFRIPYYVGPLARGNSRFAWMTRKSEETITPWNFEEVVDKGASAQSFIERMTNFDKNLPNEKVLPKHSLLYEYFTVYNELTKVKYVTEGMRKPAFLSGEQKKAIVDLLFKTNRKVTVKQLKEDYFKKIECFDSVEISGVEDRFNASLGTYHDLLKIIKDKDFLDNEENEDILEDIVLTLTLFEDREMIEERLKTYAHLFDDKVMKQLKRRRYTGWGRLSRKLINGIRDKQSGKTILDFLKSDGFANRNFMQLIHDDSLTFKEDIQKAQVSGQGDSLHEHIANLAGSPAIKKGILQTVKVVDELVKVMGRHKPENIVIEMARENQTTQKGQKNSRERMKRIEEGIKELGSQILKEHPVENTQLQNEKLYLYYLQNGRDMYVDQELDINRLSDYDVDHIVPQSFLKDDSIDNKVLTRSDKNRGKSDNVPSEEVVKKMKNYWRQLLNAKLITQRKFDNLTKAERGGLSELDKAGFIKRQLVETRQITKHVAQILDSRMNTKYDENDKLIREVKVITLKSKLVSDFRKDFQFYKVREINNYHHAHDAYLNAVVGTALIKKYPKLESEFVYGDYKVYDVRKMIAKSEQEIGKATAKYFFYSNIMNFFKTEITLANGEIRKRPLIETNGETGEIVWDKGRDFATVRKVLSMPQVNIVKKTEVQTGGFSKESIRPKRNSDKLIARKKDWDPKKYGGFVSPTVAYSVLVVAKVEKGKSKKLKSVKELLGITIMERSSFEKNPIDFLEAKGYKEVKKDLIIKLPKYSLFELENGRKRMLASARFLQKGNELALPSKYVNFLYLASHYEKLKGSPEDNEQKQLFVEQHKHYLDEIIEQISEFSKRVILADANLDKVLSAYNKHRDKPIREQAENIIHLFTLTNLGAPRAFKYFDTTIDRKVYRSTKEVLDATLIHQSITGLYETRIDLSQLGGD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -155753,6 +156201,12 @@ part:LEU2_sequence a sbol:Sequence ;
 part:LasR_sequence a sbol:Sequence ;
     sbol:displayId "LasR_sequence" ;
     sbol:elements "MALVDGFLELERSSGKLEWSAILQKMASDLGFSKILFGLLPKDSQDYENAFIVGNYPAAWREHYDRAGYARVDPTVSHCTQSVLPIFWEPSIYQTRKQHEFFEEASAAGLVYGLTMPLHGARGELGALSLSVEAENRAEANRFMESVLPTLWMLKDYALQSGAGLAFEHPVSKPVVLTSREKEVLQWCAIGKTSWEISVICNCSEANVNFHMGNIRRKFGVTSRRVAAIMAVNLGLITL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SpRY_sequence a sbol:Sequence ;
+    sbol:displayId "SpRY_sequence" ;
+    sbol:elements "MDKKYSIGLDIGTNSVGWAVITDEYKVPSKKFKVLGNTDRHSIKKNLIGALLFDSGETAERTRLKRTARRRYTRRKNRICYLQEIFSNEMAKVDDSFFHRLEESFLVEEDKKHERHPIFGNIVDEVAYHEKYPTIYHLRKKLVDSTDKADLRLIYLALAHMIKFRGHFLIEGDLNPDNSDVDKLFIQLVQTYNQLFEENPINASGVDAKAILSARLSKSRRLENLIAQLPGEKKNGLFGNLIALSLGLTPNFKSNFDLAEDAKLQLSKDTYDDDLDNLLAQIGDQYADLFLAAKNLSDAILLSDILRVNTEITKAPLSASMIKRYDEHHQDLTLLKALVRQQLPEKYKEIFFDQSKNGYAGYIDGGASQEEFYKFIKPILEKMDGTEELLVKLNREDLLRKQRTFDNGSIPHQIHLGELHAILRRQEDFYPFLKDNREKIEKILTFRIPYYVGPLARGNSRFAWMTRKSEETITPWNFEEVVDKGASAQSFIERMTNFDKNLPNEKVLPKHSLLYEYFTVYNELTKVKYVTEGMRKPAFLSGEQKKAIVDLLFKTNRKVTVKQLKEDYFKKIECFDSVEISGVEDRFNASLGTYHDLLKIIKDKDFLDNEENEDILEDIVLTLTLFEDREMIEERLKTYAHLFDDKVMKQLKRRRYTGWGRLSRKLINGIRDKQSGKTILDFLKSDGFANRNFMQLIHDDSLTFKEDIQKAQVSGQGDSLHEHIANLAGSPAIKKGILQTVKVVDELVKVMGRHKPENIVIEMARENQTTQKGQKNSRERMKRIEEGIKELGSQILKEHPVENTQLQNEKLYLYYLQNGRDMYVDQELDINRLSDYDVDHIVPQSFLKDDSIDNKVLTRSDKNRGKSDNVPSEEVVKKMKNYWRQLLNAKLITQRKFDNLTKAERGGLSELDKAGFIKRQLVETRQITKHVAQILDSRMNTKYDENDKLIREVKVITLKSKLVSDFRKDFQFYKVREINNYHHAHDAYLNAVVGTALIKKYPKLESEFVYGDYKVYDVRKMIAKSEQEIGKATAKYFFYSNIMNFFKTEITLANGEIRKRPLIETNGETGEIVWDKGRDFATVRKVLSMPQVNIVKKTEVQTGGFSKESIRPKRNSDKLIARKKDWDPKKYGGFLWPTVAYSVLVVAKVEKGKSKKLKSVKELLGITIMERSSFEKNPIDFLEAKGYKEVKKDLIIKLPKYSLFELENGRKRMLASAKQLQKGNELALPSKYVNFLYLASHYEKLKGSPEDNEQKQLFVEQHKHYLDEIIEQISEFSKRVILADANLDKVLSAYNKHRDKPIREQAENIIHLFTLTRLGAPRAFKYFDTTIDPKQYRSTKEVLDATLIHQSITGLYETRIDLSQLGGD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
