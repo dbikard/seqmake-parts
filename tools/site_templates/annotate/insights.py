@@ -1,6 +1,6 @@
 """What the annotation page tells a visitor about their plasmid beyond the map:
 pieces of known parts, differences from the catalog's sequence, which DNA is
-still unexplained, what is worth checking, and how the file's own annotation
+still unexplained, and how the file's own annotation
 compares. Pure functions over an annotated SeqRecord: no network, no catalog
 access beyond the ``cards`` passed in (slug -> the facts of build_site.part_card).
 
@@ -23,7 +23,7 @@ from naming import changes_in_fusions, full_names, lead_with_the_protein, lox_in
 from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
+    broken_markers, differences, hairpin, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
     unread_markers)
 from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
 
@@ -66,7 +66,7 @@ def kozak_starts(rec, cards: dict) -> list[dict]:
                     "start": opens if f.location.strand == 1 else e + 1, "end": s - 1 if f.location.strand == 1 else opens,
                     "title": f"{more:,} more residues in front of {name}",
                     "text": f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
-                            f"Translation from there makes a longer protein that begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}. Keep these bases if you copy the gene."})
+                            f"Read from there, the protein begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}."})
     return out
 
 
@@ -127,15 +127,15 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards, own, seqs)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) + D.joined_att(rec, cards) \
-        + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.unequal_itrs(rec, cards) + D.tet_operators(rec, cards) + D.joined_att(rec, cards) \
+        + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     reverse_tet(rec, cards, finds)
     turned_glows(rec, cards, finds)
     lox_inside(rec, cards, finds)
     finds += coat_hairpins(rec)
     finds += [x for x in rows_of_sites(rec, left, seqs or {}) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
-    finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
+    finds += broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
     mollicute = any(slug_of(f).startswith("oriC_M_mycoides") for f in top_parts(rec))
     if mollicute:
@@ -150,7 +150,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:
         if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
-            f |= {"tone": "found", "minor": True, "score": 30, "text": f["text"].replace(" Worth checking.", "")}
+            f |= {"tone": "found", "minor": True, "score": 30}
     ring = str(rec.seq).upper() * 2
     for f in finds:                     # a stop codon beside unread letters may be a fault of the sequence, not of the gene
         if f["kind"] == "broken" and f.get("start") and f.get("end"):
@@ -184,8 +184,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
                                                   if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
             finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
                           "title": f"The reading frame is open before {g['into']}",
-                          "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}. "
-                                  "Translation that starts there makes a longer protein: right if a fusion is what you want."})
+                          "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}."})
     if rec.annotations.get("topology") == "circular" and len(rec.seq) >= 1500 and not any(
             cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" for f in rec.features) and not any(f.type == "rep_origin" for f in own) \
             and not any(re.search(r"\b(ori|rep)", own_label(f), re.I) for f in own):

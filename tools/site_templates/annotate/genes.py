@@ -254,14 +254,14 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                         "title": f"{name}, interrupted",
                         "text": (f"The parts that encode the protein are here, in order, but for its last {gone} residues," if (gone := len(prot) - 1 - max(union)) >= 8 else
                                  "The parts that encode the protein are here, in order," if other else "The parts that encode the protein are all here, in order,") + " with extra bases between them"
-                                + (". Worth checking." if broken else ".")
+                                + "."
                                 + (" At least three of its residues are not those of the catalog's." if other else "")})
         elif len(set().union(*(m for i, m in reads_of.items() if i != single)) - set(reads[single])) < 10:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
                         "title": f"The reading frame of {name} is interrupted",
                         "text": f"A stop codon inside it ends the protein near residue {stop_at} of the catalog's {len(prot)}." if (
-                            stop_at := next((read.find("*", max(0, j - r)) - (j - r) for r, j in sorted(reads[single].items()) if "*" in read[max(0, j - r):j]), 0)) else "A stop codon inside it would cut the protein short."})
+                            stop_at := next((read.find("*", max(0, j - r)) - (j - r) for r, j in sorted(reads[single].items()) if "*" in read[max(0, j - r):j]), 0)) else "A stop codon stands inside it."})
             if stop_at and not c.get("marker") and stop_at >= 0.88 * len(prot):       # often made so: LacI without its tetramer end
                 out[-1] |= {"title": f"{name} ends early",
                             "text": f"A stop codon ends the protein near residue {stop_at} of the catalog's {len(prot)}."}
@@ -303,8 +303,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             out.append({**row, "kind": "broken", "tone": "found" if known else "check", "minor": bool(known), "score": 96,
                         "title": f"The reading frame of {name} is interrupted",
                         **({"source": known["source"], "url": known["url"]} if known else {}),
-                        "text": "Bases added or lost inside the gene split it over more than one reading frame. "
-                                + (known["text"] if known else "Worth checking.")})
+                        "text": "Bases added or lost inside the gene split it over more than one reading frame."
+                                + (f" {known['text']}" if known else "")})
         f.qualifiers["label"] = [label]
         for g in rec.features:
             if raw in map(str, g.qualifiers.get("parent", [])):
@@ -421,10 +421,6 @@ def first_exon(f, prot: str, rec) -> tuple[int, int, int, int, int] | None:
             place = lambda a, b: ((a + shift) % n + 1, (b + shift - 1) % n + 1) if st == 1 else (n - (b + shift - 1) % n, n - (a + shift) % n)
             return (*place(i, i + head), *place(x, end), sum(u == v for u, v in zip(whole, q)))
     return None
-
-
-def _yellow(q: str) -> bool:
-    return bool(re.search("T[LF]GYG[VILA][QM]C", q))       # Gly before the chromophore's Tyr, as in YFP
 
 
 def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:

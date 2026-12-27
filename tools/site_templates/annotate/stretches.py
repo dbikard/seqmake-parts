@@ -48,8 +48,8 @@ def silencing_hairpin(rec) -> list[dict]:
             if pairs >= 17 and a < n:
                 found[(a if way == 1 else n - b) % n] = (m[1], (b - 1) % n + 1 if way == 1 else (n - a - 1) % n + 1)
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": a + 1, "end": e, "score": 80,
-             "title": "A short hairpin RNA is cloned here",
-             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it matches messenger RNAs that contain {arm}. Search that sequence to see what it is aimed at: control hairpins look the same."}
+             "title": "A hairpin in the backbone of miR-30a",
+             "text": f"Between the flanks of the microRNA miR-30a stand two arms of 21 bases that pair, with its loop between them. One arm reads {arm}."}
             for a, (arm, e) in sorted(found.items())][:2]
 
 
@@ -105,7 +105,7 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         if len(gal) >= 3 and gal[-1] - gal[0] <= 60 * len(gal):
             out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "GAL4_UAS", "start": gal[0] % n + 1, "end": (gal[-1] + 16) % n + 1, "score": 66,
                         "title": f"A row of {len(gal)} GAL4 binding sites (UAS)",
-                        "text": "Each has the form of a GAL4 site: CGG, 11 bases, CCG. A minimal promoter behind such a row answers to GAL4, or to an activator fused to its DNA-binding domain."})
+                        "text": "Each has the form of a GAL4 site: CGG, 11 bases, CCG."})
             continue
         for i in range(len(s) - 15):
             at.setdefault(s[i:i + 16], []).append(i)
@@ -167,7 +167,7 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         if not any(v % 3 for v in apart) and any(set(_translated(z, k)) == {"G", "S"} for z in (whole, other) for k in range(3)):
             out.append({"kind": "repeat", "tone": "found", "minor": True, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 40,
                         "title": "A linker of glycines and serines",
-                        "text": f"The same {len(unit)} bases stand here {len(best)} times. In one frame they code for glycine and serine only, the usual flexible linker between two protein domains."})
+                        "text": f"The same {len(unit)} bases stand here {len(best)} times. In one frame they code for glycine and serine only."})
             continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
@@ -488,8 +488,7 @@ def frame_text(g: dict) -> str:
         flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
         return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
     if g.get("worm"):
-        return ("It holds a short intron of the kind used in C. elegans vectors: "
-                "the cell cuts it out of the RNA." if g["worm"] == 1 else f"It holds {g['worm']} short introns of the kind used in C. elegans vectors: the cell cuts them out of the RNA.")
+        return ("It holds a short intron of the kind used in C. elegans vectors." if g["worm"] == 1 else f"It holds {g['worm']} short introns of the kind used in C. elegans vectors.")
     if not n:
         return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")

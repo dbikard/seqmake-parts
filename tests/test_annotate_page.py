@@ -304,7 +304,7 @@ def _amp(page):
 @engine
 def test_an_intact_plasmid_gets_no_warning(page):
     x = _annotate(page, PUC19)["insights"]
-    assert x["profile"]["markers"] == ["AmpR"] and x["profile"]["replicates_in"] == ["E. coli"]
+    assert x["profile"]["markers"] == ["AmpR"] and len(x["profile"]["origins"]) == 1
     assert not [f for f in x["findings"] if f["tone"] == "check"]
 
 
@@ -494,58 +494,14 @@ def test_a_guide_or_its_empty_cloning_site_is_shown(page):
     guide = "GACCTGAAGTTCATCTGCAC"
     r = _annotate(page, front + "G" + guide + back)
     assert f"guide: {guide}" in {f["label"] for f in r["molecule"]["features"]}
-    assert not [f for f in r["insights"]["findings"] if "cloned here yet" in f["title"]]
     r = _annotate(page, front + "GGGTCTTCGAGAAGACCT" + back)
     assert "guide cloning site (BbsI)" in {f["label"] for f in r["molecule"]["features"]}
-    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == ["No guide is cloned here yet"]
-
-
-@engine
-def test_the_page_says_what_an_origin_needs(page):
-    r = _annotate(page, _filler(200, 5) + _part("R6Kgamma_ori") + _filler(200, 6))
-    need = next(f for f in r["insights"]["findings"] if f["kind"] == "need")
-    assert "pir+" in need["title"] and need["url"].startswith("https://") and need["tone"] == "check"
-
-
-@engine
-def test_an_origin_with_its_own_replication_gene_needs_no_helper(page):
-    from Bio.Seq import Seq
-    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
-    alone = _annotate(page, _filler(300, 71) + _part("pUC_ori") + _filler(300, 72) + _part("pSa_ori") + _filler(300, 73))
-    assert any("pSoup" in f["title"] for f in alone["insights"]["findings"])
-    assert not any("pSa" in o for o in alone["insights"]["profile"]["origins"])      # it does nothing by itself
-    for origin, protein in (("pSa_ori", "pSa_RepA"), ("R6Kgamma_ori", "pi_protein_R6K")):
-        gene = "".join(table[x] for x in _part(protein)) + "TAA"
-        both = _annotate(page, _filler(300, 74) + gene + _filler(120, 75) + _part(origin) + _filler(900, 76))
-        assert not [f["title"] for f in both["insights"]["findings"] if f["kind"] == "need"]
-        assert len(both["insights"]["profile"]["origins"]) == 1
-
-
-@engine
-def test_cre_switch_is_read_from_its_four_sites(page):
-    from Bio.Seq import Seq
-    rc = lambda s: str(Seq(s).reverse_complement())
-    lox, lox2272 = _part("loxP"), _part("lox2272")
-    gene = PUC19[slice(*_amp(page))]          # reads on the minus strand of pUC19
-    gap = _filler(40, 7)
-    body = lambda g: _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + lox2272 + gap + g + gap + rc(lox) + gap + rc(lox2272) + _filler(200, 10)
-    title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
-    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre turns") and title(gene)[0].endswith(" round")
-    assert title(rc(gene)) == title(gene)
-    whole = body(gene)          # the answer does not depend on where the file starts, nor on its strand
-    for turn in range(150, len(whole), 450):
-        for s in (whole, rc(whole)):
-            r = _annotate(page, s[turn:] + s[:turn])
-            assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == title(gene), turn
 
 
 def test_page_notes_name_parts_and_sources_that_exist():
     notes = json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8"))
     slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
-    for block in ("needs", "forms", "host_names"):
-        assert set(notes[block]) <= slugs
-    for need in (n for v in notes["needs"].values() for n in v):
-        assert need["source"] and need["url"].startswith("https://") and need["quote"]
+    assert set(notes["forms"]) <= slugs
 
 
 @engine
@@ -626,7 +582,7 @@ def test_a_far_promoter_makes_no_cloning_site(page):
     """Type IIS sites inside a gene upstream of a cloned guide are not where a guide goes."""
     gene = _filler(900, 41) + "GAAGAC" + _filler(500, 42) + "GTCTTC" + _filler(700, 43)
     seq = _part("hU6") + gene + "GACCTGAAGTTCATCTGCAC" + _part("sgRNA_scaffold") + _filler(800, 44)
-    assert "cloned here yet" not in json.dumps(_annotate(page, seq)["insights"]["findings"])
+    assert "cloning site (" not in json.dumps(_annotate(page, seq)["molecule"]["features"])
 
 
 @engine
@@ -736,9 +692,9 @@ def test_named_proteins_fit_the_parts_they_are_written_against():
 
 
 @engine
-def test_yeast_markers_are_named_with_what_the_medium_lacks(page):
+def test_yeast_markers_are_named(page):
     p = _annotate(page, _part("pUC_ori") + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 97) + _part("PURA3") + _coded(_changed("URA3")) + _filler(200, 98))["insights"]["profile"]
-    assert p["markers"] == ["AmpR", "URA3"] and p["selects"]["URA3"] == ["yeast, without uracil"]
+    assert p["markers"] == ["AmpR", "URA3"]
 
 
 @engine
@@ -757,14 +713,6 @@ def test_a_gene_behind_a_2a_peptide_is_read_from_there(page):
     seq = _part("CMV") + _filler(20, 104) + _coded(_changed("EGFP"))[:-3] + _coded(_changed("T2A"))[:-3] + _coded(gene) + _filler(300, 105)
     g = _annotate(page, seq)["insights"]["unexplained"][0]
     assert gene in g["protein"] and g["into"]
-
-
-@engine
-def test_a_t7_expression_vector_says_which_strain_it_needs(page):
-    seq = _part("pUC_ori") + _filler(200, 106) + _part("T7lac") + _filler(400, 107) + _part("T7_terminator") + _filler(200, 108)
-    i = _annotate(page, seq)["insights"]
-    f = next(f for f in i["findings"] if f["kind"] == "need")
-    assert "BL21(DE3)" in f["text"] and f["minor"]
 
 
 @engine
@@ -807,13 +755,6 @@ def test_a_protein_in_front_of_a_gene_with_its_own_start_is_told(page, turned):
 def test_a_fusion_keeps_the_full_names_of_its_parts(page):
     r = _annotate(page, _filler(300, 143) + _coded(_changed("ChR2_H134R"))[:-3] + _coded(_changed("YFP")) + _filler(300, 144))
     assert any(f["label"].startswith("ChR2(H134R)-") for f in r["molecule"]["features"])
-
-
-@engine
-def test_the_weak_kanamycin_gene_is_told(page):
-    r = _annotate(page, _filler(300, 145) + _part("Pneo") + _coded(_changed("kanR_Tn5", "E182D")) + _filler(300, 146))
-    f = next(f for f in r["insights"]["findings"] if f["slug"] == "kanR_Tn5_E182D")
-    assert "less resistant" in f["text"] and not f["minor"] and f["url"].endswith("/2159150/")
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a fusion must not start inside a promoter", strict=False)
@@ -982,14 +923,6 @@ def test_a_short_hairpin_is_read_behind_its_promoter(page, flip):
 
 
 @engine
-def test_ccdb_that_is_not_read_asks_for_no_strain(page):
-    need = lambda s: any("ccdB" in f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "need")
-    ccdb = _coded(_changed("ccdB"))
-    assert need(_filler(300, 285) + ccdb + _filler(300, 286))
-    assert not need(_filler(300, 285) + "ATGGCTTAA" + "GGTGGT" + "GCT" + ccdb[3:] + _filler(300, 286))
-
-
-@engine
 def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
     q = _changed("lacI").rstrip("*")
     r = _annotate(page, _filler(300, 291) + "ATG" + _coded(q[1:-8] + "FPDWKAWS") + _filler(300, 292))
@@ -1098,13 +1031,6 @@ def test_a_start_codon_read_backwards_is_no_kozak_sequence(page):
 
 
 @engine
-def test_an_insertion_sequence_is_told(page):
-    seq = json.loads(next((ROOT / "parts").glob("*/IS10R.json")).read_text())["sequence"].upper()
-    told = [f for f in _annotate(page, _filler(300, 451) + seq + _filler(300, 452))["insights"]["findings"] if f["slug"] == "IS10R"]
-    assert [(f["minor"], f["tone"]) for f in told] == [(False, "found")] and "IS10" in told[0]["title"]
-
-
-@engine
 def test_the_chromophore_decides_between_gfp_and_cfp(page):
     labels = [f["label"] for f in _annotate(page, _filler(300, 461) + _coded(_changed("CFP", "W67Y", "Q81R", "F100S", "I147N", "L232H")) + _filler(300, 462))["molecule"]["features"]]
     assert not any(x.startswith("CFP") for x in labels) and any("GFP" in x for x in labels), labels
@@ -1172,17 +1098,6 @@ def test_a_whole_sv40_origin_inside_the_promoter_has_a_plain_name(page):
 
 
 @engine
-def test_a_protein_that_ends_in_kdel_stays_in_the_er(page):
-    told = lambda p: [f for f in _annotate(page, _filler(300, 781) + _coded(p) + _filler(300, 782))["insights"]["findings"] if "KDEL" in f["title"]]
-    gfp = _changed("EGFP")
-    f, = told(gfp + "GSGSKDEL")
-    assert f["end"] - f["start"] == 11 and f["url"].endswith("3545499/")
-    assert not told(gfp + "GSGSKDELAS") and not told(gfp)
-    f, = told("MV" + gfp[8:] + "GSGSKDEL")      # a copy that lacks the first residues of the part
-    assert f["title"].startswith("This protein ends in KDEL")
-
-
-@engine
 def test_a_protein_is_named_after_its_nearest_published_relative(page):
     """GFPmut3 with five changes is Sapphire with one: the name says how it is excited."""
     def named(prot):
@@ -1200,13 +1115,11 @@ def test_a_piece_of_a_protein_is_told_in_residues(page):
 
 
 @engine
-def test_a_row_of_tet_operators_says_what_binds_it(page):
+def test_a_row_of_tet_operators_is_counted(page):
     row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
     told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet operators" in f["title"]]
     f, = told(row)
     assert f["title"] == "A row of 7 Tet operators" and "promoter" not in f["text"]
-    f, = told(row + _filler(400, 803) + _coded(_changed("tTA")))
-    assert "is here too" in f["title"]
     assert not told(_part("CMV") + _part("tetO2") + "GA" + _part("tetO2"))
 
 
@@ -1235,12 +1148,6 @@ def test_the_back_of_a_gene_is_no_fusion_partner(page):
     s = _filler(300, 841) + str(Seq(_coded(a)).reverse_complement()) + _coded(b) + _filler(300, 842)
     labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
     assert not any(x.startswith("[") for x in labels), labels
-
-
-@engine
-def test_a_staphylococcal_origin_beside_an_e_coli_one_makes_a_shuttle_vector(page):
-    p = _annotate(page, _filler(300, 851) + _part("pT181_dso") + _filler(500, 852) + _part("pUC_ori") + _filler(300, 853))["insights"]["profile"]
-    assert "E. coli" in p["replicates_in"] and "Staphylococcus aureus" in p["replicates_in"]
 
 
 @engine
@@ -1290,12 +1197,6 @@ def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
     from stretches import frame_text
     row = {"orf_aa": 200, "into": "T2A", "runs_on": True, "orf": None}
     assert "The 2A peptide separates what is read there" in frame_text(row)
-
-
-@engine
-def test_an_origin_without_its_replication_protein_gives_no_host(page):
-    p = _annotate(page, _part("pUC_ori") + _filler(200, 851) + _part("RK2_oriV") + _filler(300, 852))["insights"]
-    assert p["profile"]["replicates_in"] == ["E. coli"] and any("TrfA" in f["title"] for f in p["findings"])
 
 
 @engine
@@ -1529,15 +1430,6 @@ def test_what_is_said_of_a_reading_frame_is_where_it_starts_and_stops(page):
 
 
 @engine
-def test_the_guide_site_is_what_lies_between_the_sticky_ends(page):
-    # AtU6-26 with BbsI sites: the promoter's last bases stay on the vector
-    s = _part("AtU6-26_promoter") + "TCCCTTCGTTGTCTTCGAGAAGACCT" + _part("sgRNA_scaffold")
-    r = _annotate(page, _filler(300, 1015) + s + _filler(900, 1016))
-    f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
-    assert "these 18 bp" in f["text"] and "TTCG in front" in f["text"] and "GTTT behind" in f["text"], f["text"]
-
-
-@engine
 def test_two_arms_around_an_intron_are_a_hairpin(page):
     from Bio.Seq import Seq
     arm = _filler(300, 1101)
@@ -1546,21 +1438,6 @@ def test_two_arms_around_an_intron_are_a_hairpin(page):
     assert len(found) == 1 and found[0]["start"] == 701 and "same 300 bp" in found[0]["text"], found
     s = _filler(700, 1102) + arm + _part("pdk_intron") + arm + _filler(1800, 1103)
     assert not [f for f in _annotate(page, s)["insights"]["findings"] if "hairpin" in f["title"]]
-
-
-@engine
-def test_two_like_lox_sites_in_one_direction(page):
-    ori, lox, poly = _part("pUC_ori"), _part("loxP"), _part("bGH_polyA")
-    gene = _coded(_changed("mCherry")) + "TAA"
-    say = lambda s: [(f["title"], f["text"]) for f in _annotate(page, s)["insights"]["findings"] if "loxP" in f["text"]]
-    stop = _part("CMV") + _filler(30, 1201) + lox + _filler(200, 1202) + poly + _filler(100, 1203) + lox + _filler(20, 1204) + gene
-    (title, text), = say(stop + _filler(500, 1205) + ori + _filler(500, 1206))
-    assert title.startswith("Cre removes the ") and "A poly(A) signal goes with them" in text, (title, text)
-    (title, text), = say(_filler(300, 1207) + lox + _filler(50, 1208) + gene + _filler(50, 1209) + lox + _filler(500, 1205) + ori + _filler(500, 1206))
-    assert title == "Cre removes mCherry", title
-    # facing each other they turn the stretch round: nothing is removed
-    back = str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(lox).reverse_complement())
-    assert not [t for t, _ in say(_filler(300, 1207) + lox + gene + back + _filler(500, 1205) + ori + _filler(500, 1206)) if "removes" in t]
 
 
 @engine
@@ -1594,11 +1471,10 @@ def test_six_histidines_in_another_frame_of_a_gene_are_no_tag(page):
 
 
 @engine
-def test_the_guide_site_enzyme_that_cuts_elsewhere_and_a_poly_a(page):
+def test_a_guide_site_and_a_poly_a(page):
     s = _part("AtU6-26_promoter") + "TCCCTTCGTTGTCTTCGAGAAGACCT" + _part("sgRNA_scaffold")
     r = _annotate(page, _filler(300, 1015) + s + _filler(900, 1016) + "GAAGAC" + _filler(300, 1601) + "A" * 60 + _filler(200, 1602))
-    f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
-    assert "also cuts elsewhere" in f["text"], f["text"]
+    assert "guide cloning site (BbsI)" in {f["label"] for f in r["molecule"]["features"]}
     assert any(p["label"].startswith("poly(A) stretch (60 A)") for p in r["parts"]) or "poly(A) stretch (60 A)" in json.dumps(r["molecule"]["features"], ensure_ascii=False)
 
 
@@ -1607,24 +1483,6 @@ def test_an_insert_in_a_gene_is_no_intron(page):
     g = _coded(_part("lacZalpha_pUC18"))
     r = _annotate(page, _part("pUC_ori") + _filler(300, 1701) + g[:228] + "GTAAGT" + _filler(200, 1702) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1703) + "CAG" + g[231:] + _filler(300, 1704))
     assert not any("intron" in f["title"] for f in r["insights"]["findings"])
-
-
-@engine
-def test_a_replicon_that_only_the_file_names(page):
-    from Bio.Seq import Seq
-    from Bio.SeqFeature import SeqFeature, SimpleLocation
-    from Bio.SeqRecord import SeqRecord
-    import io
-    from Bio import SeqIO
-    s = _part("pUC_ori") + _filler(900, 1711) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1712)
-    n = len(_part("pUC_ori"))
-    rec = SeqRecord(Seq(s), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
-    rec.features = [SeqFeature(SimpleLocation(n + 100, n + 600, 1), type="rep_origin", qualifiers={"label": ["pXY9 replicon"]})]
-    out = io.StringIO()
-    SeqIO.write(rec, out, "genbank")
-    r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
-    f = next(f for f in r["insights"]["findings"] if "names a replicon" in f["title"])
-    assert "pXY9" in f["text"] and f["start"] == n + 101
 
 
 def test_the_protein_of_the_worm_gfp_has_its_name():
@@ -1702,18 +1560,6 @@ def test_a_change_beside_the_operators_does_not_touch_them(page):
     s = _part("pUC_ori") + _filler(300, 2241) + p[:2] + "TT" + p[4:] + _filler(300, 2242)
     f = next(f for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("PA1lacO"))
     assert "lacO." not in f["text"], f
-
-
-@engine
-def test_a_shuttle_vector_with_one_known_origin_says_so(page):
-    from Bio.Seq import Seq
-    from Bio.SeqRecord import SeqRecord
-    rec = SeqRecord(Seq(_part("pUC_ori") + _filler(900, 2251)), id="X", name="X", description="Shuttle vector pX, complete sequence")
-    rec.annotations |= {"molecule_type": "DNA", "topology": "circular"}
-    told = lambda r: [f for f in r["insights"]["findings"] if "shuttle" in f["title"]]
-    assert told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
-    rec.description = "Cloning vector pX"
-    assert not told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
 
 
 @engine
@@ -1845,15 +1691,6 @@ def test_a_guide_is_counted_once_and_read_behind_a_trna(page):
     assert any(f["label"] == "guide: " + guide for f in r["molecule"]["features"])
 
 
-@engine
-def test_two_empty_guide_sites_are_two(page):
-    site = "GGTCTTCGAGAAGACCT"
-    one = _part("hU6") + "CACC" + site + _part("sgRNA_scaffold") + "TTTTTT"
-    r = _annotate(page, _filler(400, 2511) + one + _filler(300, 2512) + one + _filler(400, 2513))
-    told = [f["text"] for f in r["insights"]["findings"] if f["title"].startswith("No guide")]
-    assert len(told) == 2 and all("also opens the empty site at" in t for t in told)
-
-
 def test_changes_packed_at_the_end_of_a_match_are_no_changes():
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
@@ -1883,32 +1720,11 @@ def test_the_tag_at_the_other_end_of_a_protein_is_told_by_its_place(page):
 
 
 @engine
-def test_a_replicon_the_file_calls_temperature_sensitive(page):
-    ori = _part("pAL5000_oriM")
-    here = list(ori)
-    for i in range(700, 1900, 60):
-        here[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[here[i]]
-    before, seq = _filler(400, 2531), "".join(here)
-    import io
-    from Bio import SeqIO
-    from Bio.Seq import Seq
-    from Bio.SeqFeature import SeqFeature, SimpleLocation
-    from Bio.SeqRecord import SeqRecord
-    rec = SeqRecord(Seq(before + seq + _filler(400, 2532)), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
-    rec.features = [SeqFeature(SimpleLocation(len(before), len(before) + len(seq), 1), type="gene", qualifiers={"gene": ["PAL5000ts"]})]
-    out = io.StringIO()
-    SeqIO.write(rec, out, "genbank")
-    r = _annotate(page, out.getvalue())
-    assert any(f["title"].startswith("Your file calls this replicon temperature") for f in r["insights"]["findings"])
-    assert not r["insights"]["profile"]["copies"]
-
-
-@engine
 def test_a_stop_codon_inside_a_gene_is_placed(page):
     gene = _coded(_changed("lacI"))
     r = _annotate(page, _part("pUC_ori") + _filler(400, 2541) + gene[:3 * 200] + "TAA" + gene[3 * 201:] + "TAA" + _filler(400, 2542))
     told = [f["text"] for f in r["insights"]["findings"] if "lacI" in f["title"] and "interrupted" in f["title"]]
-    assert not told or any("near residue 200 of" in t or "Worth checking" in t for t in told), told
+    assert not told or any("near residue 200 of" in t for t in told), told
 
 
 @engine
@@ -1959,25 +1775,6 @@ def test_promoter_without_its_end_says_so_beside_other_changes(page):
 
 
 @engine
-def test_cre_leaves_the_copy_outside_its_sites(page):
-    lox, pac = _part("loxP"), _coded(_part("PuroR"))
-    s = _part("pUC_ori") + _filler(200, 2587) + pac + _filler(200, 2588) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + lox + _filler(200, 2591)
-    text = " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("Cre removes"))
-    assert "outside the sites and stays" in text
-
-
-@engine
-def test_an_att_site_between_lox_sites_turns_the_cut_round(page):
-    lox, pac = _part("loxP"), _coded(_part("PuroR"))
-    s = _part("pUC_ori") + _filler(200, 2587) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + _part("L5_attP") + _filler(100, 2596) + lox + _filler(200, 2591)
-    found = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "design"]
-    assert not any(f["title"].startswith("Cre removes") for f in found), found
-    assert any("integrated through L5 attP, it cuts out the other side" in f["text"] for f in found), found
-    again = _annotate(page, s + _part("HK022_attP") + _filler(200, 2597))["insights"]["findings"]
-    assert any("integrated through L5 attP" in f["text"] for f in again), "an att site elsewhere changes nothing"
-
-
-@engine
 def test_another_beginning_is_no_list_of_point_changes(page):
     blue = _part("mTagBFP2")
     s = _filler(400, 2592) + "ATG" + _coded("GSAGSAMSEL" + blue[7:]) + _filler(400, 2593)
@@ -1992,18 +1789,6 @@ def test_a_single_change_near_the_end_is_named(page):
     s = _filler(400, 2594) + "ATG" + _coded(ch1[:96] + "R" + ch1[97:] + "EPKSCDKTHTCPPCPAPELLGG") + _filler(400, 2595)
     found = _annotate(page, s)["insights"]["findings"]
     assert not any("ends in another way" in f["title"] for f in found)
-
-
-@engine
-def test_a_resistance_gene_the_file_names_is_told(page):
-    amp = _coded(_part("blaTEM-116"))
-    cat = "ATG" + _coded(_protein(200, 2601))
-    body = _filler(400, 2602) + amp[:600] + _filler(300, 2603)
-    whole = body + cat + _filler(400, 2604)
-    s = _file(whole, ("CDS", len(body), len(body) + len(cat), 1, {"label": "CmR", "product": "chloramphenicol acetyltransferase"}))
-    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
-    assert "Your file names a resistance gene the catalog does not have" in titles
-    assert not any("only resistance gene" in t for t in titles)
 
 
 @engine
@@ -2052,25 +1837,10 @@ def test_gfp_without_its_chromophore_is_one_protein(page):
 
 
 @engine
-def test_no_cas9_guide_advice_beside_cas13_only(page):
-    site = "GGTCTTCGAGAAGACCT"
-    s = _filler(300, 2675) + _part("hU6") + "CACC" + site + _part("sgRNA_scaffold") + "TTTTTT" + _filler(200, 2676) + _coded(_part("LwaCas13a")) + _filler(300, 2677)
-    assert not any("cloned here yet" in f["title"] for f in _annotate(page, s)["insights"]["findings"])
-
-
-@engine
 def test_a_cloning_site_that_is_an_exact_piece_of_another_one(page):
     r = _annotate(page, _filler(300, 2681) + _part("MCS_pUC18_19")[6:] + _filler(300, 2682))
     labels = [f["label"] for f in r["molecule"]["features"]]
     assert any(x.startswith("MCS (pUC18/19)") for x in labels), labels
-
-
-@engine
-def test_an_origin_the_file_names_beside_a_resistance_gene(page):
-    s = _part("pUC_ori") + _filler(200, 2691) + _filler(1200, 2692) + _coded(_part("PuroR")) + _filler(200, 2693)
-    a = len(_part("pUC_ori")) + 200
-    r = _annotate(page, _file(s, ("rep_origin", a + 1, a + 1195, 1, {"label": "Mm_oriC"})))
-    assert any("names a replicon" in f["title"] for f in r["insights"]["findings"])
 
 
 @engine
@@ -2097,13 +1867,6 @@ def test_an_end_behind_an_insertion_is_not_lacking(page):
     told = lambda s: [f["title"] for f in _annotate(page, s)["insights"]["findings"] if "Ubi-1" in f["title"]]
     assert not any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(150, 2722) + d[-80:] + _filler(300, 2723)))
     assert any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(600, 2724)))
-
-
-@engine
-def test_the_uracil_marker_of_aspergillus_is_not_said_to_be_for_yeast(page):
-    s = _part("ColE1") + _filler(300, 2731) + _part("Pbla") + _coded(_part("blaTEM-116")) + _filler(300, 2732) + _part("pyrG_A_nidulans") + _filler(300, 2733)
-    told = _annotate(page, s)["insights"]["profile"]["selects"]
-    assert ["Aspergillus, without uracil"] in told.values(), told
 
 
 @engine
@@ -2134,34 +1897,6 @@ def test_two_exons_of_yfp_have_one_name(page, turned):
     s = _filler(400, 6831) + (str(Seq(first).reverse_complement()) if turned else first) + _filler(900, 6832) + gene[159:] + _filler(400, 6833)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
     assert not any("CFP" in x or "GFP" in x for x in names) and any("YFP" in x for x in names), names
-
-
-@engine
-def test_a_yarrowia_plasmid_names_its_yeast(page):
-    """Baker's yeast does not keep this replicon, so "yeast" alone would mislead."""
-    p = _annotate(page, _filler(400, 6801) + _part("YlARS1_replicon") + _filler(400, 6802) + _coded(_part("URA3_Y_lipolytica")) + _filler(300, 6803))["insights"]["profile"]
-    assert p["replicates_in"] == ["Yarrowia lipolytica"] and ["Yarrowia, without uracil"] in p["selects"].values(), p
-
-
-def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
-    """``host_names`` is read as "replicates in": a promoter or a marker there would make the page say something false."""
-    import json
-    import re
-    names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
-    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep(?:[A-Z]|BST1)$|^AMA1$|^oriC_", k)]
-    assert not wrong, wrong
-
-
-@engine
-def test_cre_names_the_other_gene_it_turns(page):
-    rc = lambda x: str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(x).reverse_complement())
-    lox, l2, gap = _part("loxP"), _part("lox2272"), _filler(40, 7)
-    inner = rc(_coded(_changed("mCherry")) + "TAA" + _filler(300, 2743) + _coded(_changed("HygR")) + "TAA")
-    s = _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + l2 + gap + inner + gap + rc(lox) + gap + rc(l2) + _filler(3000, 10)
-    r = _annotate(page, s)
-    t = [f["title"] + f["text"] for f in r["insights"]["findings"] if f["title"].startswith("Cre turns")]
-    assert t, [(f["title"], f["text"][:200]) for f in r["insights"]["findings"]] + [f["label"] for f in r["molecule"]["features"]]
-    assert "mCherry" in t[0] and "Hyg" in t[0], t
 
 
 @engine
@@ -2205,17 +1940,6 @@ def test_a_long_reading_frame_goes_on_into_the_stretch(page):
 def test_frames_that_are_seldom_genes_are_not_told(page):
     r = _annotate(page, _part("pUC_ori") + _filler(400, 2831) + _coded(_protein(130, 2832)) + "TAA" + _filler(500, 2833))
     assert not any("open reading frame" in g["frame"] for g in r["insights"]["unexplained"])
-
-
-@engine
-def test_a_resistance_gene_that_is_expressed_as_cargo_is_no_missing_marker(page):
-    gene = _coded(_protein(260, 2841))
-    front = _part("ColE1") + _filler(300, 2842) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(300, 2843)
-    def told(middle):
-        a = len(front + middle)
-        r = _annotate(page, _file(front + middle + gene + "TAA" + _filler(400, 2844), ("CDS", a, a + len(gene) + 3, 1, {"gene": "npmX", "product": "aminoglycoside phosphotransferase"})))
-        return [f["title"] for f in r["insights"]["findings"] if "resistance gene" in f["title"]]
-    assert told(_filler(200, 2845)) and not told(_filler(200, 2845) + _part("PT7") + _filler(60, 2846))
 
 
 @engine
@@ -2427,13 +2151,6 @@ def test_an_origin_in_two_pieces_keeps_its_ranges(page):
 
 
 @engine
-def test_the_t7_polymerase_note_points_at_the_promoter(page):
-    r = _annotate(page, _part("pUC_ori") + _part("T7lac") + _filler(300, 3971) + _part("T7_terminator") + _filler(300, 3972) + _coded(_part("aadA")))
-    told = [f for f in r["insights"]["findings"] if "T7 RNA polymerase" in f["title"]]
-    assert told and all(f["slug"] == "T7lac" for f in told), told
-
-
-@engine
 def test_a_part_named_after_a_mutation_does_not_name_a_copy_without_it(page):
     q = _part("TEV_protease_S219V").rstrip("*")
     i = q.index("GHKVFM") + 3
@@ -2547,7 +2264,7 @@ def test_a_gfp_with_a_dark_chromophore_is_no_half_of_a_split_one(page):
     at = q.index("VTTL") + 4
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5041) + _coded(q[:at] + "GGG" + q[at + 3:172] + _protein(40, 5042)) + _filler(300, 5043))
     texts = [f["title"] + f["text"] for f in r["insights"]["findings"]]
-    assert not any("BiFC" in t for t in texts) and any("not expected to glow" in t for t in texts), texts
+    assert not any("BiFC" in t for t in texts) and any("another chromophore" in t for t in texts), texts
 
 
 @engine
@@ -2705,11 +2422,11 @@ def test_a_long_histidine_tag_keeps_its_length_in_the_fusion_name(page):
 
 @engine
 @pytest.mark.parametrize("flip", [False, True])
-def test_a_hairpin_in_the_mir30_backbone_names_its_target(page, flip):
+def test_a_hairpin_in_the_mir30_backbone_is_told_with_its_arm(page, flip):
     from Bio.Seq import Seq
     arm = "CTGGTAGCTGTCAAGATCTTA"
     made = lambda other: _filler(300, 6151) + "TGCTGTTGACAGTGAGCGA" + arm + "TAGTGAAGCCACAGATGTA" + other + "GTGCCTACTGCC" + _filler(300, 6152)
-    told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "short hairpin RNA" in f["title"]]
+    told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "miR-30a" in f["title"]]
     assert len(got := told(made(str(Seq(arm).reverse_complement())))) == 1 and arm in got[0]
     assert not told(made(_filler(21, 6153)))
 
@@ -2802,16 +2519,6 @@ def test_the_last_guide_of_a_cas13_array_counts(page, flip):
     s = _filler(300, 6301) + _part("hU6") + "".join(dr + g for g in guides[1:]) + "TTTTTTT" + _filler(300, 6302)
     labels = [f["label"] for f in _annotate(page, _turned(s, flip))["molecule"]["features"]]
     assert {f"spacer: {g}" for g in guides[1:]} <= set(labels), labels
-
-
-@engine
-def test_a_leftover_t7_promoter_makes_no_t7_vector(page):
-    lead = _part("PT7") + "GGGAGACCACAACGG" + _part("T7_g10_leader_NcoI")
-    gene = "ATG" + _coded(_part("mCherry")[1:])
-    real = _annotate(page, lead + gene + _part("T7_terminator") + _filler(400, 6311) + _part("pUC_ori"))
-    left = _annotate(page, lead + _filler(200, 6312) + _part("CMV_enhancer") + _part("CMV_pcDNA3_form") + gene + _part("T7_terminator") + _filler(400, 6313) + _part("pUC_ori"))
-    t7 = lambda r: any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
-    assert t7(real) and not t7(left)
 
 
 @engine
@@ -2946,13 +2653,6 @@ def test_second_untouched_set(page):
 
 
 @engine
-def test_two_tatalox_sites_are_a_cre_pair(page):
-    site = _part("TATAlox")
-    r = _annotate(page, _filler(300, 6401) + site + _filler(270, 6402) + site + _filler(300, 6403) + _part("ColE1") + _filler(200, 6404))
-    assert any(f["title"].startswith("Cre removes the 270 bp") for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
-
-
-@engine
 def test_third_untouched_set(page):
     find = lambda s: _annotate(page, s)["insights"]["findings"]
     # bases lost inside a gene
@@ -2998,7 +2698,7 @@ def test_the_two_parts_of_a_sensor_are_no_split_protein(page):
                  M="ATG", F="TTT", P="CCA", S="TCA", T="ACA", W="TGG", Y="TAT", V="GTA")
     first = "".join(codon[x] for i, x in enumerate(q[:150]) if i % 23 != 22)          # as sensors have it: other codons, a few changes
     r = _annotate(page, _filler(3000, 9109) + "ATG" + gene[3 * 171:].removesuffix("TAA") + "GGTGGCACCGGCGGCAGC" + first + "TAA" + _filler(3000, 9110))
-    assert not [f for f in r["insights"]["findings"] if "does not glow" in f["text"]]
+    assert not [f for f in r["insights"]["findings"] if "BiFC" in f["text"]]
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
@@ -3020,16 +2720,13 @@ def test_undetermined_residues_are_no_differences(page):
 
 
 @engine
-def test_a_broken_ebna1_does_not_replicate_and_unclear_letters_are_told(page):
+def test_unclear_letters_are_told(page):
     gene, orip = _coded(_part("EBNA1").rstrip("*")), _part("oriP")
     r = lambda g: _annotate(page, _filler(1500, 9130) + orip + _filler(300, 9131) + g + _filler(1500, 9132))["insights"]["findings"]
-    here = lambda fs: any("outside the chromosomes" in f["title"] for f in fs)
-    assert here(r(gene))
     stop = gene[:798] + "TGA" + gene[801:]
     cut = r(stop)
-    assert not here(cut) and not any("unclear" in f["text"] for f in cut)
+    assert not any("unclear" in f["text"] for f in cut)
     unread = r(stop[:900] + "N" + stop[901:930] + "N" + stop[931:])
-    assert not here(unread)
     assert any("2 unclear letters" in f["text"] and not f["minor"] for f in unread if f["slug"] == "EBNA1"), unread
 
 
@@ -3191,16 +2888,6 @@ def test_a_domain_without_a_start_codon_has_none(page):
 
 
 @engine
-def test_the_cloning_sites_of_the_filler_do_not_cut_elsewhere(page):
-    scaffold = _part("sgRNA_scaffold")
-    s = _part("hU6") + "CACCGGAGACG" + _filler(1200, 6601).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG") + "CGTCTCTGTTT" + scaffold[4:] + _filler(900, 6603).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG")
-    k = len(_part("hU6")) + 600                                 # the filler lies across the first base of the file
-    for seq in (s, s[k:] + s[:k]):
-        told = [f["text"] for f in _annotate(page, seq)["insights"]["findings"] if f["title"] == "No guide is cloned here yet"]
-        assert told and not any("elsewhere" in t for t in told), told
-
-
-@engine
 def test_tet_operators_a_little_apart_are_one_row(page):
     op = _part("tetO2")
     s = _filler(300, 6611) + (op + "A" * 3 + _filler(14, 6612)) * 2 + _filler(55, 6613) + (op + "C" + _filler(27, 6614)) * 4 + _filler(300, 6615)
@@ -3216,24 +2903,6 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
     told, _ = _say(page, _turned(s, flip))
     assert not any("except for" in t for t in told), told
     assert any("2 bases missing" in t for t in told), told
-
-
-@engine
-def test_where_a_resistance_gene_is_used_is_told_from_the_gene_alone(page):
-    gene = _coded(_part("kanR_Tn5"))
-    told = {json.dumps(_annotate(page, _filler(300, 6701) + p + _filler(20, 6702) + gene + _filler(300, 6703))["insights"]["profile"]["selects"])
-            for p in ("", _part("Pbla"), _part("PSV40"), _part("PT7"), _part("PEM7"))}
-    assert len(told) == 1 and "bacteria" in told.copy().pop() and "mammalian cells" in told.pop()
-
-
-@engine
-@pytest.mark.parametrize("promoter", ["", "CMV", "PT7"])
-def test_what_a_recombinase_does_is_told_without_the_promoter(page, promoter):
-    p, gene, a, b = _part(promoter) if promoter else "", _coded(_part("mCherry")), _part("loxP"), _part("lox2272")
-    rc = lambda t: t[::-1].translate(str.maketrans("ACGT", "TGCA"))
-    s = _filler(1500, 6711) + p + _filler(60, 6712) + a + _filler(50, 6713) + b + _filler(40, 6714) + gene + _filler(40, 6715) + rc(a) + _filler(50, 6716) + rc(b) + _filler(300, 6717)
-    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "design"]
-    assert titles == ["Cre turns mCherry round"], titles
 
 
 def _orfs(page, seq, name=""):
@@ -3356,13 +3025,13 @@ def test_a_stretch_left_out_or_put_in_is_no_residue_change(page):
 
 
 @engine
-def test_a_relative_of_clover_without_its_chromophore_does_not_glow(page):
+def test_a_relative_of_clover_without_its_chromophore_is_told(page):
     gfp = _part("Clover")
     i = gfp.index("VTTFGYG") + 4
     dark = _coded(gfp[:i] + "GGG" + gfp[i + 3:173])
     s = _filler(400, 2701) + dark + _coded(_protein(60, 2702)) + _filler(500, 2703)
     r = _annotate(page, s)
-    assert any("not expected to glow" in f["text"] for f in r["insights"]["findings"]), [(f["title"], f["text"]) for f in r["insights"]["findings"]]
+    assert any("another chromophore" in f["title"] for f in r["insights"]["findings"]), [(f["title"], f["text"]) for f in r["insights"]["findings"]]
 
 
 @engine
@@ -3472,3 +3141,16 @@ def test_a_gene_the_file_writes_only_as_gene_is_compared_like_the_others(page):
     # one that lies over known parts as well does not hide what is unexplained
     wide = _annotate(page, _file(s, ("misc_feature", 100, len(s) - 100, 1, {"label": ["backbone"]})))
     assert wide["insights"]["map_check"]["only_yours"] and wide["beside"]
+
+
+def test_the_page_infers_no_function(page):
+    """It lists features and measures them. What a recombinase would do, which strain or host a plasmid needs and
+    what selects for it are not said, though every part for it is here."""
+    lox = _part("loxP")
+    s = (_filler(300, 9501) + lox + _coded(_part("mCherry")) + lox + _filler(200, 9502) + _part("R6Kgamma_ori") + _filler(200, 9503) + _part("pSa_ori")
+         + _filler(200, 9504) + _coded(_part("ccdB")) + _filler(200, 9505) + _part("PT7") + _filler(300, 9506) + _part("T7_terminator") + _coded(_part("kanR_Tn5"))
+         + _filler(200, 9507) + _part("hU6") + "GGGTCTTCGAGAAGACCT" + _part("sgRNA_scaffold") + _filler(300, 9508))
+    r = _annotate(page, s)["insights"]
+    assert set(r["profile"]) == {"origins", "copies", "markers"}
+    said = " ".join(f"{f['title']} {f['text']}" for f in r["findings"])
+    assert not re.search(r"Cre |removes|strain|pSoup|pir\+|Replicates|[Ww]orth checking|[Gg]row|is cloned", said), said

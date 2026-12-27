@@ -1,4 +1,4 @@
-"""Where a plasmid replicates, what selects for it, and the stories told beside the map."""
+"""The origins and marker genes found on a plasmid, and the stories told beside the map."""
 from __future__ import annotations
 
 import re
@@ -7,11 +7,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    _NOT_A_REPLICON, _cells, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, spans, top_parts)
-
-
-_HOST = {"e_coli": "E. coli", "bacteria": "other bacteria", "s_cerevisiae": "S. cerevisiae",
-         "yeast": "yeast", "mammalian": "mammalian cells", "plants": "plants", "insect": "insect cells"}
+    _NOT_A_REPLICON, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, spans, top_parts)
 
 
 # origins that work only with their own replication protein
@@ -31,8 +27,8 @@ def replicates(f, cards: dict) -> bool:
 
 
 def profile(rec, cards: dict) -> dict:
-    """Where it replicates and what selects for it, from whole parts only."""
-    hosts, origins, markers, copies, selects = [], [], [], [], {}
+    """The origins of replication and the marker genes, from whole parts only, with the copy number measured for each origin."""
+    origins, markers, copies = [], [], []
     present = {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         if not replicates(f, cards) or (is_minor(f) and f.type == "rep_origin"):
@@ -49,8 +45,6 @@ def profile(rec, cards: dict) -> dict:
         name = _names(c, slug)
         if slug in _HELPED and not any(re.match(_HELPED[slug], x) for x in present):
             continue                    # it does nothing without its replication protein
-        if c.get("host_name") and (c.get("feature_type") != "rep_origin" or not c.get("hosts")) and c["host_name"] not in hosts:
-            hosts.append(c["host_name"])        # a replication protein that says where the plasmid lives
         related = "related" in getattr(f, "qualifiers", {})
         if related:
             name = f"an origin related to the {name}"
@@ -65,25 +59,15 @@ def profile(rec, cards: dict) -> dict:
                 if not re.match("pUC|ColE1|p15A|CloDF|RSF_ori|ColA", slug) and any(
                         re.match("rep|Rep|trfA|RSF1010_Rep|pir", slug_of(g)) and "[" in _label(g) for g in top_parts(rec)):
                     copies = [m for m in copies if m["origin"] != name]
-            for h in c.get("hosts", []):
-                if slug == "pSa_ori":
-                    continue            # only with the RepA of a helper plasmid, as ``needs`` tells
-                where = c.get("host_name") if h in ("bacteria", "yeast") and c.get("host_name") else _HOST.get(h)
-                if where and where not in hosts:
-                    hosts.append(where)
-        # where a resistance gene is used is told from the gene alone, never from what stands around it
         if c.get("marker") and c["marker"] not in markers:
             markers.append(c["marker"])
-            selects[c["marker"]] = _cells(c)
         if c.get("lacks") and name not in markers:
             markers.append(name)
-            # the notes name the cells when they are not yeast ("Aspergillus, without uracil")
-            selects[name] = [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # each was measured alone: beside an origin that makes more copies the lower number does not hold
     if any(re.match("pUC|ColE1|p15A|CloDF|RSF_ori", m["slug"]) for m in copies):
         both = any(m["slug"].startswith("RSF1010") for m in copies)
         copies = [m for m in copies if not re.match("RK2|pBBR1|RSF1010", m["slug"]) and not (both and re.match("p15A|CloDF|RSF_ori", m["slug"]))]
-    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects}
+    return {"origins": origins, "copies": copies, "markers": markers}
 
 
 def _closed(f, rec, cards: dict) -> bool:
