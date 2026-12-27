@@ -1,3 +1,5 @@
+<img src="docs/assets/logo/logo.svg" alt="" width="96">
+
 # Plasmidpedia
 
 **What is on your plasmid?** [Paste a sequence](https://plasmidpedia.github.io/annotate/)

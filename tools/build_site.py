@@ -51,6 +51,7 @@ WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
 # IPs never reach Google.
 FONTS = ROOT / "docs" / "assets" / "fonts"
+LOGO = ROOT / "docs" / "assets" / "logo"
 FILES_SRC = ROOT / "docs" / "parts" / "files"   # build_catalog.py emits the downloads here
 # The annotation page (site/annotate/): its template, script and worker, and the
 # vendored engine wheel (tools/vendor_annotate_wheel.py). Pyodide itself is put
@@ -94,6 +95,13 @@ def sign(t: str, root: str) -> str:
     return f'<svg class="sign" aria-hidden="true"><use href="{root}assets/signs.svg#{t}"/></svg>'
 
 
+@functools.lru_cache(maxsize=1)
+def logo_mark() -> str:
+    """The P of the logo in the color of the header's text (tools/make_logo.py draws it)."""
+    svg = (LOGO / "mark.svg").read_text(encoding="utf-8").strip()
+    return svg.replace(' xmlns="http://www.w3.org/2000/svg"', ' aria-hidden="true"')
+
+
 def _header(root: str, band: str = "", home: bool = False, here: str = "") -> str:
     """Name, menu and the one box; ``band`` is the part type that gives it its color."""
     def item(key, href, text):
@@ -110,7 +118,7 @@ def _header(root: str, band: str = "", home: bool = False, here: str = "") -> st
     hint = (f'<p class="hint"><span>Try <a href="{root}parts/EGFP/">EGFP</a>, <a href="{root}parts/pUC_ori/">pUC ori</a> or '
             f'<a href="{root}annotate/?example=pUC19">the plasmid pUC19</a>.</span>'
             '<span>GenBank, FASTA and SnapGene files.</span><span>Your sequence stays on your computer.</span></p>') if home else ""
-    return (f'<header class="band{" i-" + band if band else ""}"><div class="w top"><a class="home" href="{root or "./"}">{NAME}</a>'
+    return (f'<header class="band{" i-" + band if band else ""}"><div class="w top"><a class="home" href="{root or "./"}">{logo_mark()}{NAME}</a>'
             f'<nav aria-label="Site">{menu}</nav><button type="button" class="theme" data-theme-toggle aria-label="Dark theme" title="Dark theme">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
             '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button></div>'
@@ -127,6 +135,15 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}{"" if home else " | " + NAME}</title>
 <meta name="description" content="{E(desc[:180])}">
+<link rel="icon" href="{root}assets/logo/icon-32.png" sizes="32x32">
+<link rel="icon" href="{root}assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/logo/icon-180.png">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc[:180])}">
+<meta property="og:image" content="{SITE_URL}assets/logo/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 {head}<script>try{{document.documentElement.dataset.theme=localStorage.getItem("seqmake-parts-theme")||"light"}}catch(e){{}}</script>
 <link rel="stylesheet" href="{root}assets/fonts/fonts.css">
 <link rel="stylesheet" href="{root}assets/site.css">
@@ -954,6 +971,7 @@ def main() -> int:
     if WIDGET.exists():
         shutil.copyfile(WIDGET, assets / "seqmake-part-view.js")
     shutil.copytree(FONTS, assets / "fonts")
+    shutil.copytree(LOGO, assets / "logo")
 
     (out / "index.html").write_text(home_page(manifest), encoding="utf-8")
 
