@@ -6,6 +6,7 @@ so those tests run there. Without it they are skipped."""
 import gzip
 import hashlib
 import importlib.util
+import io
 import json
 import pickle
 import re
@@ -138,9 +139,14 @@ def test_bad_input_is_reported_not_raised(page, data, msg):
 def test_puc19_finds_its_parts(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
     slugs = {p["slug"] for p in r["parts"]}
-    assert {"Plac", "pUC_ori", "Pbla"} <= slugs
+    assert {"Plac_with_CAP_site", "pUC_ori", "Pbla"} <= slugs
     assert r["length"] == 2686 and r["topology"] == "circular"
-    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac" in r["genbank"]
+    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac_with_CAP_site" in r["genbank"]
+    # another program reads each address whole: a long one is not cut across two lines
+    from Bio import SeqIO
+    read = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
+    links = [x for f in read.features for x in f.qualifiers.get("db_xref", []) if "w3id.org" in x]
+    assert links and not [x for x in links if " " in x]
     mol = r["molecule"]
     assert mol["length_bp"] == 2686 and len(mol["watson"]) == 2686
     assert all("qualifiers" in f for f in mol["features"])

@@ -172,6 +172,9 @@ def parse_part(gb_path: Path) -> dict | None:
         # ("regulates") on the TF's entry. Raw names here; resolved in main().
         "regulated_by": list(q.get("regulated_by", [])),
         "regulates": [],
+        # What it only works together with (/cognate: a transposon end and its
+        # transposase, an att site and its integrase); resolved, both ways, in main().
+        "works_with": list(q.get("cognate", [])),
         "documented": documented,
         "status": "validated" if documented else "candidate",
         "children": children,
@@ -253,6 +256,21 @@ def _crosslink_parts(parts: list[dict]) -> None:
                                        "documented": p["documented"]})
         p["regulated_by"] = resolved
 
+    # Partners: declared on either side, shown on both.
+    by_slug = {p["slug"]: p for p in parts}
+    declared = {p["slug"]: p["works_with"] for p in parts}
+    partners: dict[str, dict[str, dict]] = {s: {} for s in by_slug}
+    for slug, wanted in declared.items():
+        for name in wanted:
+            t = by_slug.get(name) or by_name.get(name.lower())
+            if t is None:
+                partners[slug].setdefault(name, {"name": name, "slug": None})
+                continue
+            partners[slug][t["slug"]] = {"name": t["name"], "slug": t["slug"]}
+            partners[t["slug"]][slug] = {"name": by_slug[slug]["name"], "slug": slug}
+    for p in parts:
+        p["works_with"] = sorted(partners[p["slug"]].values(), key=lambda r: r["name"].lower())
+
 
 def _latest_release() -> dict | None:
     """{version, date} of the last entry of releases.json, or None."""
@@ -325,6 +343,8 @@ def build_agent_index(manifest: dict) -> dict:
             entry["synonyms"] = p["synonyms"]
         if p.get("regulated_by"):
             entry["regulated_by"] = p["regulated_by"]
+        if p.get("works_with"):
+            entry["works_with"] = p["works_with"]
         parts.append(entry)
     return {
         "schema_version": manifest["schema_version"],
