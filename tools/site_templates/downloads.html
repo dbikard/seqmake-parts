@@ -48,17 +48,20 @@
 plannotate batch -i my_plasmid.gb -y plasmidpedia/databases.yml -o results</pre>
 
   <h2 id="python">Python</h2>
-  <p>The annotation on this site runs on a small Python package, seqmake-annotate (Apache-2.0). It runs on your computer and needs only Biopython.</p>
-  <p class="acts"><a class="btn go" href="plasmidpedia-parts.zip" download>Download the parts (GenBank)</a></p>
-  <pre>pip install {{WHEEL}}</pre>
+  <p>The annotation on this site runs on a small Python package, <a href="https://pypi.org/project/seqmake-annotate/">seqmake-annotate</a> (Apache-2.0). It runs on your computer and needs Python 3.12 or later.</p>
+  <pre>pip install seqmake-annotate
+seqmake-annotate my_plasmid.gb -o my_plasmid.annotated.gb</pre>
+  <p>For a FASTA file, add <code>--circular</code> or <code>--linear</code>. The first run downloads the latest release of the parts and keeps it; later runs need no network. Your sequence is never sent anywhere.</p>
+  <p>In a script:</p>
   <pre>from Bio import SeqIO
-from seqmake.annotate import annotate_from_library, load_catalog
+from seqmake.annotate import annotate_from_library, get_catalog
 
-catalog = load_catalog("parts")            # the unzipped folder
+catalog = get_catalog()
 record = SeqIO.read("my_plasmid.gb", "genbank")
 annotate_from_library(record, catalog)
 SeqIO.write(record, "my_plasmid.annotated.gb", "genbank")</pre>
-  <p>The site adds more on top: histories, differences from the reference sequence, open reading frames and the names of cloned genes.</p>
+  <p>To use your own parts, give <code>load_catalog</code> a folder of GenBank files, or start from <a href="plasmidpedia-parts.zip" download>all our parts (GenBank)</a>.</p>
+  <p>The annotation page adjusts some names and adds more on top: histories, open reading frames and the names of cloned genes. Its map can differ in details from the one the package makes.</p>
 
   <h2 id="all">The whole catalog</h2>
   <ul class="plain">

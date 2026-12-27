@@ -178,9 +178,8 @@ def _inside_a_gene(f, rec, least: int = 250) -> bool:
 
 def tidy(rec, cards: dict) -> None:
     """Fit the map to a reader: one origin where two forms of it match, scraps of parts
-    behind "Show minor", and a part's plain name when the copy here is the usual one or
-    differs only in bases that no gene reads. What differs stays in the feature's note
-    and in the findings."""
+    behind "Show minor", and a part's plain name when the copy lacks only a few bases at
+    an end. A copy with changed bases or residues keeps every change in its name."""
     n = len(rec.seq)
     # the right half of Tn5 (IS50R) lacks the one base that makes the neo promoter in the left half
     for f in [f for f in top_parts(rec) if slug_of(f) == "Pneo" and "t30g" in change_tokens(str(f.qualifiers["label"][0]))[1]]:
@@ -215,20 +214,15 @@ def tidy(rec, cards: dict) -> None:
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
-        if real and re.match(r"(?:TATA)?lox|FRT|.*_att[BP]|Gateway_att", slug_of(f)):
-            continue                    # one base decides what such a site recombines with
-        count = re.match(r"(\d+) ", real[0]) if real else None
-        if not c.get("coding") and count and int(count[1]) > 0.05 * _size(f):
-            continue                    # a relative of the part, not the part: the name keeps saying so
-        if (residues or c.get("coding")) and not known_form(f, rec, c) and not (real and all((c.get("forms") or {}).get(t, {}).get("usual") for t in real)):
-            continue
+        if real or c.get("coding") and not known_form(f, rec, c):
+            continue                    # a change is never left out of the name
         others = {str(g.qualifiers["label"][0]) for g in rec.features if g is not f and g.qualifiers.get("label")}
         new, k = name, used.get(name, 1)
         while new in others:
             k += 1
             new = f"{name}_{k}"
         span = piece_range(re.sub(r"_\d+$", "", raw))
-        if not real and span and not c.get("coding") and (c.get("bp") or 0) - (span[1] - span[0] + 1) > max(20, 0.05 * (c.get("bp") or 0)) \
+        if span and not c.get("coding") and (c.get("bp") or 0) - (span[1] - span[0] + 1) > max(20, 0.05 * (c.get("bp") or 0)) \
                 and any(g is not f and slug_of(g) == slug_of(f) and is_piece_of_part(g, cards) for g in parts):
             continue                    # another piece of it stands elsewhere: the range tells them apart
         used[name] = k
@@ -236,7 +230,6 @@ def tidy(rec, cards: dict) -> None:
             if raw in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [new]
         f.qualifiers["label"] = [new]
-        f.qualifiers["note"] = [f"Differs from the catalog's sequence: {', '.join(real)}." if real else
-                                "A few bases shorter than the catalog's sequence.", *f.qualifiers.get("note", []),
+        f.qualifiers["note"] = ["A few bases shorter than the catalog's sequence.", *f.qualifiers.get("note", []),
                                 *([f"original_label: {name}"] if new != name else [])]
 
