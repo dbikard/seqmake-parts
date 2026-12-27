@@ -776,6 +776,34 @@ def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
 
 
 @engine
+def test_the_name_of_a_fusion_shows_what_differs_in_its_parts(page):
+    """TadA-8e with N46L no longer edits adenine: a fusion called "TadA-8e-nCas9 D10A" would hide it."""
+    q = list(_part("TadA-8e"))
+    q[45] = "L"
+    r = _annotate(page, _filler(300, 6401) + _coded("".join(q) + _part("EGFP")) + _filler(300, 6402))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert "TadA-8e [N46L]-EGFP" in labels, labels
+    inside = [f for f in r["molecule"]["features"] if f["label"].startswith(("TadA-8e [N46L]", "EGFP")) and f["label"] != "TadA-8e [N46L]-EGFP"]
+    assert inside and all(f["qualifiers"]["parent"] == ["TadA-8e [N46L]-EGFP"] for f in inside), inside
+
+
+@engine
+@pytest.mark.parametrize("turned", (False, True))
+def test_a_protein_in_front_of_a_gene_with_its_own_start_is_told(page, turned):
+    """A signal peptide ahead of EGFP, or a cloned protein, starts at the ATG somebody put a Kozak sequence before."""
+    from Bio.Seq import Seq
+    front = _coded("MRCALALSALLLLLSTPPLLPS")[:-3]
+    for kozak, told in (("GCCACC", True), ("GTTGTT", False)):
+        dna = _filler(400, 6411) + "TAA" + kozak + front + _coded(_part("EGFP")) + _filler(400, 6412)
+        r = _annotate(page, str(Seq(dna).reverse_complement()) if turned else dna)
+        hits = [f for f in r["insights"]["findings"] if f["kind"] == "kozak_start"]
+        assert bool(hits) == told, r["insights"]["findings"]
+        if told:
+            at = len(dna) + 1 - 410 if turned else 410
+            assert hits[0]["title"] == "22 more residues in front of EGFP" and f"at {at:,}," in hits[0]["text"] and not hits[0]["minor"], hits
+
+
+@engine
 def test_a_fusion_keeps_the_full_names_of_its_parts(page):
     r = _annotate(page, _filler(300, 143) + _coded(_changed("ChR2_H134R"))[:-3] + _coded(_changed("YFP")) + _filler(300, 144))
     assert any(f["label"].startswith("ChR2(H134R)-") for f in r["molecule"]["features"])

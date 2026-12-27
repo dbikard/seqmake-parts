@@ -393,7 +393,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     for g in big:
                         g.qualifiers["like"] = ["yes"]
         else:
-            where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
+            where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:6])] + [f"{len(big) - 6} more places"] * (len(big) > 6))
             twice = len(held) < 0.75 * sum(map(_size, big))         # mostly the same stretch each time
             title = f"{len(big)} stretches match {'the same part' if twice else 'parts'} of {name}"
             text = (f"They sit at {where} and " + (f"match much the same stretch of the part, {_pct(total)} of it." if twice else

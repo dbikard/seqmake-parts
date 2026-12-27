@@ -110,6 +110,32 @@ def full_names(rec, cards: dict) -> None:
             f.qualifiers["label"] = [new]
 
 
+def changes_in_fusions(rec) -> None:
+    """The name of a fusion shows what differs in its parts, as the parts' own names do: "TadA-8e" with N46L no longer
+    edits adenine, and "TadA-8e-nCas9" would hide it."""
+    n = len(rec.seq)
+    for f in [f for f in rec.features if "fusion" in f.qualifiers.get("source", []) and f.location.strand in (1, -1)]:
+        raw = told = str(f.qualifiers["label"][0])
+        s, e = bounds(f, n)
+        inside = [g for g in rec.features if g is not f and raw in map(str, g.qualifiers.get("parent", [])) and slug_of(g)
+                  and g.location.strand == f.location.strand]
+        at = 0
+        for g in sorted(inside, key=lambda g: ((bounds(g, n)[0] - s) if f.location.strand == 1 else (e - bounds(g, n)[1])) % n):
+            whole = re.sub(r"_\d+$", "", _label(g))
+            m = re.fullmatch(r"(.+?)(?: \([\d,]+-[\d,]+\))?((?: \[[^\]]+\])+|(?: [A-Z]\d+[A-Z],?)+)", whole)
+            base, change = (m[1], m[2].strip()) if m else (whole, "")
+            hit = re.compile(rf"(?:^|(?<=-)){re.escape(base)}(?=-|$)").search(told, at)
+            if not hit:
+                continue
+            put = f"{base} {change if change.startswith('[') else '[' + ', '.join(change.replace(',', '').split()) + ']'}" if change else base
+            told, at = told[:hit.start()] + put + told[hit.end():], hit.start() + len(put)
+        if told != raw:
+            for g in rec.features:
+                if raw in map(str, g.qualifiers.get("parent", [])):
+                    g.qualifiers["parent"] = [told]
+            f.qualifiers["label"] = [told]
+
+
 def name_stretches(rec, own: list, cards: dict) -> None:
     """The engine writes a stretch of a fusion that no part explains as its length: "EGFP-[678 aa]". It knows neither
     the names in the visitor's file nor the genes the page recognised after it: one that fills the stretch names it."""

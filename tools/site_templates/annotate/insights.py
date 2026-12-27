@@ -19,7 +19,7 @@ from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
-from naming import full_names, lead_with_the_protein, lox_inside, name_stretches, plain_children, published_names, reverse_tet, without_its_change
+from naming import changes_in_fusions, full_names, lead_with_the_protein, lox_inside, name_stretches, plain_children, published_names, reverse_tet, without_its_change
 from genes import exon_chains, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
@@ -29,6 +29,45 @@ from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_p
 
 
 MAX_FINDINGS = 5
+
+
+def kozak_starts(rec, cards: dict) -> list[dict]:
+    """A protein drawn from its own start codon, behind an ATG of the same frame in a full Kozak sequence, GCCACC:
+    six bases somebody put there. A signal peptide, a tag or a whole protein in front would go untold."""
+    out, n = [], len(rec.seq)
+    if rec.annotations.get("topology") != "circular":
+        rings = {1: "N" * n + str(rec.seq).upper(), -1: "N" * n + str(rec.seq.reverse_complement()).upper()}
+    else:
+        rings = {1: str(rec.seq).upper() * 2, -1: str(rec.seq.reverse_complement()).upper() * 2}
+    for f in rec.features:
+        if f.type != "CDS" or f.location.strand not in rings or f.qualifiers.get("parent") \
+                or not (slug_of(f) and cards.get(slug_of(f), {}).get("coding") or "fusion" in f.qualifiers.get("source", [])):
+            continue
+        s, e = bounds(f, n)
+        ring, own = rings[f.location.strand], n + (s - 1 if f.location.strand == 1 else n - e)
+        if ring[own:own + 3] != "ATG":
+            continue
+        first = 0
+        for at in range(own - 3, max(own - n, 5), -3):
+            if ring[at:at + 3] in ("TAA", "TAG", "TGA") or "N" in ring[at:at + 3]:
+                break
+            if ring[at - 6:at + 3] == "GCCACCATG":
+                first = at
+        more = (own - first) // 3 if first else 0
+        if more < 8:                    # a few residues of a cloning site
+            continue
+        lo, hi = (s - 3 * more, s - 1) if f.location.strand == 1 else (e + 1, e + 3 * more)
+        if (slug_of(f) or "").startswith("ccdB") or any("attR" in _label(g) and bounds(g, n)[0] <= hi and bounds(g, n)[1] >= lo for g in rec.features):
+            continue                    # a cloning vector: what is in front waits for the gene that replaces this one
+        name, opens = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])), first % n
+        opens = opens + 1 if f.location.strand == 1 else n - opens
+        begin = str((rec.seq[:0] + ring[first:own]).translate())
+        out.append({"kind": "kozak_start", "tone": "check", "minor": False, "slug": slug_of(f) or "", "score": 58,
+                    "start": opens if f.location.strand == 1 else e + 1, "end": s - 1 if f.location.strand == 1 else opens,
+                    "title": f"{more:,} more residues in front of {name}",
+                    "text": f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
+                            f"Translation from there makes a longer protein that begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}. Keep these bases if you copy the gene."})
+    return out
 
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
@@ -129,11 +168,16 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
                 g.qualifiers["parent"] = [new]
         f.qualifiers["label"] = [new]
     name_stretches(rec, own, cards)
+    changes_in_fusions(rec)
     check, unmatched = map_check(rec, own, cards)
+    ahead = kozak_starts(rec, cards)
+    finds += ahead
     for g in left:
         at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing
         # the second half of a protein turned round (circularly permuted) stands before the first
         turned = any("circularly permuted" in f["title"] and f["start"] - 1500 <= g["end"] <= f["end"] for f in finds)
+        if any(x["start"] <= g["start"] <= x["end"] or x["start"] <= g["end"] <= x["end"] for x in ahead):
+            continue
         if at and not turned and not g.get("marker") and not re.search(r"\bMob\b|\bRep[A-Z]?\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
                                                   if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
             finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
