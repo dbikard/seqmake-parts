@@ -17,6 +17,12 @@ Steps::
     python tools/release.py tag --push         # ... and push it (a public action: owner's approval)
     python tools/release.py record VERSION COMMIT   # list a release made before this tool existed
 
+Each entry carries ``parts_sha256``, so that a tool that downloads a release can check what it got: for
+every ``parts/validated/*.gb`` and ``parts/candidate/*.gb``, one line ``<sha256 of the file>  <tier>/<name>.gb``
+(two spaces), sorted by that path; ``parts_sha256`` is the sha256 of these lines, each ended by a line
+feed. It is over the files, not the archive, which GitHub makes on request. ``tag`` refuses a commit
+whose files give another value than the entry.
+
 Tags only: no GitHub Release is created, because a GitHub Release is what the
 Zenodo integration archives and mints a DOI for, and that is the owner's call.
 """
@@ -25,10 +31,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import io
 import json
 import re
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -80,6 +88,28 @@ def stamp(entries: list[dict], version: str) -> int:
     return n
 
 
+def parts_digest(files: dict[str, bytes]) -> str:
+    """``parts_sha256`` of {"<tier>/<name>.gb": bytes}, as the head of this file defines it."""
+    lines = "".join(f"{hashlib.sha256(files[p]).hexdigest()}  {p}\n" for p in sorted(files))
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
+def _is_part(path: str) -> bool:
+    return bool(re.fullmatch(r"parts/(?:validated|candidate)/[^/]+\.gb", path))
+
+
+def digest_here(root: Path = ROOT) -> str:
+    return parts_digest({f.relative_to(root / "parts").as_posix(): f.read_bytes()
+                         for f in root.glob("parts/*/*.gb") if _is_part(f.relative_to(root).as_posix())})
+
+
+def digest_at(commit: str, root: Path = ROOT) -> str:
+    """The same of the files committed at ``commit``."""
+    tar = subprocess.run(["git", "archive", "--format=tar", commit, "parts"], cwd=root, check=True, capture_output=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        return parts_digest({m.name.removeprefix("parts/"): t.extractfile(m).read() for m in t if m.isfile() and _is_part(m.name)})
+
+
 def fingerprint(part: dict) -> str:
     return hashlib.sha256((part.get("sequence") or "").upper().encode()).hexdigest()[:12]
 
@@ -120,7 +150,7 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     n_parts = len(parts)
     PARTS.write_text(json.dumps({p["slug"]: fingerprint(p) for p in sorted(parts, key=lambda p: p["slug"])}, indent=0) + "\n", encoding="utf-8")
     rel.append({"version": v, "date": day, "previous": rel[-1]["version"] if rel else None,
-                "n_parts": n_parts, "n_changes": n})
+                "n_parts": n_parts, "n_changes": n, "parts_sha256": digest_here()})
     save(rel)
     _cite(v, day)
     return v
@@ -153,7 +183,7 @@ def record(version: str, commit: str, date: str | None = None) -> None:
             n += 1
     changes.save(log)
     rel.append({"version": version, "date": day, "previous": None,
-                "n_parts": n_parts, "n_changes": n, "commit": sha[:10]})
+                "n_parts": n_parts, "n_changes": n, "commit": sha[:10], "parts_sha256": digest_at(sha)})
     rel.sort(key=lambda r: _vkey(r["version"]))
     counts: dict[str, int] = {}
     for e in log:
@@ -177,6 +207,9 @@ def tag(version: str | None, commit: str, push: bool) -> str:
         listed = json.loads(_git("show", f"{sha}:releases.json") or "[]")
         if r["version"] not in {x["version"] for x in listed}:
             sys.exit(f"{sha[:10]} does not list release {r['version']}; merge the release first")
+    if r.get("parts_sha256") != digest_at(sha):
+        sys.exit(f"the part files at {sha[:10]} are not those release {r['version']} was prepared with (parts_sha256 differs): "
+                 "they changed after `release.py prepare`; put the new value in releases.json and merge again")
     name = f"v{r['version']}"
     _git("tag", "-a", name, sha, "-m", f"Plasmidpedia {r['version']} ({r['n_parts']} parts)")
     if push:
