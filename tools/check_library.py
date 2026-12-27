@@ -109,6 +109,7 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "p10 3' UTR (AcMNPV)": "the baculovirus genes p10 and p74 end tail to tail; the frame is the end of p74 (UniProt P15963), on the other strand",
     "ie1 promoter (AcMNPV)": "its other strand holds most of the neighbouring viral gene Ac146",
     "ie1 promoter (AcMNPV, vector form)": "its other strand holds most of the neighbouring viral gene Ac146",
     "amyE front homology arm (Bacillus subtilis)": "homology arm: the start of the amyE gene it recombines with, not expressed",
@@ -191,6 +192,8 @@ ALLOW_PAIRS: dict[frozenset, str] = {
 
 ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
     "the same protein of two species, 98% identical; neither is made from the other")
+ALLOW_PAIRS[frozenset(("VEEV nsP1-4", "Shine-Dalgarno sequence"))] = (
+    "nine bases inside a viral gene of 7,482 match by chance; the virus has no Shine-Dalgarno site")
 ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
     "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
 for _other in ("IgG2 heavy constant region (human)", "IgG4 S228P heavy constant region (human)"):

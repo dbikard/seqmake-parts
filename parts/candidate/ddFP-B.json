@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "slug": "ddFP-B",
+  "locus": "ddFP-B",
+  "id": "ddFP-B",
+  "description": "The dark partner of the dimerization-dependent fluorescent proteins. It does not glow by itself: when it pairs with ddGFP-A or ddRFP-A, that partner becomes bright green or red. Use it to show that two proteins meet.",
+  "molecule_type": "protein",
+  "part_type": "fluorescent",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MATIKEFMRFKVRMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSEAYVRHPADIPDYKKLPFPEGFKWERVMNFEDGGLVTVTQDSSLQDGTLICKVKMRGTNFPPDGPVMQKKTMGWEASTEMLYPEDGVLKGHSYQALKLKDGGHYLVEFETIYMAKKPVQLPGDYCVDTKLDITSHNEDYTIVEQYGRSEGRHRLGMDERYK",
+  "references": [
+    {
+      "authors": "Ding Y, Li J, Enterina JR, Shen Y, Zhang I, Tewson PH, Mo GC, Zhang J, Quinn AM, Hughes TE, Maysinger D, Alford SC, Zhang Y, Campbell RE",
+      "title": "Ratiometric biosensors based on dimerization-dependent fluorescent protein exchange.",
+      "journal": "Nat Methods. 2015;12(3):195-8",
+      "pubmed_id": "25622108",
+      "comment": "doi:10.1038/nmeth.3261"
+    },
+    {
+      "authors": "Alford SC, Abdelfattah AS, Ding Y, Campbell RE",
+      "title": "A fluorogenic red fluorescent protein heterodimer.",
+      "journal": "Chem Biol. 2012;19(3):353-60",
+      "pubmed_id": "22444590",
+      "comment": "doi:10.1016/j.chembiol.2012.01.006"
+    },
+    {
+      "authors": "Alford SC, Ding Y, Simmen T, Campbell RE",
+      "title": "Dimerization-dependent green and yellow fluorescent proteins.",
+      "journal": "ACS Synth Biol. 2012;1(12):569-75",
+      "pubmed_id": "23656278",
+      "comment": "doi:10.1021/sb300050j"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 226,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ddFP-B"
+        ],
+        "synonym": [
+          "ddFP B",
+          "ddFP copy B",
+          "ddRFP-B"
+        ],
+        "note": [
+          "Copy B of the dimerization-dependent fluorescent proteins, the form most deposits carry. What stands before Met1 differs between constructs."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:AJE29626.1"
+        ],
+        "cognate": [
+          "ddRFP-A",
+          "ddGFP-A"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI AJE29626.1 (GenBank KM979350, a ratiometric sensor), residues 434..659, identical over 226 aa. Same residues in AJE29628.1 (GenBank KP030817, M13-B). GenBank KF976779 and KP030819 encode a copy B with a few other residues."
+  },
+  "functional_claims": [
+    {
+      "id": "partners",
+      "type": "mechanism",
+      "label": "Copy A holds the chromophore but is dim alone. Copy B has no chromophore and makes copy A bright when the two pair.",
+      "value": {
+        "copy_A": "dim alone",
+        "copy_B": "dark, brightens copy A"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25622108",
+        "quote": "The second monomer (copy B) does not form a chromophore and only acts to substantially increase the fluorescence of copy A upon formation of the AB heterodimer.",
+        "quote_source": "primary",
+        "section": "introduction",
+        "doi": "10.1038/nmeth.3261"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "both copies are needed",
+      "source_read": "full_text"
+    },
+    {
+      "id": "shared_b",
+      "type": "mechanism",
+      "label": "The same copy B works with the green and the red copy A.",
+      "value": {
+        "copy_B_partners": [
+          "ddGFP-A",
+          "ddRFP-A"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25622108",
+        "quote": "the B variants can interchangeably complement both GA and RA",
+        "quote_source": "primary",
+        "section": "introduction",
+        "doi": "10.1038/nmeth.3261"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "one B copy serves both colors",
+      "source_read": "full_text"
+    },
+    {
+      "id": "hela",
+      "type": "application",
+      "label": "In HeLa cells, the binding of calmodulin to M13 moved copy B from the green to the red partner, so the color changed with calcium.",
+      "value": {
+        "host": "mammalian",
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25622108",
+        "quote": "Fluorescence imaging of HeLa cells transfected with genes encoding RA-CaM, M13-B, and free GA revealed that histamine stimulated Ca2+ oscillations were associated with increases in red, and decreases in green, fluorescence",
+        "quote_source": "primary",
+        "section": "results",
+        "doi": "10.1038/nmeth.3261"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "host and use",
+      "source_read": "full_text"
+    }
+  ]
+}

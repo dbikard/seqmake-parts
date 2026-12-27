@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "slug": "MEK1_NES",
+  "locus": "MEK1_NES",
+  "id": "MEK1_NES",
+  "description": "Nuclear export signal from the human protein kinase MEK1. Fused to another protein, it has that protein exported from the nucleus, so that it stays mostly in the cytoplasm. Leptomycin B blocks the export.",
+  "molecule_type": "protein",
+  "part_type": "localization",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "ALQKKLEELELDE",
+  "references": [
+    {
+      "authors": "Fukuda M, Gotoh I, Gotoh Y, Nishida E",
+      "title": "Cytoplasmic localization of mitogen-activated protein kinase kinase directed by its NH2-terminal, leucine-rich short amino acid sequence, which acts as a nuclear export signal.",
+      "journal": "J Biol Chem. 1996;271(33):20024-8",
+      "pubmed_id": "8702720",
+      "comment": "doi:10.1074/jbc.271.33.20024"
+    },
+    {
+      "authors": "Jaaro H, Rubinfeld H, Hanoch T, Seger R",
+      "title": "Nuclear translocation of mitogen-activated protein kinase kinase (MEK1) in response to mitogenic stimulation.",
+      "journal": "Proc Natl Acad Sci U S A. 1997;94(8):3742-7",
+      "pubmed_id": "9108048",
+      "comment": "doi:10.1073/pnas.94.8.3742"
+    },
+    {
+      "authors": "Fukuda M, Asano S, Nakamura T, Adachi M, Yoshida M, Yanagida M, Nishida E",
+      "title": "CRM1 is responsible for intracellular transport mediated by the nuclear export signal.",
+      "journal": "Nature. 1997;390(6657):308-11",
+      "pubmed_id": "9384386",
+      "comment": "doi:10.1038/36894"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 13,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "MEK1 nuclear export signal"
+        ],
+        "synonym": [
+          "MEK1 NES",
+          "MAPKK NES",
+          "ALQKKLEELELDE"
+        ],
+        "note": [
+          "Residues 32-44 of MEK1. Many plasmids carry a slightly shorter piece, LQKKLEELELD or LQKKLEELELDE."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:Q02750"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q02750 (MP2K1_HUMAN, mitogen-activated protein kinase kinase 1) residues 32..44, identical over 13 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "export",
+      "type": "domain_function",
+      "label": "Residues 32-44 of MAP kinase kinase act as a nuclear export signal.",
+      "value": {
+        "residues": "32-44"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "8702720",
+        "doi": "10.1074/jbc.271.33.20024",
+        "quote": "MAPKK contains a short amino acid sequence in the N-terminal region (residues 32-44), which acts as a nuclear export signal (NES) and thus is required for cytoplasmic localization of MAPKK.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what it does",
+      "source_read": "abstract"
+    },
+    {
+      "id": "cells",
+      "type": "host_range",
+      "label": "Without the signal, active MEK stays in the nucleus of COS7 and HEK-293T cells.",
+      "value": {
+        "cells": "COS7, HEK-293T"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9108048",
+        "doi": "10.1073/pnas.94.8.3742",
+        "quote": "the deletion of the nuclear export signal sequence from constitutively active MEK caused constitutive localization of MEK in the nucleus of COS7 and HEK-293T cells",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "where it works",
+      "source_read": "abstract"
+    },
+    {
+      "id": "lmb",
+      "type": "caveat",
+      "label": "Leptomycin B stops the export of proteins by signals of this kind.",
+      "value": {
+        "inhibitor": "leptomycin B"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9384386",
+        "doi": "10.1038/36894",
+        "quote": "LMB is a potent and specific inhibitor of the NES-dependent nuclear export of proteins",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a control, and a trap",
+      "source_read": "abstract"
+    }
+  ]
+}

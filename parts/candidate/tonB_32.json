@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "slug": "tonB_32",
+  "locus": "tonB_32",
+  "id": "tonB_32",
+  "description": "Transcription terminator from between the E. coli genes tonB and yciA, cut down to its hairpin. The natural terminator works in both directions, better in the tonB direction. Its strength was measured at its natural site, not on this short form.",
+  "molecule_type": "DNA",
+  "part_type": "terminator",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AGTCAAAAGCCTCCGACCGGAGGCTTTTGACT",
+  "references": [
+    {
+      "authors": "Postle K, Good RF",
+      "title": "A bidirectional rho-independent transcription terminator between the E. coli tonB gene and an opposing gene.",
+      "journal": "Cell. 1985;41(2):577-85",
+      "pubmed_id": "2985285",
+      "comment": "doi:10.1016/s0092-8674(85)80030-1"
+    },
+    {
+      "authors": "Blattner FR, Plunkett G 3rd, Bloch CA, Perna NT, Burland V, Riley M, Collado-Vides J, Glasner JD, Rode CK, Mayhew GF, Gregor J, Davis NW, Kirkpatrick HA, Goeden MA, Rose DJ, Mau B, Shao Y",
+      "title": "The complete genome sequence of Escherichia coli K-12.",
+      "journal": "Science. 1997;277(5331):1453-62",
+      "pubmed_id": "9278503",
+      "comment": "doi:10.1126/science.277.5331.1453"
+    }
+  ],
+  "features": [
+    {
+      "type": "terminator",
+      "start": 0,
+      "end": 32,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tonB terminator (32 bp form)"
+        ],
+        "synonym": [
+          "tonB_32",
+          "tonB terminator core",
+          "tonB hairpin terminator"
+        ],
+        "note": [
+          "The hairpin of the tonB terminator: an inverted repeat of 14 bp on each side of a 4 base loop. The strand given is the tonB direction. Postle and Good (1985) measured the natural site, which lies between the two genes; no measurement on these 32 bp alone was found."
+        ],
+        "db_xref": [
+          "SO:0000141",
+          "GenBank:U00096"
+        ],
+        "sub_region_of": [
+          "tonB terminator"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 0,
+      "end": 32,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tonB hairpin"
+        ],
+        "parent": [
+          "tonB terminator (32 bp form)"
+        ],
+        "note": [
+          "Inverted repeat read from the sequence: AGTCAAAAGCCTCC pairs with GGAGGCTTTTGACT around GACC."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "U00096.3 (E. coli K-12 MG1655 genome) 1311815..1311846, identical over 32 bp. The ends are those of the inverted repeat, bases 33-64 of the 93 bp part tonB terminator; many plasmids carry this stretch without the rest."
+  },
+  "functional_claims": [
+    {
+      "id": "efficiency",
+      "type": "termination_efficiency",
+      "label": "In the E. coli chromosome, the terminator between tonB and P14 (now yciA) works in both directions. In cells it stopped about 95% of transcripts in the tonB direction and 70% in the other.",
+      "value": {
+        "tonB_direction": "95%",
+        "opposite_direction": "70%",
+        "condition": "in vivo, natural site in E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2985285",
+        "quote": "relative rates of in vivo RNA synthesis, immediately prior to and following the terminator, appear to indicate that it is more efficient in the tonB direction (95%) than in the P14 direction (70%).",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1016/s0092-8674(85)80030-1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "strength and direction decide where to place it",
+      "source_read": "abstract"
+    },
+    {
+      "id": "in_vitro",
+      "type": "termination_efficiency",
+      "label": "With purified components, the tonB-P14 terminator stopped 70% of transcripts in either direction.",
+      "value": {
+        "both_directions": "70%",
+        "condition": "in vitro"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2985285",
+        "quote": "The terminator is 70% efficient in both directions in vitro.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1016/s0092-8674(85)80030-1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "shows it needs no rho",
+      "source_read": "abstract"
+    }
+  ]
+}

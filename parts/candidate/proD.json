@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "slug": "proD",
+  "locus": "proD",
+  "id": "proD",
+  "description": "Strong promoter for E. coli that is always on. It comes with fixed sequences before and after the promoter core, so that its strength depends less on what you clone next to it. Add your own ribosome binding site behind it.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CACAGCTAACACCACGTCGTCCCTATCTGCTGCCCTAGGTCTATGAGTGGTTGCTGGATAACTTTACGGGCATGCATAAGGCTCGTATAATATATTCAGGGAGACCACAACGGTTTCCCTCTACAAATAATTTTGTTTAACTTT",
+  "references": [
+    {
+      "authors": "Davis JH, Rubin AJ, Sauer RT",
+      "title": "Design, construction and characterization of a set of insulated bacterial promoters.",
+      "journal": "Nucleic Acids Res. 2011;39(3):1131-41",
+      "pubmed_id": "20843779",
+      "comment": "doi:10.1093/nar/gkq810"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 144,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "proD promoter"
+        ],
+        "synonym": [
+          "proD",
+          "insulated promoter proD",
+          "PproD"
+        ],
+        "note": [
+          "Published without the BioBrick scars on either side. The same paper describes the weaker proA, proB and proC, which differ from it only in the -10 box (TAGGCT, TAATAT and TATGAT); vectors carry these too."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:OR829912"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 62,
+      "end": 68,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35"
+        ],
+        "parent": [
+          "proD promoter"
+        ],
+        "note": [
+          "-35 box as given by the authors."
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 85,
+      "end": 91,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10"
+        ],
+        "parent": [
+          "proD promoter"
+        ],
+        "note": [
+          "-10 box as given by the authors."
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "OR829912 (cloning vector pDSG488) complement(831..974), identical over 144 bp; the same bases as the proD sequence printed by Davis et al. 2011 (PMID 20843779). The patent records MP801549 and PD314136 have T for the A at base 104."
+  },
+  "functional_claims": [
+    {
+      "id": "mechanism-1",
+      "type": "mechanism",
+      "label": "The insulated promoters of the series span positions -105 to +55.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "20843779",
+        "quote": "These ‘insulated’ promoter cassettes extend from position −105 to +55",
+        "quote_source": "primary",
+        "section": "Introduction",
+        "doi": "10.1093/nar/gkq810"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Tells what the extra sequence is.",
+      "source_read": "full_text"
+    },
+    {
+      "id": "regulation-2",
+      "type": "regulation",
+      "label": "The series is constitutive, of graded strength, and acts predictably in different sequence contexts in bacteria.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "20843779",
+        "quote": "We have generated a series of variable-strength, constitutive, bacterial promoters that act predictably in different sequence contexts",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1093/nar/gkq810"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "The reason to use it.",
+      "source_read": "abstract"
+    },
+    {
+      "id": "strength-3",
+      "type": "strength",
+      "label": "In E. coli DH5alpha, proD is the reference (1.000) against which the others were measured; the minimal promoter J23101 gave 0.345.",
+      "value": {
+        "proD": "1.000",
+        "J23101": "0.345",
+        "unit": "relative to proD"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20843779",
+        "quote": "j23101 tttaca tattat 0.345",
+        "quote_source": "primary",
+        "section": "Table 1",
+        "doi": "10.1093/nar/gkq810"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Lets one place it among known promoters.",
+      "source_read": "full_text"
+    }
+  ]
+}
