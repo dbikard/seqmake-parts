@@ -4,12 +4,12 @@
     "version": "2026.12.26.1",
     "date": "2026-12-26"
   },
-  "n_parts": 1774,
+  "n_parts": 1779,
   "n_validated": 77,
-  "n_candidate": 1697,
+  "n_candidate": 1702,
   "n_documented": 77,
-  "n_sourced": 1773,
-  "n_functional_claims": 2816,
+  "n_sourced": 1778,
+  "n_functional_claims": 2840,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -28065,9 +28065,9 @@
           "source": {
             "pmid": "15608064",
             "doi": "10.1073/pnas.0407976101",
-            "quote": "First, lentiviral vectors are used for neuron-specific gene delivery from alpha-calcium/calmodulin-dependent protein kinase II or Synapsin I promoters",
+            "quote": "at all developmental stages, the \u03b1-CaMKII promoter-based expression was restricted to cortical pyramidal neurons",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "full text, p. 18208"
           },
           "cross_checked": true,
           "analysis_status": "verified",
@@ -28079,8 +28079,39 @@
           },
           "usefulness": "high",
           "usefulness_rationale": "cell type in which the promoter works",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract",
+          "last_checked": "2026-12-27",
+          "source_read": "full_text",
+          "supersedes": null
+        },
+        {
+          "id": "strength_1_3kb",
+          "type": "strength",
+          "label": "In rodent cortex, the 1.3 kb promoter gave about 1.7 times the EGFP expression of the ubiquitin C promoter; a longer 2.4 kb form gave less than half.",
+          "value": {
+            "relative_to": "ubiquitin C promoter (FUGW) = 100",
+            "1.3 kb": "165.7 \u00b1 13.5",
+            "2.4 kb": "41.1 \u00b1 1.0",
+            "host": "rodent cortical neurons in vivo, P21-P28"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "15608064",
+            "doi": "10.1073/pnas.0407976101",
+            "quote": "FCK(1.3)GW = 165.7 \u00b1 13.5, n = 41; FCK(2.4)GW = 41.1 \u00b1 1.0, n = 30",
+            "quote_source": "primary",
+            "section": "full text, p. 18208"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "helps to choose or use it",
+          "source_read": "full_text",
           "supersedes": null
         }
       ]
@@ -28206,7 +28237,8 @@
             "doi": "10.1073/pnas.0407976101",
             "quote": "promoter-based vectors FCK(0.4)GW and FCK(1.3)GW drove the strongest level of EGFP expression",
             "quote_source": "primary",
-            "figure": "Fig. 1"
+            "figure": "Fig. 1",
+            "section": "full text, p. 18208"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -28214,10 +28246,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
-          "usefulness": "high"
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -33617,7 +33651,68 @@
       ],
       "sourced": true,
       "sequence_source": "X00594 (F plasmid 42.84-43.6 F segment; Miki et al. 1984), protein CAA25244.1, identical over 101 aa; also the complete F plasmid (AP001918, BAA97913.1). UniProt:P62554 has the same sequence.",
-      "functional_claims": [],
+      "functional_claims": [
+        {
+          "id": "toxic",
+          "type": "mechanism",
+          "label": "CcdB kills E. coli by poisoning its DNA gyrase, which leaves double-strand breaks in the DNA, unless the antitoxin CcdA is present.",
+          "value": {
+            "target": "DNA gyrase (GyrA)",
+            "antitoxin": "CcdA"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "1324324",
+            "doi": "10.1016/0022-2836(92)90629-x",
+            "quote": "In Escherichia coli, the miniF plasmid CcdB protein is responsible for cell death when its action is not prevented by polypeptide CcdA. [...] This indicates that the CcdB protein is responsible for gyrase-mediated double-stranded DNA breakage.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "explains the counter-selection",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
+        },
+        {
+          "id": "resistant_strain",
+          "type": "host_range",
+          "label": "Strains with the gyrA462 mutation resist CcdB, so vectors with an active ccdB can be grown in them. CcdB blocks the growth of strains with normal gyrase.",
+          "value": {
+            "resistant": "gyrA462 strains",
+            "sensitive": "gyrA+ strains"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "7926841",
+            "doi": "10.1016/0378-1119(94)90235-6",
+            "quote": "When an Escherichia coli wild-type gyrA+ strain is transformed by such vectors, the ccdB gene product blocks bacterial growth. [...] the gyrA462 mutation confers total resistance to CcdB",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "strain choice",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
+        }
+      ],
       "uniprot_import": {
         "fetched": "2026-12-01",
         "accession": "UniProt:P62554",
@@ -35434,7 +35529,7 @@
         "channelrhodopsin-2 H134R"
       ],
       "collections": [],
-      "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely. Like ChR2, it needs the cofactor all-trans retinal.",
+      "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely. Like ChR2, it needs the cofactor all-trans retinal, which mammalian brain already has but worms and flies must be given.",
       "length": 309,
       "protein_length_aa": 309,
       "regulated_by": [],
@@ -35503,7 +35598,8 @@
             "pmid": "18160630",
             "doi": "10.1523/JNEUROSCI.3578-07.2007",
             "quote": "H134R mutation in ChR2 expressed under the synapsin I promoter gives rise to a 2.37 \u00b1 0.07- (p < 0.005) fold enhancement in steady state current and 1.73 \u00b1 0.10 (p < 0.005) fold enhancement in peak current",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "section": "full text, p. 14236"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -35512,11 +35608,13 @@
             "date": "2026-12-22"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
-          "usefulness_rationale": "why it is chosen over wild type"
+          "usefulness_rationale": "why it is chosen over wild type",
+          "source_read": "full_text",
+          "last_checked": "2026-12-27"
         },
         {
           "id": "slow_closing",
@@ -38112,7 +38210,7 @@
         "chloramphenicol efflux gene of Rhodococcus"
       ],
       "collections": [],
-      "description": "Chloramphenicol resistance gene of the pTip and pNit expression vectors for Rhodococcus. It belongs to a family of efflux pumps, which carry the drug out of the cell. The usual marker CmR is an enzyme instead.",
+      "description": "Chloramphenicol resistance gene of the pTip and pNit expression vectors for Rhodococcus that have a C in their name, such as pTip-QC2; those with a T carry tetracycline resistance. It belongs to a family of efflux pumps, which carry the drug out of the cell. The usual marker CmR is an enzyme instead.",
       "length": 391,
       "protein_length_aa": 391,
       "regulated_by": [],
@@ -70078,6 +70176,440 @@
       ]
     },
     {
+      "name": "Giles attP",
+      "display_name": "Giles attP",
+      "marker": null,
+      "slug": "Giles_attP",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:EU203571",
+      "so_term": "SO:0000410",
+      "so_name": "protein_binding_site",
+      "part_type": "recombination_site",
+      "hosts": [
+        "mycobacteria"
+      ],
+      "synonyms": [
+        "Giles_attP",
+        "mycobacteriophage Giles attP",
+        "Giles attachment site"
+      ],
+      "collections": [
+        "phage-att-sites"
+      ],
+      "description": "Phage half of the Giles integration system, used to insert a plasmid into the chromosome of mycobacteria. It needs the Giles integrase, made from the same plasmid or from a second one. Giles and L5 plasmids insert at different places, so one strain can carry both.",
+      "length": 320,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [
+        {
+          "name": "Giles integrase",
+          "slug": "Giles_integrase"
+        }
+      ],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Giles common core (46 bp)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000342",
+          "so_name": "site_specific_recombination_target_region",
+          "start": 173,
+          "end": 219,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Morris P, Marinelli LJ, Jacobs-Sera D, Hendrix RW, Hatfull GF",
+          "title": "Genomic characterization of mycobacteriophage Giles: evidence for phage acquisition of host DNA by illegitimate recombination.",
+          "journal": "J Bacteriol. 2008;190(6):2172-82",
+          "pmid": "18178732",
+          "doi": "10.1128/JB.01657-07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18178732/"
+        },
+        {
+          "authors": "Huff J, Czyz A, Landick R, Niederweis M",
+          "title": "Taking phage integration to the next level as a genetic tool for mycobacteria.",
+          "journal": "Gene. 2010;468(1-2):8-19",
+          "pmid": "20692326",
+          "doi": "10.1016/j.gene.2010.07.012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692326/"
+        },
+        {
+          "authors": "Kolbe K, Bell AC, Prosser GA, Assmann M, Yang HJ, Forbes HE, Gallucci S, Mayer-Barber KD, Boshoff HI, Barry Iii CE",
+          "title": "Development and Optimization of Chromosomally-Integrated Fluorescent Mycobacterium tuberculosis Reporter Constructs.",
+          "journal": "Front Microbiol. 2020;11:591866",
+          "pmid": "33362741",
+          "doi": "10.3389/fmicb.2020.591866",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33362741/"
+        }
+      ],
+      "main_citations": [
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "EU203571 (Mycobacterium phage Giles, complete genome) 24961..25280, identical over 320 bp.",
+      "functional_claims": [
+        {
+          "id": "integration",
+          "type": "application",
+          "label": "A plasmid with this attP and the Giles integrase gene integrates into the chromosome of M. smegmatis and of M. tuberculosis.",
+          "value": {
+            "hosts": [
+              "Mycobacterium smegmatis",
+              "Mycobacterium tuberculosis"
+            ],
+            "plasmid": "pML1357"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20692326",
+            "quote": "Integration of a gfp expression cassette at the L5, Giles and Ms6 attB sites in the chromosomes of Mycobacterium smegmatis and Mycobacterium tuberculosis yielded identical gfp expression levels",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/j.gene.2010.07.012"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "says where the site works",
+          "source_read": "full_text"
+        },
+        {
+          "id": "with_l5",
+          "type": "application",
+          "label": "A Giles plasmid was put into M. smegmatis and M. tuberculosis strains that already carried an insertion at the L5 site, so the two systems can be used in one cell.",
+          "value": {
+            "combined_with": [
+              "L5",
+              "Ms6"
+            ],
+            "hosts": [
+              "Mycobacterium smegmatis",
+              "Mycobacterium tuberculosis"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20692326",
+            "quote": "This plasmid along with the Giles integration vector pML1357 carrying the hyg gene were co-transformed in M. smegmatis ML261 and M. tuberculosis ML442 (both strains containing L5 attB::gfpm2+, unmarked), generating the gfpm2+ triple integration strains M. smegmatis ML453 and M. tuberculosis ML458, respectively",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1016/j.gene.2010.07.012"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "lets one strain carry several insertions",
+          "source_read": "full_text"
+        },
+        {
+          "id": "in_trans",
+          "type": "application",
+          "label": "For plasmids with the Giles attP but no integrase gene, the integrase was supplied from a separate suicide plasmid.",
+          "value": {
+            "integrase": "in trans, from a suicide plasmid"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33362741",
+            "quote": "The suicide plasmid used for incorporation of pGiles plasmids was pUC19-GI.",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.3389/fmicb.2020.591866"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "one-plasmid or two-plasmid design",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "Giles integrase",
+      "display_name": "Giles integrase",
+      "marker": null,
+      "slug": "Giles_integrase",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:A8WA17",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "recombinase",
+      "hosts": [
+        "mycobacteria"
+      ],
+      "synonyms": [
+        "Giles Int",
+        "Int-Giles",
+        "mycobacteriophage Giles integrase",
+        "Giles gp29"
+      ],
+      "collections": [],
+      "description": "Phage enzyme that inserts a plasmid carrying Giles attP into the chromosome of mycobacteria. It can be made from the same plasmid or from a second one that is not kept, so that the finished strain lacks the enzyme.",
+      "length": 397,
+      "protein_length_aa": 397,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [
+        {
+          "name": "Giles attP",
+          "slug": "Giles_attP"
+        }
+      ],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Core-binding (CB)",
+          "feature_type": "protein_domain",
+          "so_term": "SO:0000417",
+          "so_name": "polypeptide_domain",
+          "start": 67,
+          "end": 164,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Tyr recombinase",
+          "feature_type": "protein_domain",
+          "so_term": "SO:0000417",
+          "so_name": "polypeptide_domain",
+          "start": 176,
+          "end": 382,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site (R220)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 219,
+          "end": 220,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site (K258)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 257,
+          "end": 258,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site (H333)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 332,
+          "end": 333,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site (R336)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 335,
+          "end": 336,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site (H359)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 358,
+          "end": 359,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Active site: O-(3'-phospho-DNA)-tyrosine intermediate (Y369)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 368,
+          "end": 369,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Morris P, Marinelli LJ, Jacobs-Sera D, Hendrix RW, Hatfull GF",
+          "title": "Genomic characterization of mycobacteriophage Giles: evidence for phage acquisition of host DNA by illegitimate recombination.",
+          "journal": "J Bacteriol. 2008;190(6):2172-82",
+          "pmid": "18178732",
+          "doi": "10.1128/JB.01657-07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18178732/"
+        },
+        {
+          "authors": "Huff J, Czyz A, Landick R, Niederweis M",
+          "title": "Taking phage integration to the next level as a genetic tool for mycobacteria.",
+          "journal": "Gene. 2010;468(1-2):8-19",
+          "pmid": "20692326",
+          "doi": "10.1016/j.gene.2010.07.012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692326/"
+        },
+        {
+          "authors": "Kolbe K, Bell AC, Prosser GA, Assmann M, Yang HJ, Forbes HE, Gallucci S, Mayer-Barber KD, Boshoff HI, Barry Iii CE",
+          "title": "Development and Optimization of Chromosomally-Integrated Fluorescent Mycobacterium tuberculosis Reporter Constructs.",
+          "journal": "Front Microbiol. 2020;11:591866",
+          "pmid": "33362741",
+          "doi": "10.3389/fmicb.2020.591866",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33362741/"
+        }
+      ],
+      "main_citations": [
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt A8WA17 (A8WA17_9CAUD, integrase of mycobacteriophage Giles), the whole 397 aa; encoded by GenBank EU203571 (phage Giles genome) complement(25285..26478), protein ABW88424.1.",
+      "functional_claims": [
+        {
+          "id": "integration",
+          "type": "application",
+          "label": "A plasmid with the Giles int gene and attP integrates at the Giles site in the chromosome of M. smegmatis and of M. tuberculosis.",
+          "value": {
+            "hosts": [
+              "Mycobacterium smegmatis",
+              "Mycobacterium tuberculosis"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20692326",
+            "quote": "Integration of a gfp expression cassette at the L5, Giles and Ms6 attB sites in the chromosomes of Mycobacterium smegmatis and Mycobacterium tuberculosis yielded identical gfp expression levels",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/j.gene.2010.07.012"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "says where the enzyme works",
+          "source_read": "full_text"
+        },
+        {
+          "id": "efficiency",
+          "type": "application",
+          "label": "In M. smegmatis, a Giles plasmid gave nearly ten times more transformants than an L5 plasmid of the same design.",
+          "value": {
+            "comparator": "L5 plasmid pML1335",
+            "fold": "nearly 10",
+            "host": "Mycobacterium smegmatis"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20692326",
+            "quote": "These two plasmids transformed into M. smegmatis mc2155 with nearly ten-fold higher efficiency than the L5 attB-specific pML1335",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1016/j.gene.2010.07.012"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "choice between integration systems",
+          "source_read": "full_text",
+          "comment": "The two plasmids are the Giles plasmid pML1357 and the Ms6 plasmid pML1361."
+        },
+        {
+          "id": "in_trans",
+          "type": "application",
+          "label": "The enzyme can be supplied from a separate suicide plasmid, while the plasmid to insert carries only attP.",
+          "value": {
+            "integrase": "in trans, from a suicide plasmid"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33362741",
+            "quote": "The suicide plasmid used for incorporation of pGiles plasmids was pUC19-GI.",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.3389/fmicb.2020.591866"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the finished strain lacks the integrase",
+          "source_read": "full_text"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-27",
+        "accession": "UniProt:A8WA17",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 55
+      }
+    },
+    {
       "name": "glpT promoter",
       "display_name": "glpT promoter",
       "marker": null,
@@ -70130,6 +70662,205 @@
       "sourced": true,
       "sequence_source": "U00096 (E. coli K-12 MG1655) complement(2352431..2352560), identical over 130 bp, upstream of glpT.",
       "functional_claims": []
+    },
+    {
+      "name": "Glu-Glu tag",
+      "display_name": "Glu-Glu tag",
+      "marker": null,
+      "slug": "Glu-Glu_tag",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P03077",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "tag",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "EE tag",
+        "Glu-Glu epitope",
+        "EE epitope",
+        "polyoma tag",
+        "EYMPME"
+      ],
+      "collections": [
+        "epitope-tags"
+      ],
+      "description": "Epitope tag from the middle T antigen of mouse polyomavirus, recognised by anti-Glu-Glu antibodies. It has been used at either end of a protein and inside it. Some versions have extra glutamates in front, as in EEEEYMPME.",
+      "length": 6,
+      "protein_length_aa": 6,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kereszturi E, Szmola R, Kukor Z, Simon P, Weiss FU, Lerch MM, Sahin-T\u00f3th M",
+          "title": "Hereditary pancreatitis caused by mutation-induced misfolding of human cationic trypsinogen: a novel disease mechanism.",
+          "journal": "Hum Mutat. 2009;30(4):575-82",
+          "pmid": "19191323",
+          "doi": "10.1002/humu.20853",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19191323/"
+        },
+        {
+          "authors": "Arden JR, Segredo V, Wang Z, Lameh J, Sad\u00e9e W",
+          "title": "Phosphorylation and agonist-specific intracellular trafficking of an epitope-tagged mu-opioid receptor expressed in HEK 293 cells.",
+          "journal": "J Neurochem. 1995;65(4):1636-45",
+          "pmid": "7561859",
+          "doi": "10.1046/j.1471-4159.1995.65041636.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7561859/"
+        },
+        {
+          "authors": "Schreurs J, Yamamoto R, Lyons J, Munemitsu S, Conroy L, Clark R, Takeda Y, Krause JE, Innis M",
+          "title": "Functional wild-type and carboxyl-terminal-tagged rat substance P receptors expressed in baculovirus-infected insect Sf9 cells.",
+          "journal": "J Neurochem. 1995;64(4):1622-31",
+          "pmid": "7891090",
+          "doi": "10.1046/j.1471-4159.1995.64041622.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7891090/"
+        },
+        {
+          "authors": "Covitz KM, Amidon GL, Sad\u00e9e W",
+          "title": "Membrane topology of the human dipeptide transporter, hPEPT1, determined by epitope insertions.",
+          "journal": "Biochemistry. 1998;37(43):15214-21",
+          "pmid": "9790685",
+          "doi": "10.1021/bi981128k",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9790685/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P03077 (MT_POVMA, middle T antigen of murine polyomavirus) residues 314..319, identical over 6 aa.",
+      "functional_claims": [
+        {
+          "id": "origin",
+          "type": "antibody_recognition",
+          "label": "The tag is the peptide EYMPME from the polyomavirus medium T antigen. At the C-terminus of human cationic trypsinogen it was added to detect the protein with an antibody.",
+          "value": {
+            "epitope": "EYMPME",
+            "position": "C-terminus"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19191323",
+            "quote": "To facilitate specific immunodetection of cationic trypsinogen, a Glu-Glu epitope tag was incorporated at the C terminus of the PRSS1 mutants. This tag contains the EYMPME peptide sequence derived from the polyoma virus medium T antigen",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1002/humu.20853"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the antibody sees",
+          "source_read": "full_text"
+        },
+        {
+          "id": "n_terminal",
+          "type": "application",
+          "label": "In human HEK 293 cells, a mu-opioid receptor with EYMPME at its N-terminus was similar to the untagged receptor in ligand binding, and an antibody to the tag precipitated it.",
+          "value": {
+            "position": "N-terminus",
+            "host": "HEK 293 cells"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7561859",
+            "quote": "with an amino-terminal epitope tag (EYMPME) in human embryonic kidney 293 cells. The epitope-tagged receptor (EE-muR) was similar to the untagged mu R ligand binding and agonist-dependent inhibition of cyclic AMP accumulation. ... immunoprecipitated by an anti-epitope monoclonal antibody",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1046/j.1471-4159.1995.65041636.x"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shown at the front of a protein",
+          "source_read": "abstract"
+        },
+        {
+          "id": "longer_form",
+          "type": "application",
+          "label": "The longer form EEEEYMPME was placed at the C-terminus of the rat substance P receptor, made in insect cells. The tagged receptor bound its ligand slightly less tightly than the untagged one.",
+          "value": {
+            "form": "EEEEYMPME",
+            "position": "C-terminus",
+            "host": "insect Sf9 cells"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7891090",
+            "quote": "SPR-Glu = SPR-EEEEYMPME, COOH) were also expressed. The affinity of the KT3-tagged receptor for ligand was similar to that of the wild-type receptor (KD = 405 pM), and that of the Glu-tagged receptor was slightly lower (KD = 1,082 pM).",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1046/j.1471-4159.1995.64041622.x"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "the other form in use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "internal",
+          "type": "placement",
+          "label": "Inserted inside the human peptide transporter hPEPT1, the tag was detected by its antibody. At two of five positions it abolished transport.",
+          "value": {
+            "position": "internal",
+            "protein": "hPEPT1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9790685",
+            "quote": "An epitope tag, EYMPME (EE), was inserted into different locations at amino acids 39, 78, 106, 412, and 708 of hPEPT1 ... Epitope insertions at regions linking the putative TMD1 and TMD2, and TMD2 and TMD3 (EE39- and EE78-hPEPT1), abolished the dipeptide transport into the cells.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1021/bi981128k"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "an internal tag can break the protein",
+          "source_read": "abstract"
+        }
+      ]
     },
     {
       "name": "glyT tRNA",
@@ -96129,6 +96860,170 @@
       ]
     },
     {
+      "name": "krt4 promoter (zebrafish)",
+      "display_name": "krt4 promoter (zebrafish)",
+      "marker": null,
+      "slug": "krt4_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:KY379161",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "part_type": "promoter",
+      "hosts": [
+        "zebrafish"
+      ],
+      "synonyms": [
+        "krt4 promoter",
+        "krt4_promoter",
+        "keratin 4 promoter (zebrafish)"
+      ],
+      "collections": [],
+      "description": "Promoter of the zebrafish keratin gene krt4, used to express a transgene in the skin. In adults it is active in the surface layer of the skin and in the mouth, pharynx and esophagus. Older papers call the gene krt8.",
+      "length": 2234,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Eskova A, Chauvign\u00e9 F, Maischein HM, Ammelburg M, Cerd\u00e0 J, N\u00fcsslein-Volhard C, Irion U",
+          "title": "Gain-of-function mutations in Aqp3a influence zebrafish pigment pattern formation through the tissue environment.",
+          "journal": "Development. 2017;144(11):2059-2069",
+          "pmid": "28506994",
+          "doi": "10.1242/dev.143495",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28506994/"
+        },
+        {
+          "authors": "Gong Z, Ju B, Wang X, He J, Wan H, Sudha PM, Yan T",
+          "title": "Green fluorescent protein expression in germ-line transmitted transgenic zebrafish under a stratified epithelial promoter from keratin8.",
+          "journal": "Dev Dyn. 2002;223(2):204-15",
+          "pmid": "11836785",
+          "doi": "10.1002/dvdy.10051",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11836785/"
+        },
+        {
+          "authors": "Cadiz Diaz A, Schmidt NA, Yamazaki M, Hsieh CJ, Lisse TS, Rieger S",
+          "title": "Coordinated NADPH oxidase/hydrogen peroxide functions regulate cutaneous sensory axon de- and regeneration.",
+          "journal": "Proc Natl Acad Sci U S A. 2022;119(30):e2115009119",
+          "pmid": "35858442",
+          "doi": "10.1073/pnas.2115009119",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35858442/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "AF440690 (Danio rerio krt8 gene, promoter region; Gong et al. 2002) 1..2234, identical over 2,234 bp. Same bases in KY379161 (cloning vector krt4:sfGFP-DrAqp3a_WT) and KU645307 (cloning vector krt4-sfGFP-tVE1), 1200..3433 in both.",
+      "functional_claims": [
+        {
+          "id": "this_sequence",
+          "type": "application",
+          "label": "In transgenic zebrafish, a fusion of sfGFP and aquaporin 3a under this promoter fluoresced weakly in the fin rays after metamorphosis, although the promoter is known for the surface layer of the skin.",
+          "value": {
+            "host": "zebrafish",
+            "tissue": "fin ray segments",
+            "stage": "post-metamorphic and adult"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "28506994",
+            "quote": "Although the krt4 promoter is known to drive expression in the periderm and simple epithelia (Imboden et al., 1997; Gong et al., 2002), we observed weak fluorescence in fin ray segments of post-metamorphic and adult fish",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1242/dev.143495"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "expression outside the surface layer",
+          "source_read": "full_text"
+        },
+        {
+          "id": "tissue",
+          "type": "application",
+          "label": "A 2.2 kb promoter of the same gene, then called krt8, gave GFP in stable zebrafish lines in the skin surface and the lining of the mouth, pharynx and esophagus, but not in the rectum.",
+          "value": {
+            "host": "zebrafish",
+            "tissues": [
+              "skin epidermis",
+              "mouth",
+              "pharynx",
+              "esophagus"
+            ],
+            "fragment": "2.2 kb"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11836785",
+            "quote": "In adult, its expression was limited to the surface layer of stratified epithelial tissues, including skin epidermis and epithelia of mouth, pharynx, esophagus, and rectum but not in the gastral and intestinal epithelia. By using a 2.2-kb promoter from krt8, several stable green fluorescent protein (gfp) transgenic zebrafish lines were established. All of these transgenic lines displayed GFP expression in tissues mentioned above except for the rectum",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1002/dvdy.10051"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the transgene is expressed",
+          "source_read": "abstract",
+          "comment": "The promoter sequence deposited for this paper is identical to this one."
+        },
+        {
+          "id": "larva",
+          "type": "caveat",
+          "label": "In zebrafish larvae three days old, skin cells of both layers of the epidermis express krt4, not only the surface layer.",
+          "value": {
+            "stage": "3 days post-fertilization",
+            "layers": "both epidermal layers"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35858442",
+            "quote": "At 3 dpf, epidermal keratinocytes in zebrafish express krt4 in both epidermal layers",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1073/pnas.2115009119"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "not specific for one layer in larvae",
+          "source_read": "full_text",
+          "comment": "A statement about the gene, not a measurement on this fragment."
+        }
+      ]
+    },
+    {
       "name": "Kv2.1 soma-targeting motif (rat)",
       "display_name": "Kv2.1 soma-targeting motif (rat)",
       "marker": null,
@@ -97259,7 +98154,7 @@
         {
           "id": "arm_sites",
           "type": "mechanism",
-          "label": "Four arm-type integrase sites are required for integration: P1/P2 left of the core and P4/P5 right of it.",
+          "label": "Integration requires four integrase arm sites: the pair P1/P2 on one side of the core and the pair P4/P5 on the other.",
           "value": {
             "required_sites": [
               "P1",
@@ -97274,7 +98169,7 @@
             "doi": "10.1073/pnas.140014297",
             "quote": "Only four of the arm-type sites are required for integrative recombination: P1/P2 arranged as a pair to the left of the core and P4/P5 as a pair to the right of the core",
             "quote_source": "primary",
-            "section": "full text"
+            "section": "full text, p. 7760"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -97288,7 +98183,8 @@
           "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "which bases must stay intact",
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         }
       ]
     },
@@ -152437,7 +153333,7 @@
         "pNit promoter"
       ],
       "collections": [],
-      "description": "Constitutive form of the thiostrepton-inducible promoter PtipA, used in the pNit vectors for Rhodococcus. Four base changes in its -10 box make it active without thiostrepton, at about half the expression level of PtipA. Described by one lab so far.",
+      "description": "Constitutive form of the thiostrepton-inducible promoter PtipA, used in the pNit vectors for Rhodococcus. Four base changes in its -10 box make it active without thiostrepton, at about half the expression level of PtipA switched on with thiostrepton. Described by one lab so far.",
       "length": 97,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -152553,9 +153449,9 @@
           "source": {
             "pmid": "15345444",
             "doi": "10.1128/aem.70.9.5557-5568.2004",
-            "quote": "We therefore substituted TATAAT for the \u221210 sequence of the tipA promoter (CAGCGT)",
+            "quote": "the expression of the reporter protein was regulated in a TipAL-independent manner, indicating that the modified promoter is a constitutive promoter",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "full text, p. 5561"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -152564,28 +153460,30 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "tells what the changes do"
+          "usefulness_rationale": "tells what the changes do",
+          "last_checked": "2026-12-27"
         },
         {
           "id": "half_of_ptipA",
           "type": "strength",
-          "label": "Its expression level is about half that from PtipA.",
+          "label": "In R. erythropolis its expression level is about half that of PtipA switched on with thiostrepton.",
           "value": {
-            "relative_to": "PtipA",
-            "fraction": "about half"
+            "relative_to": "PtipA induced with thiostrepton",
+            "fraction": "about half",
+            "host": "Rhodococcus erythropolis JCM3201"
           },
           "ontology": {},
           "source": {
             "pmid": "15345444",
             "doi": "10.1128/aem.70.9.5557-5568.2004",
-            "quote": "The expression level from Pnit was always about half that from PtipA",
+            "quote": "The expression level from Pnit was always about half that from PtipA, even when different reporters were used (data not shown).",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "full text, p. 5561"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -152594,12 +153492,13 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "helps choose between the two"
+          "usefulness_rationale": "helps choose between the two",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -155562,7 +156461,7 @@
             "doi": "10.1128/AEM.70.9.5557-5568.2004",
             "quote": "The estimated copy numbers of pNit-QC2 and pNit-RC2 were 47 \u00b1 5/cell and 64 \u00b1 5/cell, respectively",
             "quote_source": "primary",
-            "section": "full text"
+            "section": "full text, p. 5562"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -155571,11 +156470,12 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
-          "usefulness": "high"
+          "usefulness": "high",
+          "last_checked": "2026-12-27"
         },
         {
           "id": "host_range",
@@ -155598,7 +156498,7 @@
             "doi": "10.1128/AEM.70.9.5557-5568.2004",
             "quote": "For both pNit-QC2 and pNit-RC2, no transformants of Rhodococcus rhodochrous or Rhodococcus ruber cells were observed.",
             "quote_source": "primary",
-            "section": "full text"
+            "section": "full text, p. 5561"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -155607,12 +156507,13 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "comment": "The same passage gives transformation efficiencies for R. erythropolis, R. fascians and R. opacus with both vectors."
+          "comment": "The same passage gives transformation efficiencies for R. erythropolis, R. fascians and R. opacus with both vectors.",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -155694,7 +156595,7 @@
       ],
       "sourced": true,
       "sequence_source": "GenBank AB127603 (expression vector pNit-RC2, complete sequence) 4229..6231 joined to 1..2 (a circular plasmid), identical over 2005 bp.",
-      "closest_deposit": "GenBank AB127588 (natural plasmid pRE8424) 3845..5849 differs at one base: A at base 1047 here, G there (silent in rep).",
+      "closest_deposit": "GenBank AB127588 (natural plasmid pRE8424) 3845..5849 differs at one base: A at base 1047 here, G there. The change is silent in rep and removes a BamHI site.",
       "functional_claims": [
         {
           "id": "compatibility",
@@ -155745,7 +156646,7 @@
             "doi": "10.1128/AEM.70.9.5557-5568.2004",
             "quote": "The estimated copy numbers of pNit-QC2 and pNit-RC2 were 47 \u00b1 5/cell and 64 \u00b1 5/cell, respectively",
             "quote_source": "primary",
-            "section": "full text"
+            "section": "full text, p. 5562"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -155754,11 +156655,12 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
-          "usefulness": "high"
+          "usefulness": "high",
+          "last_checked": "2026-12-27"
         },
         {
           "id": "host_range",
@@ -155781,7 +156683,7 @@
             "doi": "10.1128/AEM.70.9.5557-5568.2004",
             "quote": "For both pNit-QC2 and pNit-RC2, no transformants of Rhodococcus rhodochrous or Rhodococcus ruber cells were observed.",
             "quote_source": "primary",
-            "section": "full text"
+            "section": "full text, p. 5561"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -155790,12 +156692,13 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "comment": "The same passage gives transformation efficiencies for R. erythropolis, R. fascians and R. opacus with both vectors."
+          "comment": "The same passage gives transformation efficiencies for R. erythropolis, R. fascians and R. opacus with both vectors.",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -157510,7 +158413,7 @@
         "pSa origin of replication"
       ],
       "collections": [],
-      "description": "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It works only when the helper plasmid pSoup supplies the RepA protein, so the two plasmids must be in the same cell. A separate origin serves in E. coli.",
+      "description": "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It needs the RepA protein of pSa: pGreen-type vectors lack its gene, so the helper plasmid pSoup must be in the same Agrobacterium cell. A separate origin serves in E. coli.",
       "length": 436,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -157585,6 +158488,36 @@
           "usefulness_rationale": "copy number is what an origin is chosen by",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
+        },
+        {
+          "id": "needs_psoup",
+          "type": "host_range",
+          "label": "pGreen vectors, which lack the RepA function, replicate in Agrobacterium only if the helper plasmid pSoup is in the same cell.",
+          "value": {
+            "requires": "RepA, supplied by pSoup for pGreen vectors",
+            "host": "Agrobacterium"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "10890530",
+            "doi": "10.1023/a:1006496308160",
+            "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen. The removal of RepA and Mob functions has enabled the size of pGreen to be kept to a minimum.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "strain choice",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -160937,7 +161870,37 @@
       ],
       "sourced": true,
       "sequence_source": "V01146 (bacteriophage T7 genome; Dunn & Studier 1983) 22887..22906, the phi10 promoter (annotated start 22904), identical over 20 bp. The same 20 bp also occur at the phi6.5, phi9, phi13 and other class III promoters of the genome.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "needs_t7rnap",
+          "type": "host_range",
+          "label": "T7 RNA polymerase reads this promoter and is highly selective for it. E. coli does not make that polymerase unless it is given the gene, for example as a copy in the chromosome.",
+          "value": {
+            "requires": "T7 RNA polymerase"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "3537305",
+            "doi": "10.1016/0022-2836(86)90385-2",
+            "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli. [...] We have used two ways to deliver active T7 RNA polymerase to the cell; infection by a lambda derivative that carries gene 1, or induction of a chromosomal copy of gene 1 under control of the lacUV5 promoter.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "strain choice",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
+        }
+      ]
     },
     {
       "name": "Ptac",
@@ -161560,7 +162523,7 @@
         "thiostrepton-inducible promoter"
       ],
       "collections": [],
-      "description": "Thiostrepton-inducible promoter from Streptomyces lividans, used to express genes in Streptomyces and Rhodococcus. It needs the activator protein TipAL, whose gene the Rhodococcus expression vectors carry. Without thiostrepton there is very little transcription.",
+      "description": "Thiostrepton-inducible promoter from Streptomyces lividans, used to express genes in Streptomyces and Rhodococcus. It needs the activator protein TipAL, whose gene the pTip expression vectors for Rhodococcus carry. Without thiostrepton there is very little transcription.",
       "length": 97,
       "protein_length_aa": null,
       "regulated_by": [
@@ -161710,6 +162673,37 @@
           "source_read": "full_text",
           "usefulness": "high",
           "usefulness_rationale": "matters for toxic proteins"
+        },
+        {
+          "id": "inducer_rhodococcus",
+          "type": "inducer",
+          "label": "In R. erythropolis it was switched on with 1 \u00b5g/ml thiostrepton, for 16 hours at 30 \u00b0C.",
+          "value": {
+            "inducer": "thiostrepton",
+            "concentration": "1 \u00b5g/ml",
+            "host": "Rhodococcus erythropolis",
+            "temperature": "30 \u00b0C"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "15345444",
+            "doi": "10.1128/AEM.70.9.5557-5568.2004",
+            "quote": "before thiostrepton (final concentration, 1 \u00b5g/ml) was added, and the cells were then cultured for an additional 16 h",
+            "quote_source": "primary",
+            "section": "full text, p. 5559"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "helps to choose or use it",
+          "source_read": "full_text",
+          "supersedes": null
         }
       ]
     },
@@ -166641,6 +167635,14 @@
           "pmid": "1594615",
           "doi": "10.1073/pnas.89.11.5078",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1594615/"
+        },
+        {
+          "authors": "Metcalf WW, Jiang W, Wanner BL",
+          "title": "Use of the rep technique for allele replacement to construct new Escherichia coli hosts for maintenance of R6K gamma origin plasmids at different copy numbers.",
+          "journal": "Gene. 1994;138(1-2):1-7",
+          "pmid": "8125283",
+          "doi": "10.1016/0378-1119(94)90776-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8125283/"
         }
       ],
       "main_citations": [
@@ -166679,6 +167681,36 @@
           "usefulness_rationale": "tells a user whether the origin is complete",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        },
+        {
+          "id": "needs_pi",
+          "type": "host_range",
+          "label": "A plasmid whose only origin is this one replicates only where the pi protein, the product of the pir gene, is made, such as in pir+ or pir-116 strains of E. coli.",
+          "value": {
+            "requires": "pi protein (pir)",
+            "host": "pir+ or pir-116 strains of E. coli"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "8125283",
+            "doi": "10.1016/0378-1119(94)90776-5",
+            "quote": "Such vectors require the trans-acting II protein (the pir gene product) for replication. New hosts carry pir+ or pir-116 on the chromosome within uidA",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "strain choice",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -172057,6 +173089,35 @@
           "usefulness_rationale": "copy number is what an origin is chosen by",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
+        },
+        {
+          "id": "needs_trfa",
+          "type": "mechanism",
+          "label": "Replication from this origin needs the RK2 protein TrfA, which binds its five iterons. In E. coli it also needs the DnaA protein of the cell.",
+          "value": {
+            "requires": "TrfA; in E. coli also DnaA"
+          },
+          "confidence": "high",
+          "source": {
+            "pmid": "9242693",
+            "doi": "10.1074/jbc.272.32.20173",
+            "quote": "The Escherichia coli protein DnaA and the plasmid RK2-encoded TrfA protein are required for initiation of replication of the broad host range plasmid RK2. The TrfA protein has been shown to bind to five 17-base pair repeat sequences, referred to as iterons, at the minimal replication origin (oriV).",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "cross_checked": true,
+          "analysis_status": "verified",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-27"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "partner protein",
+          "source_read": "abstract",
+          "supersedes": null,
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -177281,7 +178342,7 @@
             "pmid": "21071849",
             "quote": "The GUS activity was detected in the seed (data not shown), and its protein expression was confirmed by Western blot analysis (Fig. 2c), but the molecular weight of the detected GUS was different from that of the 75-kDa protein.",
             "quote_source": "primary",
-            "section": "results",
+            "section": "full text, p. 2350",
             "doi": "10.1271/bbb.100465",
             "figure": "Fig 2c"
           },
@@ -177292,12 +178353,13 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "shows that this exact sequence works in transgenic rice"
+          "usefulness_rationale": "shows that this exact sequence works in transgenic rice",
+          "last_checked": "2026-12-27"
         },
         {
           "id": "strength",
@@ -185254,6 +186316,175 @@
       "sourced": true,
       "sequence_source": "GenBank NC_001137.3 (Saccharomyces cerevisiae S288C chromosome V), bases 431221..431489 on the minus strand (reverse complement), 269 bp: the region immediately upstream of SNR52.",
       "functional_claims": []
+    },
+    {
+      "name": "SOD2 MTS",
+      "display_name": "SOD2 MTS",
+      "marker": null,
+      "slug": "SOD2_MTS",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P04179",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "SOD2 mitochondrial targeting sequence",
+        "SOD2 mitochondrial targeting signal",
+        "SOD2 presequence",
+        "MnSOD mitochondrial targeting sequence",
+        "SOD2 MLS"
+      ],
+      "collections": [],
+      "description": "Signal that sends a protein into mitochondria, from human superoxide dismutase 2. Place it at the very front of the protein. It is used on mitochondrial base editors and has carried EGFP into mitochondria.",
+      "length": 30,
+      "protein_length_aa": 30,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Yang Y, Wu H, Kang X, Liang Y, Lan T, Li T, Tan T, Peng J, Zhang Q, An G, Liu Y, Yu Q, Ma Z, Lian Y, Soh BS, Chen Q, Liu P, Chen Y, Sun X, Li R, Zhen X, Liu P, Yu Y, Li X, Fan Y",
+          "title": "Targeted elimination of mutant mitochondrial DNA in MELAS-iPSCs by mitoTALENs.",
+          "journal": "Protein Cell. 2018;9(3):283-297",
+          "pmid": "29318513",
+          "doi": "10.1007/s13238-017-0499-y",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29318513/"
+        },
+        {
+          "authors": "Silva-Pinheiro P, Nash PA, Van Haute L, Mutti CD, Turner K, Minczuk M",
+          "title": "In vivo mitochondrial base editing via adeno-associated viral delivery to mouse post-mitotic tissue.",
+          "journal": "Nat Commun. 2022;13(1):750",
+          "pmid": "35136065",
+          "doi": "10.1038/s41467-022-28358-w",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35136065/"
+        },
+        {
+          "authors": "Yin L, Lim CJ, Shi K, Yoon JH, Ko BK, Ryou S, Kim JS, Aihara H",
+          "title": "Structural basis for double-stranded DNA cytosine deamination by BaDTF3 and its application in mitochondrial genome editing.",
+          "journal": "Nat Commun. 2026;17(1)",
+          "pmid": "42082514",
+          "doi": "10.1038/s41467-026-72730-z",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42082514/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P04179 (SODM_HUMAN, superoxide dismutase [Mn], mitochondrial), residues 1..30, identical over 30 aa.",
+      "functional_claims": [
+        {
+          "id": "localization",
+          "type": "application",
+          "label": "Fused in front of EGFP, the SOD2 signal took it to mitochondria in human HEK293 cells and human induced pluripotent stem cells. The COX8A signal did so best.",
+          "value": {
+            "cargo": "EGFP and TALEN-EGFP",
+            "cells": [
+              "HEK293",
+              "human iPS cells"
+            ],
+            "best_of_five": "COX8A"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29318513",
+            "quote": "Among the five selected MTS, three were derived from ATP5B, COX8A and SOD2 and showed higher specificity towards targeting the mitochondria in both HEK293 and in hiPS cells (Fig. 2A). COX8A-MTS was selected for construction of the mitochondrial-targeted TALENs, as it showed the highest capacity for mitochondrial localization",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1007/s13238-017-0499-y"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows that it works, and against which others",
+          "source_read": "full_text"
+        },
+        {
+          "id": "base_editor",
+          "type": "application",
+          "label": "Mitochondrial base editors (DdCBE) used in mouse cells and in mouse heart were built behind the SOD2 signal.",
+          "value": {
+            "cargo": "DdCBE",
+            "host": "mouse"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35136065",
+            "quote": "all DdCBEs ORFs were synthesized as gene blocks (GeneArt, Thermo Fisher) and cloned into pVax vectors downstream of a mitochondrial localization signal (MLS) derived from SOD2",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1038/s41467-022-28358-w"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the use it is best known for",
+          "source_read": "full_text"
+        },
+        {
+          "id": "two_halves",
+          "type": "placement",
+          "label": "In a base editor made of two halves, one half carries the SOD2 signal and the other the COX8A signal.",
+          "value": {
+            "other_half": "COX8A signal"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42082514",
+            "quote": "CMV promoter-SOD2(MTS)-3X HA tag-TALE NTD (N-terminal domain)-TALE repeat modules (Stuffer)-TALE CTD (C-terminal domain)-DddB N-terminal half-UGI (Uracil glycosylase inhibitor), and the other plasmid containing CMV promoter-COX8A(MTS)-3X FLAG tag-TALE NTD-TALE repeat modules (Stuffer)-TALE CTD-DddB C-terminal half-UGI",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1038/s41467-026-72730-z"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "tells the two plasmids apart",
+          "source_read": "full_text"
+        }
+      ],
+      "uniprot_import": {
+        "accession": "UniProt:P04179",
+        "fetched": "2026-12-27",
+        "uniprot_entry_version": 269,
+        "status": "length_variant",
+        "identity": 1.0,
+        "part_len": 30,
+        "uniprot_len": 222
+      }
     },
     {
       "name": "sopA",
@@ -204190,15 +205421,17 @@
         {
           "id": "drives_tipAL",
           "type": "regulation",
-          "label": "Transcribes the tipAL gene constitutively in the Rhodococcus expression vectors.",
-          "value": {},
+          "label": "Transcribes the tipAL gene constitutively in the pTip expression vectors for Rhodococcus.",
+          "value": {
+            "vectors": "pTip"
+          },
           "ontology": {},
           "source": {
             "pmid": "15345444",
             "doi": "10.1128/aem.70.9.5557-5568.2004",
             "quote": "thcA promoter that transcribes the tipAL gene constitutively",
             "quote_source": "primary",
-            "section": "Fig 5 legend"
+            "section": "full text, p. 5565"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -204207,12 +205440,13 @@
             "date": "2026-12-23"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "the use it has in the vectors"
+          "usefulness_rationale": "the use it has in the vectors",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -204280,7 +205514,7 @@
             "doi": "10.1128/aem.70.9.5557-5568.2004",
             "quote": "thcA transcriptional terminator",
             "quote_source": "primary",
-            "section": "Fig 5 legend"
+            "section": "full text, p. 5565"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -204289,12 +205523,13 @@
             "date": "2026-12-23"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "medium",
-          "usefulness_rationale": "says what it is for; its efficiency was not measured"
+          "usefulness_rationale": "says what it is for; its efficiency was not measured",
+          "last_checked": "2026-12-27"
         }
       ]
     },
@@ -226843,7 +228078,7 @@
           "url": "http://sequenceontology.org/browser/current_release/term/SO:0000417"
         }
       ],
-      "n_parts": 21,
+      "n_parts": 22,
       "n_validated": 11,
       "members": [
         "1D4_tag",
@@ -226854,6 +228089,7 @@
         "E-tag",
         "FLAG",
         "GCN4_v4_peptide",
+        "Glu-Glu_tag",
         "HA",
         "HSV_tag",
         "Myc",
@@ -227062,7 +228298,7 @@
           "url": "http://www.sequenceontology.org/browser/current_release/term/SO:0001797"
         }
       ],
-      "n_parts": 20,
+      "n_parts": 21,
       "n_validated": 0,
       "members": [
         "186_attB",
@@ -227070,6 +228306,7 @@
         "Bxb1_attB",
         "Bxb1_attP",
         "Bxb1_attP_53bp",
+        "Giles_attP",
         "HK022_attB",
         "HK022_attP",
         "L5_attP",
@@ -227169,7 +228406,7 @@
       "id": "promoter",
       "label": "Promoters",
       "definition": "Starts transcription of what follows it.",
-      "n_parts": 333
+      "n_parts": 334
     },
     {
       "id": "enhancer_insulator",
@@ -227217,7 +228454,7 @@
       "id": "recombination_site",
       "label": "Recombination sites",
       "definition": "Site recognised by a recombinase or integrase, or an arm for homologous recombination.",
-      "n_parts": 94
+      "n_parts": 95
     },
     {
       "id": "transposon",
@@ -227277,7 +228514,7 @@
       "id": "recombinase",
       "label": "Recombinases and transposases",
       "definition": "Moves, inserts or recombines DNA, including the phage proteins of recombineering.",
-      "n_parts": 55
+      "n_parts": 56
     },
     {
       "id": "replication",
@@ -227295,13 +228532,13 @@
       "id": "tag",
       "label": "Tags",
       "definition": "Is fused to a protein to detect, purify, label or solubilise it.",
-      "n_parts": 77
+      "n_parts": 78
     },
     {
       "id": "localization",
       "label": "Localization signals",
       "definition": "Sends a protein to a place in or outside the cell: nuclear localization signals, signal peptides, membrane anchors.",
-      "n_parts": 61
+      "n_parts": 62
     },
     {
       "id": "linker_cleavage",
@@ -227405,7 +228642,7 @@
       "id": "mycobacteria",
       "label": "Mycobacteria",
       "broader": "bacteria",
-      "n_parts": 15
+      "n_parts": 17
     },
     {
       "id": "corynebacterium",
@@ -227435,7 +228672,7 @@
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 548
+      "n_parts": 549
     },
     {
       "id": "insect",
@@ -227447,7 +228684,7 @@
       "id": "zebrafish",
       "label": "Zebrafish",
       "broader": null,
-      "n_parts": 50
+      "n_parts": 51
     },
     {
       "id": "plants",
@@ -227465,7 +228702,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 307
+      "n_parts": 308
     }
   ],
   "retired": [

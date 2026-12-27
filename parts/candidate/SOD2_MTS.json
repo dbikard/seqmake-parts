@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "slug": "SOD2_MTS",
+  "locus": "SOD2_MTS",
+  "id": "SOD2_MTS",
+  "description": "Signal that sends a protein into mitochondria, from human superoxide dismutase 2. Place it at the very front of the protein. It is used on mitochondrial base editors and has carried EGFP into mitochondria.",
+  "molecule_type": "protein",
+  "part_type": "localization",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MLSRAVCGTSRQLAPVLGYLGSRQKHSLPD",
+  "references": [
+    {
+      "authors": "Yang Y, Wu H, Kang X, Liang Y, Lan T, Li T, Tan T, Peng J, Zhang Q, An G, Liu Y, Yu Q, Ma Z, Lian Y, Soh BS, Chen Q, Liu P, Chen Y, Sun X, Li R, Zhen X, Liu P, Yu Y, Li X, Fan Y",
+      "title": "Targeted elimination of mutant mitochondrial DNA in MELAS-iPSCs by mitoTALENs.",
+      "journal": "Protein Cell. 2018;9(3):283-297",
+      "pubmed_id": "29318513",
+      "comment": "doi:10.1007/s13238-017-0499-y"
+    },
+    {
+      "authors": "Silva-Pinheiro P, Nash PA, Van Haute L, Mutti CD, Turner K, Minczuk M",
+      "title": "In vivo mitochondrial base editing via adeno-associated viral delivery to mouse post-mitotic tissue.",
+      "journal": "Nat Commun. 2022;13(1):750",
+      "pubmed_id": "35136065",
+      "comment": "doi:10.1038/s41467-022-28358-w"
+    },
+    {
+      "authors": "Yin L, Lim CJ, Shi K, Yoon JH, Ko BK, Ryou S, Kim JS, Aihara H",
+      "title": "Structural basis for double-stranded DNA cytosine deamination by BaDTF3 and its application in mitochondrial genome editing.",
+      "journal": "Nat Commun. 2026;17(1)",
+      "pubmed_id": "42082514",
+      "comment": "doi:10.1038/s41467-026-72730-z"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 30,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SOD2 MTS"
+        ],
+        "synonym": [
+          "SOD2 mitochondrial targeting sequence",
+          "SOD2 mitochondrial targeting signal",
+          "SOD2 presequence",
+          "MnSOD mitochondrial targeting sequence",
+          "SOD2 MLS"
+        ],
+        "note": [
+          "Residues 1-30 of the human SOD2 precursor, the length used in front of EGFP by Yang et al. 2018. UniProt P04179 gives residues 1-24 as the transit peptide that is cut off in mitochondria; the last six belong to the mature enzyme. Vectors for base editors often have an extra alanine after the first methionine. Residue 16 is valine here; human SOD2 also occurs with alanine there."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P04179"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P04179 (SODM_HUMAN, superoxide dismutase [Mn], mitochondrial), residues 1..30, identical over 30 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "localization",
+      "type": "application",
+      "label": "Fused in front of EGFP, the SOD2 signal took it to mitochondria in human HEK293 cells and human induced pluripotent stem cells. The COX8A signal did so best.",
+      "value": {
+        "cargo": "EGFP and TALEN-EGFP",
+        "cells": [
+          "HEK293",
+          "human iPS cells"
+        ],
+        "best_of_five": "COX8A"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29318513",
+        "quote": "Among the five selected MTS, three were derived from ATP5B, COX8A and SOD2 and showed higher specificity towards targeting the mitochondria in both HEK293 and in hiPS cells (Fig. 2A). COX8A-MTS was selected for construction of the mitochondrial-targeted TALENs, as it showed the highest capacity for mitochondrial localization",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1007/s13238-017-0499-y"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "shows that it works, and against which others",
+      "source_read": "full_text"
+    },
+    {
+      "id": "base_editor",
+      "type": "application",
+      "label": "Mitochondrial base editors (DdCBE) used in mouse cells and in mouse heart were built behind the SOD2 signal.",
+      "value": {
+        "cargo": "DdCBE",
+        "host": "mouse"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35136065",
+        "quote": "all DdCBEs ORFs were synthesized as gene blocks (GeneArt, Thermo Fisher) and cloned into pVax vectors downstream of a mitochondrial localization signal (MLS) derived from SOD2",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1038/s41467-022-28358-w"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the use it is best known for",
+      "source_read": "full_text"
+    },
+    {
+      "id": "two_halves",
+      "type": "placement",
+      "label": "In a base editor made of two halves, one half carries the SOD2 signal and the other the COX8A signal.",
+      "value": {
+        "other_half": "COX8A signal"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "42082514",
+        "quote": "CMV promoter-SOD2(MTS)-3X HA tag-TALE NTD (N-terminal domain)-TALE repeat modules (Stuffer)-TALE CTD (C-terminal domain)-DddB N-terminal half-UGI (Uracil glycosylase inhibitor), and the other plasmid containing CMV promoter-COX8A(MTS)-3X FLAG tag-TALE NTD-TALE repeat modules (Stuffer)-TALE CTD-DddB C-terminal half-UGI",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1038/s41467-026-72730-z"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the two plasmids apart",
+      "source_read": "full_text"
+    }
+  ],
+  "uniprot_import": {
+    "accession": "UniProt:P04179",
+    "fetched": "2026-12-27",
+    "uniprot_entry_version": 269,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 30,
+    "uniprot_len": 222
+  }
+}
