@@ -4,12 +4,12 @@
     "version": "2026.12.26.1",
     "date": "2026-12-26"
   },
-  "n_parts": 1318,
+  "n_parts": 1343,
   "n_validated": 77,
-  "n_candidate": 1241,
+  "n_candidate": 1266,
   "n_documented": 77,
-  "n_sourced": 1317,
-  "n_functional_claims": 1666,
+  "n_sourced": 1342,
+  "n_functional_claims": 1703,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -17562,6 +17562,91 @@
       "functional_claims": []
     },
     {
+      "name": "boxB (phage lambda)",
+      "display_name": "boxB (phage lambda)",
+      "marker": null,
+      "slug": "boxB_phage_lambda",
+      "feature_type": "stem_loop",
+      "kind": "dna",
+      "source_accession": "GenBank:JN204908",
+      "so_term": "SO:0000313",
+      "so_name": "stem_loop",
+      "part_type": "rna",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "boxB",
+        "boxB hairpin",
+        "lambda boxB"
+      ],
+      "collections": [],
+      "description": "RNA hairpin from phage lambda that the lambda N peptide binds. Put it in an RNA, fuse the N peptide to a protein, and the protein is brought to that RNA.",
+      "length": 19,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Baron-Benhamou J, Gehring NH, Kulozik AE, Hentze MW",
+          "title": "Using the lambdaN peptide to tether proteins to RNAs.",
+          "journal": "Methods Mol Biol. 2004;257:135-54",
+          "pmid": "14770003",
+          "doi": "10.1385/1-59259-750-5:135",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14770003/"
+        },
+        {
+          "authors": "De Gregorio E, Baron J, Preiss T, Hentze MW",
+          "title": "Tethered-function analysis reveals that elF4E can recruit ribosomes independent of its binding to the cap structure.",
+          "journal": "RNA. 2001;7(1):106-13",
+          "pmid": "11214172",
+          "doi": "10.1017/s1355838201000577",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11214172/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "JN204908 (BioBrick cloning vector BBa_J96026) complement(23..41), identical over 19 bp, inside the span that the record annotates as BoxB.",
+      "functional_claims": [
+        {
+          "id": "binding",
+          "type": "binding_affinity",
+          "label": "The 19-nt boxB is the binding site of the lambda N peptide.",
+          "value": {
+            "partner": "lambda N peptide",
+            "length_nt": 19
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "14770003",
+            "quote": "its specific 19 nt binding site (boxB) is inserted into the target RNA recruiting the properties of the fusion protein to the RNA.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1385/1-59259-750-5:135"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the partner you must supply"
+        }
+      ]
+    },
+    {
       "name": "bpNLS (SV40)",
       "display_name": "bpNLS (SV40)",
       "marker": null,
@@ -25166,6 +25251,91 @@
       ]
     },
     {
+      "name": "CL1 degron",
+      "display_name": "CL1 degron",
+      "marker": null,
+      "slug": "CL1_degron",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:AAV52873.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "degron",
+      "hosts": [
+        "s_cerevisiae",
+        "mammalian"
+      ],
+      "synonyms": [
+        "hCL1",
+        "CL1",
+        "CL1 degradation signal"
+      ],
+      "collections": [],
+      "description": "Short tag that makes the proteasome destroy the protein it is fused to, in yeast and in mammalian cells. It was found in a yeast screen of tags at the C-terminus. Fusions with GFP or luciferase serve as short-lived reporters.",
+      "length": 16,
+      "protein_length_aa": 16,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Wang W, Lu J, Yang WC, Spear ED, Michaelis S, Matunis MJ",
+          "title": "Analysis of a degron-containing reporter protein GFP-CL1 reveals a role for SUMO1 in cytosolic protein quality control.",
+          "journal": "J Biol Chem. 2023;299(2):102851",
+          "pmid": "36587767",
+          "doi": "10.1016/j.jbc.2022.102851",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36587767/"
+        },
+        {
+          "authors": "Gilon T, Chomsky O, Kulka RG",
+          "title": "Degradation signals for ubiquitin system proteolysis in Saccharomyces cerevisiae.",
+          "journal": "EMBO J. 1998;17(10):2759-66",
+          "pmid": "9582269",
+          "doi": "10.1093/emboj/17.10.2759",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9582269/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI AAV52873.1 (luciferase luc2CP of the reporter vector pGL4.12) residues 553..568, identical over 16 aa.",
+      "functional_claims": [
+        {
+          "id": "degradation",
+          "type": "function",
+          "label": "The 16-residue CL1 degron triggers rapid degradation by the proteasome.",
+          "value": {
+            "length_aa": 16
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "36587767",
+            "quote": "The CL1 degron consists of a 16 amino acid degradation signal which forms a destabilizing amphipathic \u03b1-helix and triggers rapid proteasomal degradation.",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1016/j.jbc.2022.102851"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it does"
+        }
+      ]
+    },
+    {
       "name": "CloDF13 ori",
       "display_name": "CloDF13 ori",
       "marker": null,
@@ -27681,6 +27851,89 @@
           "usefulness": "high",
           "usefulness_rationale": "the gain to expect",
           "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "copGFP",
+      "display_name": "copGFP",
+      "marker": null,
+      "slug": "copGFP",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AOS59255.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "CopGFP",
+        "cop-GFP"
+      ],
+      "collections": [],
+      "description": "Green fluorescent protein from the marine copepod Pontellina plumata, carried by pCDH lentiviral vectors. TurboGFP is a separate, further engineered form of it.",
+      "length": 229,
+      "protein_length_aa": 229,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Evdokimov AG, Pokross ME, Egorov NS, Zaraisky AG, Yampolsky IV, Merzlyak EM, Shkoporov AN, Sander I, Lukyanov KA, Chudakov DM",
+          "title": "Structural basis for the fast maturation of Arthropoda green fluorescent protein.",
+          "journal": "EMBO Rep. 2006;7(10):1006-12",
+          "pmid": "16936637",
+          "doi": "10.1038/sj.embor.7400787",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16936637/"
+        },
+        {
+          "authors": "Koelsch KA, Wang Y, Maier-Moore JS, Sawalha AH, Wren JD",
+          "title": "GFP affects human T cell activation and cytokine production following in vitro stimulation.",
+          "journal": "PLoS One. 2013;8(4):e50068",
+          "pmid": "23577054",
+          "doi": "10.1371/journal.pone.0050068",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23577054/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI AOS59255.1 (copGFP of the cloning vector pCDH-EF1a-GaussiaSP-MCS-IRES-copGFP) residues 1..229, identical over 229 aa. The natural protein (UniProt Q6WV12, GFP 2 of Pontellina plumata) begins MPAMKIE and has Glu for Lys at its residue 31.",
+      "functional_claims": [
+        {
+          "id": "origin",
+          "type": "origin",
+          "label": "copGFP was cloned from the copepod Pontellina plumata; TurboGFP derives from it.",
+          "value": {
+            "organism": "Pontellina plumata"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23577054",
+            "quote": "TurboGFP, a derivative variant of the copGFP cloned from the copepod, Pontellina plumata.",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1371/journal.pone.0050068"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells copGFP and TurboGFP apart"
         }
       ]
     },
@@ -46630,6 +46883,127 @@
       }
     },
     {
+      "name": "geminin degron (Fucci)",
+      "display_name": "geminin degron (Fucci)",
+      "marker": null,
+      "slug": "geminin_degron_Fucci",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:O75496",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "degron",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "hGem(1/110)",
+        "Gem1",
+        "geminin N-terminal fragment"
+      ],
+      "collections": [],
+      "description": "Front part of human geminin, which cells destroy in late mitosis and G1. A fluorescent protein fused to it lights up cells in S, G2 and M phase, as in the Fucci reporters. It does not tell S from G2.",
+      "length": 110,
+      "protein_length_aa": 110,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Ando R, Sakaue-Sawano A, Shoda K, Miyawaki A",
+          "title": "Two coral fluorescent proteins of distinct colors for sharp visualization of cell-cycle progression.",
+          "journal": "Cell Struct Funct. 2023;48(2):135-144",
+          "pmid": "37394513",
+          "doi": "10.1247/csf.23028",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37394513/"
+        },
+        {
+          "authors": "Sakaue-Sawano A, Ohtawa K, Hama H, Kawano M, Ogawa M, Miyawaki A",
+          "title": "Tracing the silhouette of individual cells in S/G2/M phases with fluorescence.",
+          "journal": "Chem Biol. 2008;15(12):1243-8",
+          "pmid": "19101468",
+          "doi": "10.1016/j.chembiol.2008.10.015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19101468/"
+        },
+        {
+          "authors": "Wang J, Li Y, Luo J, Sharvia S, Chan KY",
+          "title": "A concise guide to fluorescent cell cycle reporters for live-cell imaging.",
+          "journal": "Front Cell Dev Biol. 2025;13:1702230",
+          "pmid": "41189635",
+          "doi": "10.3389/fcell.2025.1702230",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41189635/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt O75496 (GEMI_HUMAN, human geminin) residues 1..110, identical over 110 aa.",
+      "functional_claims": [
+        {
+          "id": "apc",
+          "type": "mechanism",
+          "label": "Residues 1-110 of human geminin are ubiquitinated by APC/C-Cdh1.",
+          "value": {
+            "ligase": "APC/C-Cdh1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37394513",
+            "quote": "GFP or YFP fused to the APCCdh1-mediated ubiquitination domain (1-110) of human Geminin (hGem(1/110))",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1247/csf.23028"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what removes the fusion"
+        },
+        {
+          "id": "phases",
+          "type": "application",
+          "label": "Fluorescent proteins fused to this end of geminin accumulate in S, G2 and M phases.",
+          "value": {
+            "phases": "S/G2/M"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19101468",
+            "quote": "By fusing the amino-terminal region of Geminin to fluorescent proteins, we have developed cell cycle markers that accumulate in the S/G(2)/M phases in both the nucleus and the cytoplasm.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/j.chembiol.2008.10.015"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it reports"
+        }
+      ]
+    },
+    {
       "name": "gene 7 terminator",
       "display_name": "gene 7 terminator",
       "marker": null,
@@ -61489,6 +61863,83 @@
       ]
     },
     {
+      "name": "IL-2 signal peptide (human)",
+      "display_name": "IL-2 signal peptide (human)",
+      "marker": null,
+      "slug": "IL-2_signal_peptide_human",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P60568",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "IL-2 signal sequence",
+        "IL2 signal peptide",
+        "IL2ss",
+        "interleukin-2 signal peptide"
+      ],
+      "collections": [],
+      "description": "Signal peptide of human interleukin-2. Placed at the front of a protein, it makes mammalian cells secrete it. Changed versions with a more basic and more hydrophobic sequence gave about three times more secretion.",
+      "length": 20,
+      "protein_length_aa": 20,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Zhang L, Leng Q, Mixson AJ",
+          "title": "Alteration in the IL-2 signal peptide affects secretion of proteins in vitro and in vivo.",
+          "journal": "J Gene Med. 2005;7(3):354-65",
+          "pmid": "15619290",
+          "doi": "10.1002/jgm.677",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15619290/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P60568 (IL2_HUMAN, human interleukin-2) residues 1..20, identical over 20 aa.",
+      "functional_claims": [
+        {
+          "id": "secretion",
+          "type": "expression_yield",
+          "label": "A more basic and more hydrophobic IL-2 signal peptide raised secretion of two proteins about 2.5- and 3.5-fold.",
+          "value": {
+            "fold": "2.5-3.5",
+            "cells": "MDA-MB-435"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "15619290",
+            "quote": "Increasing both the basicity and hydrophobicity of the signal peptide augmented the secretion of AP and endostatin by approximately 2.5- and 3.5-fold, respectively, from MDA-MB-435 cells in vitro.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1002/jgm.677"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the natural form is not the strongest"
+        }
+      ]
+    },
+    {
       "name": "iLID",
       "display_name": "iLID",
       "marker": null,
@@ -64688,6 +65139,99 @@
           "usefulness": "high",
           "usefulness_rationale": "how the label is used",
           "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "Kir2.1 ER export signal",
+      "display_name": "Kir2.1 ER export signal",
+      "marker": null,
+      "slug": "Kir2.1_ER_export_signal",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P63252",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "FCYENEV",
+        "ER export signal (Kir2.1)",
+        "Kir2.1 ER export motif"
+      ],
+      "collections": [],
+      "description": "Short signal from the potassium channel Kir2.1 that helps a membrane protein leave the endoplasmic reticulum, so that more of it reaches the cell surface. The Kir2.1 trafficking signal is another piece of the channel and acts later, at the Golgi.",
+      "length": 7,
+      "protein_length_aa": 7,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Stockklausner C, Ludwig J, Ruppersberg JP, Kl\u00f6cker N",
+          "title": "A sequence motif responsible for ER export and surface expression of Kir2.0 inward rectifier K(+) channels.",
+          "journal": "FEBS Lett. 2001;493(2-3):129-33",
+          "pmid": "11287009",
+          "doi": "10.1016/s0014-5793(01)02286-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11287009/"
+        },
+        {
+          "authors": "Gradinaru V, Thompson KR, Deisseroth K",
+          "title": "eNpHR: a Natronomonas halorhodopsin enhanced for optogenetic applications.",
+          "journal": "Brain Cell Biol. 2008;36(1-4):129-39",
+          "pmid": "18677566",
+          "doi": "10.1007/s11068-008-9027-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18677566/"
+        },
+        {
+          "authors": "Hofherr A, Fakler B, Kl\u00f6cker N",
+          "title": "Selective Golgi export of Kir2.1 controls the stoichiometry of functional Kir2.x channel heteromers.",
+          "journal": "J Cell Sci. 2005;118(9):1935-43",
+          "pmid": "15827083",
+          "doi": "10.1242/jcs.02322",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15827083/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P63252 (human inward rectifier potassium channel 2) residues 374..380, identical over 7 aa.",
+      "functional_claims": [
+        {
+          "id": "er_export",
+          "type": "domain_function",
+          "label": "The motif is necessary and sufficient for efficient export from the endoplasmic reticulum.",
+          "value": {
+            "route": "endoplasmic reticulum to Golgi"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11287009",
+            "quote": "This motif is found to be both necessary and sufficient for efficient export from the ER that eventually leads to efficient surface expression of Kir2.1 channels.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/s0014-5793(01)02286-4"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the tag does"
         }
       ]
     },
@@ -71004,6 +71548,175 @@
       "functional_claims": []
     },
     {
+      "name": "LAMP1 (human)",
+      "display_name": "LAMP1 (human)",
+      "marker": null,
+      "slug": "LAMP1_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P11279",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "LAMP1",
+        "LAMP-1",
+        "CD107a"
+      ],
+      "collections": [],
+      "description": "Human membrane protein of lysosomes and late endosomes. A fluorescent protein fused to its short tail in the cytoplasm labels both. At high levels the fusion makes these organelles clump together.",
+      "length": 417,
+      "protein_length_aa": 417,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Signal",
+          "feature_type": "sig_peptide",
+          "so_term": "SO:0000418",
+          "so_name": "signal_peptide",
+          "start": 0,
+          "end": 28,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Disulfide bond (C41-C80)",
+          "feature_type": "disulfide_bond",
+          "so_term": "SO:0001088",
+          "so_name": "disulfide_bond",
+          "start": 40,
+          "end": 80,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Disulfide bond (C155-C191)",
+          "feature_type": "disulfide_bond",
+          "so_term": "SO:0001088",
+          "so_name": "disulfide_bond",
+          "start": 154,
+          "end": 191,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Disulfide bond (C231-C269)",
+          "feature_type": "disulfide_bond",
+          "so_term": "SO:0001088",
+          "so_name": "disulfide_bond",
+          "start": 230,
+          "end": 269,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Disulfide bond (C338-C375)",
+          "feature_type": "disulfide_bond",
+          "so_term": "SO:0001088",
+          "so_name": "disulfide_bond",
+          "start": 337,
+          "end": 375,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Falc\u00f3n-P\u00e9rez JM, Nazarian R, Sabatti C, Dell'Angelica EC",
+          "title": "Distribution and dynamics of Lamp1-containing endocytic organelles in fibroblasts deficient in BLOC-3.",
+          "journal": "J Cell Sci. 2005;118(22):5243-55",
+          "pmid": "16249233",
+          "doi": "10.1242/jcs.02633",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16249233/"
+        },
+        {
+          "authors": "Rohrer J, Schweizer A, Russell D, Kornfeld S",
+          "title": "The targeting of Lamp1 to lysosomes is dependent on the spacing of its cytoplasmic tail tyrosine sorting motif relative to the membrane.",
+          "journal": "J Cell Biol. 1996;132(4):565-76",
+          "pmid": "8647888",
+          "doi": "10.1083/jcb.132.4.565",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8647888/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P11279 (LAMP1_HUMAN), the whole 417 aa.",
+      "functional_claims": [
+        {
+          "id": "marker",
+          "type": "domain_function",
+          "label": "At low expression, human LAMP1 with GFP on its cytoplasmic tail goes to late endocytic organelles.",
+          "value": {
+            "compartment": "late endosomes and lysosomes"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16249233",
+            "quote": "At low expression levels, LAMP1-GFP was targeted correctly to late endocytic organelles in both wild-type and mutant cells.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1242/jcs.02633"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        },
+        {
+          "id": "overexpression",
+          "type": "caveat",
+          "label": "High levels of LAMP1-GFP make late endocytic organelles aggregate.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "16249233",
+            "quote": "High levels of LAMP1-GFP overexpression elicited aberrant aggregation of late endocytic organelles",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1242/jcs.02633"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "keep expression low"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-26",
+        "accession": "UniProt:P11279",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 227
+      }
+    },
+    {
       "name": "LbCas12a",
       "display_name": "LbCas12a",
       "marker": null,
@@ -71135,6 +71848,145 @@
           "last_checked": "2026-12-22"
         }
       ]
+    },
+    {
+      "name": "LC3B (human)",
+      "display_name": "LC3B (human)",
+      "marker": null,
+      "slug": "LC3B_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q9GZQ8",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "LC3B",
+        "MAP1LC3B",
+        "LC3"
+      ],
+      "collections": [],
+      "description": "Human protein that is attached to the membranes of autophagosomes, so a fluorescent fusion shows them as dots. Put the tag at the N-terminus: the glycine near the other end is where it is attached. Overexpressed fusions can also clump without autophagy.",
+      "length": 125,
+      "protein_length_aa": 125,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Propeptide: Removed in mature form",
+          "feature_type": "propeptide",
+          "so_term": "SO:0001062",
+          "so_name": "propeptide",
+          "start": 120,
+          "end": 125,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Site: Cleavage; by ATG4B (120-121)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 119,
+          "end": 121,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Tanida I, Yamaji T, Ueno T, Ishiura S, Kominami E, Hanada K",
+          "title": "Consideration about negative controls for LC3 and expression vectors for four colored fluorescent protein-LC3 negative controls.",
+          "journal": "Autophagy. 2008;4(1):131-4",
+          "pmid": "18000393",
+          "doi": "10.4161/auto.5233",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18000393/"
+        },
+        {
+          "authors": "Kabeya Y, Mizushima N, Ueno T, Yamamoto A, Kirisako T, Noda T, Kominami E, Ohsumi Y, Yoshimori T",
+          "title": "LC3, a mammalian homologue of yeast Apg8p, is localized in autophagosome membranes after processing.",
+          "journal": "EMBO J. 2000;19(21):5720-8",
+          "pmid": "11060023",
+          "doi": "10.1093/emboj/19.21.5720",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11060023/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt Q9GZQ8 (MLP3B_HUMAN), the whole 125 aa.",
+      "functional_claims": [
+        {
+          "id": "gly120",
+          "type": "mechanism",
+          "label": "Glycine 120 is essential for the attachment of LC3 to lipid; LC3 without it is a negative control.",
+          "value": {
+            "residue": "Gly120"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18000393",
+            "quote": "a mutant human LC3DeltaG protein in which the C-terminal Gly(120) essential for LC3-lipidation is deleted",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.4161/auto.5233"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a shortened LC3B no longer marks autophagosomes"
+        },
+        {
+          "id": "aggregates",
+          "type": "caveat",
+          "label": "GFP-LC3 can aggregate without being attached to lipid, above all in transient expression.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "18000393",
+            "quote": "GFP-LC3 can aggregate without being conjugated to phosphatidylethanolamine, especially when GFP-LC3 is transiently expressed",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.4161/auto.5233"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "dots are not always autophagosomes"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-26",
+        "accession": "UniProt:Q9GZQ8",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 225
+      }
     },
     {
       "name": "Lck membrane anchor",
@@ -76789,6 +77641,111 @@
       "functional_claims": []
     },
     {
+      "name": "M13 gene VIII",
+      "display_name": "M13 gene VIII",
+      "marker": null,
+      "slug": "M13_gene_VIII",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P69541",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "viral_protein",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "pVIII",
+        "gVIII",
+        "g8p",
+        "M13 major coat protein",
+        "gene 8 protein"
+      ],
+      "collections": [],
+      "description": "Major coat protein of phage M13, called pVIII, made with a signal peptide that is cut off. In phage display, short peptides are fused to its front end. A phagemid with this gene still needs a helper phage to make particles.",
+      "length": 73,
+      "protein_length_aa": 73,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Signal",
+          "feature_type": "sig_peptide",
+          "so_term": "SO:0000418",
+          "so_name": "signal_peptide",
+          "start": 0,
+          "end": 23,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Tsoumpeli MT, Gray A, Parsons AL, Spiliotopoulos A, Owen JP, Bishop K, Maddison BC, Gough KC",
+          "title": "A Simple Whole-Plasmid PCR Method to Construct High-Diversity Synthetic Phage Display Libraries.",
+          "journal": "Mol Biotechnol. 2022;64(7):791-803",
+          "pmid": "35107752",
+          "doi": "10.1007/s12033-021-00442-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35107752/"
+        },
+        {
+          "authors": "Dente L, Cesareni G, Micheli G, Felici F, Folgori A, Luzzago A, Monaci P, Nicosia A, Delmastro P",
+          "title": "Monoclonal antibodies that recognise filamentous phage: tools for phage display technology.",
+          "journal": "Gene. 1994;148(1):7-13",
+          "pmid": "7926840",
+          "doi": "10.1016/0378-1119(94)90227-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7926840/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P69541 (CAPSD_BPM13), the whole 73 aa. The helper phage M13KO7 (QB223662) encodes Ala for Val at residue 6.",
+      "functional_claims": [
+        {
+          "id": "display",
+          "type": "application",
+          "label": "Small ligands such as peptides are usually displayed on pIII or pVIII, larger ones on pIII.",
+          "value": {
+            "size": "peptides"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35107752",
+            "quote": "relatively small ligands such as peptides are usually displayed on either coat protein pIII or pVIII and larger protein fragments such as those derived from antibodies are usually displayed on pIII.",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1007/s12033-021-00442-4"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-26",
+        "accession": "UniProt:P69541",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 102
+      }
+    },
+    {
       "name": "M13 peptide",
       "display_name": "M13 peptide",
       "marker": null,
@@ -79667,6 +80624,86 @@
       "functional_claims": []
     },
     {
+      "name": "mhcA terminator (Dictyostelium)",
+      "display_name": "mhcA terminator (Dictyostelium)",
+      "marker": null,
+      "slug": "mhcA_terminator_Dictyostelium",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:EU912539",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "part_type": "terminator",
+      "hosts": [],
+      "synonyms": [
+        "mhcA terminator"
+      ],
+      "collections": [],
+      "description": "Terminator of the Dictyostelium gene mhcA. In Dictyostelium vectors it stands behind the resistance gene used to select transformed cells.",
+      "length": 256,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Veltman DM, Akar G, Bosgraaf L, Van Haastert PJ",
+          "title": "A new set of small, extrachromosomal expression vectors for Dictyostelium discoideum.",
+          "journal": "Plasmid. 2009;61(2):110-8",
+          "pmid": "19063918",
+          "doi": "10.1016/j.plasmid.2008.11.003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19063918/"
+        },
+        {
+          "authors": "Paschke P, Knecht DA, Silale A, Traynor D, Williams TD, Thomason PA, Insall RH, Chubb JR, Kay RR, Veltman DM",
+          "title": "Rapid and efficient genetic engineering of both wild type and axenic strains of Dictyostelium discoideum.",
+          "journal": "PLoS One. 2018;13(5):e0196809",
+          "pmid": "29847546",
+          "doi": "10.1371/journal.pone.0196809",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29847546/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "EU912539 (Dictyostelium expression vector pDM304) complement(5513..5768), identical over 256 bp; the record annotates the span as the mhcA terminator. Same bases in EU912542 (pDM358) complement(5513..5768).",
+      "functional_claims": [
+        {
+          "id": "use",
+          "type": "application",
+          "label": "In Dictyostelium vectors it terminates the resistance marker.",
+          "value": {
+            "host": "Dictyostelium discoideum"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29847546",
+            "quote": "The resistance marker is driven by the coaA promotor (green) and terminated using the mhcA terminator (pink).",
+            "quote_source": "primary",
+            "section": "figure legend",
+            "doi": "10.1371/journal.pone.0196809"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        }
+      ]
+    },
+    {
       "name": "mIAA7",
       "display_name": "mIAA7",
       "marker": null,
@@ -79986,6 +81023,110 @@
       ]
     },
     {
+      "name": "mIFP",
+      "display_name": "mIFP",
+      "marker": null,
+      "slug": "mIFP",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AKH03689.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "mammalian",
+        "insect",
+        "zebrafish"
+      ],
+      "synonyms": [
+        "monomeric infrared fluorescent protein"
+      ],
+      "collections": [],
+      "description": "Monomeric infrared fluorescent protein, with excitation at 683 nm and emission at 704 nm. It fluoresces only with the pigment biliverdin bound. In flies it was expressed together with heme oxygenase, the enzyme that makes biliverdin.",
+      "length": 320,
+      "protein_length_aa": 320,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Yu D, Baird MA, Allen JR, Howe ES, Klassen MP, Reade A, Makhijani K, Song Y, Liu S, Murthy Z, Zhang SQ, Weiner OD, Kornberg TB, Jan YN, Davidson MW, Shu X",
+          "title": "A naturally monomeric infrared fluorescent protein for protein labeling in vivo.",
+          "journal": "Nat Methods. 2015;12(8):763-5",
+          "pmid": "26098020",
+          "doi": "10.1038/nmeth.3447",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26098020/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI AKH03689.1 (GenBank KM285236, monomeric infrared fluorescent protein gene), the whole 320 aa.",
+      "functional_claims": [
+        {
+          "id": "spectra",
+          "type": "biophysics",
+          "label": "mIFP is excited best at 683 nm and emits most at 704 nm.",
+          "value": {
+            "excitation_nm": 683,
+            "emission_nm": 704
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26098020",
+            "quote": "with excitation and emission maxima of 683 and 704 nm, respectively",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1038/nmeth.3447"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "filter choice"
+        },
+        {
+          "id": "chromophore",
+          "type": "mechanism",
+          "label": "Infrared fluorescent proteins of this family take up biliverdin as their chromophore by themselves.",
+          "value": {
+            "chromophore": "biliverdin"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26098020",
+            "quote": "autocatalytically incorporate biliverdin (BV) as the chromophore",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1038/nmeth.3447"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the pigment has to be present"
+        }
+      ]
+    },
+    {
       "name": "mini-AID",
       "display_name": "mini-AID",
       "marker": null,
@@ -80011,7 +81152,12 @@
       "protein_length_aa": 68,
       "regulated_by": [],
       "regulates": [],
-      "works_with": [],
+      "works_with": [
+        {
+          "name": "OsTIR1 F74G",
+          "slug": "OsTIR1_F74G"
+        }
+      ],
       "documented": false,
       "status": "candidate",
       "children": [
@@ -84666,6 +85812,287 @@
       "sourced": true,
       "sequence_source": "MH644049 (synthetic construct; Takacs et al. 2018), protein AYN72676.1 'monomeric superforlder green fluorescent protein' [sic], identical over 238 aa: the only record in its NCBI identical-protein group. It is FPbase 'Superfolder GFP' (the catalog part sfGFP) with V206K. No UniProt entry holds it.",
       "functional_claims": []
+    },
+    {
+      "name": "mStayGold E138D",
+      "display_name": "mStayGold E138D",
+      "marker": null,
+      "slug": "mStayGold_E138D",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BFF46927.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [],
+      "collections": [],
+      "description": "Monomeric form of StayGold for fusions to other proteins, made by the change E138D. It keeps the brightness and photostability of StayGold. It is not the same protein as mStayGold(J).",
+      "length": 217,
+      "protein_length_aa": 217,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A2V",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 1,
+          "end": 2,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "E138D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 137,
+          "end": 138,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Ivorra-Molla E, Akhuli D, McAndrew MBL, Scott W, Kumar L, Palani S, Mishima M, Crow A, Balasubramanian MK",
+          "title": "A monomeric StayGold fluorescent protein.",
+          "journal": "Nat Biotechnol. 2024;42(9):1368-1371",
+          "pmid": "38081970",
+          "doi": "10.1038/s41587-023-02018-w",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38081970/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI BFF46927.1 (GenBank LC797985, gene for fluorescent protein mStayGold E138D), the whole 217 aa.",
+      "functional_claims": [
+        {
+          "id": "monomer",
+          "type": "biophysics",
+          "label": "The E138D mutant is more than 99% monomer.",
+          "value": {
+            "oligomer": "monomer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38081970",
+            "quote": "the E138D mutant is more than 99% monomer, while the original StayGold is ~98% dimer",
+            "quote_source": "primary",
+            "section": "Results",
+            "doi": "10.1038/s41587-023-02018-w"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over StayGold"
+        }
+      ]
+    },
+    {
+      "name": "mStayGold(J)",
+      "display_name": "mStayGold(J)",
+      "marker": null,
+      "slug": "mStayGold_J",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BDX36320.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [],
+      "collections": [],
+      "description": "Monomeric form of StayGold for fusions to other proteins. A second, different protein is also called mStayGold: it carries the change E138D. In bacteria, mStayGold(J) fusions glowed weakly or not at all in one study.",
+      "length": 226,
+      "protein_length_aa": 226,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A2V",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 1,
+          "end": 2,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "insGEELFTGVV",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 4,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "N141D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 140,
+          "end": 141,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "R153I",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 152,
+          "end": 153,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "P160T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 159,
+          "end": 160,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "L164Q",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 163,
+          "end": 164,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "K171E",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 170,
+          "end": 171,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Y196F",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 195,
+          "end": 196,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Ando R, Shimozono S, Ago H, Takagi M, Sugiyama M, Kurokawa H, Hirano M, Niino Y, Ueno G, Ishidate F, Fujiwara T, Okada Y, Yamamoto M, Miyawaki A",
+          "title": "StayGold variants for molecular fusion and membrane-targeting applications.",
+          "journal": "Nat Methods. 2024;21(4):648-656",
+          "pmid": "38036853",
+          "doi": "10.1038/s41592-023-02085-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38036853/"
+        },
+        {
+          "authors": "Valbuena FM, Krahn AH, Tokamov SA, Greene AC, Fehon RG, Glick BS",
+          "title": "Yellow and oxidation-resistant derivatives of a monomeric superfolder GFP.",
+          "journal": "Mol Biol Cell. 2024;35(10):mr8",
+          "pmid": "39141403",
+          "doi": "10.1091/mbc.E24-01-0035",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39141403/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI BDX36320.1 (GenBank LC756333, gene for fluorescent protein mStayGold, the authors' own record), the whole 226 aa.",
+      "functional_claims": [
+        {
+          "id": "monomer",
+          "type": "biophysics",
+          "label": "The monomeric form offers improved photostability and brightness compared with StayGold.",
+          "value": {
+            "oligomer": "monomer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38036853",
+            "quote": "we disrupted the dimerization to generate a monomeric variant that offers improved photostability and brightness compared to StayGold.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1038/s41592-023-02085-6"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over StayGold"
+        },
+        {
+          "id": "bacteria",
+          "type": "caveat",
+          "label": "mStayGold(J) constructs gave no detectable or weak fluorescence in bacteria, depending on the peptide in front.",
+          "value": {
+            "host": "bacteria"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39141403",
+            "quote": "expression in bacteria of mStayGold(J) constructs yielded either no detectable fluorescence or weak fluorescence depending on the N-terminal peptide",
+            "quote_source": "primary",
+            "section": "Results",
+            "doi": "10.1091/mbc.E24-01-0035"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "warns before use in bacteria"
+        }
+      ]
     },
     {
       "name": "mTagBFP2",
@@ -91969,7 +93396,12 @@
       "protein_length_aa": 575,
       "regulated_by": [],
       "regulates": [],
-      "works_with": [],
+      "works_with": [
+        {
+          "name": "mini-AID",
+          "slug": "mini-AID"
+        }
+      ],
       "documented": false,
       "status": "candidate",
       "children": [
@@ -92298,6 +93730,145 @@
       "functional_claims": []
     },
     {
+      "name": "oxStayGold",
+      "display_name": "oxStayGold",
+      "marker": null,
+      "slug": "oxStayGold",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BCQ30683.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [],
+      "collections": [],
+      "description": "Form of StayGold without two of its cysteines, made to label the inside of the endoplasmic reticulum. It is still a dimer; mStayGold(J) is a monomeric form made from it.",
+      "length": 217,
+      "protein_length_aa": 217,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "H169Y",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 168,
+          "end": 169,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "C174I",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 173,
+          "end": 174,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "C208I",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 207,
+          "end": 208,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Ando R, Shimozono S, Ago H, Takagi M, Sugiyama M, Kurokawa H, Hirano M, Niino Y, Ueno G, Ishidate F, Fujiwara T, Okada Y, Yamamoto M, Miyawaki A",
+          "title": "StayGold variants for molecular fusion and membrane-targeting applications.",
+          "journal": "Nat Methods. 2024;21(4):648-656",
+          "pmid": "38036853",
+          "doi": "10.1038/s41592-023-02085-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38036853/"
+        },
+        {
+          "authors": "Hirano M, Ando R, Shimozono S, Sugiyama M, Takeda N, Kurokawa H, Deguchi R, Endo K, Haga K, Takai-Todaka R, Inaura S, Matsumura Y, Hama H, Okada Y, Fujiwara T, Morimoto T, Katayama K, Miyawaki A",
+          "title": "A highly photostable and bright green fluorescent protein.",
+          "journal": "Nat Biotechnol. 2022;40(7):1132-1142",
+          "pmid": "35468954",
+          "doi": "10.1038/s41587-022-01278-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35468954/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI BCQ30683.1 (GenBank LC601653, oxStayGold gene for fluorescent protein), the whole 217 aa. Tandem dimers such as td5oxStayGold (LC756336) hold two copies of it behind another start.",
+      "functional_claims": [
+        {
+          "id": "purpose",
+          "type": "application",
+          "label": "oxStayGold was engineered to label the endoplasmic reticulum from the inside.",
+          "value": {
+            "compartment": "endoplasmic reticulum"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38036853",
+            "quote": "This variant of StayGold was engineered to efficiently label the ER from the inside",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1038/s41592-023-02085-6"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it was made for"
+        },
+        {
+          "id": "dimer",
+          "type": "caveat",
+          "label": "oxStayGold is a dimer.",
+          "value": {
+            "oligomer": "dimer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38036853",
+            "quote": "however, oxStayGold remains a dimer.",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1038/s41592-023-02085-6"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides whether it can be used as a tag"
+        }
+      ]
+    },
+    {
       "name": "P element 3' end",
       "display_name": "P element 3' end",
       "marker": null,
@@ -92572,6 +94143,118 @@
           "usefulness_rationale": "says the terminal repeat alone is not enough in a vector",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "P element core promoter (UASp)",
+      "display_name": "P element core promoter (UASp)",
+      "marker": null,
+      "slug": "P_element_core_promoter_UASp",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:AY831681",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "part_type": "promoter",
+      "hosts": [
+        "insect"
+      ],
+      "synonyms": [
+        "UASp core promoter",
+        "P transposase core promoter",
+        "P-transposase promoter"
+      ],
+      "collections": [],
+      "description": "Core promoter of the Drosophila P element, which stands behind GAL4 binding sites in UASp vectors. There it needs a GAL4 driver. UASp works in the female germline, where the first GAL4 vectors failed.",
+      "length": 226,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "R\u00f8rth P",
+          "title": "Gal4 in the Drosophila female germline.",
+          "journal": "Mech Dev. 1998;78(1-2):113-8",
+          "pmid": "9858703",
+          "doi": "10.1016/s0925-4773(98)00157-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9858703/"
+        },
+        {
+          "authors": "DeLuca SZ, Spradling AC",
+          "title": "Efficient Expression of Genes in the Drosophila Germline Using a UAS Promoter Free of Interference by Hsp70 piRNAs.",
+          "journal": "Genetics. 2018;209(2):381-387",
+          "pmid": "29669732",
+          "doi": "10.1534/genetics.118.300874",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29669732/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "AY831681 (P-element transposon vector UASp) 457..682, identical over 226 bp: the transposase promoter that the record annotates, up to the KpnI site where the cloning site begins.",
+      "functional_claims": [
+        {
+          "id": "germline",
+          "type": "host_range",
+          "label": "UASp, with this basal promoter and another 3' UTR, lets GAL4 work in the female germline.",
+          "value": {
+            "tissue": "female germline"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9858703",
+            "quote": "To achieve germline expression, it was critical to change the basal promoter and 3'-UTR in the Gal4-responsive expression vector (generating UASp).",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/s0925-4773(98)00157-9"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over pUAST"
+        },
+        {
+          "id": "somatic",
+          "type": "caveat",
+          "label": "UASp expression is generally lower than that of UASt in somatic tissues.",
+          "value": {
+            "tissue": "somatic"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29669732",
+            "quote": "it is generally known to be lower in somatic tissues.",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1534/genetics.118.300874"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "when not to choose it"
         }
       ]
     },
@@ -108650,6 +110333,90 @@
       }
     },
     {
+      "name": "prolactin signal peptide (bovine)",
+      "display_name": "prolactin signal peptide (bovine)",
+      "marker": null,
+      "slug": "prolactin_signal_peptide_bovine",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P01239",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "prolactin signal sequence",
+        "preprolactin signal sequence",
+        "PPL signal sequence"
+      ],
+      "collections": [],
+      "description": "Signal peptide of bovine prolactin. At the front of a protein, it sends the protein into the endoplasmic reticulum of mammalian cells while it is being made. This is the first step to secretion or to the cell surface.",
+      "length": 30,
+      "protein_length_aa": 30,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Scavone F, Gumbin SC, Da Rosa PA, Kopito RR",
+          "title": "RPL26/uL24 UFMylation is essential for ribosome-associated quality control at the endoplasmic reticulum.",
+          "journal": "Proc Natl Acad Sci U S A. 2023;120(16):e2220340120",
+          "pmid": "37036982",
+          "doi": "10.1073/pnas.2220340120",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37036982/"
+        },
+        {
+          "authors": "Simon K, Perara E, Lingappa VR",
+          "title": "Translocation of globin fusion proteins across the endoplasmic reticulum membrane in Xenopus laevis oocytes.",
+          "journal": "J Cell Biol. 1987;104(5):1165-72",
+          "pmid": "3553206",
+          "doi": "10.1083/jcb.104.5.1165",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3553206/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P01239 (PRL_BOVIN, bovine prolactin) residues 1..30, identical over 30 aa.",
+      "functional_claims": [
+        {
+          "id": "er_entry",
+          "type": "domain_function",
+          "label": "Appended to the N-terminus, it directs reporters into the endoplasmic reticulum during translation.",
+          "value": {
+            "compartment": "endoplasmic reticulum"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37036982",
+            "quote": "was appended to the N-termini to direct these reporters for cotranslational translocation into the ER.",
+            "quote_source": "primary",
+            "section": "Results",
+            "doi": "10.1073/pnas.2220340120"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        }
+      ]
+    },
+    {
       "name": "Protein A B domain",
       "display_name": "Protein A B domain",
       "marker": null,
@@ -121631,6 +123398,98 @@
       ]
     },
     {
+      "name": "RPR1 terminator",
+      "display_name": "RPR1 terminator",
+      "marker": null,
+      "slug": "RPR1_terminator",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:M27035",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "part_type": "terminator",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "RPR1t",
+        "tRPR1"
+      ],
+      "collections": [],
+      "description": "Terminator of the yeast gene for the RNA of RNase P. It ends transcripts made by RNA polymerase III, such as guide RNAs made from the RPR1 promoter.",
+      "length": 63,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Li J, Xu Z, Chupalov A, Marchisio MA",
+          "title": "Anti-CRISPR-based biosensors in the yeast S. cerevisiae.",
+          "journal": "J Biol Eng. 2018;12:11",
+          "pmid": "30123320",
+          "doi": "10.1186/s13036-018-0101-z",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30123320/"
+        },
+        {
+          "authors": "Cherry PD, White LK, York K, Hesselberth JR",
+          "title": "Genetic bypass of essential RNA repair enzymes in budding yeast.",
+          "journal": "RNA. 2018;24(3):313-323",
+          "pmid": "29212664",
+          "doi": "10.1261/rna.061788.117",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29212664/"
+        },
+        {
+          "authors": "Lee JY, Evans CF, Engelke DR",
+          "title": "Expression of RNase P RNA in Saccharomyces cerevisiae is controlled by an unusual RNA polymerase III promoter.",
+          "journal": "Proc Natl Acad Sci U S A. 1991;88(16):6986-90",
+          "pmid": "1871114",
+          "doi": "10.1073/pnas.88.16.6986",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1871114/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "M27035 (S. cerevisiae RNase P RNA gene RPR1) 777..839, identical over 63 bp. Same bases in NC_001137 (S. cerevisiae S288C chromosome V) complement(117604..117666).",
+      "functional_claims": [
+        {
+          "id": "grna",
+          "type": "application",
+          "label": "The RPR1 promoter with its own terminator is one of the main ways to express guide RNAs in yeast.",
+          "value": {
+            "rna": "guide RNA"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30123320",
+            "quote": "using an RNA polymerase III-dependent promoter such as pRPR1 (and its corresponding terminator, RPR1t",
+            "quote_source": "primary",
+            "section": "main text",
+            "doi": "10.1186/s13036-018-0101-z"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        }
+      ]
+    },
+    {
       "name": "RPS5A promoter (Arabidopsis)",
       "display_name": "RPS5A promoter (Arabidopsis)",
       "marker": null,
@@ -122773,6 +124632,123 @@
           "usefulness_rationale": "shows that the part includes the end point",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "rrnG antiterminator (E. coli)",
+      "display_name": "rrnG antiterminator (E. coli)",
+      "marker": null,
+      "slug": "rrnG_antiterminator_E_coli",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:M29364",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "part_type": "rna",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "rrnG AT",
+        "rrnG antitermination sequence",
+        "rrnG-AT"
+      ],
+      "collections": [],
+      "description": "Start of an E. coli ribosomal RNA transcript that makes RNA polymerase read through terminators further on, best through those that need Rho. It must be transcribed in its natural direction and not be translated.",
+      "length": 66,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Li SC, Squires CL, Squires C",
+          "title": "Antitermination of E. coli rRNA transcription is caused by a control region segment containing lambda nut-like sequences.",
+          "journal": "Cell. 1984;38(3):851-60",
+          "pmid": "6091902",
+          "doi": "10.1016/0092-8674(84)90280-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6091902/"
+        },
+        {
+          "authors": "Albrechtsen B, Squires CL, Li S, Squires C",
+          "title": "Antitermination of characterized transcriptional terminators by the Escherichia coli rrnG leader region.",
+          "journal": "J Mol Biol. 1990;213(1):123-34",
+          "pmid": "2187097",
+          "doi": "10.1016/S0022-2836(05)80125-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2187097/"
+        },
+        {
+          "authors": "Krylov AA, Airich LG, Kiseleva EM, Minaeva NI, Biryukova IV, Mashko SV",
+          "title": "Conditional silencing of the Escherichia coli pykF gene results from artificial convergent transcription protected from Rho-dependent termination.",
+          "journal": "J Mol Microbiol Biotechnol. 2010;18(1):1-13",
+          "pmid": "20068353",
+          "doi": "10.1159/000274307",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20068353/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "M29364 (E. coli clpB and rrnG genes) 3403..3468, identical over 66 bp. Same bases in GQ183809 (clone PL-rrnG_AT) 374..439, annotated there as antiterminator rrnG.",
+      "functional_claims": [
+        {
+          "id": "orientation",
+          "type": "placement",
+          "label": "Translating the segment or reversing it abolishes antitermination.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "6091902",
+            "quote": "Translation through the 67 bp segment or reversal of its orientation resulted in complete loss of antitermination activity.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/0092-8674(84)90280-0"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how to place it"
+        },
+        {
+          "id": "rho",
+          "type": "mechanism",
+          "label": "It acts efficiently on Rho-dependent terminators and less on Rho-independent ones.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "2187097",
+            "quote": "The antiterminator had less effect on fragments containing Rho-independent terminators",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/S0022-2836(05)80125-1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which terminators it overcomes"
         }
       ]
     },
@@ -127957,6 +129933,160 @@
       ]
     },
     {
+      "name": "Sec61-beta (human)",
+      "display_name": "Sec61-beta (human)",
+      "marker": null,
+      "slug": "Sec61-beta_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P60468",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "localization",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "Sec61-beta",
+        "Sec61beta",
+        "Sec61\u03b2",
+        "SEC61B"
+      ],
+      "collections": [],
+      "description": "Small human protein in the membrane of the endoplasmic reticulum. Fused to a fluorescent protein it labels the endoplasmic reticulum. Its membrane anchor lies near the C-terminus, so a tag at the N-terminus stays in the cytosol.",
+      "length": 96,
+      "protein_length_aa": 96,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Modified residue: N-acetylproline (P2)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 1,
+          "end": 2,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Modified residue: Phosphoserine (S7)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 6,
+          "end": 7,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Modified residue: Phosphothreonine (T9)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 8,
+          "end": 9,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Modified residue: Phosphoserine (S13)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 12,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Modified residue: Phosphoserine (S14)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 13,
+          "end": 14,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Modified residue: Phosphoserine (S17)",
+          "feature_type": "modified_residue",
+          "so_term": "SO:0001089",
+          "so_name": "post_translationally_modified_region",
+          "start": 16,
+          "end": 17,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Rolls MM, Stein PA, Taylor SS, Ha E, McKeon F, Rapoport TA",
+          "title": "A visual screen of a GFP-fusion library identifies a new type of nuclear envelope membrane protein.",
+          "journal": "J Cell Biol. 1999;146(1):29-44",
+          "pmid": "10402458",
+          "doi": "10.1083/jcb.146.1.29",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10402458/"
+        },
+        {
+          "authors": "Cui XA, Zhang H, Ilan L, Liu AX, Kharchuk I, Palazzo AF",
+          "title": "mRNA encoding Sec61\u03b2, a tail-anchored protein, is localized on the endoplasmic reticulum.",
+          "journal": "J Cell Sci. 2015;128(18):3398-410",
+          "pmid": "26272916",
+          "doi": "10.1242/jcs.168583",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26272916/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P60468 (SC61B_HUMAN), the whole 96 aa.",
+      "functional_claims": [
+        {
+          "id": "er_marker",
+          "type": "domain_function",
+          "label": "A GFP fusion of Sec61-beta gives the net-like pattern of the endoplasmic reticulum.",
+          "value": {
+            "compartment": "endoplasmic reticulum"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "10402458",
+            "quote": "a GFP fusion of an ER protein, VLP25 (Sec61\u03b2). As in mammalian cells it gave a reticular ER pattern",
+            "quote_source": "primary",
+            "section": "Results",
+            "doi": "10.1083/jcb.146.1.29"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-26",
+        "accession": "UniProt:P60468",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 185
+      }
+    },
+    {
       "name": "secY antisense (S. aureus)",
       "display_name": "secY antisense (S. aureus)",
       "marker": null,
@@ -130827,6 +132957,116 @@
           "usefulness": "high",
           "usefulness_rationale": "the reason it is on plasmids",
           "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "SP163 (VEGF 5' UTR)",
+      "display_name": "SP163 (VEGF 5' UTR)",
+      "marker": null,
+      "slug": "SP163_VEGF_5_UTR",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": "GenBank:MS829089",
+      "so_term": "SO:0000204",
+      "so_name": "five_prime_UTR",
+      "part_type": "rbs_utr",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "SP163",
+        "QBI SP163",
+        "SP163 translational enhancer"
+      ],
+      "collections": [],
+      "description": "Shortened 5' untranslated region of the VEGF mRNA, placed between promoter and start codon in mammalian vectors to raise translation. How much it helps depends on the gene and the cell line. It can also start translation inside an mRNA, as an IRES.",
+      "length": 163,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Stein I, Itin A, Einat P, Skaliter R, Grossman Z, Keshet E",
+          "title": "Translation of vascular endothelial growth factor mRNA by internal ribosome entry: implications for translation under hypoxia.",
+          "journal": "Mol Cell Biol. 1998;18(6):3112-9",
+          "pmid": "9584152",
+          "doi": "10.1128/MCB.18.6.3112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9584152/"
+        },
+        {
+          "authors": "Mariati, Ho SC, Yap MG, Yang Y",
+          "title": "Evaluating post-transcriptional regulatory elements for enhancing transient gene expression levels in CHO K1 and HEK293 cells.",
+          "journal": "Protein Expr Purif. 2010;69(1):9-15",
+          "pmid": "19899222",
+          "doi": "10.1016/j.pep.2009.08.010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19899222/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "MS829089 (QBI SP163 translational enhancer, sequence 26 of patent WO 2017068142) 1..163, identical over 163 bp. Same bases in PP708881 (pcDNA3.1-SP163-H2B-tol2-EGFP) 888..1050.",
+      "functional_claims": [
+        {
+          "id": "enhancer",
+          "type": "expression_yield",
+          "label": "The full VEGF 5' UTR and its shortened form both enhance translation of the mRNA they stand in front of.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "9584152",
+            "quote": "Both the full-length 5'UTR and its truncated version function as translational enhancers in the context of a monocistronic mRNA.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1128/MCB.18.6.3112"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is for"
+        },
+        {
+          "id": "variable",
+          "type": "caveat",
+          "label": "Its effect in HEK293 and CHO K1 cells depends on the cell line and on the gene.",
+          "value": {
+            "cells": "HEK293, CHO K1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19899222",
+            "quote": "all other elements enhance expression but exhibit cell-specific and gene-specific effects.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/j.pep.2009.08.010"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "do not expect the same gain everywhere"
         }
       ]
     },
@@ -134474,6 +136714,114 @@
       }
     },
     {
+      "name": "StayGold",
+      "display_name": "StayGold",
+      "marker": null,
+      "slug": "StayGold",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BCQ30682.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [],
+      "collections": [],
+      "description": "Green fluorescent protein from the jellyfish Cytaeis uchidae that bleaches very slowly. It forms dimers, which can disturb a protein it is fused to; monomeric forms exist for that use.",
+      "length": 217,
+      "protein_length_aa": 217,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Hirano M, Ando R, Shimozono S, Sugiyama M, Takeda N, Kurokawa H, Deguchi R, Endo K, Haga K, Takai-Todaka R, Inaura S, Matsumura Y, Hama H, Okada Y, Fujiwara T, Morimoto T, Katayama K, Miyawaki A",
+          "title": "A highly photostable and bright green fluorescent protein.",
+          "journal": "Nat Biotechnol. 2022;40(7):1132-1142",
+          "pmid": "35468954",
+          "doi": "10.1038/s41587-022-01278-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35468954/"
+        },
+        {
+          "authors": "Ando R, Shimozono S, Ago H, Takagi M, Sugiyama M, Kurokawa H, Hirano M, Niino Y, Ueno G, Ishidate F, Fujiwara T, Okada Y, Yamamoto M, Miyawaki A",
+          "title": "StayGold variants for molecular fusion and membrane-targeting applications.",
+          "journal": "Nat Methods. 2024;21(4):648-656",
+          "pmid": "38036853",
+          "doi": "10.1038/s41592-023-02085-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38036853/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI BCQ30682.1 (GenBank LC601652, StayGold gene for fluorescent protein), the whole 217 aa.",
+      "functional_claims": [
+        {
+          "id": "photostability",
+          "type": "biophysics",
+          "label": "StayGold is more than ten times as photostable as the fluorescent proteins available in 2022, with a cellular brightness like that of mNeonGreen.",
+          "value": {
+            "brightness": "similar to mNeonGreen"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35468954",
+            "quote": "StayGold is over one order of magnitude more photostable than any currently available fluorescent protein and has a cellular brightness similar to mNeonGreen.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1038/s41587-022-01278-2"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it"
+        },
+        {
+          "id": "dimer",
+          "type": "caveat",
+          "label": "StayGold is an obligate dimer, which may hinder its use in fusions and at membranes.",
+          "value": {
+            "oligomer": "dimer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38036853",
+            "quote": "its propensity for obligate dimer formation may hinder applications in molecular fusion and membrane targeting.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1038/s41592-023-02085-6"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides whether it can be used as a tag"
+        }
+      ]
+    },
+    {
       "name": "STII signal peptide",
       "display_name": "STII signal peptide",
       "marker": null,
@@ -137278,6 +139626,116 @@
       "sourced": true,
       "sequence_source": "U47295 (cloning vector pGL3-Basic) 4658..4706, identical over 49 bp; also pGL4.10 (AY738222) 4089..4137 and pGL4.23 (DQ904455) 4130..4178.",
       "functional_claims": []
+    },
+    {
+      "name": "synthetic polyA signal (BglII form)",
+      "display_name": "synthetic polyA signal (BglII form)",
+      "marker": null,
+      "slug": "synthetic_polyA_signal_BglII_form",
+      "feature_type": "regulatory",
+      "kind": "dna",
+      "source_accession": "GenBank:MP711625",
+      "so_term": "SO:0000551",
+      "so_name": "polyA_signal_sequence",
+      "part_type": "terminator",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [],
+      "collections": [],
+      "description": "Very short synthetic poly(A) signal for mammalian cells, useful where space is short, as in AAV vectors. It has two BglII sites, which the form in the pGL3 and pGL4 reporter vectors lacks.",
+      "length": 49,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "t8g",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 7,
+          "end": 8,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "c25g",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 24,
+          "end": 25,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Hao S, Zhang J, Chen Z, Xu H, Wang H, Guan W",
+          "title": "Alternative Polyadenylation of Human Bocavirus at Its 3' End Is Regulated by Multiple Elements and Affects Capsid Expression.",
+          "journal": "J Virol. 2017;91(3)",
+          "pmid": "27881651",
+          "doi": "10.1128/JVI.02026-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27881651/"
+        },
+        {
+          "authors": "Levitt N, Briggs D, Gil A, Proudfoot NJ",
+          "title": "Definition of an efficient synthetic poly(A) site.",
+          "journal": "Genes Dev. 1989;3(7):1019-25",
+          "pmid": "2570734",
+          "doi": "10.1101/gad.3.7.1019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2570734/"
+        },
+        {
+          "authors": "Buck TM, Wijnholds J",
+          "title": "Recombinant Adeno-Associated Viral Vectors (rAAV)-Vector Elements in Ocular Gene Therapy Clinical Trials and Transgene Expression and Bioactivity Assays.",
+          "journal": "Int J Mol Sci. 2020;21(12)",
+          "pmid": "32545533",
+          "doi": "10.3390/ijms21124197",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32545533/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MP711625 (synthetic polyA, sequence 10 of patent WO 2020127813) 1..49, identical over 49 bp. Same bases in MQ262965 (synthetic polyA, from a patent) 1..49.",
+      "functional_claims": [
+        {
+          "id": "works",
+          "type": "function",
+          "label": "Put in place of a viral poly(A) signal, it gave strong polyadenylation in human cells.",
+          "value": {
+            "host": "human cells"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27881651",
+            "quote": "a synthetic polyadenylation signal (sPA) resulted in strong polyadenylation at sPA",
+            "quote_source": "primary",
+            "section": "Results",
+            "doi": "10.1128/JVI.02026-16"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows this very sequence at work"
+        }
+      ]
     },
     {
       "name": "synthetic polyA signal (pTwist)",
@@ -140749,6 +143207,121 @@
       "functional_claims": []
     },
     {
+      "name": "TBG promoter",
+      "display_name": "TBG promoter",
+      "marker": null,
+      "slug": "TBG_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:QB044448",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "part_type": "promoter",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "TBG",
+        "human TBG promoter",
+        "thyroxine-binding globulin promoter",
+        "SERPINA7 promoter"
+      ],
+      "collections": [],
+      "description": "Promoter of the human gene for thyroxine-binding globulin, used to express genes in liver cells, often from AAV vectors. In tests of this promoter, two cell lines not from liver gave about a hundred times less activity.",
+      "length": 410,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Hayashi Y, Mori Y, Janssen OE, Sunthornthepvarakul T, Weiss RE, Takeda K, Weinberg M, Seo H, Bell GI, Refetoff S",
+          "title": "Human thyroxine-binding globulin gene: complete sequence and transcriptional regulation.",
+          "journal": "Mol Endocrinol. 1993;7(8):1049-60",
+          "pmid": "8232304",
+          "doi": "10.1210/mend.7.8.8232304",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8232304/"
+        },
+        {
+          "authors": "Kitajima K, Marchadier DH, Burstein H, Rader DJ",
+          "title": "Persistent liver expression of murine apoA-l using vectors based on adeno-associated viral vectors serotypes 5 and 1.",
+          "journal": "Atherosclerosis. 2006;186(1):65-73",
+          "pmid": "16099465",
+          "doi": "10.1016/j.atherosclerosis.2005.07.009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16099465/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "QB044448 (vector pAAVTBG(cyto)iG6PSnFRmIRFP) 670..1079, identical over 410 bp; the record annotates the span as the TBG promoter. Same bases in MA396679 (human TBG promoter, from a patent) 39..448.",
+      "functional_claims": [
+        {
+          "id": "liver_specific",
+          "type": "regulation",
+          "label": "Promoter activity was about 100 times lower in cell lines not derived from hepatocytes.",
+          "value": {
+            "fold_lower": 100,
+            "cells": "CV-1, CHO"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8232304",
+            "quote": "When nonhepatocyte-derived cell lines (CV-1 and CHO) were tested, promoter activity was reduced by a factor of 100, showing that the promoter works in liver-specific manner.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1210/mend.7.8.8232304"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it"
+        },
+        {
+          "id": "aav_liver",
+          "type": "application",
+          "label": "AAV vectors with this promoter gave stable expression in mouse liver for up to a year.",
+          "value": {
+            "duration": "1 year",
+            "host": "mouse"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16099465",
+            "quote": "Expression of apoA-l was stable up to 1 year after vector injection.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1016/j.atherosclerosis.2005.07.009"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows its main use"
+        }
+      ]
+    },
+    {
       "name": "td group I intron (phage T4), shortened",
       "display_name": "td group I intron (phage T4), shortened",
       "marker": null,
@@ -141377,6 +143950,166 @@
           "supersedes": null,
           "source_read": "full_text",
           "usefulness": "high"
+        }
+      ]
+    },
+    {
+      "name": "telRL (phage N15)",
+      "display_name": "telRL (phage N15)",
+      "marker": null,
+      "slug": "telRL_phage_N15",
+      "feature_type": "misc_recomb",
+      "kind": "dna",
+      "source_accession": "GenBank:U63086",
+      "so_term": "SO:0000298",
+      "so_name": "recombination_feature",
+      "part_type": "recombination_site",
+      "hosts": [
+        "e_coli",
+        "in_vitro"
+      ],
+      "synonyms": [
+        "telRL",
+        "TelN site",
+        "N15 telomere resolution site"
+      ],
+      "collections": [],
+      "description": "Site where the enzyme TelN of phage N15 cuts DNA and closes each new end into a hairpin. It turns a plasmid into linear DNA with closed ends. TelN has to be supplied, as purified enzyme or by its gene.",
+      "length": 56,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "telR",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 0,
+          "end": 28,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "telL",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 28,
+          "end": 56,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "telO",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 17,
+          "end": 39,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Deneke J, Ziegelin G, Lurz R, Lanka E",
+          "title": "The protelomerase of temperate Escherichia coli phage N15 has cleaving-joining activity.",
+          "journal": "Proc Natl Acad Sci U S A. 2000;97(14):7721-6",
+          "pmid": "10884403",
+          "doi": "10.1073/pnas.97.14.7721",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10884403/"
+        },
+        {
+          "authors": "Heinrich J, Schultz J, Bosse M, Ziegelin G, Lanka E, Moelling K",
+          "title": "Linear closed mini DNA generated by the prokaryotic cleaving-joining enzyme TelN is functional in mammalian cells.",
+          "journal": "J Mol Med (Berl). 2002;80(10):648-54",
+          "pmid": "12395149",
+          "doi": "10.1007/s00109-002-0362-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12395149/"
+        },
+        {
+          "authors": "Bishop DC, Caproni L, Gowrishankar K, Legiewicz M, Karbowniczek K, Tite J, Gottlieb DJ, Micklethwaite KP",
+          "title": "CAR T Cell Generation by piggyBac Transposition from Linear Doggybone DNA Vectors Requires Transposon DNA-Flanking Regions.",
+          "journal": "Mol Ther Methods Clin Dev. 2020;17:359-368",
+          "pmid": "32071928",
+          "doi": "10.1016/j.omtm.2019.12.020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32071928/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "U63086 (phage N15 telomerase gene telN) 35..90, identical over 56 bp; the record labels the span telRL-site. Same bases in AF064539 (phage N15, complete genome) 24775..24830.",
+      "functional_claims": [
+        {
+          "id": "sufficient",
+          "type": "recognition_specificity",
+          "label": "The 56 bp telRL site is enough for TelN to cut and rejoin.",
+          "value": {
+            "length_bp": 56,
+            "enzyme": "TelN"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "10884403",
+            "quote": "The telRL sequence is sufficient for TelN-mediated processing.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1073/pnas.97.14.7721"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "nothing else is needed next to it"
+        },
+        {
+          "id": "ends",
+          "type": "function",
+          "label": "TelN turns circular and linear plasmid DNA with the site into linear DNA with closed ends.",
+          "value": {
+            "enzyme": "TelN"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "10884403",
+            "quote": "Purified TelN processes circular and linear plasmid DNA containing the proposed target site telRL to produce linear double-stranded DNA with covalently closed ends.",
+            "quote_source": "primary",
+            "section": "abstract",
+            "doi": "10.1073/pnas.97.14.7721"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it does"
         }
       ]
     },
@@ -150289,6 +153022,189 @@
       ]
     },
     {
+      "name": "TurboGFP",
+      "display_name": "TurboGFP",
+      "marker": null,
+      "slug": "TurboGFP",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:ADD23343.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "fluorescent",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "turboGFP",
+        "tGFP"
+      ],
+      "collections": [],
+      "description": "Engineered variant of copGFP, the green fluorescent protein of a marine copepod. It is described as folding faster and glowing more brightly than copGFP.",
+      "length": 232,
+      "protein_length_aa": 232,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "K37E",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 36,
+          "end": 37,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "V124M",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 123,
+          "end": 124,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "V156D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 155,
+          "end": 156,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "V158D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 157,
+          "end": 158,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "A162T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 161,
+          "end": 162,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "F175S",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 174,
+          "end": 175,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "L207D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "I226D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 225,
+          "end": 226,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "F228D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 227,
+          "end": 228,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Reyes Caldas PA, Zhu J, Breakspear A, Thapa SP, Toru\u00f1o TY, Perilla-Henao LM, Casteel C, Faulkner CR, Coaker G",
+          "title": "Effectors from a Bacterial Vector-Borne Pathogen Exhibit Diverse Subcellular Localization, Expression Profiles, and Manipulation of Plant Defense.",
+          "journal": "Mol Plant Microbe Interact. 2022;35(12):1067-1080",
+          "pmid": "35952362",
+          "doi": "10.1094/MPMI-05-22-0114-R",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35952362/"
+        },
+        {
+          "authors": "Koelsch KA, Wang Y, Maier-Moore JS, Sawalha AH, Wren JD",
+          "title": "GFP affects human T cell activation and cytokine production following in vitro stimulation.",
+          "journal": "PLoS One. 2013;8(4):e50068",
+          "pmid": "23577054",
+          "doi": "10.1371/journal.pone.0050068",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23577054/"
+        },
+        {
+          "authors": "Evdokimov AG, Pokross ME, Egorov NS, Zaraisky AG, Yampolsky IV, Merzlyak EM, Shkoporov AN, Sander I, Lukyanov KA, Chudakov DM",
+          "title": "Structural basis for the fast maturation of Arthropoda green fluorescent protein.",
+          "journal": "EMBO Rep. 2006;7(10):1006-12",
+          "pmid": "16936637",
+          "doi": "10.1038/sj.embor.7400787",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16936637/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI ADD23343.1 (turboGFP of the cloning vector UAS-Tc-bhsp-tGFP), the whole 232 aa.",
+      "functional_claims": [
+        {
+          "id": "faster_folding",
+          "type": "biophysics",
+          "label": "TurboGFP is a copGFP variant that folds faster and fluoresces more.",
+          "value": {
+            "relative_to": "copGFP"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35952362",
+            "quote": "turboGFP is a copGFP variant with more rapid folding and increased fluorescence",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1094/MPMI-05-22-0114-R"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-26"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over copGFP"
+        }
+      ]
+    },
+    {
       "name": "TurboID",
       "display_name": "TurboID",
       "marker": null,
@@ -157876,7 +160792,7 @@
       "id": "promoter",
       "label": "Promoters",
       "definition": "Starts transcription of what follows it.",
-      "n_parts": 259
+      "n_parts": 261
     },
     {
       "id": "enhancer_insulator",
@@ -157894,13 +160810,13 @@
       "id": "rbs_utr",
       "label": "RBS and UTRs",
       "definition": "Part of an mRNA outside the protein that sets how well it is translated: ribosome binding sites, Kozak sequences, IRES, 5' and 3' untranslated regions.",
-      "n_parts": 26
+      "n_parts": 27
     },
     {
       "id": "terminator",
       "label": "Terminators and polyA signals",
       "definition": "Ends a transcript.",
-      "n_parts": 87
+      "n_parts": 90
     },
     {
       "id": "intron",
@@ -157912,7 +160828,7 @@
       "id": "rna",
       "label": "Guide RNAs, ribozymes and other RNAs",
       "definition": "Works as an RNA: guide RNA scaffolds, ribozymes, tRNAs, microRNA parts, protein-binding hairpins.",
-      "n_parts": 54
+      "n_parts": 56
     },
     {
       "id": "origin",
@@ -157924,7 +160840,7 @@
       "id": "recombination_site",
       "label": "Recombination sites",
       "definition": "Site recognised by a recombinase or integrase, or an arm for homologous recombination.",
-      "n_parts": 66
+      "n_parts": 67
     },
     {
       "id": "transposon",
@@ -157960,7 +160876,7 @@
       "id": "fluorescent",
       "label": "Fluorescent proteins",
       "definition": "Protein that fluoresces, or a piece of a split one.",
-      "n_parts": 82
+      "n_parts": 89
     },
     {
       "id": "reporter",
@@ -157996,7 +160912,7 @@
       "id": "viral_protein",
       "label": "Viral proteins",
       "definition": "Protein of a virus or phage used to make virus particles or carried along in viral vectors.",
-      "n_parts": 29
+      "n_parts": 30
     },
     {
       "id": "tag",
@@ -158008,7 +160924,7 @@
       "id": "localization",
       "label": "Localization signals",
       "definition": "Sends a protein to a place in or outside the cell: nuclear localization signals, signal peptides, membrane anchors.",
-      "n_parts": 33
+      "n_parts": 39
     },
     {
       "id": "linker_cleavage",
@@ -158020,7 +160936,7 @@
       "id": "degron",
       "label": "Degrons",
       "definition": "Makes the protein it is fused to short-lived, always or when a drug is added or removed.",
-      "n_parts": 14
+      "n_parts": 16
     },
     {
       "id": "switch",
@@ -158046,7 +160962,7 @@
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 346
+      "n_parts": 349
     },
     {
       "id": "pseudomonas",
@@ -158136,25 +161052,25 @@
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 82
+      "n_parts": 84
     },
     {
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 324
+      "n_parts": 337
     },
     {
       "id": "insect",
       "label": "Insect cells",
       "broader": null,
-      "n_parts": 79
+      "n_parts": 81
     },
     {
       "id": "zebrafish",
       "label": "Zebrafish",
       "broader": null,
-      "n_parts": 27
+      "n_parts": 28
     },
     {
       "id": "plants",
@@ -158166,13 +161082,13 @@
       "id": "in_vitro",
       "label": "In vitro",
       "broader": null,
-      "n_parts": 36
+      "n_parts": 37
     },
     {
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 283
+      "n_parts": 289
     }
   ],
   "retired": [
