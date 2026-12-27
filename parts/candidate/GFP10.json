@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "slug": "GFP10",
+  "locus": "GFP10",
+  "id": "GFP10",
+  "description": "Short tag of the tripartite split GFP, used to detect whether two proteins bind each other. Fuse it to one protein, put the matching GFP11 on the other, and supply GFP1-9: green fluorescence appears where the two proteins meet.",
+  "molecule_type": "protein",
+  "part_type": "fluorescent",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "DLPDDHYLSTQTILSKDLN",
+  "references": [
+    {
+      "authors": "Cabantous S, Nguyen HB, Pedelacq JD, Koraïchi F, Chaudhary A, Ganguly K, Lockard MA, Favre G, Terwilliger TC, Waldo GS",
+      "title": "A new protein-protein interaction sensor based on tripartite split-GFP association.",
+      "journal": "Sci Rep. 2013;3:2854",
+      "pubmed_id": "24092409",
+      "comment": "doi:10.1038/srep02854"
+    },
+    {
+      "authors": "Pedelacq JD, Waldo GS, Cabantous S",
+      "title": "High-Throughput Protein-Protein Interaction Assays Using Tripartite Split-GFP Complementation.",
+      "journal": "Methods Mol Biol. 2019;2025:423-437",
+      "pubmed_id": "31267465",
+      "comment": "doi:10.1007/978-1-4939-9624-7_20"
+    },
+    {
+      "authors": "Liu TY, Chou WC, Chen WY, Chu CY, Dai CY, Wu PY",
+      "title": "Detection of membrane protein-protein interaction in planta based on dual-intein-coupled tripartite split-GFP association.",
+      "journal": "Plant J. 2018;94(3):426-438",
+      "pubmed_id": "29451720",
+      "comment": "doi:10.1111/tpj.13874"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 19,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "GFP10"
+        ],
+        "synonym": [
+          "GFP 10",
+          "GFP S10",
+          "GFP beta-strand 10",
+          "DLPDDHYLSTQTILSKDLN"
+        ],
+        "note": [
+          "Strand 10 of superfolder GFP, evolved for solubility and for joining GFP1-9 (Cabantous et al. 2013, who give the piece as residues 194-212). A designed sequence, so no natural protein holds it."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniParc:UPI002B4425D1",
+          "PDB:4KF5"
+        ],
+        "cognate": [
+          "GFP1-9",
+          "GFP11 (tripartite split GFP)"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "mammalian",
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniParc UPI002B4425D1 (sequence 7 of patent US 10782304, a GFP10 tag) residues 2..20, identical over 19 aa. PDB 4KF5 chain C, a red fluorescent protein with a GFP10-11 hairpin, holds the same residues."
+  },
+  "functional_claims": [
+    {
+      "id": "principle",
+      "type": "detection",
+      "label": "The three pieces give a fluorescent GFP when the two tagged proteins bind each other. This was shown in E. coli and in mammalian cells.",
+      "value": {
+        "pieces": [
+          "GFP1-9",
+          "GFP10",
+          "GFP11"
+        ],
+        "hosts": [
+          "E. coli",
+          "mammalian cells"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24092409",
+        "quote": "When proteins interact, GFP10 and GFP11 self-associate with GFP1-9 to reconstitute a functional GFP.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1038/srep02854"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the system does",
+      "source_read": "full_text"
+    },
+    {
+      "id": "irreversible",
+      "type": "caveat",
+      "label": "Once the three pieces have joined they do not come apart, so the signal does not show that an interaction has ended.",
+      "value": {
+        "reversible": false
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24092409",
+        "quote": "Although association of the 3-body GFP fragments is currently irreversible",
+        "quote_source": "primary",
+        "section": "discussion",
+        "doi": "10.1038/srep02854"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "limits what the signal means",
+      "source_read": "full_text"
+    },
+    {
+      "id": "e_coli",
+      "type": "application",
+      "label": "A protocol describes the tripartite split GFP assay for protein-protein interactions in E. coli cells or in cell extracts.",
+      "value": {
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "31267465",
+        "quote": "a protocol for monitoring protein-protein interactions in E. coli cells or in cell extracts using a tripartite split-GFP system",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1007/978-1-4939-9624-7_20"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "host and protocol",
+      "source_read": "abstract"
+    },
+    {
+      "id": "plants",
+      "type": "application",
+      "label": "The tripartite split GFP also works in plants, shown in leaves of Nicotiana benthamiana, with no background signal.",
+      "value": {
+        "host": "Nicotiana benthamiana"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29451720",
+        "quote": "we demonstrate the utility of the tripartite split-GFP association in plant cells and affirm that the tripartite split-GFP system yields no spurious background signal",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1111/tpj.13874"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "host",
+      "source_read": "abstract"
+    }
+  ]
+}

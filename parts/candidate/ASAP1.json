@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "slug": "ASAP1",
+  "locus": "ASAP1",
+  "id": "ASAP1",
+  "description": "Voltage sensor: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. It sits in the outer membrane and follows single action potentials of neurons. Later members of the family, such as ASAP2s and JEDI-2P, give a larger signal.",
+  "molecule_type": "protein",
+  "part_type": "reporter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLNTLDAVIVVGTLLINMTYSFSDLAAFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNTDQMPQMVTLLRVLRIVILIRIFRLASQKKQLEVVT",
+  "references": [
+    {
+      "authors": "St-Pierre F, Marshall JD, Yang Y, Gong Y, Schnitzer MJ, Lin MZ",
+      "title": "High-fidelity optical reporting of neuronal electrical activity with an ultrafast fluorescent voltage sensor.",
+      "journal": "Nat Neurosci. 2014;17(6):884-9",
+      "pubmed_id": "24755780",
+      "comment": "doi:10.1038/nn.3709"
+    },
+    {
+      "authors": "Chamberland S, Yang HH, Pan MM, Evans SW, Guan S, Chavarha M, Yang Y, Salesse C, Wu H, Wu JC, Clandinin TR, Toth K, Lin MZ, St-Pierre F",
+      "title": "Fast two-photon imaging of subcellular voltage dynamics in neuronal tissue with genetically encoded indicators.",
+      "journal": "Elife. 2017;6",
+      "pubmed_id": "28749338",
+      "comment": "doi:10.7554/eLife.25690"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 427,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ASAP1"
+        ],
+        "synonym": [
+          "Accelerated Sensor of Action Potentials 1"
+        ],
+        "note": [
+          "Circularly permuted GFP inside a voltage-sensing domain from a chicken phosphatase."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:AHV90412.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI AHV90412.1 (voltage sensor ASAP1; St-Pierre et al. 2014), the whole 427 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "response",
+      "type": "biophysics",
+      "label": "In human HEK293A cells, the fluorescence of ASAP1 changes by -44% for steps from -120 to 50 mV.",
+      "value": {
+        "dF_over_F": "-44.4%",
+        "from_mV": -120,
+        "to_mV": 50
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24755780",
+        "doi": "10.1038/nn.3709",
+        "quote": "When expressed in HEK293A cells, ASAP1 responded to voltage steps from −120 to 50 mV with a total fluorescence change (ΔF/F) of −44.4 ± 2.4%",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "size and direction of the signal",
+      "source_read": "full_text"
+    },
+    {
+      "id": "speed",
+      "type": "biophysics",
+      "label": "ASAP1 responds within about 2 ms in both directions.",
+      "value": {
+        "on_ms": 2.1,
+        "off_ms": 2.0
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24755780",
+        "doi": "10.1038/nn.3709",
+        "quote": "ASAP1 had rapid biexponential kinetics, with activation and inactivation characterized by a fast component with time constants of 2.1 ± 0.2 ms and 2.0 ± 0.1 ms, respectively",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "fast enough for action potentials",
+      "source_read": "full_text"
+    },
+    {
+      "id": "design",
+      "type": "structure",
+      "label": "A circularly permuted GFP sits in an extracellular loop of a voltage-sensing domain.",
+      "value": {
+        "insert": "circularly permuted GFP"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24755780",
+        "doi": "10.1038/nn.3709",
+        "quote": "a voltage sensor design in which a circularly permuted green fluorescent protein is inserted in an extracellular loop of a voltage-sensing domain",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "how it works",
+      "source_read": "abstract"
+    }
+  ]
+}

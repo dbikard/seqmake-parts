@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "slug": "ThermoCas9",
+  "locus": "ThermoCas9",
+  "id": "ThermoCas9",
+  "description": "Cas9 from a heat-loving Geobacillus, active from 20 to 70 °C, for editing bacteria that grow hot. It also edits human cells. It needs its own guide RNA, not that of SpCas9, and cuts best beside NNNNCNAA or NNNNCMCA (M is A or C).",
+  "molecule_type": "protein",
+  "part_type": "editing",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKYKIGLDIGITSIGWAVINLDIPRIEDLGVRIFDRAENPKTGESLALPRRLARSARRRLRRRKHRLERIRRLFVREGILTKEELNKLFEKKHEIDVWQLRVEALDRKLNNDELARILLHLAKRRGFRSNRKSERTNKENSTMLKHIEENQSILSSYRTVAEMVVKDPKFSLHKRNKEDNYTNTVARDDLEREIKLIFAKQREYGNIVCTEAFEHEYISIWASQRPFASKDDIEKKVGFCTFEPKEKRAPKATYTFQSFTVWEHINKLRLVSPGGIRALTDDERRLIYKQAFHKNKITFHDVRTLLNLPDDTRFKGLLYDRNTTLKENEKVRFLELGAYHKIRKAIDSVYGKGAAKSFRPIDFDTFGYALTMFKDDTDIRSYLRNEYEQNGKRMENLADKVYDEELIEELLNLSFSKFGHLSLKALRNILPYMEQGEVYSTACERAGYTFTGPKKKQKTVLLPNIPPIANPVVMRALTQARKVVNAIIKKYGSPVSIHIELARELSQSFDERRKMQKEQEGNRKKNETAIRQLVEYGLTLNPTGLDIVKFKLWSEQNGKCAYSLQPIEIERLLEPGYTEVDHVIPYSRSLDDSYTNKVLVLTKENREKGNRTPAEYLGLGSERWQQFETFVLTNKQFSKKKRDRLLRLHYDENEENEFKNRNLNDTRYISRFLANFIREHLKFADSDDKQKVYTVNGRITAHLRSRWNFNKNREESNLHHAVDAAIVACTTPSDIARVTAFYQRREQNKELSKKTDPQFPQPWPHFADELQARLSKNPKESIKALNLGNYDNEKLESLQPVFVSRMPKRSITGAAHQETLRRYIGIDERSGKIQTVVKKKLSEIQLDKTGHFPMYGKESDPRTYEAIRQRLLEHNNDPKKAFQEPLYKPKKNGELGPIIRTIKIIDTTNQVIPLNDGKTVAYNSNIVRVDVFEKDGKYYCVPIYTIDMMKGILPNKAIEPNKPYSEWKEMTEDYTFRFSLYPNDLIRIEFPREKTIKTAVGEEIKIKDLFAYYQTIDSSNGGLSLVSHDNNFSLRSIGSRTLKRFEKYQVDVLGNIYKVRGEKRVGVASSSHSKAGETIRPL",
+  "references": [
+    {
+      "authors": "Mougiakos I, Mohanraju P, Bosma EF, Vrouwe V, Finger Bou M, Naduthodi MIS, Gussak A, Brinkman RBL, van Kranenburg R, van der Oost J",
+      "title": "Characterizing a thermostable Cas9 for bacterial genome editing and silencing.",
+      "journal": "Nat Commun. 2017;8(1):1647",
+      "pubmed_id": "29162801",
+      "comment": "doi:10.1038/s41467-017-01591-4"
+    },
+    {
+      "authors": "Trasanidou D, Barendse P, Bouzetos E, de Haan L, Bouwmeester H, Staals RHJ, Mougiakos I, van der Oost J",
+      "title": "Efficient Genome and Base Editing in Human Cells Using ThermoCas9.",
+      "journal": "CRISPR J. 2023;6(3):278-288",
+      "pubmed_id": "37134217",
+      "comment": "doi:10.1089/crispr.2023.0005"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 1082,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ThermoCas9"
+        ],
+        "synonym": [
+          "GtCas9"
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:ARP41326.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "bacillus",
+    "pseudomonas",
+    "in_vitro"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI ARP41326.1 (Cas9 of Geobacillus thermodenitrificans T12), the whole 1082 aa. Same protein in WP_087959824.1."
+  },
+  "functional_claims": [
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "label": "In the test tube ThermoCas9 cuts from 20 to 70 °C.",
+      "value": {
+        "min_C": 20,
+        "max_C": 70
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29162801",
+        "doi": "10.1038/s41467-017-01591-4",
+        "quote": "We show that in vitro ThermoCas9 is active between 20 and 70 °C, has stringent PAM-preference at lower temperatures",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why to choose it",
+      "source_read": "abstract"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "label": "The best targets have CNAA or CMCA at positions 5 to 8 after the target sequence.",
+      "value": {
+        "PAM": "NNNNCNAA, NNNNCMCA"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29162801",
+        "doi": "10.1038/s41467-017-01591-4",
+        "quote": "the most digested target fragments consisted of PAM sequences (fifth to eighth PAM positions) 5′-CNAA-3′ and 5′-CMCA-3′",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "choice of the target",
+      "source_read": "full_text"
+    },
+    {
+      "id": "bacteria",
+      "type": "host_range",
+      "label": "It served to delete and silence genes in Bacillus smithii at 55 °C and to delete genes in Pseudomonas putida at 37 °C.",
+      "value": {
+        "organisms": "Bacillus smithii, Pseudomonas putida"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29162801",
+        "doi": "10.1038/s41467-017-01591-4",
+        "quote": "We develop ThermoCas9-based engineering tools for gene deletion and transcriptional silencing at 55 °C in Bacillus smithii and for gene deletion at 37 °C in Pseudomonas putida.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it works",
+      "source_read": "abstract"
+    },
+    {
+      "id": "human",
+      "type": "host_range",
+      "label": "It edits the genome of human cells.",
+      "value": {
+        "organism": "human cells"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "37134217",
+        "doi": "10.1089/crispr.2023.0005",
+        "quote": "is active in human cells, and it can be used as an efficient genome editing tool, especially for gene disruption",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it works",
+      "source_read": "abstract"
+    }
+  ]
+}

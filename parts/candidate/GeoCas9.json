@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "slug": "GeoCas9",
+  "locus": "GeoCas9",
+  "id": "GeoCas9",
+  "description": "Cas9 from Geobacillus stearothermophilus that stays active up to 70 °C, for cutting DNA in the test tube. Reports on human cells disagree: the first found good editing, a later one hardly any, and made the improved form iGeoCas9. It needs its own guide RNA and cuts beside NNNNCRAA (R is A or G).",
+  "molecule_type": "protein",
+  "part_type": "editing",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MRYKIGLDIGITSVGWAVMNLDIPRIEDLGVRIFDRAENPQTGESLALPRRLARSARRRLRRRKHRLERIRRLVIREGILTKEELDKLFEEKHEIDVWQLRVEALDRKLNNDELARVLLHLAKRRGFKSNRKSERSNKENSTMLKHIEENRAILSSYRTVGEMIVKDPKFALHKRNKGENYTNTIARDDLEREIRLIFSKQREFGNMSCTEEFENEYITIWASQRPVASKDDIEKKVGFCTFEPKEKRAPKATYTFQSFIAWEHINKLRLISPSGARGLTDEERRLLYEQAFQKNKITYHDIRTLLHLPDDTYFKGIVYDRGESRKQNENIRFLELDAYHQIRKAVDKVYGKGKSSSFLPIDFDTFGYALTLFKDDADIHSYLRNEYEQNGKRMPNLANKVYDNELIEELLNLSFTKFGHLSLKALRSILPYMEQGEVYSSACERAGYTFTGPKKKQKTMLLPNIPPIANPVVMRALTQARKVVNAIIKKYGSPVSIHIELARDLSQTFDERRKTKKEQDENRKKNETAIRQLMEYGLTLNPTGHDIVKFKLWSEQNGRCAYSLQPIEIERLLEPGYVEVDHVIPYSRSLDDSYTNKVLVLTRENREKGNRIPAEYLGVGTERWQQFETFVLTNKQFSKKKRDRLLRLHYDENEETEFKNRNLNDTRYISRFFANFIREHLKFAESDDKQKVYTVNGRVTAHLRSRWEFNKNREESDLHHAVDAVIVACTTPSDIAKVTAFYQRREQNKELAKKTEPHFPQPWPHFADELRARLSKHPKESIKALNLGNYDDQKLESLQPVFVSRMPKRSVTGAAHQETLRRYVGIDERSGKIQTVVKTKLSEIKLDASGHFPMYGKESDPRTYEAIRQRLLEHNNDPKKAFQEPLYKPKKNGEPGPVIRTVKIIDTKNQVIPLNDGKTVAYNSNIVRVDVFEKDGKYYCVPVYTMDIMKGILPNKAIEPNKPYSEWKEMTEDYTFRFSLYPNDLIRIELPREKTVKTAAGEEINVKDVFVYYKTIDSANGGLELISHDHRFSLRGVGSRTLKRFEKYQVDVLGNIYKVRGEKRVGLASSAHSKPGKTIRPLQSTRD",
+  "references": [
+    {
+      "authors": "Harrington LB, Paez-Espino D, Staahl BT, Chen JS, Ma E, Kyrpides NC, Doudna JA",
+      "title": "A thermostable Cas9 with increased lifetime in human plasma.",
+      "journal": "Nat Commun. 2017;8(1):1424",
+      "pubmed_id": "29127284",
+      "comment": "doi:10.1038/s41467-017-01408-4"
+    },
+    {
+      "authors": "Eggers AR, Chen K, Soczek KM, Tuck OT, Doherty EE, Xu B, Trinidad MI, Thornton BW, Yoon PH, Doudna JA",
+      "title": "Rapid DNA unwinding accelerates genome editing by engineered CRISPR-Cas9.",
+      "journal": "Cell. 2024;187(13):3249-3261.e14",
+      "pubmed_id": "38781968",
+      "comment": "doi:10.1016/j.cell.2024.04.031"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 1087,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "GeoCas9"
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:WP_033016936.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "in_vitro",
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI WP_033016936.1 (type II CRISPR RNA-guided endonuclease Cas9, Geobacillus stearothermophilus), the whole 1087 aa. The cryo-EM structure PDB 8UZA has the same sequence, apart from two changes that inactivate it."
+  },
+  "functional_claims": [
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "label": "GeoCas9 cuts DNA in the test tube up to 70 °C, SpCas9 only up to 45 °C.",
+      "value": {
+        "max_C": 70,
+        "SpCas9_max_C": 45
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29127284",
+        "doi": "10.1038/s41467-017-01408-4",
+        "quote": "GeoCas9 is active at temperatures up to 70 °C, compared to 45 °C for Streptococcus pyogenes Cas9 (SpyCas9)",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why to choose it",
+      "source_read": "abstract"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "label": "Its PAM is NNNNCRAA.",
+      "value": {
+        "PAM": "NNNNCRAA"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29127284",
+        "doi": "10.1038/s41467-017-01408-4",
+        "quote": "revealing a complete PAM sequence of 5′-NNNNCRAA-3′",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "choice of the target",
+      "source_read": "full_text"
+    },
+    {
+      "id": "rnp",
+      "type": "host_range",
+      "label": "The first report found editing in human HEK293T cells when the purified protein with its guide RNA was delivered.",
+      "value": {
+        "delivery": "ribonucleoprotein"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29127284",
+        "doi": "10.1038/s41467-017-01408-4",
+        "quote": "We also found that GeoCas9 is an effective tool for editing mammalian genomes when delivered as a ribonucleoprotein (RNP) complex.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "the first report",
+      "source_read": "abstract"
+    },
+    {
+      "id": "human_cells",
+      "type": "caveat",
+      "label": "Later work found it almost inactive in cultured human cells, and improved it by changes in one domain.",
+      "value": {
+        "improved_form": "iGeoCas9"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "38781968",
+        "doi": "10.1016/j.cell.2024.04.031",
+        "quote": "initial experimentation demonstrated Geobacillus stearothermophilus Cas9 (GeoCas9) to be virtually inactive when used in cultured human cells",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "can spoil an experiment",
+      "source_read": "abstract"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "slug": "ASAP2s",
+  "locus": "ASAP2s",
+  "id": "ASAP2s",
+  "description": "Voltage sensor: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. One change from ASAP1 gives it a larger signal, but it recovers about ten times more slowly. It is used in neurons, also under two-photon light.",
+  "molecule_type": "protein",
+  "part_type": "reporter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLNTLDAVIVVGTLLINMTYSFSDLAAFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNTDQMPQMVTLLRVLRIVILIRIFQLASQKKQLEVVT",
+  "references": [
+    {
+      "authors": "Chamberland S, Yang HH, Pan MM, Evans SW, Guan S, Chavarha M, Yang Y, Salesse C, Wu H, Wu JC, Clandinin TR, Toth K, Lin MZ, St-Pierre F",
+      "title": "Fast two-photon imaging of subcellular voltage dynamics in neuronal tissue with genetically encoded indicators.",
+      "journal": "Elife. 2017;6",
+      "pubmed_id": "28749338",
+      "comment": "doi:10.7554/eLife.25690"
+    },
+    {
+      "authors": "St-Pierre F, Marshall JD, Yang Y, Gong Y, Schnitzer MJ, Lin MZ",
+      "title": "High-fidelity optical reporting of neuronal electrical activity with an ultrafast fluorescent voltage sensor.",
+      "journal": "Nat Neurosci. 2014;17(6):884-9",
+      "pubmed_id": "24755780",
+      "comment": "doi:10.1038/nn.3709"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 427,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ASAP2s"
+        ],
+        "note": [
+          "ASAP1 with R415Q, which removes one of the positive charges that sense the voltage."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:ASW31099.1",
+          "GenBank:MF682491.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "ASAP1"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 414,
+      "end": 415,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "R415Q"
+        ],
+        "parent": [
+          "ASAP2s"
+        ],
+        "note": [
+          "Gln here, Arg in ASAP1."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "insect"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI ASW31099.1 (CDS of GenBank MF682491.1, ASAP2s), the whole 427 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "response",
+      "type": "sequence_variant",
+      "label": "For a step of 100 mV in human HEK293A cells, the fluorescence of ASAP2s falls by 39%, that of ASAP1 by 23%.",
+      "value": {
+        "ASAP2s": "-38.7%",
+        "ASAP1": "-23.3%",
+        "step_mV": 100
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28749338",
+        "doi": "10.7554/eLife.25690",
+        "quote": "In response to a 1 s, 100 mV depolarization from –70 mV in HEK293A cells, ASAP2s exhibited a steady-state fluorescence change of –38.7 ± 1.1%, versus –23.3 ± 1.1% for ASAP1",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gain over ASAP1",
+      "source_read": "full_text"
+    },
+    {
+      "id": "off_rate",
+      "type": "caveat",
+      "label": "ASAP2s recovers after repolarization about ten times more slowly than ASAP1.",
+      "value": {
+        "off_ms": 24
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28749338",
+        "doi": "10.7554/eLife.25690",
+        "quote": "fast response to repolarization (fast off-rate) was 24 ms or ~10 fold slower than ASAP1",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "limits fast spike trains",
+      "source_read": "full_text"
+    },
+    {
+      "id": "fly",
+      "type": "host_range",
+      "label": "ASAP2s reported voltage changes in cultured brain slices and in Drosophila under two-photon light.",
+      "value": {
+        "organisms": "cultured brain slices, Drosophila"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28749338",
+        "doi": "10.7554/eLife.25690",
+        "quote": "We also show that ASAP2s enables two-photon imaging of graded potentials in organotypic slice cultures and in Drosophila.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it works",
+      "source_read": "abstract"
+    }
+  ],
+  "variant_rationale": "A named sensor with a larger and slower response than ASAP1."
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "slug": "p65_AD_long",
+  "locus": "p65_AD_long",
+  "id": "p65_AD_long",
+  "description": "Longer form of the activation domain of human p65 (RelA), as in the activator dCas9-VPR. There it sits between VP64 and Rta and helps to switch on the gene that the guide RNA finds. On dCas9 alone it was no stronger than VP64, so it is used in combination.",
+  "molecule_type": "protein",
+  "part_type": "regulator",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "QYLPDTDDRHRIEEKRKRTYETFKSIMKKSPFSGPTDPRPPPRRIAVPSRSSASVPKPAPQPYPFTSSLSTINYDEFPTMVFPSGQISQASALAPAPPQVLPQAPAPAPAPAMVSALAQAPAPVPVLAPGPPQAVAPPAPKPTQAGEGTLSEALLQLQFDDEDLGALLGNSTDPAVFTDLASVDNSEFQQLLNQGIPVAPHTTEPMLMEYPEAITRLVTGAQRPPDPAPAPLGAPGLPNGLLSGDEDFSSIADMDFSALL",
+  "references": [
+    {
+      "authors": "Chavez A, Scheiman J, Vora S, Pruitt BW, Tuttle M, P R Iyer E, Lin S, Kiani S, Guzman CD, Wiegand DJ, Ter-Ovanesyan D, Braff JL, Davidsohn N, Housden BE, Perrimon N, Weiss R, Aach J, Collins JJ, Church GM",
+      "title": "Highly efficient Cas9-mediated transcriptional programming.",
+      "journal": "Nat Methods. 2015;12(4):326-8",
+      "pubmed_id": "25730490",
+      "comment": "doi:10.1038/nmeth.3312"
+    },
+    {
+      "authors": "Schmitz ML, Baeuerle PA",
+      "title": "The p65 subunit is responsible for the strong transcription activating potential of NF-kappa B.",
+      "journal": "EMBO J. 1991;10(12):3805-17",
+      "pubmed_id": "1935902",
+      "comment": "doi:10.1002/j.1460-2075.1991.tb04950.x"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 260,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "p65 AD (VPR form)"
+        ],
+        "synonym": [
+          "p65 activation domain of VPR"
+        ],
+        "note": [
+          "Residues 287-546 of human p65. The activation domain TA2 is complete; the last five residues of TA1, at the very end of p65, are missing."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:Q04206"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "p65 AD"
+        ],
+        "component": [
+          "p65 AD"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q04206 (TF65_HUMAN, transcription factor p65) residues 287..546, identical over 260 aa. Same sequence encoded in GenBank PZ267686.1 (dCas9.Dest40) 5400..6179."
+  },
+  "functional_claims": [
+    {
+      "id": "vpr",
+      "type": "application",
+      "label": "Adding p65 and Rta in tandem to dCas9-VP64 gave a stronger activator, VPR.",
+      "value": {
+        "fusion": "dCas9-VP64-p65-Rta"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25730490",
+        "doi": "10.1038/nmeth.3312",
+        "quote": "Further improvement was observed when both p65 and Rta were fused in tandem to VP64, generating a hybrid VP64-p65-Rta tripartite activator (hereon referred to as VPR)",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "its main use",
+      "source_read": "full_text"
+    },
+    {
+      "id": "alone",
+      "type": "caveat",
+      "label": "Alone on dCas9, p65 was no stronger an activator than VP64.",
+      "value": {
+        "compared_with": "dCas9-VP64"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25730490",
+        "doi": "10.1038/nmeth.3312",
+        "quote": "Nonetheless, neither the p65 nor the Rta hybrids were stronger activators than the commonly used dCas9-VP64 protein.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "do not use it alone",
+      "source_read": "full_text"
+    },
+    {
+      "id": "ta2",
+      "type": "domain_function",
+      "label": "The last third of p65 holds two activation domains, which each work by themselves in mammalian cells.",
+      "value": {
+        "domains": "TA1 (last 30 residues), TA2 (90 residues before it)"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1935902",
+        "doi": "10.1002/j.1460-2075.1991.tb04950.x",
+        "quote": "In two mammalian cell lines, TA1 and TA2 acted separately, while in an insect cell line, the two domains were inactive after their separation.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "which regions activate",
+      "source_read": "abstract"
+    }
+  ],
+  "variant_rationale": "The form of VPR activators, with 141 more residues at the front."
+}

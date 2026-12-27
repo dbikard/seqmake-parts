@@ -2369,7 +2369,7 @@ def test_a_relative_is_named_after_the_closest_part(page):
 
 @engine
 def test_repeats_with_unlike_spacers_look_like_a_crispr_array(page):
-    unit = "GTGAACTGCCGAGTAGGTAGCTGATAAC"
+    unit = "GTCTAGTGCCATGTAGCAAGCTGACTAC"          # of no part: a repeat the catalog knows goes by its name
     row = "".join(unit + _filler(32, 4100 + i) for i in range(6)) + unit
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4031) + row + _filler(300, 4032))
     told = [f for f in r["insights"]["findings"] if f["kind"] == "repeat"]
@@ -2795,7 +2795,7 @@ def test_a_turned_round_mapple_and_a_marker_behind_an_intron(page):
     red = _part("mApple")
     late, early = red[171:236], red[12:75]                      # only these two are close to mApple, as in R-iLACCO
     r = _annotate(page, _filler(300, 6361) + _coded("M" + late + "GGTGGSMVSKGEEDNMAII" + early + "DETRKAPQLDSTVGHKLN") + _filler(300, 6362))
-    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "mApple"]
+    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] in ("mApple", "jRGECO1a")]
     assert told and not any("in two stretches" in t for t in told), told
     gene = _coded(_part("SAT1"))[3:]
     for ahead, silent in (("TAAATGACTGTCATACTAACCCATTTTTATAG", True), ("TAAATGACTGTCATTCAAACCCATTTTTATCG", False)):

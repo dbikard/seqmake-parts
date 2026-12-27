@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "slug": "capture_sequence_1",
+  "locus": "capture_sequence_1",
+  "id": "capture_sequence_1",
+  "description": "Short sequence built into a guide RNA so that 10x Genomics single-cell kits can read which guide a mammalian cell received. Put it in stem loop 2 of the guide scaffold: at the 3' end it weakens the guide.",
+  "molecule_type": "DNA",
+  "part_type": "rna",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GCTTTAAGGCCGGTCCTAGCAA",
+  "references": [
+    {
+      "authors": "Replogle JM, Norman TM, Xu A, Hussmann JA, Chen J, Cogan JZ, Meer EJ, Terry JM, Riordan DP, Srinivas N, Fiddes IT, Arthur JG, Alvarado LJ, Pfeiffer KA, Mikkelsen TS, Weissman JS, Adamson B",
+      "title": "Combinatorial single-cell CRISPR screens by direct guide RNA capture and targeted sequencing.",
+      "journal": "Nat Biotechnol. 2020;38(8):954-961",
+      "pubmed_id": "32231336",
+      "comment": "doi:10.1038/s41587-020-0470-y"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 22,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "capture sequence 1 (10x Genomics)"
+        ],
+        "synonym": [
+          "cs1",
+          "10x capture sequence 1",
+          "10x Genomics capture sequence 1",
+          "10x Feature Barcoding capture sequence 1"
+        ],
+        "note": [
+          "Written in the direction of the guide RNA. The bead primer is its reverse complement."
+        ],
+        "db_xref": [
+          "SO:0000655"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "Replogle et al. 2020 (PMID 32231336), Methods, sequence cs1, identical over 22 bp. A designed sequence, published in the text of the paper."
+  },
+  "functional_claims": [
+    {
+      "id": "primer",
+      "type": "mechanism",
+      "label": "Primers on the 10x Genomics beads anneal to this sequence in the guide RNA, so that the guide is copied into cDNA and read with the transcriptome of the cell.",
+      "value": {
+        "binds": "bead primer with the reverse complement"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32231336",
+        "quote": "These target-specific primers anneal to capture sequences (cs1 and cs2) in modified sgRNA constant regions and thus enable RT of sgRNAs and efficient recording of sgRNA sequences",
+        "quote_source": "primary",
+        "section": "results",
+        "doi": "10.1038/s41587-020-0470-y"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "usefulness": "high",
+      "supersedes": null,
+      "source_read": "full_text"
+    },
+    {
+      "id": "kit",
+      "type": "application",
+      "label": "The beads of the 10x Genomics Chromium Single Cell 3' v3 kits with Feature Barcoding carry the reverse complement of this sequence.",
+      "value": {
+        "kit": "Chromium Single Cell 3' v3 with Feature Barcoding"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32231336",
+        "quote": "The reverse complements of our final capture sequences (cs1 5’-GCTTTAAGGCCGGTCCTAGCAA-3’ and cs2 5’-GCTCACCTATTAGCGGCTAAGG-3’) were incorporated into gel beads in the Chromium Single Cell 3ʹ Reagent Kits v3 with Feature Barcoding technology.",
+        "quote_source": "primary",
+        "section": "methods",
+        "doi": "10.1038/s41587-020-0470-y"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "usefulness": "high",
+      "supersedes": null,
+      "source_read": "full_text"
+    },
+    {
+      "id": "placement",
+      "type": "placement",
+      "label": "Capture sequence 1 goes in a stem loop of the guide scaffold; at the 3' end it compromises guide activity.",
+      "value": {
+        "recommended": "stem loop 2",
+        "avoid": "3' end"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32231336",
+        "quote": "We note that an alternate configuration with incorporation of cs1 at the 3’ end compromises activity and therefore is not recommended",
+        "quote_source": "primary",
+        "section": "results",
+        "doi": "10.1038/s41587-020-0470-y"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "usefulness": "high",
+      "supersedes": null,
+      "source_read": "full_text"
+    },
+    {
+      "id": "knockdown",
+      "type": "application",
+      "label": "In a mammalian CRISPR interference screen, guides with capture sequence 1 gave a median knockdown of 94% when read by 3' capture.",
+      "value": {
+        "host": "mammalian cells",
+        "median_knockdown_pct": 94
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32231336",
+        "quote": "94% for 3’ sgRNA-CR1cs1 capture",
+        "quote_source": "primary",
+        "section": "results",
+        "doi": "10.1038/s41587-020-0470-y"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "usefulness": "high",
+      "supersedes": null,
+      "source_read": "full_text"
+    }
+  ]
+}

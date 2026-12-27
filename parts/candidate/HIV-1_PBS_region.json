@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "slug": "HIV-1_PBS_region",
+  "locus": "HIV-1_PBS_region",
+  "id": "HIV-1_PBS_region",
+  "description": "Primer binding site of HIV-1, with the bases that follow it. A human transfer RNA carried in the virus particle pairs with it and starts reverse transcription. Lentiviral transfer vectors keep it between the 5' LTR and psi.",
+  "molecule_type": "DNA",
+  "part_type": "viral_element",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GTGGCGCCCGAACAGGGACTTGAAAGCGAAAGGGAAACCAGAGGAG",
+  "references": [
+    {
+      "authors": "Larsen KP, Mathiharan YK, Kappel K, Coey AT, Chen DH, Barrero D, Madigan L, Puglisi JD, Skiniotis G, Puglisi EV",
+      "title": "Architecture of an HIV-1 reverse transcriptase initiation complex.",
+      "journal": "Nature. 2018;557(7703):118-122",
+      "pubmed_id": "29695867",
+      "comment": "doi:10.1038/s41586-018-0055-9"
+    },
+    {
+      "authors": "Elgavish T, VanLoock MS, Harvey SC",
+      "title": "Exploring three-dimensional structures of the HIV-1 RNA/tRNALys3 initiation complex.",
+      "journal": "J Mol Biol. 1999;285(2):449-53",
+      "pubmed_id": "9878419",
+      "comment": "doi:10.1006/jmbi.1998.2310"
+    },
+    {
+      "authors": "Wakefield JK, Kang SM, Morrow CD",
+      "title": "Construction of a type 1 human immunodeficiency virus that maintains a primer binding site complementary to tRNA(His).",
+      "journal": "J Virol. 1996;70(2):966-75",
+      "pubmed_id": "8551637",
+      "comment": "doi:10.1128/JVI.70.2.966-975.1996"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 46,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HIV-1 PBS region"
+        ],
+        "synonym": [
+          "HIV-1 primer binding site",
+          "HIV-1 PBS",
+          "lentiviral primer binding site"
+        ],
+        "note": [
+          "From the first base after U5 to the last base before the HIV-1 psi part. The primer binding site proper is the first 18 bases after the leading G."
+        ],
+        "db_xref": [
+          "SO:0000715",
+          "GenBank:K02013"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "primer_bind",
+      "start": 1,
+      "end": 19,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HIV-1 PBS (18 nt)"
+        ],
+        "parent": [
+          "HIV-1 PBS region"
+        ],
+        "note": [
+          "Pairs with the 3' end of tRNA(Lys3)."
+        ],
+        "db_xref": [
+          "SO:0005850"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "K02013 (HIV-1 isolate LAI/BRU genome) 181..226, identical over 46 bp. The HIV-1 HXB2 genome (K03455 635..680) differs at 1 position: C for the T at base 20."
+  },
+  "functional_claims": [
+    {
+      "id": "mechanism-1",
+      "type": "mechanism",
+      "label": "Reverse transcription of HIV-1 starts from a host tRNA(Lys3) carried in the virus particle.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "29695867",
+        "quote": "host tRNALys3, which acts as a primer for initiation of reverse transcription",
+        "quote_source": "primary",
+        "section": "Introduction",
+        "doi": "10.1038/s41586-018-0055-9"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Says why the vector needs it.",
+      "source_read": "full_text"
+    },
+    {
+      "id": "ligand-2",
+      "type": "ligand",
+      "label": "The last 18 bases of human tRNA(Lys3) pair with the HIV-1 primer binding site.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "9878419",
+        "quote": "3' terminal 18 nucleotides of human tRNALys3 are complementary to the primer binding site on the viral RNA",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1006/jmbi.1998.2310"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Defines the site.",
+      "source_read": "abstract"
+    },
+    {
+      "id": "recognition_specificity-3",
+      "type": "recognition_specificity",
+      "label": "In human SupT1 cells, HIV-1 with a site made for another tRNA went back to the tRNA(Lys3) site within 15 days of culture.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "8551637",
+        "quote": "by day 15 of culture, the PBS of viruses derived from pHXB2(His) and pHXB2(His-T psi C) reverted back to the wild-type PBS complementary to tRNA(Lys3)",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1128/JVI.70.2.966-975.1996"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Shows that the match to this tRNA matters.",
+      "source_read": "abstract"
+    }
+  ]
+}

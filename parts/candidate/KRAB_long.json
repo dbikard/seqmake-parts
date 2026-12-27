@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "slug": "KRAB_long",
+  "locus": "KRAB_long",
+  "id": "KRAB_long",
+  "description": "Domain of the human protein ZNF10 (KOX1) that shuts genes down in mammalian cells. Fused to a protein that finds the target, such as dCas9 or TetR, it represses the nearby gene.",
+  "molecule_type": "protein",
+  "part_type": "regulator",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MDAKSLTAWSRTLVTFKDVFVDFTREEWKLLDTAQQIVYRNVMLENYKNLVSLGYQLTKPDVILRLEKGEEP",
+  "references": [
+    {
+      "authors": "Gilbert LA, Larson MH, Morsut L, Liu Z, Brar GA, Torres SE, Stern-Ginossar N, Brandman O, Whitehead EH, Doudna JA, Lim WA, Weissman JS, Qi LS",
+      "title": "CRISPR-mediated modular RNA-guided regulation of transcription in eukaryotes.",
+      "journal": "Cell. 2013;154(2):442-51",
+      "pubmed_id": "23849981",
+      "comment": "doi:10.1016/j.cell.2013.06.044"
+    },
+    {
+      "authors": "Margolin JF, Friedman JR, Meyer WK, Vissing H, Thiesen HJ, Rauscher FJ 3rd",
+      "title": "Krüppel-associated boxes are potent transcriptional repression domains.",
+      "journal": "Proc Natl Acad Sci U S A. 1994;91(10):4509-13",
+      "pubmed_id": "8183939",
+      "comment": "doi:10.1073/pnas.91.10.4509"
+    },
+    {
+      "authors": "Replogle JM, Bonnar JL, Pogson AN, Liem CR, Maier NK, Ding Y, Russell BJ, Wang X, Leng K, Guna A, Norman TM, Pak RA, Ramos DM, Ward ME, Gilbert LA, Kampmann M, Weissman JS, Jost M",
+      "title": "Maximizing CRISPRi efficacy and accessibility with dual-sgRNA libraries and optimal effectors.",
+      "journal": "Elife. 2022;11",
+      "pubmed_id": "36576240",
+      "comment": "doi:10.7554/eLife.81856"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 72,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "KRAB (ZNF10)"
+        ],
+        "synonym": [
+          "KRAB",
+          "KOX1 KRAB",
+          "ZNF10 KRAB",
+          "KRAB long form"
+        ],
+        "note": [
+          "Residues 1-72 of human ZNF10. Some vectors go on to residue 75."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P21506"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "component": [
+          "KRAB core (ZNF10)"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P21506 (ZNF10_HUMAN, zinc finger protein 10) residues 1..72, identical over 72 aa. Same sequence encoded in GenBank HQ644134.1 (pCK25) 1775..1990."
+  },
+  "functional_claims": [
+    {
+      "id": "dcas9",
+      "type": "application",
+      "label": "In human HEK293 cells, dCas9 fused to the KRAB domain of KOX1 lowered a GFP reporter 5-fold; dCas9 alone lowered it 2-fold.",
+      "value": {
+        "fold_dCas9-KRAB": 5,
+        "fold_dCas9": 2,
+        "cells": "HEK293"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23849981",
+        "doi": "10.1016/j.cell.2013.06.044",
+        "quote": "We found that cells expressing the dCas9-KRAB fusion protein show a 5-fold decrease in GFP signal while cells expressing dCas9 alone, dCas9-CS or dCas9-WRPW show a 2-fold decrease in GFP signal",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the domain adds",
+      "source_read": "full_text"
+    },
+    {
+      "id": "minimal",
+      "type": "domain_function",
+      "label": "In a KRAB domain, a stretch of 45 residues with one of the predicted helices is necessary and sufficient for repression.",
+      "value": {
+        "minimal_aa": 45
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "8183939",
+        "doi": "10.1073/pnas.91.10.4509",
+        "quote": "A 45-aa segment containing one of the predicted KRAB amphipathic helices was necessary and sufficient for repression.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "which part does the work",
+      "source_read": "abstract"
+    },
+    {
+      "id": "zim3",
+      "type": "caveat",
+      "label": "The KRAB domain of ZIM3 was reported to give a stronger knockdown than this one.",
+      "value": {
+        "stronger": "KRAB of ZIM3"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "36576240",
+        "doi": "10.7554/eLife.81856",
+        "quote": "the KRAB domain from ZIM3, which was recently reported to mediate stronger knockdown than KRAB(KOX1)",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "choice of the domain",
+      "source_read": "full_text"
+    }
+  ],
+  "variant_rationale": "The form plasmids carry; the short part starts at residue 11."
+}
