@@ -104,6 +104,7 @@ ALLOW_SHORT = {
     "Kozak sequence (GCCGCC)": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
     "Shine-Dalgarno sequence": "9 bp Shine-Dalgarno consensus (Chen et al. 1994); anchored to a start codon",
     "miR-30a loop": "15 nt terminal loop of pre-miR-30a (AL035467); a hairpin loop is this short",
+    "boxB (phage lambda)": "19 nt boxB hairpin bound by the lambda N peptide (Baron-Benhamou et al. 2004); an RNA operator is this short",
     "MS2 stem loop": "19 nt MS2 coat-protein binding hairpin (Lowary & Uhlenbeck 1987); an RNA operator is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
