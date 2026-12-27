@@ -43,6 +43,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+          include-hidden-files: true  # .well-known, which Bluesky reads
 
   deploy:
     needs: build

@@ -64,6 +64,7 @@ E = html.escape
 NAME = "Plasmidpedia"
 REPO = "https://github.com/plasmidpedia/plasmidpedia.github.io"
 SITE_URL = "https://plasmidpedia.github.io/"
+BLUESKY_DID = "did:plc:csz44mbmclou4axaelidfcoe"  # the public identifier of the Plasmidpedia account
 
 
 def tlabel(part: dict) -> str:
@@ -1039,6 +1040,10 @@ def main() -> int:
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{E(SITE_URL + p)}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
+
+    # Bluesky reads this file to let the account use the address of the site as its name.
+    (out / ".well-known").mkdir(exist_ok=True)
+    (out / ".well-known" / "atproto-did").write_text(BLUESKY_DID, encoding="utf-8")
 
     n_bundle = build_annotate(out, manifest)
 
