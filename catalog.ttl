@@ -18431,6 +18431,25 @@ part:cpEGFP a sbol:Component ;
     cat:slug "cpEGFP" ;
     cat:sourceAccession "GenBank:HM143847.1" .
 
+part:cpEGFP_GCaMP6s_form a sbol:Component ;
+    rdfs:label "cpEGFP (GCaMP6s form)" ;
+    dcterms:description "Green fluorescent protein cut open beside its chromophore, with its old ends joined by a short linker. This is the form inside the calcium sensor GCaMP6s, and other sensors borrow it too." ;
+    dcterms:references pubmed:23868258 ;
+    dcterms:title "cpEGFP (GCaMP6s form)" ;
+    sbol:displayId "cpEGFP_GCaMP6s_form" ;
+    sbol:hasFeature part:cpEGFP_GCaMP6s_form_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cpEGFP_GCaMP6s_form_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "cpEGFP K18H",
+        "cpGFP (GCaMP6s form)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:partType "fluorescent" ;
+    cat:slug "cpEGFP_GCaMP6s_form" .
+
 part:cryaa_promoter a sbol:Component ;
     rdfs:label "cryaa promoter (zebrafish)" ;
     dcterms:description "Promoter of the zebrafish lens gene cryaa (alpha A-crystallin). Transgenesis vectors use it to make the lens fluoresce, which shows which fish carry the transgene. The signal starts only at about one and a half to two days." ;
@@ -22103,6 +22122,37 @@ part:mPGK_promoter a sbol:Component ;
     cat:host "mammalian" ;
     cat:partType "promoter" ;
     cat:slug "mPGK_promoter" .
+
+part:mPlum a sbol:Component ;
+    rdfs:label "mPlum" ;
+    dcterms:description "Far-red fluorescent protein, brightest near 649 nm, that works as a single molecule. It was evolved from an earlier red protein in cultured B cells, which mutate their antibody genes by themselves." ;
+    dcterms:references pubmed:15556995 ;
+    dcterms:title "mPlum" ;
+    sbol:displayId "mPlum" ;
+    sbol:hasFeature part:mPlum_feature_0,
+        part:mPlum_feature_1,
+        part:mPlum_feature_2,
+        part:mPlum_feature_3,
+        part:mPlum_feature_4,
+        part:mPlum_feature_5,
+        part:mPlum_feature_6,
+        part:mPlum_feature_7,
+        part:mPlum_feature_8,
+        part:mPlum_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mPlum_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q5S3G7> ;
+    skos:altLabel "Plum",
+        "monomeric Plum" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:mPlum_claim_emission ;
+    cat:host "any" ;
+    cat:partType "fluorescent" ;
+    cat:slug "mPlum" ;
+    cat:sourceAccession "UniProt:Q5S3G7" .
 
 part:mRFP1 a sbol:Component ;
     rdfs:label "mRFP1" ;
@@ -109026,6 +109076,18 @@ part:core_streptavidin_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cpEGFP_GCaMP6s_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "K18H" ;
+    sbol:displayId "cpEGFP_GCaMP6s_form_feature_0" ;
+    sbol:hasLocation part:cpEGFP_GCaMP6s_form_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_GCaMP6s_form_feature_0_range a sbol:Range ;
+    sbol:end 18 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_GCaMP6s_form_sequence ;
+    sbol:start 18 .
+
 part:cpEGFP_claim_architecture a cat:FunctionalClaim ;
     rdfs:label "The old ends of EGFP are joined by the linker GGTGGS, and new ends are opened next to the chromophore." ;
     dcterms:references pubmed:19098007 ;
@@ -121300,6 +121362,147 @@ part:mPGK_promoter_sequence a sbol:Sequence ;
     sbol:elements "GGGTAGGGGAGGCGCTTTTCCCAAGGCAGTCTGGAGCATGCGCTTTAGCAGCCCCGCTGGGCACTTGGCGCTACACAAGTGGCCTCTGGCCTCGCACACATTCCACATCCACCGGTAGGCGCCAACCGGCTCCGTTCTTTGGTGGCCCCTTCGCGCCACCTTCTACTCCTCCCCTAGTCAGGAAGTTCCCCCCCGCCCCGCAGCTCGCGTCGTGCAGGACGTGACAAATGGAAGTAGCACGTCTCACTAGTCTCGTGCAGATGGACAGCACCGCTGAGCAATGGAAGCGGGTAGGCCTTTGGGGCAGCGGCCAATAGCAGCTTTGCTCCTTCGCTTTCTGGGCTCAGAGGCTGGGAAGGGGTGGGTCCGGGGGCGGGCTCAGGGGCGGGCTCAGGGGCGGGGCGGGCGCCCGAAGGTCCTCCGGAGGCCCGGCATTCTGCACGCTTCAAAAGCGCACGTCTGCCGCGCTGTTCTCCTCTTCCTCATCTCCGGGCCTTTCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mPlum_claim_emission a cat:FunctionalClaim ;
+    rdfs:label "Rounds of mutation and sorting in B cells gave monomeric red fluorescent proteins that emit as far as 649 nm." ;
+    dcterms:references pubmed:15556995 ;
+    prov:wasDerivedFrom pubmed:15556995 ;
+    prov:wasGeneratedBy part:mPlum_claim_emission_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"emission_nm\": 649}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We have now iterated SHM over 23 rounds of fluorescence-activated cell sorting to create monomeric red fluorescent proteins with increased photostability and far-red emissions (e.g., 649 nm)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the filter set to use" .
+
+part:mPlum_claim_emission_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:mPlum_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "D7E" ;
+    sbol:displayId "mPlum_feature_0" ;
+    sbol:hasLocation part:mPlum_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_0_range a sbol:Range ;
+    sbol:end 7 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 7 .
+
+part:mPlum_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "V17E" ;
+    sbol:displayId "mPlum_feature_1" ;
+    sbol:hasLocation part:mPlum_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_1_range a sbol:Range ;
+    sbol:end 17 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 17 .
+
+part:mPlum_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "R18H" ;
+    sbol:displayId "mPlum_feature_2" ;
+    sbol:hasLocation part:mPlum_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_2_range a sbol:Range ;
+    sbol:end 18 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 18 .
+
+part:mPlum_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "K46R" ;
+    sbol:displayId "mPlum_feature_3" ;
+    sbol:hasLocation part:mPlum_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_3_range a sbol:Range ;
+    sbol:end 46 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 46 .
+
+part:mPlum_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "F66I" ;
+    sbol:displayId "mPlum_feature_4" ;
+    sbol:hasLocation part:mPlum_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_4_range a sbol:Range ;
+    sbol:end 66 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 66 .
+
+part:mPlum_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Q67M" ;
+    sbol:displayId "mPlum_feature_5" ;
+    sbol:hasLocation part:mPlum_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_5_range a sbol:Range ;
+    sbol:end 67 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 67 .
+
+part:mPlum_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "L125V" ;
+    sbol:displayId "mPlum_feature_6" ;
+    sbol:hasLocation part:mPlum_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_6_range a sbol:Range ;
+    sbol:end 125 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 125 .
+
+part:mPlum_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "T148S" ;
+    sbol:displayId "mPlum_feature_7" ;
+    sbol:hasLocation part:mPlum_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_7_range a sbol:Range ;
+    sbol:end 148 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 148 .
+
+part:mPlum_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "I162M" ;
+    sbol:displayId "mPlum_feature_8" ;
+    sbol:hasLocation part:mPlum_feature_8_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_8_range a sbol:Range ;
+    sbol:end 162 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 162 .
+
+part:mPlum_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "K167R" ;
+    sbol:displayId "mPlum_feature_9" ;
+    sbol:hasLocation part:mPlum_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:mPlum_feature_9_range a sbol:Range ;
+    sbol:end 167 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mPlum_sequence ;
+    sbol:start 167 .
 
 part:mRFP1_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Binding site (D154)" ;
@@ -147049,6 +147252,12 @@ part:cat_Gram_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cpEGFP_GCaMP6s_form_sequence a sbol:Sequence ;
+    sbol:displayId "cpEGFP_GCaMP6s_form_sequence" ;
+    sbol:elements "NVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:dBroccoli_aptamer_sequence a sbol:Sequence ;
     sbol:displayId "dBroccoli_aptamer_sequence" ;
     sbol:elements "GAGACGGTCGGGTCCATCTGAGACGGTCGGGTCCAGATATTCGTATCTGTCGAGTAGAGTGTGGGCTCAGATGTCGAGTAGAGTGTGGGCTC" ;
@@ -155502,6 +155711,12 @@ part:gvpR-U_B_megaterium_sequence a sbol:Sequence ;
 part:iC_plus_plus_sequence a sbol:Sequence ;
     sbol:displayId "iC_plus_plus_sequence" ;
     sbol:elements "MDYGGALSAVGLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWISFALSALCLMFYGYQTWKSTCGWENIYVATIQMIKFIIEYFHSFDEPAVIYSSNGNKTRWLRYASWLLTCPVILIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSRYGSNVGHTIIDLMSKQCWGLLGHYLRVLIHSHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mPlum_sequence a sbol:Sequence ;
+    sbol:displayId "mPlum_sequence" ;
+    sbol:elements "MVSKGEEVIKEFMRFKEHMEGSVNGHEFEIEGEGEGRPYEGTQTARLKVTKGGPLPFAWDILSPQIMYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKVRGTNFPSDGPVMQKKTMGWEASSERMYPEDGALKGEMKMRLRLKDGGHYDAEVKTTYMAKKPVQLPGAYKTDIKLDITSHNEDYTIVEQYERAEGRHSTGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
