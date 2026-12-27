@@ -680,6 +680,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "186_attB",
+      "cat:worksWith": {
+        "@id": "part:186_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage 186 inserts itself. A plasmid carrying the matching 186 attP site can be integrated there by the 186 integrase.",
       "dcterms:references": [
         {
@@ -740,6 +743,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "186_attP",
+      "cat:worksWith": {
+        "@id": "part:186_attB"
+      },
       "dcterms:description": "Attachment site of phage 186. Put it on a plasmid and, with the 186 integrase, the plasmid inserts into the E. coli chromosome at the 186 attB site.",
       "dcterms:references": [
         {
@@ -7605,7 +7611,7 @@
       "cat:partType": "editing",
       "cat:slug": "AID",
       "cat:sourceAccession": "UniProt:Q9GZX7",
-      "dcterms:description": "Human enzyme that B cells use to mutate their antibody genes, by turning C into U in single-stranded DNA. Expressed in E. coli it acts as a mutator, more so in cells that lack uracil-DNA glycosylase.",
+      "dcterms:description": "Human enzyme, activation-induced cytidine deaminase, that B cells use to mutate their antibody genes by turning C into U in single-stranded DNA. Expressed in E. coli it acts as a mutator, more so in cells that lack uracil-DNA glycosylase. It is not the auxin-inducible degron, a tag that is also called AID.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10950930"
@@ -13915,7 +13921,7 @@
       "cat:host": "any",
       "cat:partType": "cloning_site",
       "cat:slug": "BioBrick_prefix",
-      "dcterms:description": "Standard sequence placed in front of every BioBrick, the iGEM format for interchangeable DNA parts. Its EcoRI, NotI and XbaI sites are used to join one BioBrick to the next.",
+      "dcterms:description": "Standard sequence placed in front of a BioBrick, the iGEM format for interchangeable DNA parts. Its EcoRI, NotI and XbaI sites are used to join one BioBrick to the next. Protein-coding parts that start with ATG use a prefix two bases shorter, without the final AG.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:18410688"
       },
@@ -14835,6 +14841,17 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attB",
       "cat:sourceAccession": "GenBank:DQ813651",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attP"
+        },
+        {
+          "@id": "part:Bxb1_attP_53bp"
+        },
+        {
+          "@id": "part:Bxb1_integrase"
+        }
+      ],
       "dcterms:description": "One of the two sites that Bxb1 integrase joins; the other is Bxb1 attP. The reaction is one-way unless a second phage protein is added, which suits landing pads, stable integration and genetic logic. It comes from the Mycobacterium smegmatis chromosome.",
       "dcterms:references": [
         {
@@ -14888,6 +14905,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attB"
+        },
+        {
+          "@id": "part:Bxb1_integrase"
+        }
+      ],
       "dcterms:description": "The phage half of the Bxb1 integration system. Bxb1 integrase recombines it with Bxb1 attB, and the product is stable because the enzyme alone does not reverse the reaction. It is common in landing pads, integration vectors and genetic logic circuits.",
       "dcterms:references": [
         {
@@ -14932,6 +14957,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP_53bp",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:worksWith": {
+        "@id": "part:Bxb1_attB"
+      },
       "dcterms:description": "Slightly longer version of the Bxb1 attP site, with a few more bases of phage DNA at each end. Bxb1 integrase recombines it with Bxb1 attB. Genetic logic and data-storage plasmids carry it, as do plant and chloroplast integration vectors.",
       "dcterms:references": [
         {
@@ -15026,6 +15054,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "Bxb1_integrase",
       "cat:sourceAccession": "UniProt:Q9B086",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attB"
+        },
+        {
+          "@id": "part:Bxb1_attP"
+        }
+      ],
       "dcterms:description": "Phage enzyme that inserts large pieces of DNA at a chosen landing pad in bacteria, plants and mammalian cells. It joins a short attP site to an attB site and needs no host factor. Integration is one-way unless a second phage protein is supplied.",
       "dcterms:references": [
         {
@@ -18305,6 +18341,97 @@
       }
     },
     {
+      "@id": "part:CL1_degron",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:CL1_degron_claim_degradation"
+      },
+      "cat:host": [
+        "s_cerevisiae",
+        "mammalian"
+      ],
+      "cat:partType": "degron",
+      "cat:slug": "CL1_degron",
+      "cat:sourceAccession": "NCBI:AAV52873.1",
+      "dcterms:description": "Short tag that makes the proteasome destroy the protein it is fused to, in yeast and in mammalian cells. It was found in a yeast screen of tags at the C-terminus. Fusions with GFP or luciferase serve as short-lived reporters.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:36587767"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9582269"
+        }
+      ],
+      "dcterms:title": "CL1 degron",
+      "rdfs:label": "CL1 degron",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAV52873.1"
+      },
+      "sbol:displayId": "CL1_degron",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CL1_degron_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "hCL1",
+        "CL1",
+        "CL1 degradation signal"
+      ]
+    },
+    {
+      "@id": "part:CL1_degron_claim_degradation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"length_aa\": 16}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The CL1 degron consists of a 16 amino acid degradation signal which forms a destabilizing amphipathic \u03b1-helix and triggers rapid proteasomal degradation.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it does",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36587767"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36587767"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CL1_degron_claim_degradation_provenance"
+      },
+      "rdfs:label": "The 16-residue CL1 degron triggers rapid degradation by the proteasome."
+    },
+    {
+      "@id": "part:CL1_degron_claim_degradation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CL1_degron_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CL1_degron_sequence",
+      "sbol:elements": "ACKNWFSSLSHFVIHL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CMV",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -21477,7 +21604,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_C-intein",
       "cat:sourceAccession": "NCBI:YCW68327.1",
-      "dcterms:description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "dcterms:description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out; as with the Npu intein, the second piece should begin with a cysteine. It splices faster than the Npu intein and tolerates denaturants.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26854538"
@@ -21647,7 +21774,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_N-intein",
       "cat:sourceAccession": "NCBI:UZN77785.1",
-      "dcterms:description": "First half of an engineered split intein, fused behind the first piece of a protein that is made in two pieces. With the Cfa C-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "dcterms:description": "First half of an engineered split intein, fused behind the first piece of a protein that is made in two pieces. With the Cfa C-intein it joins the two pieces into one protein and is cut out; as with the Npu intein, the second piece should begin with a cysteine. It splices faster than the Npu intein and tolerates denaturants.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26854538"
@@ -25140,6 +25267,9 @@
       "cat:partType": "editing",
       "cat:slug": "Csy4",
       "cat:sourceAccession": "UniProt:Q02MM2",
+      "cat:worksWith": {
+        "@id": "part:Csy4_site"
+      },
       "dcterms:description": "RNA-cutting enzyme from the bacterium Pseudomonas aeruginosa. It cuts a long transcript into separate guide RNAs when each guide is flanked by Csy4 sites. The cell must make this protein as well as the transcript.",
       "dcterms:references": [
         {
@@ -25329,6 +25459,9 @@
       "cat:partType": "rna",
       "cat:slug": "Csy4_site",
       "cat:sourceAccession": "GenBank:CP000438",
+      "cat:worksWith": {
+        "@id": "part:Csy4"
+      },
       "dcterms:description": "RNA site cut by the CRISPR enzyme Csy4 of Pseudomonas aeruginosa. Placed between guide RNAs or mRNAs in one long transcript, it lets Csy4, made in the same cell, cut them apart.",
       "dcterms:references": [
         {
@@ -27487,7 +27620,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1333_C-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "The longer, C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The longer, C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27612,7 +27745,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1333_N-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "The shorter, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The shorter, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27737,7 +27870,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1397_C-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "Short C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece meets it on the target. Each piece is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "Short C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27865,7 +27998,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1397_N-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "One half of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal half meets it on the target. Each half is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The longer, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -40911,6 +41044,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP1"
+      },
       "dcterms:description": "Gateway site at the start of an insert. Add four G and then this site to the 5' end of your forward PCR primer, and the BP reaction joins it to attP1 to give an entry clone. It is also what remains at the start of the insert in the final expression clone.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
@@ -40945,6 +41081,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1_ORFeome",
       "cat:sourceAccession": "GenBank:GQ340758",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP1"
+      },
       "dcterms:description": "The attB1 site found in expression clones made from ORFeome entry clones. Three bases near one end differ from the usual attB1, because the ORFeome PCR primers were different. Remember this when you design primers or check the sequence.",
       "dcterms:references": [
         {
@@ -41184,6 +41323,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP2"
+      },
       "dcterms:description": "Gateway site at the end of an insert. Add four G and then this site to the 5' end of your reverse PCR primer, and the BP reaction joins it to attP2 to give an entry clone. It pairs with attP2 only, which is what fixes the direction of the insert.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
@@ -41217,6 +41359,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2_ORFeome",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP2"
+      },
       "dcterms:description": "An attB2 site found in expression clones. Three bases near one end differ from the usual attB2, and match those of the ORFeome version of attB1. Remember this when you design primers or check the sequence.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
@@ -41789,6 +41934,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1",
       "cat:sourceAccession": "GenBank:AB209878",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR1"
+      },
       "dcterms:description": "The Gateway site on one side of the insert in an entry clone. In the LR reaction it recombines with attR1 of a destination vector, which moves the insert across and leaves attB1 beside it.",
       "dcterms:references": [
         {
@@ -41833,6 +41981,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1_ORFeome",
       "cat:sourceAccession": "GenBank:CU674441",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR1"
+      },
       "dcterms:description": "The attL1 site of ORFeome entry clones, which recombines with attR1 in the LR reaction. Three bases at the insert end differ from the usual attL1. The expression clone therefore carries the ORFeome version of attB1.",
       "dcterms:references": [
         {
@@ -42095,6 +42246,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2",
       "cat:sourceAccession": "GenBank:BD263230",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR2"
+      },
       "dcterms:description": "The Gateway site on the other side of the insert from attL1 in an entry clone. In the LR reaction it recombines only with attR2 of a destination vector, so the insert goes in one way round. It leaves attB2 beside the insert.",
       "dcterms:references": [
         {
@@ -42138,6 +42292,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2_ORFeome",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR2"
+      },
       "dcterms:description": "An attL2 site found in many entry clones of human genes. Three bases at the insert end differ from the usual attL2. The LR reaction recombines it with attR2, and the expression clone then carries the ORFeome version of attB2.",
       "dcterms:references": [
         {
@@ -42413,6 +42570,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL3",
       "cat:sourceAccession": "GenBank:JN717246",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR3"
+      },
       "dcterms:description": "Gateway site at the end of the insert in entry clones that supply the last of several fragments, such as the p3E clones of the Tol2kit. The LR reaction recombines it with attR3 of the destination vector. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42535,6 +42695,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL4",
       "cat:sourceAccession": "GenBank:JN689239",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR4"
+      },
       "dcterms:description": "Gateway site at the start of the insert in entry clones that supply the first of several fragments, such as the p5E clones of the Tol2kit. The LR reaction recombines it with attR4 of the destination vector. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42657,6 +42820,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL5",
       "cat:sourceAccession": "GenBank:PP281284",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR5"
+      },
       "dcterms:description": "Gateway site at the start of the insert in some MultiSite entry clones. The LR reaction recombines it with attR5 and leaves attB5 between the two joined fragments. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42787,6 +42953,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP1",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attB1"
+        },
+        {
+          "@id": "part:Gateway_attB1_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway donor vectors such as pDONR221. In the BP reaction it recombines only with attB1, at one end of your PCR product, and becomes attL1 in the entry clone.",
       "dcterms:references": [
         {
@@ -42953,6 +43127,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP2",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attB2"
+        },
+        {
+          "@id": "part:Gateway_attB2_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway donor vectors such as pDONR221, partner of attB2. The BP reaction joins the two and leaves attL2 in the entry clone. Because it ignores attB1, your PCR product goes in one way round.",
       "dcterms:references": [
         {
@@ -43122,6 +43304,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR1",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attL1"
+        },
+        {
+          "@id": "part:Gateway_attL1_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway destination vectors, next to the cassette that your insert replaces. The LR reaction recombines it with attL1 of the entry clone and leaves attB1 beside the insert.",
       "dcterms:references": [
         {
@@ -43321,6 +43511,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR2",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attL2"
+        },
+        {
+          "@id": "part:Gateway_attL2_ORFeome"
+        }
+      ],
       "dcterms:description": "The second recombination site of a Gateway destination vector, on the other side of the cassette from attR1. The LR reaction recombines it with attL2 of the entry clone and leaves attB2 beside the insert.",
       "dcterms:references": [
         {
@@ -43512,6 +43710,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR3",
       "cat:sourceAccession": "GenBank:AB752378",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL3"
+      },
       "dcterms:description": "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL3 of an entry clone and leaves attB3 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -43634,6 +43835,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR4",
       "cat:sourceAccession": "GenBank:AB364163",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL4"
+      },
       "dcterms:description": "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL4 of an entry clone and leaves attB4 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -43756,6 +43960,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR5",
       "cat:sourceAccession": "GenBank:AB752387",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL5"
+      },
       "dcterms:description": "Gateway site at the end of the insert in some MultiSite entry clones, and on some destination vectors. The LR reaction recombines it with attL5 and leaves attB5 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -47951,7 +48158,7 @@
       "cat:partType": "rbs_utr",
       "cat:slug": "HCV_IRES",
       "cat:sourceAccession": "GenBank:OM859283",
-      "dcterms:description": "Internal ribosome entry site of hepatitis C virus, which lets ribosomes start inside an mRNA without needing its cap. Translation starts within the element, which ends with the first 12 codons of the viral core protein. Join your gene in frame: its protein will carry these 12 extra residues at the start.",
+      "dcterms:description": "Internal ribosome entry site of hepatitis C virus, which lets ribosomes start inside an mRNA without needing its cap. The start codon is included, followed by 11 more codons of the viral core protein. Join your gene in frame: its protein will start with these 12 extra residues.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:9765422"
@@ -52686,6 +52893,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attB",
+      "cat:worksWith": {
+        "@id": "part:HK022_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage HK022 inserts itself, between the genes torS and torT. Plasmids carrying HK022 attP can be integrated there by the HK022 integrase.",
       "dcterms:references": [
         {
@@ -52746,6 +52956,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attP",
+      "cat:worksWith": {
+        "@id": "part:HK022_attB"
+      },
       "dcterms:description": "Attachment site of phage HK022, used on plasmids that you want to insert into the E. coli chromosome. The HK022 integrase recombines it with HK022 attB. Lambda integrase does not use it efficiently, although the two phages are related.",
       "dcterms:references": [
         {
@@ -56791,6 +57004,9 @@
       "cat:partType": "editing",
       "cat:slug": "I-SceI_endonuclease",
       "cat:sourceAccession": "UniProt:P03882",
+      "cat:worksWith": {
+        "@id": "part:I-SceI_site"
+      },
       "dcterms:description": "Enzyme that cuts DNA at a site so long that most genomes do not contain it. Put the site where you want a break, and it will cut there, for gene targeting, for linearising a plasmid inside the cell or for transgenesis in fish and insects.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3004738"
@@ -56841,6 +57057,9 @@
       "cat:host": "any",
       "cat:partType": "cloning_site",
       "cat:slug": "I-SceI_site",
+      "cat:worksWith": {
+        "@id": "part:I-SceI_endonuclease"
+      },
       "dcterms:description": "Cutting site of the homing endonuclease I-SceI, from yeast mitochondria. Its 18 bases rarely occur by chance, so you can add one to a plasmid or chromosome to cut at a chosen place. The enzyme tolerates a few changes, and also cuts some similar sites in the human genome.",
       "dcterms:references": [
         {
@@ -57054,6 +57273,90 @@
       "sbol:elements": "AACTTGTCAACCTCATTTCAAAATGTATATAGAAAGCCCAAAGACAATAACAAAAATATTCTTGTAGAACAAAATGGGAAAGAATGTTCCACTAAATATCAAGATTTAGAGCAAAGCATGAGATGTGTGGGGATAGACAGTGAGGCTGATAAAATAGAGTAGAGCTCAGAAACAGACCCATTGATATATGTAAGTGACCTATGAAAAAAATATGGCATTTTACAATGGGAAAATGATGATCTTTTTCTTTTTTAGAAAAACAGGGAAATATATTTATATGTAAAAAATAAAAGGGAACCCATATGTCATACCATACACACAAAAAAATTCCAGTGAATTATAAGTCTAAATGGAGAAGGCAAAACTTTAAATCTTTTAGAAAATAATATAGAAGCATGCCATCATGACTTCAGTGTAGAGAAAAATTTCTTATGACTCAAAGTCCTAACCACAAAGAAAAGATTGTTAATTAGATTGCATGAATATTAAGACTTATTTTTAAAATTAAAAAACCATTAAGAAAAGTCAGGCCATAGAATGACAGAAAATATTTGCAACACCCCAGTAAAGAGAATTGTAATATGCAGATTATAAAAAGAAGTCTTACAAATCAGTAAAAAATAAAACTAGACAAAAATTTGAACAGATGAAAGAGAAACTCTAAATAATCATTACACATGAGAAACTCAATCTCAGAAATCAGAGAACTATCATTGCATATACACTAAATTAGAGAAATATTAAAAGGCTAAGTAACATCTGTGGCAATATTGATGGTATATAACCTTGATATGATGTGATGAGAACAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:IL-2_signal_peptide_human",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:IL-2_signal_peptide_human_claim_secretion"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "IL-2_signal_peptide_human",
+      "cat:sourceAccession": "UniProt:P60568",
+      "dcterms:description": "Signal peptide of human interleukin-2. Placed at the front of a protein, it makes mammalian cells secrete it. Changed versions with a more basic and more hydrophobic sequence gave about three times more secretion.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15619290"
+      },
+      "dcterms:title": "IL-2 signal peptide (human)",
+      "rdfs:label": "IL-2 signal peptide (human)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P60568"
+      },
+      "sbol:displayId": "IL-2_signal_peptide_human",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:IL-2_signal_peptide_human_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "IL-2 signal sequence",
+        "IL2 signal peptide",
+        "IL2ss",
+        "interleukin-2 signal peptide"
+      ]
+    },
+    {
+      "@id": "part:IL-2_signal_peptide_human_claim_secretion",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "expression_yield",
+      "cat:claimValue": "{\"cells\": \"MDA-MB-435\", \"fold\": \"2.5-3.5\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Increasing both the basicity and hydrophobicity of the signal peptide augmented the secretion of AP and endostatin by approximately 2.5- and 3.5-fold, respectively, from MDA-MB-435 cells in vitro.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the natural form is not the strongest",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15619290"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15619290"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IL-2_signal_peptide_human_claim_secretion_provenance"
+      },
+      "rdfs:label": "A more basic and more hydrophobic IL-2 signal peptide raised secretion of two proteins about 2.5- and 3.5-fold."
+    },
+    {
+      "@id": "part:IL-2_signal_peptide_human_claim_secretion_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IL-2_signal_peptide_human_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "IL-2_signal_peptide_human_sequence",
+      "sbol:elements": "MYRMQLLSCIALSLALVTNS",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -60037,6 +60340,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN1",
       "cat:sourceAccession": "UniProt:Q9KI99",
+      "cat:worksWith": [
+        {
+          "@id": "part:NBU1_attN1"
+        },
+        {
+          "@id": "part:NBU1_attN1_pNBU1"
+        }
+      ],
       "dcterms:description": "Enzyme that inserts pNBU1-type plasmids into the chromosome of Bacteroides. It recombines the attN1 site on the plasmid with a site at the end of a leucine tRNA gene.",
       "dcterms:references": [
         {
@@ -60132,6 +60443,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN2",
       "cat:sourceAccession": "UniProt:Q9KHQ5",
+      "cat:worksWith": {
+        "@id": "part:NBU2_attN2"
+      },
       "dcterms:description": "Enzyme that inserts pNBU2-type plasmids into the chromosome of Bacteroides. It recombines the attN2 site on the plasmid with a site at the end of a serine tRNA gene, so the insert is kept without a replicating plasmid.",
       "dcterms:references": [
         {
@@ -60428,6 +60742,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN2_pNBU2",
       "cat:sourceAccession": "NCBI:QJT41638.1",
+      "cat:worksWith": {
+        "@id": "part:NBU2_attN2_pNBU2"
+      },
       "dcterms:description": "Form of the NBU2 integrase carried by many pNBU2-type integration vectors for Bacteroides. It differs from the enzyme of the natural transposon at two residues. Vectors with this form integrate into the B. thetaiotaomicron chromosome.",
       "dcterms:references": [
         {
@@ -62007,6 +62324,97 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "KRas_tail_sequence",
       "sbol:elements": "KKKKKKSKTKCVIM",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Kir2.1_ER_export_signal",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Kir2.1_ER_export_signal_claim_er_export"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "Kir2.1_ER_export_signal",
+      "cat:sourceAccession": "UniProt:P63252",
+      "dcterms:description": "Short signal from the potassium channel Kir2.1 that helps a membrane protein leave the endoplasmic reticulum, so that more of it reaches the cell surface. The Kir2.1 trafficking signal is another piece of the channel and acts later, at the Golgi.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11287009"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18677566"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15827083"
+        }
+      ],
+      "dcterms:title": "Kir2.1 ER export signal",
+      "rdfs:label": "Kir2.1 ER export signal",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P63252"
+      },
+      "sbol:displayId": "Kir2.1_ER_export_signal",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Kir2.1_ER_export_signal_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "FCYENEV",
+        "ER export signal (Kir2.1)",
+        "Kir2.1 ER export motif"
+      ]
+    },
+    {
+      "@id": "part:Kir2.1_ER_export_signal_claim_er_export",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"route\": \"endoplasmic reticulum to Golgi\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "This motif is found to be both necessary and sufficient for efficient export from the ER that eventually leads to efficient surface expression of Kir2.1 channels.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what the tag does",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11287009"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11287009"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kir2.1_ER_export_signal_claim_er_export_provenance"
+      },
+      "rdfs:label": "The motif is necessary and sufficient for efficient export from the endoplasmic reticulum."
+    },
+    {
+      "@id": "part:Kir2.1_ER_export_signal_claim_er_export_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kir2.1_ER_export_signal_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Kir2.1_ER_export_signal_sequence",
+      "sbol:elements": "FCYENEV",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -64424,6 +64832,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "L5_attP",
       "cat:sourceAccession": "GenBank:Z18946",
+      "cat:worksWith": {
+        "@id": "part:L5_integrase"
+      },
       "dcterms:description": "Phage half of the L5 integration system of mycobacterial vectors. The L5 integrase recombines it with the matching site in the chromosome, and the whole plasmid is inserted there. The integrase can come from the same plasmid or from another one.",
       "dcterms:references": [
         {
@@ -64737,6 +65148,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "L5_integrase",
       "cat:sourceAccession": "UniProt:P22884",
+      "cat:worksWith": {
+        "@id": "part:L5_attP"
+      },
       "dcterms:description": "Phage enzyme that inserts a plasmid carrying L5 attP into the chromosome of mycobacteria, including M. tuberculosis and BCG. It can also cut the plasmid out again. Vectors that keep the integrase gene can therefore be lost when there is no selection.",
       "dcterms:references": [
         {
@@ -65419,6 +65833,447 @@
       "sbol:elements": "CGATTTTATTTGATAATCCTTTTGACTTTTTAGAAAGTTTTATTTATTCATTGGTTTTCACATTAATTTATTTAGGTTTAGAGGGTCATAAAAAGAAGAAGGAATAGGTTGTTTTTTGAAACGAGTGTGAACGAGTTTCTTCTTGTCTTGATACTATATAGAAATAACTCGATTTTATATATATAGCTGTAACTGTTGATATTACAGTGTTTAAACGTGTTTTTGTGCGTGAAAGGAAAATTTGACAATAAAAAACCCCAGTTATATTATTAAGGTGTCGAATCTTAAATAATACTGGGGGTCTTTTTATATGCAATATAATACTACTAGAAGTATAACCGAAAATCAAGATAATAAAACGTTAAAAGATATGACGAAAAGTGGGAAACAACGCCCATGGAGAGAAAAGAAAATAGATAATGTAAGCTATGCAGATATACTAGAAATTTTAAAAATCAAAAAGGCTTTTAATGTAAAACAATGTGGTAATATTTTAGAATTTAAGCCAACTGATGAAGGCTATTTGAAGTTACATAAGACATGGTTTTGTAAATCAAAATTATGTCCGGTTTGTAATTGGAGACGTGCTATGAAAAATAGTTATCAAGCTCAAAAAGTGATTGAAAAAGTAATTAAGGAAAAGCCAAAAGCACGTTGGTTGTTTTTAACACTTTCAACAAAAAATGCGATAGATGGAGATACTTTAGAACAAAGTTTGAAGCATCTAACTAAAGCATTTGATAGGTTGAGTAGATATAAAAAGGTTAAACAAAATCTTGTTGGATTTATGCGTTCAACAGAAGTTACCGTTAATAAAAATGACGGTAGTTATAATCAGCACATGCATGTTTTGTTATGTGTTGAAAATGCATATTTTAGAAAAAAAGAGAATTATATAACTCAAGAAGAATGGGTTAATTTATGGCAAAGAGCATTACAAGTTGACTATCGACCTGTTGCTAATGTTAAAGCGATCAAACCGAATAGAAAAGGCGATAAAGACATTGAATCGGCAATCAAAGAGACCTCAAAATATTCGGTTAAATCATCTGATTTTTTAACTGATGATGATGAAAAAAATCAAGAAATTGTAAGTGATTTAGAAAAAGGTTTGTATCGAAAACGTATGTTAAGTTATGGTGGATTGCTTAAACAAAAACATAAAATTTTAAACTTAGACGATGTCGAAGATGGTAATTTGATTAATGCAAGTGATGAAGATAAAACAACAGACGAAGAAGAAAAAGCACATTCAATTACCGCAATTTGGAATTTCGAAAAGCAAAATTATTATTTAAGACATTAGTGTTGACTAATGTCTTTTTTGTTGATTTTTTATAAAAAAGTACTGTCTTATTTTTGTGACAAATGCTGTATGTAGTGTCACAAAAATAAGACAAACGCAATATATTGTGTCACAAAAATAAGACAGTACAGCTTTGTATGAT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:LAMP1_human_claim_marker"
+        },
+        {
+          "@id": "part:LAMP1_human_claim_overexpression"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "LAMP1_human",
+      "cat:sourceAccession": "UniProt:P11279",
+      "dcterms:description": "Human membrane protein of lysosomes and late endosomes. A fluorescent protein fused to its short tail in the cytoplasm labels both. At high levels the fusion makes these organelles clump together.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:16249233"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8647888"
+        }
+      ],
+      "dcterms:title": "LAMP1 (human)",
+      "rdfs:label": "LAMP1 (human)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P11279"
+      },
+      "sbol:displayId": "LAMP1_human",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:LAMP1_human_feature_0"
+        },
+        {
+          "@id": "part:LAMP1_human_feature_1"
+        },
+        {
+          "@id": "part:LAMP1_human_feature_2"
+        },
+        {
+          "@id": "part:LAMP1_human_feature_3"
+        },
+        {
+          "@id": "part:LAMP1_human_feature_4"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "LAMP1",
+        "LAMP-1",
+        "CD107a"
+      ]
+    },
+    {
+      "@id": "part:LAMP1_human_claim_marker",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"compartment\": \"late endosomes and lysosomes\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "At low expression levels, LAMP1-GFP was targeted correctly to late endocytic organelles in both wild-type and mutant cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16249233"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16249233"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LAMP1_human_claim_marker_provenance"
+      },
+      "rdfs:label": "At low expression, human LAMP1 with GFP on its cytoplasmic tail goes to late endocytic organelles."
+    },
+    {
+      "@id": "part:LAMP1_human_claim_marker_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LAMP1_human_claim_overexpression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "High levels of LAMP1-GFP overexpression elicited aberrant aggregation of late endocytic organelles",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "keep expression low",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16249233"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16249233"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LAMP1_human_claim_overexpression_provenance"
+      },
+      "rdfs:label": "High levels of LAMP1-GFP make late endocytic organelles aggregate."
+    },
+    {
+      "@id": "part:LAMP1_human_claim_overexpression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LAMP1_human_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Signal",
+      "sbol:displayId": "LAMP1_human_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:LAMP1_human_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000418"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 28,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:LAMP1_human_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond (C41-C80)",
+      "sbol:displayId": "LAMP1_human_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:LAMP1_human_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 80,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:start": 41
+    },
+    {
+      "@id": "part:LAMP1_human_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond (C155-C191)",
+      "sbol:displayId": "LAMP1_human_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:LAMP1_human_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 191,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:start": 155
+    },
+    {
+      "@id": "part:LAMP1_human_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond (C231-C269)",
+      "sbol:displayId": "LAMP1_human_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:LAMP1_human_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 269,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:start": 231
+    },
+    {
+      "@id": "part:LAMP1_human_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond (C338-C375)",
+      "sbol:displayId": "LAMP1_human_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:LAMP1_human_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:LAMP1_human_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 375,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LAMP1_human_sequence"
+      },
+      "sbol:start": 338
+    },
+    {
+      "@id": "part:LAMP1_human_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "LAMP1_human_sequence",
+      "sbol:elements": "MAAPGSARRPLLLLLLLLLLGLMHCASAAMFMVKNGNGTACIMANFSAAFSVNYDTKSGPKNMTFDLPSDATVVLNRSSCGKENTSDPSLVIAFGRGHTLTLNFTRNATRYSVQLMSFVYNLSDTHLFPNASSKEIKTVESITDIRADIDKKYRCVSGTQVHMNNVTVTLHDATIQAYLSNSSFSRGETRCEQDRPSPTTAPPAPPSPSPSPVPKSPSVDKYNVSGTNGTCLLASMGLQLNLTYERKDNTTVTRLLNINPNKTSASGSCGAHLVTLELHSEGTTVLLFQFGMNASSSRFFLQGIQLNTILPDARDPAFKAANGSLRALQATVGNSYKCNAEEHVRVTKAFSVNIFKVWVQAFKVEGGQFGSVEECLLDENSMLIPIAVGGALAGLVLIVLIAYLVGRKRSHAGYQTI",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:LC3B_human",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:LC3B_human_claim_gly120"
+        },
+        {
+          "@id": "part:LC3B_human_claim_aggregates"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "LC3B_human",
+      "cat:sourceAccession": "UniProt:Q9GZQ8",
+      "dcterms:description": "Human protein that is attached to the membranes of autophagosomes, so a fluorescent fusion shows them as dots. Put the tag at the N-terminus: the glycine near the other end is where it is attached. Overexpressed fusions can also clump without autophagy.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:18000393"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11060023"
+        }
+      ],
+      "dcterms:title": "LC3B (human)",
+      "rdfs:label": "LC3B (human)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q9GZQ8"
+      },
+      "sbol:displayId": "LC3B_human",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:LC3B_human_feature_0"
+        },
+        {
+          "@id": "part:LC3B_human_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:LC3B_human_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "LC3B",
+        "MAP1LC3B",
+        "LC3"
+      ]
+    },
+    {
+      "@id": "part:LC3B_human_claim_aggregates",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "GFP-LC3 can aggregate without being conjugated to phosphatidylethanolamine, especially when GFP-LC3 is transiently expressed",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "dots are not always autophagosomes",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18000393"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18000393"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LC3B_human_claim_aggregates_provenance"
+      },
+      "rdfs:label": "GFP-LC3 can aggregate without being attached to lipid, above all in transient expression."
+    },
+    {
+      "@id": "part:LC3B_human_claim_aggregates_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LC3B_human_claim_gly120",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"residue\": \"Gly120\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "a mutant human LC3DeltaG protein in which the C-terminal Gly(120) essential for LC3-lipidation is deleted",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "a shortened LC3B no longer marks autophagosomes",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18000393"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18000393"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LC3B_human_claim_gly120_provenance"
+      },
+      "rdfs:label": "Glycine 120 is essential for the attachment of LC3 to lipid; LC3 without it is a negative control."
+    },
+    {
+      "@id": "part:LC3B_human_claim_gly120_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LC3B_human_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Propeptide: Removed in mature form",
+      "sbol:displayId": "LC3B_human_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:LC3B_human_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001062"
+      }
+    },
+    {
+      "@id": "part:LC3B_human_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 125,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LC3B_human_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:LC3B_human_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Cleavage; by ATG4B (120-121)",
+      "sbol:displayId": "LC3B_human_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:LC3B_human_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:LC3B_human_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:LC3B_human_sequence"
+      },
+      "sbol:start": 120
+    },
+    {
+      "@id": "part:LC3B_human_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "LC3B_human_sequence",
+      "sbol:elements": "MPSEKTFKQRRTFEQRVEDVRLIREQHPTKIPVIIERYKGEKQLPVLDKTKFLVPDHVNMSELIKIIRRRLQLNANQAFFLLVNGHSMVSVSTPISEVYESEKDEDGFLYMVYASQETFGMKLSV",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -67632,7 +68487,7 @@
       "cat:partType": "localization",
       "cat:slug": "Lifeact",
       "cat:sourceAccession": "UniProt:Q08641",
-      "dcterms:description": "Short peptide that binds actin filaments. Fused to a fluorescent protein, it lets you see F-actin in living eukaryotic cells. It comes from the yeast actin-binding protein Abp140.",
+      "dcterms:description": "Short peptide from the yeast protein Abp140 that binds actin filaments. Fused to a fluorescent protein, it lets you see F-actin in living eukaryotic cells. Keep its level low: at high expression it changes the actin filaments and the behaviour of the cell.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:18536722"
       },
@@ -70055,7 +70910,7 @@
       "cat:partType": "editing",
       "cat:slug": "LwaCas13a",
       "cat:sourceAccession": "NCBI:WP_021746774.1",
-      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, used to knock down transcripts in mammalian and plant cells. Its inactive form still binds RNA and can be used to track transcripts.",
+      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, used to knock down transcripts in mammalian and plant cells. In human cells it worked best fused to msfGFP and a nuclear localization signal. Its inactive form still binds RNA and can be used to track transcripts.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:28976959"
       },
@@ -70261,7 +71116,7 @@
       "cat:partType": "editing",
       "cat:slug": "M-MLV_RT_PE2",
       "cat:sourceAccession": "UniProt:P03355",
-      "dcterms:description": "The engineered reverse transcriptase of the prime editor PE2, where it is fused to a Cas9 nickase and copies the edit from the guide RNA into the genome. Five mutations make it edit more efficiently in human cells than the wild-type enzyme used in PE1.",
+      "dcterms:description": "The engineered reverse transcriptase of the prime editor PE2, where it is fused to a Cas9 nickase. It copies the edit into the genome from a special guide RNA, the pegRNA, which both names the target and carries the edit. Five mutations make it edit more efficiently in human cells than the wild-type enzyme used in PE1.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:31634902"
@@ -70595,6 +71450,123 @@
         "G6P",
         "M13 pVI minor coat protein"
       ]
+    },
+    {
+      "@id": "part:M13_gene_VIII",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:M13_gene_VIII_claim_display"
+      },
+      "cat:host": "e_coli",
+      "cat:partType": "viral_protein",
+      "cat:slug": "M13_gene_VIII",
+      "cat:sourceAccession": "UniProt:P69541",
+      "dcterms:description": "Major coat protein of phage M13, called pVIII, made with a signal peptide that is cut off. In phage display, short peptides are fused to its front end. A phagemid with this gene still needs a helper phage to make particles.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:35107752"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7926840"
+        }
+      ],
+      "dcterms:title": "M13 gene VIII",
+      "rdfs:label": "M13 gene VIII",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P69541"
+      },
+      "sbol:displayId": "M13_gene_VIII",
+      "sbol:hasFeature": {
+        "@id": "part:M13_gene_VIII_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:M13_gene_VIII_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "pVIII",
+        "gVIII",
+        "g8p",
+        "M13 major coat protein",
+        "gene 8 protein"
+      ]
+    },
+    {
+      "@id": "part:M13_gene_VIII_claim_display",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"size\": \"peptides\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "relatively small ligands such as peptides are usually displayed on either coat protein pIII or pVIII and larger protein fragments such as those derived from antibodies are usually displayed on pIII.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:35107752"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:35107752"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:M13_gene_VIII_claim_display_provenance"
+      },
+      "rdfs:label": "Small ligands such as peptides are usually displayed on pIII or pVIII, larger ones on pIII."
+    },
+    {
+      "@id": "part:M13_gene_VIII_claim_display_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:M13_gene_VIII_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Signal",
+      "sbol:displayId": "M13_gene_VIII_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:M13_gene_VIII_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000418"
+      }
+    },
+    {
+      "@id": "part:M13_gene_VIII_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 23,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:M13_gene_VIII_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:M13_gene_VIII_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "M13_gene_VIII_sequence",
+      "sbol:elements": "MKKSLVLKASVAVATLVPMLSFAAEGDDPAKAAFNSLQASATEYIGYAWAMVVVIVGATIGIKLFKKFTSKAS",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:M13_gene_VI_sequence",
@@ -74420,7 +75392,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Mtu_RecA_mini-intein_CM",
       "cat:sourceAccession": "NCBI:AVC16388.1",
-      "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. The cutting depends on pH.",
+      "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. It cuts 20 to 40 times faster at pH 6.0 than at pH 8.5, so purify at pH 8.5 and lower the pH to release the protein.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17254599"
@@ -75111,6 +76083,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1",
       "cat:sourceAccession": "GenBank:AF238307",
+      "cat:worksWith": {
+        "@id": "part:IntN1"
+      },
       "dcterms:description": "Plasmid half of the NBU1 integration system for Bacteroides, in its natural form. The NBU1 integrase recombines it with a site at the end of a leucine tRNA gene in the chromosome. The pNBU1 vectors carry a form with one base changed, which integrates more often.",
       "dcterms:references": [
         {
@@ -75220,6 +76195,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1_pNBU1",
       "cat:sourceAccession": "GenBank:MN991282",
+      "cat:worksWith": {
+        "@id": "part:IntN1"
+      },
       "dcterms:description": "Attachment site of pNBU1-type integration vectors for Bacteroides. The NBU1 integrase, IntN1, must be present: it recombines this site with one at the end of a leucine tRNA gene in the chromosome. One base differs from the natural site, which raises the integration frequency.",
       "dcterms:references": [
         {
@@ -75412,6 +76390,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2",
       "cat:sourceAccession": "GenBank:AF251288",
+      "cat:worksWith": {
+        "@id": "part:IntN2"
+      },
       "dcterms:description": "Plasmid half of the NBU2 integration system for Bacteroides. The NBU2 integrase, usually on the same plasmid, recombines it with a site at the end of a serine tRNA gene in the chromosome. In Bacteroides thetaiotaomicron the plasmid can go into either of two sites.",
       "dcterms:references": [
         {
@@ -75514,6 +76495,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2_pNBU2",
       "cat:sourceAccession": "GenBank:MN991275",
+      "cat:worksWith": {
+        "@id": "part:IntN2_pNBU2"
+      },
       "dcterms:description": "Attachment site of many pNBU2-type integration vectors for Bacteroides. The NBU2 integrase, encoded on pNBU2, recombines it with one of two sites in the chromosome of Bacteroides thetaiotaomicron. It differs from the natural site at two bases outside the recombination site, and the difference is not known to matter.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:26918244"
@@ -76249,7 +77233,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_C-intein",
       "cat:sourceAccession": "UniProt:B2J821",
-      "dcterms:description": "Second half of a split intein, fused in front of the second piece of a protein that is made in two pieces. When it meets the Npu N-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "dcterms:description": "Second half of a split intein, fused in front of the second piece of a protein that is made in two pieces, as for genes too large for one AAV vector. That piece must begin with a cysteine, which stays in the product. When this half meets the Npu N-intein, the pieces are joined and the intein is cut out.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16516207"
@@ -76423,7 +77407,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_N-intein",
       "cat:sourceAccession": "UniProt:B2J066",
-      "dcterms:description": "First half of a split intein, fused behind the first piece of a protein that is made in two pieces. When it meets the Npu C-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "dcterms:description": "First half of a split intein, fused behind the first piece of a protein that is made in two pieces, for example to deliver a gene too large for one AAV vector. When it meets the Npu C-intein, the two pieces are joined into one protein and the intein is cut out. The second piece must begin with a cysteine, which stays in the product.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16516207"
@@ -78676,7 +79660,7 @@
       "cat:partType": "editing",
       "cat:slug": "OsCas12f1",
       "cat:sourceAccession": "UniParc:UPI0037EAC684",
-      "dcterms:description": "Very small CRISPR nuclease from an Oscillibacter bacterium, less than half the size of Cas9. It edits genes in human cells. The engineered form enOsCas12f1 is more active and accepts more PAMs.",
+      "dcterms:description": "Very small CRISPR nuclease from an Oscillibacter bacterium, less than half the size of Cas9. It edits genes in human cells, at targets that follow a T-rich PAM. The engineered form enOsCas12f1 is more active and accepts more PAMs.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:37041195"
       },
@@ -78827,6 +79811,9 @@
       ],
       "cat:partType": "protein",
       "cat:slug": "OsTIR1_F74G",
+      "cat:worksWith": {
+        "@id": "part:mini-AID"
+      },
       "dcterms:description": "Mutant rice protein of the AID2 system, which destroys a protein that carries an auxin-inducible degron tag when you add 5-Ph-IAA. It works in yeast, mammalian cells and mice. Unlike the natural form it showed no detectable loss of the target before the ligand, and it needs about 670 times less ligand.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:33177522"
@@ -84942,6 +85929,130 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "P_element_5_end_sequence",
       "sbol:elements": "CATGATGAAATAACATAAGGTGGTCCCGTCGATAGCCGAAGCTTACCGAAGTATACACTTAAATTCAGTGCACGTTTGCTTGTTGAGAGGAAAGGTTGTGTGCGGACGAATTTTTTTTTGAAAACATTAACCCTTACGTGGAATAAAAAAAAATGAAATATTGCAAATTTTGCTGCAAAGCTGTGACTGGAGTAAAATTAATTCACGTGCCGAAGTGTGCTATTAAGAGAAAATTGTGGGAGCAGAGCCTTGGGTGCAGCCTTGGTGAAAACTCCCAAATTTGTGATACCCACTTTAATGATTCGCAGTGGAAGGCTGCACCTGCAAAAGGTCAGACATTTAAAAGGAGGCGACTCAACGCAGATGCCGTACCTAGTAAAGTGATAGAGCCTGAACCAGAAAAGATAAAAGAAGGCTATACCAGTGGGAGTACACAAACAGAGTAAGTTTGAATAGTAAAAAAAATCATTTATGTAAACAATAACGTGACTGTGCGTTAGGTCCTGTTCATTGTTTAATGAAAATAAGAGCTTGAGGGAAAAAATTCGTACTTTGGAGTACGAAATGCGTCGTTTAGAGCAGCAGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:P_element_core_promoter_UASp_claim_germline"
+        },
+        {
+          "@id": "part:P_element_core_promoter_UASp_claim_somatic"
+        }
+      ],
+      "cat:host": "insect",
+      "cat:partType": "promoter",
+      "cat:slug": "P_element_core_promoter_UASp",
+      "cat:sourceAccession": "GenBank:AY831681",
+      "dcterms:description": "Core promoter of the Drosophila P element, which stands behind GAL4 binding sites in UASp vectors. There it needs a GAL4 driver. UASp works in the female germline, where the first GAL4 vectors failed.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9858703"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29669732"
+        }
+      ],
+      "dcterms:title": "P element core promoter (UASp)",
+      "rdfs:label": "P element core promoter (UASp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AY831681"
+      },
+      "sbol:displayId": "P_element_core_promoter_UASp",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:P_element_core_promoter_UASp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "UASp core promoter",
+        "P transposase core promoter",
+        "P-transposase promoter"
+      ]
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp_claim_germline",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"tissue\": \"female germline\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "To achieve germline expression, it was critical to change the basal promoter and 3'-UTR in the Gal4-responsive expression vector (generating UASp).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over pUAST",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9858703"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9858703"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:P_element_core_promoter_UASp_claim_germline_provenance"
+      },
+      "rdfs:label": "UASp, with this basal promoter and another 3' UTR, lets GAL4 work in the female germline."
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp_claim_germline_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp_claim_somatic",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"tissue\": \"somatic\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "it is generally known to be lower in somatic tissues.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "when not to choose it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29669732"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:29669732"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:P_element_core_promoter_UASp_claim_somatic_provenance"
+      },
+      "rdfs:label": "UASp expression is generally lower than that of UASt in somatic tissues."
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp_claim_somatic_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:P_element_core_promoter_UASp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "P_element_core_promoter_UASp_sequence",
+      "sbol:elements": "AGCCGAAGCTTACCGAAGTATACACTTAAATTCAGTGCACGTTTGCTTGTTGAGAGGAAAGGTTGTGTGCGGACGAATTTTTTTTTGAAAACCGGTGATAGAGCCTGAACCAGAAAAGATAAAAGAAGGCTATACCAGTGGGAGTACACAAACAGAGTAAGTTTGAATAGTAAAAAAAATCATTTATGTAAACAATAACGTGACTGTGCGTTAGGTCCTGTTCATT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -95943,6 +97054,96 @@
       }
     },
     {
+      "@id": "part:RPR1_terminator",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:RPR1_terminator_claim_grna"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:partType": "terminator",
+      "cat:slug": "RPR1_terminator",
+      "cat:sourceAccession": "GenBank:M27035",
+      "dcterms:description": "Terminator of the yeast gene for the RNA of RNase P. It ends transcripts made by RNA polymerase III, such as guide RNAs made from the RPR1 promoter.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:30123320"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29212664"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1871114"
+        }
+      ],
+      "dcterms:title": "RPR1 terminator",
+      "rdfs:label": "RPR1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M27035"
+      },
+      "sbol:displayId": "RPR1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:RPR1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "RPR1t",
+        "tRPR1"
+      ]
+    },
+    {
+      "@id": "part:RPR1_terminator_claim_grna",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"rna\": \"guide RNA\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "using an RNA polymerase III-dependent promoter such as pRPR1 (and its corresponding terminator, RPR1t",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30123320"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30123320"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RPR1_terminator_claim_grna_provenance"
+      },
+      "rdfs:label": "The RPR1 promoter with its own terminator is one of the main ways to express guide RNAs in yeast."
+    },
+    {
+      "@id": "part:RPR1_terminator_claim_grna_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RPR1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "RPR1_terminator_sequence",
+      "sbol:elements": "CCATATCCAACTTCCAATTTAATCTTTCTTTTTTAATTTTCACTTATTTGCGATACAGAAAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:RPS5A_promoter",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -98809,7 +100010,7 @@
       "cat:partType": "editing",
       "cat:slug": "RfxCas13d",
       "cat:sourceAccession": "NCBI:SFX39573.1",
-      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, also known as CasRx. It is used to knock down transcripts in human cells and is small enough to deliver in an AAV vector.",
+      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, also known as CasRx. It is used to knock down transcripts in human cells and is small enough to deliver in an AAV vector. At high expression it also degrades other RNAs of the cell, so keep its level low.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:29551272"
       },
@@ -102878,6 +104079,130 @@
       "sbol:elements": "MYNMMETELKPPGPQQTSGGGGGNSTAAAAGGNQKNSPDRVKRPMNAFMVWSRGQRRKMAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQDQLGYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALGSMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMSQHYQSGPVPGTAINGTLPLSHM",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:SP163_VEGF_5_UTR_claim_enhancer"
+        },
+        {
+          "@id": "part:SP163_VEGF_5_UTR_claim_variable"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "rbs_utr",
+      "cat:slug": "SP163_VEGF_5_UTR",
+      "cat:sourceAccession": "GenBank:MS829089",
+      "dcterms:description": "Shortened 5' untranslated region of the VEGF mRNA, placed between promoter and start codon in mammalian vectors to raise translation. How much it helps depends on the gene and the cell line. It can also start translation inside an mRNA, as an IRES.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9584152"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19899222"
+        }
+      ],
+      "dcterms:title": "SP163 (VEGF 5' UTR)",
+      "rdfs:label": "SP163 (VEGF 5' UTR)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MS829089"
+      },
+      "sbol:displayId": "SP163_VEGF_5_UTR",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:SP163_VEGF_5_UTR_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000204"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "SP163",
+        "QBI SP163",
+        "SP163 translational enhancer"
+      ]
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR_claim_enhancer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "expression_yield",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Both the full-length 5'UTR and its truncated version function as translational enhancers in the context of a monocistronic mRNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9584152"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9584152"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SP163_VEGF_5_UTR_claim_enhancer_provenance"
+      },
+      "rdfs:label": "The full VEGF 5' UTR and its shortened form both enhance translation of the mRNA they stand in front of."
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR_claim_enhancer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR_claim_variable",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"cells\": \"HEK293, CHO K1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "all other elements enhance expression but exhibit cell-specific and gene-specific effects.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "do not expect the same gain everywhere",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19899222"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19899222"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SP163_VEGF_5_UTR_claim_variable_provenance"
+      },
+      "rdfs:label": "Its effect in HEK293 and CHO K1 cells depends on the cell line and on the gene."
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR_claim_variable_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:SP163_VEGF_5_UTR_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "SP163_VEGF_5_UTR_sequence",
+      "sbol:elements": "AGCGCAGAGGCTTGGGGCAGCCGAGCGGCAGCCAGGCCCCGGCCCGGGCCTCGGTTCCAGAAGGGAGAGGAGCCCGCCAAGGCGCGCAAGAGAGCGGGCTGCCTCGCAGTCCGAGCCGGAGAGGGAGCGCGAGCCGCGCCGGCCCCGGACGGCCTCCGAAACC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -107500,6 +108825,259 @@
       }
     },
     {
+      "@id": "part:Sec61-beta_human",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Sec61-beta_human_claim_er_marker"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "Sec61-beta_human",
+      "cat:sourceAccession": "UniProt:P60468",
+      "dcterms:description": "Small human protein in the membrane of the endoplasmic reticulum. Fused to a fluorescent protein it labels the endoplasmic reticulum. Its membrane anchor lies near the C-terminus, so a tag at the N-terminus stays in the cytosol.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:10402458"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26272916"
+        }
+      ],
+      "dcterms:title": "Sec61-beta (human)",
+      "rdfs:label": "Sec61-beta (human)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P60468"
+      },
+      "sbol:displayId": "Sec61-beta_human",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Sec61-beta_human_feature_0"
+        },
+        {
+          "@id": "part:Sec61-beta_human_feature_1"
+        },
+        {
+          "@id": "part:Sec61-beta_human_feature_2"
+        },
+        {
+          "@id": "part:Sec61-beta_human_feature_3"
+        },
+        {
+          "@id": "part:Sec61-beta_human_feature_4"
+        },
+        {
+          "@id": "part:Sec61-beta_human_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Sec61-beta",
+        "Sec61beta",
+        "Sec61\u03b2",
+        "SEC61B"
+      ]
+    },
+    {
+      "@id": "part:Sec61-beta_human_claim_er_marker",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"compartment\": \"endoplasmic reticulum\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "a GFP fusion of an ER protein, VLP25 (Sec61\u03b2). As in mammalian cells it gave a reticular ER pattern",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10402458"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10402458"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Sec61-beta_human_claim_er_marker_provenance"
+      },
+      "rdfs:label": "A GFP fusion of Sec61-beta gives the net-like pattern of the endoplasmic reticulum."
+    },
+    {
+      "@id": "part:Sec61-beta_human_claim_er_marker_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N-acetylproline (P2)",
+      "sbol:displayId": "Sec61-beta_human_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 2,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine (S7)",
+      "sbol:displayId": "Sec61-beta_human_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphothreonine (T9)",
+      "sbol:displayId": "Sec61-beta_human_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 9,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 9
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine (S13)",
+      "sbol:displayId": "Sec61-beta_human_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 13
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine (S14)",
+      "sbol:displayId": "Sec61-beta_human_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 14,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 14
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine (S17)",
+      "sbol:displayId": "Sec61-beta_human_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:Sec61-beta_human_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:Sec61-beta_human_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Sec61-beta_human_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:Sec61-beta_human_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Sec61-beta_human_sequence",
+      "sbol:elements": "MPGPTPSGTNVGSSGRSPSKAVAARAAGSTVRQRKNASCGTRSAGRTTSAGTGGMWRFYTEDSPGLKVGPVPVLVMSLLFIASVFMLHIWGKYTRS",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Shine-Dalgarno_sequence",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -111748,7 +113326,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Ssp_DnaB_mini-intein",
       "cat:sourceAccession": "UniProt:Q55418",
-      "dcterms:description": "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. With a chitin-binding domain in front, it lets a target protein be purified without a protease.",
+      "dcterms:description": "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. It cuts best between pH 6.0 and 7.5. With a chitin-binding domain in front, it lets a target protein be purified without a protease.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10231563"
@@ -111900,7 +113478,7 @@
       "cat:partType": "editing",
       "cat:slug": "St1Cas9",
       "cat:sourceAccession": "UniProt:Q03LF7",
-      "dcterms:description": "RNA-guided DNA-cutting enzyme from Streptococcus thermophilus, smaller than St3Cas9 from the same strain. It needs the PAM NNAGAAW (W is A or T) next to its target. The two proteins come from different CRISPR loci and read different PAMs, so check which one your guide was designed for.",
+      "dcterms:description": "RNA-guided DNA-cutting enzyme from Streptococcus thermophilus, smaller than St3Cas9 from the same strain, which reads a different PAM. It needs the PAM NNAGAAW (W is A or T) next to its target. It also needs its own guide RNA scaffold, not the SpCas9 one.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17030793"
@@ -112401,6 +113979,125 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "St3Cas9_sequence",
       "sbol:elements": "MTKPYSIGLDIGTNSVGWAVTTDNYKVPSKKMKVLGNTSKKYIKKNLLGVLLFDSGITAEGRRLKRTARRRYTRRRNRILYLQEIFSTEMATLDDAFFQRLDDSFLVPDDKRDSKYPIFGNLVEEKAYHDEFPTIYHLRKYLADSTKKADLRLVYLALAHMIKYRGHFLIEGEFNSKNNDIQKNFQDFLDTYNAIFESDLSLENSKQLEEIVKDKISKLEKKDRILKLFPGEKNSGIFSEFLKLIVGNQADFRKCFNLDEKASLHFSKESYDEDLETLLGYIGDDYSDVFLKAKKLYDAILLSGFLTVTDNETEAPLSSAMIKRYNEHKEDLALLKEYIRNISLKTYNEVFKDDTKNGYAGYIDGKTNQEDFYVYLKKLLAEFEGADYFLEKIDREDFLRKQRTFDNGSIPYQIHLQEMRAILDKQAKFYPFLAKNKERIEKILTFRIPYYVGPLARGNSDFAWSIRKRNEKITPWNFEDVIDKESSAEAFINRMTSFDLYLPEEKVLPKHSLLYETFNVYNELTKVRFIAESMRDYQFLDSKQKKDIVRLYFKDKRKVTDKDIIEYLHAIYGYDGIELKGIEKQFNSSLSTYHDLLNIINDKEFLDDSSNEAIIEEIIHTLTIFEDREMIKQRLSKFENIFDKSVLKKLSRRHYTGWGKLSAKLINGIRDEKSGNTILDYLIDDGISNRNFMQLIHDDALSFKKKIQKAQIIGDEDKGNIKEVVKSLPGSPAIKKGILQSIKIVDELVKVMGGRKPESIVVEMARENQYTNQGKSNSQQRLKRLEKSLKELGSKILKENIPAKLSKIDNNALQNDRLYLYYLQNGKDMYTGDDLDIDRLSNYDIDHIIPQAFLKDNSIDNKVLVSSASNRGKSDDVPSLEVVKKRKTFWYQLLKSKLISQRKFDNLTKAERGGLSPEDKAGFIQRQLVETRQITKHVARLLDEKFNNKKDENNRAVRTVKIITLKSTLVSQFRKDFELYKVREINDFHHAHDAYLNAVVASALLKKYPKLEPEFVYGDYPKYNSFRERKSATEKVYFYSNIMNIFKKSISLADGRVIERPLIEVNEETGESVWNKESDLATVRRVLSYPQVNVVKKVEEQNHGLDRGKPKGLFNANLSSKPKPNSNENLVGAKEYLDPKKYGGYAGISNSFTVLVKGTIEKGAKKKITNVLEFQGISILDRINYRKDKLNFLLEKGYKDIELIIELPKYSLFELSDGSRRMLASILSTNNKRGEIHKGNQIFLSQKFVKLLYHAKRISNTINENHRKYVENHKKEFEELFYYILEFNENYVGAKKNGKLLNSAFQSWQNHSIDELCSSFIGPTGSERKGLFELTSRGSAADFEFLGVKIPRYRDYTPSSLLKDATLIHQSVTGLYETRIDLAKLGEG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:StayGold",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:StayGold_claim_photostability"
+        },
+        {
+          "@id": "part:StayGold_claim_dimer"
+        }
+      ],
+      "cat:host": "any",
+      "cat:partType": "fluorescent",
+      "cat:slug": "StayGold",
+      "cat:sourceAccession": "NCBI:BCQ30682.1",
+      "dcterms:description": "Green fluorescent protein from the jellyfish Cytaeis uchidae that bleaches very slowly. It forms dimers, which can disturb a protein it is fused to; monomeric forms exist for that use.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:35468954"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:38036853"
+        }
+      ],
+      "dcterms:title": "StayGold",
+      "rdfs:label": "StayGold",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/BCQ30682.1"
+      },
+      "sbol:displayId": "StayGold",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:StayGold_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      }
+    },
+    {
+      "@id": "part:StayGold_claim_dimer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"oligomer\": \"dimer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "its propensity for obligate dimer formation may hinder applications in molecular fusion and membrane targeting.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides whether it can be used as a tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:StayGold_claim_dimer_provenance"
+      },
+      "rdfs:label": "StayGold is an obligate dimer, which may hinder its use in fusions and at membranes."
+    },
+    {
+      "@id": "part:StayGold_claim_dimer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:StayGold_claim_photostability",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"brightness\": \"similar to mNeonGreen\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "StayGold is over one order of magnitude more photostable than any currently available fluorescent protein and has a cellular brightness similar to mNeonGreen.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:35468954"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:35468954"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:StayGold_claim_photostability_provenance"
+      },
+      "rdfs:label": "StayGold is more than ten times as photostable as the fluorescent proteins available in 2022, with a cellular brightness like that of mNeonGreen."
+    },
+    {
+      "@id": "part:StayGold_claim_photostability_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:StayGold_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "StayGold_sequence",
+      "sbol:elements": "MASTPFKFQLKGTINGKSFTVEGEGEGNSHEGSHKGKYVCTSGKLPMSWAALGTSFGYGMKYYTKYPSGLKNWFHEVMPEGFTYDRHIQYKGDGSIHAKHQHFMKNGTYHNIVEFTGQDFKENSPVLTGDMNVSLPNEVQHIPRDDGVECPVTLLYPLLSDKSKCVEAHQNTICKPLHNQPAPDVPYHWIRKQYTQSKDDTEERDHICQSETLEAHL",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -114906,6 +116603,131 @@
       }
     },
     {
+      "@id": "part:TBG_promoter",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:TBG_promoter_claim_liver_specific"
+        },
+        {
+          "@id": "part:TBG_promoter_claim_aav_liver"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "promoter",
+      "cat:slug": "TBG_promoter",
+      "cat:sourceAccession": "GenBank:QB044448",
+      "dcterms:description": "Promoter of the human gene for thyroxine-binding globulin, used to express genes in liver cells, often from AAV vectors. In tests of this promoter, two cell lines not from liver gave about a hundred times less activity.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8232304"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16099465"
+        }
+      ],
+      "dcterms:title": "TBG promoter",
+      "rdfs:label": "TBG promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/QB044448"
+      },
+      "sbol:displayId": "TBG_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TBG_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TBG",
+        "human TBG promoter",
+        "thyroxine-binding globulin promoter",
+        "SERPINA7 promoter"
+      ]
+    },
+    {
+      "@id": "part:TBG_promoter_claim_aav_liver",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"duration\": \"1 year\", \"host\": \"mouse\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Expression of apoA-l was stable up to 1 year after vector injection.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows its main use",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16099465"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16099465"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:TBG_promoter_claim_aav_liver_provenance"
+      },
+      "rdfs:label": "AAV vectors with this promoter gave stable expression in mouse liver for up to a year."
+    },
+    {
+      "@id": "part:TBG_promoter_claim_aav_liver_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:TBG_promoter_claim_liver_specific",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"cells\": \"CV-1, CHO\", \"fold_lower\": 100}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "When nonhepatocyte-derived cell lines (CV-1 and CHO) were tested, promoter activity was reduced by a factor of 100, showing that the promoter works in liver-specific manner.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8232304"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8232304"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:TBG_promoter_claim_liver_specific_provenance"
+      },
+      "rdfs:label": "Promoter activity was about 100 times lower in cell lines not derived from hepatocytes."
+    },
+    {
+      "@id": "part:TBG_promoter_claim_liver_specific_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:TBG_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TBG_promoter_sequence",
+      "sbol:elements": "TGCATGTATAATTTCTACAGAACCTATTAGAAAGGATCACCCAGCCTCTGCTTTTGTACAACTTTCCCTTAAAAAACTGCCAATTCCACTGCTGTTTGGCCCAATAGTGAGAACTTTTTCCTGCTGCCTCTTGGTGCTTTTGCCTATGGCCCCTATTCTGCCTGCTGAAGACACTCTTGCCAGCATGGACTTAAACCCCTCCAGCTCTGACAATCCTCTTTCTCTTTTGTTTTACATGAAGGGTCTGGCAGCCAAAGCAATCACTCAAAGTTCAAACCTTATCATTTTTTGCTTTGTTCCTCTTGGCCTTGGTTTTGTACATCAGCTTTGAAAATACCATCCCAGGGTTAATGCTGGGGTTAATTTATAACTAAGAGTGCTCTAGTTTTGCAATACAGGACATGCTATAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TDH1_terminator",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -115785,6 +117607,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attB",
       "cat:sourceAccession": "GenBank:Y15043",
+      "cat:worksWith": {
+        "@id": "part:TP901-1_attP"
+      },
       "dcterms:description": "One of the two sites that the TP901-1 integrase joins; the other is TP901-1 attP. It comes from the chromosome of Lactococcus lactis, where the phage inserts itself. This is the shortest version that keeps full activity.",
       "dcterms:references": [
         {
@@ -115871,6 +117696,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attP",
       "cat:sourceAccession": "GenBank:L19215",
+      "cat:worksWith": {
+        "@id": "part:TP901-1_attB"
+      },
       "dcterms:description": "Phage attachment site that the TP901-1 integrase recombines with TP901-1 attB, without help from host proteins. It is used beside the Bxb1 system in bacterial logic gates and memory circuits, because neither enzyme acts on the other's sites. It also works in human cells.",
       "dcterms:references": [
         {
@@ -123235,6 +125063,341 @@
       }
     },
     {
+      "@id": "part:TurboGFP",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:TurboGFP_claim_faster_folding"
+      },
+      "cat:host": "any",
+      "cat:partType": "fluorescent",
+      "cat:slug": "TurboGFP",
+      "cat:sourceAccession": "NCBI:ADD23343.1",
+      "dcterms:description": "Engineered variant of copGFP, the green fluorescent protein of a marine copepod. It is described as folding faster and glowing more brightly than copGFP.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:35952362"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23577054"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16936637"
+        }
+      ],
+      "dcterms:title": "TurboGFP",
+      "rdfs:label": "TurboGFP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/ADD23343.1"
+      },
+      "sbol:displayId": "TurboGFP",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:TurboGFP_feature_0"
+        },
+        {
+          "@id": "part:TurboGFP_feature_1"
+        },
+        {
+          "@id": "part:TurboGFP_feature_2"
+        },
+        {
+          "@id": "part:TurboGFP_feature_3"
+        },
+        {
+          "@id": "part:TurboGFP_feature_4"
+        },
+        {
+          "@id": "part:TurboGFP_feature_5"
+        },
+        {
+          "@id": "part:TurboGFP_feature_6"
+        },
+        {
+          "@id": "part:TurboGFP_feature_7"
+        },
+        {
+          "@id": "part:TurboGFP_feature_8"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "turboGFP",
+        "tGFP"
+      ]
+    },
+    {
+      "@id": "part:TurboGFP_claim_faster_folding",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"relative_to\": \"copGFP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "turboGFP is a copGFP variant with more rapid folding and increased fluorescence",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over copGFP",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:35952362"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:35952362"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:TurboGFP_claim_faster_folding_provenance"
+      },
+      "rdfs:label": "TurboGFP is a copGFP variant that folds faster and fluoresces more."
+    },
+    {
+      "@id": "part:TurboGFP_claim_faster_folding_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:TurboGFP_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K37E",
+      "sbol:displayId": "TurboGFP_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 37,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 37
+    },
+    {
+      "@id": "part:TurboGFP_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "V124M",
+      "sbol:displayId": "TurboGFP_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 124,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 124
+    },
+    {
+      "@id": "part:TurboGFP_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "V156D",
+      "sbol:displayId": "TurboGFP_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 156,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 156
+    },
+    {
+      "@id": "part:TurboGFP_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "V158D",
+      "sbol:displayId": "TurboGFP_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 158,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 158
+    },
+    {
+      "@id": "part:TurboGFP_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A162T",
+      "sbol:displayId": "TurboGFP_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 162,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 162
+    },
+    {
+      "@id": "part:TurboGFP_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "F175S",
+      "sbol:displayId": "TurboGFP_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 175,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 175
+    },
+    {
+      "@id": "part:TurboGFP_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "L207D",
+      "sbol:displayId": "TurboGFP_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 207,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 207
+    },
+    {
+      "@id": "part:TurboGFP_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "I226D",
+      "sbol:displayId": "TurboGFP_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 226,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 226
+    },
+    {
+      "@id": "part:TurboGFP_feature_8",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "F228D",
+      "sbol:displayId": "TurboGFP_feature_8",
+      "sbol:hasLocation": {
+        "@id": "part:TurboGFP_feature_8_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:TurboGFP_feature_8_range",
+      "@type": "sbol:Range",
+      "sbol:end": 228,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TurboGFP_sequence"
+      },
+      "sbol:start": 228
+    },
+    {
+      "@id": "part:TurboGFP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TurboGFP_sequence",
+      "sbol:elements": "MESDESGLPAMEIECRITGTLNGVEFELVGGGEGTPEQGRMTNKMKSTKGALTFSPYLLSHVMGYGFYHFGTYPSGYENPFLHAINNGGYTNTRIEKYEDGGVLHVSFSYRYEAGRVIGDFKVMGTGFPEDSVIFTDKIIRSNATVEHLHPMGDNDLDGSFTRTFSLRDGGYYSSVVDSHMHFKSAIHPSILQNGGPMFAFRRVEEDHSNTELGIVEYQHAFKTPDADAGEE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TurboID",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -125712,7 +127875,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "UnaG",
       "cat:sourceAccession": "UniProt:A0A060N2E9",
-      "dcterms:description": "Green fluorescent protein from the muscle of the Japanese eel. It lights up only when bound to bilirubin, which mammalian cells supply, and does not need oxygen. It is excited at 498 nm and emits at 527 nm.",
+      "dcterms:description": "Green fluorescent protein from the muscle of the Japanese eel, excited at 498 nm and emitting at 527 nm. It does not need oxygen, but lights up only when bound to bilirubin. Mammalian cells supply bilirubin; for bacteria, add it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:23768684"
       },
@@ -135723,6 +137886,94 @@
       }
     },
     {
+      "@id": "part:boxB_phage_lambda",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:boxB_phage_lambda_claim_binding"
+      },
+      "cat:host": "any",
+      "cat:partType": "rna",
+      "cat:slug": "boxB_phage_lambda",
+      "cat:sourceAccession": "GenBank:JN204908",
+      "dcterms:description": "RNA hairpin from phage lambda that the lambda N peptide binds. Put it in an RNA, fuse the N peptide to a protein, and the protein is brought to that RNA.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:14770003"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11214172"
+        }
+      ],
+      "dcterms:title": "boxB (phage lambda)",
+      "rdfs:label": "boxB (phage lambda)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/JN204908"
+      },
+      "sbol:displayId": "boxB_phage_lambda",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:boxB_phage_lambda_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000313"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "boxB",
+        "boxB hairpin",
+        "lambda boxB"
+      ]
+    },
+    {
+      "@id": "part:boxB_phage_lambda_claim_binding",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "binding_affinity",
+      "cat:claimValue": "{\"length_nt\": 19, \"partner\": \"lambda N peptide\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "its specific 19 nt binding site (boxB) is inserted into the target RNA recruiting the properties of the fusion protein to the RNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the partner you must supply",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:14770003"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:14770003"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:boxB_phage_lambda_claim_binding_provenance"
+      },
+      "rdfs:label": "The 19-nt boxB is the binding site of the lambda N peptide."
+    },
+    {
+      "@id": "part:boxB_phage_lambda_claim_binding_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:boxB_phage_lambda_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "boxB_phage_lambda_sequence",
+      "sbol:elements": "GGGCCCTGAAGAAGGGCCC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:bpNLS",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -135748,6 +137999,9 @@
       "dcterms:title": "bpNLS (SV40)",
       "rdfs:label": "bpNLS (SV40)",
       "sbol:displayId": "bpNLS",
+      "sbol:hasFeature": {
+        "@id": "part:bpNLS_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -135791,9 +138045,14 @@
       "dcterms:title": "bpNLS (SV40, 17 aa)",
       "rdfs:label": "bpNLS (SV40, 17 aa)",
       "sbol:displayId": "bpNLS_17aa",
-      "sbol:hasFeature": {
-        "@id": "part:bpNLS_17aa_feature_0"
-      },
+      "sbol:hasFeature": [
+        {
+          "@id": "part:bpNLS_17aa_feature_0"
+        },
+        {
+          "@id": "part:bpNLS_17aa_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -135831,6 +138090,30 @@
         "@id": "part:bpNLS_17aa_sequence"
       },
       "sbol:start": 10
+    },
+    {
+      "@id": "part:bpNLS_17aa_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "SV40 NLS",
+      "sbol:displayId": "bpNLS_17aa_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:bpNLS_17aa_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:bpNLS_17aa_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:bpNLS_17aa_sequence"
+      },
+      "sbol:start": 11
     },
     {
       "@id": "part:bpNLS_17aa_sequence",
@@ -135877,6 +138160,30 @@
       "cat:agent": "ai-assistant",
       "cat:fromDoc": "primary",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:bpNLS_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "SV40 NLS",
+      "sbol:displayId": "bpNLS_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:bpNLS_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:bpNLS_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 18,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:bpNLS_sequence"
+      },
+      "sbol:start": 12
     },
     {
       "@id": "part:bpNLS_sequence",
@@ -139723,6 +142030,93 @@
       }
     },
     {
+      "@id": "part:copGFP",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:copGFP_claim_origin"
+      },
+      "cat:host": "any",
+      "cat:partType": "fluorescent",
+      "cat:slug": "copGFP",
+      "cat:sourceAccession": "NCBI:AOS59255.1",
+      "dcterms:description": "Green fluorescent protein from the marine copepod Pontellina plumata, carried by pCDH lentiviral vectors. TurboGFP is a separate, further engineered form of it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:16936637"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23577054"
+        }
+      ],
+      "dcterms:title": "copGFP",
+      "rdfs:label": "copGFP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AOS59255.1"
+      },
+      "sbol:displayId": "copGFP",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:copGFP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "CopGFP",
+        "cop-GFP"
+      ]
+    },
+    {
+      "@id": "part:copGFP_claim_origin",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "origin",
+      "cat:claimValue": "{\"organism\": \"Pontellina plumata\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "TurboGFP, a derivative variant of the copGFP cloned from the copepod, Pontellina plumata.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells copGFP and TurboGFP apart",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23577054"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23577054"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:copGFP_claim_origin_provenance"
+      },
+      "rdfs:label": "copGFP was cloned from the copepod Pontellina plumata; TurboGFP derives from it."
+    },
+    {
+      "@id": "part:copGFP_claim_origin_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:copGFP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "copGFP_sequence",
+      "sbol:elements": "MESDESGLPAMEIECRITGTLNGVEFELVGGGEGTPKQGRMTNKMKSTKGALTFSPYLLSHVMGYGFYHFGTYPSGYENPFLHAINNGGYTNTRIEKYEDGGVLHVSFSYRYEAGRVIGDFKVVGTGFPEDSVIFTDKIIRSNATVEHLHPMGDNVLVGSFARTFSLRDGGYYSFVVDSHMHFKSAIHPSILQNGGPMFAFRRVEELHSNTELGIVEYQHAFKTPIAFA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:copia_promoter",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -142586,7 +144980,7 @@
       "cat:partType": "degron",
       "cat:slug": "ecDHFR_DD",
       "cat:sourceAccession": "NCBI:MK913854",
-      "dcterms:description": "Tag that lets you control a protein's level with trimethoprim. The cell degrades the fusion protein unless trimethoprim is present to stabilise it. It is E. coli dihydrofolate reductase made unstable by three mutations.",
+      "dcterms:description": "Tag for the N-terminus that lets you control a protein's level with trimethoprim. The cell degrades the fusion protein unless trimethoprim is present to stabilise it. It is E. coli dihydrofolate reductase made unstable by three mutations; other mutants were selected for use at the C-terminus.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:20851347"
@@ -145341,6 +147735,133 @@
       "sbol:elements": "TTCTTTAAACTGTTACAAAGTGTTTGGACCAGCAACTGAATTGCACTGTAAATTACCACATCAGGGTCTCCGGGGTCAACGCTGCTAAGCAATGGACTGGAAAATTTGTGACATTGAGTTTTTGGAATAACTGGGAATGCTGGATAACTCTTTGGGTAAAGCTATGGAACAAAAGTACCAGCATGAACTAAGAAATGACTGTCACAGCACAACATCAAACACAATGCAAGACAAAGGTTCTCTGCTTTTGCCTTACTTGACAGAAAAAGTAAGCTCTAGGTTCATCGCATGCAGACAGCAGCAATACATGACATATATAAAGGCTGGCTCTTTTCTCCCTTCCATTGAACTGAAACTTCCACTCAGTCAGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:geminin_degron_Fucci",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:geminin_degron_Fucci_claim_apc"
+        },
+        {
+          "@id": "part:geminin_degron_Fucci_claim_phases"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "degron",
+      "cat:slug": "geminin_degron_Fucci",
+      "cat:sourceAccession": "UniProt:O75496",
+      "dcterms:description": "Front part of human geminin, which cells destroy in late mitosis and G1. A fluorescent protein fused to it lights up cells in S, G2 and M phase, as in the Fucci reporters. It does not tell S from G2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:37394513"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19101468"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:41189635"
+        }
+      ],
+      "dcterms:title": "geminin degron (Fucci)",
+      "rdfs:label": "geminin degron (Fucci)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/O75496"
+      },
+      "sbol:displayId": "geminin_degron_Fucci",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:geminin_degron_Fucci_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "hGem(1/110)",
+        "Gem1",
+        "geminin N-terminal fragment"
+      ]
+    },
+    {
+      "@id": "part:geminin_degron_Fucci_claim_apc",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"ligase\": \"APC/C-Cdh1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "GFP or YFP fused to the APCCdh1-mediated ubiquitination domain (1-110) of human Geminin (hGem(1/110))",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what removes the fusion",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:37394513"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:37394513"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:geminin_degron_Fucci_claim_apc_provenance"
+      },
+      "rdfs:label": "Residues 1-110 of human geminin are ubiquitinated by APC/C-Cdh1."
+    },
+    {
+      "@id": "part:geminin_degron_Fucci_claim_apc_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:geminin_degron_Fucci_claim_phases",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"phases\": \"S/G2/M\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "By fusing the amino-terminal region of Geminin to fluorescent proteins, we have developed cell cycle markers that accumulate in the S/G(2)/M phases in both the nucleus and the cytoplasm.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it reports",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19101468"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19101468"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:geminin_degron_Fucci_claim_phases_provenance"
+      },
+      "rdfs:label": "Fluorescent proteins fused to this end of geminin accumulate in S, G2 and M phases."
+    },
+    {
+      "@id": "part:geminin_degron_Fucci_claim_phases_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:geminin_degron_Fucci_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "geminin_degron_Fucci_sequence",
+      "sbol:elements": "MNPSMKQKQEEIKENIKNSSVPRRTLKMIQPSASGSLVGRENELSAGLSKRKHRNDHLTSTTSSPGVIVPESSENKNLGGVTQESFDLMIKENPSSQYWKEVAEKRRKAL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -148363,7 +150884,7 @@
       "cat:partType": "enhancer_insulator",
       "cat:slug": "hr5_enhancer",
       "cat:sourceAccession": "GenBank:L22858",
-      "dcterms:description": "Enhancer of the baculovirus AcMNPV. Many plasmids for insect cells and transgenic insects place it in front of the viral ie1 promoter. It works in either orientation and at a distance from the promoter.",
+      "dcterms:description": "Enhancer of the baculovirus AcMNPV, which works in either orientation and at a distance. Many plasmids for insect cells and transgenic insects place it in front of the viral ie1 promoter. In the virus it raised early viral promoters but not a promoter from the insect host, and the viral protein IE1 binds it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16789258"
@@ -156616,6 +159137,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attB",
+      "cat:worksWith": {
+        "@id": "part:lambda_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage lambda inserts itself, between the gal and bio genes. Plasmids carrying lambda attP can be integrated there by lambda integrase, with help from the host protein IHF.",
       "dcterms:references": [
         {
@@ -156676,6 +159200,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attP",
+      "cat:worksWith": {
+        "@id": "part:lambda_attB"
+      },
       "dcterms:description": "Attachment site of phage lambda. On a plasmid, it lets lambda integrase and the host protein IHF insert that plasmid into the E. coli chromosome at attB. This is the shortest version shown to work fully.",
       "dcterms:references": [
         {
@@ -161431,7 +163958,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mEos2",
       "cat:sourceAccession": "NCBI:ACN37844.1",
-      "dcterms:description": "Fluorescent protein that turns from green to red under violet light, used in super-resolution microscopy. Before the switch it emits at 519 nm, and after it at 584 nm.",
+      "dcterms:description": "Fluorescent protein that turns from green (519 nm) to red (584 nm) under violet light, used in super-resolution microscopy. Despite the m in its name, it forms oligomers at high concentration and aggregates when fused to membrane proteins. Its successors mEos3.1 and mEos3.2 are truly monomeric.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:19169260"
       },
@@ -161744,6 +164271,125 @@
       }
     },
     {
+      "@id": "part:mIFP",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:mIFP_claim_spectra"
+        },
+        {
+          "@id": "part:mIFP_claim_chromophore"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "insect",
+        "zebrafish"
+      ],
+      "cat:partType": "fluorescent",
+      "cat:slug": "mIFP",
+      "cat:sourceAccession": "NCBI:AKH03689.1",
+      "dcterms:description": "Monomeric infrared fluorescent protein, with excitation at 683 nm and emission at 704 nm. It fluoresces only with the pigment biliverdin bound. In flies it was expressed together with heme oxygenase, the enzyme that makes biliverdin.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26098020"
+      },
+      "dcterms:title": "mIFP",
+      "rdfs:label": "mIFP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AKH03689.1"
+      },
+      "sbol:displayId": "mIFP",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mIFP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "monomeric infrared fluorescent protein"
+    },
+    {
+      "@id": "part:mIFP_claim_chromophore",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"chromophore\": \"biliverdin\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "autocatalytically incorporate biliverdin (BV) as the chromophore",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the pigment has to be present",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26098020"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26098020"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mIFP_claim_chromophore_provenance"
+      },
+      "rdfs:label": "Infrared fluorescent proteins of this family take up biliverdin as their chromophore by themselves."
+    },
+    {
+      "@id": "part:mIFP_claim_chromophore_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mIFP_claim_spectra",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"emission_nm\": 704, \"excitation_nm\": 683}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "with excitation and emission maxima of 683 and 704 nm, respectively",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "filter choice",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26098020"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26098020"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mIFP_claim_spectra_provenance"
+      },
+      "rdfs:label": "mIFP is excited best at 683 nm and emits most at 704 nm."
+    },
+    {
+      "@id": "part:mIFP_claim_spectra_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mIFP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mIFP_sequence",
+      "sbol:elements": "MSVPLTTSAFGHAFLANCEREQIHLAGSIQPHGILLAVKEPDNVVIQASINAAEFLNTNSVVGRPLRDLGGDLPLQILPHLNGPLHLAPMTLRCTVGSPPRRVDCTIHRPSNGGLIVELEPATKTTNIAPALDGAFHRITSSSSLMGLCDETATIIREITGYDRVMVVRFDEEGNGEILSERRRADLEAFLGNRYPASTIPQIARRLYEHNRVRLLVDVNYTPVPLQPRISPLNGRDLDMSLSCLRSMSPIHQKYMQDMGVGATLVCSLMVSGRLWGLIACHHYEPRFVPFHIRAAGEALAETCAIRIATLESFAQSQSK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mKO2",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -161900,7 +164546,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mKeima",
       "cat:sourceAccession": "UniProt:Q1JV70",
-      "dcterms:description": "Monomeric red fluorescent protein excited by blue light: it absorbs at 440 nm and emits at 620 nm. It can share one laser with a cyan fluorescent protein. Its signal differs in acid, so it is used to follow delivery to lysosomes.",
+      "dcterms:description": "Monomeric red fluorescent protein that emits at 620 nm. At neutral pH it is excited best at 440 nm, and can share one laser with a cyan fluorescent protein. In acid it is excited best near 586 nm, so comparing the two excitations shows delivery to lysosomes.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16648840"
@@ -164048,6 +166694,477 @@
       }
     },
     {
+      "@id": "part:mStayGold_E138D",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mStayGold_E138D_claim_monomer"
+      },
+      "cat:host": "any",
+      "cat:partType": "fluorescent",
+      "cat:slug": "mStayGold_E138D",
+      "cat:sourceAccession": "NCBI:BFF46927.1",
+      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins, made by the change E138D. It keeps the brightness and photostability of StayGold. It is not the same protein as mStayGold(J).",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38081970"
+      },
+      "dcterms:title": "mStayGold E138D",
+      "rdfs:label": "mStayGold E138D",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/BFF46927.1"
+      },
+      "sbol:displayId": "mStayGold_E138D",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:mStayGold_E138D_feature_0"
+        },
+        {
+          "@id": "part:mStayGold_E138D_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mStayGold_E138D_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      }
+    },
+    {
+      "@id": "part:mStayGold_E138D_claim_monomer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"oligomer\": \"monomer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the E138D mutant is more than 99% monomer, while the original StayGold is ~98% dimer",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over StayGold",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38081970"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38081970"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mStayGold_E138D_claim_monomer_provenance"
+      },
+      "rdfs:label": "The E138D mutant is more than 99% monomer."
+    },
+    {
+      "@id": "part:mStayGold_E138D_claim_monomer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mStayGold_E138D_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A2V",
+      "sbol:displayId": "mStayGold_E138D_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_E138D_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_E138D_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 2,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_E138D_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:mStayGold_E138D_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "E138D",
+      "sbol:displayId": "mStayGold_E138D_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_E138D_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_E138D_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 138,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_E138D_sequence"
+      },
+      "sbol:start": 138
+    },
+    {
+      "@id": "part:mStayGold_E138D_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mStayGold_E138D_sequence",
+      "sbol:elements": "MVSTPFKFQLKGTINGKSFTVEGEGEGNSHEGSHKGKYVCTSGKLPMSWAALGTSFGYGMKYYTKYPSGLKNWFHEVMPEGFTYDRHIQYKGDGSIHAKHQHFMKNGTYHNIVEFTGQDFKENSPVLTGDMNVSLPNDVQHIPRDDGVECPVTLLYPLLSDKSKCVEAHQNTICKPLHNQPAPDVPYHWIRKQYTQSKDDTEERDHICQSETLEAHL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:mStayGold_J_claim_monomer"
+        },
+        {
+          "@id": "part:mStayGold_J_claim_bacteria"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "fluorescent",
+      "cat:slug": "mStayGold_J",
+      "cat:sourceAccession": "NCBI:BDX36320.1",
+      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins. A second, different protein is also called mStayGold: it carries the change E138D. In bacteria, mStayGold(J) fusions glowed weakly or not at all in one study.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:38036853"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:39141403"
+        }
+      ],
+      "dcterms:title": "mStayGold(J)",
+      "rdfs:label": "mStayGold(J)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/BDX36320.1"
+      },
+      "sbol:displayId": "mStayGold_J",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:mStayGold_J_feature_0"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_1"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_2"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_3"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_4"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_5"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_6"
+        },
+        {
+          "@id": "part:mStayGold_J_feature_7"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_claim_bacteria",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"host\": \"bacteria\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "expression in bacteria of mStayGold(J) constructs yielded either no detectable fluorescence or weak fluorescence depending on the N-terminal peptide",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "warns before use in bacteria",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:39141403"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:39141403"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mStayGold_J_claim_bacteria_provenance"
+      },
+      "rdfs:label": "mStayGold(J) constructs gave no detectable or weak fluorescence in bacteria, depending on the peptide in front."
+    },
+    {
+      "@id": "part:mStayGold_J_claim_bacteria_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mStayGold_J_claim_monomer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"oligomer\": \"monomer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "we disrupted the dimerization to generate a monomeric variant that offers improved photostability and brightness compared to StayGold.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over StayGold",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mStayGold_J_claim_monomer_provenance"
+      },
+      "rdfs:label": "The monomeric form offers improved photostability and brightness compared with StayGold."
+    },
+    {
+      "@id": "part:mStayGold_J_claim_monomer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mStayGold_J_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A2V",
+      "sbol:displayId": "mStayGold_J_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 2,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:mStayGold_J_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "insGEELFTGVV",
+      "sbol:displayId": "mStayGold_J_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 5
+    },
+    {
+      "@id": "part:mStayGold_J_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "N141D",
+      "sbol:displayId": "mStayGold_J_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 141,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 141
+    },
+    {
+      "@id": "part:mStayGold_J_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R153I",
+      "sbol:displayId": "mStayGold_J_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 153,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 153
+    },
+    {
+      "@id": "part:mStayGold_J_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "P160T",
+      "sbol:displayId": "mStayGold_J_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 160,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 160
+    },
+    {
+      "@id": "part:mStayGold_J_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "L164Q",
+      "sbol:displayId": "mStayGold_J_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 164,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 164
+    },
+    {
+      "@id": "part:mStayGold_J_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K171E",
+      "sbol:displayId": "mStayGold_J_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 171,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 171
+    },
+    {
+      "@id": "part:mStayGold_J_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Y196F",
+      "sbol:displayId": "mStayGold_J_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:mStayGold_J_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mStayGold_J_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 196,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mStayGold_J_sequence"
+      },
+      "sbol:start": 196
+    },
+    {
+      "@id": "part:mStayGold_J_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mStayGold_J_sequence",
+      "sbol:elements": "MVSTGEELFTGVVPFKFQLKGTINGKSFTVEGEGEGNSHEGSHKGKYVCTSGKLPMSWAALGTSFGYGMKYYTKYPSGLKNWFHEVMPEGFTYDRHIQYKGDGSIHAKHQHFMKNGTYHNIVEFTGQDFKENSPVLTGDMDVSLPNEVQHIPIDDGVECTVTLQYPLLSDESKCVEAYQNTIIKPLHNQPAPDVPFHWIRKQYTQSKDDTEERDHIIQSETLEAHL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mTFP1",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -164692,6 +167809,89 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "mex-5_promoter_sequence",
       "sbol:elements": "ATATCAGTTTTTAAAAAATTAAACCATAAAACAAATAATATAACCCAATTTTTACATCAAACCACAAGAAAAAAATACATTTGGGCCCACGGATAAAGAAATTAAAAAAATACATTTTTTAAAGGCGCACCGAATTAAAATTCATTTGGGTCTTACCGCGTATACCGTACTCCGTTTGTTTGATCATTTTTGTCAGCGCTGGCGGTTGTTTTTTCATTTCATTTCTGCTTCAAAGACGTTTTCTCGAATAATTTTTCGTTTATTCTCTTTTTTAAAATTAATTTCTAGCCGTAAATGTTATAAATTCACCCATTTAACGCAAATTTCATGGTAATCTCATGGAAAAATGCAGTTTCTTTGTTAAAGAAAGCTTAAATAGCAAAAATTCCCCGACTTTCCCCAAAATCCTGCTCGATTTTCCGTTTTCTCATTGTATTCTCTCTTAATTAATTTTATCGATAATCAATTGAATGTTTCAGACAGAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mhcA_terminator_Dictyostelium",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mhcA_terminator_Dictyostelium_claim_use"
+      },
+      "cat:partType": "terminator",
+      "cat:slug": "mhcA_terminator_Dictyostelium",
+      "cat:sourceAccession": "GenBank:EU912539",
+      "dcterms:description": "Terminator of the Dictyostelium gene mhcA. In Dictyostelium vectors it stands behind the resistance gene used to select transformed cells.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:19063918"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29847546"
+        }
+      ],
+      "dcterms:title": "mhcA terminator (Dictyostelium)",
+      "rdfs:label": "mhcA terminator (Dictyostelium)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/EU912539"
+      },
+      "sbol:displayId": "mhcA_terminator_Dictyostelium",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mhcA_terminator_Dictyostelium_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": "mhcA terminator"
+    },
+    {
+      "@id": "part:mhcA_terminator_Dictyostelium_claim_use",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"host\": \"Dictyostelium discoideum\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The resistance marker is driven by the coaA promotor (green) and terminated using the mhcA terminator (pink).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "figure legend",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29847546"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:29847546"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mhcA_terminator_Dictyostelium_claim_use_provenance"
+      },
+      "rdfs:label": "In Dictyostelium vectors it terminates the resistance marker."
+    },
+    {
+      "@id": "part:mhcA_terminator_Dictyostelium_claim_use_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mhcA_terminator_Dictyostelium_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mhcA_terminator_Dictyostelium_sequence",
+      "sbol:elements": "ATCAATTTGATTTCTTCTTAATTCAATGCTAAAAAAAAAAATATTATAAAAAAAAAAACACACACAACAAATAAATTAATAAATACCATTTATTAAAAAAAAAAAAAAAAAAAAAAAACCTATTTTAACAATTATTTTATTATTTTTATTTTTAGTTTTGTTAAAAAAAAAATTATTATCTTTATTTATAATTATAAAAAATTTATCCAATGATCATTTTTTAACTTTTTTATTATTTAGTATATTAAATAAAATG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -165790,6 +168990,9 @@
       "cat:partType": "degron",
       "cat:slug": "mini-AID",
       "cat:sourceAccession": "UniProt:P93830",
+      "cat:worksWith": {
+        "@id": "part:OsTIR1_F74G"
+      },
       "dcterms:description": "Tag of 7 kDa that lets you destroy a protein on demand by adding the plant hormone auxin. The cells must also make a plant TIR1 protein. It is longer than the 44-residue AID degron and used the same way.",
       "dcterms:references": [
         {
@@ -170123,6 +173326,208 @@
       "sbol:elements": "TAAGTCGCTGTATGTGTTTGTTTG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:oxStayGold",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:oxStayGold_claim_purpose"
+        },
+        {
+          "@id": "part:oxStayGold_claim_dimer"
+        }
+      ],
+      "cat:host": "any",
+      "cat:partType": "fluorescent",
+      "cat:slug": "oxStayGold",
+      "cat:sourceAccession": "NCBI:BCQ30683.1",
+      "dcterms:description": "Form of StayGold without two of its cysteines, made to label the inside of the endoplasmic reticulum. It is still a dimer; mStayGold(J) is a monomeric form made from it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:38036853"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:35468954"
+        }
+      ],
+      "dcterms:title": "oxStayGold",
+      "rdfs:label": "oxStayGold",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/BCQ30683.1"
+      },
+      "sbol:displayId": "oxStayGold",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:oxStayGold_feature_0"
+        },
+        {
+          "@id": "part:oxStayGold_feature_1"
+        },
+        {
+          "@id": "part:oxStayGold_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:oxStayGold_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      }
+    },
+    {
+      "@id": "part:oxStayGold_claim_dimer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"oligomer\": \"dimer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "however, oxStayGold remains a dimer.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides whether it can be used as a tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:oxStayGold_claim_dimer_provenance"
+      },
+      "rdfs:label": "oxStayGold is a dimer."
+    },
+    {
+      "@id": "part:oxStayGold_claim_dimer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:oxStayGold_claim_purpose",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"compartment\": \"endoplasmic reticulum\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "This variant of StayGold was engineered to efficiently label the ER from the inside",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it was made for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38036853"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:oxStayGold_claim_purpose_provenance"
+      },
+      "rdfs:label": "oxStayGold was engineered to label the endoplasmic reticulum from the inside."
+    },
+    {
+      "@id": "part:oxStayGold_claim_purpose_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:oxStayGold_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "H169Y",
+      "sbol:displayId": "oxStayGold_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:oxStayGold_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:oxStayGold_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 169,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:oxStayGold_sequence"
+      },
+      "sbol:start": 169
+    },
+    {
+      "@id": "part:oxStayGold_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "C174I",
+      "sbol:displayId": "oxStayGold_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:oxStayGold_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:oxStayGold_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 174,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:oxStayGold_sequence"
+      },
+      "sbol:start": 174
+    },
+    {
+      "@id": "part:oxStayGold_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "C208I",
+      "sbol:displayId": "oxStayGold_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:oxStayGold_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:oxStayGold_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 208,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:oxStayGold_sequence"
+      },
+      "sbol:start": 208
+    },
+    {
+      "@id": "part:oxStayGold_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "oxStayGold_sequence",
+      "sbol:elements": "MASTPFKFQLKGTINGKSFTVEGEGEGNSHEGSHKGKYVCTSGKLPMSWAALGTSFGYGMKYYTKYPSGLKNWFHEVMPEGFTYDRHIQYKGDGSIHAKHQHFMKNGTYHNIVEFTGQDFKENSPVLTGDMNVSLPNEVQHIPRDDGVECPVTLLYPLLSDKSKCVEAYQNTIIKPLHNQPAPDVPYHWIRKQYTQSKDDTEERDHIIQSETLEAHL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -175625,6 +179030,9 @@
       "cat:partType": "replication",
       "cat:slug": "pJV1_Rep",
       "cat:sourceAccession": "NCBI:AAA91008.1",
+      "cat:worksWith": {
+        "@id": "part:pJV1_ori"
+      },
       "dcterms:description": "Replication protein of the Streptomyces plasmid pJV1. It starts rolling-circle replication at the pJV1 origin, just in front of its gene. Shuttle vectors for Streptomyces and related bacteria carry both.",
       "dcterms:references": [
         {
@@ -175733,6 +179141,9 @@
       "cat:partType": "origin",
       "cat:slug": "pJV1_ori",
       "cat:sourceAccession": "GenBank:U23762",
+      "cat:worksWith": {
+        "@id": "part:pJV1_Rep"
+      },
       "dcterms:description": "Origin of replication for Streptomyces and related bacteria, used in shuttle vectors such as pFD666. It needs the pJV1 Rep protein, whose gene follows it on the vectors.",
       "dcterms:references": [
         {
@@ -182016,6 +185427,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attB",
+      "cat:worksWith": {
+        "@id": "part:phi80_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage phi80 inserts itself, right next to the tonB gene. Plasmids carrying phi80 attP can be integrated there by the phi80 integrase.",
       "dcterms:references": [
         {
@@ -182076,6 +185490,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attP",
+      "cat:worksWith": {
+        "@id": "part:phi80_attB"
+      },
       "dcterms:description": "Attachment site of phage phi80, used on plasmids that you want to insert into the E. coli chromosome. The phi80 integrase recombines it with phi80 attB. The CRIM integration plasmids are one example.",
       "dcterms:references": [
         {
@@ -182425,6 +185842,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attB",
       "cat:sourceAccession": "GenBank:PX209995",
+      "cat:worksWith": {
+        "@id": "part:phiBT1_attP"
+      },
       "dcterms:description": "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein.",
       "dcterms:references": [
         {
@@ -182624,6 +186044,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attP",
       "cat:sourceAccession": "GenBank:AJ550940",
+      "cat:worksWith": {
+        "@id": "part:phiBT1_attB"
+      },
       "dcterms:description": "The phage half of the phiBT1 integration system, in its shortest efficient form. It is carried on vectors that integrate into the Streptomyces chromosome, where the phiBT1 integrase recombines it with phiBT1 attB. These can be combined with phiC31 vectors, which use a different site.",
       "dcterms:references": [
         {
@@ -182840,6 +186263,14 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attP"
+        },
+        {
+          "@id": "part:phiC31_integrase"
+        }
+      ],
       "dcterms:description": "Shortest form of the phiC31 attB site, from the Streptomyces chromosome. The phiC31 integrase recombines it with phiC31 attP in one direction only, and needs no other protein. Longer versions of 70 and 285 bp are found on many vectors.",
       "dcterms:references": [
         {
@@ -182878,6 +186309,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_285bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:worksWith": {
+        "@id": "part:phiC31_attP"
+      },
       "dcterms:description": "The attB site found on most phiC31 vectors for making transgenic flies and mosquitoes, such as pUASTattB. The phiC31 integrase inserts the plasmid at an attP landing site in the genome. It contains the minimal attB with natural Streptomyces DNA around it.",
       "dcterms:references": [
         {
@@ -182996,6 +186430,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_70bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:worksWith": {
+        "@id": "part:phiC31_attP"
+      },
       "dcterms:description": "Medium-length phiC31 attB site, found on integration vectors for insects, mammalian cells and plants. The phiC31 integrase recombines it with an attP site. It has the minimal attB at its centre and lies entirely within the 285 bp version.",
       "dcterms:references": [
         {
@@ -183156,6 +186593,20 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attP",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attB"
+        },
+        {
+          "@id": "part:phiC31_attB_285bp"
+        },
+        {
+          "@id": "part:phiC31_attB_70bp"
+        },
+        {
+          "@id": "part:phiC31_integrase"
+        }
+      ],
       "dcterms:description": "The phage half of the phiC31 integration system, in its shortest fully active form. The phiC31 integrase recombines it with attB and needs no other protein, in E. coli as in human cells. The enzyme alone does not reverse the reaction.",
       "dcterms:references": [
         {
@@ -183418,6 +186869,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "phiC31_integrase",
       "cat:sourceAccession": "UniProt:Q38194",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attB"
+        },
+        {
+          "@id": "part:phiC31_attP"
+        }
+      ],
       "dcterms:description": "Phage enzyme that inserts plasmids into a genome, used in Streptomyces and in mammalian, insect and plant cells. It joins an attP site to an attB site without any host factor. Integration is one-way unless a second phage protein is supplied.",
       "dcterms:references": [
         {
@@ -185152,6 +188611,94 @@
       "sbol:elements": "ATCATGGAGATAATTAAAATGATAACCATCTCGCAAATAAATAAGTATTTTACTGTTTTCGTAACAGTTTTGTAATAAAAAAACCTATAAAT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:prolactin_signal_peptide_bovine",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:prolactin_signal_peptide_bovine_claim_er_entry"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "localization",
+      "cat:slug": "prolactin_signal_peptide_bovine",
+      "cat:sourceAccession": "UniProt:P01239",
+      "dcterms:description": "Signal peptide of bovine prolactin. At the front of a protein, it sends the protein into the endoplasmic reticulum of mammalian cells while it is being made. This is the first step to secretion or to the cell surface.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:37036982"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3553206"
+        }
+      ],
+      "dcterms:title": "prolactin signal peptide (bovine)",
+      "rdfs:label": "prolactin signal peptide (bovine)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P01239"
+      },
+      "sbol:displayId": "prolactin_signal_peptide_bovine",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:prolactin_signal_peptide_bovine_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "prolactin signal sequence",
+        "preprolactin signal sequence",
+        "PPL signal sequence"
+      ]
+    },
+    {
+      "@id": "part:prolactin_signal_peptide_bovine_claim_er_entry",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"compartment\": \"endoplasmic reticulum\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "was appended to the N-termini to direct these reporters for cotranslational translocation into the ER.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:37036982"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:37036982"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:prolactin_signal_peptide_bovine_claim_er_entry_provenance"
+      },
+      "rdfs:label": "Appended to the N-terminus, it directs reporters into the endoplasmic reticulum during translation."
+    },
+    {
+      "@id": "part:prolactin_signal_peptide_bovine_claim_er_entry_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:prolactin_signal_peptide_bovine_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "prolactin_signal_peptide_bovine_sequence",
+      "sbol:elements": "MDSKGSSQKGSRLLLLLVVSNLLLCQGVVS",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -190595,6 +194142,133 @@
       }
     },
     {
+      "@id": "part:rrnG_antiterminator_E_coli",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:rrnG_antiterminator_E_coli_claim_orientation"
+        },
+        {
+          "@id": "part:rrnG_antiterminator_E_coli_claim_rho"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:partType": "rna",
+      "cat:slug": "rrnG_antiterminator_E_coli",
+      "cat:sourceAccession": "GenBank:M29364",
+      "dcterms:description": "Start of an E. coli ribosomal RNA transcript that makes RNA polymerase read through terminators further on, best through those that need Rho. It must be transcribed in its natural direction and not be translated.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6091902"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2187097"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20068353"
+        }
+      ],
+      "dcterms:title": "rrnG antiterminator (E. coli)",
+      "rdfs:label": "rrnG antiterminator (E. coli)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M29364"
+      },
+      "sbol:displayId": "rrnG_antiterminator_E_coli",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:rrnG_antiterminator_E_coli_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "rrnG AT",
+        "rrnG antitermination sequence",
+        "rrnG-AT"
+      ]
+    },
+    {
+      "@id": "part:rrnG_antiterminator_E_coli_claim_orientation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Translation through the 67 bp segment or reversal of its orientation resulted in complete loss of antitermination activity.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "how to place it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6091902"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:6091902"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rrnG_antiterminator_E_coli_claim_orientation_provenance"
+      },
+      "rdfs:label": "Translating the segment or reversing it abolishes antitermination."
+    },
+    {
+      "@id": "part:rrnG_antiterminator_E_coli_claim_orientation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rrnG_antiterminator_E_coli_claim_rho",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The antiterminator had less effect on fragments containing Rho-independent terminators",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "which terminators it overcomes",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2187097"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2187097"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rrnG_antiterminator_E_coli_claim_rho_provenance"
+      },
+      "rdfs:label": "It acts efficiently on Rho-dependent terminators and less on Rho-independent ones."
+    },
+    {
+      "@id": "part:rrnG_antiterminator_E_coli_claim_rho_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rrnG_antiterminator_E_coli_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "rrnG_antiterminator_E_coli_sequence",
+      "sbol:elements": "CGCCGCTGAGAAAAAGCGAAGCGGCACTGCTCTTTAACAATTTATCAGACAATCTGTGTGGGCACT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:rrnG_terminator",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -193868,6 +197542,148 @@
       ]
     },
     {
+      "@id": "part:synthetic_polyA_signal_BglII_form",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_claim_works"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "terminator",
+      "cat:slug": "synthetic_polyA_signal_BglII_form",
+      "cat:sourceAccession": "GenBank:MP711625",
+      "dcterms:description": "Very short synthetic poly(A) signal for mammalian cells, useful where space is short, as in AAV vectors. It has two BglII sites, which the form in the pGL3 and pGL4 reporter vectors lacks.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:27881651"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2570734"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32545533"
+        }
+      ],
+      "dcterms:title": "synthetic polyA signal (BglII form)",
+      "rdfs:label": "synthetic polyA signal (BglII form)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MP711625"
+      },
+      "sbol:displayId": "synthetic_polyA_signal_BglII_form",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:synthetic_polyA_signal_BglII_form_feature_0"
+        },
+        {
+          "@id": "part:synthetic_polyA_signal_BglII_form_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_claim_works",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"host\": \"human cells\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "a synthetic polyadenylation signal (sPA) resulted in strong polyadenylation at sPA",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows this very sequence at work",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27881651"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27881651"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_claim_works_provenance"
+      },
+      "rdfs:label": "Put in place of a viral poly(A) signal, it gave strong polyadenylation in human cells."
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_claim_works_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "t8g",
+      "sbol:displayId": "synthetic_polyA_signal_BglII_form_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 8,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_sequence"
+      },
+      "sbol:start": 8
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "c25g",
+      "sbol:displayId": "synthetic_polyA_signal_BglII_form_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:synthetic_polyA_signal_BglII_form_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:synthetic_polyA_signal_BglII_form_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "synthetic_polyA_signal_BglII_form_sequence",
+      "sbol:elements": "AATAAAAGATCTTTATTTTCATTAGATCTGTGTGTTGGTTTTTTGTGTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:synthetic_polyA_signal_feature_0",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": {
@@ -195523,6 +199339,228 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "td_intron_shortened_sequence",
       "sbol:elements": "TAATTGAGGCCTGAGTATAAGGTGACTTATACTTGTAATCTATCTAAACGGGGAACCTCTCTAGTAGACAATCCCGTGCTAAATTGTAGGACTGCCCTTTAATAAATACTTCTATATTTAAAGAGGTATTTATGAAAAGCGGAATTTATCAGATTAAAAATACTTTCTCTAGAGAAAATTTCGTCTGGATTAGTTACTTATCGTGTAAAATCTGATAAATGGAATTGGTTCTACATAAATGCCTAACGACTATCCCTTTGGGGAGTAGGGTCAAGTGACTCGAAACGATAGACAACTTGCTTTAACAAGTTGGAGATATAGTCTGCTCTGCATGGTGACATGCAGCTGGATATAATTCCGGGGTAAGATTAACGACCTTATCTGAACATAATG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:telRL_phage_N15",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:telRL_phage_N15_claim_sufficient"
+        },
+        {
+          "@id": "part:telRL_phage_N15_claim_ends"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "in_vitro"
+      ],
+      "cat:partType": "recombination_site",
+      "cat:slug": "telRL_phage_N15",
+      "cat:sourceAccession": "GenBank:U63086",
+      "dcterms:description": "Site where the enzyme TelN of phage N15 cuts DNA and closes each new end into a hairpin. It turns a plasmid into linear DNA with closed ends. TelN has to be supplied, as purified enzyme or by its gene.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:10884403"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12395149"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32071928"
+        }
+      ],
+      "dcterms:title": "telRL (phage N15)",
+      "rdfs:label": "telRL (phage N15)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U63086"
+      },
+      "sbol:displayId": "telRL_phage_N15",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:telRL_phage_N15_feature_0"
+        },
+        {
+          "@id": "part:telRL_phage_N15_feature_1"
+        },
+        {
+          "@id": "part:telRL_phage_N15_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:telRL_phage_N15_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000298"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "telRL",
+        "TelN site",
+        "N15 telomere resolution site"
+      ]
+    },
+    {
+      "@id": "part:telRL_phage_N15_claim_ends",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"enzyme\": \"TelN\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Purified TelN processes circular and linear plasmid DNA containing the proposed target site telRL to produce linear double-stranded DNA with covalently closed ends.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it does",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:telRL_phage_N15_claim_ends_provenance"
+      },
+      "rdfs:label": "TelN turns circular and linear plasmid DNA with the site into linear DNA with closed ends."
+    },
+    {
+      "@id": "part:telRL_phage_N15_claim_ends_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:telRL_phage_N15_claim_sufficient",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"enzyme\": \"TelN\", \"length_bp\": 56}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The telRL sequence is sufficient for TelN-mediated processing.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "nothing else is needed next to it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:telRL_phage_N15_claim_sufficient_provenance"
+      },
+      "rdfs:label": "The 56 bp telRL site is enough for TelN to cut and rejoin."
+    },
+    {
+      "@id": "part:telRL_phage_N15_claim_sufficient_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "dcterms:title": "telR",
+      "sbol:displayId": "telRL_phage_N15_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:telRL_phage_N15_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 28,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:telRL_phage_N15_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "dcterms:title": "telL",
+      "sbol:displayId": "telRL_phage_N15_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:telRL_phage_N15_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 56,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:telRL_phage_N15_sequence"
+      },
+      "sbol:start": 29
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10884403"
+      },
+      "dcterms:title": "telO",
+      "sbol:displayId": "telRL_phage_N15_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:telRL_phage_N15_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:telRL_phage_N15_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 39,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:telRL_phage_N15_sequence"
+      },
+      "sbol:start": 18
+    },
+    {
+      "@id": "part:telRL_phage_N15_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "telRL_phage_N15_sequence",
+      "sbol:elements": "TATCAGCACACAATTGCCCATTATACGCGCGTATAATGGACTATTGTGTGCTGATA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
