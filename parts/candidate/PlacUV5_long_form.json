@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "slug": "PlacUV5_long_form",
+  "locus": "PlacUV5_long_form",
+  "id": "PlacUV5_long_form",
+  "description": "Mutant lac promoter from E. coli that works without the activator CAP. Gateway destination vectors use it for their chloramphenicol resistance gene. It holds no lac operator: unless one follows, as in some expression vectors, LacI and IPTG have no effect.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CACCCCAGGCTTTACACTTTATGCTTCCGGCTCGTATAATGTGTGG",
+  "references": [
+    {
+      "authors": "Maizels NM",
+      "title": "The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3585-9",
+      "pubmed_id": "4587256",
+      "comment": "doi:10.1073/pnas.70.12.3585"
+    },
+    {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination.",
+      "journal": "Genome Res. 2000;10(11):1788-95",
+      "pubmed_id": "11076863",
+      "comment": "doi:10.1101/gr.143000"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 46,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PlacUV5 (long form)"
+        ],
+        "db_xref": [
+          "SO:0000167"
+        ],
+        "synonym": [
+          "lacUV5 promoter (long form)"
+        ],
+        "variant_of": [
+          "PlacUV5"
+        ],
+        "component": [
+          "PlacUV5"
+        ],
+        "note": [
+          "The core promoter with its natural flanks, ending just before the lac operator would begin. In Gateway destination cassettes it stands between attR1 and the chloramphenicol resistance gene."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "promoter",
+      "start": 10,
+      "end": 40,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PlacUV5"
+        ],
+        "parent": [
+          "PlacUV5 (long form)"
+        ],
+        "note": [
+          "The core, from -35 through -10."
+        ],
+        "db_xref": [
+          "SO:0000167"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 37,
+      "end": 39,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "g38a, t39a"
+        ],
+        "parent": [
+          "PlacUV5 (long form)"
+        ],
+        "note": [
+          "AA here, GT in Plac."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "AF408413 (binary vector pJawohl8-RNAi, 2002) 168..213, identical over 46 bp, the oldest exact deposit found. Same bases in AY196824 1145..1190 and AY737004 complement(3609..3654)."
+  },
+  "functional_claims": [
+    {
+      "id": "cap_independent",
+      "type": "regulation",
+      "label": "The UV5 mutation lets the promoter work without CAP and cAMP.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "4587256",
+        "quote": "The UV5 promoter mutation allows transcription of the lac operon in the absence of catabolite activator protein and cAMP; lac repressor controls the synthesis of this RNA.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1073/pnas.70.12.3585"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "constitutive in E. coli",
+      "source_read": "abstract"
+    },
+    {
+      "id": "operator_missing",
+      "type": "caveat",
+      "label": "In the lac operon the RNA starts inside the operator, which begins just after the bases of this form, so LacI finds no site in it.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "4587256",
+        "quote": "The UV5 lac mRNA initiates within the lac operator and copies the operator sequence.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1073/pnas.70.12.3585"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "IPTG and LacI do nothing",
+      "source_read": "abstract"
+    }
+  ]
+}

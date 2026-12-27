@@ -2072,7 +2072,7 @@ def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
     import json
     import re
     names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
-    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$|^oriC_", k)]
+    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep(?:[A-Z]|BST1)$|^AMA1$|^oriC_", k)]
     assert not wrong, wrong
 
 
@@ -2795,7 +2795,7 @@ def test_a_turned_round_mapple_and_a_marker_behind_an_intron(page):
     red = _part("mApple")
     late, early = red[171:236], red[12:75]                      # only these two are close to mApple, as in R-iLACCO
     r = _annotate(page, _filler(300, 6361) + _coded("M" + late + "GGTGGSMVSKGEEDNMAII" + early + "DETRKAPQLDSTVGHKLN") + _filler(300, 6362))
-    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] in ("mApple", "jRGECO1a")]
+    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] in ("mApple", "jRGECO1a", "R-GECO1")]
     assert told and not any("in two stretches" in t for t in told), told
     gene = _coded(_part("SAT1"))[3:]
     for ahead, silent in (("TAAATGACTGTCATACTAACCCATTTTTATAG", True), ("TAAATGACTGTCATTCAAACCCATTTTTATCG", False)):

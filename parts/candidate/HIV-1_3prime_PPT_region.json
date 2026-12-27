@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "slug": "HIV-1_3prime_PPT_region",
+  "locus": "HIV-1_3prime_PPT_region",
+  "id": "HIV-1_3prime_PPT_region",
+  "description": "Stretch of HIV-1 just before the 3' LTR, with the polypurine tract at its end. Lentiviral vectors need the polypurine tract to be copied into DNA. The bases in front of it are a piece of the nef gene, and vectors that keep only this piece make no Nef.",
+  "molecule_type": "DNA",
+  "part_type": "viral_element",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GTACCTTTAAGACCAATGACTTACAAGGCAGCTGTAGATCTTAGCCACTTTTTAAAAGAAAAGGGGGGA",
+  "references": [
+    {
+      "authors": "Charneau P, Alizon M, Clavel F",
+      "title": "A second origin of DNA plus-strand synthesis is required for optimal human immunodeficiency virus replication.",
+      "journal": "J Virol. 1992;66(5):2814-20",
+      "pubmed_id": "1560526",
+      "comment": "doi:10.1128/JVI.66.5.2814-2820.1992"
+    },
+    {
+      "authors": "Zufferey R, Nagy D, Mandel RJ, Naldini L, Trono D",
+      "title": "Multiply attenuated lentiviral vector achieves efficient gene delivery in vivo.",
+      "journal": "Nat Biotechnol. 1997;15(9):871-5",
+      "pubmed_id": "9306402",
+      "comment": "doi:10.1038/nbt0997-871"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 69,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HIV-1 3' PPT region"
+        ],
+        "db_xref": [
+          "SO:0000435"
+        ],
+        "synonym": [
+          "3' PPT with nef remnant"
+        ],
+        "component": [
+          "HIV-1 PPT"
+        ],
+        "note": [
+          "From the KpnI site inside nef to the end of the 3' polypurine tract; the 3' LTR follows."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 49,
+      "end": 69,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HIV-1 PPT"
+        ],
+        "parent": [
+          "HIV-1 3' PPT region"
+        ],
+        "note": [
+          "The 3' polypurine tract."
+        ],
+        "db_xref": [
+          "SO:0000435"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "K03455 (HIV-1 HXB2 genome) 9016..9084, identical over 69 bp. Same bases in the lentiviral vector AF105229 (pHR'-CMVLacZ) 11619..11687 and in AF324493 (pNL4-3) 9006..9074."
+  },
+  "functional_claims": [
+    {
+      "id": "plus_strand",
+      "type": "mechanism",
+      "label": "Synthesis of the second DNA strand starts at the polypurine tracts.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "1560526",
+        "quote": "Our findings further demonstrate the role of PPTs as initiation sites for the synthesis of the retroviral DNA plus strand",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1128/JVI.66.5.2814-2820.1992"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why the piece must stay",
+      "source_read": "abstract"
+    },
+    {
+      "id": "nef_deleted",
+      "type": "application",
+      "label": "An HIV vector system with nef and four other genes deleted still transduces growth-arrested cells and neurons.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "9306402",
+        "quote": "We describe an HIV vector system in which the virulence genes env, vif, vpr, vpu, and nef have been deleted. This multiply attenuated vector conserved the ability to transduce growth-arrested cells and monocyte-derived macrophages in culture, and could efficiently deliver genes in vivo into adult neurons.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1038/nbt0997-871"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the nef piece has no function of its own",
+      "source_read": "abstract"
+    }
+  ]
+}
