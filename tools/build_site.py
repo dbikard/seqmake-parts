@@ -126,24 +126,35 @@ def _header(root: str, band: str = "", home: bool = False, here: str = "") -> st
             f'<div class="w {"ask" if home else "slim"}">{"<h1>Annotate a plasmid, or look up a part</h1>" if home else ""}{box}{hint}</div></header>')
 
 
+def whole_sentences(text: str, room: int = 200) -> str:
+    """The first sentences that fit: what a search result or a shared link shows must not stop in the middle."""
+    parts = re.split(r"(?<=[a-z0-9)\]%][.!?]) (?=[A-Z])", " ".join(text.split()))
+    out = parts[0]
+    for more in parts[1:]:
+        if len(out) + 1 + len(more) > room:
+            break
+        out += " " + more
+    return out
+
+
 def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: bool = False, here: str = "",
-         head: str = "", scripts: str = "") -> str:
-    """A whole page. The theme is set before anything is drawn, so a dark page never flashes white."""
+         head: str = "", scripts: str = "", card: str = "assets/logo/preview.png") -> str:
+    """A whole page. `card` is the picture a shared link shows. The theme is set before anything is drawn, so a dark page never flashes white."""
     return f"""<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}{"" if home else " | " + NAME}</title>
-<meta name="description" content="{E(desc[:180])}">
+<meta name="description" content="{E(whole_sentences(desc))}">
 <link rel="icon" href="{root}assets/logo/icon-32.png" sizes="32x32">
 <link rel="icon" href="{root}assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/logo/icon-180.png">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc[:180])}">
-<meta property="og:image" content="{SITE_URL}assets/logo/preview.png">
+<meta property="og:description" content="{E(whole_sentences(desc))}">
+<meta property="og:image" content="{SITE_URL}{card}">
 <meta name="twitter:card" content="summary_large_image">
 {head}<script>try{{document.documentElement.dataset.theme=localStorage.getItem("seqmake-parts-theme")||"light"}}catch(e){{}}</script>
 <link rel="stylesheet" href="{root}assets/fonts/fonts.css">
@@ -589,7 +600,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 <div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
 {f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
-    return page(part.get("display_name") or name, desc, body, root, band=t,
+    return page(part.get("display_name") or name, desc, body, root, band=t, card=f"parts/{part['slug']}/card.png",
                 scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')
 
 
