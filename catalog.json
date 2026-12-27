@@ -4,12 +4,12 @@
     "version": "2026.12.26.1",
     "date": "2026-12-26"
   },
-  "n_parts": 1382,
+  "n_parts": 1383,
   "n_validated": 77,
-  "n_candidate": 1305,
+  "n_candidate": 1306,
   "n_documented": 77,
-  "n_sourced": 1381,
-  "n_functional_claims": 1785,
+  "n_sourced": 1382,
+  "n_functional_claims": 1786,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -8821,8 +8821,8 @@
             "date": "2026-12-27"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "last_checked": "2026-12-27",
           "source_read": "abstract",
@@ -8932,8 +8932,8 @@
             "date": "2026-12-27"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "last_checked": "2026-12-27",
           "source_read": "abstract",
@@ -9018,8 +9018,8 @@
             "date": "2026-12-27"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "last_checked": "2026-12-27",
           "source_read": "abstract",
@@ -116164,7 +116164,12 @@
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
-      "works_with": [],
+      "works_with": [
+        {
+          "name": "pSa RepA",
+          "slug": "pSa_RepA"
+        }
+      ],
       "documented": false,
       "status": "candidate",
       "children": [],
@@ -116202,7 +116207,10 @@
             "unit": "per genome",
             "plasmid": "binary vector with the wild-type pSa origin and repA",
             "host": "Agrobacterium tumefaciens EHA105",
-            "condition": ""
+            "condition": "",
+            "with_parts": [
+              "pSa_RepA"
+            ]
           },
           "ontology": {},
           "source": {
@@ -116226,6 +116234,94 @@
           "usefulness_rationale": "copy number is what an origin is chosen by",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "pSa RepA",
+      "display_name": "pSa RepA",
+      "marker": null,
+      "slug": "pSa_RepA",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AAA75244.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "replication",
+      "hosts": [
+        "e_coli",
+        "agrobacterium"
+      ],
+      "synonyms": [
+        "RepA (pSa)",
+        "pSa replication protein"
+      ],
+      "collections": [],
+      "description": "Replication protein of the broad-host-range plasmid pSa. The pSa origin works only where this protein is made, from the same plasmid or from a second one. pGreen vectors lack it, so in Agrobacterium the helper plasmid pSoup must supply it.",
+      "length": 323,
+      "protein_length_aa": 323,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [
+        {
+          "name": "pSa ori",
+          "slug": "pSa_ori"
+        }
+      ],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Okumura MS, Kado CI",
+          "title": "The region essential for efficient autonomous replication of pSa in Escherichia coli.",
+          "journal": "Mol Gen Genet. 1992;235(1):55-63",
+          "pmid": "1435731",
+          "doi": "10.1007/BF00286181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1435731/"
+        },
+        {
+          "authors": "Hellens RP, Edwards EA, Leyland NR, Bean S, Mullineaux PM",
+          "title": "pGreen: a versatile and flexible binary Ti vector for Agrobacterium-mediated plant transformation.",
+          "journal": "Plant Mol Biol. 2000;42(6):819-32",
+          "pmid": "10890530",
+          "doi": "10.1023/a:1006496308160",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10890530/"
+        }
+      ],
+      "main_citations": [],
+      "sourced": true,
+      "sequence_source": "NCBI protein AAA75244.1, the whole 323 aa sequence.",
+      "functional_claims": [
+        {
+          "id": "supplied_by_pSoup",
+          "type": "function",
+          "label": "pGreen lacks the RepA function and replicates in Agrobacterium only if the helper plasmid pSoup is in the same cell.",
+          "value": {
+            "host": "Agrobacterium",
+            "supplied_by": "pSoup"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "10890530",
+            "doi": "10.1023/a:1006496308160",
+            "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "decides which Agrobacterium strain can be used"
         }
       ]
     },
@@ -169645,8 +169741,8 @@
             "date": "2026-12-27"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "last_checked": "2026-12-27",
           "source_read": "abstract",
@@ -171020,7 +171116,7 @@
       "id": "replication",
       "label": "Replication and mobilization proteins",
       "definition": "Protein that copies, keeps or transfers a plasmid.",
-      "n_parts": 45
+      "n_parts": 46
     },
     {
       "id": "viral_protein",
@@ -171076,7 +171172,7 @@
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 371
+      "n_parts": 372
     },
     {
       "id": "pseudomonas",
@@ -171088,7 +171184,7 @@
       "id": "agrobacterium",
       "label": "Agrobacterium",
       "broader": "bacteria",
-      "n_parts": 15
+      "n_parts": 16
     },
     {
       "id": "bacteroides",

@@ -18390,31 +18390,6 @@ part:pSSU1_ori a sbol:Component ;
     cat:slug "pSSU1_ori" ;
     cat:sourceAccession "GenBank:AB019522" .
 
-part:pSa_ori a sbol:Component ;
-    rdfs:label "pSa ori" ;
-    dcterms:description "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It works only when the helper plasmid pSoup supplies the RepA protein, so the two plasmids must be in the same cell. A separate origin serves in E. coli." ;
-    dcterms:references pubmed:10890530,
-        pubmed:1435731 ;
-    dcterms:title "pSa ori" ;
-    sbol:displayId "pSa_ori" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pSa_ori_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U30471> ;
-    skos:altLabel "pSa oriV",
-        "pSa origin",
-        "pSa origin of replication" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:pSa_ori_claim_copy_number_measured ;
-    cat:host "agrobacterium",
-        "bacteria",
-        "e_coli" ;
-    cat:partType "origin" ;
-    cat:slug "pSa_ori" ;
-    cat:sourceAccession "GenBank:U30471" .
-
 part:pUB110_RepU a sbol:Component ;
     rdfs:label "pUB110 RepU" ;
     dcterms:description "Protein that starts replication of pUB110, a Staphylococcus aureus plasmid. Shuttle vectors carry it to replicate in Bacillus subtilis, staphylococci and other Gram-positive hosts. In B. subtilis, pUB110 is kept at about 50 copies per chromosome." ;
@@ -74568,11 +74543,11 @@ part:XylS_claim_works_in_pseudomonas a cat:FunctionalClaim ;
     dcterms:references pubmed:3023186 ;
     prov:wasDerivedFrom pubmed:3023186 ;
     prov:wasGeneratedBy part:XylS_claim_works_in_pseudomonas_provenance ;
-    cat:analysisStatus "verified" ;
+    cat:analysisStatus "pending" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"host\": \"Pseudomonas putida\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked true ;
+    cat:crossChecked false ;
     cat:lastChecked "2026-12-27"^^xsd:date ;
     cat:sourceQuote "The xylS gene is a regulatory gene which positively controls expression of the genes on the TOL plasmid for degradation enzymes of benzoate or m-toluate in Pseudomonas putida." ;
     cat:sourceQuoteFrom "primary" ;
@@ -75472,11 +75447,11 @@ part:amyE_back_homology_arm_claim_works_in_bacillus a cat:FunctionalClaim ;
     dcterms:references pubmed:8973347 ;
     prov:wasDerivedFrom pubmed:8973347 ;
     prov:wasGeneratedBy part:amyE_back_homology_arm_claim_works_in_bacillus_provenance ;
-    cat:analysisStatus "verified" ;
+    cat:analysisStatus "pending" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"host\": \"Bacillus subtilis\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked true ;
+    cat:crossChecked false ;
     cat:lastChecked "2026-12-27"^^xsd:date ;
     cat:sourceQuote "The existing plasmids used for ectopic integration at the amyE locus have been modified similarly." ;
     cat:sourceQuoteFrom "primary" ;
@@ -75518,11 +75493,11 @@ part:amyE_back_homology_arm_pDG1662_claim_works_in_bacillus a cat:FunctionalClai
     dcterms:references pubmed:8973347 ;
     prov:wasDerivedFrom pubmed:8973347 ;
     prov:wasGeneratedBy part:amyE_back_homology_arm_pDG1662_claim_works_in_bacillus_provenance ;
-    cat:analysisStatus "verified" ;
+    cat:analysisStatus "pending" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"host\": \"Bacillus subtilis\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked true ;
+    cat:crossChecked false ;
     cat:lastChecked "2026-12-27"^^xsd:date ;
     cat:sourceQuote "The existing plasmids used for ectopic integration at the amyE locus have been modified similarly." ;
     cat:sourceQuoteFrom "primary" ;
@@ -75582,11 +75557,11 @@ part:amyE_front_homology_arm_claim_works_in_bacillus a cat:FunctionalClaim ;
     dcterms:references pubmed:8973347 ;
     prov:wasDerivedFrom pubmed:8973347 ;
     prov:wasGeneratedBy part:amyE_front_homology_arm_claim_works_in_bacillus_provenance ;
-    cat:analysisStatus "verified" ;
+    cat:analysisStatus "pending" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"host\": \"Bacillus subtilis\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked true ;
+    cat:crossChecked false ;
     cat:lastChecked "2026-12-27"^^xsd:date ;
     cat:sourceQuote "The existing plasmids used for ectopic integration at the amyE locus have been modified similarly." ;
     cat:sourceQuoteFrom "primary" ;
@@ -93936,6 +93911,83 @@ part:pSSU1_ori_feature_3_range a sbol:Range ;
     sbol:sequence part:pSSU1_ori_sequence ;
     sbol:start 2153 .
 
+part:pSa_RepA a sbol:Component ;
+    rdfs:label "pSa RepA" ;
+    dcterms:description "Replication protein of the broad-host-range plasmid pSa. The pSa origin works only where this protein is made, from the same plasmid or from a second one. pGreen vectors lack it, so in Agrobacterium the helper plasmid pSoup must supply it." ;
+    dcterms:references pubmed:10890530,
+        pubmed:1435731 ;
+    dcterms:title "pSa RepA" ;
+    sbol:displayId "pSa_RepA" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSa_RepA_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAA75244.1> ;
+    skos:altLabel "RepA (pSa)",
+        "pSa replication protein" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pSa_RepA_claim_supplied_by_pSoup ;
+    cat:host "agrobacterium",
+        "e_coli" ;
+    cat:partType "replication" ;
+    cat:slug "pSa_RepA" ;
+    cat:sourceAccession "NCBI:AAA75244.1" ;
+    cat:worksWith part:pSa_ori .
+
+part:pSa_RepA_claim_supplied_by_pSoup a cat:FunctionalClaim ;
+    rdfs:label "pGreen lacks the RepA function and replicates in Agrobacterium only if the helper plasmid pSoup is in the same cell." ;
+    dcterms:references pubmed:10890530 ;
+    prov:wasDerivedFrom pubmed:10890530 ;
+    prov:wasGeneratedBy part:pSa_RepA_claim_supplied_by_pSoup_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"host\": \"Agrobacterium\", \"supplied_by\": \"pSoup\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "decides which Agrobacterium strain can be used" .
+
+part:pSa_RepA_claim_supplied_by_pSoup_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pSa_RepA_sequence a sbol:Sequence ;
+    sbol:displayId "pSa_RepA_sequence" ;
+    sbol:elements "MPKNNKAPGHRINEIIKTSLALEMEDAREAGLVGYMARCLVQATMPHTDPKTSYFERTNGIVTLSIMGKPSIGLPYGSMPRTLLAWICTEAVRTKDPVLNLGRSQSEFLQRLGMHTDGRYTATLRNQAQRLFSSMISLAGEQGNDFGIENVVIAKRAFLFWNPKRPEDRALWDSTLTLTGDFFEEVTRSPVPIRIDYLHALRQSPLAMDIYTWLTYRVFLLRAKGRPFVQIPWVALQAQFGSSYGSRARNSPELDDKARERAERAALASFKYNFKKRLREVLIVYPEASDCIEDDGECLRIKSTRLHVTRAPGKGARIGPPPT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pSa_ori a sbol:Component ;
+    rdfs:label "pSa ori" ;
+    dcterms:description "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It works only when the helper plasmid pSoup supplies the RepA protein, so the two plasmids must be in the same cell. A separate origin serves in E. coli." ;
+    dcterms:references pubmed:10890530,
+        pubmed:1435731 ;
+    dcterms:title "pSa ori" ;
+    sbol:displayId "pSa_ori" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSa_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U30471> ;
+    skos:altLabel "pSa oriV",
+        "pSa origin",
+        "pSa origin of replication" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pSa_ori_claim_copy_number_measured ;
+    cat:host "agrobacterium",
+        "bacteria",
+        "e_coli" ;
+    cat:partType "origin" ;
+    cat:slug "pSa_ori" ;
+    cat:sourceAccession "GenBank:U30471" ;
+    cat:worksWith part:pSa_RepA .
+
 part:pSa_ori_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "A binary vector with the pSa origin and its repA gene had 4.5 copies per genome in Agrobacterium tumefaciens EHA105, by digital PCR." ;
     dcterms:references pubmed:39496930 ;
@@ -93943,7 +93995,7 @@ part:pSa_ori_claim_copy_number_measured a cat:FunctionalClaim ;
     prov:wasGeneratedBy part:pSa_ori_claim_copy_number_measured_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "copy_number" ;
-    cat:claimValue "{\"condition\": \"\", \"copies\": \"4.5\", \"host\": \"Agrobacterium tumefaciens EHA105\", \"plasmid\": \"binary vector with the wild-type pSa origin and repA\", \"unit\": \"per genome\"}" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"4.5\", \"host\": \"Agrobacterium tumefaciens EHA105\", \"plasmid\": \"binary vector with the wild-type pSa origin and repA\", \"unit\": \"per genome\", \"with_parts\": [\"pSa_RepA\"]}" ;
     cat:confidence "high" ;
     cat:crossChecked true ;
     cat:lastChecked "2026-12-22"^^xsd:date ;

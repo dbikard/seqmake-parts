@@ -141724,11 +141724,11 @@
     {
       "@id": "part:XylS_claim_works_in_pseudomonas",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"host\": \"Pseudomonas putida\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-27"
@@ -144410,11 +144410,11 @@
     {
       "@id": "part:amyE_back_homology_arm_claim_works_in_bacillus",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"host\": \"Bacillus subtilis\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-27"
@@ -144495,11 +144495,11 @@
     {
       "@id": "part:amyE_back_homology_arm_pDG1662_claim_works_in_bacillus",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"host\": \"Bacillus subtilis\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-27"
@@ -144674,11 +144674,11 @@
     {
       "@id": "part:amyE_front_homology_arm_claim_works_in_bacillus",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"host\": \"Bacillus subtilis\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-27"
@@ -195313,6 +195313,99 @@
       }
     },
     {
+      "@id": "part:pSa_RepA",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:pSa_RepA_claim_supplied_by_pSoup"
+      },
+      "cat:host": [
+        "e_coli",
+        "agrobacterium"
+      ],
+      "cat:partType": "replication",
+      "cat:slug": "pSa_RepA",
+      "cat:sourceAccession": "NCBI:AAA75244.1",
+      "cat:worksWith": {
+        "@id": "part:pSa_ori"
+      },
+      "dcterms:description": "Replication protein of the broad-host-range plasmid pSa. The pSa origin works only where this protein is made, from the same plasmid or from a second one. pGreen vectors lack it, so in Agrobacterium the helper plasmid pSoup must supply it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1435731"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10890530"
+        }
+      ],
+      "dcterms:title": "pSa RepA",
+      "rdfs:label": "pSa RepA",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAA75244.1"
+      },
+      "sbol:displayId": "pSa_RepA",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pSa_RepA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RepA (pSa)",
+        "pSa replication protein"
+      ]
+    },
+    {
+      "@id": "part:pSa_RepA_claim_supplied_by_pSoup",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"host\": \"Agrobacterium\", \"supplied_by\": \"pSoup\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides which Agrobacterium strain can be used",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10890530"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10890530"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pSa_RepA_claim_supplied_by_pSoup_provenance"
+      },
+      "rdfs:label": "pGreen lacks the RepA function and replicates in Agrobacterium only if the helper plasmid pSoup is in the same cell."
+    },
+    {
+      "@id": "part:pSa_RepA_claim_supplied_by_pSoup_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pSa_RepA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pSa_RepA_sequence",
+      "sbol:elements": "MPKNNKAPGHRINEIIKTSLALEMEDAREAGLVGYMARCLVQATMPHTDPKTSYFERTNGIVTLSIMGKPSIGLPYGSMPRTLLAWICTEAVRTKDPVLNLGRSQSEFLQRLGMHTDGRYTATLRNQAQRLFSSMISLAGEQGNDFGIENVVIAKRAFLFWNPKRPEDRALWDSTLTLTGDFFEEVTRSPVPIRIDYLHALRQSPLAMDIYTWLTYRVFLLRAKGRPFVQIPWVALQAQFGSSYGSRARNSPELDDKARERAERAALASFKYNFKKRLREVLIVYPEASDCIEDDGECLRIKSTRLHVTRAPGKGARIGPPPT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:pSa_ori",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -195328,6 +195421,9 @@
       "cat:partType": "origin",
       "cat:slug": "pSa_ori",
       "cat:sourceAccession": "GenBank:U30471",
+      "cat:worksWith": {
+        "@id": "part:pSa_RepA"
+      },
       "dcterms:description": "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It works only when the helper plasmid pSoup supplies the RepA protein, so the two plasmids must be in the same cell. A separate origin serves in E. coli.",
       "dcterms:references": [
         {
@@ -195366,7 +195462,7 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "copy_number",
-      "cat:claimValue": "{\"condition\": \"\", \"copies\": \"4.5\", \"host\": \"Agrobacterium tumefaciens EHA105\", \"plasmid\": \"binary vector with the wild-type pSa origin and repA\", \"unit\": \"per genome\"}",
+      "cat:claimValue": "{\"condition\": \"\", \"copies\": \"4.5\", \"host\": \"Agrobacterium tumefaciens EHA105\", \"plasmid\": \"binary vector with the wild-type pSa origin and repA\", \"unit\": \"per genome\", \"with_parts\": [\"pSa_RepA\"]}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
