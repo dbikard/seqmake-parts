@@ -148,7 +148,9 @@ A fusion is one `CDS` over the whole reading frame, with its proteins as
 
 A stretch of 50 residues or more without a name is shown by its length. A
 shorter one, most often a linker, is not shown. The fusion starts at the ATG of its first
-protein, if it has one. A very long label can be shortened in the middle.
+protein, if it has one, or at an ATG ahead of it in the same frame that stands
+in a full Kozak sequence (`GCCACCATG`): a signal peptide cloned ahead of EGFP is
+part of the protein. A very long label can be shortened in the middle.
 
 A catalog protein with only short tags beside it, and no `CDS` in the file, gets
 no fusion: the protein and the tags are drawn alone.
