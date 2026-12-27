@@ -63573,6 +63573,97 @@ part:LexA_operator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:LexA_operator_sulA a sbol:Component ;
+    rdfs:label "LexA operator (sulA)" ;
+    dcterms:description "Binding site for the bacterial repressor LexA, from the E. coli gene sulA. Fly vectors carry rows of 8 or 13 copies, called LexAop2, in front of a minimal promoter that LexA fusion proteins switch on. It leaks less than the older ColE1 site." ;
+    dcterms:references pubmed:20697123,
+        pubmed:6317868 ;
+    dcterms:title "LexA operator (sulA)" ;
+    sbol:displayId "LexA_operator_sulA" ;
+    sbol:hasFeature part:LexA_operator_sulA_regulated_region,
+        part:LexA_operator_sulA_sub_LexA ;
+    sbol:hasInteraction part:LexA_operator_sulA_interaction_LexA ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LexA_operator_sulA_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U00096.3> ;
+    skos:altLabel "LexAop2 site",
+        "sulA SOS box",
+        "sulA operator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:LexA_operator_sulA_claim_fly,
+        part:LexA_operator_sulA_claim_leak ;
+    cat:host "e_coli",
+        "insect" ;
+    cat:partType "operator" ;
+    cat:regulatedBy part:LexA ;
+    cat:slug "LexA_operator_sulA" ;
+    cat:sourceAccession "GenBank:U00096.3" .
+
+part:LexA_operator_sulA_claim_fly a cat:FunctionalClaim ;
+    rdfs:label "Fly vectors put eight of these sites in front of a minimal promoter as a target for LexA fusion proteins." ;
+    dcterms:references pubmed:20697123 ;
+    prov:wasDerivedFrom pubmed:20697123 ;
+    prov:wasGeneratedBy part:LexA_operator_sulA_claim_fly_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "A modular cassette, containing eight LexA-binding sites from the sulA operator and an hsp70 basal promoter" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what it is used for" .
+
+part:LexA_operator_sulA_claim_fly_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:LexA_operator_sulA_claim_leak a cat:FunctionalClaim ;
+    rdfs:label "In flies, a reporter with LexA sites from sulA showed no leak in the nervous system, unlike one with the ColE1 sites." ;
+    dcterms:references pubmed:20697123 ;
+    prov:wasDerivedFrom pubmed:20697123 ;
+    prov:wasGeneratedBy part:LexA_operator_sulA_claim_leak_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "leakiness" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "one derived from sulA has no apparent leak in the adult or larval CNS" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why it is chosen over the ColE1 site" .
+
+part:LexA_operator_sulA_claim_leak_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:LexA_operator_sulA_interaction_LexA a sbol:Interaction ;
+    sbol:displayId "LexA_operator_sulA_interaction_LexA" ;
+    sbol:hasParticipation part:LexA_operator_sulA_interaction_LexA_p_agent,
+        part:LexA_operator_sulA_interaction_LexA_p_target ;
+    sbol:type sbo:0000169 .
+
+part:LexA_operator_sulA_interaction_LexA_p_agent a sbol:Participation ;
+    sbol:participant part:LexA_operator_sulA_sub_LexA ;
+    sbol:role sbo:0000020 .
+
+part:LexA_operator_sulA_interaction_LexA_p_target a sbol:Participation ;
+    sbol:participant part:LexA_operator_sulA_regulated_region ;
+    sbol:role sbo:0000642 .
+
+part:LexA_operator_sulA_sequence a sbol:Sequence ;
+    sbol:displayId "LexA_operator_sulA_sequence" ;
+    sbol:elements "TACTGTACATCCATACAGTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:LexA_sequence a sbol:Sequence ;
     sbol:displayId "LexA_sequence" ;
     sbol:elements "MKALTARQQEVFDLIRDHISQTGMPPTRAEIAQRLGFRSPNAAEEHLKALARKGVIEIVSGASRGIRLLQEEEEGLPLVGRVAAGEPLLAQQHIEGHYQVDPSLFKPNADFLLRVSGMSMKDIGIMDGDLLAVHKTQDVRNGQVVVARIDDEVTVKRLKKQGNKVELLPENSEFKPIVVDLRQQSFTIEGLAVGVIRNGDWL" ;
@@ -142765,6 +142856,14 @@ part:LexA_operator_sub_LexA a sbol:SubComponent ;
     sbol:displayId "LexA_operator_sub_LexA" ;
     sbol:instanceOf part:LexA .
 
+part:LexA_operator_sulA_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "LexA_operator_sulA_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:LexA_operator_sulA_sub_LexA a sbol:SubComponent ;
+    sbol:displayId "LexA_operator_sulA_sub_LexA" ;
+    sbol:instanceOf part:LexA .
+
 part:LgBiT a sbol:Component ;
     rdfs:label "LgBiT" ;
     dcterms:description "Large piece of split NanoLuc luciferase. With SmBiT, which binds it weakly, it reports whether two proteins meet in living cells. With HiBiT, which binds it tightly, it measures how much of a tagged protein there is." ;
@@ -143937,7 +144036,7 @@ part:PsrpR_sub_SrpR a sbol:SubComponent ;
     sbol:instanceOf part:SrpR .
 
 part:PsulA_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "SOS box" ;
+    dcterms:title "LexA operator (sulA)" ;
     sbol:displayId "PsulA_feature_0" ;
     sbol:hasLocation part:PsulA_feature_0_range ;
     sbol:role so:0000057 .
@@ -152567,35 +152666,6 @@ part:LAMP1_human_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:LexA a sbol:Component ;
-    rdfs:label "LexA" ;
-    dcterms:description "DNA-binding protein from E. coli, where it represses the SOS genes. On plasmids it can serve as an anchor to lexA operators: fused to the bait in yeast two-hybrid vectors, or to an activation domain in synthetic transcription factors." ;
-    dcterms:references pubmed:3907859,
-        pubmed:7013987 ;
-    dcterms:title "LexA" ;
-    sbol:displayId "LexA" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:LexA_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0A7C2> ;
-    skos:altLabel "LexA DNA-binding protein",
-        "LexA repressor",
-        "SOS regulon repressor LexA",
-        "lexA" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "e_coli",
-        "insect",
-        "plants",
-        "yeast" ;
-    cat:partType "regulator" ;
-    cat:regulates part:LexA_operator,
-        part:PrecA,
-        part:PsulA ;
-    cat:slug "LexA" ;
-    cat:sourceAccession "UniProt:P0A7C2" .
-
 part:M-MLV_RT_PE2_sequence a sbol:Sequence ;
     sbol:displayId "M-MLV_RT_PE2_sequence" ;
     sbol:elements "TLNIEDEYRLHETSKEPDVSLGSTWLSDFPQAWAETGGMGLAVRQAPLIIPLKATSTPVSIKQYPMSQEARLGIKPHIQRLLDQGILVPCQSPWNTPLLPVKKPGTNDYRPVQDLREVNKRVEDIHPTVPNPYNLLSGLPPSHQWYTVLDLKDAFFCLRLHPTSQPLFAFEWRDPEMGISGQLTWTRLPQGFKNSPTLFNEALHRDLADFRIQHPDLILLQYVDDLLLAATSELDCQQGTRALLQTLGNLGYRASAKKAQICQKQVKYLGYLLKEGQRWLTEARKETVMGQPTPKTPRQLREFLGKAGFCRLFIPGFAEMAAPLYPLTKPGTLFNWGPDQQKAYQEIKQALLTAPALGLPDLTKPFELFVDEKQGYAKGVLTQKLGPWRRPVAYLSKKLDPVAAGWPPCLRMVAAIAVLTKDAGKLTMGQPLVILAPHAVEALVKQPPDRWLSNARMTHYQALLLDTDRVQFGPVVALNPATLLPLPEEGLQHNCLDILAEAHGTRPDLTDQPLPDADHTWYTDGSSLLQEGQRKAGAAVTTETEVIWAKALPAGTSAQRAELIALTQALKMAEGKKLNVYTDSRYAFATAHIHGEIYRRRGWLTSEGKEIKNKDEILALLKALFLPKRLSIIHCPGHQKGHSAEARGNRMADQAARKAAITETPDTSTLLIENSSP" ;
@@ -153587,6 +153657,36 @@ part:JEDI-2P_sequence a sbol:Sequence ;
     sbol:elements "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLVTLDAVIVVGTLLINMTYSFSDLAAFNSENVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSHQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYDTDQMPHMVTLLRVLKIVILIRIFRLASQKKQLEVVT" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:LexA a sbol:Component ;
+    rdfs:label "LexA" ;
+    dcterms:description "DNA-binding protein from E. coli, where it represses the SOS genes. On plasmids it can serve as an anchor to lexA operators: fused to the bait in yeast two-hybrid vectors, or to an activation domain in synthetic transcription factors." ;
+    dcterms:references pubmed:3907859,
+        pubmed:7013987 ;
+    dcterms:title "LexA" ;
+    sbol:displayId "LexA" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LexA_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0A7C2> ;
+    skos:altLabel "LexA DNA-binding protein",
+        "LexA repressor",
+        "SOS regulon repressor LexA",
+        "lexA" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "e_coli",
+        "insect",
+        "plants",
+        "yeast" ;
+    cat:partType "regulator" ;
+    cat:regulates part:LexA_operator,
+        part:LexA_operator_sulA,
+        part:PrecA,
+        part:PsulA ;
+    cat:slug "LexA" ;
+    cat:sourceAccession "UniProt:P0A7C2" .
 
 part:PSV40_T270_sequence a sbol:Sequence ;
     sbol:displayId "PSV40_T270_sequence" ;

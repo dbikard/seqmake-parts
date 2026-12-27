@@ -94339,6 +94339,9 @@
           "@id": "part:LexA_operator"
         },
         {
+          "@id": "part:LexA_operator_sulA"
+        },
+        {
           "@id": "part:PrecA"
         },
         {
@@ -94624,6 +94627,199 @@
       "@id": "part:LexA_operator_sub_LexA",
       "@type": "sbol:SubComponent",
       "sbol:displayId": "LexA_operator_sub_LexA",
+      "sbol:instanceOf": {
+        "@id": "part:LexA"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:LexA_operator_sulA_claim_fly"
+        },
+        {
+          "@id": "part:LexA_operator_sulA_claim_leak"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "insect"
+      ],
+      "cat:partType": "operator",
+      "cat:regulatedBy": {
+        "@id": "part:LexA"
+      },
+      "cat:slug": "LexA_operator_sulA",
+      "cat:sourceAccession": "GenBank:U00096.3",
+      "dcterms:description": "Binding site for the bacterial repressor LexA, from the E. coli gene sulA. Fly vectors carry rows of 8 or 13 copies, called LexAop2, in front of a minimal promoter that LexA fusion proteins switch on. It leaks less than the older ColE1 site.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6317868"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20697123"
+        }
+      ],
+      "dcterms:title": "LexA operator (sulA)",
+      "rdfs:label": "LexA operator (sulA)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U00096.3"
+      },
+      "sbol:displayId": "LexA_operator_sulA",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:LexA_operator_sulA_regulated_region"
+        },
+        {
+          "@id": "part:LexA_operator_sulA_sub_LexA"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:LexA_operator_sulA_interaction_LexA"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:LexA_operator_sulA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "sulA operator",
+        "LexAop2 site",
+        "sulA SOS box"
+      ]
+    },
+    {
+      "@id": "part:LexA_operator_sulA_claim_fly",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "A modular cassette, containing eight LexA-binding sites from the sulA operator and an hsp70 basal promoter",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:20697123"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:20697123"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LexA_operator_sulA_claim_fly_provenance"
+      },
+      "rdfs:label": "Fly vectors put eight of these sites in front of a minimal promoter as a target for LexA fusion proteins."
+    },
+    {
+      "@id": "part:LexA_operator_sulA_claim_fly_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LexA_operator_sulA_claim_leak",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "leakiness",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "one derived from sulA has no apparent leak in the adult or larval CNS",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "why it is chosen over the ColE1 site",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:20697123"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:20697123"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LexA_operator_sulA_claim_leak_provenance"
+      },
+      "rdfs:label": "In flies, a reporter with LexA sites from sulA showed no leak in the nervous system, unlike one with the ColE1 sites."
+    },
+    {
+      "@id": "part:LexA_operator_sulA_claim_leak_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LexA_operator_sulA_interaction_LexA",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "LexA_operator_sulA_interaction_LexA",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:LexA_operator_sulA_interaction_LexA_p_agent"
+        },
+        {
+          "@id": "part:LexA_operator_sulA_interaction_LexA_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA_interaction_LexA_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:LexA_operator_sulA_sub_LexA"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA_interaction_LexA_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:LexA_operator_sulA_regulated_region"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA_regulated_region",
+      "@type": "sbol:SequenceFeature",
+      "sbol:displayId": "LexA_operator_sulA_regulated_region",
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "LexA_operator_sulA_sequence",
+      "sbol:elements": "TACTGTACATCCATACAGTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:LexA_operator_sulA_sub_LexA",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "LexA_operator_sulA_sub_LexA",
       "sbol:instanceOf": {
         "@id": "part:LexA"
       }
@@ -132468,7 +132664,7 @@
     {
       "@id": "part:PsulA_feature_0",
       "@type": "sbol:SequenceFeature",
-      "dcterms:title": "SOS box",
+      "dcterms:title": "LexA operator (sulA)",
       "sbol:displayId": "PsulA_feature_0",
       "sbol:hasLocation": {
         "@id": "part:PsulA_feature_0_range"

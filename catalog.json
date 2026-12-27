@@ -4,12 +4,12 @@
     "version": "2026.12.26.1",
     "date": "2026-12-26"
   },
-  "n_parts": 1773,
+  "n_parts": 1774,
   "n_validated": 77,
-  "n_candidate": 1696,
+  "n_candidate": 1697,
   "n_documented": 77,
-  "n_sourced": 1772,
-  "n_functional_claims": 2814,
+  "n_sourced": 1773,
+  "n_functional_claims": 2816,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -102810,6 +102810,11 @@
           "documented": false
         },
         {
+          "name": "LexA operator (sulA)",
+          "slug": "LexA_operator_sulA",
+          "documented": false
+        },
+        {
           "name": "PrecA",
           "slug": "PrecA",
           "documented": false
@@ -103021,6 +103026,123 @@
           "usefulness": "medium",
           "usefulness_rationale": "use in yeast",
           "last_checked": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "name": "LexA operator (sulA)",
+      "display_name": "LexA operator (sulA)",
+      "marker": null,
+      "slug": "LexA_operator_sulA",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:U00096.3",
+      "so_term": "SO:0000057",
+      "so_name": "operator",
+      "part_type": "operator",
+      "hosts": [
+        "e_coli",
+        "insect"
+      ],
+      "synonyms": [
+        "sulA operator",
+        "LexAop2 site",
+        "sulA SOS box"
+      ],
+      "collections": [],
+      "description": "Binding site for the bacterial repressor LexA, from the E. coli gene sulA. Fly vectors carry rows of 8 or 13 copies, called LexAop2, in front of a minimal promoter that LexA fusion proteins switch on. It leaks less than the older ColE1 site.",
+      "length": 20,
+      "protein_length_aa": null,
+      "regulated_by": [
+        {
+          "name": "LexA",
+          "slug": "LexA",
+          "documented": false
+        }
+      ],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Mizusawa S, Court D, Gottesman S",
+          "title": "Transcription of the sulA gene and repression by LexA.",
+          "journal": "J Mol Biol. 1983;171(3):337-43",
+          "pmid": "6317868",
+          "doi": "10.1016/0022-2836(83)90097-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6317868/"
+        },
+        {
+          "authors": "Pfeiffer BD, Ngo TT, Hibbard KL, Murphy C, Jenett A, Truman JW, Rubin GM",
+          "title": "Refinement of tools for targeted gene expression in Drosophila.",
+          "journal": "Genetics. 2010;186(2):735-55",
+          "pmid": "20697123",
+          "doi": "10.1534/genetics.110.119917",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20697123/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(1020942..1020961), identical over 20 bp.",
+      "functional_claims": [
+        {
+          "id": "fly",
+          "type": "application",
+          "label": "Fly vectors put eight of these sites in front of a minimal promoter as a target for LexA fusion proteins.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "20697123",
+            "quote": "A modular cassette, containing eight LexA-binding sites from the sulA operator and an hsp70 basal promoter",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1534/genetics.110.119917"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for",
+          "source_read": "full_text"
+        },
+        {
+          "id": "leak",
+          "type": "leakiness",
+          "label": "In flies, a reporter with LexA sites from sulA showed no leak in the nervous system, unlike one with the ColE1 sites.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "20697123",
+            "quote": "one derived from sulA has no apparent leak in the adult or larval CNS",
+            "quote_source": "primary",
+            "section": "full text",
+            "doi": "10.1534/genetics.110.119917"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-27"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why it is chosen over the ColE1 site",
+          "source_read": "full_text"
         }
       ]
     },
@@ -159867,7 +159989,7 @@
       "status": "candidate",
       "children": [
         {
-          "label": "SOS box",
+          "label": "LexA operator (sulA)",
           "feature_type": "protein_bind",
           "so_term": "SO:0000057",
           "so_name": "operator",
@@ -227059,7 +227181,7 @@
       "id": "operator",
       "label": "Operators and binding sites",
       "definition": "Site where a transcription regulator binds the DNA.",
-      "n_parts": 48
+      "n_parts": 49
     },
     {
       "id": "rbs_utr",
@@ -227217,7 +227339,7 @@
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 463
+      "n_parts": 464
     },
     {
       "id": "pseudomonas",
@@ -227319,7 +227441,7 @@
       "id": "insect",
       "label": "Insect cells",
       "broader": null,
-      "n_parts": 100
+      "n_parts": 101
     },
     {
       "id": "zebrafish",
