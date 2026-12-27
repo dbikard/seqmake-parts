@@ -193,6 +193,9 @@ SO_EXPLICIT: dict[str, str] = {
     # Checked on EBI OLS4 on 2026-12-22.
     "SO:0000805": "engineered_foreign_region",   # a cloning stuffer
     "SO:0001041": "viral_sequence",
+    # Checked on EBI OLS4 on 2026-12-26.
+    "SO:0002004": "ARS_consensus_sequence",
+    "SO:0000236": "ORF",
 }
 
 # The qualifiers that type a feature beyond its key (so_for reads them).
