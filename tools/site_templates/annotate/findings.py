@@ -9,7 +9,6 @@ from seqmake.annotate.qualifiers import is_minor
 from record import (
     glows, edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct,
     _size, _set_span, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
-from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
 
@@ -350,13 +349,12 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             if dark:
                 title = f"Matches part of {name}, with another chromophore"
                 text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of {name}. The chromophore is made of residues 65 to 67, "
-                        f"which are {dark} here: this copy is not expected to glow.")
+                        f"which are {dark} here.")
             # the barrel of GFP and its like, not the infrared ones made from phytochromes
             if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525) \
                     and (_other_half(f, a <= 9, parts, cards, rec) or not _rest_beside(f, a, b, rec, seqs.get(slug))):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
-                text = ("On its own it does not glow. Fluorescent proteins are often split near here for complementation assays (BiFC), "
-                        "where two halves light up when the proteins they are fused to meet.")
+                text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of it. Fluorescent proteins are often split near here for complementation assays (BiFC).")
                 cite = {"source": "PMID 11983170", "url": "https://pubmed.ncbi.nlm.nih.gov/11983170/"}
                 if mate := _other_half(f, a <= 9, parts, cards, rec):
                     if a > 9:
@@ -445,9 +443,9 @@ def another_code(rec, f) -> bool:
 
 
 # what a file's name promises of a gene, and the residues that make it so
-_PROMISED = ((r"\bcI ?857\b", r"cI$|cI_ind1$", "The changed residue that makes the repressor sensitive to heat (A67T) is not in this copy, so warming the cells is not expected to switch it off."),
-             (r"nickase|\bnCas9|\bcas9n\b|\bD10A\b|\bH840A\b", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut both strands."),
-             (r"\bdCas9|\bdead Cas9", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut."))
+_PROMISED = ((r"\bcI ?857\b", r"cI$|cI_ind1$", "The changed residue that makes the repressor sensitive to heat (A67T) is not in this copy."),
+             (r"nickase|\bnCas9|\bcas9n\b|\bD10A\b|\bH840A\b", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840)."),
+             (r"\bdCas9|\bdead Cas9", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840)."))
 
 
 def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
@@ -474,78 +472,9 @@ def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
     return out
 
 
-def said_ts(rec, own: list, cards: dict, told: list) -> list[dict]:
-    """The file calls the replicon temperature-sensitive, and the catalog's part says nothing of it."""
-    n = len(rec.seq)
-    if any("emperature" in x["title"] for x in told):
-        return []
-    for f in own:
-        if f.location is None or not re.search(r"(?<=[0-9a-z])ts\b|\bts\b|temperature.sensitive", own_label(f)) or not re.search(r"\b(?:rep|ori|p[A-Z0-9])", own_label(f), re.I):
-            continue
-        for g in top_parts(rec):
-            if g.type == "rep_origin" and replicates(g, cards) and _overlap(f, g) >= 0.5 * _size(g) and any(x["kind"] == "difference" and x["slug"] == slug_of(g) for x in told):
-                s, e = bounds(g, n)
-                return [{"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 75,
-                         "title": "Your file calls this replicon temperature-sensitive",
-                         "text": f"It names it \u201c{own_label(f)}\u201d, and the copy here differs from {_names(cards[slug_of(g)], slug_of(g))}. "
-                                 "Such a plasmid is lost when the cells grow at the higher temperature, so check at which one yours is kept."}]
-    return []
-
-
-def other_replicon(rec, own: list, cards: dict) -> list[dict]:
-    """An origin or replication protein that the visitor's file names and no catalog part covers, next to a
-    known origin: the plasmid may replicate somewhere this page cannot name."""
-    n, parts = len(rec.seq), top_parts(rec)
-    known = [f for f in parts if cards.get(slug_of(f), {}).get("feature_type") == "rep_origin"]
-    if not known:
-        return []
-    mask = coverage_mask([f for f in parts if slug_of(f)], n)
-    ring = str(rec.seq).upper() * 3
-    ring += "|" + ring[::-1].translate(str.maketrans("ACGT", "TGCA"))
-    mine = []
-    for f in own:
-        # an origin drawn over half the plasmid is a slip in the file (its two ends swapped)
-        if f.location is None or _covered(f, mask) > 0.3 or f.type == "rep_origin" and _size(f) > max(6000, 0.5 * n):
-            continue
-        name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
-        if f.type != "gene" and _size(f) >= 100 and re.search(r"autonomous(?:ly)? replicati", name, re.I) or f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
-                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication|\b[Dd]naA\b", name) \
-                and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and (re.search(r"\b[Dd]naA\b", name) or "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]):
-            mine.append(f)
-    if not mine:
-        said = rec.annotations.get("said", "")
-        hosts = profile(rec, cards)["replicates_in"]
-        # AAV and lentiviral transfer plasmids are called shuttles too: they have no second origin
-        yeast = any(re.match(r"ARS|CEN\d|2u|2mu|AMA1", slug_of(f), re.I) for f in parts)
-        if hosts == ["E. coli"] and not yeast and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not re.search(r"baculo|bacmid", said, re.I) \
-                and not any(re.search(r"ITR|LTR|lox|FRT|att[PB]|integrase|homology|baculo|AcMNPV|lef2|ORF1629|ORF603|polyhedrin", slug_of(f), re.I) for f in parts):
-            f = known[0]
-            s, e = bounds(f, n)
-            return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 61,
-                     "title": "Your file speaks of a shuttle vector",
-                     "text": "This page recognises only its origin for E. coli. If the plasmid also replicates in another host, the catalog has no part for that origin yet."}]
-        return []
-    f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
-    # the origin of a replication protein that is known here
-    if any(cards.get(slug_of(g), {}).get("coding") and re.search(r"(?:^|_)[Rr]ep(?:[A-Z]?\d*(?:_|ts|$))|^trfA|^EBNA", slug_of(g)) and replicates(g, cards) and min((bounds(g, n)[0] - bounds(f, n)[1]) % n, (bounds(f, n)[0] - bounds(g, n)[1]) % n) <= 300 for g in parts):
-        return []
-    s, e = bounds(f, n)
-    label = own_label(f)
-    if len(label) > 60 and f.type == "rep_origin":      # a whole note, not a name
-        label = "origin"
-    # only a piece of an origin beside it: the one the file names is the first that works
-    if not any(replicates(g, cards) for g in known):
-        return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
-                 "title": "Your file names a replicon the catalog does not have",
-                 "text": f"{'It marks an origin' if label in ('rep_origin', 'origin', 'ori') else 'It calls it ' + chr(8220) + label + chr(8221)}, at {s:,}\u2013{e:,}. This page cannot say in which hosts it works."}]
-    return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
-             "title": "Your file names a replicon the catalog does not have",
-             "text": f"{'It marks an origin' if label in ('rep_origin', 'origin', 'ori') else 'It calls it ' + chr(8220) + label + chr(8221)}, at {s:,}\u2013{e:,}. The hosts listed on this page may be incomplete."}]
-
-
 def unread_markers(rec, cards: dict) -> list[dict]:
-    """A resistance gene without a start codon, with a stop codon before it in its frame, selects
-    nothing as it stands. Behind an FRT site that is the design (pcDNA5/FRT)."""
+    """A resistance gene without a start codon, with a stop codon before it in its frame, is told
+    as such. Behind an FRT site that is the design (pcDNA5/FRT)."""
     import design as D
     n, out = len(rec.seq), []
     parts = top_parts(rec)
@@ -571,7 +500,7 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         out.append({"kind": "broken", "tone": "found" if frt else "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 90,
                     "title": f"{name} has no start codon here",
                     "text": f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}." if frt else
-                            "In its reading frame a stop codon comes before it, with no start codon in between. Unless it is made to be joined to one in the genome, it gives no resistance: worth checking."})
+                            "In its reading frame a stop codon comes before it, with no start codon in between."})
     return out
 
 
@@ -592,29 +521,6 @@ def named_markers(rec, own: list, cards: dict) -> list:
         if _RESISTS.search(words) and not re.search(r"repress|regulat|putative|partial|truncat|leader|fusion|metal|mercur|arsen|copper|toxin|phage", words, re.I) and "*" not in read \
                 and not any(_overlap(f, g) > 0.5 * _size(f) for g in out):
             out.append(f)
-    return out
-
-
-def _is_cargo(f, rec, cards: dict) -> bool:
-    """A resistance gene behind a promoter for making protein, on a plasmid with a marker of its own: it is what the plasmid expresses."""
-    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
-    made = any(re.match("PT7|T7lac|T7_promoter|ParaBAD|PrhaBAD|Ptac|Ptrc|PT5", slug_of(p)) and p.location.strand == f.location.strand
-               and ((s - bounds(p, n)[1] if f.location.strand == 1 else bounds(p, n)[0] - e) - 1) % n <= 350 for p in top_parts(rec))
-    return made and any(cards.get(slug_of(g), {}).get("marker") and not is_piece_of_part(g, cards) for g in top_parts(rec))
-
-
-def other_markers(rec, own: list, cards: dict, seqs: dict | None = None) -> list[dict]:
-    out = []
-    known = [v[1] for o, v in (seqs or {}).items() if cards.get(o, {}).get("marker") and v and v[1]]
-    for f in named_markers(rec, own, cards)[:2]:
-        # an inner stretch of a marker the catalog does have is no other gene
-        read = _translate(rec, str(f.extract(rec.seq))).rstrip("*")[1:-1]
-        if any(read in q for q in known) or _is_cargo(f, rec, cards):
-            continue
-        s, e = bounds(f, len(rec.seq))
-        out.append({"kind": "marker", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 63,
-                    "title": "Your file names a resistance gene the catalog does not have",
-                    "text": f"It calls it \u201c{own_label(f)}\u201d, at {s:,}\u2013{e:,}. The markers listed on this page may be incomplete."})
     return out
 
 
@@ -670,10 +576,9 @@ def broken_markers(rec, cards: dict, own=(), seqs: dict | None = None) -> list[d
             continue
         out.append({"kind": "marker", "tone": "check", "slug": slug_of(f), "start": s, "end": e,
                     "score": 95, "minor": False, "title": f"The only resistance gene found, {c['marker']}, is incomplete",
-                    "text": f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)}). "
-                            "Worth checking if you select with it."})
+                    "text": f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)})."})
         if moved := _moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
-            out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1] + " Worth checking if you select with it."}
+            out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1]}
     return out
 
 
@@ -1071,7 +976,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 60,
                              "title": f"{name} has {'one base' if more == 1 else 'two bases'} more at codon {first}",
                              "text": f"The gene reads {tail[:3 + more]} at codon {first} of {size}, and its last residues follow in the frame behind it. "
-                                     "Read three by three, the frame is lost there. Some plasmids carry this on purpose, to test a tRNA that reads four bases."}
+                                     "Read three by three, the frame is lost there."}
                 continue
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
                          "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
@@ -1166,9 +1071,9 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                      "Sites with other bases there are used in pairs, to join several fragments in order (PMID 24225316).")
         if broken:
             start_only = not any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in residues)
-            title, why = ((f"The start codon of {name} is changed", " Worth checking.") if start_only else
+            title, why = ((f"The start codon of {name} is changed", "") if start_only else
                           (f"The reading frame of {name} is interrupted",
-                           " The protein would stop early or change after that point. Worth checking."))
+                           " The frame stops or shifts at that point."))
             seen[key] = {"kind": "broken", "tone": "check", "score": 98, "slug": slug, "start": s, "end": e,
                          "title": title, "minor": False, "text": text + why}
             continue
@@ -1509,35 +1414,3 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
     return [x for k, x in enumerate(out) if not any(y["title"] == x["title"] and y["kind"] == "unfused" and abs(y["start"] - x["start"]) < 200 for y in out[:k])]
 
 
-def held_in_the_er(rec, cards: dict) -> list[dict]:
-    """A protein of the catalog whose reading frame ends in KDEL: the signal is four residues, too short for a part, and changes where the protein goes."""
-    n, out, seen = len(rec.seq), [], set()
-    ring = {1: str(rec.seq).upper() * 2, -1: str(rec.seq.reverse_complement()).upper() * 2}
-    for f in top_parts(rec):
-        c = cards.get(slug_of(f), {})
-        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or _size(f) < 60 or _size(f) % 3:
-            continue
-        if is_piece_of_part(f, cards) and ((piece_range(str(f.qualifiers["label"][0])) or (0, 0))[0] - 1) % 3:
-            continue                    # a piece whose reading frame is not known
-        s, e = bounds(f, n)
-        strand = f.location.strand
-        at, text = (s - 1 if strand == 1 else (n - e) % n), ring[strand]
-        k = at + _size(f)
-        if text[k - 3:k] in ("TAA", "TAG", "TGA"):
-            k -= 3
-        while k + 3 <= at + n and text[k:k + 3] not in ("TAA", "TAG", "TGA"):
-            k += 3
-        if k + 3 > at + n or k - at - _size(f) > 6000:
-            continue
-        tail = str(type(rec.seq)(text[k - 12:k]).translate())
-        if tail != "KDEL":
-            continue
-        lo = (k - 12) % n if strand == 1 else (n - k) % n
-        if lo in seen:
-            continue
-        seen.add(lo)
-        out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(f), "score": 60, "start": lo + 1, "end": (lo + 11) % n + 1,
-                    "title": "This protein ends in KDEL, a signal that keeps proteins in the ER",
-                    "text": f"The reading frame of {_names(c, slug_of(f))} ends in these four residues. They hold a protein in the endoplasmic reticulum once it has entered it, for which it needs a signal peptide at its start.",
-                    "source": "PMID 3545499", "url": "https://pubmed.ncbi.nlm.nih.gov/3545499/"})
-    return out

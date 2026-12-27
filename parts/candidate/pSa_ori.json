@@ -3,7 +3,7 @@
   "slug": "pSa_ori",
   "locus": "pSa_ori",
   "id": "pSa_ori",
-  "description": "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It works only when the helper plasmid pSoup supplies the RepA protein, so the two plasmids must be in the same cell. A separate origin serves in E. coli.",
+  "description": "Origin of replication for Agrobacterium, found on pGreen-type plant binary vectors. It needs the RepA protein of pSa: pGreen-type vectors lack its gene, so the helper plasmid pSoup must be in the same Agrobacterium cell. A separate origin serves in E. coli.",
   "molecule_type": "DNA",
   "part_type": "origin",
   "locus_annotations": {
@@ -101,6 +101,36 @@
       "usefulness_rationale": "copy number is what an origin is chosen by",
       "last_checked": "2026-12-22",
       "source_read": "full_text"
+    },
+    {
+      "id": "needs_psoup",
+      "type": "host_range",
+      "label": "pGreen vectors, which lack the RepA function, replicate in Agrobacterium only if the helper plasmid pSoup is in the same cell.",
+      "value": {
+        "requires": "RepA, supplied by pSoup for pGreen vectors",
+        "host": "Agrobacterium"
+      },
+      "confidence": "high",
+      "source": {
+        "pmid": "10890530",
+        "doi": "10.1023/a:1006496308160",
+        "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen. The removal of RepA and Mob functions has enabled the size of pGreen to be kept to a minimum.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "cross_checked": true,
+      "analysis_status": "verified",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant",
+        "date": "2026-12-27"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "strain choice",
+      "source_read": "abstract",
+      "supersedes": null,
+      "last_checked": "2026-12-27"
     }
   ]
 }

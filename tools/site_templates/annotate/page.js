@@ -286,7 +286,7 @@
     }
     if (h) return "<p>No protein like it in the reviewed proteins this page can search. NCBI compares it with many more.</p>";
     if (wait) return "<p>Looking for it…</p>";
-    return `<p class="acts"><button class="btn" data-find>Find this protein</button></p><p>${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p>`;
+    return `<div class="opt"><button class="btn" data-find aria-describedby="findnote">Find this protein</button><p id="findnote">${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p></div>`;
   }
   function opened(x) {
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
@@ -326,8 +326,8 @@
     const one = (f, i) => `<div class="fbox"><h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (${out(f.url, f.source)})` : ""}</p>`
       + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>`
       + suggest("Not right?", { suggest: "finding", part: f.slug || "annotation page", field: "result on the annotation page", private: `${f.title}. ${f.text}` }) + "</div></div>";
-    const block = (title, tone) => { const h = all.map((f, i) => (minor || !f.minor) && (f.tone === "check") === tone ? one(f, i) : "").join(""); return h && `<h2>${title}</h2>${h}`; };
-    $("findings").innerHTML = block("Worth checking", true) + block("About this plasmid", false);
+    const h = all.map((f, i) => minor || !f.minor ? one(f, i) : "").join("");
+    $("findings").innerHTML = h && `<h2>What the sequence shows</h2>${h}`;
   }
   function fileCheck(c) {
     $("filecheck").hidden = !c;
@@ -353,14 +353,12 @@
   }
   function facts(p) {
     const f = [], short = (s) => s.replace(/ \(.*\)$/, "");
-    if (p.replicates_in.length) f.push(`Replicates in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
+    if (p.origins.length) f.push(`${p.origins.length > 1 ? "Origins" : "Origin"} of replication: <b>${esc(list(p.origins))}</b>.`);
     for (const c of p.copies || []) {
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
-      f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
+      f.push(`Copy number of the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
     }
-    if (p.markers.length) f.push(`Selection genes: ${p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length ? ` (${esc(list(p.selects[m]))})` : ""}`).join(", ")}.`
-      // told of the gene alone: which of these cells apply here is for the reader to judge
-      + (p.markers.some((m) => (p.selects[m] || []).length) ? " In brackets: where such a gene is used in general. Here it works only in cells that read the promoter in front of it." : ""));
+    if (p.markers.length) f.push(`Marker genes: ${p.markers.map((m) => `<b>${esc(m)}</b>`).join(", ")}.`);
     return f.join(" ");
   }
 

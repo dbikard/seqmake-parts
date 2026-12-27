@@ -68,7 +68,68 @@
     "migrated_from": "genbank",
     "sequence_source": "X00594 (F plasmid 42.84-43.6 F segment; Miki et al. 1984), protein CAA25244.1, identical over 101 aa; also the complete F plasmid (AP001918, BAA97913.1). UniProt:P62554 has the same sequence."
   },
-  "functional_claims": [],
+  "functional_claims": [
+    {
+      "id": "toxic",
+      "type": "mechanism",
+      "label": "CcdB kills E. coli by poisoning its DNA gyrase, which leaves double-strand breaks in the DNA, unless the antitoxin CcdA is present.",
+      "value": {
+        "target": "DNA gyrase (GyrA)",
+        "antitoxin": "CcdA"
+      },
+      "confidence": "high",
+      "source": {
+        "pmid": "1324324",
+        "doi": "10.1016/0022-2836(92)90629-x",
+        "quote": "In Escherichia coli, the miniF plasmid CcdB protein is responsible for cell death when its action is not prevented by polypeptide CcdA. [...] This indicates that the CcdB protein is responsible for gyrase-mediated double-stranded DNA breakage.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "cross_checked": true,
+      "analysis_status": "verified",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant",
+        "date": "2026-12-27"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "explains the counter-selection",
+      "source_read": "abstract",
+      "supersedes": null,
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "resistant_strain",
+      "type": "host_range",
+      "label": "Strains with the gyrA462 mutation resist CcdB, so vectors with an active ccdB can be grown in them. CcdB blocks the growth of strains with normal gyrase.",
+      "value": {
+        "resistant": "gyrA462 strains",
+        "sensitive": "gyrA+ strains"
+      },
+      "confidence": "high",
+      "source": {
+        "pmid": "7926841",
+        "doi": "10.1016/0378-1119(94)90235-6",
+        "quote": "When an Escherichia coli wild-type gyrA+ strain is transformed by such vectors, the ccdB gene product blocks bacterial growth. [...] the gyrA462 mutation confers total resistance to CcdB",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "cross_checked": true,
+      "analysis_status": "verified",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant",
+        "date": "2026-12-27"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "strain choice",
+      "source_read": "abstract",
+      "supersedes": null,
+      "last_checked": "2026-12-27"
+    }
+  ],
   "uniprot_features": [],
   "uniprot_import": {
     "fetched": "2026-12-01",

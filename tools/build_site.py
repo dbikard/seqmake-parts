@@ -836,10 +836,10 @@ def own_numbering(slug: str) -> list | None:
 
 
 def page_notes(slug: str) -> dict:
-    """What page_notes.json holds on a part: what its replicon needs, its known forms, its host in words."""
+    """What page_notes.json holds on a part: its known forms."""
     if not _NOTES:
         _NOTES.update(json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8")))
-    found = {"needs": _NOTES["needs"].get(slug), "forms": _NOTES["forms"].get(slug), "host_name": _NOTES["host_names"].get(slug),
+    found = {"forms": _NOTES["forms"].get(slug),
              "lacks": _NOTES["auxotrophs"].get(slug),
              "numbering": _NOTES.get("numbering", {}).get(slug, {}).get("offsets")}
     if not _NAMED:
@@ -855,7 +855,7 @@ def page_notes(slug: str) -> dict:
     found["numbering"] = found["numbering"] or own_numbering(slug)
     found["marks"] = own_marks(slug)
     found["met"] = part_file(slug).get("molecule_type") == "protein" and part_file(slug)["sequence"][0] == "M"
-    return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
+    return {k: v for k, v in found.items() if v}
 
 
 _NOTES: dict = {}
