@@ -2114,6 +2114,18 @@ def test_a_run_of_tatata_is_no_piece_of_a_terminator(page):
 
 
 @engine
+@pytest.mark.parametrize("turned", (False, True))
+def test_two_exons_of_yfp_have_one_name(page, turned):
+    """Vectors read only with Cre and Flp carry YFP in two exons, one of them turned round; the first is the same in CFP."""
+    from Bio.Seq import Seq
+    gene = _coded(_part("YFP"))
+    first = gene[:159]
+    s = _filler(400, 6831) + (str(Seq(first).reverse_complement()) if turned else first) + _filler(900, 6832) + gene[159:] + _filler(400, 6833)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert not any("CFP" in x or "GFP" in x for x in names) and any("YFP" in x for x in names), names
+
+
+@engine
 def test_a_yarrowia_plasmid_names_its_yeast(page):
     """Baker's yeast does not keep this replicon, so "yeast" alone would mislead."""
     p = _annotate(page, _filler(400, 6801) + _part("YlARS1_replicon") + _filler(400, 6802) + _coded(_part("URA3_Y_lipolytica")) + _filler(300, 6803))["insights"]["profile"]

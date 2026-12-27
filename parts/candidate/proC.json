@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "slug": "proC",
+  "locus": "proC",
+  "id": "proC",
+  "description": "Medium-strength promoter for E. coli that is always on, about 28% as strong as proD of the same series. Fixed sequences around its core make its strength depend less on neighbouring DNA. Add your own ribosome binding site.",
+  "molecule_type": "DNA",
+  "part_type": "promoter",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CACAGCTAACACCACGTCGTCCCTATCTGCTGCCCTAGGTCTATGAGTGGTTGCTGGATAACTTTACGGGCATGCATAAGGCTCGTATGATATATTCAGGGAGACCACAACGGTTTCCCTCTACAAATAATTTTGTTTAACTTT",
+  "references": [
+    {
+      "authors": "Davis JH, Rubin AJ, Sauer RT",
+      "title": "Design, construction and characterization of a set of insulated bacterial promoters.",
+      "journal": "Nucleic Acids Res. 2011;39(3):1131-41",
+      "pubmed_id": "20843779",
+      "comment": "doi:10.1093/nar/gkq810"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 144,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "proC promoter"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:MH015239.1"
+        ],
+        "synonym": [
+          "proC",
+          "insulated promoter proC"
+        ],
+        "variant_of": [
+          "proD promoter"
+        ],
+        "note": [
+          "Differs from proA, proB, proD only in the -10 box. Published without the BioBrick scars on either side."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 62,
+      "end": 68,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35"
+        ],
+        "parent": [
+          "proC promoter"
+        ],
+        "note": [
+          "-35 box as given by the authors."
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 85,
+      "end": 91,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10"
+        ],
+        "parent": [
+          "proC promoter"
+        ],
+        "note": [
+          "-10 box as given by the authors (TATGAT)."
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 88,
+      "end": 89,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "a89g"
+        ],
+        "parent": [
+          "proC promoter"
+        ],
+        "note": [
+          "G here, A in proD promoter."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank MH015239.1 213..356, where the span is annotated as the proC promoter, identical over 144 bp. Same bases in MH015238.1 213..356, and the -10 box is that of proC in Table 1 of Davis et al. 2011 (PMID 20843779)."
+  },
+  "functional_claims": [
+    {
+      "id": "strength",
+      "type": "strength",
+      "label": "In E. coli DH5alpha, proC has 0.278 times the strength of proD, measured with GFP.",
+      "value": {
+        "relative_strength": 0.278,
+        "reference": "proD"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20843779",
+        "quote": "proC tttacg tatgat 0.278",
+        "quote_source": "primary",
+        "section": "full text",
+        "doi": "10.1093/nar/gkq810"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "choose the strength",
+      "source_read": "full_text"
+    },
+    {
+      "id": "predictable",
+      "type": "regulation",
+      "label": "The promoters of the series are always on and act predictably in different sequence contexts in bacteria.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "20843779",
+        "quote": "We have generated a series of variable-strength, constitutive, bacterial promoters that act predictably in different sequence contexts",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1093/nar/gkq810"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why one chooses it",
+      "source_read": "abstract"
+    }
+  ]
+}

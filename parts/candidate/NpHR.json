@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "slug": "NpHR",
+  "locus": "NpHR",
+  "id": "NpHR",
+  "description": "Light-driven pump that moves chloride into the cell and so silences neurons in yellow light. Part of it becomes inactive in the light and recovers slowly, so the effect weakens. The improved form eNpHR3.0 is this protein with a trafficking signal and an ER export signal of the channel Kir2.1 added.",
+  "molecule_type": "protein",
+  "part_type": "switch",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MTETLPPVTESAVALQAEVTQRELFEFVLNDPLLASSLYINIALAGLSILLFVFMTRGLDDPRAKLIAVSTILVPVVSIASYTGLASGLTISVLEMPAGHFAEGSSVMLGGEEVDGVVTMWGRYLTWALSTPMILLALGLLAGSNATKLFTAITFDIAMCVTGLAAALTTSSHLMRWFWYAISCACFLVVLYILLVEWAQDAKAAGTADMFNTLKLLTVVMWLGYPIVWALGVEGIAVLPVGVTSWGYSFLDIVAKYIFAFLLLNYLTSNESVVSGSILDVPSASGTPADD",
+  "references": [
+    {
+      "authors": "Gradinaru V, Thompson KR, Deisseroth K",
+      "title": "eNpHR: a Natronomonas halorhodopsin enhanced for optogenetic applications.",
+      "journal": "Brain Cell Biol. 2008;36(1-4):129-39",
+      "pubmed_id": "18677566",
+      "comment": "doi:10.1007/s11068-008-9027-6"
+    },
+    {
+      "authors": "Gradinaru V, Zhang F, Ramakrishnan C, Mattis J, Prakash R, Diester I, Goshen I, Thompson KR, Deisseroth K",
+      "title": "Molecular and cellular approaches for diversifying and extending optogenetics.",
+      "journal": "Cell. 2010;141(1):154-165",
+      "pubmed_id": "20303157",
+      "comment": "doi:10.1016/j.cell.2010.02.037"
+    },
+    {
+      "authors": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES",
+      "title": "High-performance genetically targetable optical neural silencing by light-driven proton pumps.",
+      "journal": "Nature. 2010;463(7277):98-102",
+      "pubmed_id": "20054397",
+      "comment": "doi:10.1038/nature08652"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 291,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "NpHR halorhodopsin"
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P15647"
+        ],
+        "synonym": [
+          "NpHR",
+          "Natronomonas halorhodopsin",
+          "halorhodopsin (N. pharaonis)"
+        ],
+        "note": [
+          "In eNpHR3.0 the fluorescent protein stands between the trafficking signal and the ER export signal."
+        ],
+        "cognate": [
+          "Kir2.1 trafficking signal",
+          "Kir2.1 ER export signal"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P15647 (halorhodopsin of Natronomonas pharaonis), the whole 291 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "pump",
+      "type": "mechanism",
+      "label": "NpHR is a fast chloride pump driven by light.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "18677566",
+        "quote": "the microbial halorhodopsin NpHR, a fast light-activated electrogenic Cl(-) pump",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1007/s11068-008-9027-6"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how it silences",
+      "source_read": "abstract"
+    },
+    {
+      "id": "enhanced",
+      "type": "expression_yield",
+      "label": "At very high expression in mammalian neurons NpHR builds up in the ER; adding a signal peptide and an ER export signal cures this.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "18677566",
+        "quote": "The new enhanced NpHR (eNpHR) allows safe, high-level expression in mammalian neurons, without toxicity",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1007/s11068-008-9027-6"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "prefer the enhanced forms",
+      "source_read": "abstract"
+    },
+    {
+      "id": "inactivation",
+      "type": "caveat",
+      "label": "Light-driven chloride pumps enter long-lasting inactive states in the light; the proton pump Arch recovers by itself.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "20054397",
+        "quote": "Arch spontaneously recovers from light-dependent inactivation, unlike light-driven chloride pumps that enter long-lasting inactive states in response to light",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1038/nature08652"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a trap in long experiments",
+      "source_read": "abstract"
+    }
+  ]
+}
