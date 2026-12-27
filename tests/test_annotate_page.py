@@ -2101,6 +2101,9 @@ def test_a_protein_cut_short_keeps_its_name(page):
     s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1255]) + _filler(400, 6812)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
     assert "SARS-CoV-2 spike (aa 1-1255)" in names and not any(re.search(r"\[\d+ aa\]", x) for x in names), names
+    s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1208] + "GSG" + _part("T4_foldon") + _part("Twin_Strep_tag")) + _filler(400, 6812)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert any("foldon" in x and "Twin" in x for x in names), names
 
 
 @engine

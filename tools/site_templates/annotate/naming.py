@@ -147,6 +147,7 @@ def name_by_what_fills_it(rec, cards: dict) -> None:
         for g in rec.features:
             c, span = cards.get(slug_of(g), {}), piece_range(str((g.qualifiers.get("label") or [""])[0]))
             if g is f or not span or not c.get("coding") or g.location.strand != f.location.strand or _overlap(f, g) < _size(g) \
+                    or any(slug_of(h) and h.location.strand == f.location.strand and _overlap(f, h) == _size(h) and not _overlap(g, h) for h in rec.features) \
                     or _size(g) < 0.85 * _size(f) or span[1] - span[0] + 1 < 0.85 * c.get("bp", 0) or span[0] % 3 != 1:
                 continue
             change = re.search(r" \[[^\]]+\]", _label(g))
