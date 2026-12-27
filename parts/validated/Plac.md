@@ -1,4 +1,4 @@
-The wild-type *E. coli* lac core promoter (Plac): -35, -10, +1 and the complete LacI operator O1, in 57 bp. It does not include the CAP site.
+The wild-type *E. coli* lac core promoter (Plac core): -35, -10, +1 and the complete LacI operator O1, in 57 bp. It does not include the CAP site; the full promoter, Plac, does.
 
 ## Origin
 Plac is the promoter of the *E. coli* *lac* operon. The promoter-operator region, with its sites for RNA polymerase, CAP and the lac repressor, was sequenced by Dickson et al. in 1975 ([PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/)). This part is E. coli MG1655, U00096 complement(366323..366379).

@@ -680,6 +680,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "186_attB",
+      "cat:worksWith": {
+        "@id": "part:186_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage 186 inserts itself. A plasmid carrying the matching 186 attP site can be integrated there by the 186 integrase.",
       "dcterms:references": [
         {
@@ -740,6 +743,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "186_attP",
+      "cat:worksWith": {
+        "@id": "part:186_attB"
+      },
       "dcterms:description": "Attachment site of phage 186. Put it on a plasmid and, with the 186 integrase, the plasmid inserts into the E. coli chromosome at the 186 attB site.",
       "dcterms:references": [
         {
@@ -1790,7 +1796,7 @@
       "cat:partType": "origin",
       "cat:slug": "2micron_ori_pRS420",
       "cat:sourceAccession": "GenBank:J01347",
-      "dcterms:description": "High-copy origin of replication for yeast plasmids, in the longer form that the pRS420 vectors carry. It extends the shorter origin to the end of one of the natural plasmid's inverted repeats. The added piece holds an FRT site and a copy of the end of the FLP gene.",
+      "dcterms:description": "High-copy origin of replication for yeast plasmids, in the longer form that the pRS420 vectors carry. It needs the proteins Rep1 and Rep2, normally supplied by the yeast's own 2 micron plasmid. The piece added to the shorter origin holds an FRT site and a copy of the end of the FLP gene.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:1544568"
       },
@@ -3498,7 +3504,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "A1_tag",
-      "dcterms:description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
+      "dcterms:description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein, and has been used in cell lysates and on the surface of live cells. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17465518"
@@ -4220,7 +4226,7 @@
       "cat:host": "mammalian",
       "cat:partType": "viral_element",
       "cat:slug": "AAV2_ITR",
-      "dcterms:description": "The repeat found at each end of the adeno-associated virus 2 genome, at its full natural length. AAV vector plasmids usually carry a shorter form, the AAV2 vector ITR, which lacks 15 bases.",
+      "dcterms:description": "The repeat found at each end of the adeno-associated virus 2 genome, at its full natural length. The viral Rep proteins act on it to copy the genome. AAV vector plasmids usually carry a shorter form, the AAV2 vector ITR, which lacks 15 bases.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6300419"
       },
@@ -4639,7 +4645,7 @@
       "cat:host": "mammalian",
       "cat:partType": "viral_element",
       "cat:slug": "AAV2_vector_ITR",
-      "dcterms:description": "Repeat placed at both ends of the cargo in AAV vector plasmids; the two copies and the DNA between them are what gets packaged into the virus. It is the natural AAV2 repeat without its outermost 15 bases.",
+      "dcterms:description": "Repeat placed at both ends of the cargo in AAV vector plasmids; the two copies and the DNA between them are what gets packaged into the virus. E. coli tends to delete parts of it, so check both copies after growing the plasmid; strains lacking SbcC keep it better. It is the natural AAV2 repeat without its outermost 15 bases.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6300419"
       },
@@ -7383,7 +7389,7 @@
       "cat:partType": "editing",
       "cat:slug": "AID",
       "cat:sourceAccession": "UniProt:Q9GZX7",
-      "dcterms:description": "Human enzyme that B cells use to mutate their antibody genes, by turning C into U in single-stranded DNA. Expressed in E. coli it acts as a mutator, more so in cells that lack uracil-DNA glycosylase.",
+      "dcterms:description": "Human enzyme, activation-induced cytidine deaminase, that B cells use to mutate their antibody genes by turning C into U in single-stranded DNA. Expressed in E. coli it acts as a mutator, more so in cells that lack uracil-DNA glycosylase. It is not the auxin-inducible degron, a tag that is also called AID.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10950930"
@@ -7762,7 +7768,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "ALFA_tag",
-      "dcterms:description": "Small tag bound extremely tightly by a nanobody, NbALFA. Use it to purify a protein, to image it, or to bring another protein to it in living cells. It can sit at either end of a protein or between two domains.",
+      "dcterms:description": "Small tag bound extremely tightly by a nanobody, NbALFA. Use it to purify a protein, to image it, or to bring another protein to it in living cells; it can sit at either end of a protein or between two domains. To elute a native protein with free ALFA peptide, choose a resin with a nanobody variant made for that, such as NbALFA-PE.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:31562305"
@@ -8202,7 +8208,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "AOX1_3_fragment",
       "cat:sourceAccession": "NCBI:AY178045",
-      "dcterms:description": "Homology for integrating an expression cassette into the genome of the yeast Pichia pastoris. It comes from downstream of the AOX1 gene. With the AOX1 promoter at the other end of the linearized vector, it places the cassette at the AOX1 locus.",
+      "dcterms:description": "Homology from downstream of the AOX1 gene, for integrating an expression cassette into the genome of the yeast Pichia pastoris. With the AOX1 promoter at the other end of the linearized vector, the cassette can replace the AOX1 gene. Strains in which it does use methanol slowly (MutS), but most transformants keep AOX1, so check them.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2657390"
@@ -8576,7 +8582,7 @@
       "cat:partType": "origin",
       "cat:slug": "ARS1",
       "cat:sourceAccession": "GenBank:V01341",
-      "dcterms:description": "Origin of replication from a chromosome of baker's yeast. It lets a plasmid replicate on its own in Saccharomyces cerevisiae, and YCp50 and related yeast vectors carry it.",
+      "dcterms:description": "Origin of replication from a chromosome of baker's yeast, which lets a plasmid replicate on its own in Saccharomyces cerevisiae. Without a centromere most plasmid copies stay in the mother cell at division, so few cells of a culture keep the plasmid. YCp50 and related vectors therefore pair it with a centromere.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:388229"
@@ -8622,7 +8628,7 @@
       "cat:partType": "origin",
       "cat:slug": "ARS1_YCplac",
       "cat:sourceAccession": "GenBank:X75455",
-      "dcterms:description": "The yeast origin ARS1 as the YCplac shuttle vectors carry it. It lets a plasmid replicate on its own in baker's yeast. It differs by one base from the ARS1 of YCp50.",
+      "dcterms:description": "The yeast origin ARS1 as the YCplac shuttle vectors carry it; it differs by one base from the ARS1 of YCp50. It lets a plasmid replicate on its own in baker's yeast. Without a centromere most plasmid copies stay in the mother cell at division, so few cells of a culture keep the plasmid.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3073106"
@@ -9453,7 +9459,7 @@
       "cat:partType": "viral_protein",
       "cat:slug": "Ad5_DBP",
       "cat:sourceAccession": "NCBI:AP_000213.1",
-      "dcterms:description": "Adenovirus DNA-binding protein, made from the E2A region. Helper plasmids for AAV production carry its gene together with E4 and VA RNA, so that AAV vectors can be made without live adenovirus.",
+      "dcterms:description": "Adenovirus DNA-binding protein, made from the E2A region. Helper plasmids for AAV production carry its gene together with E4 and VA RNA, so that AAV vectors can be made without live adenovirus. The adenovirus E1 region is needed too, and comes from the producer cells, such as HEK293.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1727603"
@@ -9582,7 +9588,7 @@
       "cat:partType": "viral_protein",
       "cat:slug": "Ad5_E4_ORF6",
       "cat:sourceAccession": "UniProt:P03239",
-      "dcterms:description": "Adenovirus early protein, also called E4 34K. Helper plasmids for AAV production carry its gene together with E2A and VA RNA, so that AAV vectors can be made without live adenovirus.",
+      "dcterms:description": "Adenovirus early protein, also called E4 34K. Helper plasmids for AAV production carry its gene together with E2A and VA RNA, so that AAV vectors can be made without live adenovirus. The adenovirus E1 region is needed too, and comes from the producer cells, such as HEK293.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1727603"
@@ -11089,7 +11095,7 @@
       "cat:partType": "promoter",
       "cat:slug": "AtU3b_promoter",
       "cat:sourceAccession": "NCBI:X52629.1",
-      "dcterms:description": "Promoter of an Arabidopsis U3 RNA gene, used to express CRISPR guide RNAs in plants, mainly dicots. The AtU3d promoter comes from another U3 gene; the two have been used in one vector, each driving its own guide.",
+      "dcterms:description": "Promoter of an Arabidopsis U3 RNA gene, used to express CRISPR guide RNAs in plants, mainly dicots; like the U6 promoters, it is read by RNA polymerase III. The AtU3d promoter comes from another U3 gene; the two have been used in one vector, each driving its own guide.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:25917172"
@@ -11291,7 +11297,7 @@
       "cat:partType": "promoter",
       "cat:slug": "AtU3d_promoter",
       "cat:sourceAccession": "NCBI:KR029099.1",
-      "dcterms:description": "Short promoter of an Arabidopsis U3 RNA gene, used to express CRISPR guide RNAs in plants, mainly dicots. The AtU3b promoter comes from another U3 gene; the two have been used in one vector, each driving its own guide.",
+      "dcterms:description": "Short promoter of an Arabidopsis U3 RNA gene, used to express CRISPR guide RNAs in plants, mainly dicots; like the U6 promoters, it is read by RNA polymerase III. The AtU3b promoter comes from another U3 gene; the two have been used in one vector, each driving its own guide.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:25917172"
@@ -13084,7 +13090,7 @@
       "cat:partType": "rbs_utr",
       "cat:slug": "BCD2",
       "cat:sourceAccession": "GenBank:KM234320",
-      "dcterms:description": "Translation start element for bacteria that gives strong expression with little influence from the gene placed behind it. Ribosomes first translate a short leader peptide whose stop codon overlaps the start codon of your gene.",
+      "dcterms:description": "Translation start element for bacteria that gives strong expression with little influence from the gene placed behind it. Ribosomes first translate a short leader peptide whose stop codon overlaps the start codon of your gene. Put the ATG of your gene directly behind it, with no bases in between.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:23474465"
       },
@@ -13561,7 +13567,7 @@
       "cat:host": "any",
       "cat:partType": "cloning_site",
       "cat:slug": "BioBrick_prefix",
-      "dcterms:description": "Standard sequence placed in front of every BioBrick, the iGEM format for interchangeable DNA parts. Its EcoRI, NotI and XbaI sites are used to join one BioBrick to the next.",
+      "dcterms:description": "Standard sequence placed in front of a BioBrick, the iGEM format for interchangeable DNA parts. Its EcoRI, NotI and XbaI sites are used to join one BioBrick to the next. Protein-coding parts that start with ATG use a prefix two bases shorter, without the final AG.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:18410688"
       },
@@ -13660,7 +13666,7 @@
       ],
       "cat:partType": "tag",
       "cat:slug": "BioID",
-      "dcterms:description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. TurboID, a later version, works much faster.",
+      "dcterms:description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. Add biotin to the medium and allow about a day for labeling; TurboID, a later version, needs only minutes.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:22412018"
@@ -13716,7 +13722,7 @@
       "cat:partType": "tag",
       "cat:slug": "BioID2",
       "cat:sourceAccession": "GenBank:MQ048429.1",
-      "dcterms:description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin.",
+      "dcterms:description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin, but labeling still takes many hours.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26912792"
@@ -14481,6 +14487,17 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attB",
       "cat:sourceAccession": "GenBank:DQ813651",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attP"
+        },
+        {
+          "@id": "part:Bxb1_attP_53bp"
+        },
+        {
+          "@id": "part:Bxb1_integrase"
+        }
+      ],
       "dcterms:description": "One of the two sites that Bxb1 integrase joins; the other is Bxb1 attP. The reaction is one-way unless a second phage protein is added, which suits landing pads, stable integration and genetic logic. It comes from the Mycobacterium smegmatis chromosome.",
       "dcterms:references": [
         {
@@ -14534,6 +14551,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attB"
+        },
+        {
+          "@id": "part:Bxb1_integrase"
+        }
+      ],
       "dcterms:description": "The phage half of the Bxb1 integration system. Bxb1 integrase recombines it with Bxb1 attB, and the product is stable because the enzyme alone does not reverse the reaction. It is common in landing pads, integration vectors and genetic logic circuits.",
       "dcterms:references": [
         {
@@ -14578,6 +14603,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP_53bp",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:worksWith": {
+        "@id": "part:Bxb1_attB"
+      },
       "dcterms:description": "Slightly longer version of the Bxb1 attP site, with a few more bases of phage DNA at each end. Bxb1 integrase recombines it with Bxb1 attB. Genetic logic and data-storage plasmids carry it, as do plant and chloroplast integration vectors.",
       "dcterms:references": [
         {
@@ -14672,6 +14700,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "Bxb1_integrase",
       "cat:sourceAccession": "UniProt:Q9B086",
+      "cat:worksWith": [
+        {
+          "@id": "part:Bxb1_attB"
+        },
+        {
+          "@id": "part:Bxb1_attP"
+        }
+      ],
       "dcterms:description": "Phage enzyme that inserts large pieces of DNA at a chosen landing pad in bacteria, plants and mammalian cells. It joins a short attP site to an attB site and needs no host factor. Integration is one-way unless a second phage protein is supplied.",
       "dcterms:references": [
         {
@@ -15025,7 +15061,7 @@
       "cat:partType": "switch",
       "cat:slug": "C1C2",
       "cat:sourceAccession": "PDB:7E6Y",
-      "dcterms:description": "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it. The same chimera is also called ChRWR or ChEF.",
+      "dcterms:description": "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it, and it needs the cofactor all-trans retinal. The same chimera is also called ChRWR or ChEF.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:19103605"
@@ -15196,7 +15232,7 @@
       "cat:partType": "switch",
       "cat:slug": "C1V1",
       "cat:sourceAccession": "GenBank:JN223416.1",
-      "dcterms:description": "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It closes slowly; the E122T and E162T changes make it faster.",
+      "dcterms:description": "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It needs the cofactor all-trans retinal and closes slowly; the E122T and E162T changes make it faster.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21796121"
@@ -15978,7 +16014,7 @@
       "cat:partType": "promoter",
       "cat:slug": "CBA_promoter",
       "cat:sourceAccession": "GenBank:AF334827",
-      "dcterms:description": "Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind.",
+      "dcterms:description": "Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. In papers on AAV vectors, CBA promoter can mean a longer unit of about 800 bp.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6324080"
       },
@@ -17287,7 +17323,7 @@
       "cat:partType": "origin",
       "cat:slug": "CEN8",
       "cat:sourceAccession": "GenBank:OR664390",
-      "dcterms:description": "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. With the core centromere alone, the plasmid was lost much more often. As a plasmid part it is described by one lab so far.",
+      "dcterms:description": "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. It is not an origin: the plasmid also needs a yeast replication origin. With the core centromere alone, the plasmid was lost much more often.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:38020969"
       },
@@ -19620,7 +19656,7 @@
       "cat:partType": "rna",
       "cat:slug": "CRISPR_repeat_E_coli",
       "cat:sourceAccession": "GenBank:U00096",
-      "dcterms:description": "Repeat of the E. coli K-12 CRISPR arrays, the type I-E system of the Cascade complex. A spacer between two copies becomes a guide for Cascade, and new spacers are added by Cas1 and Cas2. Cas9 plasmids carry a different repeat.",
+      "dcterms:description": "Repeat of the E. coli K-12 CRISPR arrays (type I-E): a spacer between two copies becomes a guide for the Cascade complex, which works with Cas3. Ordinary K-12 represses its Cascade genes, so an added spacer against phage lambda gave no detectable protection. Cas9 plasmids carry a different repeat.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2656660"
@@ -19821,7 +19857,7 @@
       "cat:partType": "switch",
       "cat:slug": "CRY2PHR",
       "cat:sourceAccession": "UniProt:Q96524",
-      "dcterms:description": "Light-controlled binding domain from the plant photoreceptor cryptochrome 2. In blue light it grabs its partner CIB1, or the shorter CIBN, and lets go within minutes in the dark. Use the pair to bring two proteins together with light.",
+      "dcterms:description": "Light-controlled binding domain from the plant photoreceptor cryptochrome 2. In blue light it grabs its partner CIB1, or the shorter CIBN, and lets go within minutes in the dark. Blue light also makes it cluster with itself, above all at a membrane.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21037589"
       },
@@ -19944,7 +19980,7 @@
       "cat:partType": "promoter",
       "cat:slug": "CUP1_promoter",
       "cat:sourceAccession": "NCBI:NC_001140",
-      "dcterms:description": "Yeast promoter that is switched on by adding copper to the medium. It comes from the metallothionein gene CUP1.",
+      "dcterms:description": "Yeast promoter that is switched on by adding copper to the medium. It is somewhat active even without added copper. It comes from the metallothionein gene CUP1.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2199784"
@@ -21059,7 +21095,7 @@
       "cat:partType": "marker",
       "cat:slug": "CaURA3",
       "cat:sourceAccession": "NCBI:AAF00226.1",
-      "dcterms:description": "Selection marker for Candida albicans: it lets ura3 mutants grow without uracil. It is the version of the gene that Candida marker cassettes carry.",
+      "dcterms:description": "Selection marker for Candida albicans: it lets ura3 mutants grow without uracil. Its expression depends on where it is inserted, and low expression can by itself reduce virulence. Putting URA3 back at the RPS10 locus avoids most of this problem.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2574635"
@@ -21214,7 +21250,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_C-intein",
       "cat:sourceAccession": "NCBI:YCW68327.1",
-      "dcterms:description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "dcterms:description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out; as with the Npu intein, the second piece should begin with a cysteine. It splices faster than the Npu intein and tolerates denaturants.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26854538"
@@ -21384,7 +21420,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_N-intein",
       "cat:sourceAccession": "NCBI:UZN77785.1",
-      "dcterms:description": "First half of an engineered split intein, fused behind the first piece of a protein that is made in two pieces. With the Cfa C-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "dcterms:description": "First half of an engineered split intein, fused behind the first piece of a protein that is made in two pieces. With the Cfa C-intein it joins the two pieces into one protein and is cut out; as with the Npu intein, the second piece should begin with a cysteine. It splices faster than the Npu intein and tolerates denaturants.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26854538"
@@ -21551,7 +21587,7 @@
       "cat:partType": "switch",
       "cat:slug": "ChIEF",
       "cat:sourceAccession": "GenBank:KF437396.1",
-      "dcterms:description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light.",
+      "dcterms:description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light. Like ChR2, it needs the cofactor all-trans retinal.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:19254539"
@@ -21700,7 +21736,7 @@
       "cat:partType": "switch",
       "cat:slug": "ChR2",
       "cat:sourceAccession": "UniProt:Q8RUT8",
-      "dcterms:description": "Light-gated ion channel from the alga Chlamydomonas, used in optogenetics: blue light opens it and makes neurons fire. It is the wild-type channel domain, often fused to a fluorescent protein; mutants such as H134R are used as well.",
+      "dcterms:description": "Light-gated ion channel from the alga Chlamydomonas, used in optogenetics: blue light opens it and makes neurons fire. It needs the cofactor all-trans retinal, which must be added in animals that have too little of it, such as C. elegans. This is the wild-type channel domain; mutants such as H134R are used as well.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:14615590"
@@ -21752,7 +21788,7 @@
       "cat:partType": "switch",
       "cat:slug": "ChR2_H134R",
       "cat:sourceAccession": "NCBI:AER29835.1",
-      "dcterms:description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely.",
+      "dcterms:description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely. Like ChR2, it needs the cofactor all-trans retinal.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16360690"
@@ -24877,6 +24913,9 @@
       "cat:partType": "editing",
       "cat:slug": "Csy4",
       "cat:sourceAccession": "UniProt:Q02MM2",
+      "cat:worksWith": {
+        "@id": "part:Csy4_site"
+      },
       "dcterms:description": "RNA-cutting enzyme from the bacterium Pseudomonas aeruginosa. It cuts a long transcript into separate guide RNAs when each guide is flanked by Csy4 sites. The cell must make this protein as well as the transcript.",
       "dcterms:references": [
         {
@@ -25066,6 +25105,9 @@
       "cat:partType": "rna",
       "cat:slug": "Csy4_site",
       "cat:sourceAccession": "GenBank:CP000438",
+      "cat:worksWith": {
+        "@id": "part:Csy4"
+      },
       "dcterms:description": "RNA site cut by the CRISPR enzyme Csy4 of Pseudomonas aeruginosa. Placed between guide RNAs or mRNAs in one long transcript, it lets Csy4, made in the same cell, cut them apart.",
       "dcterms:references": [
         {
@@ -27135,7 +27177,7 @@
       "cat:partType": "protein",
       "cat:slug": "Dam",
       "cat:sourceAccession": "UniProt:P0AEE8",
-      "dcterms:description": "E. coli enzyme that methylates the adenine in GATC. In DamID it is fused to a DNA-binding or chromatin protein, and the methylated sites show where that protein sat in the genome.",
+      "dcterms:description": "E. coli enzyme that methylates the adenine in GATC. In DamID it is fused to a DNA-binding or chromatin protein, and the methylated sites show where that protein sat in the genome. Keep the fusion at a very low level: too much is toxic and can give false signals.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:10748524"
       },
@@ -27224,7 +27266,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1333_C-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "The longer, C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The longer, C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27349,7 +27391,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1333_N-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "The shorter, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The shorter, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27474,7 +27516,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1397_C-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "Short C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece meets it on the target. Each piece is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "Short C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -27602,7 +27644,7 @@
       "cat:partType": "editing",
       "cat:slug": "DddA_G1397_N-half",
       "cat:sourceAccession": "UniProt:P0DUH5",
-      "dcterms:description": "One half of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal half meets it on the target. Each half is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:description": "The longer, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA; it is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins and the inhibitor UGI, the pair edits C to T, even in mitochondrial DNA. It works well only on a C that follows a T.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:32641830"
       },
@@ -30910,6 +30952,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/protein/J04617"
       },
       "sbol:displayId": "EF1a_polyA_signal",
+      "sbol:hasFeature": {
+        "@id": "part:EF1a_polyA_signal_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -30928,6 +30973,30 @@
         "EF1a polyA",
         "EEF1A1 poly(A) signal"
       ]
+    },
+    {
+      "@id": "part:EF1a_polyA_signal_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "polyA signal",
+      "sbol:displayId": "EF1a_polyA_signal_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:EF1a_polyA_signal_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:EF1a_polyA_signal_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 277,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EF1a_polyA_signal_sequence"
+      },
+      "sbol:start": 272
     },
     {
       "@id": "part:EF1a_polyA_signal_sequence",
@@ -32929,7 +32998,7 @@
       "cat:partType": "switch",
       "cat:slug": "FKBP12",
       "cat:sourceAccession": "UniProt:P62942",
-      "dcterms:description": "Human protein used as a fusion domain to bring two proteins together with a drug. Rapamycin links it to an FRB domain, and two-sided ligands link two copies of it. The mutant F36V is the tag of the dTAG degradation system.",
+      "dcterms:description": "Human protein used as a fusion domain to bring two proteins together with a drug: rapamycin links it to an FRB domain. Some two-sided ligands link two copies of it, but AP1903 is made for the mutant F36V, not for this natural form. F36V is also the tag of the dTAG degradation system.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1696686"
@@ -34528,7 +34597,7 @@
       "cat:partType": "promoter",
       "cat:slug": "FMV_34S_promoter",
       "cat:sourceAccession": "GenBank:JF811682",
-      "dcterms:description": "Promoter of figwort mosaic virus for expressing genes in plants, the counterpart of the CaMV 35S promoter. In tobacco a 1.1 kb version was about as active as 35S, fairly evenly in roots, stems, leaves and flowers, and wounding did not induce it.",
+      "dcterms:description": "Promoter of figwort mosaic virus for expressing genes in plants, the counterpart of the CaMV 35S promoter. In tobacco a 1.1 kb version was about as active as 35S, fairly evenly in roots, stems, leaves and flowers, and wounding did not induce it. Some plant vectors carry another promoter of this virus, marked FMV 35S, with a quite different sequence.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2102823"
@@ -36560,6 +36629,20 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/K02115"
       },
       "sbol:displayId": "GAL1",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:GAL1_feature_0"
+        },
+        {
+          "@id": "part:GAL1_feature_1"
+        },
+        {
+          "@id": "part:GAL1_feature_2"
+        },
+        {
+          "@id": "part:GAL1_feature_3"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -36817,6 +36900,102 @@
       }
     },
     {
+      "@id": "part:GAL1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "GAL4 site 1",
+      "sbol:displayId": "GAL1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:GAL1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:GAL1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GAL1_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:GAL1_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "GAL4 site 2",
+      "sbol:displayId": "GAL1_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:GAL1_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:GAL1_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GAL1_sequence"
+      },
+      "sbol:start": 20
+    },
+    {
+      "@id": "part:GAL1_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "GAL4 site 3",
+      "sbol:displayId": "GAL1_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:GAL1_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:GAL1_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 54,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GAL1_sequence"
+      },
+      "sbol:start": 38
+    },
+    {
+      "@id": "part:GAL1_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "GAL4 site 4",
+      "sbol:displayId": "GAL1_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:GAL1_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:GAL1_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 118,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GAL1_sequence"
+      },
+      "sbol:start": 102
+    },
+    {
       "@id": "part:GAL1_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "GAL1_sequence",
@@ -36852,7 +37031,7 @@
       "cat:partType": "regulator",
       "cat:slug": "GAL4",
       "cat:sourceAccession": "UniProt:P04386",
-      "dcterms:description": "Yeast transcription activator that switches on genes placed behind GAL4 UAS sites. In flies and zebrafish, one line makes GAL4 in chosen cells and a second carries the UAS transgene. Their offspring express the transgene in those cells.",
+      "dcterms:description": "Yeast transcription activator that switches on genes placed behind GAL4 UAS sites. In ordinary yeast the protein GAL80 blocks it until galactose is present. In flies and zebrafish, one line makes GAL4 in chosen cells and a second carries the UAS transgene, which their offspring express in those cells.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6366516"
@@ -37626,7 +37805,7 @@
       "cat:partType": "promoter",
       "cat:slug": "GAL7_promoter",
       "cat:sourceAccession": "GenBank:KM216416",
-      "dcterms:description": "Galactose-inducible promoter for budding yeast, from the GAL7 gene of the galactose cluster.",
+      "dcterms:description": "Promoter for budding yeast, from the GAL7 gene of the galactose cluster. Galactose switches it on and glucose represses it. The yeast protein GAL4 activates it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:9707436"
       },
@@ -39950,7 +40129,7 @@
       "cat:partType": "marker",
       "cat:slug": "GS_CHO",
       "cat:sourceAccession": "UniProt:A0A9J7JS16",
-      "dcterms:description": "Glutamine synthetase from Chinese hamster, a selection marker for mammalian cells such as CHO and mouse myeloma cells. Myeloma cells that take it up are selected in medium without glutamine. The inhibitor MSX then selects for more copies of the vector.",
+      "dcterms:description": "Glutamine synthetase from Chinese hamster, a selection marker for mammalian cells such as CHO and mouse myeloma cells. Myeloma cells that take it up are selected in medium without glutamine. CHO cells have their own copy of the gene, so add the inhibitor MSX, and preferably use a line whose own gene is knocked out.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1369477"
@@ -40511,7 +40690,10 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1",
-      "dcterms:description": "Gateway site at the start of an insert. Add it to your forward PCR primer, and the BP reaction joins it to attP1 to give an entry clone. It is also what remains at the start of the insert in the final expression clone.",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP1"
+      },
+      "dcterms:description": "Gateway site at the start of an insert. Add four G and then this site to the 5' end of your forward PCR primer, and the BP reaction joins it to attP1 to give an entry clone. It is also what remains at the start of the insert in the final expression clone.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
       },
@@ -40545,6 +40727,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1_ORFeome",
       "cat:sourceAccession": "GenBank:GQ340758",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP1"
+      },
       "dcterms:description": "The attB1 site found in expression clones made from ORFeome entry clones. Three bases near one end differ from the usual attB1, because the ORFeome PCR primers were different. Remember this when you design primers or check the sequence.",
       "dcterms:references": [
         {
@@ -40784,7 +40969,10 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2",
-      "dcterms:description": "Gateway site at the end of an insert. Add it to your reverse PCR primer, and the BP reaction joins it to attP2 to give an entry clone. It pairs with attP2 only, which is what fixes the direction of the insert.",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP2"
+      },
+      "dcterms:description": "Gateway site at the end of an insert. Add four G and then this site to the 5' end of your reverse PCR primer, and the BP reaction joins it to attP2 to give an entry clone. It pairs with attP2 only, which is what fixes the direction of the insert.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
       },
@@ -40817,6 +41005,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2_ORFeome",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attP2"
+      },
       "dcterms:description": "An attB2 site found in expression clones. Three bases near one end differ from the usual attB2, and match those of the ORFeome version of attB1. Remember this when you design primers or check the sequence.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:11076863"
@@ -41389,6 +41580,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1",
       "cat:sourceAccession": "GenBank:AB209878",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR1"
+      },
       "dcterms:description": "The Gateway site on one side of the insert in an entry clone. In the LR reaction it recombines with attR1 of a destination vector, which moves the insert across and leaves attB1 beside it.",
       "dcterms:references": [
         {
@@ -41433,6 +41627,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1_ORFeome",
       "cat:sourceAccession": "GenBank:CU674441",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR1"
+      },
       "dcterms:description": "The attL1 site of ORFeome entry clones, which recombines with attR1 in the LR reaction. Three bases at the insert end differ from the usual attL1. The expression clone therefore carries the ORFeome version of attB1.",
       "dcterms:references": [
         {
@@ -41695,6 +41892,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2",
       "cat:sourceAccession": "GenBank:BD263230",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR2"
+      },
       "dcterms:description": "The Gateway site on the other side of the insert from attL1 in an entry clone. In the LR reaction it recombines only with attR2 of a destination vector, so the insert goes in one way round. It leaves attB2 beside the insert.",
       "dcterms:references": [
         {
@@ -41738,6 +41938,9 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2_ORFeome",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR2"
+      },
       "dcterms:description": "An attL2 site found in many entry clones of human genes. Three bases at the insert end differ from the usual attL2. The LR reaction recombines it with attR2, and the expression clone then carries the ORFeome version of attB2.",
       "dcterms:references": [
         {
@@ -42013,6 +42216,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL3",
       "cat:sourceAccession": "GenBank:JN717246",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR3"
+      },
       "dcterms:description": "Gateway site at the end of the insert in entry clones that supply the last of several fragments, such as the p3E clones of the Tol2kit. The LR reaction recombines it with attR3 of the destination vector. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42135,6 +42341,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL4",
       "cat:sourceAccession": "GenBank:JN689239",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR4"
+      },
       "dcterms:description": "Gateway site at the start of the insert in entry clones that supply the first of several fragments, such as the p5E clones of the Tol2kit. The LR reaction recombines it with attR4 of the destination vector. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42257,6 +42466,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL5",
       "cat:sourceAccession": "GenBank:PP281284",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attR5"
+      },
       "dcterms:description": "Gateway site at the start of the insert in some MultiSite entry clones. The LR reaction recombines it with attR5 and leaves attB5 between the two joined fragments. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -42387,6 +42599,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP1",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attB1"
+        },
+        {
+          "@id": "part:Gateway_attB1_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway donor vectors such as pDONR221. In the BP reaction it recombines only with attB1, at one end of your PCR product, and becomes attL1 in the entry clone.",
       "dcterms:references": [
         {
@@ -42553,6 +42773,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP2",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attB2"
+        },
+        {
+          "@id": "part:Gateway_attB2_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway donor vectors such as pDONR221, partner of attB2. The BP reaction joins the two and leaves attL2 in the entry clone. Because it ignores attB1, your PCR product goes in one way round.",
       "dcterms:references": [
         {
@@ -42722,6 +42950,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR1",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attL1"
+        },
+        {
+          "@id": "part:Gateway_attL1_ORFeome"
+        }
+      ],
       "dcterms:description": "Site on Gateway destination vectors, next to the cassette that your insert replaces. The LR reaction recombines it with attL1 of the entry clone and leaves attB1 beside the insert.",
       "dcterms:references": [
         {
@@ -42921,6 +43157,14 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR2",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:worksWith": [
+        {
+          "@id": "part:Gateway_attL2"
+        },
+        {
+          "@id": "part:Gateway_attL2_ORFeome"
+        }
+      ],
       "dcterms:description": "The second recombination site of a Gateway destination vector, on the other side of the cassette from attR1. The LR reaction recombines it with attL2 of the entry clone and leaves attB2 beside the insert.",
       "dcterms:references": [
         {
@@ -43112,6 +43356,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR3",
       "cat:sourceAccession": "GenBank:AB752378",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL3"
+      },
       "dcterms:description": "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL3 of an entry clone and leaves attB3 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -43234,6 +43481,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR4",
       "cat:sourceAccession": "GenBank:AB364163",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL4"
+      },
       "dcterms:description": "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL4 of an entry clone and leaves attB4 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -43356,6 +43606,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR5",
       "cat:sourceAccession": "GenBank:AB752387",
+      "cat:worksWith": {
+        "@id": "part:Gateway_attL5"
+      },
       "dcterms:description": "Gateway site at the end of the insert in some MultiSite entry clones, and on some destination vectors. The LR reaction recombines it with attL5 and leaves attB5 behind. It does not react with sites of another number.",
       "dcterms:references": [
         {
@@ -47551,7 +47804,7 @@
       "cat:partType": "rbs_utr",
       "cat:slug": "HCV_IRES",
       "cat:sourceAccession": "GenBank:OM859283",
-      "dcterms:description": "Internal ribosome entry site of hepatitis C virus. It lets ribosomes start inside an mRNA without needing its cap, so one transcript can make two proteins. It includes the first codons of the viral core protein, which efficient initiation needs.",
+      "dcterms:description": "Internal ribosome entry site of hepatitis C virus, which lets ribosomes start inside an mRNA without needing its cap. The start codon is included, followed by 11 more codons of the viral core protein. Join your gene in frame: its protein will start with these 12 extra residues.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:9765422"
@@ -52256,6 +52509,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attB",
+      "cat:worksWith": {
+        "@id": "part:HK022_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage HK022 inserts itself, between the genes torS and torT. Plasmids carrying HK022 attP can be integrated there by the HK022 integrase.",
       "dcterms:references": [
         {
@@ -52316,6 +52572,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attP",
+      "cat:worksWith": {
+        "@id": "part:HK022_attB"
+      },
       "dcterms:description": "Attachment site of phage HK022, used on plasmids that you want to insert into the E. coli chromosome. The HK022 integrase recombines it with HK022 attB. Lambda integrase does not use it efficiently, although the two phages are related.",
       "dcterms:references": [
         {
@@ -53448,7 +53707,7 @@
       "cat:partType": "promoter",
       "cat:slug": "HSP70A-RBCS2_promoter",
       "cat:sourceAccession": "GenBank:LC150884",
-      "dcterms:description": "Fusion promoter for nuclear expression in the green alga Chlamydomonas reinhardtii. The HSP70A promoter in front raises the activity of the RBCS2 promoter behind it. Vectors often place RBCS2 intron 1 just after the start codon.",
+      "dcterms:description": "Fusion promoter for nuclear expression in the green alga Chlamydomonas reinhardtii. The HSP70A promoter in front raises the activity of the RBCS2 promoter behind it, even without induction. The HSP70A promoter itself responds to heat shock and light.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10743653"
@@ -53846,6 +54105,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/L19899"
       },
       "sbol:displayId": "HSV_TK_polyA",
+      "sbol:hasFeature": {
+        "@id": "part:HSV_TK_polyA_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -53862,6 +54124,30 @@
         "HSV TK poly(A) signal",
         "HSV thymidine kinase polyA signal"
       ]
+    },
+    {
+      "@id": "part:HSV_TK_polyA_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "polyA signal",
+      "sbol:displayId": "HSV_TK_polyA_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_polyA_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_polyA_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 10,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_polyA_sequence"
+      },
+      "sbol:start": 5
     },
     {
       "@id": "part:HSV_TK_polyA_genomic",
@@ -53882,9 +54168,14 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/V00470"
       },
       "sbol:displayId": "HSV_TK_polyA_genomic",
-      "sbol:hasFeature": {
-        "@id": "part:HSV_TK_polyA_genomic_feature_0"
-      },
+      "sbol:hasFeature": [
+        {
+          "@id": "part:HSV_TK_polyA_genomic_feature_0"
+        },
+        {
+          "@id": "part:HSV_TK_polyA_genomic_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -53901,17 +54192,41 @@
     {
       "@id": "part:HSV_TK_polyA_genomic_feature_0",
       "@type": "sbol:SequenceFeature",
-      "dcterms:title": "insG",
+      "dcterms:title": "polyA signal",
       "sbol:displayId": "HSV_TK_polyA_genomic_feature_0",
       "sbol:hasLocation": {
         "@id": "part:HSV_TK_polyA_genomic_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_polyA_genomic_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 10,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_polyA_genomic_sequence"
+      },
+      "sbol:start": 5
+    },
+    {
+      "@id": "part:HSV_TK_polyA_genomic_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "insG",
+      "sbol:displayId": "HSV_TK_polyA_genomic_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_polyA_genomic_feature_1_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000110"
       }
     },
     {
-      "@id": "part:HSV_TK_polyA_genomic_feature_0_range",
+      "@id": "part:HSV_TK_polyA_genomic_feature_1_range",
       "@type": "sbol:Range",
       "sbol:end": 30,
       "sbol:orientation": {
@@ -56305,6 +56620,9 @@
       "cat:partType": "editing",
       "cat:slug": "I-SceI_endonuclease",
       "cat:sourceAccession": "UniProt:P03882",
+      "cat:worksWith": {
+        "@id": "part:I-SceI_site"
+      },
       "dcterms:description": "Enzyme that cuts DNA at a site so long that most genomes do not contain it. Put the site where you want a break, and it will cut there, for gene targeting, for linearising a plasmid inside the cell or for transgenesis in fish and insects.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3004738"
@@ -56355,6 +56673,9 @@
       "cat:host": "any",
       "cat:partType": "cloning_site",
       "cat:slug": "I-SceI_site",
+      "cat:worksWith": {
+        "@id": "part:I-SceI_endonuclease"
+      },
       "dcterms:description": "Cutting site of the homing endonuclease I-SceI, from yeast mitochondria. Its 18 bases rarely occur by chance, so you can add one to a plasmid or chromosome to cut at a chosen place. The enzyme tolerates a few changes, and also cuts some similar sites in the human genome.",
       "dcterms:references": [
         {
@@ -58424,7 +58745,7 @@
       "cat:partType": "protein",
       "cat:slug": "IgG1_Fc_human",
       "cat:sourceAccession": "UniProt:P01857",
-      "dcterms:description": "Constant tail of a human IgG1 antibody. Fused to a protein, it makes the protein a dimer and lets you purify it on protein A or G resin. It also lengthens the time the fusion stays in the blood.",
+      "dcterms:description": "Constant tail of a human IgG1 antibody. Fused to a protein, it makes the protein a dimer, lets you purify it on protein A or G resin and lengthens its time in the blood. It also binds Fc receptors on immune cells, so a fusion can stick to them through this tail.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:22837174"
       },
@@ -59635,6 +59956,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN1",
       "cat:sourceAccession": "UniProt:Q9KI99",
+      "cat:worksWith": [
+        {
+          "@id": "part:NBU1_attN1"
+        },
+        {
+          "@id": "part:NBU1_attN1_pNBU1"
+        }
+      ],
       "dcterms:description": "Enzyme that inserts pNBU1-type plasmids into the chromosome of Bacteroides. It recombines the attN1 site on the plasmid with a site at the end of a leucine tRNA gene.",
       "dcterms:references": [
         {
@@ -59730,6 +60059,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN2",
       "cat:sourceAccession": "UniProt:Q9KHQ5",
+      "cat:worksWith": {
+        "@id": "part:NBU2_attN2"
+      },
       "dcterms:description": "Enzyme that inserts pNBU2-type plasmids into the chromosome of Bacteroides. It recombines the attN2 site on the plasmid with a site at the end of a serine tRNA gene, so the insert is kept without a replicating plasmid.",
       "dcterms:references": [
         {
@@ -60026,6 +60358,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "IntN2_pNBU2",
       "cat:sourceAccession": "NCBI:QJT41638.1",
+      "cat:worksWith": {
+        "@id": "part:NBU2_attN2_pNBU2"
+      },
       "dcterms:description": "Form of the NBU2 integrase carried by many pNBU2-type integration vectors for Bacteroides. It differs from the enzyme of the natural transposon at two residues. Vectors with this form integrate into the B. thetaiotaomicron chromosome.",
       "dcterms:references": [
         {
@@ -60972,13 +61307,21 @@
       "cat:partType": "promoter",
       "cat:slug": "J23119",
       "cat:sourceAccession": "GenBank:MH319949",
-      "dcterms:description": "Constitutive E. coli promoter from the Anderson collection, with the consensus sequence at both sites that RNA polymerase recognizes. It ends in an NheI site; many vectors carry a form that ends in an SpeI site instead.",
+      "dcterms:description": "Constitutive E. coli promoter from the Anderson collection, with the consensus sequence at both sites that RNA polymerase recognizes. NheI cuts it twice, inside the promoter and at its end. Many vectors carry a form that ends in an SpeI site instead.",
       "dcterms:title": "J23119",
       "rdfs:label": "J23119",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MH319949"
       },
       "sbol:displayId": "J23119",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:J23119_feature_0"
+        },
+        {
+          "@id": "part:J23119_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -61005,7 +61348,7 @@
       "cat:partType": "promoter",
       "cat:slug": "J23119_SpeI",
       "cat:sourceAccession": "GenBank:MH319949",
-      "dcterms:description": "Vector form of the constitutive E. coli promoter J23119, from the Anderson collection. An SpeI site at its end replaces the NheI site of the original, so check which enzyme your copy can be cut with.",
+      "dcterms:description": "Vector form of the constitutive E. coli promoter J23119, from the Anderson collection. An SpeI site replaces the NheI site at its end. NheI still cuts it, at a second site inside the promoter.",
       "dcterms:title": "J23119 (SpeI)",
       "rdfs:label": "J23119 (SpeI)",
       "rdfs:seeAlso": {
@@ -61018,6 +61361,12 @@
         },
         {
           "@id": "part:J23119_SpeI_feature_1"
+        },
+        {
+          "@id": "part:J23119_SpeI_feature_2"
+        },
+        {
+          "@id": "part:J23119_SpeI_feature_3"
         }
       ],
       "sbol:hasNamespace": {
@@ -61040,17 +61389,65 @@
     {
       "@id": "part:J23119_SpeI_feature_0",
       "@type": "sbol:SequenceFeature",
-      "dcterms:title": "g30a",
+      "dcterms:title": "-35",
       "sbol:displayId": "J23119_SpeI_feature_0",
       "sbol:hasLocation": {
         "@id": "part:J23119_SpeI_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:J23119_SpeI_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:J23119_SpeI_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:J23119_SpeI_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "-10",
+      "sbol:displayId": "J23119_SpeI_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:J23119_SpeI_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:J23119_SpeI_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 29,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:J23119_SpeI_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:J23119_SpeI_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "g30a",
+      "sbol:displayId": "J23119_SpeI_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:J23119_SpeI_feature_2_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000110"
       }
     },
     {
-      "@id": "part:J23119_SpeI_feature_0_range",
+      "@id": "part:J23119_SpeI_feature_2_range",
       "@type": "sbol:Range",
       "sbol:end": 30,
       "sbol:orientation": {
@@ -61062,19 +61459,19 @@
       "sbol:start": 30
     },
     {
-      "@id": "part:J23119_SpeI_feature_1",
+      "@id": "part:J23119_SpeI_feature_3",
       "@type": "sbol:SequenceFeature",
       "dcterms:title": "c35t",
-      "sbol:displayId": "J23119_SpeI_feature_1",
+      "sbol:displayId": "J23119_SpeI_feature_3",
       "sbol:hasLocation": {
-        "@id": "part:J23119_SpeI_feature_1_range"
+        "@id": "part:J23119_SpeI_feature_3_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000110"
       }
     },
     {
-      "@id": "part:J23119_SpeI_feature_1_range",
+      "@id": "part:J23119_SpeI_feature_3_range",
       "@type": "sbol:Range",
       "sbol:end": 35,
       "sbol:orientation": {
@@ -61096,6 +61493,54 @@
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       }
+    },
+    {
+      "@id": "part:J23119_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "-35",
+      "sbol:displayId": "J23119_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:J23119_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:J23119_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:J23119_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:J23119_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "-10",
+      "sbol:displayId": "J23119_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:J23119_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:J23119_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 29,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:J23119_sequence"
+      },
+      "sbol:start": 24
     },
     {
       "@id": "part:J23119_sequence",
@@ -64003,6 +64448,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "L5_attP",
       "cat:sourceAccession": "GenBank:Z18946",
+      "cat:worksWith": {
+        "@id": "part:L5_integrase"
+      },
       "dcterms:description": "Phage half of the L5 integration system of mycobacterial vectors. The L5 integrase recombines it with the matching site in the chromosome, and the whole plasmid is inserted there. The integrase can come from the same plasmid or from another one.",
       "dcterms:references": [
         {
@@ -64316,6 +64764,9 @@
       "cat:partType": "recombinase",
       "cat:slug": "L5_integrase",
       "cat:sourceAccession": "UniProt:P22884",
+      "cat:worksWith": {
+        "@id": "part:L5_attP"
+      },
       "dcterms:description": "Phage enzyme that inserts a plasmid carrying L5 attP into the chromosome of mycobacteria, including M. tuberculosis and BCG. It can also cut the plasmid out again. Vectors that keep the integrase gene can therefore be lost when there is no selection.",
       "dcterms:references": [
         {
@@ -66003,7 +66454,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "LPETG_tag",
-      "dcterms:description": "Tag for sortase A, an enzyme from Staphylococcus aureus that cuts this sequence and joins your protein to a partner starting with glycine. Keep it accessible, usually near the C-terminus, with at least one residue after its final glycine.",
+      "dcterms:description": "Tag for sortase A, an enzyme from Staphylococcus aureus that cuts this sequence and joins your protein to a partner starting with glycine. The ordinary enzyme needs calcium, so avoid phosphate buffers. Keep the tag accessible, usually near the C-terminus, with at least one residue after its final glycine.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10427003"
@@ -67652,7 +68103,7 @@
       "cat:partType": "localization",
       "cat:slug": "Lifeact",
       "cat:sourceAccession": "UniProt:Q08641",
-      "dcterms:description": "Short peptide that binds actin filaments. Fused to a fluorescent protein, it lets you see F-actin in living eukaryotic cells. It comes from the yeast actin-binding protein Abp140.",
+      "dcterms:description": "Short peptide from the yeast protein Abp140 that binds actin filaments. Fused to a fluorescent protein, it lets you see F-actin in living eukaryotic cells. Keep its level low: at high expression it changes the actin filaments and the behaviour of the cell.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:18536722"
       },
@@ -70075,7 +70526,7 @@
       "cat:partType": "editing",
       "cat:slug": "LwaCas13a",
       "cat:sourceAccession": "NCBI:WP_021746774.1",
-      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, used to knock down transcripts in mammalian and plant cells. Its inactive form still binds RNA and can be used to track transcripts.",
+      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, used to knock down transcripts in mammalian and plant cells. In human cells it worked best fused to msfGFP and a nuclear localization signal. Its inactive form still binds RNA and can be used to track transcripts.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:28976959"
       },
@@ -70281,7 +70732,7 @@
       "cat:partType": "editing",
       "cat:slug": "M-MLV_RT_PE2",
       "cat:sourceAccession": "UniProt:P03355",
-      "dcterms:description": "The engineered reverse transcriptase of the prime editor PE2, where it is fused to a Cas9 nickase and copies the edit from the guide RNA into the genome. Five mutations make it edit more efficiently in human cells than the wild-type enzyme used in PE1.",
+      "dcterms:description": "The engineered reverse transcriptase of the prime editor PE2, where it is fused to a Cas9 nickase. It copies the edit into the genome from a special guide RNA, the pegRNA, which both names the target and carries the edit. Five mutations make it edit more efficiently in human cells than the wild-type enzyme used in PE1.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:31634902"
@@ -71801,7 +72252,7 @@
       "cat:partType": "promoter",
       "cat:slug": "MET17_promoter",
       "cat:sourceAccession": "NCBI:AF298781",
-      "dcterms:description": "Yeast promoter controlled by methionine: it is off when methionine is in the medium and turns on when methionine is left out. The same gene is also called MET25 and MET15, so maps may use any of these names.",
+      "dcterms:description": "Yeast promoter controlled by methionine: methionine in the medium represses it, and it turns on when methionine is left out. Some expression remains: the RNA of the natural gene fell about tenfold. The same gene is also called MET25 and MET15, so maps may use any of these names.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7838736"
@@ -72240,7 +72691,7 @@
       "cat:partType": "protein",
       "cat:slug": "MS2_coat_protein",
       "cat:sourceAccession": "UniProt:P03612",
-      "dcterms:description": "Phage protein that grips a short RNA hairpin, the MS2 stem loop. Fuse it to a fluorescent protein, an effector or an activator to bring that protein to any RNA carrying the hairpin, for RNA imaging or guide-RNA-based gene activation.",
+      "dcterms:description": "Phage protein that grips a short RNA hairpin, the MS2 stem loop, as a dimer; fuse it to another protein to bring that protein to any RNA carrying the hairpin. This is the natural form, which also builds phage shells. For RNA imaging, two copies fused in a row gave less background than a single copy.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:4555447"
@@ -72629,8 +73080,7 @@
       },
       "sbol:type": {
         "@id": "https://identifiers.org/SBO:0000251"
-      },
-      "skos:altLabel": "MSCV 5' LTR (MoMLV U5)"
+      }
     },
     {
       "@id": "part:MSCV_3prime_LTR_feature_0",
@@ -73380,7 +73830,7 @@
       "cat:host": "mammalian",
       "cat:partType": "viral_element",
       "cat:slug": "MoMLV_LTR",
-      "dcterms:description": "Long terminal repeat of a mouse leukemia virus (MoMLV), found at both ends of retroviral vectors based on it. The copy at the 5' end drives transcription of the vector genome, and the copy at the 3' end finishes it.",
+      "dcterms:description": "Long terminal repeat of a mouse leukemia virus (MoMLV), found at both ends of retroviral vectors based on it. The copy at the 5' end drives transcription of the vector genome, and the copy at the 3' end finishes it. It is poorly expressed in undifferentiated mouse embryonic stem cells.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6169994"
@@ -74558,7 +75008,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Mtu_RecA_mini-intein_CM",
       "cat:sourceAccession": "NCBI:AVC16388.1",
-      "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. The cutting depends on pH.",
+      "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. It cuts 20 to 40 times faster at pH 6.0 than at pH 8.5, so purify at pH 8.5 and lower the pH to release the protein.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17254599"
@@ -75249,6 +75699,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1",
       "cat:sourceAccession": "GenBank:AF238307",
+      "cat:worksWith": {
+        "@id": "part:IntN1"
+      },
       "dcterms:description": "Plasmid half of the NBU1 integration system for Bacteroides, in its natural form. The NBU1 integrase recombines it with a site at the end of a leucine tRNA gene in the chromosome. The pNBU1 vectors carry a form with one base changed, which integrates more often.",
       "dcterms:references": [
         {
@@ -75358,7 +75811,10 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1_pNBU1",
       "cat:sourceAccession": "GenBank:MN991282",
-      "dcterms:description": "Form of the NBU1 attachment site carried by pNBU1-type integration vectors for Bacteroides. One base in the recombination site was changed, which raises the integration frequency.",
+      "cat:worksWith": {
+        "@id": "part:IntN1"
+      },
+      "dcterms:description": "Attachment site of pNBU1-type integration vectors for Bacteroides. The NBU1 integrase, IntN1, must be present: it recombines this site with one at the end of a leucine tRNA gene in the chromosome. One base differs from the natural site, which raises the integration frequency.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:32231334"
@@ -75550,7 +76006,10 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2",
       "cat:sourceAccession": "GenBank:AF251288",
-      "dcterms:description": "Plasmid half of the NBU2 integration system for Bacteroides. The NBU2 integrase, usually on the same plasmid, recombines it with a site at the end of a serine tRNA gene in the chromosome.",
+      "cat:worksWith": {
+        "@id": "part:IntN2"
+      },
+      "dcterms:description": "Plasmid half of the NBU2 integration system for Bacteroides. The NBU2 integrase, usually on the same plasmid, recombines it with a site at the end of a serine tRNA gene in the chromosome. In Bacteroides thetaiotaomicron the plasmid can go into either of two sites.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10852890"
@@ -75652,7 +76111,10 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2_pNBU2",
       "cat:sourceAccession": "GenBank:MN991275",
-      "dcterms:description": "Form of the NBU2 attachment site carried by many pNBU2-type integration vectors for Bacteroides. It differs from the natural site at two bases outside the recombination site, and the difference is not known to matter.",
+      "cat:worksWith": {
+        "@id": "part:IntN2_pNBU2"
+      },
+      "dcterms:description": "Attachment site of many pNBU2-type integration vectors for Bacteroides. The NBU2 integrase, encoded on pNBU2, recombines it with one of two sites in the chromosome of Bacteroides thetaiotaomicron. It differs from the natural site at two bases outside the recombination site, and the difference is not known to matter.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:26918244"
       },
@@ -76387,7 +76849,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_C-intein",
       "cat:sourceAccession": "UniProt:B2J821",
-      "dcterms:description": "Second half of a split intein, fused in front of the second piece of a protein that is made in two pieces. When it meets the Npu N-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "dcterms:description": "Second half of a split intein, fused in front of the second piece of a protein that is made in two pieces, as for genes too large for one AAV vector. That piece must begin with a cysteine, which stays in the product. When this half meets the Npu N-intein, the pieces are joined and the intein is cut out.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16516207"
@@ -76561,7 +77023,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_N-intein",
       "cat:sourceAccession": "UniProt:B2J066",
-      "dcterms:description": "First half of a split intein, fused behind the first piece of a protein that is made in two pieces. When it meets the Npu C-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "dcterms:description": "First half of a split intein, fused behind the first piece of a protein that is made in two pieces, for example to deliver a gene too large for one AAV vector. When it meets the Npu C-intein, the two pieces are joined into one protein and the intein is cut out. The second piece must begin with a cysteine, which stays in the product.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16516207"
@@ -77449,6 +77911,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/CP007228"
       },
       "sbol:displayId": "OCS_terminator",
+      "sbol:hasFeature": {
+        "@id": "part:OCS_terminator_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -77467,6 +77932,30 @@
         "Tocs",
         "ocs 3' region"
       ]
+    },
+    {
+      "@id": "part:OCS_terminator_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "polyA signal",
+      "sbol:displayId": "OCS_terminator_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:OCS_terminator_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:OCS_terminator_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 167,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:OCS_terminator_sequence"
+      },
+      "sbol:start": 162
     },
     {
       "@id": "part:OCS_terminator_sequence",
@@ -78787,7 +79276,7 @@
       "cat:partType": "editing",
       "cat:slug": "OsCas12f1",
       "cat:sourceAccession": "UniParc:UPI0037EAC684",
-      "dcterms:description": "Very small CRISPR nuclease from an Oscillibacter bacterium, less than half the size of Cas9. It edits genes in human cells. The engineered form enOsCas12f1 is more active and accepts more PAMs.",
+      "dcterms:description": "Very small CRISPR nuclease from an Oscillibacter bacterium, less than half the size of Cas9. It edits genes in human cells, at targets that follow a T-rich PAM. The engineered form enOsCas12f1 is more active and accepts more PAMs.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:37041195"
       },
@@ -78897,7 +79386,7 @@
       "cat:partType": "protein",
       "cat:slug": "OsTIR1",
       "cat:sourceAccession": "UniProt:Q7XVM8",
-      "dcterms:description": "Rice protein that lets you destroy a tagged protein on demand in yeast or animal cells. When auxin is added, it marks proteins carrying an auxin-inducible degron for degradation. The cell needs both this protein and the degron tag.",
+      "dcterms:description": "Rice protein that lets you destroy a protein carrying an auxin-inducible degron tag in yeast or animal cells by adding auxin. This natural form needs a high dose of auxin, and some of the tagged protein can be lost before auxin is added. The F74G mutant, used with 5-Ph-IAA, avoids both problems.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:19915560"
       },
@@ -80285,7 +80774,7 @@
       "cat:partType": "tag",
       "cat:slug": "PCV2_Rep_HUH_tag",
       "cat:sourceAccession": "NCBI:CAF25171.1",
-      "dcterms:description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. Fused to Cas9, it holds the DNA repair template at the cut site.",
+      "dcterms:description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. The buffer must contain magnesium or manganese, and no EDTA. Fused to Cas9, it holds the DNA repair template at the cut site.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:28481515"
@@ -82186,7 +82675,7 @@
       "cat:partType": "protein",
       "cat:slug": "PP7_coat_protein",
       "cat:sourceAccession": "NCBI:QSL83345.1",
-      "dcterms:description": "Phage protein that grips a short RNA hairpin, the PP7 stem loop. Fuse it to another protein, such as a fluorescent one, to bring that protein to any RNA carrying the hairpin. It is used beside the MS2 coat protein to follow two RNAs at once.",
+      "dcterms:description": "Phage protein that grips a short RNA hairpin, the PP7 stem loop. Fuse it to another protein to bring that protein to any RNA carrying the hairpin, also beside the MS2 coat protein to follow two RNAs at once. In this engineered form a stretch of eight residues is replaced by two.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:18066080"
@@ -85431,7 +85920,7 @@
       ],
       "cat:partType": "promoter",
       "cat:slug": "PcS_promoter",
-      "dcterms:description": "The strong version of the promoter that expresses antibiotic resistance genes captured by class 1 integrons. It sits inside the integrase gene but points the other way, towards the captured genes. With a lacZ reporter it was about 25 times stronger than PcW.",
+      "dcterms:description": "The strong version of the promoter that expresses antibiotic resistance genes captured by class 1 integrons. It sits inside the integrase gene but points the other way, towards the captured genes. With a lacZ reporter it was about 25 times stronger than PcW, the weak version.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7695299"
@@ -86446,7 +86935,7 @@
         "@id": "part:lacI"
       },
       "cat:slug": "Plac",
-      "dcterms:description": "The natural E. coli lac promoter with its operator: the repressor LacI holds it off and IPTG turns it on. The binding site for the activator CAP, just upstream in the genome, is not included.",
+      "dcterms:description": "Core of the E. coli lac promoter with its operator: the repressor LacI holds it off and IPTG turns it on. Unlike the full Plac, it lacks the binding site for the activator CAP, which raises expression about 22-fold, so expect it to be weaker.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1088926"
@@ -86461,8 +86950,8 @@
           "@id": "https://identifiers.org/pubmed:4587256"
         }
       ],
-      "dcterms:title": "Plac",
-      "rdfs:label": "Plac",
+      "dcterms:title": "Plac core",
+      "rdfs:label": "Plac core",
       "sbol:displayId": "Plac",
       "sbol:hasFeature": [
         {
@@ -86496,7 +86985,7 @@
       "sbol:type": {
         "@id": "https://identifiers.org/SBO:0000251"
       },
-      "skos:altLabel": "lac promoter"
+      "skos:altLabel": "Plac without the CAP site"
     },
     {
       "@id": "part:PlacI",
@@ -87155,6 +87644,353 @@
       "@id": "part:Plac_sub_lacI",
       "@type": "sbol:SubComponent",
       "sbol:displayId": "Plac_sub_lacI",
+      "sbol:instanceOf": {
+        "@id": "part:lacI"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Plac_with_CAP_site_claim_regulation"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_claim_cap_activation"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:partType": "promoter",
+      "cat:regulatedBy": {
+        "@id": "part:lacI"
+      },
+      "cat:regulatedByName": "CRP",
+      "cat:slug": "Plac_with_CAP_site",
+      "dcterms:description": "The natural E. coli lac promoter as most cloning vectors carry it, pUC19 among them, with its operator and the binding site for the activator CAP. The repressor LacI holds it off and IPTG turns it on. CAP raises expression about 22-fold.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1088926"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4587255"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2254929"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4587256"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8990294"
+        }
+      ],
+      "dcterms:title": "Plac",
+      "rdfs:label": "Plac",
+      "sbol:displayId": "Plac_with_CAP_site",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Plac_with_CAP_site_feature_0"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_feature_1"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_feature_2"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_feature_3"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_feature_4"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_sub_lacI"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:Plac_with_CAP_site_interaction_lacI"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": "lac promoter"
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_claim_cap_activation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"activator\": \"CAP (CRP)\", \"fold_change\": 22, \"host\": \"Escherichia coli\", \"regulation\": \"activated\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-26"
+      },
+      "cat:regulation": "activated",
+      "cat:sourceQuote": "Mutant promoters varied in their ability to be stimulated by CAP in vivo, with levels ranging from 2-fold to the wild-type level of 22-fold.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says what is lost when the CAP site is missing",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8990294"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8990294"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Plac_with_CAP_site_claim_cap_activation_provenance"
+      },
+      "rdfs:label": "In vivo, CAP stimulates the wild-type lac promoter 22-fold."
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_claim_cap_activation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_claim_regulation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"inducer\": \"IPTG\", \"regulation\": \"inducible\", \"repressor\": \"LacI\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:inducer": "IPTG",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:regulation": "inducible",
+      "cat:sourceQuote": "from the P(lac) promoter, controlled by the IPTG-inducible LacI repressor",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "repressor and inducer are the operating parameters",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1385795"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1385795"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Plac_with_CAP_site_claim_regulation_provenance"
+      },
+      "rdfs:label": "LacI represses the lac promoter, and IPTG relieves this repression."
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_claim_regulation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1088926"
+      },
+      "dcterms:title": "lac CAP site",
+      "sbol:displayId": "Plac_with_CAP_site_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Plac_with_CAP_site_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 22,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1088926"
+      },
+      "dcterms:title": "-35",
+      "sbol:displayId": "Plac_with_CAP_site_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Plac_with_CAP_site_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 42,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:start": 37
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1088926"
+      },
+      "dcterms:title": "-10",
+      "sbol:displayId": "Plac_with_CAP_site_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Plac_with_CAP_site_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 66,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:start": 61
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1088926"
+      },
+      "dcterms:title": "+1 TSS",
+      "sbol:displayId": "Plac_with_CAP_site_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:Plac_with_CAP_site_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000315"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 73,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:start": 73
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:4587255"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1088926"
+        }
+      ],
+      "dcterms:title": "lacO",
+      "sbol:displayId": "Plac_with_CAP_site_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:Plac_with_CAP_site_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 93,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Plac_with_CAP_site_sequence"
+      },
+      "sbol:start": 73
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_interaction_lacI",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "Plac_with_CAP_site_interaction_lacI",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:Plac_with_CAP_site_interaction_lacI_p_agent"
+        },
+        {
+          "@id": "part:Plac_with_CAP_site_interaction_lacI_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_interaction_lacI_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:Plac_with_CAP_site_sub_lacI"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_interaction_lacI_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:Plac_with_CAP_site_feature_0"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Plac_with_CAP_site_sequence",
+      "sbol:elements": "TAATGTGAGTTAGCTCACTCATTAGGCACCCCAGGCTTTACACTTTATGCTTCCGGCTCGTATGTTGTGTGGAATTGTGAGCGGATAACAATT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Plac_with_CAP_site_sub_lacI",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "Plac_with_CAP_site_sub_lacI",
       "sbol:instanceOf": {
         "@id": "part:lacI"
       }
@@ -89247,7 +90083,7 @@
       },
       "cat:slug": "PrhaBAD",
       "cat:sourceAccession": "GenBank:X60472",
-      "dcterms:description": "Rhamnose-inducible promoter from E. coli. The activator RhaS turns it on when L-rhamnose is present. Induction is slow: expect 40 to 50 minutes to reach full rate.",
+      "dcterms:description": "Rhamnose-inducible promoter from E. coli. The activator RhaS turns it on when L-rhamnose is present, so the cell must make RhaS; E. coli has its own rhaS gene. Induction is slow: expect 40 to 50 minutes to reach full rate.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:8396120"
@@ -90575,7 +91411,7 @@
       },
       "cat:slug": "PtetA",
       "cat:sourceAccession": "GenBank:J01830",
-      "dcterms:description": "The tetracycline-inducible promoter of transposon Tn10. The repressor TetR sits between its -35 and -10 boxes and blocks it until tetracycline or anhydrotetracycline is added; anhydrotetracycline is the more potent of the two.",
+      "dcterms:description": "The tetracycline-inducible promoter of transposon Tn10. The repressor TetR, which the cell must also make, sits between its -35 and -10 boxes and blocks it until tetracycline or anhydrotetracycline is added. Anhydrotetracycline suits this better: it is a weaker antibiotic and a much stronger inducer.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6311683"
@@ -90591,6 +91427,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:2995683"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1929330"
         }
       ],
       "dcterms:title": "PtetA",
@@ -92797,7 +93636,7 @@
       "cat:partType": "promoter",
       "cat:slug": "Pxyl_tet",
       "cat:sourceAccession": "GenBank:JN635500.1",
-      "dcterms:description": "Promoter of the vector pRAB11 for controlling genes in Staphylococcus aureus: off with the repressor TetR, on when you add anhydrotetracycline. It carries two operators for TetR.",
+      "dcterms:description": "Promoter of the vector pRAB11 for controlling genes in Staphylococcus aureus: off with the repressor TetR, on when you add anhydrotetracycline. The name comes from the Bacillus subtilis xyl promoter it was made from; xylose is not the inducer. It carries two operators for TetR.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21921101"
@@ -92916,7 +93755,7 @@
         "@id": "part:tetR"
       },
       "cat:slug": "Pxyl_tet_core",
-      "dcterms:description": "Short version of the Pxyl/tet promoter of pRAB11, with one TetR operator instead of two. TetR keeps it off, and anhydrotetracycline releases it. The full Pxyl/tet promoter has a second operator just downstream.",
+      "dcterms:description": "Short version of the Pxyl/tet promoter of pRAB11, with one TetR operator instead of two. TetR keeps it off, and anhydrotetracycline releases it; xylose is not the inducer. The full Pxyl/tet promoter has a second operator just downstream.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21921101"
@@ -94896,7 +95735,7 @@
       "cat:partType": "promoter",
       "cat:slug": "RNR2_promoter",
       "cat:sourceAccession": "GenBank:MG897154",
-      "dcterms:description": "Yeast promoter of medium strength, from the gene for a ribonucleotide reductase subunit. It drives Cas9 in the yeast CRISPR plasmid pCAS, because Cas9 made from strong promoters reduced the fitness of the cells.",
+      "dcterms:description": "Yeast promoter of medium strength, from the gene for a ribonucleotide reductase subunit. It is not constant: DNA damage or blocked DNA replication induces the gene about 20-fold. It drives Cas9 in the yeast CRISPR plasmid pCAS, because Cas9 made from strong promoters reduced the fitness of the cells.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:25139909"
       },
@@ -97842,7 +98681,7 @@
       "cat:partType": "switch",
       "cat:slug": "ReaChR",
       "cat:sourceAccession": "GenBank:KF448069.1",
-      "dcterms:description": "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well.",
+      "dcterms:description": "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well. Like ChR2, it needs the cofactor all-trans retinal.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:23995068"
@@ -98011,8 +98850,8 @@
           "@id": "https://identifiers.org/pubmed:3462754"
         }
       ],
-      "dcterms:title": "RepC",
-      "rdfs:label": "RepC",
+      "dcterms:title": "RepC (pT181)",
+      "rdfs:label": "RepC (pT181)",
       "rdfs:seeAlso": {
         "@id": "http://purl.uniprot.org/uniprot/Q5DUA0"
       },
@@ -98376,7 +99215,7 @@
       "cat:partType": "editing",
       "cat:slug": "RfxCas13d",
       "cat:sourceAccession": "NCBI:SFX39573.1",
-      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, also known as CasRx. It is used to knock down transcripts in human cells and is small enough to deliver in an AAV vector.",
+      "dcterms:description": "CRISPR enzyme that cuts RNA instead of DNA, also known as CasRx. It is used to knock down transcripts in human cells and is small enough to deliver in an AAV vector. At high expression it also degrades other RNAs of the cell, so keep its level low.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:29551272"
       },
@@ -98505,7 +99344,7 @@
       "cat:partType": "rna",
       "cat:slug": "RiboJ",
       "cat:sourceAccession": "GenBank:KM234313",
-      "dcterms:description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA, so the mRNA begins the same way whichever promoter drives it. A hairpin keeps the ribosome binding site exposed.",
+      "dcterms:description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA, so the mRNA begins the same way whichever promoter drives it; a hairpin keeps the ribosome binding site exposed. In E. coli that hairpin also holds a strong promoter pointing backwards, which can reduce transcription.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:23034349"
       },
@@ -100378,7 +101217,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "S6_tag",
-      "dcterms:description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
+      "dcterms:description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein, and has been used in cell lysates and on the surface of live cells. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17465518"
@@ -102954,7 +103793,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMO",
       "cat:sourceAccession": "UniProt:Q12306",
-      "dcterms:description": "Yeast protein Smt3, fused in front of a protein of interest to improve its expression and solubility in E. coli. The protease Ulp1 then removes it without leaving any extra amino acid, provided your protein does not start with proline.",
+      "dcterms:description": "Yeast protein Smt3, fused in front of a protein of interest to improve its expression and solubility in E. coli. The protease Ulp1 then removes it without leaving any extra amino acid, provided your protein does not start with proline. In eukaryotic cells the cell's own enzymes can cut the tag off too early; SUMOstar is made to resist them.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10882122"
@@ -111468,7 +112307,7 @@
       },
       "cat:slug": "SrpR",
       "cat:sourceAccession": "UniProt:Q9R9T9",
-      "dcterms:description": "Repressor of the TetR family from Pseudomonas putida, used in genetic circuits. It shuts off promoters that carry its binding site, such as PsrpR, and barely affects the promoters of the other repressors of its set.",
+      "dcterms:description": "Repressor of the TetR family, used in genetic circuits with synthetic promoters that carry its binding site, such as PsrpR. It comes from Pseudomonas putida, where it was reported to do the opposite job: it binds the repressor SrpS and relieves repression.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:11094055"
@@ -111692,7 +112531,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Ssp_DnaB_mini-intein",
       "cat:sourceAccession": "UniProt:Q55418",
-      "dcterms:description": "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. With a chitin-binding domain in front, it lets a target protein be purified without a protease.",
+      "dcterms:description": "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. It cuts best between pH 6.0 and 7.5. With a chitin-binding domain in front, it lets a target protein be purified without a protease.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10231563"
@@ -111844,7 +112683,7 @@
       "cat:partType": "editing",
       "cat:slug": "St1Cas9",
       "cat:sourceAccession": "UniProt:Q03LF7",
-      "dcterms:description": "RNA-guided DNA-cutting enzyme from Streptococcus thermophilus, smaller than St3Cas9 from the same strain. It needs the PAM NNAGAAW (W is A or T) next to its target. The two proteins come from different CRISPR loci and read different PAMs, so check which one your guide was designed for.",
+      "dcterms:description": "RNA-guided DNA-cutting enzyme from Streptococcus thermophilus, smaller than St3Cas9 from the same strain, which reads a different PAM. It needs the PAM NNAGAAW (W is A or T) next to its target. It also needs its own guide RNA scaffold, not the SpCas9 one.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17030793"
@@ -114415,7 +115254,7 @@
       },
       "cat:slug": "T7lac",
       "cat:sourceAccession": "GenBank:U04894",
-      "dcterms:description": "The promoter of many pET vectors: a T7 promoter with a lac operator behind it. LacI sits on the operator and keeps expression low until you add IPTG. It needs a strain that makes T7 RNA polymerase.",
+      "dcterms:description": "The promoter of many pET vectors: a T7 promoter with a lac operator behind it. LacI sits on the operator and keeps expression low until you add IPTG; pET vectors with this promoter carry the lacI gene to make enough of it. It needs a strain that makes T7 RNA polymerase.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10956032"
@@ -115973,6 +116812,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attB",
       "cat:sourceAccession": "GenBank:Y15043",
+      "cat:worksWith": {
+        "@id": "part:TP901-1_attP"
+      },
       "dcterms:description": "One of the two sites that the TP901-1 integrase joins; the other is TP901-1 attP. It comes from the chromosome of Lactococcus lactis, where the phage inserts itself. This is the shortest version that keeps full activity.",
       "dcterms:references": [
         {
@@ -116059,6 +116901,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attP",
       "cat:sourceAccession": "GenBank:L19215",
+      "cat:worksWith": {
+        "@id": "part:TP901-1_attB"
+      },
       "dcterms:description": "Phage attachment site that the TP901-1 integrase recombines with TP901-1 attB, without help from host proteins. It is used beside the Bxb1 system in bacterial logic gates and memory circuits, because neither enzyme acts on the other's sites. It also works in human cells.",
       "dcterms:references": [
         {
@@ -116257,6 +117102,9 @@
         },
         {
           "@id": "part:TRE-Tight_promoter_feature_6"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_7"
         }
       ],
       "sbol:hasNamespace": {
@@ -116446,6 +117294,30 @@
         "@id": "part:TRE-Tight_promoter_sequence"
       },
       "sbol:start": 223
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "minimal CMV promoter",
+      "sbol:displayId": "TRE-Tight_promoter_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 309,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 253
     },
     {
       "@id": "part:TRE-Tight_promoter_sequence",
@@ -117450,6 +118322,9 @@
         },
         {
           "@id": "part:TRE_promoter_feature_6"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_7"
         }
       ],
       "sbol:hasNamespace": {
@@ -117640,6 +118515,30 @@
       "sbol:start": 253
     },
     {
+      "@id": "part:TRE_promoter_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "minimal CMV promoter",
+      "sbol:displayId": "TRE_promoter_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 360,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 304
+    },
+    {
       "@id": "part:TRE_promoter_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "TRE_promoter_sequence",
@@ -117769,7 +118668,7 @@
       "cat:partType": "viral_element",
       "cat:slug": "TRV_RNA2_3_region",
       "cat:sourceAccession": "GenBank:AF406991",
-      "dcterms:description": "End of tobacco rattle virus RNA2, as in the plant gene silencing vector pTRV2. The piece of the plant gene to silence is cloned just in front of it.",
+      "dcterms:description": "End of tobacco rattle virus RNA2, as in the plant gene silencing vector pTRV2. The piece of the plant gene to silence is cloned just in front of it. The virus also needs its RNA1, which comes from a second plasmid such as pTRV1.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:12028572"
@@ -123712,7 +124611,7 @@
       "cat:partType": "tag",
       "cat:slug": "TurboID",
       "cat:sourceAccession": "GenBank:MW467978.1",
-      "dcterms:description": "Engineered biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to nearby proteins within about 10 minutes of adding biotin, much faster than BioID.",
+      "dcterms:description": "Engineered biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to nearby proteins within about 10 minutes of adding biotin, much faster than BioID. It also labels to some extent before biotin is added; miniTurbo and ultraID do so less.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:30125270"
       },
@@ -126148,7 +127047,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "UnaG",
       "cat:sourceAccession": "UniProt:A0A060N2E9",
-      "dcterms:description": "Green fluorescent protein from the muscle of the Japanese eel. It lights up only when bound to bilirubin, which mammalian cells supply, and does not need oxygen. It is excited at 498 nm and emits at 527 nm.",
+      "dcterms:description": "Green fluorescent protein from the muscle of the Japanese eel, excited at 498 nm and emitting at 527 nm. It does not need oxygen, but lights up only when bound to bilirubin. Mammalian cells supply bilirubin; for bacteria, add it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:23768684"
       },
@@ -128580,7 +129479,7 @@
       },
       "cat:slug": "XylS_distal_site",
       "cat:sourceAccession": "GenBank:X01103",
-      "dcterms:description": "The outer of the two binding sites for the activator XylS in the Pm promoter, further from the start of transcription. XylS fills the other site, the proximal one, first.",
+      "dcterms:description": "The outer of the two binding sites for XylS in the Pm promoter, further from the start of transcription. XylS switches Pm on once a benzoate compound has activated it. XylS fills the other site, the proximal one, first.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:20363935"
@@ -128732,7 +129631,7 @@
       },
       "cat:slug": "XylS_proximal_site",
       "cat:sourceAccession": "GenBank:X01103",
-      "dcterms:description": "The inner of the two binding sites for the activator XylS in the Pm promoter. XylS binds here first. The site overlaps the -35 region, where RNA polymerase binds, and this overlap is critical for transcription.",
+      "dcterms:description": "The inner of the two binding sites for the activator XylS in the Pm promoter. XylS, which a benzoate compound must activate, binds here first. The site overlaps the -35 region, where RNA polymerase binds, and this overlap is critical for transcription.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:20363935"
@@ -134447,7 +135346,7 @@
       "cat:partType": "protein",
       "cat:slug": "birA",
       "cat:sourceAccession": "UniProt:P06709",
-      "dcterms:description": "E. coli enzyme that attaches biotin to one specific lysine of its target, used to biotinylate proteins carrying an AviTag. The proximity-labelling enzymes BioID, TurboID and miniTurbo were engineered from it.",
+      "dcterms:description": "E. coli enzyme that uses biotin and ATP to attach biotin to one specific lysine of its target, for example in an AviTag. The proximity-labelling enzymes BioID, TurboID and miniTurbo were engineered from it. This natural form does not label neighbouring proteins.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7024555"
@@ -136272,6 +137171,9 @@
       "dcterms:title": "bpNLS (SV40)",
       "rdfs:label": "bpNLS (SV40)",
       "sbol:displayId": "bpNLS",
+      "sbol:hasFeature": {
+        "@id": "part:bpNLS_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -136315,9 +137217,14 @@
       "dcterms:title": "bpNLS (SV40, 17 aa)",
       "rdfs:label": "bpNLS (SV40, 17 aa)",
       "sbol:displayId": "bpNLS_17aa",
-      "sbol:hasFeature": {
-        "@id": "part:bpNLS_17aa_feature_0"
-      },
+      "sbol:hasFeature": [
+        {
+          "@id": "part:bpNLS_17aa_feature_0"
+        },
+        {
+          "@id": "part:bpNLS_17aa_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -136355,6 +137262,30 @@
         "@id": "part:bpNLS_17aa_sequence"
       },
       "sbol:start": 10
+    },
+    {
+      "@id": "part:bpNLS_17aa_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "SV40 NLS",
+      "sbol:displayId": "bpNLS_17aa_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:bpNLS_17aa_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:bpNLS_17aa_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:bpNLS_17aa_sequence"
+      },
+      "sbol:start": 11
     },
     {
       "@id": "part:bpNLS_17aa_sequence",
@@ -136401,6 +137332,30 @@
       "cat:agent": "ai-assistant",
       "cat:fromDoc": "primary",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:bpNLS_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "SV40 NLS",
+      "sbol:displayId": "bpNLS_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:bpNLS_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:bpNLS_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 18,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:bpNLS_sequence"
+      },
+      "sbol:start": 12
     },
     {
       "@id": "part:bpNLS_sequence",
@@ -137056,7 +138011,7 @@
       "cat:partType": "regulator",
       "cat:slug": "cI",
       "cat:sourceAccession": "UniProt:P03034",
-      "dcterms:description": "The wild-type repressor of phage lambda, which keeps the lambda pL and pR promoters off. It is not temperature-sensitive: for expression turned on by heat, you want the cI857 form.",
+      "dcterms:description": "The wild-type repressor of phage lambda, which keeps the lambda pL and pR promoters off. DNA damage inactivates it, heat does not: for expression turned on by heat, you want the cI857 form.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6221115"
       },
@@ -138639,7 +139594,7 @@
       "cat:partType": "resistance",
       "cat:slug": "catP",
       "cat:sourceAccession": "UniProt:P26826",
-      "dcterms:description": "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR.",
+      "dcterms:description": "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. In Clostridium it is often selected with the related drug thiamphenicol. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2541053"
@@ -139057,7 +140012,7 @@
       "cat:partType": "marker",
       "cat:slug": "ccdB",
       "cat:sourceAccession": "UniProt:P62554",
-      "dcterms:description": "Toxin gene that kills ordinary E. coli, so that only plasmids whose insert has replaced or broken it give colonies. To grow the empty vector, use a resistant strain such as a gyrA462 one, or a strain that makes the antitoxin CcdA.",
+      "dcterms:description": "Toxin gene that kills ordinary E. coli, so that only plasmids whose insert has replaced or broken it give colonies. Do not select in strains with an F' episome, such as XL1-Blue: they can make the antitoxin CcdA, which weakens the selection. To grow the empty vector, use a resistant strain such as a gyrA462 one, or a strain that makes CcdA.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6327993"
@@ -139774,7 +140729,7 @@
       "cat:partType": "marker",
       "cat:slug": "codA",
       "cat:sourceAccession": "UniProt:P25524",
-      "dcterms:description": "Counter-selection marker for bacteria and mammalian cells: it turns the prodrug 5-fluorocytosine into toxic 5-fluorouracil, so cells that keep the gene die. It is the cytosine deaminase of E. coli.",
+      "dcterms:description": "Counter-selection marker for bacteria and mammalian cells: it turns the prodrug 5-fluorocytosine into toxic 5-fluorouracil, so cells that keep the gene die. It is E. coli's own cytosine deaminase gene, so E. coli already has a copy. In Rhodococcus equi it was used together with the E. coli upp gene, whose enzyme takes part in the killing.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1640834"
@@ -142171,7 +143126,7 @@
       "cat:partType": "promoter",
       "cat:slug": "dU6-1_promoter",
       "cat:sourceAccession": "NCBI:NT_033777.3",
-      "dcterms:description": "Promoter for expressing CRISPR guide RNAs in fruit flies, from one of the three neighboring Drosophila U6 genes and read by RNA polymerase III. In a side-by-side test it worked better than the U6:2 promoter and less well than the U6:3 promoter. The form used in vectors also carries a fly tRNA gene at its upstream end.",
+      "dcterms:description": "Promoter for expressing CRISPR guide RNAs in fruit flies, from one of the three neighboring Drosophila U6 genes and read by RNA polymerase III. In a side-by-side test it worked better than the U6:2 promoter and less well than the U6:3 promoter. Its upstream end also carries a fly tRNA gene.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:25002478"
@@ -142298,7 +143253,7 @@
       "cat:partType": "promoter",
       "cat:slug": "dU6-2_promoter",
       "cat:sourceAccession": "NCBI:NT_033777.3",
-      "dcterms:description": "Promoter for expressing CRISPR guide RNAs in fruit flies. It comes from one of the three neighboring Drosophila U6 genes and is read by RNA polymerase III. In a side-by-side test of Drosophila U6 promoters, the one from U6:3 worked best.",
+      "dcterms:description": "Promoter for expressing CRISPR guide RNAs in fruit flies. It comes from one of the three neighboring Drosophila U6 genes and is read by RNA polymerase III. In a side-by-side test it was the weakest of the three; the one from U6:3 worked best.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:25002478"
@@ -143165,7 +144120,7 @@
       "cat:partType": "degron",
       "cat:slug": "ecDHFR_DD",
       "cat:sourceAccession": "NCBI:MK913854",
-      "dcterms:description": "Tag that lets you control a protein's level with trimethoprim. The cell degrades the fusion protein unless trimethoprim is present to stabilise it. It is E. coli dihydrofolate reductase made unstable by three mutations.",
+      "dcterms:description": "Tag for the N-terminus that lets you control a protein's level with trimethoprim. The cell degrades the fusion protein unless trimethoprim is present to stabilise it. It is E. coli dihydrofolate reductase made unstable by three mutations; other mutants were selected for use at the C-terminus.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:20851347"
@@ -144127,7 +145082,7 @@
       "cat:partType": "promoter",
       "cat:slug": "ermE_star_promoter",
       "cat:sourceAccession": "GenBank:PQ361717",
-      "dcterms:description": "Strong promoter, always on, for expressing genes in Streptomyces. It is a mutant form of an erythromycin resistance gene promoter from Saccharopolyspora erythraea. It was weak in Actinoplanes friuliensis, another actinomycete.",
+      "dcterms:description": "Strong promoter, always on, for expressing genes in Streptomyces. It is a mutant form of an erythromycin resistance gene promoter from Saccharopolyspora erythraea, in which losing three bases raises the activity. It was weak in Actinoplanes friuliensis, another actinomycete.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2998943"
@@ -145007,7 +145962,7 @@
       "cat:partType": "origin",
       "cat:slug": "f1_ori",
       "cat:sourceAccession": "GenBank:X52325",
-      "dcterms:description": "Lets a plasmid be packaged as single-stranded DNA when its E. coli host is infected with a helper phage. It comes from the filamentous phage f1; this is the pBluescript form. For everyday growth the plasmid relies on another origin.",
+      "dcterms:description": "Lets a plasmid be packaged as single-stranded DNA when its E. coli host is infected with a helper phage. Use a strain with an F plasmid or F' episome: the helper phage enters through the F pilus. For everyday growth the plasmid relies on another origin.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6636540"
@@ -145067,7 +146022,7 @@
       "cat:host": "e_coli",
       "cat:partType": "origin",
       "cat:slug": "f1_ori_pW1336",
-      "dcterms:description": "Form of the phage f1 origin that is common in current vectors. It lets a plasmid be packaged as single-stranded DNA in E. coli infected with a helper phage. It differs from the pBluescript form at six bases.",
+      "dcterms:description": "Form of the phage f1 origin that is common in current vectors, six bases different from the pBluescript form. It lets a plasmid be packaged as single-stranded DNA in E. coli infected with a helper phage. Use a strain with an F plasmid or F' episome: the helper phage enters through the F pilus.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:26057830"
       },
@@ -145272,7 +146227,7 @@
       "cat:partType": "origin",
       "cat:slug": "f1_ori_pcDNA3",
       "cat:sourceAccession": "GenBank:X52325",
-      "dcterms:description": "Shorter f1 origin, found in pcDNA3-type mammalian vectors and lentiviral vectors derived from them. An f1 origin lets a plasmid be packaged as single-stranded DNA in E. coli infected with a helper phage; this form lacks the last 27 bases.",
+      "dcterms:description": "Shorter f1 origin, without the last 27 bases, found in pcDNA3-type mammalian vectors and lentiviral vectors derived from them. An f1 origin lets a plasmid be packaged as single-stranded DNA in E. coli infected with a helper phage. Use a strain with an F plasmid or F' episome: the helper phage enters through the F pilus.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6636540"
       },
@@ -146751,7 +147706,7 @@
       "cat:partType": "promoter",
       "cat:slug": "gpdII_promoter_Agaricus_bisporus",
       "cat:sourceAccession": "GenBank:DQ075248",
-      "dcterms:description": "Promoter of a glyceraldehyde-3-phosphate dehydrogenase gene of the cultivated mushroom Agaricus bisporus. It drives resistance and reporter genes in this and other basidiomycete fungi. GFP was expressed only when the gene had an intron.",
+      "dcterms:description": "Promoter of a glyceraldehyde-3-phosphate dehydrogenase gene of the cultivated mushroom Agaricus bisporus. It drives resistance and reporter genes in this and other basidiomycete fungi. GFP was expressed only when an intron was present, so include one in your construct.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:15707840"
@@ -147454,7 +148409,7 @@
       "cat:partType": "switch",
       "cat:slug": "hM3D_Gq",
       "cat:sourceAccession": "UniProt:P20309",
-      "dcterms:description": "Designer receptor (DREADD) that switches neurons on when the drug clozapine-N-oxide (CNO) is given. It is the human M3 muscarinic receptor with two amino acids changed. Its counterpart hM4D(Gi) silences neurons.",
+      "dcterms:description": "Designer receptor (DREADD) that switches neurons on when clozapine-N-oxide (CNO) is given: the human M3 muscarinic receptor with two amino acids changed. In animals CNO turns into clozapine, which enters the brain and acts on the receptor. Its counterpart hM4D(Gi) silences neurons.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:17360345"
@@ -147711,7 +148666,7 @@
       "cat:partType": "switch",
       "cat:slug": "hM4D_Gi",
       "cat:sourceAccession": "UniProt:P08173",
-      "dcterms:description": "Designer receptor (DREADD) that silences neurons when the drug clozapine-N-oxide (CNO) is given. It is the human M4 muscarinic receptor with two amino acids changed. Its counterpart hM3D(Gq) switches neurons on.",
+      "dcterms:description": "Designer receptor (DREADD) that silences neurons when clozapine-N-oxide (CNO) is given: the human M4 muscarinic receptor with two amino acids changed. In animals CNO turns into clozapine, which enters the brain and acts on the receptor. Its counterpart hM3D(Gq) switches neurons on.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:17360345"
       },
@@ -148330,7 +149285,7 @@
       "cat:partType": "promoter",
       "cat:slug": "hU6",
       "cat:sourceAccession": "GenBank:M14486",
-      "dcterms:description": "Human promoter for making short RNAs such as shRNAs and CRISPR guide RNAs in mammalian cells. It is read by RNA polymerase III. It ends just before the first transcribed base, so your guide or shRNA can follow directly.",
+      "dcterms:description": "Human promoter for making short RNAs such as shRNAs and CRISPR guide RNAs in mammalian cells. It is read by RNA polymerase III and ends just before the first transcribed base. That base should be a G: if your guide or shRNA starts with another base, add a G in front.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3464970"
@@ -148463,7 +149418,7 @@
       "cat:host": "mammalian",
       "cat:partType": "promoter",
       "cat:slug": "hU6_pX330",
-      "dcterms:description": "Human U6 promoter as found in pX330 and the CRISPR vectors derived from it, where it makes the guide RNA. It differs from the natural human U6 promoter by a single base.",
+      "dcterms:description": "Human U6 promoter as found in pX330 and the CRISPR vectors derived from it, where it makes the guide RNA. The guide should start with a G; if yours does not, add one in front. It differs from the natural human U6 promoter by a single base.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3360322"
       },
@@ -149036,7 +149991,7 @@
       "cat:partType": "enhancer_insulator",
       "cat:slug": "hr5_enhancer",
       "cat:sourceAccession": "GenBank:L22858",
-      "dcterms:description": "Enhancer of the baculovirus AcMNPV. Many plasmids for insect cells and transgenic insects place it in front of the viral ie1 promoter. It works in either orientation and at a distance from the promoter.",
+      "dcterms:description": "Enhancer of the baculovirus AcMNPV, which works in either orientation and at a distance. Many plasmids for insect cells and transgenic insects place it in front of the viral ie1 promoter. In the virus it raised early viral promoters but not a promoter from the insect host, and the viral protein IE1 binds it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16789258"
@@ -149714,7 +150669,7 @@
       "cat:partType": "promoter",
       "cat:slug": "hsp60_promoter_BCG",
       "cat:sourceAccession": "GenBank:M17705",
-      "dcterms:description": "Promoter of the mycobacterial heat-shock gene hsp60, used to express proteins in mycobacteria. The pMV261 and pMV361 vectors carry it together with its ribosome binding site and the first codons of hsp60, which add a few residues to a protein fused to them.",
+      "dcterms:description": "Strong promoter used to express proteins in mycobacteria. It comes from a heat-shock gene, hsp60, but is active without a heat shock. The pMV261 and pMV361 vectors carry it together with its ribosome binding site and the first codons of hsp60, which add a few residues to a protein fused to them.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1904554"
@@ -150276,6 +151231,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/protein/EU530628"
       },
       "sbol:displayId": "human_beta-globin_polyA_signal",
+      "sbol:hasFeature": {
+        "@id": "part:human_beta-globin_polyA_signal_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -150294,6 +151252,30 @@
         "human beta-globin poly(A) signal",
         "HBB 3' UTR and polyA"
       ]
+    },
+    {
+      "@id": "part:human_beta-globin_polyA_signal_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "polyA signal",
+      "sbol:displayId": "human_beta-globin_polyA_signal_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:human_beta-globin_polyA_signal_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:human_beta-globin_polyA_signal_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 113,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:human_beta-globin_polyA_signal_sequence"
+      },
+      "sbol:start": 108
     },
     {
       "@id": "part:human_beta-globin_polyA_signal_sequence",
@@ -154754,6 +155736,9 @@
           "@id": "part:Plac"
         },
         {
+          "@id": "part:Plac_with_CAP_site"
+        },
+        {
           "@id": "part:Pspac"
         },
         {
@@ -156518,6 +157503,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attB",
+      "cat:worksWith": {
+        "@id": "part:lambda_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage lambda inserts itself, between the gal and bio genes. Plasmids carrying lambda attP can be integrated there by lambda integrase, with help from the host protein IHF.",
       "dcterms:references": [
         {
@@ -156578,6 +157566,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attP",
+      "cat:worksWith": {
+        "@id": "part:lambda_attB"
+      },
       "dcterms:description": "Attachment site of phage lambda. On a plasmid, it lets lambda integrase and the host protein IHF insert that plasmid into the E. coli chromosome at attB. This is the shortest version shown to work fully.",
       "dcterms:references": [
         {
@@ -159575,7 +160566,7 @@
       "cat:partType": "promoter",
       "cat:slug": "mCMV_promoter",
       "cat:sourceAccession": "NCBI:L06816",
-      "dcterms:description": "Promoter for expression in mammalian cells, from the mouse cytomegalovirus. It is a different sequence from the usual CMV promoter, which comes from the human virus. It includes only part of the viral enhancer.",
+      "dcterms:description": "Promoter for expression in mammalian cells, from the mouse cytomegalovirus. It is a different sequence from the usual CMV promoter, which comes from the human virus. Some papers write mCMV for something else, the much shorter minimal CMV promoter.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3001696"
       },
@@ -161268,7 +162259,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mEos2",
       "cat:sourceAccession": "NCBI:ACN37844.1",
-      "dcterms:description": "Fluorescent protein that turns from green to red under violet light, used in super-resolution microscopy. Before the switch it emits at 519 nm, and after it at 584 nm.",
+      "dcterms:description": "Fluorescent protein that turns from green (519 nm) to red (584 nm) under violet light, used in super-resolution microscopy. Despite the m in its name, it forms oligomers at high concentration and aggregates when fused to membrane proteins. Its successors mEos3.1 and mEos3.2 are truly monomeric.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:19169260"
       },
@@ -161856,7 +162847,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mKeima",
       "cat:sourceAccession": "UniProt:Q1JV70",
-      "dcterms:description": "Monomeric red fluorescent protein excited by blue light: it absorbs at 440 nm and emits at 620 nm. It can share one laser with a cyan fluorescent protein. Its signal differs in acid, so it is used to follow delivery to lysosomes.",
+      "dcterms:description": "Monomeric red fluorescent protein that emits at 620 nm. At neutral pH it is excited best at 440 nm, and can share one laser with a cyan fluorescent protein. In acid it is excited best near 586 nm, so comparing the two excitations shows delivery to lysosomes.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16648840"
@@ -163019,6 +164010,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/protein/CQ803118"
       },
       "sbol:displayId": "mPGK_polyA_signal",
+      "sbol:hasFeature": {
+        "@id": "part:mPGK_polyA_signal_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -163037,6 +164031,30 @@
         "mouse Pgk1 polyA",
         "Pgk1 polyadenylation signal"
       ]
+    },
+    {
+      "@id": "part:mPGK_polyA_signal_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "polyA signal",
+      "sbol:displayId": "mPGK_polyA_signal_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mPGK_polyA_signal_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:mPGK_polyA_signal_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 31,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mPGK_polyA_signal_sequence"
+      },
+      "sbol:start": 26
     },
     {
       "@id": "part:mPGK_polyA_signal_sequence",
@@ -163988,7 +165006,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mStayGold_E138D",
       "cat:sourceAccession": "NCBI:BFF46927.1",
-      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins, made by the single change E138D. It keeps the brightness and photostability of StayGold. It is not the same protein as mStayGold(J).",
+      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins, made by the change E138D. It keeps the brightness and photostability of StayGold. It is not the same protein as mStayGold(J).",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:38081970"
       },
@@ -164127,7 +165145,7 @@
       "cat:partType": "fluorescent",
       "cat:slug": "mStayGold_J",
       "cat:sourceAccession": "NCBI:BDX36320.1",
-      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins. A second, different protein is also called mStayGold: it carries the change E138D. In E. coli, mStayGold(J) fusions glowed weakly or not at all in one study.",
+      "dcterms:description": "Monomeric form of StayGold for fusions to other proteins. A second, different protein is also called mStayGold: it carries the change E138D. In bacteria, mStayGold(J) fusions glowed weakly or not at all in one study.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:38036853"
@@ -164186,7 +165204,7 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
-      "cat:claimValue": "{\"host\": \"E. coli\"}",
+      "cat:claimValue": "{\"host\": \"bacteria\"}",
       "cat:confidence": "high",
       "cat:crossChecked": false,
       "cat:sourceQuote": "expression in bacteria of mStayGold(J) constructs yielded either no detectable fluorescence or weak fluorescence depending on the N-terminal peptide",
@@ -173691,7 +174709,7 @@
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:19445976"
       },
-      "dcterms:title": "repH",
+      "dcterms:title": "repH (pCB102)",
       "sbol:displayId": "pCB102_ori_feature_0",
       "sbol:hasLocation": {
         "@id": "part:pCB102_ori_feature_0_range"
@@ -174591,7 +175609,7 @@
       "cat:partType": "replication",
       "cat:slug": "pE194_RepF",
       "cat:sourceAccession": "UniProt:P03858",
-      "dcterms:description": "Protein that starts replication of pE194, a Staphylococcus aureus plasmid used in vectors for Gram-positive bacteria. Replication is naturally sensitive to heat, which helps when a delivery vector has to be lost afterwards. The mutant pE194ts carries a changed version.",
+      "dcterms:description": "Protein that starts replication of pE194, a Staphylococcus aureus plasmid used in vectors for Gram-positive bacteria. Replication is naturally sensitive to heat, but at 37 \u00b0C the plasmid is still kept in Bacillus subtilis, at about 10 copies per cell. The mutant pE194ts carries a changed version.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2443486"
@@ -176310,6 +177328,9 @@
       "cat:partType": "replication",
       "cat:slug": "pJV1_Rep",
       "cat:sourceAccession": "NCBI:AAA91008.1",
+      "cat:worksWith": {
+        "@id": "part:pJV1_ori"
+      },
       "dcterms:description": "Replication protein of the Streptomyces plasmid pJV1. It starts rolling-circle replication at the pJV1 origin, just in front of its gene. Shuttle vectors for Streptomyces and related bacteria carry both.",
       "dcterms:references": [
         {
@@ -176418,6 +177439,9 @@
       "cat:partType": "origin",
       "cat:slug": "pJV1_ori",
       "cat:sourceAccession": "GenBank:U23762",
+      "cat:worksWith": {
+        "@id": "part:pJV1_Rep"
+      },
       "dcterms:description": "Origin of replication for Streptomyces and related bacteria, used in shuttle vectors such as pFD666. It needs the pJV1 Rep protein, whose gene follows it on the vectors.",
       "dcterms:references": [
         {
@@ -176832,7 +177856,7 @@
       "cat:partType": "promoter",
       "cat:slug": "pR",
       "cat:sourceAccession": "GenBank:J02459",
-      "dcterms:description": "Early rightward promoter of phage lambda, which can be used as a heat switch. The heat-sensitive repressor cI857 holds it off at low temperature and releases it above 37 \u00b0C. Only one repressor site, OR1, is complete here.",
+      "dcterms:description": "Core of the early rightward promoter of phage lambda. With its full operator it works as a heat switch: above 37 \u00b0C the repressor cI857 releases it, and at low temperature holds it off. Only one repressor site, OR1, is complete here; the repressor normally binds OR1 and OR2 together.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6221115"
       },
@@ -178756,7 +179780,7 @@
       "cat:partType": "replication",
       "cat:slug": "pSG5_Rep",
       "cat:sourceAccession": "NCBI:WZW71080",
-      "dcterms:description": "Replication protein of the Streptomyces plasmid pSG5. Replication from it is temperature-sensitive, so it is used in vectors that must be lost again after a gene deletion or genome editing.",
+      "dcterms:description": "Replication protein of the Streptomyces plasmid pSG5. The plasmid stops replicating at 37 to 39 \u00b0C, so it is used in vectors that must be lost again after a gene deletion or genome editing.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:7597106"
       },
@@ -181048,7 +182072,7 @@
       "cat:partType": "origin",
       "cat:slug": "pWV01_ori",
       "cat:sourceAccession": "GenBank:X56954",
-      "dcterms:description": "Broad-host-range origin of replication from a Lactococcus plasmid, used in the pGK12 and pG+host vectors. It is nearly identical to the pSH71 origin of the pNZ vectors, which comes from another natural plasmid. It needs the initiator protein RepA, whose gene is not included.",
+      "dcterms:description": "Broad-host-range origin of replication from a Lactococcus plasmid, used in the pGK12 and pG+host vectors. It needs the initiator protein RepA, whose gene is not included. It is not temperature-sensitive by itself: that comes from a mutant RepA.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1840693"
@@ -182210,6 +183234,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attB",
+      "cat:worksWith": {
+        "@id": "part:phi80_attP"
+      },
       "dcterms:description": "The place in the E. coli chromosome where phage phi80 inserts itself, right next to the tonB gene. Plasmids carrying phi80 attP can be integrated there by the phi80 integrase.",
       "dcterms:references": [
         {
@@ -182270,6 +183297,9 @@
       "cat:host": "e_coli",
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attP",
+      "cat:worksWith": {
+        "@id": "part:phi80_attB"
+      },
       "dcterms:description": "Attachment site of phage phi80, used on plasmids that you want to insert into the E. coli chromosome. The phi80 integrase recombines it with phi80 attB. The CRIM integration plasmids are one example.",
       "dcterms:references": [
         {
@@ -182619,6 +183649,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attB",
       "cat:sourceAccession": "GenBank:PX209995",
+      "cat:worksWith": {
+        "@id": "part:phiBT1_attP"
+      },
       "dcterms:description": "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein.",
       "dcterms:references": [
         {
@@ -182818,6 +183851,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attP",
       "cat:sourceAccession": "GenBank:AJ550940",
+      "cat:worksWith": {
+        "@id": "part:phiBT1_attB"
+      },
       "dcterms:description": "The phage half of the phiBT1 integration system, in its shortest efficient form. It is carried on vectors that integrate into the Streptomyces chromosome, where the phiBT1 integrase recombines it with phiBT1 attB. These can be combined with phiC31 vectors, which use a different site.",
       "dcterms:references": [
         {
@@ -183034,6 +184070,14 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attP"
+        },
+        {
+          "@id": "part:phiC31_integrase"
+        }
+      ],
       "dcterms:description": "Shortest form of the phiC31 attB site, from the Streptomyces chromosome. The phiC31 integrase recombines it with phiC31 attP in one direction only, and needs no other protein. Longer versions of 70 and 285 bp are found on many vectors.",
       "dcterms:references": [
         {
@@ -183072,6 +184116,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_285bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:worksWith": {
+        "@id": "part:phiC31_attP"
+      },
       "dcterms:description": "The attB site found on most phiC31 vectors for making transgenic flies and mosquitoes, such as pUASTattB. The phiC31 integrase inserts the plasmid at an attP landing site in the genome. It contains the minimal attB with natural Streptomyces DNA around it.",
       "dcterms:references": [
         {
@@ -183190,6 +184237,9 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_70bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:worksWith": {
+        "@id": "part:phiC31_attP"
+      },
       "dcterms:description": "Medium-length phiC31 attB site, found on integration vectors for insects, mammalian cells and plants. The phiC31 integrase recombines it with an attP site. It has the minimal attB at its centre and lies entirely within the 285 bp version.",
       "dcterms:references": [
         {
@@ -183350,6 +184400,20 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attP",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attB"
+        },
+        {
+          "@id": "part:phiC31_attB_285bp"
+        },
+        {
+          "@id": "part:phiC31_attB_70bp"
+        },
+        {
+          "@id": "part:phiC31_integrase"
+        }
+      ],
       "dcterms:description": "The phage half of the phiC31 integration system, in its shortest fully active form. The phiC31 integrase recombines it with attB and needs no other protein, in E. coli as in human cells. The enzyme alone does not reverse the reaction.",
       "dcterms:references": [
         {
@@ -183612,6 +184676,14 @@
       "cat:partType": "recombinase",
       "cat:slug": "phiC31_integrase",
       "cat:sourceAccession": "UniProt:Q38194",
+      "cat:worksWith": [
+        {
+          "@id": "part:phiC31_attB"
+        },
+        {
+          "@id": "part:phiC31_attP"
+        }
+      ],
       "dcterms:description": "Phage enzyme that inserts plasmids into a genome, used in Streptomyces and in mammalian, insect and plant cells. It joins an attP site to an attB site without any host factor. Integration is one-way unless a second phage protein is supplied.",
       "dcterms:references": [
         {
@@ -183843,7 +184915,7 @@
       "cat:partType": "transposon",
       "cat:slug": "piggyBac_left_end_309bp",
       "cat:sourceAccession": "GenBank:J04364.2",
-      "dcterms:description": "The 5' end of the piggyBac transposon as most piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 3' end. It has some promoter activity in mammalian cells.",
+      "dcterms:description": "The 5' end of the piggyBac transposon as most piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 3' end, and piggyBac transposase must be supplied, for example from a second plasmid. It has some promoter activity in mammalian cells.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2549707"
@@ -184099,7 +185171,7 @@
       "cat:partType": "transposon",
       "cat:slug": "piggyBac_right_end_237bp",
       "cat:sourceAccession": "GenBank:EU257621",
-      "dcterms:description": "The 3' end of the piggyBac transposon, in a form that many piggyBac vectors carry. The DNA to be moved goes between it and the 5' end. It differs from the natural transposon by one missing T and one changed base.",
+      "dcterms:description": "The 3' end of the piggyBac transposon, in a form that many piggyBac vectors carry. The DNA to be moved goes between it and the 5' end, and piggyBac transposase must be supplied, for example from a second plasmid. It differs from the natural transposon by one missing T and one changed base.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2549707"
@@ -184291,7 +185363,7 @@
       "cat:partType": "transposon",
       "cat:slug": "piggyBac_right_end_238bp",
       "cat:sourceAccession": "GenBank:J04364.2",
-      "dcterms:description": "The 3' end of the piggyBac transposon as many piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 5' end.",
+      "dcterms:description": "The 3' end of the piggyBac transposon as many piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 5' end, and piggyBac transposase must be supplied, for example from a second plasmid.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2549707"
@@ -186421,7 +187493,7 @@
       "cat:partType": "promoter",
       "cat:slug": "rSyn_promoter",
       "cat:sourceAccession": "GenBank:AB921960",
-      "dcterms:description": "Promoter of the rat synapsin I gene, used to express genes in neurons. Its version joined to a minimal CMV sequence gave neuron-specific expression throughout the mouse central nervous system. The human synapsin promoter (hSyn) has a similar but different sequence.",
+      "dcterms:description": "Promoter of the rat synapsin I gene, used to express genes in neurons. Joined to a minimal CMV sequence, which is not part of this piece, it gave neuron-specific expression throughout the mouse central nervous system. The human synapsin promoter (hSyn) has a similar but different sequence.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2118519"
@@ -187239,7 +188311,7 @@
       "cat:partType": "rna",
       "cat:slug": "reRNA_scaffold_ISDge10",
       "cat:sourceAccession": "GenBank:JE846201",
-      "dcterms:description": "Constant part of the guide RNA for the TnpB nuclease of ISDge10. The bases that match your target go right after it. The scaffold for the ISDra2 nuclease has a different sequence.",
+      "dcterms:description": "Constant part of the guide RNA for the TnpB nuclease of ISDge10. The bases that match your target go right after it, and the target must lie next to the motif TTAT. The scaffold for the ISDra2 nuclease has a different sequence.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:37386294"
@@ -187336,7 +188408,7 @@
       "cat:partType": "rna",
       "cat:slug": "reRNA_scaffold_ISDra2",
       "cat:sourceAccession": "GenBank:AB016803",
-      "dcterms:description": "Constant part of the guide RNA for the TnpB nuclease of ISDra2. The 16 to 20 bases that match your target go right after it. This is a shortened form, which edited human cells as well as the full-length RNA or better.",
+      "dcterms:description": "Constant part of the guide RNA for the TnpB nuclease of ISDra2, in a shortened form that edited human cells as well as the full-length RNA or better. The 16 to 20 bases that match your target go right after it. The target must lie next to the motif TTGAT, on its 5' side.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:37020030"
@@ -187585,8 +188657,8 @@
           "@id": "https://identifiers.org/pubmed:1768128"
         }
       ],
-      "dcterms:title": "repA",
-      "rdfs:label": "repA",
+      "dcterms:title": "repA (pWV01)",
+      "rdfs:label": "repA (pWV01)",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/protein/CAA40272.1"
       },
@@ -188432,8 +189504,8 @@
           "@id": "https://identifiers.org/pubmed:22139042"
         }
       ],
-      "dcterms:title": "repH",
-      "rdfs:label": "repH",
+      "dcterms:title": "repH (pCB102)",
+      "rdfs:label": "repH (pCB102)",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/protein/ABU90834.1"
       },
@@ -192033,7 +193105,7 @@
       "cat:partType": "rna",
       "cat:slug": "secY_antisense",
       "cat:sourceAccession": "GenBank:JQ621981",
-      "dcterms:description": "Counter-selection element for Staphylococcus aureus: an antisense copy of the start of the essential gene secY. When anhydrotetracycline switches it on, cells that still hold the plasmid stop growing, so those that lost it can be picked.",
+      "dcterms:description": "Counter-selection element for Staphylococcus aureus: an antisense copy of the start of the essential gene secY. It has no promoter of its own: in pKOR1 the Pxyl/tetO promoter in front of it is switched on with anhydrotetracycline. Cells that still hold the plasmid then stop growing, so those that lost it can be picked.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:16051359"
@@ -194221,7 +195293,7 @@
       "cat:host": "mammalian",
       "cat:partType": "terminator",
       "cat:slug": "synthetic_polyA_signal",
-      "dcterms:description": "Very short synthetic poly(A) signal, modelled on that of the rabbit beta-globin gene and holding the minimum needed for efficient polyadenylation. The pGL3 and pGL4 luciferase reporter vectors carry it.",
+      "dcterms:description": "Very short synthetic poly(A) signal, modelled on that of the rabbit beta-globin gene and holding the minimum needed for efficient polyadenylation. In the luciferase reporter vector pGL3-Basic it sits in front of the cloning site, not behind the luciferase gene, which has an SV40 poly(A) signal.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:2570734"
       },
@@ -195131,7 +196203,7 @@
       "cat:partType": "rna",
       "cat:slug": "tRNA-Tyr_SUP4",
       "cat:sourceAccession": "GenBank:NC_001142",
-      "dcterms:description": "Yeast tyrosine tRNA gene. Placed in front of a guide RNA it serves as the promoter, because RNA polymerase III recognises signals inside the tRNA itself. The yeast CRISPR plasmid pCAS uses it this way.",
+      "dcterms:description": "Yeast tyrosine tRNA gene, placed in front of a guide RNA so that RNA polymerase III transcribes both. The tRNA gene alone is not the whole promoter: the yeast DNA just before it is needed for good expression and is not included here. Plasmids of the pCAS type carry 43 bases of it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:25139909"
@@ -197817,6 +198889,15 @@
         },
         {
           "@id": "part:tetR_tetA_promoters_feature_5"
+        },
+        {
+          "@id": "part:tetR_tetA_promoters_feature_6"
+        },
+        {
+          "@id": "part:tetR_tetA_promoters_feature_7"
+        },
+        {
+          "@id": "part:tetR_tetA_promoters_feature_8"
         }
       ],
       "sbol:hasNamespace": {
@@ -197933,34 +199014,29 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_2",
       "@type": "sbol:SequenceFeature",
-      "dcterms:references": [
-        {
-          "@id": "https://identifiers.org/pubmed:7826010"
-        },
-        {
-          "@id": "https://identifiers.org/pubmed:2995683"
-        }
-      ],
-      "dcterms:title": "PtetA -10",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6311683"
+      },
+      "dcterms:title": "PtetR",
       "sbol:displayId": "tetR_tetA_promoters_feature_2",
       "sbol:hasLocation": {
         "@id": "part:tetR_tetA_promoters_feature_2_range"
       },
       "sbol:role": {
-        "@id": "https://identifiers.org/SO:0000175"
+        "@id": "https://identifiers.org/SO:0000167"
       }
     },
     {
       "@id": "part:tetR_tetA_promoters_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 31,
+      "sbol:end": 35,
       "sbol:orientation": {
-        "@id": "sbol:inline"
+        "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:tetR_tetA_promoters_sequence"
       },
-      "sbol:start": 26
+      "sbol:start": 7
     },
     {
       "@id": "part:tetR_tetA_promoters_feature_3",
@@ -198000,6 +199076,86 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_4",
       "@type": "sbol:SequenceFeature",
+      "dcterms:title": "PtetR -10",
+      "sbol:displayId": "tetR_tetA_promoters_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:tetR_tetA_promoters_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:tetR_tetA_promoters_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7826010"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2995683"
+        }
+      ],
+      "dcterms:title": "PtetA -10",
+      "sbol:displayId": "tetR_tetA_promoters_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:tetR_tetA_promoters_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 31,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:tetR_tetA_promoters_sequence"
+      },
+      "sbol:start": 26
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "PtetR -35",
+      "sbol:displayId": "tetR_tetA_promoters_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:tetR_tetA_promoters_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:tetR_tetA_promoters_sequence"
+      },
+      "sbol:start": 30
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_7",
+      "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3086838"
@@ -198012,16 +199168,16 @@
         }
       ],
       "dcterms:title": "tetO2",
-      "sbol:displayId": "tetR_tetA_promoters_feature_4",
+      "sbol:displayId": "tetR_tetA_promoters_feature_7",
       "sbol:hasLocation": {
-        "@id": "part:tetR_tetA_promoters_feature_4_range"
+        "@id": "part:tetR_tetA_promoters_feature_7_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000057"
       }
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_4_range",
+      "@id": "part:tetR_tetA_promoters_feature_7_range",
       "@type": "sbol:Range",
       "sbol:end": 55,
       "sbol:orientation": {
@@ -198033,7 +199189,7 @@
       "sbol:start": 37
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_5",
+      "@id": "part:tetR_tetA_promoters_feature_8",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -198044,16 +199200,16 @@
         }
       ],
       "dcterms:title": "PtetA +1",
-      "sbol:displayId": "tetR_tetA_promoters_feature_5",
+      "sbol:displayId": "tetR_tetA_promoters_feature_8",
       "sbol:hasLocation": {
-        "@id": "part:tetR_tetA_promoters_feature_5_range"
+        "@id": "part:tetR_tetA_promoters_feature_8_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000315"
       }
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_5_range",
+      "@id": "part:tetR_tetA_promoters_feature_8_range",
       "@type": "sbol:Range",
       "sbol:end": 37,
       "sbol:orientation": {
@@ -198214,7 +199370,7 @@
       "cat:partType": "promoter",
       "cat:slug": "thcA_promoter",
       "cat:sourceAccession": "GenBank:U17129",
-      "dcterms:description": "Promoter of an aldehyde dehydrogenase gene of Rhodococcus erythropolis. In the pTip vectors it drives the gene of the activator TipA all the time, so that thiostrepton can switch on PtipA.",
+      "dcterms:description": "Promoter of an aldehyde dehydrogenase gene of Rhodococcus erythropolis. In the pTip vectors it drives the gene of the activator TipA all the time, so that thiostrepton can switch on PtipA. In its own strain the natural gene is switched on by thiocarbamates.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10565547"
@@ -199012,7 +200168,7 @@
       "cat:partType": "replication",
       "cat:slug": "traJ_RP4",
       "cat:sourceAccession": "UniProt:P17909",
-      "dcterms:description": "Protein that helps start the conjugative transfer of plasmid RP4: it binds the origin of transfer (oriT) and is needed, with TraI, to nick it. Mobilizable vectors carry its gene next to the RP4 oriT.",
+      "dcterms:description": "Protein that helps start the conjugative transfer of plasmid RP4: it binds the origin of transfer (oriT) and is needed, with TraI, to nick it. Some mobilizable vectors carry its gene next to the RP4 oriT. The rest of the transfer machinery must come from the donor strain, for example from a helper plasmid.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:2663846"
       },

@@ -398,6 +398,12 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     return out
 
 
+def whole_addresses(genbank: str) -> str:
+    """The file with each part's address on one line. The writer cuts a word that is too
+    long for its line, and a program that reads the file puts a space at the cut."""
+    return re.sub(rf'(/db_xref="{re.escape(PART_IRI)}[^"\s]*)\n {{21}}([^"\s]*")', r"\1\2", genbank)
+
+
 ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
 _last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
 _shown = None                           # that record with the open reading frames asked for
@@ -420,7 +426,7 @@ def rest() -> str:
     from Bio import SeqIO
     out = io.StringIO()
     SeqIO.write(for_download(_shown), out, "genbank")
-    return json.dumps({"restriction_sites": restriction_sites(_shown), "genbank": out.getvalue()})
+    return json.dumps({"restriction_sites": restriction_sites(_shown), "genbank": whole_addresses(out.getvalue())})
 
 
 # ---------------------------------------------------------------- the protein of an open reading frame, when asked for

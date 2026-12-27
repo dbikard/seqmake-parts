@@ -218,6 +218,9 @@ def add_regulation(g: Graph, part: dict, by_slug: dict[str, dict],
     a catalog part) plus the denormalized ``cat:regulatedBy`` shortcut (always).
     ``regulated_by`` is the resolved list built by ``_crosslink_parts``."""
     p = PART[part["slug"]]
+    for partner in part.get("works_with", []):  # already both ways round
+        if partner.get("slug"):
+            g.add((p, CAT.worksWith, PART[partner["slug"]]))
     target = None  # operator feature, resolved lazily
     for rb in part.get("regulated_by", []):
         tf_slug = rb.get("slug")
