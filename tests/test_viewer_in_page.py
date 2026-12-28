@@ -206,3 +206,37 @@ def test_a_part_goes_by_its_own_name_on_the_map_and_in_the_list(viewer):
     drawn = page.query_selector(".map iframe").content_frame().evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
     assert name in drawn and "mCherry" not in drawn
     page.close()
+
+
+def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_sub_feature(viewer):
+    """On PX459 nothing said that Cas9, T2A and pac are one protein, the SpCas9 card showed no domains, a click on the
+    fusion opened nothing, and the core of the lac promoter had a card beside the lac promoter's own."""
+    import json
+    import random
+    seq = lambda slug: json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"].upper()
+    codon = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
+    coding = lambda slug: "".join(codon[x] for x in seq(slug).rstrip("*"))
+    rnd = random.Random(2)
+    pad = lambda n: "".join(rnd.choice("ACGT") for _ in range(n))
+    page = viewer.page.context.browser.new_page(viewport={"width": 1440, "height": 1000})
+    page.goto(viewer.page.url.split("?")[0])
+    page.fill("#q", pad(300) + seq("Plac_with_CAP_site") + pad(300) + "ATG" + coding("3xFLAG") + coding("cas9") + coding("T2A")
+              + coding("EGFP") + "TAA" + pad(300))
+    page.keyboard.press("Enter")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    rows = page.locator("#feats > li")
+    names = page.locator("#feats > li > button b").all_inner_texts()
+    members = page.locator("#feats > li.member > button b").all_inner_texts()
+    fusion = next(n for n in names if "SpCas9" in n and "T2A" in n)
+    assert {"SpCas9", "T2A", "EGFP"} <= set(members) and names.index(fusion) == names.index(members[0]) - 1
+    assert sum(n.startswith("Plac") for n in names) == 1
+    rows.nth(names.index("SpCas9")).locator("button").first.click()
+    assert "PAM-interacting domain" in rows.nth(names.index("SpCas9")).inner_text()
+    page.wait_for_timeout(900)
+    assert Viewer(page).selected(), "the sequence does not show the fusion's part"
+    plac = next(i for i, n in enumerate(names) if n.startswith("Plac"))
+    rows.nth(plac).locator("button").first.click()
+    assert rows.nth(plac).locator('.plist a[href="../parts/Plac/"]').count() == 1
+    page.query_selector(".map iframe").content_frame().locator("svg text", has_text="SpCas9").first.click()
+    page.wait_for_function("n => document.querySelector('#feats > li.open b')?.textContent === n", arg=fusion, timeout=5000)
+    page.close()
