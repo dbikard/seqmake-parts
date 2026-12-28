@@ -220,6 +220,8 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     pad = lambda n: "".join(rnd.choice("ACGT") for _ in range(n))
     page = viewer.page.context.browser.new_page(viewport={"width": 1440, "height": 1000})
     page.goto(viewer.page.url.split("?")[0])
+    page.evaluate("localStorage.removeItem('orfs')")      # another test may have hidden the open reading frames
+    page.reload()
     page.fill("#q", pad(300) + seq("Plac_with_CAP_site") + pad(300) + "ATG" + coding("3xFLAG") + coding("cas9") + coding("T2A")
               + coding("EGFP") + "TAA" + pad(300))
     page.keyboard.press("Enter")
@@ -239,4 +241,12 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     assert rows.nth(plac).locator('.plist a[href="../parts/Plac/"]').count() == 1
     page.query_selector(".map iframe").content_frame().locator("svg text", has_text="SpCas9").first.click()
     page.wait_for_function("n => document.querySelector('#feats > li.open b')?.textContent === n", arg=fusion, timeout=5000)
+    # beside a stretch no part covers, the reading frame has the card, with its search, and the known part is below it
+    page.fill("#q", pad(300) + "TAATTAATTAA" + coding("EGFP") + "".join(codon[rnd.choice("ACDEFGHIKLMNPQRSTVWY")] for _ in range(260)) + "TAA" + pad(300))
+    page.keyboard.press("Enter")
+    page.wait_for_function("document.querySelector('#feats > li.member b')?.textContent === 'EGFP'", timeout=90000)
+    frame = page.locator("#feats > li:has(+ li.member)")
+    assert "EGFP-[" in frame.locator("button b").first.inner_text()
+    frame.locator("button").first.click()
+    assert frame.locator("[data-find]").count() == 1
     page.close()
