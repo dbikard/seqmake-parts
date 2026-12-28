@@ -342,7 +342,7 @@
       + (shown.n_primers ? ` ${plural(shown.n_primers, "primer")} in your file ${shown.n_primers === 1 ? "is" : "are"} not shown.` : "") + " The download has what the map shows.</p>"
       + table(`${plural(c.new.length, "part")} not in your file`, ["Part", "Position"], c.new.map((x) => `<tr><td>${link(x, x.label)}</td>${pos(x)}</tr>`))
       + table(`${plural(renamed.length, "feature")} with another name here`, ["In your file", "Here", "Position"], renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${link(x, x.ours)}</td>${pos(x)}</tr>`))
-      + table(`${plural(off.length, "feature")} left out: on known parts, or without a name`, ["In your file", "Position"], off.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}</tr>`));
+      + table(`${plural(off.length, "feature")} left out: on known parts, without a name, or there twice`, ["In your file", "Position"], off.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}</tr>`));
   }
   function gaps(all, short) {
     $("gaps").hidden = !all.length && !short.length;

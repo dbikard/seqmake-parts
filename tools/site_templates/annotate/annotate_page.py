@@ -26,10 +26,11 @@ from Bio.SeqRecord import SeqRecord
 from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
+from seqmake.annotate.resolve import one_kind, same_element
 
 import insights as I
 import stretches
-from record import _set_span, bounds, edits, is_piece_of_part, own_label, whole_circle
+from record import _set_span, bounds, edits, is_piece_of_part, own_label, spans, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -170,22 +171,24 @@ def is_primer(f) -> bool:
 def fill_gaps(rec: SeqRecord, unmatched: list) -> list:
     """The visitor's features that say something where the catalog has nothing: those with a name, of 10 bases
     or more, that lie on no known part (up to 5 shared bases, as neighbours often have, do not count). A gene may
-    hold one, as a fusion does, if it covers less than half of the gene. Copies, marked as theirs, to draw on the map."""
+    hold one, as a fusion does, if it covers less than half of the gene.
+    Two that the engine calls the same element are drawn once. Copies, marked as theirs, to draw on the map."""
     known = bytearray(len(rec.seq))
     for g in rec.features:
         if g.location is not None and _part_slug(g) and not is_minor(g):
             for p in g.location.parts:
                 known[int(p.start):int(p.end)] = b"\x01" * (int(p.end) - int(p.start))
-    out, seen = [], set()
+    out, n = [], len(rec.seq)
     # many files write a gene twice, as gene and as CDS: the CDS says more
     for f in sorted(unmatched, key=lambda f: f.type == "gene"):
-        spot, size = (str(f.location), own_label(f)), len(f.location)
-        if spot in seen or own_label(f) == f.type or size < 10:
+        size = len(f.location)
+        if own_label(f) == f.type or size < 10:
             continue
         on_parts = sum(sum(known[int(p.start):int(p.end)]) for p in f.location.parts)
         if 2 * on_parts >= size or (on_parts > 5 and f.type not in ("CDS", "gene")):
             continue
-        seen.add(spot)
+        if any(same_element(spans(f), spans(g), n, one_kind(f.type, g.type)) for g in out):
+            continue
         g = copy.deepcopy(f)
         g.qualifiers = {k: [str(x) for x in (v if isinstance(v, list) else [v])]
                         for k, v in f.qualifiers.items()
