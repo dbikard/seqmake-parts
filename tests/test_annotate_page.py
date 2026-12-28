@@ -595,11 +595,11 @@ def test_the_second_exon_of_a_gene_is_found(flip, turn):
 
 @engine
 def test_a_feature_over_the_whole_circle_is_drawn_whole(page):
-    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
-    n = len(puc)
+    whole = _filler(2600, 74)           # no part on it: the file's own name is drawn
+    n = len(whole)
     for where in (f"join(1001..{n},1..1000)", f"complement(join(1001..{n},1..1000))", f"1..{n}"):
         gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
-              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {puc}\n//\n")
+              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {whole}\n//\n")
         r = json.loads(page.annotate(gb.encode(), "x.gb", True))
         assert "error" not in r
         f = next(f for f in r["molecule"]["features"] if f["label"] == "all of it")
