@@ -293,6 +293,28 @@ def test_the_download_says_that_a_piece_of_a_gene_is_a_piece(page):
 
 
 @engine
+def test_the_download_says_what_a_whole_part_is(page):
+    """In one sentence, for a person or an agent with the file alone; never on a changed part."""
+    from Bio import SeqIO
+    import io
+    fs = list(SeqIO.read(io.StringIO(_annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)["genbank"]), "genbank").features)
+    pbla = next(f for f in fs if f.qualifiers["label"][0] == "Pbla")
+    assert " ".join(pbla.qualifiers["note"][0].split()) == page._cards["Pbla"]["about"]
+    gene = next(f for f in fs if f.qualifiers["label"][0] == "blaTEM-116")
+    assert page._cards["blaTEM-116"]["about"] in " ".join(gene.qualifiers["note"]).replace("  ", " ")
+    from Bio.Seq import Seq
+    start = "ATGAGTATTCAACATTTCCG"
+    s = PUC19 if start in PUC19 * 2 else str(Seq(PUC19).reverse_complement())
+    s = (s * 2)[(s * 2).index(start) - 100:][:len(s)]
+    assert s[100 + 3 * 163:][:3] in ("GAA", "GAG")
+    changed = s[:100 + 3 * 163] + "AAA" + s[103 + 3 * 163:]
+    fs = SeqIO.read(io.StringIO(_annotate(page, changed)["genbank"]), "genbank").features
+    gene = next(f for f in fs if f.qualifiers["label"][0].startswith("blaTEM") and f.type == "CDS")
+    assert gene.qualifiers["label"][0] != "blaTEM-116"
+    assert page._cards["blaTEM-116"]["about"] not in " ".join(gene.qualifiers.get("note", []))
+
+
+@engine
 def test_view_features_carry_common_names_for_the_hover_card(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
     pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
