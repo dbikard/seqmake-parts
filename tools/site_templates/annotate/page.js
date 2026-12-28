@@ -176,6 +176,31 @@
   // a relative the page names itself (PAmCherry1) is not the part it was found with (mCherry); a His tag of another length is one
   const relative = (x) => { const n = cards[x.slug]?.name; return !!n && !x.exact.startsWith(n) && !/^\d+xHis/.test(n); };
 
+  const sits = (f, x) => f.start === x.start - 1 && f.end === x.end && (f.label === x.exact || f.label === x.label || bare(f.label) === bare(x.exact || x.label));
+  // What gets a card. A part inside another known part is one of its sub-features. A fusion made on this plasmid has a
+  // card, and its parts have theirs below it. Whatever else the map draws has a card too.
+  function group(r) {
+    const all = r.molecule.features, holder = new Map(), made = [];
+    for (const x of items) {
+      const f = all.find((g) => g.parent && sits(g, x)), L = r.length;
+      const up = f && !all.some((g) => !g.parent && sits(g, x)) && all.find((g) => g.label === f.parent && (f.start - g.start + L) % L <= (g.end - g.start + L) % L);
+      if (up) holder.set(x, up);
+    }
+    for (const f of all) {
+      if (f.parent || isMinor(f) || items.some((x) => x.start === f.start + 1 && x.end === f.end)) continue;
+      const parts = items.filter((x) => holder.get(x) === f), x = { label: f.label, exact: f.label, start: f.start + 1, end: f.end, drawn: true };
+      made.push(parts.length ? { ...x, fusion: parts } : { ...x, note: f.qualifiers?.note?.[0] || "" });
+    }
+    const members = new Set(made.flatMap((x) => x.fusion || [])), known = (f) => items.some((x) => x.slug && sits(f, x));
+    items = [...items.filter((x) => !members.has(x) && !(holder.has(x) && x.slug && known(holder.get(x)))), ...made]
+      .sort((a, b) => a.start - b.start || b.end - a.end)
+      .flatMap((x) => {
+        if (!x.fusion) return [x];
+        for (const y of x.fusion) y.within = x;
+        return [x, ...x.fusion.sort((a, b) => (a.start - x.start + r.length) % r.length - (b.start - x.start + r.length) % r.length)];
+      });
+  }
+
   function prepare(r) {
     const names = marked(r.parts), name = (l) => names.get(l) || names.get(bare(l)) || l;
     const told = new Set(r.insights.stories.map((s) => s.slug)), seen = new Set();
@@ -184,6 +209,7 @@
     for (const x of (r.insights.map_check?.only_yours || []).filter((y) => y.drawn)) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
     for (const x of r.orfs) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
+    group(r);
     for (const x of items) {
       const s = x.slug && !relative(x) && r.insights.stories.find((q) => q.slug === x.slug);
       if (s) { x.story = s; x.first = !seen.has(s.key); seen.add(s.key); }
@@ -197,17 +223,20 @@
     };
     const features = r.molecule.features.filter((f) => minor || !isMinor(f) || (!f.parent && itemOf(f)?.story)).map((f) => {
       const q = { ...f.qualifiers }; delete q.tier;
-      if (f.parent) return { ...f, qualifiers: q, label: f.label, parent: name(f.parent) };
+      if (f.parent) return { ...f, qualifiers: q, label: name(f.label), parent: name(f.parent) };
       const x = itemOf(f);
       return { ...f, qualifiers: q, label: name(f.label), color: color[x?.type] || "#94a3b8", item: x };
     });
+    for (const x of items) if (x.within) features.find((f) => f.parent && sits(f, x)).item = x;
     mol = { ...r.molecule, features };
     toExact = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
     for (const x of items) {
       const f = toExact.get(x), L = r.length, len = (a, b) => (b - a + L) % L, at = new Set();
-      x.kids = !f ? [] : features.filter((k) => k.parent === f.label && len(f.start, k.start) <= len(f.start, f.end || L))
+      const inside = (g, deep) => features.filter((k) => k.parent === g.label && k !== g && len(g.start, k.start) <= len(g.start, g.end || L))
         .filter((k) => { const p = `${k.start}-${k.end}`; return !at.has(p) && at.add(p); })
-        .sort((a, b) => len(f.start, a.start) - len(f.start, b.start));
+        .sort((a, b) => len(f.start, a.start) - len(f.start, b.start)).flatMap((k) => [Object.assign(k, { deep }), ...(deep < 3 ? inside(k, deep + 1) : [])]);
+      x.kids = !f || x.fusion ? [] : inside(f, 0);
+      for (const k of x.kids) k.slug = r.parts.find((q) => sits(k, q))?.slug;
     }
   }
 
@@ -218,13 +247,13 @@
     return (k) => {
       const f = k && mol.features.find((g) => g.start === k.start && g.end === k.end && (g.label === k.label || kidName(g) === k.label));
       other().select(f ? key(f) : null);
-      const top = f?.parent ? items.findIndex((x) => x.kids.includes(f)) : f ? items.indexOf(f.item) : -1;
-      sel = top < 0 ? null : top; kid = f?.parent && sel !== null ? items[sel].kids.indexOf(f) : null;
+      const own = f?.item ? items.indexOf(f.item) : -1, top = own < 0 && f ? items.findIndex((x) => x.kids.includes(f)) : own;
+      sel = top < 0 ? null : top; kid = own < 0 && sel !== null ? items[sel].kids.indexOf(f) : null;
       paint(true);
     };
   }
   function molecules() {
-    const clean = { ...mol, features: mol.features.map(({ item, ...f }) => f) };
+    const clean = { ...mol, features: mol.features.map(({ item, slug, deep, ...f }) => f) };
     return [{ ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) }, clean];
   }
   function views() {
@@ -290,6 +319,8 @@
     return `<div class="opt"><button class="btn" data-find aria-describedby="findnote">Find this protein</button><p id="findnote">${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p></div>`;
   }
   function opened(x) {
+    if (x.fusion) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
+    if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
       ${protein(x)}
@@ -307,7 +338,7 @@
       + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
       + (x.unlike && !own.some((q) => DIFFERS.has(q.kind)) ? `<h2>Differences from the reference sequence</h2><p>${esc(x.unlike)}</p>` : "")
       + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
-      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button></li>`).join("")}</ul>` : "")
+      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li class="deep${k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}</li>`).join("")}</ul>` : "")
       + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
         : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
@@ -315,9 +346,9 @@
   function paint(scroll) {
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
-    $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
-      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
+    $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
+      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");
     if (getComputedStyle(panel).overflowY === "auto") panel.scrollTop += li.getBoundingClientRect().top - panel.getBoundingClientRect().top;
@@ -406,8 +437,8 @@
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
     gaps(r.beside, x.short_gaps || []); fileCheck(x.map_check);
     draw();
-    const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
-    if (i >= 0) pick(i);
+    const slug = Site.params().get("part");
+    if (slug) goToPart((q) => q.slug === slug);
     offer(null);
     $("panel").scrollTop = 0; scrollTo(0, 0);
     $("rname").focus({ preventScroll: true });
@@ -416,10 +447,15 @@
   $("cutters").onclick = () => { cuts = !cuts; $("cutters").setAttribute("aria-pressed", cuts); views(); if (sel !== null) point(); };
   $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
+  // opens the card of the part, or the card it is a sub-feature of
+  function goToPart(is) {
+    const i = items.findIndex(is), of = i >= 0 ? i : items.findIndex((x) => x.kids.some((k) => is({ slug: k.slug, start: k.start + 1, end: k.end })));
+    if (of >= 0) pick(of, i >= 0 ? null : items[of].kids.findIndex((k) => is({ slug: k.slug, start: k.start + 1, end: k.end })));
+    return of >= 0;
+  }
   // a stretch of the plasmid that is no feature: the feature it touches most is opened, else it is only pointed out
   function goTo(o) {
-    const same = items.findIndex((x) => x.start === o.start && x.end === o.end), of = items.findIndex((x) => o.slug && x.slug === o.slug), at = same >= 0 ? same : of;
-    if (at >= 0) return pick(at);
+    if (goToPart((x) => x.start === o.start && x.end === o.end) || (o.slug && goToPart((x) => x.slug === o.slug))) return;
     const f = { label: "This stretch", type: "misc_feature", strand: 0, start: o.start - 1, end: o.end, qualifiers: {}, color: "#94a3b8" };
     const base = mol; mol = { ...mol, features: [...mol.features, f] }; sel = kid = null; paint(false); views(); mol = base;
     map.select(key(f)); seq.select(key(f));
