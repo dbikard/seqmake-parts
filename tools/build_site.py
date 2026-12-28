@@ -493,7 +493,7 @@ def credit_html(slug: str) -> str:
 def told(p: dict, w: dict) -> str:
     """One contribution: the sentence, what an agent did in it, the day and the public record."""
     day = datetime.date.fromisoformat(w["date"]) if w.get("date") else None
-    return " ".join(x for x in (E(w["said"]), E(contributors.share(p, w)), f"{day.day} {day:%b %Y}." if day else "", f'<a href="{E(w["link"])}">See the change</a>') if x)
+    return " ".join(x for x in (E(w["said"]), E(contributors.share(p, w)), f"{day.day} {day:%b %Y}." if day else "", f'<a href="{E(w["link"])}">See the {"change" if w.get("parts") else "work"}</a>') if x)
 
 
 def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
