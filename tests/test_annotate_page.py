@@ -393,8 +393,23 @@ def test_the_files_own_features_are_compared_and_kept(page):
     out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}
     assert {"my region", "my primer"} <= labels and "my amp gene" not in labels
-    primer = next(f for f in r["molecule"]["features"] if f["label"] == "my primer")
-    assert primer["qualifiers"]["tier"] == ["minor"]
+    # primers are not shown, under whatever type they were drawn; the download keeps them
+    assert "my primer" not in {f["label"] for f in r["molecule"]["features"]} and r["n_primers"] == 1
+    # without what only the file names: neither on the map nor in the download
+    bare = json.loads(page.frames(json.dumps({"kept": False})))
+    assert not {"my region", "an epitope"} & {f["label"] for f in bare["molecule"]["features"]}
+    assert not {"my region", "my primer"} & set(re.findall(r'/label="([^"]*)"', json.loads(page.rest())["genbank"]))
+    assert "my region" in {f["label"] for f in json.loads(page.frames("{}"))["molecule"]["features"]}
+
+
+@engine
+@pytest.mark.parametrize("kind,name,size,primer", [
+    ("primer_bind", "M13 rev", 20, True), ("misc_feature", "Primer-geneX-11F", 21, True), ("misc_feature", "seq primer 2", 18, True),
+    ("primer_bind", "primer binding site", 18, False), ("misc_feature", "PBS", 18, False),
+    ("misc_feature", "primer-dimer free region", 900, False), ("CDS", "primerase", 60, False)])
+def test_what_counts_as_a_primer_of_the_file(page, kind, name, size, primer):
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    assert page.is_primer(SeqFeature(SimpleLocation(0, size, 1), type=kind, qualifiers={"label": [name]})) is primer
 
 
 @engine
