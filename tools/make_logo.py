@@ -71,8 +71,8 @@ def preview_html() -> str:
     fonts = (ROOT / "docs" / "assets" / "fonts").as_uri()
     return f"""<!doctype html><link rel="stylesheet" href="{fonts}/fonts.css"><style>
 body{{margin:0;width:1200px;height:630px;background:#0d1320;color:#fff;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box}}
-svg{{width:330px;flex:none}}h1{{font:700 104px/1 "Archivo Condensed",sans-serif;margin:0 0 22px}}p{{font:400 37px/1.35 "Instrument Sans",sans-serif;margin:0;color:#cdd3e0}}</style>
-{logo()}<div><h1>Plasmidpedia</h1><p>What is on your plasmid, what each part does and where it came from.</p></div>"""
+svg{{width:330px;flex:none}}h1{{font:700 104px/1 "Archivo Condensed",sans-serif;margin:0 0 22px}}p{{font:400 33px/1.35 "Instrument Sans",sans-serif;margin:0;color:#cdd3e0}}b{{font-weight:600;font-size:46px;color:#fff}}</style>
+{logo()}<div><h1>Plasmidpedia</h1><p><b>Know what's on your plasmid.</b></p><p>An open library of plasmid parts</p></div>"""
 
 
 def main() -> int:
