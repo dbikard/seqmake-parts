@@ -981,6 +981,23 @@ def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
 
 
 @engine
+def test_a_renamed_protein_keeps_the_marks_of_its_changes_in_a_fusion(page):
+    nls, cas = _part("NLS_nucleoplasmin").rstrip("*"), _changed("dCas9", "N863A")
+    r = _annotate(page, _filler(300, 61) + _coded("M" + nls + cas) + _filler(300, 62))
+    marks = {f["label"]: f["parent"] for f in r["molecule"]["features"] if f["label"] in ("D10A", "N863A")}
+    assert "N863A" in marks and all("Cas9" in x and "NLS" not in x for x in marks.values()), marks
+
+
+@engine
+def test_the_marks_of_a_protein_with_a_published_name_are_numbered_like_its_name(page):
+    emerald = _changed("EGFP", "L65F", "S73A", "N150K", "M154T", "I168T")
+    r = _annotate(page, _filler(300, 63) + _coded(emerald) + _filler(300, 64))
+    top = next(f["label"] for f in r["molecule"]["features"] if "Emerald" in f["label"])
+    marks = {f["label"] for f in r["molecule"]["features"] if f.get("parent") == top}
+    assert top == "Emerald L64F" and "L64F" in marks and "L65F" not in marks, (top, marks)
+
+
+@engine
 @pytest.mark.parametrize("base,name", [("cas9", "SpG"), ("nCas9_D10A", "SpG [D10A]"), ("dCas9", "SpG [D10A, H840A]")])
 def test_a_published_cas9_variant_is_named(page, base, name):
     q = _changed(base, "D1135L", "S1136W", "G1218K", "E1219Q", "R1335Q", "T1337R")

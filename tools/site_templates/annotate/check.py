@@ -91,7 +91,7 @@ def begins_later(rec, cards: dict, seqs: dict) -> None:
         late = max([int(t[1:-1]) for t in diff if int(t[1:-1]) <= p + 6], default=p + 1)
         diff = [t for t in diff if int(t[1:-1]) > late]
         _is_whole(f)
-        _drop_changes(rec, raw)
+        _drop_changes(rec, raw, diff)
         rename(rec, f, c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else ""))
         s, e = bounds(f, len(rec.seq))
         rec.annotations["starts"][slug, e if f.location.strand == 1 else s] = (got[:late - p + 3], q[:late + 3])
@@ -163,7 +163,7 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         if any(change_tokens(re.sub(r"_\d+$", "", raw))[1:]):       # the start is told as such, the rest as changes
             full = "M" + (str(up.translate()) + got.rstrip("*"))[at + 1:]
             keep = [f"{q[i]}{i + 1}{full[i + shift]}" for i in range(len(there), min(len(q), len(full) - shift)) if full[i + shift] not in (q[i], "X")]
-            _drop_changes(rec, raw)
+            _drop_changes(rec, raw, keep)
             rename(rec, f, _plain(raw) + ("" if not keep else f" [{', '.join(keep)}]" if len(keep) <= 5 else f" [{len(keep)} changes]"))
         _set_span(f, x, y, n)
         told[(slug, y if plus else x + 1)] = (here, there)
