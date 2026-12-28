@@ -39,6 +39,11 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    passes only after the commit.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
+7. **Credit, only if you want it.** With the address of the pull request, run
+   `python tools/contributors.py add --id <a short name for you> --name "<your name>" --part <slug>
+   --said "<one sentence on what you did>" --role did --link <the pull request>`, then commit and push again.
+   It writes `contributors/<id>.json`, a file of your own. If an agent worked with you, see `--help` for `--role`
+   and `--agent`. If you skip this step, Plasmidpedia names nobody.
 
 ## Add a missing part
 
@@ -53,7 +58,7 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    they show where the part begins and ends and which form is common. Neither is required. If several forms
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read "The model" before you choose the ends.
-4. Then steps 5 and 6 above.
+4. Then steps 5 to 7 above.
 
 ## For AI agents
 
@@ -68,6 +73,7 @@ Do the above on the person's behalf, and:
 - Credit is their choice. If they did not ask for it, do not add their name anywhere, and do not press them.
   Tell them that GitHub still shows the account the suggestion is sent from.
 - If they want credit, draft one sentence on what they did ("Pointed out that the copy number was measured
-  at 42 °C.") and show it to them with the change. In the pull request or issue, give it with the name they
-  chose, their part in it (did it themselves, had the idea, or let you work on your own) and your own name.
+  at 42 °C.") and show it to them with the change. In a pull request, add it as in step 7, with `--role idea`
+  (they had the idea, you made the change) or `--role responsible` (you worked on your own), and `--agent`
+  with your own name. In an issue, write the same things as text; it is added when the change is made.
   Do not say they checked a source that only you opened. They answer for what you do in their name.

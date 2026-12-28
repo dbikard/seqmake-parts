@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Who contributed what, so that the site can say so.
 
-``contributors.json`` lists the people whose work is in the catalog, each with
-what they did:
+``contributors/<id>.json`` holds one person whose work is in the catalog, with what
+they did. Each has a file of their own, so two people never edit the same one:
 
-    {"people": [{"id": "jdoe", "name": "Jane Doe", "orcid": "0000-0002-1825-0097", "url": "https://...",
-                 "work": [{"parts": ["ColE1"], "said": "Pointed out that the copy number was measured at 42 °C.",
-                           "role": "idea", "agent": "Claude",
-                           "date": "2026-12-26", "link": "https://github.com/.../pull/1"}]}]}
+    {"id": "jdoe", "name": "Jane Doe", "orcid": "0000-0002-1825-0097", "url": "https://...",
+     "work": [{"parts": ["ColE1"], "said": "Pointed out that the copy number was measured at 42 °C.",
+               "role": "idea", "agent": "Claude",
+               "date": "2026-12-26", "link": "https://github.com/.../pull/1"}]}
 
 ``said`` is one plain sentence on what the person did, drafted with the change
 and approved by them with it. ``role`` is their part in it, one of ROLES: they
@@ -33,7 +33,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILE = ROOT / "contributors.json"
+FOLDER = ROOT / "contributors"
 ROLES = {"did": "did it themselves", "idea": "had the idea or spotted the mistake; an agent made the change",
          "responsible": "answers for an agent that worked on its own"}
 LONGEST = 140                              # a sentence, not a report: the link has the rest
@@ -49,8 +49,13 @@ def orcid_ok(orcid: str) -> bool:
     return "0123456789X"[(12 - total % 11) % 11] == orcid[-1]
 
 
-def load(file: Path = FILE) -> list[dict]:
-    return json.loads(file.read_text(encoding="utf-8"))["people"]
+def load(folder: Path = FOLDER) -> list[dict]:
+    people = []
+    for f in sorted(folder.glob("*.json")):
+        people.append(json.loads(f.read_text(encoding="utf-8")))
+        if people[-1]["id"] != f.stem:
+            raise SystemExit(f"{f.name}: the file is named after the id in it, {people[-1]['id']}")
+    return people
 
 
 def problems(people: list[dict], slugs: set[str]) -> list[str]:
@@ -138,7 +143,8 @@ def main() -> None:
     if bad:
         raise SystemExit("\n".join(bad))
     if a.cmd == "add":
-        FILE.write_text(json.dumps({"people": people}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        FOLDER.mkdir(exist_ok=True)
+        (FOLDER / f"{p['id']}.json").write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"contributors: {len(people)} people, {sum(len(p['work']) for p in people)} contributions")
 
 

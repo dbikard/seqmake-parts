@@ -474,7 +474,7 @@ def _related_html(slug: str, names: dict[str, str]) -> str:
 
 @functools.lru_cache(maxsize=1)
 def people() -> list[dict]:
-    return contributors.load(Path(os.environ.get("CONTRIBUTORS") or contributors.FILE))
+    return contributors.load(Path(os.environ.get("CONTRIBUTORS") or contributors.FOLDER))
 
 
 @functools.lru_cache(maxsize=1)

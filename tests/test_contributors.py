@@ -1,4 +1,4 @@
-"""Credit to contributors: the records (contributors.json) and the pages made from them."""
+"""Credit to contributors: the records (contributors/) and the pages made from them."""
 import json
 import os
 import subprocess
@@ -48,11 +48,13 @@ def test_a_release_names_the_contributors_after_the_first_author():
 
 
 def _pages(tmp_path, people):
-    (tmp_path / "people.json").write_text(json.dumps({"people": people}))
+    (tmp_path / "people").mkdir()
+    for p in people:
+        (tmp_path / "people" / f"{p['id']}.json").write_text(json.dumps(p))
     code = ("import sys; sys.path.insert(0, 'tools'); import build_site as B; from pathlib import Path; o = Path(sys.argv[1]); o.mkdir();"
             "print(B.contributor_pages(o, {'PT7': 'T7 promoter'})); print(B.credit_html('ColE1'))")
     return subprocess.run([sys.executable, "-c", code, str(tmp_path / "out")], cwd=ROOT, text=True, capture_output=True, check=True,
-                          env={**os.environ, "CONTRIBUTORS": str(tmp_path / "people.json")}).stdout
+                          env={**os.environ, "CONTRIBUTORS": str(tmp_path / "people")}).stdout
 
 
 def test_pages_name_the_people(tmp_path):
