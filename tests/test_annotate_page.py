@@ -280,6 +280,19 @@ def test_download_carries_common_names(page):
 
 
 @engine
+def test_the_download_says_that_a_piece_of_a_gene_is_a_piece(page):
+    """A reader of the file alone took a leftover of a resistance gene, listed with all its names, for a working one."""
+    end = ("GATCTTCCTTCAGGTTATGACCATCTGTGCCAGTTCGTAATGTCTGGTCAACTTTCCGACTCTGAGAAACTTCTGGAATCG"
+           "CTAGAGAATTTCTGGAATGGGATTCAGGAGTGGACAGAACGACACGGATATATAGTGGATGTGTCAAAACGCATACCATTT")      # the last 162 bases of aadD1
+    r = _annotate(page, (">x\n" + "ACGGTTCATG" * 20 + end + "GGATTCACCA" * 20).encode(), "x.fasta")
+    from Bio import SeqIO
+    import io
+    f = next(f for f in SeqIO.read(io.StringIO(r["genbank"]), "genbank").features if f.qualifiers["label"][0].startswith("aadD1"))
+    assert f.qualifiers["note"] == ["Fragment of aadD1: positions 598-759 of 759. Not the whole part."]
+    assert "synonym" not in f.qualifiers
+
+
+@engine
 def test_view_features_carry_common_names_for_the_hover_card(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
     pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
