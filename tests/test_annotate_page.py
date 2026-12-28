@@ -392,14 +392,22 @@ def test_the_files_own_features_are_compared_and_kept(page):
     assert "pUC_ori" in {m["slug"] for m in c["new"]}
     out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}
-    assert {"my region", "my primer"} <= labels and "my amp gene" not in labels
-    # primers are not shown, under whatever type they were drawn; the download keeps them
-    assert "my primer" not in {f["label"] for f in r["molecule"]["features"]} and r["n_primers"] == 1
-    # without what only the file names: neither on the map nor in the download
-    bare = json.loads(page.frames(json.dumps({"kept": False})))
-    assert not {"my region", "an epitope"} & {f["label"] for f in bare["molecule"]["features"]}
-    assert not {"my region", "my primer"} & set(re.findall(r'/label="([^"]*)"', json.loads(page.rest())["genbank"]))
-    assert "my region" in {f["label"] for f in json.loads(page.frames("{}"))["molecule"]["features"]}
+    # the file fills the gaps: a name where no part is, not one inside a known gene, and no primer; the download is the map
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    for names in (labels, drawn):
+        assert "my region" in names and not {"my amp gene", "an epitope", "my primer"} & names
+    assert {m["yours"]: m["drawn"] for m in c["only_yours"]} == {"my region": True, "an epitope": False} and r["n_primers"] == 1
+
+
+@engine
+def test_the_file_names_a_gene_no_part_matches_even_when_it_is_fused_to_one(page):
+    gene, tag = _open(400, 71), _coded(_part("mCherry").rstrip("*"))
+    whole = _filler(200, 72) + gene + tag + _filler(200, 73)
+    r = _annotate(page, _file(whole, ("CDS", 200, 200 + len(gene) + len(tag), 1, {"label": "abcX-mCherry"}),
+                              ("misc_feature", 200 + len(gene) + 30, 200 + len(gene) + 120, 1, {"label": "my note in mCherry"}),
+                              ("misc_feature", 20, 60, 1, {"label": "misc_feature"})), "x.gb")
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    assert "abcX-mCherry" in drawn and "my note in mCherry" not in drawn
 
 
 @engine
