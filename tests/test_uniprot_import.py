@@ -211,3 +211,29 @@ def test_no_part_carries_a_domain_that_is_the_whole_protein():
              for f in d.get("uniprot_features") or []
              if f["uniprot_type"] == "Domain" and f["end"] - f["start"] >= 0.85 * len(d["sequence"])]
     assert not whole
+
+
+def test_a_binding_site_says_what_it_binds_and_one_residue_is_marked_once():
+    site = lambda at, note: {"type": "Binding site", "location": {"start": {"value": at}, "end": {"value": at}},
+                             "ligand": {"name": "Mn(2+)", "label": note}}
+    feats = features_from_uniprot({"features": [site(10, "1"), site(10, "2"), site(12, "1")]})
+    assert [(f["label"], f["start"]) for f in feats] == [("Binds Mn2+", 9), ("Binds Mn2+", 11)]
+
+
+def test_named_regions_are_domains_and_what_a_stretch_was_seen_to_do_is_not():
+    region = lambda what: {"type": "Region", "description": what, "location": {"start": {"value": 1}, "end": {"value": 9}}}
+    names = ["RuvC-I", "Hinge", "Bridge helix", "Disordered", "Interaction with host USP7", "Binds crRNA",
+             "Not essential for gene 3 function", "Required for self-assembly"]
+    assert [f["label"] for f in features_from_uniprot({"features": [region(n) for n in names]})] == names[:3]
+
+
+def test_cas9_carries_the_domains_of_its_structure_paper():
+    from import_uniprot_features import curated
+    marks = curated("Q99ZW2", [{"uniprot_type": "Binding site", "description": "", "label": "Binds Mn2+", "start": 9, "end": 10}])
+    limits = {f["label"]: (f["start"] + 1, f["end"]) for f in marks if f["uniprot_type"] == "Domain"}
+    assert limits["HNH"] == (775, 908) and limits["REC2"] == (180, 307) and limits["PAM-interacting domain"] == (1099, 1368)
+    assert "Binds Mn2+" not in {f["label"] for f in marks} and all(f["source"] == "PMID:24529477" for f in marks)
+    dead = [{"pos": 10}, {"pos": 840}]
+    from import_uniprot_features import lost_residue
+    left = {f["start"] + 1 for f in marks if f["uniprot_type"] == "Active site" and not lost_residue(f, dead)}
+    assert left == {762, 839, 863, 983, 986}
