@@ -87,3 +87,10 @@ def test_a_citation_names_a_release_only_if_it_holds_this_sequence(monkeypatch):
     assert B.citation(part) == "X. Plasmidpedia, release 2026.12.26. https://w3id.org/seqmake/parts/part/x"
     for other in ({**part, "sequence": "ACGA"}, {**part, "slug": "new"}):
         assert "release" not in B.citation(other) and "Plasmidpedia, " in B.citation(other)
+
+
+def test_the_contributors_are_one_click_from_every_page():
+    import build_site as B
+    assert 'href="../../contributors/">Contributors</a>' in B.page("x", "A page.", "", "../../")
+    home = (ROOT / "tools" / "site_templates" / "index.html").read_text()
+    assert 'href="contributors/"' in home and "without giving your name" in home
