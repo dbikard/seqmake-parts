@@ -411,6 +411,18 @@ def test_the_file_names_a_gene_no_part_matches_even_when_it_is_fused_to_one(page
 
 
 @engine
+def test_a_longer_feature_of_the_file_around_a_known_part_is_left_out(page):
+    part = _part("tL3")
+    whole = _filler(300, 81) + part + _filler(300, 82)
+    a, b = 300, 300 + len(part)
+    r = _annotate(page, _file(whole, ("terminator", a - 110, b + 40, 1, {"label": "my long terminator"}),
+                              ("misc_feature", b - 3, b + 60, 1, {"label": "my neighbour"})), "x.gb")
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    assert "my long terminator" not in drawn and "my neighbour" in drawn
+    assert {m["yours"]: m["drawn"] for m in r["insights"]["map_check"]["only_yours"]} == {"my long terminator": False, "my neighbour": True}
+
+
+@engine
 @pytest.mark.parametrize("kind,name,size,primer", [
     ("primer_bind", "M13 rev", 20, True), ("misc_feature", "Primer-geneX-11F", 21, True), ("misc_feature", "seq primer 2", 18, True),
     ("primer_bind", "primer binding site", 18, False), ("misc_feature", "PBS", 18, False),

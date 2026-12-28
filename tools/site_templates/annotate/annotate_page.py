@@ -169,7 +169,8 @@ def is_primer(f) -> bool:
 
 def fill_gaps(rec: SeqRecord, unmatched: list) -> list:
     """The visitor's features that say something where the catalog has nothing: those with a name, of 10 bases
-    or more, with less than half of their bases on known parts. Copies, marked as theirs, to draw on the map."""
+    or more, that lie on no known part (up to 5 shared bases, as neighbours often have, do not count). A gene may
+    hold one, as a fusion does, if it covers less than half of the gene. Copies, marked as theirs, to draw on the map."""
     known = bytearray(len(rec.seq))
     for g in rec.features:
         if g.location is not None and _part_slug(g) and not is_minor(g):
@@ -179,7 +180,10 @@ def fill_gaps(rec: SeqRecord, unmatched: list) -> list:
     # many files write a gene twice, as gene and as CDS: the CDS says more
     for f in sorted(unmatched, key=lambda f: f.type == "gene"):
         spot, size = (str(f.location), own_label(f)), len(f.location)
-        if spot in seen or own_label(f) == f.type or size < 10 or 2 * sum(sum(known[int(p.start):int(p.end)]) for p in f.location.parts) >= size:
+        if spot in seen or own_label(f) == f.type or size < 10:
+            continue
+        on_parts = sum(sum(known[int(p.start):int(p.end)]) for p in f.location.parts)
+        if 2 * on_parts >= size or (on_parts > 5 and f.type not in ("CDS", "gene")):
             continue
         seen.add(spot)
         g = copy.deepcopy(f)
