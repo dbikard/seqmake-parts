@@ -1026,7 +1026,7 @@ def main() -> int:
                 f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
 
     (out / "about").mkdir()
-    (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
+    (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how to check what a page says.",
                                                    (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
     (out / "privacy").mkdir()
