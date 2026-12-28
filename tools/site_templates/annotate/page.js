@@ -361,7 +361,9 @@
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       f.push(`Copy number of the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
     }
-    if (p.markers.length) f.push(`Marker genes: ${p.markers.map((m) => `<b>${esc(m)}</b>`).join(", ")}.`);
+    // AmpR and the like are resistances; URA3 and the like let a strain grow without a nutrient
+    for (const [what, those] of [["Resistance genes", p.markers.filter((m) => m.endsWith("R"))], ["Nutritional marker genes", p.markers.filter((m) => !m.endsWith("R"))]])
+      if (those.length) f.push(`${what}: ${those.map((m) => `<b>${esc(m)}</b>`).join(", ")}.`);
     return f.join(" ");
   }
 
