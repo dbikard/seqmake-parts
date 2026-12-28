@@ -239,8 +239,19 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     plac = next(i for i, n in enumerate(names) if n.startswith("Plac"))
     rows.nth(plac).locator("button").first.click()
     assert rows.nth(plac).locator('.plist a[href="../parts/Plac/"]').count() == 1
-    page.query_selector(".map iframe").content_frame().locator("svg text", has_text="SpCas9").first.click()
-    page.wait_for_function("n => document.querySelector('#feats > li.open b')?.textContent === n", arg=fusion, timeout=5000)
+    # on the map, a click on a name selects that part, and a click anywhere on the arrow the whole fusion
+    drawn, opened = page.query_selector(".map iframe").content_frame(), "n => document.querySelector('#feats > li.open b')?.textContent === n"
+    drawn.locator("svg text", has_text="SpCas9").first.click()
+    page.wait_for_function(opened, arg="SpCas9", timeout=5000)
+    page.wait_for_timeout(500)
+    assert drawn.locator("svg text", has_text="HNH").count()
+    color = page.evaluate("Site.typeColor('editing')")
+    bands = drawn.locator(f'svg path[fill="{color}" i]')
+    assert bands.count(), "SpCas9 is not drawn in the color of its card"
+    x, y = bands.first.evaluate("(p) => { const m = p.getPointAtLength(p.getTotalLength() * .2).matrixTransform(p.getScreenCTM()); const s = p.ownerSVGElement.querySelector('circle').getBoundingClientRect(), cx = s.x + s.width / 2, cy = s.y + s.height / 2, d = Math.hypot(m.x - cx, m.y - cy); return [m.x - (m.x - cx) / d * 6, m.y - (m.y - cy) / d * 6]; }")
+    box = page.query_selector(".map iframe").bounding_box()
+    page.mouse.click(box["x"] + x, box["y"] + y)
+    page.wait_for_function(opened, arg=fusion, timeout=5000)
     # beside a stretch no part covers, the reading frame has the card, with its search, and the known part is below it
     page.fill("#q", pad(300) + "TAATTAATTAA" + coding("EGFP") + "".join(codon[rnd.choice("ACDEFGHIKLMNPQRSTVWY")] for _ in range(260)) + "TAA" + pad(300))
     page.keyboard.press("Enter")
