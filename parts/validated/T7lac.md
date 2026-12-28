@@ -4,7 +4,7 @@ T7lac is a T7 promoter followed by a lac operator: T7 RNA polymerase transcribes
 
 ## Origin
 
-Dubendorff & Studier placed a lac operator at different positions relative to a T7 promoter. With the operator centred 15 bp downstream of the RNA start, LacI strongly repressed transcription, and they named this combination T7lac. They used it in the pET-10 and pET-11 vector series (PMID 1902522). This 62 bp part starts at the G of a BglII site (AGATCT) and has 19 bp of vector sequence before the promoter.
+In 1989 Giordano and colleagues repressed T7 promoters from a lac operator centred 14 to 27 bp after the RNA start ([PMID 2693210](https://pubmed.ncbi.nlm.nih.gov/2693210/)). Dubendorff & Studier placed a lac operator at different positions relative to a T7 promoter. With the operator centred 15 bp downstream of the RNA start, LacI strongly repressed transcription, and they named this combination T7lac. They used it in the pET-10 and pET-11 vector series (PMID 1902522). This 62 bp part starts at the G of a BglII site (AGATCT) and has 19 bp of vector sequence before the promoter.
 
 ## Properties
 

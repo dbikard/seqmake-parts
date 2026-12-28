@@ -1,7 +1,7 @@
 The bleomycin resistance protein of *Streptoalloteichus hindustanus* (Sh ble, 124 residues). It protects cells from Zeocin, phleomycin and bleomycin by binding the drug.
 
 ## Origin
-Bleomycin, which cuts DNA, is made by actinomycetes, which have a resistance mechanism against it ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)). The protein encoded by a *ble* gene cloned from such producers binds bleomycin reversibly, one to one, and the bound drug can no longer cut DNA ([PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/)). The sequence is that of [UniProt P17493](https://www.uniprot.org/uniprotkb/P17493/).
+Bleomycin, which cuts DNA, is made by actinomycetes, which have a resistance mechanism against it ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)). This one comes from an actinomycete that makes tallysomycin, a relative of bleomycin ([PMID 26512730](https://pubmed.ncbi.nlm.nih.gov/26512730/)). Its protein binds bleomycin reversibly, one to one, and the bound drug can no longer cut DNA ([PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/)). The sequence is that of [UniProt P17493](https://www.uniprot.org/uniprotkb/P17493/).
 
 ## Properties
 - **Structure:** the 14-kDa chain has two halves with the same fold but no sequence similarity. The functional form is a dimer, whose subunits exchange part of their chains ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)).
