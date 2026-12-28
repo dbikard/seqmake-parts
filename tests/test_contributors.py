@@ -94,3 +94,11 @@ def test_the_contributors_are_one_click_from_every_page():
     assert 'href="../../contributors/">Contributors</a>' in B.page("x", "A page.", "", "../../")
     home = (ROOT / "tools" / "site_templates" / "index.html").read_text()
     assert 'href="contributors/"' in home and "without giving your name" in home
+
+
+def test_what_is_counted_is_on_the_privacy_page_linked_from_every_page():
+    import build_site as B
+    T = ROOT / "tools" / "site_templates"
+    assert 'href="../privacy/">Privacy</a>' in B.page("x", "A page.", "", "../")
+    assert 'id="counted"' in (T / "privacy.html").read_text() and "../privacy/#counted" in (T / "annotate" / "index.html").read_text()
+    assert "GoatCounter" not in (T / "about.html").read_text()
