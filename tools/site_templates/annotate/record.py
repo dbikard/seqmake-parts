@@ -295,10 +295,11 @@ def _called(f, cards: dict) -> str:
     return next((r[0] for r in c.get("relatives") or [] if plain == r[0]), None) or _names(c, slug_of(f))
 
 
-def _drop_changes(rec, raw: str) -> None:
-    """Take the marks of single changes off a feature that turned out to be another part."""
+def _drop_changes(rec, raw: str, but=()) -> None:
+    """Take the marks of single changes off a feature that turned out to be another part, or to start elsewhere:
+    all ``but`` those that still hold."""
     rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and g.type == "misc_feature"
-                    and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers["label"][0])))]
+                    and (m := re.fullmatch(r"([A-Z]\d+[A-Z])(_\d+)?", str(g.qualifiers["label"][0]))) and m[1] not in but)]
 
 
 def _set_span(f, lo: int, hi: int, n: int) -> None:
