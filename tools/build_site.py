@@ -510,11 +510,11 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
         more = f'<details><summary>{len(links) - 3} more parts</summary>{", ".join(links[3:])}</details>' if len(links) > 3 else ""
         iri = f"<br>{BASE_IRI}/part/{E(w['parts'][0])}" if len(links) == 1 else ""
         return f'<li>{head}<br><span class="src">{told(p, w)}{iri}</span>{more}</li>'
-    order, urls = sorted(people(), key=lambda p: (-len(p["work"]), p["name"])), ["contributors/"]
+    order, urls = contributors.alphabetical(people()), ["contributors/"]
     (out / "contributors").mkdir()
     li = "".join(f'<li><a href="{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{count(p)}</span></li>' for p in order)
     (out / "contributors" / "index.html").write_text(page("Contributors", "The people whose work is in Plasmidpedia.",
-        f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/#credit">How your name gets here</a></p>'
+        f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/#credit">How your name gets here</a></p><p class="src">{E(contributors.TRUST)}</p>'
         + (f'<ul class="tlist">{li}</ul>' if li else '<p>Nobody is listed yet. Correct or add a part, leave your name in the form, and yours can be the first.</p>'
            f'<p class="acts">{suggest_button("Add a part", cls="btn", suggest="missing")}<a class="btn" href="../parts/">Find a part you know well</a></p>')
         + '</div>', "../"), encoding="utf-8")
@@ -526,7 +526,7 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
         who = " ".join(x for x in (orcid(p), site) if x)
         (d / "index.html").write_text(page(p["name"], f"What {p['name']} contributed to {NAME}.",
             f'<div class="w page"><h1>{E(p["name"])}</h1><p>{count(p)} in {NAME}, a free catalog of the parts found on plasmids.</p>'
-            f'{f"<p>{who}</p>" if who else ""}<h2>Contributions</h2><ul class="tlist">{rows}</ul>'
+            f'{f"<p>{who}</p>" if who else ""}<h2>Contributions</h2><p class="src">{E(contributors.TRUST)}</p><ul class="tlist">{rows}</ul>'
             f'<h2>For a CV</h2><p>Contributor to {NAME}, a free catalog of plasmid parts: {count(p)}. {BASE_IRI}/contributors/{E(p["id"])}/</p></div>', "../../"), encoding="utf-8")
         urls.append(f"contributors/{p['id']}/")
     return urls

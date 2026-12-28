@@ -15,6 +15,8 @@ did it themselves, they had the idea and an agent made the change, or an agent
 worked on its own under their responsibility. Somebody always answers for what an
 agent does, so an agent is named beside a person, never alone. ``parts`` may name
 many parts for one piece of work; work on the catalog as a whole has none.
+Contributors describe their own part, and we take their word for it: a merge checks
+the change against its source, not whose idea it was. The site says so (TRUST).
 A person is listed only if they asked for it, under the name they gave; ``orcid``
 and ``url`` are optional. ``link`` leads to the public suggestion or pull request,
 so that every credit can be checked.
@@ -22,7 +24,7 @@ so that every credit can be checked.
   python tools/contributors.py check
   python tools/contributors.py add --id jdoe --name "Jane Doe" [--orcid ...] --part ColE1 \
       --said "Corrected the copy number, from the 1988 paper." --role did [--agent Claude] --link URL
-  python tools/contributors.py cite       # the authors for CITATION.cff, by number of contributions
+  python tools/contributors.py cite       # the authors for CITATION.cff, by family name
 """
 from __future__ import annotations
 
@@ -36,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "contributors"
 ROLES = {"did": "did it themselves", "idea": "had the idea or spotted the mistake; an agent made the change",
          "responsible": "answers for an agent that worked on its own"}
+TRUST = "Contributors describe their own part in the work, and how much an AI agent did. We check each change against its source, but we cannot check who did what."
 LONGEST = 140                              # a sentence, not a report: the link has the rest
 
 
@@ -106,9 +109,14 @@ def by_part(people: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
     return {s: sorted(rows, key=lambda r: r[1].get("date", "")) for s, rows in out.items()}
 
 
+def alphabetical(people: list[dict]) -> list[dict]:
+    """By family name. Not by number of contributions: that would reward many small ones."""
+    return sorted(people, key=lambda p: (p["name"].rpartition(" ")[2].casefold(), p["name"].casefold()))
+
+
 def cite(people: list[dict]) -> str:
     rows = []
-    for p in sorted(people, key=lambda p: (-len(p["work"]), p["name"])):
+    for p in alphabetical(people):
         given, _, family = p["name"].rpartition(" ")
         rows.append(f"  - family-names: {family}" + (f"\n    given-names: {given}" if given else "")
                     + (f"\n    orcid: https://orcid.org/{p['orcid']}" if p.get("orcid") else ""))

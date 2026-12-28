@@ -203,7 +203,9 @@ python tools/contributors.py add --id jdoe --name "Jane Doe" --orcid 0000-0002-1
 
 `--said` is one plain sentence on what the person did. It is written with the change, not worked out from the
 files afterwards, because the files do not show whose idea it was. The contributor sees it and agrees to it;
-whoever merges checks that it is true and holds no praise. One piece of work on many parts gets one sentence
+whoever merges checks that it fits the change and holds no praise. Whose idea it was, and how much an agent did,
+is the contributor's word: nobody can verify it, the site says so, and both kinds of credit count the same. "Checked" is
+the one word to be strict about: use it only when the contributor names the source and quotes the passage they read. One piece of work on many parts gets one sentence
 (repeat `--part`).
 
 `--role` is the person's part in it. An agent is always named beside the person who answers for its work, never alone:

@@ -66,6 +66,15 @@ def test_pages_name_the_people(tmp_path):
     assert "https://w3id.org/seqmake/parts/part/PT7" in own and "https://w3id.org/seqmake/parts/contributors/example/" in own
 
 
+def test_the_site_says_what_rests_on_trust(tmp_path):
+    many = {**JANE, "id": "zoe", "name": "Zoe Adams", "work": JANE["work"][:1]}
+    _pages(tmp_path, [JANE, many])
+    listed = (tmp_path / "out" / "contributors" / "index.html").read_text()
+    assert listed.index("Zoe Adams") < listed.index("Example Contributor")          # by family name, not by number
+    for page in (listed, (tmp_path / "out" / "contributors" / "zoe" / "index.html").read_text()):
+        assert "we cannot check who did what" in page
+
+
 def test_with_nobody_listed_the_page_invites(tmp_path):
     assert "contributors/" in _pages(tmp_path, [])
     assert "Nobody is listed yet" in (tmp_path / "out" / "contributors" / "index.html").read_text()
