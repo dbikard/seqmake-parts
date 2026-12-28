@@ -392,14 +392,22 @@ def test_the_files_own_features_are_compared_and_kept(page):
     assert "pUC_ori" in {m["slug"] for m in c["new"]}
     out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}
-    assert {"my region", "my primer"} <= labels and "my amp gene" not in labels
-    # primers are not shown, under whatever type they were drawn; the download keeps them
-    assert "my primer" not in {f["label"] for f in r["molecule"]["features"]} and r["n_primers"] == 1
-    # without what only the file names: neither on the map nor in the download
-    bare = json.loads(page.frames(json.dumps({"kept": False})))
-    assert not {"my region", "an epitope"} & {f["label"] for f in bare["molecule"]["features"]}
-    assert not {"my region", "my primer"} & set(re.findall(r'/label="([^"]*)"', json.loads(page.rest())["genbank"]))
-    assert "my region" in {f["label"] for f in json.loads(page.frames("{}"))["molecule"]["features"]}
+    # the file fills the gaps: a name where no part is, not one inside a known gene, and no primer; the download is the map
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    for names in (labels, drawn):
+        assert "my region" in names and not {"my amp gene", "an epitope", "my primer"} & names
+    assert {m["yours"]: m["drawn"] for m in c["only_yours"]} == {"my region": True, "an epitope": False} and r["n_primers"] == 1
+
+
+@engine
+def test_the_file_names_a_gene_no_part_matches_even_when_it_is_fused_to_one(page):
+    gene, tag = _open(400, 71), _coded(_part("mCherry").rstrip("*"))
+    whole = _filler(200, 72) + gene + tag + _filler(200, 73)
+    r = _annotate(page, _file(whole, ("CDS", 200, 200 + len(gene) + len(tag), 1, {"label": "abcX-mCherry"}),
+                              ("misc_feature", 200 + len(gene) + 30, 200 + len(gene) + 120, 1, {"label": "my note in mCherry"}),
+                              ("misc_feature", 20, 60, 1, {"label": "misc_feature"})), "x.gb")
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    assert "abcX-mCherry" in drawn and "my note in mCherry" not in drawn
 
 
 @engine
@@ -587,11 +595,11 @@ def test_the_second_exon_of_a_gene_is_found(flip, turn):
 
 @engine
 def test_a_feature_over_the_whole_circle_is_drawn_whole(page):
-    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
-    n = len(puc)
+    whole = _filler(2600, 74)           # no part on it: the file's own name is drawn
+    n = len(whole)
     for where in (f"join(1001..{n},1..1000)", f"complement(join(1001..{n},1..1000))", f"1..{n}"):
         gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
-              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {puc}\n//\n")
+              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {whole}\n//\n")
         r = json.loads(page.annotate(gb.encode(), "x.gb", True))
         assert "error" not in r
         f = next(f for f in r["molecule"]["features"] if f["label"] == "all of it")
@@ -978,6 +986,23 @@ def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
     r = _annotate(page, _filler(300, 291) + "ATG" + _coded(q[1:-8] + "FPDWKAWS") + _filler(300, 292))
     f = next(f for f in r["insights"]["findings"] if f["slug"] == "lacI")
     assert f["title"] == "lacI ends in another way" and "FPDWKA" in f["text"] and f["minor"]
+
+
+@engine
+def test_a_renamed_protein_keeps_the_marks_of_its_changes_in_a_fusion(page):
+    nls, cas = _part("NLS_nucleoplasmin").rstrip("*"), _changed("dCas9", "N863A")
+    r = _annotate(page, _filler(300, 61) + _coded("M" + nls + cas) + _filler(300, 62))
+    marks = {f["label"]: f["parent"] for f in r["molecule"]["features"] if f["label"] in ("D10A", "N863A")}
+    assert "N863A" in marks and all("Cas9" in x and "NLS" not in x for x in marks.values()), marks
+
+
+@engine
+def test_the_marks_of_a_protein_with_a_published_name_are_numbered_like_its_name(page):
+    emerald = _changed("EGFP", "L65F", "S73A", "N150K", "M154T", "I168T")
+    r = _annotate(page, _filler(300, 63) + _coded(emerald) + _filler(300, 64))
+    top = next(f["label"] for f in r["molecule"]["features"] if "Emerald" in f["label"])
+    marks = {f["label"] for f in r["molecule"]["features"] if f.get("parent") == top}
+    assert top == "Emerald L64F" and "L64F" in marks and "L65F" not in marks, (top, marks)
 
 
 @engine

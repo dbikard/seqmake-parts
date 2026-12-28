@@ -110,7 +110,7 @@
   function run() {
     if (!worker) { setTimeout(run, 150); return; }
     if (busy) { again = true; return; }
-    busy = true; kept = true; view(false);
+    busy = true; view(false);
     if (ready) progress(.93);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
     const bytes = input.bytes.slice(0);
@@ -141,22 +141,17 @@
 
   // ---------------------------------------------------------------- the result
   let items = [], mol = null, sel = null, kid = null, minor = false, cuts = false, map = null, seq = null, toExact = null;
-  let kept = true;           // what only the visitor's file names, on the map and in the download
-  const choices = () => JSON.stringify({ ...orfs.set, kept });
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
   function setOrfs(change) {
     Object.assign(orfs.set, change);
     try { localStorage.setItem("orfs", JSON.stringify(orfs.set)); } catch { /* for this visit only */ }
-    ask();
-  }
-  function ask() {
     if (orfs.due) return;
     orfs.due = true;                       // one click may set two things
     setTimeout(() => {
       orfs.due = false; orfs.asked = ++orfs.last;
-      worker.postMessage({ type: "orfs", id: orfs.asked, orfs: choices() });
+      worker.postMessage({ type: "orfs", id: orfs.asked, orfs: JSON.stringify(orfs.set) });
       update();
     });
   }
@@ -186,7 +181,7 @@
     const told = new Set(r.insights.stories.map((s) => s.slug)), seen = new Set();
     items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
       .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
-    if (r.kept !== false) for (const x of r.insights.map_check?.only_yours || []) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
+    for (const x of (r.insights.map_check?.only_yours || []).filter((y) => y.drawn)) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
     for (const x of r.orfs) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
     for (const x of items) {
@@ -277,7 +272,7 @@
   let finding = null, asks = 0;            // {id, protein, error}: the last one asked for; id 0 when answered
   function find(x) {
     finding = { id: ++asks, protein: x.protein };
-    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: choices() });
+    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: JSON.stringify(orfs.set) });
     paint(false);
   }
   function protein(x) {
@@ -337,15 +332,17 @@
   function fileCheck(c) {
     $("filecheck").hidden = !c;
     if (!c) return;
+    const on = c.only_yours.filter((x) => x.drawn), off = c.only_yours.filter((x) => !x.drawn);
     const renamed = c.matched.filter((m) => !m.same_name), link = (x, t) => x.slug ? `<a href="${partUrl(x.slug)}">${esc(t)}</a>` : esc(t);
     const table = (title, head, rows) => rows.length ? `<details class="flist"><summary>${title}</summary><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></details>` : "";
     const pos = (x) => `<td class="num">${range(x)}</td>`;
     $("filecheck").innerHTML = `<h2>Compared with your file</h2><p>${num(c.matched.length)} of the ${plural(c.n_own, "feature")} in your file match a part here`
       + (c.new.length ? `, and ${plural(c.new.length, "part")} found here ${c.new.length === 1 ? "is" : "are"} not in your file` : "") + "."
-      + (!c.only_yours.length ? "" : shown.kept === false ? " What only your file names is left out of the map and the download." : " What only your file names stays on the map and in the download; the button above the map leaves it out.")
-      + (shown.n_primers ? ` ${plural(shown.n_primers, "primer")} in your file ${shown.n_primers === 1 ? "is" : "are"} not shown${shown.kept === false ? "" : ", but the download keeps them"}.` : "") + "</p>"
+      + (on.length ? ` ${on.length === 1 ? "One name of yours is" : `${num(on.length)} names of yours are`} on the map, where no part here has one.` : "")
+      + (shown.n_primers ? ` ${plural(shown.n_primers, "primer")} in your file ${shown.n_primers === 1 ? "is" : "are"} not shown.` : "") + " The download has what the map shows.</p>"
       + table(`${plural(c.new.length, "part")} not in your file`, ["Part", "Position"], c.new.map((x) => `<tr><td>${link(x, x.label)}</td>${pos(x)}</tr>`))
-      + table(`${plural(renamed.length, "feature")} with another name here`, ["In your file", "Here", "Position"], renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${link(x, x.ours)}</td>${pos(x)}</tr>`));
+      + table(`${plural(renamed.length, "feature")} with another name here`, ["In your file", "Here", "Position"], renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${link(x, x.ours)}</td>${pos(x)}</tr>`))
+      + table(`${plural(off.length, "feature")} left out: on known parts, or without a name`, ["In your file", "Position"], off.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}</tr>`));
   }
   function gaps(all, short) {
     $("gaps").hidden = !all.length && !short.length;
@@ -380,7 +377,7 @@
   }
   function reframe(r) {                    // other open reading frames
     Object.assign(shown, r);
-    refill(); paint(false); update(); fileCheck(shown.insights.map_check); gaps(r.beside, shown.insights.short_gaps || []); offer(null);
+    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(null);
     if (sel !== null) point();
   }
   function offer(genbank) {
@@ -401,8 +398,6 @@
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
     $("cutters").setAttribute("aria-pressed", "false");
-    const theirs = x.map_check?.only_yours.length || 0; kept = true;
-    $("theirs").hidden = !theirs; $("theirs").setAttribute("aria-pressed", "true"); $("theirs").textContent = `Named only by your file (${theirs})`;
     const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
     $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
@@ -416,7 +411,6 @@
   }
 
   $("cutters").onclick = () => { cuts = !cuts; $("cutters").setAttribute("aria-pressed", cuts); views(); if (sel !== null) point(); };
-  $("theirs").onclick = () => { if (busy) return; kept = !kept; $("theirs").setAttribute("aria-pressed", kept); ask(); };
   $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
   // a stretch of the plasmid that is no feature: the feature it touches most is opened, else it is only pointed out
