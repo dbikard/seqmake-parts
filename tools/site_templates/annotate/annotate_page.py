@@ -369,12 +369,24 @@ _BOOKKEEPING = ("source", "library_tier", "part_status", "partial_match", "trunc
                 "truncated_original_type", "tier")
 
 
+def piece_note(f) -> str:
+    """What the file says of a piece of a part, for a reader who has only the file."""
+    slug = _part_slug(f)
+    card = _cards.get(slug, {})
+    whole, name = card.get("bp") or 0, card.get("name", slug)
+    span = re.search(r"\((\d+)-(\d+)\)", display_label(f))
+    where = f": positions {span[1]}-{span[2]}" + (f" of {whole}" if whole >= int(span[2]) else "") if span else ""
+    return f"Fragment of {name}{where}. Not the whole part."
+
+
 def for_download(rec: SeqRecord) -> SeqRecord:
     """The annotated record as the visitor downloads it: each catalog part
     also carries its common names (/synonym), so a file opened elsewhere says
     "T7 promoter" next to PT7. Only in the download: on the engine's own
     features /synonym means a feature's former names, which it merges on. The
-    engine's own bookkeeping is left out: it means nothing outside it."""
+    engine's own bookkeeping is left out: it means nothing outside it. A whole,
+    unchanged part says in a note what it is. A piece of a part says that it is
+    one, and carries none of the names of the whole."""
     import copy
     out = copy.deepcopy(rec)
     out.annotations.pop("own_features", None)
@@ -387,6 +399,15 @@ def for_download(rec: SeqRecord) -> SeqRecord:
             f.qualifiers["note"] = [n for n in notes if not n.startswith("demoted from")]
             if not f.qualifiers["note"]:
                 del f.qualifiers["note"]
+        if is_piece_of_part(f, _cards):
+            # the other names of the whole gene would make a leftover piece of it read as a working one
+            f.qualifiers.pop("synonym", None)
+            f.qualifiers["note"] = [piece_note(f), *map(str, f.qualifiers.get("note", []))]
+            continue
+        card = _cards.get(_part_slug(f), {})
+        if card.get("about") and display_label(f) == card.get("name") and not is_minor(f):
+            # what the part is, in one sentence; not on a changed part, of which it may not hold
+            f.qualifiers["note"] = [card["about"], *(n for n in map(str, f.qualifiers.get("note", [])) if n != card["about"])]
         syn = _synonyms.get(_part_slug(f), [])
         if not syn:
             continue

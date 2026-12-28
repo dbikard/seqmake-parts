@@ -280,6 +280,41 @@ def test_download_carries_common_names(page):
 
 
 @engine
+def test_the_download_says_that_a_piece_of_a_gene_is_a_piece(page):
+    """A reader of the file alone took a leftover of a resistance gene, listed with all its names, for a working one."""
+    end = ("GATCTTCCTTCAGGTTATGACCATCTGTGCCAGTTCGTAATGTCTGGTCAACTTTCCGACTCTGAGAAACTTCTGGAATCG"
+           "CTAGAGAATTTCTGGAATGGGATTCAGGAGTGGACAGAACGACACGGATATATAGTGGATGTGTCAAAACGCATACCATTT")      # the last 162 bases of aadD1
+    r = _annotate(page, (">x\n" + "ACGGTTCATG" * 20 + end + "GGATTCACCA" * 20).encode(), "x.fasta")
+    from Bio import SeqIO
+    import io
+    f = next(f for f in SeqIO.read(io.StringIO(r["genbank"]), "genbank").features if f.qualifiers["label"][0].startswith("aadD1"))
+    assert f.qualifiers["note"] == ["Fragment of aadD1: positions 598-759 of 759. Not the whole part."]
+    assert "synonym" not in f.qualifiers
+
+
+@engine
+def test_the_download_says_what_a_whole_part_is(page):
+    """In one sentence, for a person or an agent with the file alone; never on a changed part."""
+    from Bio import SeqIO
+    import io
+    fs = list(SeqIO.read(io.StringIO(_annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)["genbank"]), "genbank").features)
+    pbla = next(f for f in fs if f.qualifiers["label"][0] == "Pbla")
+    assert " ".join(pbla.qualifiers["note"][0].split()) == page._cards["Pbla"]["about"]
+    gene = next(f for f in fs if f.qualifiers["label"][0] == "blaTEM-116")
+    assert page._cards["blaTEM-116"]["about"] in " ".join(gene.qualifiers["note"]).replace("  ", " ")
+    from Bio.Seq import Seq
+    start = "ATGAGTATTCAACATTTCCG"
+    s = PUC19 if start in PUC19 * 2 else str(Seq(PUC19).reverse_complement())
+    s = (s * 2)[(s * 2).index(start) - 100:][:len(s)]
+    assert s[100 + 3 * 163:][:3] in ("GAA", "GAG")
+    changed = s[:100 + 3 * 163] + "AAA" + s[103 + 3 * 163:]
+    fs = SeqIO.read(io.StringIO(_annotate(page, changed)["genbank"]), "genbank").features
+    gene = next(f for f in fs if f.qualifiers["label"][0].startswith("blaTEM") and f.type == "CDS")
+    assert gene.qualifiers["label"][0] != "blaTEM-116"
+    assert page._cards["blaTEM-116"]["about"] not in " ".join(gene.qualifiers.get("note", []))
+
+
+@engine
 def test_view_features_carry_common_names_for_the_hover_card(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
     pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
@@ -931,12 +966,11 @@ def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
 
 
 @engine
-@pytest.mark.parametrize("base,name", [("cas9", "SpG"), ("nCas9_D10A", "SpG (D10A)"), ("dCas9", "SpG (D10A, H840A)")])
+@pytest.mark.parametrize("base,name", [("cas9", "SpG"), ("nCas9_D10A", "SpG [D10A]"), ("dCas9", "SpG [D10A, H840A]")])
 def test_a_published_cas9_variant_is_named(page, base, name):
     q = _changed(base, "D1135L", "S1136W", "G1218K", "E1219Q", "R1335Q", "T1337R")
     r = _annotate(page, _filler(300, 301) + "ATG" + _coded(q[1:]) + _filler(300, 302))
-    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
-    assert f["title"].endswith(" here is " + name) and "NGN" in f["text"] and not f["minor"]
+    assert name in [f["label"] for f in r["molecule"]["features"]]
 
 
 def _open(aa, seed):
@@ -1184,12 +1218,15 @@ def test_a_fluorescent_protein_split_near_its_start_is_whole(page):
 
 
 @engine
-def test_a_changed_scrap_of_a_recombination_site_gets_no_name(page):
+def test_a_changed_scrap_of_a_recombination_site_is_not_shown_unasked(page):
     site = _part("HK022_attP")[171:245]
     for i in (5, 14, 25, 36, 47, 58):
         site = site[:i] + ("A" if site[i] != "A" else "C") + site[i + 1:]
     r = _annotate(page, _filler(300, 811) + site + _filler(300, 812))
-    assert not any("HK022" in f["label"] for f in r["molecule"]["features"])
+    # it may be named behind "Show minor", as what it is: a piece of HK022 attP with its changes counted
+    assert all(f["qualifiers"].get("tier") == ["minor"] for f in r["molecule"]["features"])
+    assert not any("Gateway" in f["label"] for f in r["molecule"]["features"])
+    assert all(f["minor"] for f in r["insights"]["findings"])
 
 
 @engine
