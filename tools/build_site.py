@@ -642,7 +642,7 @@ def home_page(manifest: dict) -> str:
     for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": f"{len(claims):,}",
                  "N_CONFIRMED": f"{sum(map(is_confirmed, claims)):,}"}.items():
         body = body.replace("{{" + k + "}}", v)
-    return page(f"{NAME}: annotate a plasmid, or look up a part",
+    return page(f"{NAME}: know what's on your plasmid",
                 "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True)
 
 

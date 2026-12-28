@@ -2,7 +2,7 @@
 
 # Plasmidpedia
 
-**What is on your plasmid?** [Paste a sequence](https://plasmidpedia.github.io/annotate/)
+**Know what's on your plasmid.** [Paste a sequence](https://plasmidpedia.github.io/annotate/)
 and get a map of its known parts, including pieces your file may not name; what they
 do and where they came from, with the papers; and how your copy differs. It runs in your browser and the sequence stays on
 your computer, unless you click a BLAST link, which sends that stretch to NCBI.
