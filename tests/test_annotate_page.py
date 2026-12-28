@@ -423,6 +423,17 @@ def test_a_longer_feature_of_the_file_around_a_known_part_is_left_out(page):
 
 
 @engine
+def test_the_same_element_named_twice_in_the_file_is_drawn_once(page):
+    whole = _filler(1500, 83)
+    r = _annotate(page, _file(whole, ("terminator", 100, 372, -1, {"label": "my terminator"}),
+                              ("terminator", 114, 361, 1, {"label": "my terminator again"}),
+                              ("terminator", 120, 200, 1, {"label": "a piece in it"}),
+                              ("terminator", 340, 600, 1, {"label": "the next one"})), "x.gb")
+    drawn = {f["label"] for f in r["molecule"]["features"]}
+    assert {"my terminator", "a piece in it", "the next one"} <= drawn and "my terminator again" not in drawn
+
+
+@engine
 @pytest.mark.parametrize("kind,name,size,primer", [
     ("primer_bind", "M13 rev", 20, True), ("misc_feature", "Primer-geneX-11F", 21, True), ("misc_feature", "seq primer 2", 18, True),
     ("primer_bind", "primer binding site", 18, False), ("misc_feature", "PBS", 18, False),
