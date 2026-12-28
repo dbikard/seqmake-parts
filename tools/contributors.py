@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
 """Who contributed what, so that the site can say so.
 
-``contributors.json`` lists the people whose work is in the catalog, each with
-what they did:
+``contributors/<id>.json`` holds one person whose work is in the catalog, with what
+they did. Each has a file of their own, so two people never edit the same one:
 
-    {"people": [{"id": "jdoe", "name": "Jane Doe", "orcid": "0000-0002-1825-0097", "url": "https://...",
-                 "work": [{"part": "ColE1", "did": "corrected", "what": "the copy number",
-                           "date": "2026-12-26", "link": "https://github.com/.../pull/1"}]}]}
+    {"id": "jdoe", "name": "Jane Doe", "orcid": "0000-0002-1825-0097", "url": "https://...",
+     "work": [{"parts": ["ColE1"], "said": "Pointed out that the copy number was measured at 42 °C.",
+               "role": "idea", "agent": "Claude",
+               "date": "2026-12-26", "link": "https://github.com/.../pull/1"}]}
 
-``did`` is one of DID below. A person is listed only if they asked for it, under
-the name they gave; ``orcid`` and ``url`` are optional. ``link`` leads to the
-public suggestion or pull request, so that every credit can be checked.
+``said`` is one plain sentence on what the person did, drafted with the change
+and approved by them with it. ``role`` is their part in it, one of ROLES: they
+did it themselves, they had the idea and an agent made the change, or an agent
+worked on its own under their responsibility. Somebody always answers for what an
+agent does, so an agent is named beside a person, never alone. ``parts`` may name
+many parts for one piece of work; work on the catalog as a whole has none.
+Contributors describe their own part, and we take their word for it: a merge checks
+the change against its source, not whose idea it was. The site says so (TRUST).
+A person is listed only if they asked for it, under the name they gave; ``orcid``
+and ``url`` are optional. ``link`` leads to the public suggestion or pull request,
+so that every credit can be checked.
 
   python tools/contributors.py check
-  python tools/contributors.py add --id jdoe --name "Jane Doe" [--orcid ...] --part ColE1 --did corrected --what "the copy number" --link URL
-  python tools/contributors.py cite       # the authors for CITATION.cff, by number of contributions
+  python tools/contributors.py add --id jdoe --name "Jane Doe" [--orcid ...] --part ColE1 \
+      --said "Corrected the copy number, from the 1988 paper." --role did [--agent Claude] --link URL
+  python tools/contributors.py cite       # the authors for CITATION.cff, by family name
 """
 from __future__ import annotations
 
@@ -25,8 +35,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILE = ROOT / "contributors.json"
-DID = {"added": "Added the part", "corrected": "Corrected", "completed": "Completed", "checked": "Checked", "reported": "Reported a mistake in"}
+FOLDER = ROOT / "contributors"
+ROLES = {"did": "did it themselves", "idea": "had the idea or spotted the mistake; an agent made the change",
+         "responsible": "answers for an agent that worked on its own"}
+TRUST = "Contributors describe their own part in the work, and how much an AI agent did. We check each change against its source, but we cannot check who did what."
+LONGEST = 140                              # a sentence, not a report: the link has the rest
 
 
 def orcid_ok(orcid: str) -> bool:
@@ -39,8 +52,13 @@ def orcid_ok(orcid: str) -> bool:
     return "0123456789X"[(12 - total % 11) % 11] == orcid[-1]
 
 
-def load(file: Path = FILE) -> list[dict]:
-    return json.loads(file.read_text(encoding="utf-8"))["people"]
+def load(folder: Path = FOLDER) -> list[dict]:
+    people = []
+    for f in sorted(folder.glob("*.json")):
+        people.append(json.loads(f.read_text(encoding="utf-8")))
+        if people[-1]["id"] != f.stem:
+            raise SystemExit(f"{f.name}: the file is named after the id in it, {people[-1]['id']}")
+    return people
 
 
 def problems(people: list[dict], slugs: set[str]) -> list[str]:
@@ -59,13 +77,26 @@ def problems(people: list[dict], slugs: set[str]) -> list[str]:
         if not p.get("work"):
             out.append(f"{who}: no contribution")
         for w in p.get("work", []):
-            if w.get("part") not in slugs:
-                out.append(f"{who}: no part {w.get('part')}")
-            if w.get("did") not in DID:
-                out.append(f"{who}: did is one of {', '.join(DID)}, not {w.get('did')}")
+            said, role = w.get("said", ""), w.get("role")
+            out += [f"{who}: no part {s}" for s in w.get("parts", []) if s not in slugs]
+            if not re.fullmatch(r"[A-Z].*[A-Za-z0-9)]\.", said) or len(said) > LONGEST or re.search(r"[.!?] [A-Z]", re.sub(r"\b[A-Z]\. ", "", said)):
+                out.append(f"{who}: said is one sentence of at most {LONGEST} characters, not {said!r}")
+            if role not in ROLES:
+                out.append(f"{who}: role is one of {', '.join(ROLES)}, not {role}")
+            elif bool(w.get("agent")) != (role != "did"):
+                out.append(f"{who}: {said!r} " + ("names an agent, so its role is idea or responsible" if role == "did" else "does not name the agent"))
             if not str(w.get("link", "")).startswith("https://"):
-                out.append(f"{who}: {w.get('part')} has no link to the public record of it")
+                out.append(f"{who}: {said!r} has no link to the public record of it")
     return out
+
+
+def share(person: dict, work: dict) -> str:
+    """What the agent did and who answers for it, always in the same words. Empty for work done by hand."""
+    if work["role"] == "idea":
+        return f"Change made by {work['agent']}."
+    if work["role"] == "responsible":
+        return f"Work done by {work['agent']}, under {person['name']}'s responsibility."
+    return ""
 
 
 def by_part(people: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
@@ -73,13 +104,19 @@ def by_part(people: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
     out: dict[str, list] = {}
     for p in people:
         for w in p["work"]:
-            out.setdefault(w["part"], []).append((p, w))
+            for slug in w.get("parts", []):
+                out.setdefault(slug, []).append((p, w))
     return {s: sorted(rows, key=lambda r: r[1].get("date", "")) for s, rows in out.items()}
+
+
+def alphabetical(people: list[dict]) -> list[dict]:
+    """By family name. Not by number of contributions: that would reward many small ones."""
+    return sorted(people, key=lambda p: (p["name"].rpartition(" ")[2].casefold(), p["name"].casefold()))
 
 
 def cite(people: list[dict]) -> str:
     rows = []
-    for p in sorted(people, key=lambda p: (-len(p["work"]), p["name"])):
+    for p in alphabetical(people):
         given, _, family = p["name"].rpartition(" ")
         rows.append(f"  - family-names: {family}" + (f"\n    given-names: {given}" if given else "")
                     + (f"\n    orcid: https://orcid.org/{p['orcid']}" if p.get("orcid") else ""))
@@ -92,9 +129,11 @@ def main() -> None:
     sub.add_parser("check")
     sub.add_parser("cite")
     a = sub.add_parser("add")
-    for x in ("id", "part", "did", "link"):
+    for x in ("id", "said", "link"):
         a.add_argument(f"--{x}", required=True)
-    for x in ("name", "orcid", "url", "what"):
+    a.add_argument("--part", action="append", default=[], help="repeat for several parts")
+    a.add_argument("--role", required=True, choices=ROLES, help="; ".join(f"{k}: they {v}" if k != "responsible" else f"{k}: the person {v}" for k, v in ROLES.items()))
+    for x in ("name", "orcid", "url", "agent"):
         a.add_argument(f"--{x}", default="")
     a.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
@@ -107,12 +146,13 @@ def main() -> None:
             p = {"id": a.id, "name": a.name, "work": []}
             people.append(p)
         p.update({k: getattr(a, k) for k in ("name", "orcid", "url") if getattr(a, k)})
-        p["work"].append({k: getattr(a, k) for k in ("part", "did", "what", "date", "link") if getattr(a, k)})
+        p["work"].append({k: v for k, v in (("parts", a.part), ("said", a.said), ("role", a.role), ("agent", a.agent), ("date", a.date), ("link", a.link)) if v})
     bad = problems(people, {f.stem for f in (ROOT / "parts").glob("*/*.json")})
     if bad:
         raise SystemExit("\n".join(bad))
     if a.cmd == "add":
-        FILE.write_text(json.dumps({"people": people}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        FOLDER.mkdir(exist_ok=True)
+        (FOLDER / f"{p['id']}.json").write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"contributors: {len(people)} people, {sum(len(p['work']) for p in people)} contributions")
 
 
