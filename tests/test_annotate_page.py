@@ -1025,7 +1025,8 @@ def test_the_marks_of_a_protein_with_a_published_name_are_numbered_like_its_name
     r = _annotate(page, _filler(300, 63) + _coded(emerald) + _filler(300, 64))
     top = next(f["label"] for f in r["molecule"]["features"] if "Emerald" in f["label"])
     marks = {f["label"] for f in r["molecule"]["features"] if f.get("parent") == top}
-    assert top == "Emerald L64F" and "L64F" in marks and "L65F" not in marks, (top, marks)
+    assert top == "Emerald L64F" and marks >= {"L64F", "S72A", "N149K", "M153T", "I167T"}, (top, marks)
+    assert not marks & {"L65F", "S71A", "N148K", "M152T", "I166T"}, marks  # neither counted from the start nor lowered twice
 
 
 @engine
