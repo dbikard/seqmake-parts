@@ -231,7 +231,7 @@
       const x = itemOf(f);
       return { ...f, qualifiers: q, label: name(f.label), color: color[x?.type] || "#94a3b8", item: x };
     });
-    for (const x of items) if (x.within) features.find((f) => f.parent && sits(f, x)).item = x;
+    for (const x of items) if (x.within) Object.assign(features.find((f) => f.parent && sits(f, x)), { item: x, color: color[x.type] });
     mol = { ...r.molecule, features };
     toExact = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
     for (const x of items) {
@@ -256,23 +256,20 @@
       paint(true);
     };
   }
-  function molecules() {
-    const clean = { ...mol, features: mol.features.map(({ item, slug, deep, ...f }) => f) };
-    return [{ ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) }, clean];
-  }
+  const drawn = () => ({ ...mol, features: mol.features.map(({ item, slug, deep, ...f }) => f) });
   function views() {
     const box = document.querySelector(".map"), sites = cuts ? (shown.restriction_sites || []).filter((e) => e.suppliers >= 6) : undefined;
-    const [inMap, clean] = molecules();
-    map = SeqmakePartView.mount(box, inMap, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
+    const molecule = drawn();
+    map = SeqmakePartView.mount(box, molecule, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });
     Site.fit(box);
-    seq = SeqmakePartView.mount(document.querySelector(".seqv"), clean, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
+    seq = SeqmakePartView.mount(document.querySelector(".seqv"), molecule, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
     Site.recount(document.querySelector(".seqv"));
   }
   function update() {                      // other features in the same views
-    const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, [inMap, clean] = molecules();
-    map.update({ molecule: inMap, feature }); seq.update({ molecule: clean, feature, orfControl: orfControl() });
+    const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, molecule = drawn();
+    map.update({ molecule, feature }); seq.update({ molecule, feature, orfControl: orfControl() });
     Site.fit(document.querySelector(".map"));   // more labels can make the drawing taller
   }
   function point() {
