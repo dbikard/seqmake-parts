@@ -4,7 +4,7 @@ A 15-residue synthetic peptide (GLNDIFEAQKIEWHE) on which *E. coli* biotin ligas
 
 ## Origin
 
-In 1993 Schatz screened peptide libraries of over 10^9 clones for BirA substrates and found a 13-residue consensus, much smaller than the 75 residues needed from the natural substrate ([PMID 7764094](https://pubmed.ncbi.nlm.nih.gov/7764094/)). The sequence was then optimized for faster biotinylation, giving AviTag ([PMID 25560075](https://pubmed.ncbi.nlm.nih.gov/25560075/)). A 14-residue minimal peptide is biotinylated with a kcat/Km similar to that of the natural substrate, BCCP ([PMID 10211839](https://pubmed.ncbi.nlm.nih.gov/10211839/)).
+In 1993 Schatz screened peptide libraries of over 10^9 clones for BirA substrates and found a 13-residue consensus, much smaller than the smallest substrate known before, a 75-residue protein domain ([PMID 7764094](https://pubmed.ncbi.nlm.nih.gov/7764094/)). The sequence was then optimized for faster biotinylation, giving AviTag ([PMID 25560075](https://pubmed.ncbi.nlm.nih.gov/25560075/)). A 14-residue minimal peptide is biotinylated with a kcat/Km similar to that of the natural substrate, BCCP ([PMID 10211839](https://pubmed.ncbi.nlm.nih.gov/10211839/)).
 
 ## Properties
 

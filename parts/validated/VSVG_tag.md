@@ -12,10 +12,8 @@ The tag is the last 11 residues (501-511) of the G protein precursor of VSV Indi
 
 ## Use
 - **Detection:** P5D4 stains VSV-G inside cells, and has been used to monitor its expression by flow cytometry ([PMID 30232190](https://pubmed.ncbi.nlm.nih.gov/30232190/)). Cells that make VSV-G to package viral vectors will therefore react too.
-- **Yeast:** template plasmids are available for tagging genes at the C-terminus by PCR in *S. cerevisiae*, with a six-glycine linker before the tag ([PMID 19243080](https://pubmed.ncbi.nlm.nih.gov/19243080/)).
 
 ## References
 - [PMID 3013626](https://pubmed.ncbi.nlm.nih.gov/3013626/) — Kreis 1986, *EMBO J*. Antibodies to the cytoplasmic domain of VSV-G.
 - [PMID 6352053](https://pubmed.ncbi.nlm.nih.gov/6352053/) — Rose & Bergmann 1983, *Cell*. Altered cytoplasmic domains of VSV-G.
-- [PMID 19243080](https://pubmed.ncbi.nlm.nih.gov/19243080/) — Funakoshi & Hochstrasser 2009, *Yeast*. Plasmids for C-terminal tagging.
 - [PMID 30232190](https://pubmed.ncbi.nlm.nih.gov/30232190/) — Munis et al. 2018, *J Virol*. Antibodies to vesiculovirus G proteins.

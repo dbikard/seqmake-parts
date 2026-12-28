@@ -19,6 +19,7 @@ FLAG is used for Western blots, immunofluorescence, immunoprecipitation and immu
 - Hopp et al. 1988, *Bio/Technology* 6:1204-1210. [doi:10.1038/nbt1088-1204](https://doi.org/10.1038/nbt1088-1204). Original description.
 - [PMID 8024796](https://pubmed.ncbi.nlm.nih.gov/8024796/) — Brizzard et al. 1994, *BioTechniques*. Purification with M2 and peptide elution.
 - [PMID 11694294](https://pubmed.ncbi.nlm.nih.gov/11694294/) — Einhauer & Jungbauer 2001, *J Biochem Biophys Methods*. Review of the FLAG tag.
+- [PMID 11461009](https://pubmed.ncbi.nlm.nih.gov/11461009/) — Einhauer & Jungbauer 2001, *J Chromatogr A*. Affinity of the M1 antibody.
 - [PMID 23807489](https://pubmed.ncbi.nlm.nih.gov/23807489/) — Srila & Yamabhai 2013, *Appl Biochem Biotechnol*. M2 binding motif by phage display.
 - [PMID 33951064](https://pubmed.ncbi.nlm.nih.gov/33951064/) — Guo et al. 2021, *PLoS ONE*. Sulfation of a FLAG tag.
 - [PMID 38852931](https://pubmed.ncbi.nlm.nih.gov/38852931/) — Beugelink et al. 2024, *J Mol Biol*. Structure of FLAG bound to M2.
