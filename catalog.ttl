@@ -11133,6 +11133,26 @@ part:PEST_d2EGFP a sbol:Component ;
     cat:slug "PEST_d2EGFP" ;
     cat:sourceAccession "UniProt:P00860" .
 
+part:PFR2_intergenic_region_T_brucei a sbol:Component ;
+    rdfs:label "PFR2 intergenic region (T. brucei)" ;
+    dcterms:description "DNA between two copies of the PFR2 gene of Trypanosoma brucei. The pPOT plasmids, which add tags to genes of this parasite, carry it behind the tag. It gives the signals that end the tagged gene's messenger RNA." ;
+    dcterms:references pubmed:25567099 ;
+    dcterms:title "PFR2 intergenic region (T. brucei)" ;
+    sbol:displayId "PFR2_intergenic_region_T_brucei" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PFR2_intergenic_region_T_brucei_sequence ;
+    sbol:role so:0000205 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X14819> ;
+    skos:altLabel "PFR2 3' UTR",
+        "PFR2 3' UTR (T. brucei)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PFR2_intergenic_region_T_brucei_claim_role ;
+    cat:partType "rbs_utr" ;
+    cat:slug "PFR2_intergenic_region_T_brucei" ;
+    cat:sourceAccession "GenBank:X14819" .
+
 part:PGK1_promoter a sbol:Component ;
     rdfs:label "PGK1 promoter (yeast)" ;
     dcterms:description "Strong promoter for expressing genes in budding yeast, from the phosphoglycerate kinase gene. It works best on glucose; on ethanol its activity is much lower. The PGK promoter of mammalian vectors is a different element." ;
@@ -11820,6 +11840,28 @@ part:Pin1_WW_domain a sbol:Component ;
     cat:partType "reporter" ;
     cat:slug "Pin1_WW_domain" ;
     cat:sourceAccession "UniProt:Q13526" .
+
+part:PinII_terminator a sbol:Component ;
+    rdfs:label "PinII terminator" ;
+    dcterms:description "Ends a transgene's mRNA in plant cells. It is the 3' end of a potato gene for a proteinase inhibitor that leaves make when they are wounded. It can raise expression compared with other terminators." ;
+    dcterms:references pubmed:2535459,
+        pubmed:3016659 ;
+    dcterms:title "PinII terminator" ;
+    sbol:displayId "PinII_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PinII_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "PI-II terminator",
+        "pinII terminator",
+        "proteinase inhibitor II terminator",
+        "tPinII" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PinII_terminator_claim_expression ;
+    cat:host "plants" ;
+    cat:partType "terminator" ;
+    cat:slug "PinII_terminator" .
 
 part:Pkan a sbol:Component ;
     rdfs:label "Pkan" ;
@@ -69863,33 +69905,6 @@ part:NmCas9_feature_8_range a sbol:Range ;
     sbol:sequence part:NmCas9_sequence ;
     sbol:start 723 .
 
-part:NmCas9_sgRNA_scaffold a sbol:Component ;
-    rdfs:label "NmCas9 sgRNA scaffold" ;
-    dcterms:description "Constant part of the guide RNA for Neisseria meningitidis Cas9 (NmCas9), placed right after the spacer that matches your target. The preferred PAM of NmCas9 is NNNNGATT. The scaffolds for S. pyogenes and S. aureus Cas9 are different sequences." ;
-    dcterms:references pubmed:23940360,
-        pubmed:30451839,
-        pubmed:30518407 ;
-    dcterms:title "NmCas9 sgRNA scaffold" ;
-    sbol:displayId "NmCas9_sgRNA_scaffold" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:NmCas9_sgRNA_scaffold_sequence ;
-    sbol:role so:0000655 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/LQ260309.1> ;
-    skos:altLabel "Nm sgRNA scaffold",
-        "Nme1Cas9 sgRNA scaffold",
-        "NmeCas9 sgRNA scaffold",
-        "sgRNA scaffold (NmCas9)" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:NmCas9_sgRNA_scaffold_claim_pam,
-        part:NmCas9_sgRNA_scaffold_claim_single_guide ;
-    cat:host "any" ;
-    cat:partType "rna" ;
-    cat:slug "NmCas9_sgRNA_scaffold" ;
-    cat:sourceAccession "GenBank:LQ260309.1" ;
-    cat:worksWith part:NmCas9 .
-
 part:NmCas9_sgRNA_scaffold_claim_pam a cat:FunctionalClaim ;
     rdfs:label "The preferred PAM of NmCas9 is 5'-NNNNGATT-3'; at least six variants of it also allowed editing in human cells." ;
     dcterms:references pubmed:30518407 ;
@@ -69936,6 +69951,74 @@ part:NmCas9_sgRNA_scaffold_sequence a sbol:Sequence ;
     sbol:displayId "NmCas9_sgRNA_scaffold_sequence" ;
     sbol:elements "GTTGTAGCTCCCTTTCTCATTTCGGAAACGAAATGAGAACCGTTGCTACAATAAGGCCGTCTGAAAAGATGTGCCGCAACGCTCTGCCCCTTAAAGCTTCTGCTTTAAGGGGCATCGTTTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Nme2Cas9_De11444 a sbol:Component ;
+    rdfs:label "Nme2Cas9" ;
+    dcterms:description "Small Cas9 of a Neisseria meningitidis strain, used to edit genes in animal cells and in live mice. It needs only two bases next to its target, NNNNCC. It fits into one AAV together with its guide RNA." ;
+    dcterms:references pubmed:30581144 ;
+    dcterms:title "Nme2Cas9" ;
+    sbol:displayId "Nme2Cas9_De11444" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Nme2Cas9_De11444_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "Nme2Cas9 (N. meningitidis De11444)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Nme2Cas9_De11444_claim_guide_length,
+        part:Nme2Cas9_De11444_claim_pam ;
+    cat:host "mammalian" ;
+    cat:partType "editing" ;
+    cat:slug "Nme2Cas9_De11444" ;
+    cat:worksWith part:NmCas9_sgRNA_scaffold .
+
+part:Nme2Cas9_De11444_claim_guide_length a cat:FunctionalClaim ;
+    rdfs:label "It edits human cells with guides of 22 to 24 nucleotides." ;
+    dcterms:references pubmed:30581144 ;
+    prov:wasDerivedFrom pubmed:30581144 ;
+    prov:wasGeneratedBy part:Nme2Cas9_De11444_claim_guide_length_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"guide_nt\": \"22-24\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "validate Nme2Cas9 as a genome editing platform, with 22-24 nt guide sequences, at N4CC PAM sites in cultured human cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Longer than the 20 nt guides of SpCas9" .
+
+part:Nme2Cas9_De11444_claim_guide_length_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Nme2Cas9_De11444_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "Nme2Cas9 recognises the PAM NNNNCC." ;
+    dcterms:references pubmed:30581144 ;
+    prov:wasDerivedFrom pubmed:30581144 ;
+    prov:wasGeneratedBy part:Nme2Cas9_De11444_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"pam\": \"NNNNCC\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Nme2Cas9—that recognizes a simple dinucleotide PAM (N4CC)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "The PAM decides which targets can be cut; it differs from that of NmCas9" .
+
+part:Nme2Cas9_De11444_claim_pam_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Nme2Cas9_De11444_sequence a sbol:Sequence ;
+    sbol:displayId "Nme2Cas9_De11444_sequence" ;
+    sbol:elements "MAAFKPNPINYILGLDIGIASVGWAMVEIDEEENPIRLIDLGVRVFERAEVPKTGDSLAMARRLARSVRRLTRRRAHRLLRARRLLKREGVLQAADFDENGLIKSLPNTPWQLRAAALDRKLTPLEWSAVLLHLIKHRGYLSQRKNEGETADKELGALLKGVANNAHALQTGDFRTPAELALNKFEKESGHIRNQRGDYSHTFSRKDLQAELILLFEKQKEFGNPHVSGGLKEGIETLLMTQRPALSGDAVQKMLGHCTFEPAEPKAAKNTYTAERFIWLTKLNNLRILEQGSERPLTDTERATLMDEPYRKSKLTYAQARKLLGLEDTAFFKGLRYGKDNAEASTLMEMKAYHAISRALEKEGLKDKKSPLNLSSELQDEIGTAFSLFKTDEDITGRLKDRVQPEILEALLKHISFDKFVQISLKALRRIVPLMEQGKRYDEACAEIYGDHYGKKNTEEKIYLPPIPADEIRNPVVLRALSQARKVINGVVRRYGSPARIHIETAREVGKSFKDRKEIEKRQEENRKDREKAAAKFREYFPNFVGEPKSKDILKLRLYEQQHGKCLYSGKEINLVRLNEKGYVEIDHALPFSRTWDDSFNNKVLVLGSENQNKGNQTPYEYFNGKDNSREWQEFKARVETSRFPRSKKQRILLQKFDEDGFKECNLNDTRYVNRFLCQFVADHILLTGKGKRRVFASNGQITNLLRGFWGLRKVRAENDRHHALDAVVVACSTVAMQQKITRFVRYKEMNAFDGKTIDKETGKVLHQKTHFPQPWEFFAQEVMIRVFGKPDGKPEFEEADTPEKLRTLLAEKLSSRPEAVHEYVTPLFVSRAPNRKMSGAHKDTLRSAKRFVKHNEKISVKRVWLTEIKLADLENMVNYKNGREIELYEALKARLEAYGGNAKQAFDPKDNPFYKKGGQLVKAVRVEKTQESGVLLNKKNAYTIADNGDMVRVDVFCKVDKKGKNQYFIVPIYAWQVAENILPDIDCKGYRIDDSYTFCFSLHKYDLIAFQKDEKSKVEFAYYINCDSSNGRFYLAWHDKGSKEQQFRISTQNLVLIQKYQVNELGKEIRPCRLKKRPPVR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:NorR_claim_level a cat:FunctionalClaim ;
@@ -73036,6 +73119,33 @@ part:PEST_d2EGFP_sequence a sbol:Sequence ;
     sbol:displayId "PEST_d2EGFP_sequence" ;
     sbol:elements "SHGFPPEVEEQDDGTLPMSCAQESGMDRHPAACASARINV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PFR2_intergenic_region_T_brucei_claim_role a cat:FunctionalClaim ;
+    rdfs:label "In pPOT plasmids it lies between the tag and the resistance gene, where it supplies signals for processing the messenger RNA." ;
+    dcterms:references pubmed:25567099 ;
+    prov:wasDerivedFrom pubmed:25567099 ;
+    prov:wasGeneratedBy part:PFR2_intergenic_region_T_brucei_claim_role_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"plasmids\": \"pPOT\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "This method requires a plasmid that contains a tag and resistance gene separated by an appropriate intergenic sequence that provides mRNA processing signals." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Tells what the stretch behind the tag is for" .
+
+part:PFR2_intergenic_region_T_brucei_claim_role_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:PFR2_intergenic_region_T_brucei_sequence a sbol:Sequence ;
+    sbol:displayId "PFR2_intergenic_region_T_brucei_sequence" ;
+    sbol:elements "CGCTGCGCTTAAATGTCTTTCATTATAATCAATGTATAACCTTTATGTAGTATTTCAATCTATGCCGCTGTGTACGTGCACTGCGGTGCCTATCCTTCGGCATTAGAGAGTCACTGTTTGTGTAGATCGTAGCTGCATGTCTGACATCTGGTTCATTAGTGCCGTTTTGAGTCTGCACTGTTGTGCAACTTGATATGCATCACTGCACACCAACCGTGTGTTTCCTCCTTTGGGTGCACCCTTTAATCCTTGTCTTCTCCTTTTTTGTCTCTTTCCCCCTCGAAAAGGTGTCAAACTACTGCCGCATAAACTACGGTTATCCCAAATTTAAGAGAAAGCAATAAAGCATCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PGK1_promoter_claim_glucose_constant a cat:FunctionalClaim ;
@@ -76528,6 +76638,33 @@ part:Pin1_WW_domain_sequence a sbol:Sequence ;
     sbol:displayId "Pin1_WW_domain_sequence" ;
     sbol:elements "MADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSGGKNGQGEPAR" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PinII_terminator_claim_expression a cat:FunctionalClaim ;
+    rdfs:label "In plant cells it gave more expression of a cat reporter than the terminators of the Agrobacterium genes 6b and 7." ;
+    dcterms:references pubmed:2535459 ;
+    prov:wasDerivedFrom pubmed:2535459 ;
+    prov:wasGeneratedBy part:PinII_terminator_claim_expression_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "expression_yield" ;
+    cat:claimValue "{\"compared_with\": [\"6b terminator\", \"gene 7 terminator\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Comparison of the terminator from the PI-II gene with two different terminators from the 6b and 7 genes, driven by a common PI-II promoter-cat fusion molecule, indicated that the PI-II terminator provided the most efficient expression of cat." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Helps to choose a terminator" .
+
+part:PinII_terminator_claim_expression_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PinII_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "PinII_terminator_sequence" ;
+    sbol:elements "CCTAGACTTGTCCATCTTCTGGATTGGCCAACTTAATTAATGTATGAAATAAAAGGATGCACACATAGTGACATGCTAATCACTATAATGTGGGCATCAAAGTTGTGTGTTATGTGTAATTACTAATTATCTGAATAAGAGAAAGAGATCATCCATATTTCTTATCCTAAATGAATGTCACGTGTCTTTATAATTCTTTGATGAACCAGATGCATTTTATTAACCAATTCCATATACATATAAATATTAATCATATATAATTAATATCAATTGGGTTAGCAAAACAAATCTAGTCTAGGTGTGTTTTGCTAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:Pkan_claim_works_in_pseudomonas a cat:FunctionalClaim ;
@@ -144742,6 +144879,34 @@ part:NOS_promoter_pBIN19_sequence a sbol:Sequence ;
     sbol:elements "GAACCGCAACGTTGAAGGAGCCACTCAGCCGCGGGTTTCTGGAGTTTAATGAGCTAAGCACATACGTCAGAAACCATTATTGCGCGTTCAAAAGTCGCCTAAGGTCACTATCAGCTAGCAAATATTTCTTGTCAAAAATGCTCCACTGACGTTCCATAAATTCCCCTCGGTATCCAATTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:NmCas9_sgRNA_scaffold a sbol:Component ;
+    rdfs:label "NmCas9 sgRNA scaffold" ;
+    dcterms:description "Constant part of the guide RNA for Neisseria meningitidis Cas9 (NmCas9), placed right after the spacer that matches your target. The preferred PAM of NmCas9 is NNNNGATT. The scaffolds for S. pyogenes and S. aureus Cas9 are different sequences." ;
+    dcterms:references pubmed:23940360,
+        pubmed:30451839,
+        pubmed:30518407 ;
+    dcterms:title "NmCas9 sgRNA scaffold" ;
+    sbol:displayId "NmCas9_sgRNA_scaffold" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:NmCas9_sgRNA_scaffold_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/LQ260309.1> ;
+    skos:altLabel "Nm sgRNA scaffold",
+        "Nme1Cas9 sgRNA scaffold",
+        "NmeCas9 sgRNA scaffold",
+        "sgRNA scaffold (NmCas9)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:NmCas9_sgRNA_scaffold_claim_pam,
+        part:NmCas9_sgRNA_scaffold_claim_single_guide ;
+    cat:host "any" ;
+    cat:partType "rna" ;
+    cat:slug "NmCas9_sgRNA_scaffold" ;
+    cat:sourceAccession "GenBank:LQ260309.1" ;
+    cat:worksWith part:NmCas9,
+        part:Nme2Cas9_De11444 .
 
 part:NorR a sbol:Component ;
     rdfs:label "NorR" ;

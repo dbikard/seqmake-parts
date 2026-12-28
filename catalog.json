@@ -4,12 +4,12 @@
     "version": "2026.12.27",
     "date": "2026-12-27"
   },
-  "n_parts": 1786,
+  "n_parts": 1789,
   "n_validated": 77,
-  "n_candidate": 1709,
+  "n_candidate": 1712,
   "n_documented": 77,
-  "n_sourced": 1785,
-  "n_functional_claims": 2846,
+  "n_sourced": 1788,
+  "n_functional_claims": 2850,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -127246,6 +127246,10 @@
         {
           "name": "NmCas9",
           "slug": "NmCas9"
+        },
+        {
+          "name": "Nme2Cas9",
+          "slug": "Nme2Cas9_De11444"
         }
       ],
       "documented": false,
@@ -127341,6 +127345,114 @@
           "last_checked": "2026-12-22",
           "source_read": "full_text",
           "usefulness": "high"
+        }
+      ]
+    },
+    {
+      "name": "Nme2Cas9",
+      "display_name": "Nme2Cas9",
+      "marker": null,
+      "slug": "Nme2Cas9_De11444",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": null,
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "part_type": "editing",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "Nme2Cas9 (N. meningitidis De11444)"
+      ],
+      "collections": [],
+      "description": "Small Cas9 of a Neisseria meningitidis strain, used to edit genes in animal cells and in live mice. It needs only two bases next to its target, NNNNCC. It fits into one AAV together with its guide RNA.",
+      "length": 1082,
+      "protein_length_aa": 1082,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [
+        {
+          "name": "NmCas9 sgRNA scaffold",
+          "slug": "NmCas9_sgRNA_scaffold"
+        }
+      ],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Edraki A, Mir A, Ibraheim R, Gainetdinov I, Yoon Y, Song CQ, et al.",
+          "title": "A Compact, High-Accuracy Cas9 with a Dinucleotide PAM for In Vivo Genome Editing.",
+          "journal": "Mol Cell. 2019;73(4):714-726.e4",
+          "pmid": "30581144",
+          "doi": "10.1016/j.molcel.2018.12.003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30581144/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI WP_002230835.1 (Cas9 of Neisseria meningitidis), the whole 1082 aa. The crystal structure of Nme2Cas9 (PDB 6JFU, chain A) has the same sequence except D16A and H588A, which inactivate it.",
+      "functional_claims": [
+        {
+          "id": "pam",
+          "type": "recognition_specificity",
+          "label": "Nme2Cas9 recognises the PAM NNNNCC.",
+          "value": {
+            "pam": "NNNNCC"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30581144",
+            "doi": "10.1016/j.molcel.2018.12.003",
+            "quote": "Nme2Cas9\u2014that recognizes a simple dinucleotide PAM (N4CC)",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-28"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "The PAM decides which targets can be cut; it differs from that of NmCas9"
+        },
+        {
+          "id": "guide_length",
+          "type": "mechanism",
+          "label": "It edits human cells with guides of 22 to 24 nucleotides.",
+          "value": {
+            "guide_nt": "22-24"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30581144",
+            "doi": "10.1016/j.molcel.2018.12.003",
+            "quote": "validate Nme2Cas9 as a genome editing platform, with 22-24 nt guide sequences, at N4CC PAM sites in cultured human cells",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-28"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "Longer than the 20 nt guides of SpCas9"
         }
       ]
     },
@@ -143902,6 +144014,79 @@
       ]
     },
     {
+      "name": "PFR2 intergenic region (T. brucei)",
+      "display_name": "PFR2 intergenic region (T. brucei)",
+      "marker": null,
+      "slug": "PFR2_intergenic_region_T_brucei",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": "GenBank:X14819",
+      "so_term": "SO:0000205",
+      "so_name": "three_prime_UTR",
+      "part_type": "rbs_utr",
+      "hosts": [],
+      "synonyms": [
+        "PFR2 3' UTR (T. brucei)",
+        "PFR2 3' UTR"
+      ],
+      "collections": [],
+      "description": "DNA between two copies of the PFR2 gene of Trypanosoma brucei. The pPOT plasmids, which add tags to genes of this parasite, carry it behind the tag. It gives the signals that end the tagged gene's messenger RNA.",
+      "length": 351,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Dean S, Sunter J, Wheeler RJ, Hodkinson I, Gluenz E, Gull K",
+          "title": "A toolkit enabling efficient, scalable and reproducible gene tagging in trypanosomatids.",
+          "journal": "Open Biol. 2015;5(1):140197",
+          "pmid": "25567099",
+          "doi": "10.1098/rsob.140197",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25567099/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "X14819 (Trypanosoma brucei pfr2 genes) 2355..2705, the whole stretch between the two coding sequences the record annotates.",
+      "functional_claims": [
+        {
+          "id": "role",
+          "type": "function",
+          "label": "In pPOT plasmids it lies between the tag and the resistance gene, where it supplies signals for processing the messenger RNA.",
+          "value": {
+            "plasmids": "pPOT"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25567099",
+            "doi": "10.1098/rsob.140197",
+            "quote": "This method requires a plasmid that contains a tag and resistance gene separated by an appropriate intergenic sequence that provides mRNA processing signals.",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-28"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "Tells what the stretch behind the tag is for"
+        }
+      ]
+    },
+    {
       "name": "pGA1 ori (Corynebacterium)",
       "display_name": "pGA1 ori (Corynebacterium)",
       "marker": null,
@@ -148454,6 +148639,94 @@
           "usefulness": "high",
           "usefulness_rationale": "Shows it in mammalian cells.",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "PinII terminator",
+      "display_name": "PinII terminator",
+      "marker": null,
+      "slug": "PinII_terminator",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "part_type": "terminator",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "pinII terminator",
+        "proteinase inhibitor II terminator",
+        "PI-II terminator",
+        "tPinII"
+      ],
+      "collections": [],
+      "description": "Ends a transgene's mRNA in plant cells. It is the 3' end of a potato gene for a proteinase inhibitor that leaves make when they are wounded. It can raise expression compared with other terminators.",
+      "length": 313,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "An G, Mitra A, Choi HK, Costa MA, An K, Thornburg RW, Ryan CA",
+          "title": "Functional analysis of the 3' control region of the potato wound-inducible proteinase inhibitor II gene.",
+          "journal": "Plant Cell. 1989;1(1):115-22",
+          "pmid": "2535459",
+          "doi": "10.1105/tpc.1.1.115",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2535459/"
+        },
+        {
+          "authors": "Keil M, Sanchez-Serrano J, Schell J, Willmitzer L",
+          "title": "Primary structure of a proteinase inhibitor II gene from potato (Solanum tuberosum).",
+          "journal": "Nucleic Acids Res. 1986;14(14):5641-50",
+          "pmid": "3016659",
+          "doi": "10.1093/nar/14.14.5641",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3016659/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "X04118 (potato proteinase inhibitor II gene; Keil et al. 1986) 1524..1836, just behind the stop codon. The polyadenylation site is base 1694 of the record.",
+      "functional_claims": [
+        {
+          "id": "expression",
+          "type": "expression_yield",
+          "label": "In plant cells it gave more expression of a cat reporter than the terminators of the Agrobacterium genes 6b and 7.",
+          "value": {
+            "compared_with": [
+              "6b terminator",
+              "gene 7 terminator"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2535459",
+            "doi": "10.1105/tpc.1.1.115",
+            "quote": "Comparison of the terminator from the PI-II gene with two different terminators from the 6b and 7 genes, driven by a common PI-II promoter-cat fusion molecule, indicated that the PI-II terminator provided the most efficient expression of cat.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-28"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "Helps to choose a terminator"
         }
       ]
     },
@@ -229344,13 +229617,13 @@
       "id": "rbs_utr",
       "label": "RBS and UTRs",
       "definition": "Part of an mRNA outside the protein that sets how well it is translated: ribosome binding sites, Kozak sequences, IRES, 5' and 3' untranslated regions.",
-      "n_parts": 33
+      "n_parts": 34
     },
     {
       "id": "terminator",
       "label": "Terminators and polyA signals",
       "definition": "Ends a transcript.",
-      "n_parts": 104
+      "n_parts": 105
     },
     {
       "id": "intron",
@@ -229440,7 +229713,7 @@
       "id": "editing",
       "label": "CRISPR and genome editing",
       "definition": "Protein of a CRISPR system or of another tool that cuts, marks or rewrites a chosen sequence.",
-      "n_parts": 70
+      "n_parts": 71
     },
     {
       "id": "recombinase",
@@ -229604,7 +229877,7 @@
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 550
+      "n_parts": 551
     },
     {
       "id": "insect",
@@ -229622,7 +229895,7 @@
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 125
+      "n_parts": 126
     },
     {
       "id": "in_vitro",
