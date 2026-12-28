@@ -142,7 +142,7 @@ def site_copy(tmp_path_factory):
     sync_api = pytest.importorskip("playwright.sync_api")
     import shutil
     root = tmp_path_factory.mktemp("site")
-    for d in ("annotate", "assets", "pyodide"):
+    for d in ("annotate", "assets", "pyodide", "contribute"):
         shutil.copytree(SITE / d, root / d)
     shutil.copy(SITE / "index.html", root / "index.html")
 
@@ -210,7 +210,7 @@ def test_a_plasmid_given_on_the_home_page_is_annotated_and_not_kept(site_copy):
 def test_the_menu_leads_to_contribute_and_the_old_address_still_works(site_copy):
     _, browser, url = site_copy
     page = browser.new_page()
-    page.goto(url + "parts/lacI/")
+    page.goto(url + "annotate/")
     assert page.locator(".top nav a").all_inner_texts() == ["Annotate", "Browse parts", "Download", "Contribute", "About"]
     page.click(".top nav >> text=Contribute")
     page.wait_for_url("**/contribute/")
