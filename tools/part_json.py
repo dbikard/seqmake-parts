@@ -151,7 +151,7 @@ def json_to_record(data: dict) -> SeqRecord:
         acc = (data.get("uniprot_import") or {}).get("accession", "")
         src = f"source: {acc}" if acc else "source: UniProt"
         for f in uf:
-            q = {"label": [f["label"]], "parent": [main_label], "note": [src]}
+            q = {"label": [f["label"]], "parent": [main_label], "note": [f"source: {f['source']}" if f.get("source") else src]}
             so_acc = f.get("so_term")
             if not so_acc:
                 m = so_for(f["type"])

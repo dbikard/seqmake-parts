@@ -17,12 +17,15 @@ Usage:
     python tools/import_uniprot_features.py --allow-normalize CmR
         # also let a close variant with no exact UniProt match be replaced by the
         # entry's canonical residues (never done without this flag)
+    python tools/import_uniprot_features.py --refresh
+        # read the marks of every linked part again; no sequence or accession changes
 """
 from __future__ import annotations
 
 import datetime as _dt
 import json
 import math
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -51,7 +54,20 @@ _TYPE_MAP: dict[str, tuple[str, str | None]] = {
     "Disulfide bond": ("disulfide_bond", "SO:0001088"),
     "Motif": ("protein_domain", "SO:0000417"),
     "Zinc finger": ("protein_domain", "SO:0000417"),
+    "DNA binding": ("protein_domain", "SO:0000417"),
+    "Region": ("protein_domain", "SO:0000417"),
 }
+
+# UniProt's "Region" holds the named domains of a protein (RuvC-I, Hinge) and also what a stretch was seen to do
+# or is made of ("Interaction with host USP7", "Disordered"). Only the first is a thing to mark.
+_NAMED_REGION = re.compile(
+    r"\b(domain|lobe|helix|hinge|wedge region|RuvC-I+|WED-I+|REC\d|PI|ARM|repeat|CH\d|CPD|[NC]\d|heptad|fusion peptide|linker|maturase)\b", re.I)
+_NOT_A_NAME = re.compile(
+    r"^(disordered|binds|binding (of|to)|interacti|important|required|necessary|essential|sufficient|not |might|putative|immunodominant"
+    r"|acidic|mediates)|interacts with", re.I)
+
+# Limits taken from the paper that describes them, for proteins whose entry has none, or a mixture that overlaps.
+_CURATED = json.loads((ROOT / "schema" / "protein_domains.json").read_text(encoding="utf-8"))
 
 
 def _get_json(url: str) -> dict:
@@ -180,18 +196,30 @@ def residue_label(label: str, uniprot_type: str, start: int, end: int, seq: str,
 def lost_residue(feature: dict, variants: list | None) -> bool:
     """True when the part replaced a residue this feature marks: dCas9 has no active site at A10, whatever
     UniProt says of D10 in Cas9."""
-    if feature["uniprot_type"] not in _RESIDUE_TYPES:
+    if feature["uniprot_type"] not in _RESIDUE_TYPES | {"Motif"}:
         return False
     marked = (feature["start"], feature["end"] - 1) if feature["uniprot_type"] == "Disulfide bond" \
         else range(feature["start"], feature["end"])
     return any(v["pos"] - 1 in marked for v in variants or [])
 
 
+def _ligand(uf: dict) -> str:
+    """What a binding site binds, as a bench scientist writes it: "Mg2+", "ATP"; "" when the entry does not say."""
+    name = str((uf.get("ligand") or {}).get("name") or "").strip()
+    return re.sub(r"\((\d?[+-])\)", r"\1", name)
+
+
 def _label(uf: dict) -> str:
     t = uf.get("type", "feature")
     desc = (uf.get("description") or "").strip()
-    if uf.get("type") == "Domain" and desc:
+    if uf.get("type") in ("Domain", "Region") and desc:
         return desc
+    if uf.get("type") == "DNA binding" and desc:
+        if m := re.fullmatch(r"(?:(PAM)-binding on )?target DNA", desc, re.I):
+            return "Binds PAM on target DNA" if m[1] else "Binds target DNA"
+        return "Helix-turn-helix DNA-binding motif" if desc == "H-T-H motif" else f"{desc} DNA-binding domain"
+    if uf.get("type") == "Binding site" and (name := _ligand(uf)):
+        return f"Binds {name}"
     return f"{t}: {desc}" if desc else t
 
 
@@ -211,7 +239,13 @@ def features_from_uniprot(entry: dict) -> list[dict]:
             continue
         if uf.get("type") == "Domain" and 0 < whole <= int(e) - int(b) + 1:
             continue
+        what = str(uf.get("description") or "")
+        if uf.get("type") == "Region" and (_NOT_A_NAME.search(what) or not _NAMED_REGION.search(what)):
+            continue
         gb_type, so = mapped
+        # a residue that holds two ions of a kind is one mark
+        if any((x["start"], x["end"], x["label"]) == (int(b) - 1, int(e), _label(uf)) for x in out):
+            continue
         out.append({
             "type": gb_type,
             "start": int(b) - 1,          # UniProt 1-based inclusive -> 0-based
@@ -221,7 +255,53 @@ def features_from_uniprot(entry: dict) -> list[dict]:
             "description": (uf.get("description") or "").strip(),
             "uniprot_type": uf.get("type"),
         })
-    return out
+    return curated(entry.get("primaryAccession"), out)
+
+
+def curated(accession: str | None, feats: list[dict]) -> list[dict]:
+    """``feats`` with the domains and catalytic residues of ``schema/protein_domains.json`` in place of the entry's
+    own, for a protein listed there."""
+    c = _CURATED.get(accession or "")
+    if not c:
+        return feats
+    if "domains" not in c:
+        return [{**f, "label": c["rename"].get(f["label"], f["label"])} for f in feats]
+    replaced = {"Domain", "Region", "Active site", "Binding site", "Motif", "Site"}
+    out = [f for f in feats if f["uniprot_type"] not in replaced or f["description"] in c["keep"]]
+    for name, first, last in c["domains"]:
+        out.append({"type": "protein_domain", "start": first - 1, "end": last, "label": name, "so_term": "SO:0000417",
+                    "description": name, "uniprot_type": "Domain", "source": c["source"]})
+    for name, at in c["sites"]:
+        out.append({"type": "misc_feature", "start": at - 1, "end": at, "label": name, "so_term": "SO:0000110",
+                    "description": name, "uniprot_type": "Active site", "source": c["source"]})
+    return sorted(out, key=lambda f: (f["start"], -f["end"]))
+
+
+def refresh_part(path: Path, entry: dict) -> str:
+    """The marks read again from ``entry``, for a part already linked to it. Nothing else of the part changes: an entry
+    whose sequence is no longer the one the part was compared with is reported and left alone."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    link, seq, up = data["uniprot_import"], data["sequence"], (entry.get("sequence") or {}).get("value", "")
+    diffs = {i + 1 for i, (a, b) in enumerate(zip(seq, up)) if a != b}
+    if len(seq) != len(up) or diffs != {v["pos"] for v in link.get("variants") or []}:
+        return "LEFT ALONE: the entry's sequence is not the one this part was compared with"
+    feats = _marks(data, entry, link)
+    if feats == data.get("uniprot_features"):
+        return "unchanged"
+    data["uniprot_features"] = feats
+    link["fetched"] = _dt.date.today().isoformat()
+    link["uniprot_entry_version"] = entry.get("entryAudit", {}).get("entryVersion")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return f"{len(feats)} marks"
+
+
+def _marks(data: dict, entry: dict, link: dict) -> list[dict]:
+    """The entry's marks that hold for this part, each naming its residue."""
+    feats = [f for f in features_from_uniprot(entry) if not lost_residue(f, link.get("variants"))]
+    number = _NUMBERING.get(entry.get("primaryAccession"), lambda residue: residue)
+    for f in feats:
+        f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"], number)
+    return feats
 
 
 def _accession(data: dict) -> str | None:
@@ -333,12 +413,7 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     today = _dt.date.today().isoformat()
 
     def do_import(entry2: dict, prov: dict, result: str) -> str:
-        feats = features_from_uniprot(entry2)
-        feats = [f for f in feats if not lost_residue(f, prov.get("variants"))]
-        for f in feats:
-            f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"],
-                                       _NUMBERING.get(entry2.get("primaryAccession"), lambda residue: residue))
-        data["uniprot_features"] = feats
+        feats = data["uniprot_features"] = _marks(data, entry2, prov)
         data["uniprot_import"] = {"fetched": today, **prov}
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         return f"imported {len(feats)} features [{result}]"
@@ -418,7 +493,7 @@ def main() -> None:
     if "-h" in args or "--help" in args:
         print(__doc__)
         return
-    unknown = [a for a in args if a.startswith("-") and a != "--allow-normalize"]
+    unknown = [a for a in args if a.startswith("-") and a not in ("--allow-normalize", "--refresh")]
     if unknown:
         sys.exit(f"unknown option(s): {' '.join(unknown)} (see --help)")
     allow_normalize = "--allow-normalize" in args
@@ -431,6 +506,21 @@ def main() -> None:
     missing = slugs - {p.stem for p in paths}
     if missing:
         sys.exit(f"no such part(s): {', '.join(sorted(missing))}")
+    if "--refresh" in args:
+        linked = {}
+        for jf in paths:
+            d = json.loads(jf.read_text(encoding="utf-8"))
+            if d.get("uniprot_features") is not None and d.get("uniprot_import"):
+                linked.setdefault(d["uniprot_import"]["accession"].split(":", 1)[1], []).append(jf)
+        accs = sorted(linked)
+        for i in range(0, len(accs), 50):
+            for entry in _get_json("https://rest.uniprot.org/uniprotkb/accessions?format=json&size=100&accessions="
+                                   + ",".join(accs[i:i + 50]))["results"]:
+                for jf in linked.pop(entry["primaryAccession"], []):
+                    print(f"{jf.stem:18s} {refresh_part(jf, entry)}")
+        for acc, them in linked.items():
+            print(f"{acc}: no such entry any more ({', '.join(p.stem for p in them)})")
+        return
     counts = {"imported": 0, "normalized": 0, "variant_kept": 0, "variant_unreviewed": 0,
               "reaccessioned": 0,
               "length_variant": 0, "divergent": 0, "wrong_accession": 0, "error": 0}

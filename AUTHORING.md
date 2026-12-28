@@ -82,7 +82,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   `python tools/import_uniprot_features.py <slug>` — that caches a provenance-
   tagged `uniprot_features` projection that gets baked into the generated `.gb`
   (so GenBank consumers like seqmake get authoritative, attributed features) and
-  emits a first-class `rdfs:seeAlso` to the UniProt entry. Author only the
+  emits a first-class `rdfs:seeAlso` to the UniProt entry. Where a paper gives one
+  consistent set of domain limits and the entry has none, or a mixture (Cas9), put the
+  limits with their source and quote in `schema/protein_domains.json`: every part linked to
+  that accession gets them (`--refresh` reads the marks again). Author only the
   engineering layer — role, functional_claims, cognate partners, collections.
   (DNA parts keep their hand-authored sub-features: −35/−10/operator, etc.)
 - **Resolve a non-exact sequence in this order.** When the part sequence isn't an
