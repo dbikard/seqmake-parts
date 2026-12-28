@@ -109429,9 +109429,14 @@
       "cat:partType": "rna",
       "cat:slug": "NmCas9_sgRNA_scaffold",
       "cat:sourceAccession": "GenBank:LQ260309.1",
-      "cat:worksWith": {
-        "@id": "part:NmCas9"
-      },
+      "cat:worksWith": [
+        {
+          "@id": "part:NmCas9"
+        },
+        {
+          "@id": "part:Nme2Cas9_De11444"
+        }
+      ],
       "dcterms:description": "Constant part of the guide RNA for Neisseria meningitidis Cas9 (NmCas9), placed right after the spacer that matches your target. The preferred PAM of NmCas9 is NNNNGATT. The scaffolds for S. pyogenes and S. aureus Cas9 are different sequences.",
       "dcterms:references": [
         {
@@ -109558,6 +109563,120 @@
       "owl:deprecated": true,
       "rdfs:label": "Nme2Cas9",
       "skos:historyNote": "Misnamed: its 1082 aa are the Cas9 of Neisseria meningitidis strain 8013 (FM999788, protein CAX50779.1), the enzyme usually called Nme1Cas9, not Nme2Cas9."
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Nme2Cas9_De11444_claim_pam"
+        },
+        {
+          "@id": "part:Nme2Cas9_De11444_claim_guide_length"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:partType": "editing",
+      "cat:slug": "Nme2Cas9_De11444",
+      "cat:worksWith": {
+        "@id": "part:NmCas9_sgRNA_scaffold"
+      },
+      "dcterms:description": "Small Cas9 of a Neisseria meningitidis strain, used to edit genes in animal cells and in live mice. It needs only two bases next to its target, NNNNCC. It fits into one AAV together with its guide RNA.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30581144"
+      },
+      "dcterms:title": "Nme2Cas9",
+      "rdfs:label": "Nme2Cas9",
+      "sbol:displayId": "Nme2Cas9_De11444",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Nme2Cas9_De11444_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "Nme2Cas9 (N. meningitidis De11444)"
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444_claim_guide_length",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"guide_nt\": \"22-24\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "validate Nme2Cas9 as a genome editing platform, with 22-24 nt guide sequences, at N4CC PAM sites in cultured human cells",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "Longer than the 20 nt guides of SpCas9",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30581144"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30581144"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Nme2Cas9_De11444_claim_guide_length_provenance"
+      },
+      "rdfs:label": "It edits human cells with guides of 22 to 24 nucleotides."
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444_claim_guide_length_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444_claim_pam",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"pam\": \"NNNNCC\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Nme2Cas9\u2014that recognizes a simple dinucleotide PAM (N4CC)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "The PAM decides which targets can be cut; it differs from that of NmCas9",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30581144"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30581144"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Nme2Cas9_De11444_claim_pam_provenance"
+      },
+      "rdfs:label": "Nme2Cas9 recognises the PAM NNNNCC."
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444_claim_pam_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Nme2Cas9_De11444_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Nme2Cas9_De11444_sequence",
+      "sbol:elements": "MAAFKPNPINYILGLDIGIASVGWAMVEIDEEENPIRLIDLGVRVFERAEVPKTGDSLAMARRLARSVRRLTRRRAHRLLRARRLLKREGVLQAADFDENGLIKSLPNTPWQLRAAALDRKLTPLEWSAVLLHLIKHRGYLSQRKNEGETADKELGALLKGVANNAHALQTGDFRTPAELALNKFEKESGHIRNQRGDYSHTFSRKDLQAELILLFEKQKEFGNPHVSGGLKEGIETLLMTQRPALSGDAVQKMLGHCTFEPAEPKAAKNTYTAERFIWLTKLNNLRILEQGSERPLTDTERATLMDEPYRKSKLTYAQARKLLGLEDTAFFKGLRYGKDNAEASTLMEMKAYHAISRALEKEGLKDKKSPLNLSSELQDEIGTAFSLFKTDEDITGRLKDRVQPEILEALLKHISFDKFVQISLKALRRIVPLMEQGKRYDEACAEIYGDHYGKKNTEEKIYLPPIPADEIRNPVVLRALSQARKVINGVVRRYGSPARIHIETAREVGKSFKDRKEIEKRQEENRKDREKAAAKFREYFPNFVGEPKSKDILKLRLYEQQHGKCLYSGKEINLVRLNEKGYVEIDHALPFSRTWDDSFNNKVLVLGSENQNKGNQTPYEYFNGKDNSREWQEFKARVETSRFPRSKKQRILLQKFDEDGFKECNLNDTRYVNRFLCQFVADHILLTGKGKRRVFASNGQITNLLRGFWGLRKVRAENDRHHALDAVVVACSTVAMQQKITRFVRYKEMNAFDGKTIDKETGKVLHQKTHFPQPWEFFAQEVMIRVFGKPDGKPEFEEADTPEKLRTLLAEKLSSRPEAVHEYVTPLFVSRAPNRKMSGAHKDTLRSAKRFVKHNEKISVKRVWLTEIKLADLENMVNYKNGREIELYEALKARLEAYGGNAKQAFDPKDNPFYKKGGQLVKAVRVEKTQESGVLLNKKNAYTIADNGDMVRVDVFCKVDKKGKNQYFIVPIYAWQVAENILPDIDCKGYRIDDSYTFCFSLHKYDLIAFQKDEKSKVEFAYYINCDSSNGRFYLAWHDKGSKEQQFRISTQNLVLIQKYQVNELGKEIRPCRLKKRPPVR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:NorR",
@@ -117203,6 +117322,87 @@
       "sbol:elements": "SHGFPPEVEEQDDGTLPMSCAQESGMDRHPAACASARINV",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PFR2_intergenic_region_T_brucei",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:PFR2_intergenic_region_T_brucei_claim_role"
+      },
+      "cat:partType": "rbs_utr",
+      "cat:slug": "PFR2_intergenic_region_T_brucei",
+      "cat:sourceAccession": "GenBank:X14819",
+      "dcterms:description": "DNA between two copies of the PFR2 gene of Trypanosoma brucei. The pPOT plasmids, which add tags to genes of this parasite, carry it behind the tag. It gives the signals that end the tagged gene's messenger RNA.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25567099"
+      },
+      "dcterms:title": "PFR2 intergenic region (T. brucei)",
+      "rdfs:label": "PFR2 intergenic region (T. brucei)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X14819"
+      },
+      "sbol:displayId": "PFR2_intergenic_region_T_brucei",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PFR2_intergenic_region_T_brucei_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000205"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "PFR2 3' UTR (T. brucei)",
+        "PFR2 3' UTR"
+      ]
+    },
+    {
+      "@id": "part:PFR2_intergenic_region_T_brucei_claim_role",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"plasmids\": \"pPOT\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "This method requires a plasmid that contains a tag and resistance gene separated by an appropriate intergenic sequence that provides mRNA processing signals.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "Tells what the stretch behind the tag is for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25567099"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:25567099"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PFR2_intergenic_region_T_brucei_claim_role_provenance"
+      },
+      "rdfs:label": "In pPOT plasmids it lies between the tag and the resistance gene, where it supplies signals for processing the messenger RNA."
+    },
+    {
+      "@id": "part:PFR2_intergenic_region_T_brucei_claim_role_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "full text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PFR2_intergenic_region_T_brucei_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PFR2_intergenic_region_T_brucei_sequence",
+      "sbol:elements": "CGCTGCGCTTAAATGTCTTTCATTATAATCAATGTATAACCTTTATGTAGTATTTCAATCTATGCCGCTGTGTACGTGCACTGCGGTGCCTATCCTTCGGCATTAGAGAGTCACTGTTTGTGTAGATCGTAGCTGCATGTCTGACATCTGGTTCATTAGTGCCGTTTTGAGTCTGCACTGTTGTGCAACTTGATATGCATCACTGCACACCAACCGTGTGTTTCCTCCTTTGGGTGCACCCTTTAATCCTTGTCTTCTCCTTTTTTGTCTCTTTCCCCCTCGAAAAGGTGTCAAACTACTGCCGCATAAACTACGGTTATCCCAAATTTAAGAGAAAGCAATAAAGCATCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -126441,6 +126641,91 @@
       "sbol:elements": "MADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSGGKNGQGEPAR",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PinII_terminator",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:PinII_terminator_claim_expression"
+      },
+      "cat:host": "plants",
+      "cat:partType": "terminator",
+      "cat:slug": "PinII_terminator",
+      "dcterms:description": "Ends a transgene's mRNA in plant cells. It is the 3' end of a potato gene for a proteinase inhibitor that leaves make when they are wounded. It can raise expression compared with other terminators.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2535459"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3016659"
+        }
+      ],
+      "dcterms:title": "PinII terminator",
+      "rdfs:label": "PinII terminator",
+      "sbol:displayId": "PinII_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PinII_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pinII terminator",
+        "proteinase inhibitor II terminator",
+        "PI-II terminator",
+        "tPinII"
+      ]
+    },
+    {
+      "@id": "part:PinII_terminator_claim_expression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "expression_yield",
+      "cat:claimValue": "{\"compared_with\": [\"6b terminator\", \"gene 7 terminator\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Comparison of the terminator from the PI-II gene with two different terminators from the 6b and 7 genes, driven by a common PI-II promoter-cat fusion molecule, indicated that the PI-II terminator provided the most efficient expression of cat.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "Helps to choose a terminator",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2535459"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2535459"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PinII_terminator_claim_expression_provenance"
+      },
+      "rdfs:label": "In plant cells it gave more expression of a cat reporter than the terminators of the Agrobacterium genes 6b and 7."
+    },
+    {
+      "@id": "part:PinII_terminator_claim_expression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PinII_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PinII_terminator_sequence",
+      "sbol:elements": "CCTAGACTTGTCCATCTTCTGGATTGGCCAACTTAATTAATGTATGAAATAAAAGGATGCACACATAGTGACATGCTAATCACTATAATGTGGGCATCAAAGTTGTGTGTTATGTGTAATTACTAATTATCTGAATAAGAGAAAGAGATCATCCATATTTCTTATCCTAAATGAATGTCACGTGTCTTTATAATTCTTTGATGAACCAGATGCATTTTATTAACCAATTCCATATACATATAAATATTAATCATATATAATTAATATCAATTGGGTTAGCAAAACAAATCTAGTCTAGGTGTGTTTTGCTAAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
