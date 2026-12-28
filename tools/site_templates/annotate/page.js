@@ -240,6 +240,7 @@
   function update() {                      // other features in the same views
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, [inMap, clean] = molecules();
     map.update({ molecule: inMap, feature }); seq.update({ molecule: clean, feature, orfControl: orfControl() });
+    Site.fit(document.querySelector(".map"));   // more labels can make the drawing taller
   }
   function point() {
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]);
