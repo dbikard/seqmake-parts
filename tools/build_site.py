@@ -486,18 +486,14 @@ def credit_html(slug: str) -> str:
     rows = _credits().get(slug)
     if not rows:
         return ""
-    li = "".join(f'<li><a href="../../contributors/{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{E(did(w))}</span></li>' for p, w in rows)
+    li = "".join(f'<li><a href="../../contributors/{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{told(p, w)}</span></li>' for p, w in rows)
     return f'<h2>Contributors</h2><ul class="tlist">{li}</ul>'
 
 
-def did(w: dict, part: str = "") -> str:
-    """What somebody did, in words: "Corrected the copy number, 26 Dec 2026"."""
-    verb, what = contributors.DID[w["did"]], w.get("what", "")
-    text = verb if w["did"] == "added" else f"{verb} {what or 'this part'}"
-    if w["did"] == "reported":
-        text = f"{verb} {what or 'this part'}"
+def told(p: dict, w: dict) -> str:
+    """One contribution: the sentence, what an agent did in it, the day and the public record."""
     day = datetime.date.fromisoformat(w["date"]) if w.get("date") else None
-    return text + (f", {day.day} {day:%b %Y}" if day else "")
+    return " ".join(x for x in (E(w["said"]), E(contributors.share(p, w)), f"{day.day} {day:%b %Y}." if day else "", f'<a href="{E(w["link"])}">See the change</a>') if x)
 
 
 def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
@@ -505,8 +501,15 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     def orcid(p):
         return f'<a href="https://orcid.org/{E(p["orcid"])}" rel="me">ORCID {E(p["orcid"])}</a>' if p.get("orcid") else ""
     def count(p):
-        n = len({w["part"] for w in p["work"]})
-        return f"{len(p['work'])} contribution{'s' * (len(p['work']) > 1)} to {n} part{'s' * (n > 1)}"
+        return f"{len(p['work'])} contribution{'s' * (len(p['work']) > 1)}"
+
+    def row(p, w):
+        """The parts it is about, then what was done. A long list stays folded."""
+        links = [f'<a href="../../parts/{E(x)}/">{E(names.get(x, x))}</a>' for x in w.get("parts", [])]
+        head = ", ".join(links[:3]) or '<a href="../../parts/">The whole catalog</a>'
+        more = f'<details><summary>{len(links) - 3} more parts</summary>{", ".join(links[3:])}</details>' if len(links) > 3 else ""
+        iri = f"<br>{BASE_IRI}/part/{E(w['parts'][0])}" if len(links) == 1 else ""
+        return f'<li>{head}<br><span class="src">{told(p, w)}{iri}</span>{more}</li>'
     order, urls = sorted(people(), key=lambda p: (-len(p["work"]), p["name"])), ["contributors/"]
     (out / "contributors").mkdir()
     li = "".join(f'<li><a href="{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{count(p)}</span></li>' for p in order)
@@ -518,8 +521,7 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     for p in order:
         d = out / "contributors" / p["id"]
         d.mkdir()
-        rows = "".join(f'<li><a href="../../parts/{E(w["part"])}/">{E(names.get(w["part"], w["part"]))}</a><br><span class="src">{E(did(w))}. '
-                       f'<a href="{E(w["link"])}">See the change</a><br>{BASE_IRI}/part/{E(w["part"])}</span></li>' for w in sorted(p["work"], key=lambda w: w.get("date", ""), reverse=True))
+        rows = "".join(row(p, w) for w in sorted(p["work"], key=lambda w: w.get("date", ""), reverse=True))
         site = f'<a href="{E(p["url"])}" rel="me">Website</a>' if p.get("url") else ""
         who = " ".join(x for x in (orcid(p), site) if x)
         (d / "index.html").write_text(page(p["name"], f"What {p['name']} contributed to {NAME}.",

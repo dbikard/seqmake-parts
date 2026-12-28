@@ -198,8 +198,21 @@ When a suggestion or pull request is merged and its author left a name, record i
 
 ```bash
 python tools/contributors.py add --id jdoe --name "Jane Doe" --orcid 0000-0002-1825-0097 \
-  --part ColE1 --did corrected --what "the copy number" --link <the issue or pull request>
+  --part ColE1 --said "Corrected the copy number, from the 1988 paper." --role did --link <the issue or pull request>
 ```
+
+`--said` is one plain sentence on what the person did. It is written with the change, not worked out from the
+files afterwards, because the files do not show whose idea it was. The contributor sees it and agrees to it;
+whoever merges checks that it is true and holds no praise. One piece of work on many parts gets one sentence
+(repeat `--part`).
+
+`--role` is the person's part in it. An agent is always named beside the person who answers for its work, never alone:
+
+| `--role` | The person | The page adds |
+|---|---|---|
+| `did` | did it themselves | nothing |
+| `idea` | had the idea or spotted the mistake, and an agent made the change | "Change made by Claude." (`--agent Claude`) |
+| `responsible` | let an agent work on its own | "Work done by Claude, under Jane Doe's responsibility." |
 
 The name then shows on the part's page and on a page of its own, and the next release
 (`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it.

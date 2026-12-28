@@ -10,8 +10,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import contributors as C  # noqa: E402
 
 JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825-0097",
-        "work": [{"part": "ColE1", "did": "corrected", "what": "the copy number", "date": "2026-12-26", "link": "https://example.org/1"},
-                 {"part": "PT7", "did": "added", "date": "2026-12-20", "link": "https://example.org/2"}]}
+        "work": [{"parts": ["ColE1"], "said": "Corrected the copy number.", "role": "did", "date": "2026-12-26", "link": "https://example.org/1"},
+                 {"parts": ["PT7"], "said": "Pointed out that the first base was missing.", "role": "idea", "agent": "Claude", "date": "2026-12-20", "link": "https://example.org/2"},
+                 {"said": "Read the descriptions of all the parts.", "role": "responsible", "agent": "Claude", "link": "https://example.org/3"}]}
 
 
 def test_the_records_are_sound():
@@ -21,8 +22,16 @@ def test_the_records_are_sound():
 def test_what_is_wrong_is_told():
     assert C.orcid_ok("0000-0002-1825-0097") and not C.orcid_ok("0000-0002-1825-0098")
     assert C.problems([JANE], {"ColE1", "PT7"}) == []
-    bad = C.problems([{**JANE, "orcid": "123", "work": [{"part": "nope", "did": "made", "link": ""}]}], {"ColE1"})
-    assert len(bad) == 4
+    bad = C.problems([{**JANE, "orcid": "123", "work": [{"parts": ["nope"], "said": "made it", "role": "x", "link": ""}]}], {"ColE1"})
+    assert len(bad) == 5
+
+
+def test_an_agent_is_named_beside_a_person_with_the_right_part():
+    def wrong(**work):
+        return C.problems([{**JANE, "work": [{**JANE["work"][0], **work}]}], {"ColE1"})
+    assert wrong(agent="Claude") and wrong(role="idea") and not wrong(role="idea", agent="Claude")
+    assert wrong(said="Two sentences. Not one.") and wrong(said="A" + "a" * 200 + ".") and not wrong(said="Found it in E. Coli and B. subtilis.")
+    assert [C.share(JANE, w) for w in JANE["work"]] == ["", "Change made by Claude.", "Work done by Claude, under Example Contributor's responsibility."]
 
 
 def test_authors_for_the_citation():
@@ -48,9 +57,10 @@ def _pages(tmp_path, people):
 
 def test_pages_name_the_people(tmp_path):
     shown = _pages(tmp_path, [JANE])
-    assert "Example Contributor" in shown and "Corrected the copy number, 26 Dec 2026" in shown
+    assert "Example Contributor" in shown and "Corrected the copy number. 26 Dec 2026." in shown and "https://example.org/1" in shown
     own = (tmp_path / "out" / "contributors" / "example" / "index.html").read_text()
-    assert "T7 promoter" in own and "orcid.org/0000-0002-1825-0097" in own and "2 contributions to 2 parts" in own
+    assert "T7 promoter" in own and "orcid.org/0000-0002-1825-0097" in own and "3 contributions" in own
+    assert "Change made by Claude." in own and "The whole catalog" in own and "under Example Contributor&#x27;s responsibility" in own
     assert "https://w3id.org/seqmake/parts/part/PT7" in own and "https://w3id.org/seqmake/parts/contributors/example/" in own
 
 

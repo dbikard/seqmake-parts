@@ -112,7 +112,8 @@
     return `${head}\nFollow ${RAW}FIXING.md${missing() ? ' (section "Add a missing part")' : ""}. In short: check it against a source `
       + "you open yourself, never from memory; I may be wrong, so tell me if the source says otherwise. "
       + "Change as little as possible, run the checks, and show me the change and the source's own words "
-      + "before you open a pull request or an issue in my name.\n";
+      + "before you open a pull request or an issue in my name."
+      + (f.who ? " Draft the sentence that credits me, name yourself in it as FIXING.md says, and show it to me too." : "") + "\n";
   }
 
   const TITLES = { missing: "Add a part", finding: "Something wrong with this result?", mistake: "Report a mistake" };
