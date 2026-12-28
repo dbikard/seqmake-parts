@@ -95,8 +95,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6307828`
 - [ ] **PMID 9672201 / doi:10.1016/s0022-1759(98)00008-8** — unblocks: E-tag/epitope_origin — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9672201 --doi 10.1016/s0022-1759(98)00008-8`
-- [ ] **PMID 3047011 / doi:10.1016/0378-1119(88)90005-4** — unblocks: GST/affinity_purification — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3047011 --doi 10.1016/0378-1119(88)90005-4`
 - [ ] **PMID 18533659 / doi:10.1021/cb800025k** — unblocks: HaloTag/mechanism — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 18533659 --doi 10.1021/cb800025k`
 - [ ] **PMID 3681984 / doi:10.1016/0022-2836(87)90418-9** — unblocks: Kozak_sequence/host_range — barrier: abstract_only
