@@ -1218,12 +1218,15 @@ def test_a_fluorescent_protein_split_near_its_start_is_whole(page):
 
 
 @engine
-def test_a_changed_scrap_of_a_recombination_site_gets_no_name(page):
+def test_a_changed_scrap_of_a_recombination_site_is_not_shown_unasked(page):
     site = _part("HK022_attP")[171:245]
     for i in (5, 14, 25, 36, 47, 58):
         site = site[:i] + ("A" if site[i] != "A" else "C") + site[i + 1:]
     r = _annotate(page, _filler(300, 811) + site + _filler(300, 812))
-    assert not any("HK022" in f["label"] for f in r["molecule"]["features"])
+    # it may be named behind "Show minor", as what it is: a piece of HK022 attP with its changes counted
+    assert all(f["qualifiers"].get("tier") == ["minor"] for f in r["molecule"]["features"])
+    assert not any("Gateway" in f["label"] for f in r["molecule"]["features"])
+    assert all(f["minor"] for f in r["insights"]["findings"])
 
 
 @engine
