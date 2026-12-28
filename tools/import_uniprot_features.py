@@ -196,7 +196,10 @@ def _label(uf: dict) -> str:
 
 
 def features_from_uniprot(entry: dict) -> list[dict]:
+    """The entry's features worth marking. A domain that is nearly the whole protein is left out: it marks
+    nothing within it, and on a map it would stand beside the part's own name."""
     out = []
+    whole = 0.85 * len((entry.get("sequence") or {}).get("value", ""))
     for uf in entry.get("features", []):
         mapped = _TYPE_MAP.get(uf.get("type"))
         if not mapped:
@@ -205,6 +208,8 @@ def features_from_uniprot(entry: dict) -> list[dict]:
         b = (loc.get("start") or {}).get("value")
         e = (loc.get("end") or {}).get("value")
         if b is None or e is None:
+            continue
+        if uf.get("type") == "Domain" and 0 < whole <= int(e) - int(b) + 1:
             continue
         gb_type, so = mapped
         out.append({

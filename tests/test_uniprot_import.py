@@ -9,6 +9,7 @@ import pytest  # noqa: E402
 
 from import_uniprot_features import (  # noqa: E402
     classify_sequences,
+    features_from_uniprot,
     _next_link,
     parse_uniparc,
     parse_uniparc_databases,
@@ -192,3 +193,21 @@ def test_beta_lactamase_residues_carry_their_ambler_numbers():
     part = json.loads(next(Path(__file__).parents[1].glob("parts/*/bla.json")).read_text())
     labels = " ".join(f["label"] for f in part["uniprot_features"])
     assert all(f"({x})" in labels for x in ("S70", "K73", "S130", "E166", "C77-C123")), labels
+
+
+def test_a_domain_that_is_the_whole_protein_is_not_a_mark():
+    # ubiquitin's one domain is ubiquitin: on a map it took the place of the protein's own name
+    def domain(name, start, end):
+        return {"type": "Domain", "description": name, "location": {"start": {"value": start}, "end": {"value": end}}}
+
+    entry = {"sequence": {"value": "M" * 100}, "features": [domain("whole", 3, 98), domain("part", 1, 50)]}
+    assert [f["label"] for f in features_from_uniprot(entry)] == ["part"]
+
+
+def test_no_part_carries_a_domain_that_is_the_whole_protein():
+    import json
+    root = Path(__file__).resolve().parent.parent
+    whole = [(d["slug"], f["label"]) for p in root.glob("parts/*/*.json") for d in [json.loads(p.read_text(encoding="utf-8"))]
+             for f in d.get("uniprot_features") or []
+             if f["uniprot_type"] == "Domain" and f["end"] - f["start"] >= 0.85 * len(d["sequence"])]
+    assert not whole
