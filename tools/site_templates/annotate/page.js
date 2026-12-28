@@ -187,11 +187,15 @@
       if (up) holder.set(x, up);
     }
     for (const f of all) {
-      if (f.parent || isMinor(f) || items.some((x) => x.start === f.start + 1 && x.end === f.end)) continue;
-      const parts = items.filter((x) => holder.get(x) === f), x = { label: f.label, exact: f.label, start: f.start + 1, end: f.end, drawn: true };
+      if (f.parent || isMinor(f)) continue;
+      const parts = items.filter((x) => holder.get(x) === f), there = items.filter((x) => x.start === f.start + 1 && x.end === f.end);
+      const frame = there.find((x) => x.orf);                        // a fusion with a stretch no part covers: its reading frame has the card
+      if (frame && parts.length) frame.fusion = parts;
+      if (there.length) continue;
+      const x = { label: f.label, exact: f.label, start: f.start + 1, end: f.end, drawn: true };
       made.push(parts.length ? { ...x, fusion: parts } : { ...x, note: f.qualifiers?.note?.[0] || "" });
     }
-    const members = new Set(made.flatMap((x) => x.fusion || [])), known = (f) => items.some((x) => x.slug && sits(f, x));
+    const members = new Set([...items, ...made].flatMap((x) => x.fusion || [])), known = (f) => items.some((x) => x.slug && sits(f, x));
     items = [...items.filter((x) => !members.has(x) && !(holder.has(x) && x.slug && known(holder.get(x)))), ...made]
       .sort((a, b) => a.start - b.start || b.end - a.end)
       .flatMap((x) => {
@@ -319,7 +323,7 @@
     return `<div class="opt"><button class="btn" data-find aria-describedby="findnote">Find this protein</button><p id="findnote">${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p></div>`;
   }
   function opened(x) {
-    if (x.fusion) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
+    if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
     if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
