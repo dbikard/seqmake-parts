@@ -73,6 +73,21 @@ def test_a_story_suggestion_names_the_part_the_text_and_the_file(page):
     assert not page.locator("dialog[open]").count()
 
 
+def test_nobody_is_named_unless_they_give_a_name(page):
+    page.goto(page.base + "parts/lacZ_alpha/")
+    page.locator(".story .sugbtn, .sugbtn[data-field=story]").first.click()
+    assert "optional" in page.inner_text("#sg-whol") and page.input_value("#sg-who") == ""
+    page.fill("#sg-new", "Say which strain.")
+    url, q = sent(page)
+    assert "Credit" not in q["body"]
+    page.evaluate("navigator.clipboard.writeText('')")
+    page.click("#sg-agent")
+    page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
+    assert "do not put my name" in page.evaluate("navigator.clipboard.readText()")
+    page.fill("#sg-who", "Jane Doe")
+    assert "Jane Doe" in sent(page)[1]["body"]
+
+
 def test_the_visitors_sequence_is_sent_only_if_they_tick_it(page):
     page.goto(page.base + "annotate/")
     insert = "GATTACACCTGAGTCA" * 60                       # nothing the catalog knows

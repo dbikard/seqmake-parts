@@ -65,6 +65,8 @@ Do the above on the person's behalf, and:
   request or post an issue: these are public and in their name.
 - If you cannot open the source or run the checks, say which, and offer the text of an issue instead.
 - Do not include their own plasmid's sequence or name unless they ask you to.
+- Credit is their choice. If they did not ask for it, do not add their name anywhere, and do not press them.
+  Tell them that GitHub still shows the account the suggestion is sent from.
 - If they want credit, draft one sentence on what they did ("Pointed out that the copy number was measured
   at 42 °C.") and show it to them with the change. In the pull request or issue, give it with the name they
   chose, their part in it (did it themselves, had the idea, or let you work on your own) and your own name.

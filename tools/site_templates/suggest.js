@@ -26,7 +26,7 @@
       <label class="sg-new">Other plasmids that carry it (optional) <small>Public ones: Addgene numbers or GenBank accessions. They show where the part begins and ends, and which form is common.</small>
         <input id="sg-in" autocomplete="off" placeholder="e.g. Addgene 69669, GenBank L09137"></label>
       <label id="sg-seql">Its sequence (optional) <small>It will be public.</small><textarea id="sg-seq" rows="2" spellcheck="false"></textarea></label>
-      <label id="sg-whol">Your name, if you want to be credited <small>On the part's page. Add your ORCID if you have one. It will be public.</small>
+      <label id="sg-whol">Your name, only if you want credit (optional) <small>Leave this empty and Plasmidpedia names nobody. With a name, and your ORCID if you like, you are credited on the part's page.</small>
         <input id="sg-who" autocomplete="name"></label>
       <label class="sg-chk" id="sg-privl"><input type="checkbox" id="sg-priv"> <span></span></label>
       <pre id="sg-privt" hidden></pre>
@@ -42,7 +42,7 @@
       if (!url) return copy(asText(), "This is too long for a link, so the text was copied. Paste it into the GitHub page that opens.",
         () => window.open(`${REPO}/issues/new`, "_blank", "noopener"));
       window.open(url, "_blank", "noopener");
-      note("GitHub opens in a new tab with everything filled in. Nothing is sent until you press its Create button. No account? Use “Copy as text”.");
+      note("GitHub opens in a new tab with everything filled in. Nothing is sent until you press its Create button. GitHub shows your account name there. No account? Use “Copy as text”.");
     };
     $("sg-copy").onclick = () => copy(asText(), "Copied. Paste it anywhere, for instance in an email to someone with a GitHub account.");
     $("sg-agent").onclick = () => copy(forAgent(), "Copied. Paste it into Claude Code, Codex, Cursor or another coding agent. It checks the source, makes the change and shows it to you before proposing it.");
@@ -113,7 +113,8 @@
       + "you open yourself, never from memory; I may be wrong, so tell me if the source says otherwise. "
       + "Change as little as possible, run the checks, and show me the change and the source's own words "
       + "before you open a pull request or an issue in my name."
-      + (f.who ? " Draft the sentence that credits me, name yourself in it as FIXING.md says, and show it to me too." : "") + "\n";
+      + (f.who ? " Draft the sentence that credits me, name yourself in it as FIXING.md says, and show it to me too."
+        : " I have not asked for credit: do not put my name in the text, and tell me that GitHub will still show my account name.") + "\n";
   }
 
   const TITLES = { missing: "Add a part", finding: "Something wrong with this result?", mistake: "Report a mistake" };

@@ -215,4 +215,4 @@ whoever merges checks that it is true and holds no praise. One piece of work on 
 | `responsible` | let an agent work on its own | "Work done by Claude, under Jane Doe's responsibility." |
 
 The name then shows on the part's page and on a page of its own, and the next release
-(`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it.
+(`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it. If somebody left no name, do not ask for one: merge the change, thank them, and leave it there.
