@@ -225,15 +225,19 @@ def _nearest_relative(core: str, own: str, table: dict) -> tuple[str, list] | No
     return (found[0][2], found[0][3]) if found and found[0][0] < len(mine) else None
 
 
-def _keep_marks(rec, raw: str, c: dict, same_part: bool) -> None:
-    """The marks of the changes of a protein about to get its published name: numbered as papers do, like the name.
-    They count from the part it was drawn as, so they go when the name belongs to another part."""
+def _keep_marks(rec, f, raw: str, c: dict, same_part: bool) -> None:
+    """The marks of the changes of ``f``, about to get its published name: numbered as papers do, like the name.
+    They count from the part it was drawn as, so they go when the name belongs to another part.
+    The part's own marks have the published numbers already: only one that counts residues of ``f`` changes."""
     if not same_part:
         _drop_changes(rec, raw)
+    size, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
     for g in rec.features:
         if g.type == "misc_feature" and raw in map(str, g.qualifiers.get("parent", [])):
             t, n = re.fullmatch(r"(.*?)((?:_\d+)?)", str(g.qualifiers["label"][0])).groups()
-            if papers := paper_numbers([t], c):
+            a, b = bounds(g, size)
+            residue = ((e - b if f.location.strand == -1 else a - s) % size) // 3 + 1
+            if t[1:-1] == str(residue) and (papers := paper_numbers([t], c)):
                 g.qualifiers["label"] = [papers[0] + n]
 
 
@@ -266,7 +270,7 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
             changed = paper_numbers(changed, c) or changed
             f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
             _is_whole(f)
-            _keep_marks(rec, raw, c, base == slug)
+            _keep_marks(rec, f, raw, c, base == slug)
             s, e = bounds(f, len(rec.seq))
             finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 48,
                           "title": f"Closest to {name}, with {_join(changed)}",
@@ -281,7 +285,7 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
         c = cards[base]
         f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
         _is_whole(f)
-        _keep_marks(rec, raw, c, base == slug)
+        _keep_marks(rec, f, raw, c, base == slug)
         others = sorted({x[0] for x in fits if x[0] != name})
         told = f" It differs from {_names(c, base)} by {_join(paper_numbers(diff, c) or diff)}." if len(diff) <= 6 and not what else ""
         s, e = bounds(f, len(rec.seq))
