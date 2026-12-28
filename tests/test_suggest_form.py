@@ -147,7 +147,7 @@ def test_every_page_has_a_link_to_report_a_mistake(page):
 
 
 def test_the_copied_prompt_is_the_one_shown(page):
-    page.goto(page.base)
+    page.goto(page.base + "contribute/")
     assert not page.locator("#agent-prompt").is_visible()
     page.click("[data-copyfrom=agent-prompt]")
     page.wait_for_function("document.querySelector('.toast.on')?.textContent.startsWith('Copied the prompt')")

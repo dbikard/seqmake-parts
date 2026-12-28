@@ -158,9 +158,18 @@ def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
     return out
 
 
+def is_primer(f) -> bool:
+    """A primer drawn in the visitor's file: by its type, or by its name when it was drawn as something else.
+    The primer binding site of a retrovirus is a piece of the virus."""
+    name = own_label(f)
+    if re.search(r"primer[ -]binding|\bPBS\b", name, re.I):
+        return False
+    return f.type.startswith("primer") or bool(re.search(r"(?<![a-z])primers?(?![a-z])", name, re.I)) and len(f.location) <= 120
+
+
 def add_own_features(rec: SeqRecord, unmatched: list) -> None:
     """Keep what the visitor's file says and the catalog does not: their features
-    join the record, marked as theirs. Behind the "Show minor" switch go primers, and a
+    join the record, marked as theirs. Behind the "Show minor" switch go a
     few codons (a tag, a protease site) inside an element that is not translated, where
     such a short match turns up by chance (a Factor Xa site in WPRE)."""
     import copy
@@ -179,9 +188,7 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
                         if k not in ("source", "parent", "tier", "translation")}
         g.qualifiers["label"] = [own_label(f)]
         g.qualifiers["note"] = [FROM_FILE, *g.qualifiers.get("note", [])]
-        if f.type.startswith("primer") or (
-                f.type == "CDS" and len(f.location) <= 30
-                and any(_overlap(f, x) == len(f.location) for x in silent)):
+        if f.type == "CDS" and len(f.location) <= 30 and any(_overlap(f, x) == len(f.location) for x in silent):
             g.qualifiers["tier"] = ["minor"]
         if own_label(f) == f.type or len(f.location) < 10:        # a mark without a name, or on a few bases, says nothing on a map
             g.qualifiers["tier"] = ["minor"]
@@ -426,19 +433,24 @@ def whole_addresses(genbank: str) -> str:
 
 
 ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
-_last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
+_last: tuple | None = None              # the annotated record without its open frames and the file's features, its unexplained stretches, the file's features and primers
 _shown = None                           # that record with the open reading frames asked for
 
 
 def with_frames(asked: dict | None = None) -> dict:
-    """What depends on the open reading frames asked for, of the record annotated last."""
+    """What depends on the open reading frames asked for, and on whether what only the visitor's file names is
+    ``kept``, of the record annotated last. Its primers are never shown; the download has them with the rest."""
     global _shown
-    bare, left, yours = _last
+    asked = {**ORFS, "kept": True, **(asked or {})}
+    bare, left, yours, theirs, primers = _last
+    if not asked["kept"]:
+        yours = theirs = primers = []
     rec = copy.copy(bare)
-    rec.features = list(bare.features)
-    frames = add_open_frames(rec, {**ORFS, **(asked or {})})
-    _shown = rec
-    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames + stretches.lying_in(yours, left, len(rec.seq)))}
+    rec.features = [*bare.features, *theirs]
+    frames = add_open_frames(rec, asked)
+    _shown = copy.copy(rec)
+    _shown.features = [*rec.features, *primers]
+    return {"kept": asked["kept"], "molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames + stretches.lying_in(yours, left, len(rec.seq)))}
 
 
 def rest() -> str:
@@ -506,6 +518,8 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
     if _catalog is None:
         return json.dumps({"error": "The catalog is not loaded yet."})
     own = rec.annotations.pop("own_features", [])
+    primers = [f for f in own if is_primer(f)]
+    own = [f for f in own if not is_primer(f)]
     annotate_from_library(rec, _catalog)
     found = I.insights(rec, own, _cards, _stories, _seqs)
     rows = parts_table(rec)
@@ -517,11 +531,13 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
             row["unlike"] = m[1]
     n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
+    n = len(rec.features)
     add_own_features(rec, found.pop("unmatched"))
-    _last = rec, found["unexplained"], (found["map_check"] or {}).get("only_yours", [])
+    rec.features, theirs = rec.features[:n], rec.features[n:]
+    _last = rec, found["unexplained"], (found["map_check"] or {}).get("only_yours", []), theirs, primers
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,
         **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
-        "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
+        "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features), "n_primers": len(primers),
     })

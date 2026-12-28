@@ -142,7 +142,7 @@ def site_copy(tmp_path_factory):
     sync_api = pytest.importorskip("playwright.sync_api")
     import shutil
     root = tmp_path_factory.mktemp("site")
-    for d in ("annotate", "assets", "pyodide"):
+    for d in ("annotate", "assets", "pyodide", "contribute"):
         shutil.copytree(SITE / d, root / d)
     shutil.copy(SITE / "index.html", root / "index.html")
 
@@ -207,14 +207,19 @@ def test_a_plasmid_given_on_the_home_page_is_annotated_and_not_kept(site_copy):
     ctx.close()
 
 
-def test_the_contribute_link_leads_to_its_section(site_copy):
+def test_the_menu_leads_to_contribute_and_the_old_address_still_works(site_copy):
     _, browser, url = site_copy
     page = browser.new_page()
     page.goto(url + "annotate/")
-    page.goto(url + "#contribute")
+    assert page.locator(".top nav a").all_inner_texts() == ["Annotate", "Browse parts", "Download", "Contribute", "About"]
+    page.click(".top nav >> text=Contribute")
+    page.wait_for_url("**/contribute/")
+    assert page.locator(".top nav [aria-current=page]").inner_text() == "Contribute"
+    page.goto(url + "#contribute")                          # links given out before the page existed
     page.wait_for_timeout(500)
     top = page.evaluate("document.getElementById('contribute').getBoundingClientRect().top")
-    assert -10 < top < 400 and page.url.endswith("#contribute")
+    assert -10 < top < 900
+    page.close()
 
 
 def test_one_dropped_download_does_not_end_the_visit(site_copy):

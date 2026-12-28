@@ -108,8 +108,8 @@ def _header(root: str, band: str = "", home: bool = False, here: str = "") -> st
     def item(key, href, text):
         return f'<a href="{root}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if key == here else ""}>{text}</a>'
     menu = (item("annotate", "annotate/", "Annotate") + item("browse", "parts/", "Browse parts")
-            + item("example", "annotate/?example=pUC19", "Example plasmid") + item("downloads", "downloads/", "Download")
-            + item("contribute", "#contribute", "Contribute"))
+            + item("downloads", "downloads/", "Download")
+            + item("contribute", "contribute/", "Contribute") + item("about", "about/", "About"))
     ph = "Paste a sequence, or type the name of a part"
     box = (f'<div class="box"><div class="picker"><label class="vh" for="q">{ph}</label>'
            f'<input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" '
@@ -166,8 +166,8 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <main>
 {body}
 </main>
-<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}contributors/">Contributors</a><a href="{root}parts/">All parts</a>
-<a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{root}privacy/">Privacy</a><a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}contributors/">Contributors</a>
+<a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a><a href="{root}privacy/">Privacy</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}</div></footer>
 <script src="{root}assets/count.js"></script>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
@@ -1027,7 +1027,11 @@ def main() -> int:
 
     (out / "about").mkdir()
     (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how to check what a page says.",
-                                                   (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
+                                                   (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../", here="about"), encoding="utf-8")
+
+    (out / "contribute").mkdir()
+    (out / "contribute" / "index.html").write_text(page("Contribute", "Correct a statement or add a part, yourself or with your AI agent. One sentence is enough.",
+                                                        (TEMPLATES / "contribute.html").read_text(encoding="utf-8"), "../", here="contribute"), encoding="utf-8")
 
     (out / "privacy").mkdir()
     (out / "privacy" / "index.html").write_text(page("Privacy", "What happens to your sequence, and what Plasmidpedia counts.",
@@ -1046,7 +1050,7 @@ def main() -> int:
         (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "privacy/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "contribute/", "privacy/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)
