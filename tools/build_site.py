@@ -167,7 +167,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 {body}
 </main>
 <footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}contributors/">Contributors</a><a href="{root}parts/">All parts</a>
-<a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{root}privacy/">Privacy</a><a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/count.js"></script>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
@@ -1029,6 +1029,10 @@ def main() -> int:
     (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
                                                    (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
+    (out / "privacy").mkdir()
+    (out / "privacy" / "index.html").write_text(page("Privacy", "What happens to your sequence, and what Plasmidpedia counts.",
+                                                     (TEMPLATES / "privacy.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
+
     rules = re.sub(r"\A# .*\n", "", (ROOT / "docs" / "assets" / "annotate" / "RULES.md").read_text(encoding="utf-8"))
     (out / "annotation-rules").mkdir()
     (out / "annotation-rules" / "index.html").write_text(page(
@@ -1042,7 +1046,7 @@ def main() -> int:
         (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "privacy/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

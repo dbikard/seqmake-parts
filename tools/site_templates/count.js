@@ -1,4 +1,4 @@
-// Counts visits, to know whether anybody uses the site (about/#counted says so). The only file of
+// Counts visits, to know whether anybody uses the site (privacy/#counted says so). The only file of
 // the site that sends anything on its own. It never reads what a visitor gives: a page tells it that a
 // plasmid was annotated with an event that carries nothing. The page's title is not sent either: on the
 // annotation page it holds the plasmid's name. Only the public site counts, not a copy or a test.
