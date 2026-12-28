@@ -231,7 +231,7 @@
       const x = itemOf(f);
       return { ...f, qualifiers: q, label: name(f.label), color: color[x?.type] || "#94a3b8", item: x };
     });
-    for (const x of items) if (x.within) features.find((f) => f.parent && sits(f, x)).item = x;
+    for (const x of items) if (x.within) Object.assign(features.find((f) => f.parent && sits(f, x)), { item: x, color: color[x.type] });
     mol = { ...r.molecule, features };
     toExact = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
     for (const x of items) {
