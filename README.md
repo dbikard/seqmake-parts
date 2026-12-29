@@ -78,7 +78,8 @@ parts/candidate/<name>.json canonical record for a part awaiting a documentation
 parts/candidate/<name>.gb   generated GenBank part awaiting a documentation page
 catalog.json                machine-readable manifest (every part + its metadata)
 catalog.ttl / .jsonld       RDF projection of the catalog (SBOL3 + Sequence Ontology + SBO)
-schema/part.schema.json     JSON Schema for a canonical part record
+vocabulary.ttl              the terms of our own the RDF uses, defined
+schema/                     JSON Schema of a part, and the lists of types, hosts, substances and statements
 FORMAT.md                   what every field means, written from the schema
 tools/build_gb.py           regenerates the .gb files from the canonical .json
 tools/build_catalog.py      regenerates catalog.json, index.json, llms.txt + the per-part downloads
@@ -142,6 +143,9 @@ part's canonical record is a `<slug>.json` (validated against
 [`schema/part.schema.json`](schema/part.schema.json)); the `.gb` is generated from
 it. Adding a `.md` page promotes a candidate to a validated part. CI validates the
 JSON, regenerates the `.gb`, and rebuilds the manifest + RDF.
+
+**Want to work on the website, the annotation page, the data format or the checks?**
+[`DEVELOPING.md`](DEVELOPING.md) says how the pieces fit together and how to run and test them.
 
 ## License
 

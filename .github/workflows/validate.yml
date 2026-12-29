@@ -39,6 +39,8 @@ jobs:
       # the vendored seqmake-annotate wheel: tests/test_annotate_page.py runs the
       # annotation page's Python side natively with it
       - run: pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl
+      - name: Lint (unused or undefined names, syntax; pyproject.toml)
+        run: pip install ruff==0.17.8 && ruff check
       - name: Validate canonical part JSON against the schema
         run: python tools/validate_parts.py
       - name: .gb must be regenerable from the canonical JSON
@@ -66,8 +68,8 @@ jobs:
         run: python tools/build_rdf.py
       - name: catalog RDF must be up to date
         run: |
-          if ! git diff --exit-code catalog.ttl catalog.jsonld tools/catalog_context.jsonld; then
-            echo "::error::catalog RDF is stale. Run 'python tools/build_rdf.py' and commit catalog.ttl + catalog.jsonld."
+          if ! git diff --exit-code catalog.ttl catalog.jsonld vocabulary.ttl tools/catalog_context.jsonld; then
+            echo "::error::catalog RDF is stale. Run 'python tools/build_rdf.py' and commit catalog.ttl, catalog.jsonld and vocabulary.ttl."
             exit 1
           fi
       - name: changes.json records every rename, sequence change and retirement in the PR

@@ -1,0 +1,281 @@
+@prefix cat: <https://w3id.org/seqmake/parts/ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cat:FunctionalClaim a owl:Class ;
+    rdfs:label "Statement" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "One statement about what a part does, with its source and how it was checked." .
+
+cat:Replicon a owl:Class ;
+    rdfs:label "Replicon" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon." .
+
+cat:RepliconPair a owl:Class ;
+    rdfs:label "Pair of replicons" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Two replicons and whether both can be kept in one cell of a given host." .
+
+cat:agent a owl:DatatypeProperty ;
+    rdfs:label "agent" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Who or what wrote the statement." .
+
+cat:analysisStatus a owl:DatatypeProperty ;
+    rdfs:label "check status" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "'verified', 'pending', 'sources-pending' or 'flagged'." .
+
+cat:claimType a owl:DatatypeProperty ;
+    rdfs:label "statement type" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "What kind of statement it is, from schema/claim_types.json." .
+
+cat:claimValue a owl:DatatypeProperty ;
+    rdfs:label "statement value" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The whole value of the statement as JSON; the numbers and names below are taken from it." .
+
+cat:compatible a owl:DatatypeProperty ;
+    rdfs:label "compatible" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Whether both replicons of a pair can be kept in one cell." .
+
+cat:compatibleWith a owl:ObjectProperty ;
+    rdfs:label "compatible with" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Between two replicons; the pair says in which host and after which source." .
+
+cat:condition a owl:DatatypeProperty ;
+    rdfs:label "condition" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Medium, temperature and growth phase of a measurement." .
+
+cat:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "How well the source supports the statement: low, medium or high." .
+
+cat:copiesMax a owl:DatatypeProperty ;
+    rdfs:label "highest copy number" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "In the unit of cat:copyUnit." .
+
+cat:copiesMin a owl:DatatypeProperty ;
+    rdfs:label "lowest copy number" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "In the unit of cat:copyUnit; the same as the highest when the source gives one number." .
+
+cat:copyUnit a owl:DatatypeProperty ;
+    rdfs:label "copy number unit" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The source's own: per cell, per chromosome, per genome, or copies when it names none. Never converted." .
+
+cat:crossChecked a owl:DatatypeProperty ;
+    rdfs:label "cross-checked" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Whether a second reader confirmed the statement in its source." .
+
+cat:curationStatus a owl:DatatypeProperty ;
+    rdfs:label "curation status" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "'validated' when the part has a page written at length, 'candidate' otherwise." .
+
+cat:documented a owl:DatatypeProperty ;
+    rdfs:label "documented" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Whether the part has a page written at length." .
+
+cat:emissionPeak a owl:DatatypeProperty ;
+    rdfs:label "emission peak" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "In nanometers." .
+
+cat:excitationPeak a owl:DatatypeProperty ;
+    rdfs:label "excitation peak" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "In nanometers." .
+
+cat:foldChange a owl:DatatypeProperty ;
+    rdfs:label "fold change" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Ratio between the on and off states." .
+
+cat:fromDoc a owl:DatatypeProperty ;
+    rdfs:label "read from" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "What was read to write the statement." .
+
+cat:hasFunctionalClaim a owl:ObjectProperty ;
+    rdfs:label "has statement" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "From a part to a statement about it." .
+
+cat:host a owl:DatatypeProperty ;
+    rdfs:label "host" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "An organism or group of organisms, from schema/hosts.json: where a part is meant to work, or where a pair of replicons was tested." .
+
+cat:hostTaxon a owl:ObjectProperty ;
+    rdfs:label "host taxon" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The same organism in the NCBI Taxonomy." .
+
+cat:incompatibilityGroup a owl:DatatypeProperty ;
+    rdfs:label "incompatibility group" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "As the source names it, such as IncP." .
+
+cat:incompatibleWith a owl:ObjectProperty ;
+    rdfs:label "incompatible with" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Between two replicons; the pair says in which host and after which source." .
+
+cat:inducer a owl:DatatypeProperty ;
+    rdfs:label "inducer" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The substance or signal that switches the part on, by name." .
+
+cat:inducerSubstance a owl:ObjectProperty ;
+    rdfs:label "inducer (substance)" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The same substance in ChEBI." .
+
+cat:lastChecked a owl:DatatypeProperty ;
+    rdfs:label "last checked" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The day of the last check." .
+
+cat:measuredIn a owl:DatatypeProperty ;
+    rdfs:label "measured in" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The organism the copy number was measured in." .
+
+cat:measuredOn a owl:DatatypeProperty ;
+    rdfs:label "measured on" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The plasmid the copy number was measured on." .
+
+cat:method a owl:DatatypeProperty ;
+    rdfs:label "method" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "How the statement was taken from its source." .
+
+cat:partType a owl:DatatypeProperty ;
+    rdfs:label "part type" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The one plain word a part is filed under, from schema/part_types.json." .
+
+cat:regulatedBy a owl:ObjectProperty ;
+    rdfs:label "regulated by" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "From a part to the regulator that controls it." .
+
+cat:regulatedByName a owl:DatatypeProperty ;
+    rdfs:label "regulated by (name)" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The name of a regulator that is not a part of the catalog." .
+
+cat:regulates a owl:ObjectProperty ;
+    rdfs:label "regulates" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "From a regulator to a part it controls." .
+
+cat:regulation a owl:DatatypeProperty ;
+    rdfs:label "regulation" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "How the part is controlled, such as inducible." .
+
+cat:replicon a owl:ObjectProperty ;
+    rdfs:label "replicon" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The replicon a part belongs to, or one of the two of a pair." .
+
+cat:retired a owl:DatatypeProperty ;
+    rdfs:label "retired on" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The day a part was withdrawn." .
+
+cat:selectedWith a owl:ObjectProperty ;
+    rdfs:label "selected with" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "For a resistance gene, the substance it is selected with, in ChEBI." .
+
+cat:slug a owl:DatatypeProperty ;
+    rdfs:label "slug" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The part's name in links and file names." .
+
+cat:sourceAccession a owl:DatatypeProperty ;
+    rdfs:label "source accession" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The public record a sequence comes from, as database:accession." .
+
+cat:sourceFigure a owl:DatatypeProperty ;
+    rdfs:label "figure" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Figure of the source." .
+
+cat:sourcePage a owl:DatatypeProperty ;
+    rdfs:label "page" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Page of the source." .
+
+cat:sourceQuote a owl:DatatypeProperty ;
+    rdfs:label "quote" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The passage of the source, word for word." .
+
+cat:sourceQuoteFrom a owl:DatatypeProperty ;
+    rdfs:label "quote taken from" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "'primary' when the quote was read in the paper itself, 'review' in a review." .
+
+cat:sourceSection a owl:DatatypeProperty ;
+    rdfs:label "section" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Section of the source." .
+
+cat:sourceTable a owl:DatatypeProperty ;
+    rdfs:label "table" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Table of the source." .
+
+cat:tested a owl:DatatypeProperty ;
+    rdfs:label "tested" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Whether an experiment of a cited source shows it." .
+
+cat:usefulness a owl:DatatypeProperty ;
+    rdfs:label "usefulness" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "How much the statement helps somebody choose or use the part: low, medium or high." .
+
+cat:usefulnessRationale a owl:DatatypeProperty ;
+    rdfs:label "reason for the usefulness" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "Why the usefulness was set so." .
+
+cat:withPart a owl:ObjectProperty ;
+    rdfs:label "with part" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The measurement holds when the plasmid carries this part." .
+
+cat:withoutPart a owl:ObjectProperty ;
+    rdfs:label "without part" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "The measurement holds when the plasmid does not carry this part." .
+
+cat:worksWith a owl:ObjectProperty ;
+    rdfs:label "works with" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "A part this one needs or acts with, such as an origin and its replication protein." .
+
+<https://w3id.org/seqmake/parts/ns> a owl:Ontology ;
+    dcterms:description "The terms Plasmidpedia uses beside SBOL 3, the Sequence Ontology, PROV-O and Dublin Core." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "Plasmidpedia vocabulary" .
+

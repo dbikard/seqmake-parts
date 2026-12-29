@@ -13,7 +13,9 @@ it forwards to the current site (`plasmidpedia.github.io`).
 | `https://w3id.org/seqmake/parts/` | the site home |
 | `https://w3id.org/seqmake/parts/part/<slug>` | that part's page (`/parts/<slug>/`) |
 | `https://w3id.org/seqmake/parts/collection/<id>` | that collection's page |
-| `https://w3id.org/seqmake/parts/ns#<term>` | `catalog.ttl` (the graph defining `cat:` terms) |
+| the same, asked for as `text/turtle` or `application/json` | the part's `.ttl` or `.json` file |
+| `https://w3id.org/seqmake/parts/ns#<term>` | the definition of the term (`/vocabulary/`, or `vocabulary.ttl` as `text/turtle`) |
+| `https://w3id.org/seqmake/parts/replicon/<id>` | `replicons.json` |
 | `https://w3id.org/seqmake/parts/catalog.ttl` (`.jsonld`/`.json`) | the published artifact |
 
 ## Registering / updating the redirect

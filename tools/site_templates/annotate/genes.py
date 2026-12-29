@@ -144,7 +144,6 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             label = f"{c.get('name', slug)} [another form]"
             if diff is not None and len(diff) <= 5:
                 label = c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else "")
-            same = len(reads[single])
             # which of its two active sites a modified Cas9 has kept
             dead = [t for t, rx in (("D10A", "YSIGLAIG"), ("H840A", "DV?[VI]?DAIVPQ")) if re.search(rx, got)] if slug == "cas9" else []
             to = {("D10A",): "nCas9_D10A", ("H840A",): "nCas9_H840A", ("D10A", "H840A"): "dCas9"}.get(tuple(dead))
@@ -413,7 +412,6 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
     """A gene split by an intron the catalog knows (HygR of plant vectors): the piece drawn
     is one exon. When the rest of the protein is read on the other side of the intron, the
     gene is whole and is drawn from its start to its end."""
-    from Bio.Seq import Seq
     from Bio.SeqFeature import SimpleLocation
     n, out = len(rec.seq), []
     introns = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "intron"]
@@ -481,7 +479,6 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
 
 def _joined(ring: str, exons: list, q: str) -> str:
     """The protein read from exons cut exactly at GT and AG; empty when no such cut keeps its length."""
-    from Bio.Seq import Seq
     text, at = "", 0                       # ``ring`` starts at the start codon
     for (_, y), (x, _), r in zip(exons, exons[1:], range(len(exons))):
         done = len(text) + y - at                       # bases of the protein up to here
@@ -521,7 +518,6 @@ def same_colour_in_exons(rec, cards: dict, seqs: dict) -> None:
 def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
     """A gene written with several introns, as worm vectors have it: exon after exon of one
     protein, from its start to its end, on one strand. The pieces become the gene."""
-    from Bio.Seq import Seq
     n, out = len(rec.seq), []
     text = {1: str(rec.seq).upper(), -1: str(rec.seq.reverse_complement()).upper()}
     if rec.annotations.get("topology") == "circular":

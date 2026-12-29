@@ -6,7 +6,7 @@ Codex, Cursor, Antigravity, Aider, …) or a human can contribute. CI runs the s
 whoever authored it. Nothing here requires Claude.
 
 **Correcting one statement, or adding one part? [`FIXING.md`](FIXING.md) is all you need.** The rest of
-this page is for larger work.
+this page is for larger work. **Changing the website, the annotation page or the format?** [`DEVELOPING.md`](DEVELOPING.md).
 
 ## The contract (what makes a contribution valid)
 
@@ -33,7 +33,7 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
   **[`REVIEW.md`](REVIEW.md)** (`schema/review_criteria.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
   `analysis_status` (`pending` / `verified` / `sources-pending` / `flagged`); a primary full text you
-  can't reach → `sources-pending` + a `sourcing/REQUESTS.md` entry (see CLAIM-MODEL.md).
+  can't reach → `sources-pending` + a `sourcing/REQUESTS.md` entry (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
 
 ## The gates (agent-agnostic CLIs — run these before opening a PR)
 

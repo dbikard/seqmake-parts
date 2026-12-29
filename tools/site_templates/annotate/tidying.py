@@ -180,7 +180,6 @@ def tidy(rec, cards: dict) -> None:
     """Fit the map to a reader: one origin where two forms of it match, scraps of parts
     behind "Show minor", and a part's plain name when the copy lacks only a few bases at
     an end. A copy with changed bases or residues keeps every change in its name."""
-    n = len(rec.seq)
     # the right half of Tn5 (IS50R) lacks the one base that makes the neo promoter in the left half
     for f in [f for f in top_parts(rec) if slug_of(f) == "Pneo" and "t30g" in change_tokens(str(f.qualifiers["label"][0]))[1]]:
         _free_children(rec, str(f.qualifiers["label"][0]))

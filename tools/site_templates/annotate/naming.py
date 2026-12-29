@@ -134,7 +134,6 @@ def changes_in_fusions(rec) -> None:
 def name_by_what_fills_it(rec, cards: dict) -> None:
     """A viral spike without its last 18 residues, whose one whole domain is known, is that spike, not
     "[318 aa]-RBD-[714 aa]"."""
-    n = len(rec.seq)
     for f in [f for f in rec.features if "fusion" in f.qualifiers.get("source", [])]:
         raw = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
         if not re.fullmatch(r"(?:\[[\d,]+ aa\]-)?[^\[\]]+(?:-\[[\d,]+ aa\])?", raw) or "[" not in raw:

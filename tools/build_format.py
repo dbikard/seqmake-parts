@@ -115,7 +115,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
            "\n## Its statements\n\nThe entries of `functional_claims`.\n", _fields(claim, ("source",)),
            "\nThe `source` of a statement:\n", _fields(claim["properties"]["source"]),
            "\n## Facts with a fixed form\n\nFor these kinds of statements `value` always has the same fields, so parts can be compared. "
-           f"Some older statements do not have the form yet; [claims_to_convert.json](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/schema/claims_to_convert.json) names them.\n"]
+           "Some older statements do not have the form yet; [claims_to_convert.json](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/schema/claims_to_convert.json) names them.\n"]
     for t, d in claims["claim_types"].items():
         if d.get("value"):
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]

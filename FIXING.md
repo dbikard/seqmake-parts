@@ -20,6 +20,9 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
    search for the number or the PMID too, and correct every copy, related parts included.
 
+   [`FORMAT.md`](FORMAT.md) says what each field of the JSON means and which values it takes
+   ([the same as a web page](https://plasmidpedia.github.io/format/)).
+
    In the JSON, a feature's `start` counts from 0 and its `end` is not included: bases 10 to 41 are
    `"start": 9, "end": 41`. Text counts bases from 1. Move an end only when a source, text or figure, puts
    it there; if sources differ, say in the note which one the feature follows.

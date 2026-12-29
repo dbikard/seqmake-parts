@@ -12,7 +12,7 @@ import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, is_piece_of_part, own_label, rename, slug_of, top_parts
+from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, rename, slug_of, top_parts
 
 
 def _protein(seqs: dict, slug: str) -> str:
@@ -150,7 +150,6 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         here, there = read[:6 + max(shift, 0)], q[:6 + max(-shift, 0)]
         while len(here) > 4 and len(there) > 4 and here[-2:] == there[-2:]:
             here, there = here[:-1], there[:-1]
-        down = max(-shift, 0)
         move = 3 * (at - room)
         # a chance ATG in a type IIS cloning site that is cut away when the gene is cloned
         head = str(up[3 * at:] + f.extract(rec.seq)[:6]).upper()

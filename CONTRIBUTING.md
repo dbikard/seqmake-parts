@@ -95,96 +95,10 @@ local push guard once per clone:
 git config core.hooksPath scripts/hooks   # runs the content + requests guards on push
 ```
 
-## Interactive part viewer
+## The website, the format and the code
 
-Each part page embeds an interactive feature/sequence view. It is a
-self-contained, iframe-isolated widget at
-[`docs/assets/seqmake-part-view.js`](docs/assets/seqmake-part-view.js) — a
-**vendored build** of the upstream viewer widget, not hand-edited. `build_site.py`
-inlines each part's `MoleculeInfo` (sequence + features) into the page as a
-`<script type="application/json">` in `#viewer`, which `part.js` hands to the widget
-(a map, when the part is long enough to need one, over the sequence). The bundle is **auto-copied** from the viewer's source
-repo on each new version; the copy step must also update the provenance sidecar
-[`seqmake-part-view.version.json`](docs/assets/seqmake-part-view.version.json)
-(source / version / commit / built / **sha256**). The bundle is minified and not
-hand-reviewed, so the sidecar is how each update stays auditable, and
-`tests/test_widget_bundle.py` fails in CI if the committed bundle doesn't match
-the recorded `sha256` (a partial copy, or a forgotten sidecar update). (When the
-viewer ships as an npm package this becomes a CDN/package reference instead.)
-
-## Website
-
-`tools/build_site.py` writes every page; the scripts, the style and the home page's text are in
-[`tools/site_templates/`](tools/site_templates/). The site's name is written once, as `NAME` in
-`build_site.py`. A part type's color and sign are in `type_signs.json`
-([SBOL Visual](https://sbolstandard.org/visual-about/) glyphs where there is one).
-
-## Annotation page
-
-`site/annotate/` annotates a visitor's own sequence against the catalog in their
-browser: [Pyodide](https://pyodide.org/) runs the seqmake-annotate engine in a Web
-Worker, and nothing the visitor pastes leaves the page. The pieces:
-
-- [`tools/site_templates/annotate/`](tools/site_templates/annotate/): the page, its
-  script, the worker, `annotate_page.py` (the Python side, also tested natively by
-  `tests/test_annotate_page.py`) and the pUC19 example (GenBank L09137).
-- [`docs/assets/annotate/`](docs/assets/annotate/): the engine wheel, built from a
-  named seqmake commit by `python tools/vendor_annotate_wheel.py --seqmake <checkout>
-  --commit <sha>`, with a provenance sidecar the tests check (as for the widget).
-- `tools/build_site.py` writes the page, the wheel and a catalog bundle (every part's
-  `.gb` in one JSON file); `tools/fetch_pyodide.py`, run after it on deploy, puts the
-  pinned Pyodide and the engine's packages into `site/pyodide/`, each checked against
-  its sha256. Everything is served from the site: no request goes to a CDN.
-
-## `catalog.json` schema (v1.0)
-
-```jsonc
-{
-  "schema_version": "1.0",
-  // counts below are an illustrative snapshot — see catalog.json for live totals
-  "n_parts": 228,
-  "n_validated": 32,
-  "n_candidate": 196,
-  "n_documented": 32,
-  "parts": [
-    {
-      "name": "PphlF", "slug": "PphlF",
-      "feature_type": "promoter", "so_term": "SO:0000167", "so_name": "promoter",
-      "synonyms": ["PhlF promoter"], "collections": [],
-      "description": "…", "length": 35,
-      "documented": true, "status": "validated", "sourced": true,
-      "children": [
-        {"label": "-35", "feature_type": "regulatory",
-         "so_term": "SO:0000176", "so_name": "minus_35_signal",
-         "start": 0, "end": 6, "strand": 1, "citations": [1]}
-      ],
-      "references": [
-        {"authors": "…", "title": "…", "journal": "…",
-         "pmid": "24316737", "doi": "10.1038/…", "url": "https://pubmed…/"}
-      ],
-      "main_citations": [1, 2]
-    }
-  ],
-  "collections": [
-    {"id": "anderson-promoters", "name": "Anderson promoters",
-     "source": "iGEM Registry (Anderson promoter collection)",
-     "references": [
-       {"title": "…", "authors": "…", "journal": "…", "year": 2009,
-        "pmid": "19298678", "doi": "10.1186/1754-1611-3-4"}],
-     "resources": [
-       {"title": "iGEM Registry — Anderson promoter collection",
-        "url": "http://parts.igem.org/Promoters/Catalog/Anderson"}],
-     "n_parts": 13, "n_validated": 0,
-     "members": ["J23100", "J23101", "…"]}
-  ]
-}
-```
-
-`start`/`end` are 0-based, end-exclusive, part-relative. `citations` /
-`main_citations` are 1-based indices into that part's `references`. A part's
-`collections` lists the family ids it declares via `/collection`; the top-level
-`collections` block resolves each id (prose from `collections.json`) to its
-members.
+[`DEVELOPING.md`](DEVELOPING.md) says how the pieces fit together, how to run the site and how to test it.
+[`FORMAT.md`](FORMAT.md) says what every field of the files means.
 
 ## Scope & licensing
 

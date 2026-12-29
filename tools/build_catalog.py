@@ -479,6 +479,8 @@ A pair that is missing is unknown: do not read it as compatible. In the index, a
 - SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/QUERIES.md
 - JSON Schema of a part: {SITE_URL}/schema/part.schema.json
 - What each field means, and the changes of the format: {SITE_URL}/format/
+- Schema and lists of allowed values: {SITE_URL}/schema/part.schema.json, {SITE_URL}/schema/claim_types.json, {SITE_URL}/schema/hosts.json, {SITE_URL}/schema/substances.json
+- The terms of our own in the RDF: {SITE_URL}/vocabulary/
 - Releases, for the same result later: {REPO_URL}/blob/main/releases.json
 - Parts renamed, changed or withdrawn: {REPO_URL}/blob/main/changes.json
 

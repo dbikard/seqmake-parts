@@ -623,7 +623,6 @@ def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(mo
 
 
 def _part(slug):
-    from pathlib import Path
     f = next((ROOT / "parts").glob(f"*/{slug}.json"))
     return json.loads(f.read_text(encoding="utf-8"))["sequence"]
 
@@ -1193,7 +1192,6 @@ def test_a_frame_does_not_start_inside_its_promoter(page):
 
 @engine
 def test_a_start_codon_read_backwards_is_no_kozak_sequence(page):
-    from Bio.Seq import Seq
     gene = "GCAGGCACC" + "ATGGCGGCG" + _coded("G" + _changed("mCherry"))
     r = _annotate(page, _filler(300, 441) + gene + _filler(300, 442))
     assert not any("ozak" in f["label"] and f["strand"] == -1 for f in r["molecule"]["features"])

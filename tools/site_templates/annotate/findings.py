@@ -53,7 +53,7 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
 def _one_intron(rec, f, a: int, b: int, rest: tuple) -> bool:
     """Between two stretches of a protein, in their order, stands an intron of 40 to 150 bases: a cut from GT to AG
     leaves a reading frame of the right length."""
-    n, st, (s, e), (x, y, u, v) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq)), rest
+    st, (s, e), (x, y, u, v) = f.location.strand, bounds(f, len(rec.seq)), rest
     if s > e or u > v:
         return False
     (p, q, lo, _), (p2, _, lo2, _) = sorted([(a, b, s, e), (x, y, u, v)])
@@ -98,7 +98,7 @@ def _open_between(rec, f, a: int, b: int, rest) -> bool:
     """One open frame joins the piece and the other stretch of the protein, about as far apart as in the
     protein itself: it is not broken, but another protein that shares both."""
     x, y, u, v = rest
-    n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    st, (s, e) = f.location.strand, bounds(f, len(rec.seq))
     if s > e or u > v:
         return False
     lo, hi = min(s, u), max(e, v)
@@ -1327,7 +1327,6 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
     out = []
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
-        promoters = [x for x in top_parts(rec) if cards.get(slug_of(x), {}).get("feature_type") == "promoter" and x.location.strand == f.location.strand]
         if c.get("feature_type") != "protein_domain" or _size(f) > 135 or is_piece_of_part(f, cards) \
                 or re.search("gp41|linker|signal", slug_of(f), re.I):       # gp41's is a rest of HIV's env gene in lentiviral vectors, no tag
             continue
