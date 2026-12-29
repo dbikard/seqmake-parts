@@ -80,7 +80,8 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         best, score = None, 0.0
         for g in ours:
             ov = _overlap(f, g)
-            if f.type in ("CDS", "gene") and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
+            if f.type in ("CDS", "gene") and f.location.strand != g.location.strand and (
+                    g.type in ("CDS", "gene", "protein_domain") or cards.get(slug_of(g), {}).get("coding")):
                 continue                # a gene read on the other strand is another gene
             # the core of an element under its own name (CEN4, of which our part is longer)
             mine = str(cards.get(slug_of(g), {}).get("name", "")).lower()

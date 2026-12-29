@@ -400,6 +400,27 @@ def test_the_files_own_features_are_compared_and_kept(page):
 
 
 @engine
+def test_a_gene_of_the_file_is_not_a_domain_on_the_other_strand(page):
+    """A frame the file marks across REC2 of Cas9, read the other way, is no other name for REC2."""
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    from Bio.Data.CodonTable import standard_dna_table
+    codon = {aa: c for c, aa in sorted(standard_dna_table.forward_table.items())}
+    protein = json.loads(next(ROOT.glob("parts/*/cas9.json")).read_text(encoding="utf-8"))["sequence"]
+    a = 200 + 3 * 179
+    rec = SeqRecord(Seq(PUC19[:200] + "".join(codon[x] for x in protein) + "TAA" + PUC19[200:]), id="mine", name="mine",
+                    annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(a, a + 384, s), type="CDS", qualifiers={"label": [n]}) for s, n in ((-1, "ORF 3"), (1, "recognition"))]
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    c = _annotate(page, buf.getvalue(), "mine.gb")["insights"]["map_check"]
+    assert [(m["yours"], m["ours"]) for m in c["matched"]] == [("recognition", "REC2")]
+    assert "ORF 3" in {m["yours"] for m in c["only_yours"]}
+
+
+@engine
 def test_the_file_names_a_gene_no_part_matches_even_when_it_is_fused_to_one(page):
     gene, tag = _open(400, 71), _coded(_part("mCherry").rstrip("*"))
     whole = _filler(200, 72) + gene + tag + _filler(200, 73)
