@@ -355,6 +355,19 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
+def protein_of(rec, f) -> str:
+    """The protein of a gene the visitor's file draws, read from its own first base: "" when a stop codon lies in it."""
+    if f.type not in ("CDS", "gene", "mat_peptide", "sig_peptide") or not f.location.strand or _size(f) < 60:
+        return ""
+    residues = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*")
+    return "" if "*" in residues or "X" in residues else residues
+
+
+def known_in(rec, protein: str, parts) -> list:
+    """Where the ``parts`` lie in the protein, so that a search for the rest leaves them out."""
+    return [[at, at + _size(f) // 3] for f in parts for at in [protein.find(str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*"))]]
+
+
 def _named_in(rec, o, theirs, cards: dict) -> list:
     """The genes of the visitor's file that lie in the frame ``o``, in its reading frame, when none of them is the gene
     of that frame: one with its stop (drawn with or without it) and its start, or a start codon of its own with no known
@@ -414,8 +427,7 @@ def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",), thei
         inside = sorted((f for f in top_parts(rec) if f in drawn and cards.get(slug_of(f), {}).get("coding") and f.location.strand == o.strand and _in_orf(f, segs)
                          and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq), key=lambda f: (bounds(f, n)[0] - o.start) % n)
         row["holds"] = list(dict.fromkeys(_called(f, cards) for f in inside[::o.strand]))
-        # where they lie in the protein, so that a search for the rest leaves them out
-        row["known"] = [[at, at + _size(f) // 3] for f in inside for at in [o.protein_seq.find(str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*"))]]
+        row["known"] = known_in(rec, o.protein_seq, inside)
         for f in made:
             if f.location.strand == o.strand and sum(max(0, min(e, y) - max(s, x)) for s, e in segs for x, y in spans(f)) >= 0.8 * size:
                 row |= {"location": None, "label": _label(f), "start": bounds(f, n)[0], "end": bounds(f, n)[1]}
