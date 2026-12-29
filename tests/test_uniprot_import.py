@@ -262,3 +262,25 @@ def test_the_pieces_of_one_domain_say_they_belong_together():
                        for f in json_to_record(part).features if "domain_group" in f.qualifiers}
             assert written == want, part["slug"]
     assert seen == {a for a, c in _CURATED.items() if isinstance(c, dict) and c.get("groups")}
+
+
+def test_an_exact_piece_of_a_protein_takes_the_marks_that_lie_inside_it():
+    from import_uniprot_features import _marks, fragment_offset
+    whole = "MKTAYIAKQRQISFVKSHFSRQDEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
+    piece = whole[10:40]
+    assert fragment_offset(piece, whole) == 10
+    entry = {"primaryAccession": "X00000", "sequence": {"value": whole}, "features": [
+        {"type": "Domain", "description": "Inside", "location": {"start": {"value": 15}, "end": {"value": 30}}},
+        {"type": "Domain", "description": "Across the end", "location": {"start": {"value": 35}, "end": {"value": 50}}},
+        {"type": "Domain", "description": "Before", "location": {"start": {"value": 2}, "end": {"value": 9}}},
+        {"type": "Active site", "description": "Nucleophile", "location": {"start": {"value": 20}, "end": {"value": 20}}}]}
+    marks = _marks({"sequence": piece}, entry, {"status": "fragment", "offset": 10})
+    assert [(m["start"], m["end"]) for m in marks] == [(4, 20), (9, 10)]
+    assert f"{whole[19]}20" in marks[1]["label"]   # the residue keeps its number in the full protein
+
+
+def test_a_piece_with_a_change_or_two_places_is_not_a_fragment():
+    from import_uniprot_features import fragment_offset
+    assert fragment_offset("MKTAYIA", "MKTAYIA") is None            # the whole protein
+    assert fragment_offset("AYIW", "MKTAYIAKQR") is None            # one residue differs
+    assert fragment_offset("GGS", "MGGSKKGGSQ") is None             # fits in two places

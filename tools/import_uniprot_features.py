@@ -286,7 +286,11 @@ def refresh_part(path: Path, entry: dict) -> str:
     data = json.loads(path.read_text(encoding="utf-8"))
     link, seq, up = data["uniprot_import"], data["sequence"], (entry.get("sequence") or {}).get("value", "")
     diffs = {i + 1 for i, (a, b) in enumerate(zip(seq, up)) if a != b}
-    if len(seq) != len(up) or diffs != {v["pos"] for v in link.get("variants") or []}:
+    if link.get("status") == "fragment":
+        same = fragment_offset(seq, up) == link["offset"]
+    else:
+        same = len(seq) == len(up) and diffs == {v["pos"] for v in link.get("variants") or []}
+    if not same:
         return "LEFT ALONE: the entry's sequence is not the one this part was compared with"
     feats = _marks(data, entry, link)
     if feats == data.get("uniprot_features"):
@@ -302,6 +306,13 @@ def _marks(data: dict, entry: dict, link: dict) -> list[dict]:
     """The entry's marks that hold for this part, each naming its residue."""
     feats = [f for f in features_from_uniprot(entry) if not lost_residue(f, link.get("variants"))]
     number = _NUMBERING.get(entry.get("primaryAccession"), lambda residue: residue)
+    if link.get("status") == "fragment":
+        # a piece of the protein: keep the marks that lie whole inside it, named by the residues of the full protein
+        cut, whole = int(link["offset"]), number
+        feats = [{**f, "start": f["start"] - cut, "end": f["end"] - cut} for f in feats
+                 if f["start"] >= cut and f["end"] <= cut + len(data["sequence"])
+                 and f["end"] - f["start"] < 0.85 * len(data["sequence"])]   # as above: not the whole part again
+        number = lambda residue: whole(residue + cut)  # noqa: E731
     for f in feats:
         f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"], number)
     return feats
@@ -344,6 +355,13 @@ def _aligned_identity(a: str, b: str) -> float:
 _VARIANT_ID = 0.90   # >= this and same length -> SNP variant (coords valid -> import)
 _SAME_PROTEIN_ID = 0.90  # >= this with a length change -> same protein, different form
 _WRONG_ACC_ID = 0.60     # < this -> almost certainly the WRONG accession
+
+
+def fragment_offset(part: str, up: str) -> int | None:
+    """How many residues of the entry come before the part, when the part is an exact piece of it and fits in one
+    place only. None otherwise: positions of any other piece could be wrong."""
+    at = up.find(part) if 0 < len(part) < len(up) else -1
+    return at if at >= 0 and up.find(part, at + 1) < 0 else None
 
 
 def classify_sequences(part: str, up: str) -> dict:
@@ -427,6 +445,15 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
                                  "identity": 1.0, "sequence_match": True,
                                  "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
                          "match")
+
+    # 1b) An exact piece of the assigned protein: its marks, moved to where the piece starts.
+    offset = fragment_offset(seq, up_seq)
+    if offset is not None:
+        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "fragment", "identity": 1.0,
+                                 "sequence_match": False, "offset": offset, "part_len": len(seq),
+                                 "uniprot_len": len(up_seq),
+                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
+                         f"residues {offset + 1}-{offset + len(seq)} of {len(up_seq)}")
 
     # 2) Intentional variant (declared) -> keep, import the reference's features.
     rationale = (data.get("variant_rationale") or "").strip()
