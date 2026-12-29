@@ -340,11 +340,11 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     download = lambda: page.evaluate("async () => (await fetch(document.getElementById('dlgb').href)).text()")
     ready = "document.getElementById('dlgb').hasAttribute('href')"
     switch = page.locator("#filenames")
-    assert switch.inner_text() == "Names from your file (1)" and "my gene" in names()
+    assert page.inner_text("#theirs") == "Include 1 feature from your file that matches none of our parts" and "my gene" in names()
     switch.click()
     page.wait_for_function("/ORF \\(/.test(document.getElementById('feats').innerText)")
     page.wait_for_function(ready)
-    assert "my gene" not in names() and "my gene" not in page.inner_text(".map") and "my gene" not in download() and switch.get_attribute("aria-pressed") == "false"
+    assert "my gene" not in names() and "my gene" not in page.inner_text(".map") and "my gene" not in download() and not switch.is_checked()
     switch.click()
     page.wait_for_function("/my gene/.test(document.getElementById('feats').innerText)")
     page.wait_for_function(ready)
@@ -354,6 +354,6 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     page.wait_for_function("/Closest protein in Swiss-Prot/.test(document.getElementById('feats').innerText)", timeout=60000)
     assert human["name"] in page.inner_text("#feats") and "my gene" in names()
     page.set_input_files("#file", {"name": "y.fasta", "mimeType": "text/plain", "buffer": f">y\n{dna}\n".encode()})
-    page.wait_for_function("document.getElementById('filenames').hidden && !document.getElementById('result').hidden", timeout=90000)
+    page.wait_for_function("document.getElementById('theirs').hidden && !document.getElementById('result').hidden", timeout=90000)
     page.close()
     assert not errors

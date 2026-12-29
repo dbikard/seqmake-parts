@@ -158,8 +158,11 @@ details>summary{cursor:pointer}
 .err{color:var(--warn);font-weight:600}
 #status:empty{display:none}
 .bench{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(400px,1fr);gap:0 36px;padding-block:14px 60px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools .btn{padding:5px 12px;font-size:15px}
+.tick{display:flex;gap:7px;align-items:baseline;width:fit-content;padding:3px 0;font-size:15px;line-height:1.35;color:var(--soft);cursor:pointer}
+.tick[hidden]{display:none}
+.tick:hover{color:var(--ink)}
+.tick input{flex:none;margin:0;width:14px;height:14px;accent-color:var(--act);translate:0 2px}
+.panel h2+.tick{margin:-6px 0 10px}
 .seqv{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
 .panel h1{font-size:40px;outline:none}
 .panel h2{font-size:24px;margin:26px 0 10px}
@@ -260,7 +263,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   .feats .in{padding-left:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
-@media print{.box,.top nav,.theme,.acts,.tools,footer{display:none}}
+@media print{.box,.top nav,.theme,.acts,.tick,footer{display:none}}
 
 /* filters never wider than the page */
 #filters label,#filters select,#filters input{max-width:100%;min-width:0}

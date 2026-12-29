@@ -441,9 +441,10 @@
     $("rfacts").innerHTML = facts(x.profile);
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
-    $("cutters").setAttribute("aria-pressed", "false");
+    $("cutters").checked = false;
     const theirs = (x.map_check?.only_yours || []).filter((y) => y.drawn).length;
-    $("filenames").hidden = !theirs; $("filenames").textContent = `Names from your file (${num(theirs)})`; $("filenames").setAttribute("aria-pressed", fromFile);
+    $("theirs").hidden = !theirs; $("filenames").checked = fromFile;
+    $("theirs").lastChild.textContent = `Include ${plural(theirs, "feature")} from your file that ${theirs > 1 ? "match" : "matches"} none of our parts`;
     const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
     $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
@@ -456,8 +457,8 @@
     $("rname").focus({ preventScroll: true });
   }
 
-  $("cutters").onclick = () => { cuts = !cuts; $("cutters").setAttribute("aria-pressed", cuts); views(); if (sel !== null) point(); };
-  $("filenames").onclick = () => { fromFile = !fromFile; $("filenames").setAttribute("aria-pressed", fromFile); askFrames(); fileCheck(shown.insights.map_check); };
+  $("cutters").onchange = () => { cuts = $("cutters").checked; views(); if (sel !== null) point(); };
+  $("filenames").onchange = () => { fromFile = $("filenames").checked; askFrames(); fileCheck(shown.insights.map_check); };
   $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
   // opens the card of the part, or the card it is a sub-feature of
