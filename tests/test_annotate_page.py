@@ -426,6 +426,18 @@ def test_a_frame_shows_when_the_file_names_only_a_piece_of_it(page, back):
 
 
 @engine
+def test_the_proteins_of_the_files_genes_are_at_hand(page):
+    """Read from the gene's own first base; a tag in it is left out of the search; none where a stop lies inside."""
+    gene = _open(300, 8) + _coded(_part("3xFLAG"))[:66]
+    seq = _filler(400, 71) + gene + "TAA" + _filler(400, 72)
+    own = lambda **at: _file(seq, ("CDS", at.get("a", 400), at.get("b", 400 + len(gene) + 3), 1, {"label": ["mine"]}))
+    (g,), = [_annotate(page, own(), "x.gb")["genes"]]
+    assert g["label"] == "mine" and len(g["protein"]) == 322 and g["known"] and all(a >= 300 for a, _ in g["known"])
+    assert json.loads(page.frames('{"file": false}'))["genes"] == [] and "mine" not in {f["label"] for f in json.loads(page.frames('{"file": false}'))["molecule"]["features"]}
+    assert _annotate(page, own(a=401), "x.gb")["genes"] == []
+
+
+@engine
 def test_the_files_own_start_codon_is_trusted_unless_a_tag_stands_before_it(page):
     gene = _open(560, 6) + "TAA"
 
