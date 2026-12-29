@@ -24,6 +24,7 @@ from pathlib import Path
 from Bio import SeqIO
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import replicons  # noqa: E402
 from part_types import PART_TYPES  # noqa: E402
 from part_json import is_sourced  # noqa: E402
 from so_terms import SO_NAMES, so_for  # noqa: E402
@@ -346,6 +347,10 @@ def build_agent_index(manifest: dict) -> dict:
             entry["regulated_by"] = p["regulated_by"]
         if p.get("works_with"):
             entry["works_with"] = p["works_with"]
+        if shared := p.get("compatibility"):
+            # origins it can share a cell with, by slug; hosts, sources and the pairs that fail are in replicons.json
+            entry["replicon"] = shared["replicon"]
+            entry["can_share_a_cell_with"] = sorted({s for r in shared["compatible_with"] for s in r["parts"]})
         parts.append(entry)
     return {
         "schema_version": manifest["schema_version"],
@@ -366,6 +371,7 @@ def build_agent_index(manifest: dict) -> dict:
         "catalog": f"{SITE_URL}/catalog.json",
         "rdf": f"{SITE_URL}/catalog.ttl",
         "schema": f"{SITE_URL}/schema/part.schema.json",
+        "origin_compatibility": f"{SITE_URL}/replicons.json",
         "queries": f"{REPO_URL}/blob/main/QUERIES.md",
         "url_templates": {
             "iri": f"{BASE_IRI}/part/{{slug}}",
@@ -455,6 +461,14 @@ tag, ...). `hosts` lists where the part is meant to work. The index defines the 
 `part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 
+## Can two plasmids share a cell?
+
+{SITE_URL}/replicons.json says which origins of replication are compatible. `replicons` groups the parts
+of one origin (ColE1, pUC and pBR322 are one replicon) and gives its incompatibility group; `pairs` gives,
+for two replicons, `compatible` (true or false), the host, whether it was `tested`, and the sources.
+A pair that is missing is unknown: do not read it as compatible. In the index, an origin has
+`can_share_a_cell_with`. Two plasmids kept together also need different resistance genes.
+
 ## The whole catalog
 
 - Every part without its sequence, JSON, large: {SITE_URL}/catalog.json
@@ -511,6 +525,7 @@ def main() -> None:
     # Attach the functional-knowledge layer (from each part's canonical JSON) so
     # the manifest carries it too -- parity with the RDF graph, for non-RDF
     # programmatic consumers.
+    pairs = replicons.load()
     for p in parts:
         json_path = PARTS_DIR / p["status"] / f"{p['slug']}.json"
         data = json.loads(json_path.read_text(encoding="utf-8"))
@@ -523,6 +538,8 @@ def main() -> None:
         if prov.get("closest_deposit"):
             p["closest_deposit"] = prov["closest_deposit"]
         p["functional_claims"] = data.get("functional_claims", [])
+        if shared := replicons.for_part(p["slug"], pairs):    # which origins it can share a cell with
+            p["compatibility"] = shared
         if data.get("uniprot_import"):
             p["uniprot_import"] = data["uniprot_import"]
 
