@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "$comment": "Controlled vocabulary for functional_claims[].type. Decision-oriented: types are grouped by the datasheet SECTION a designer consults and tagged with the part CLASSES they apply to. 'datasheet_slot' marks a type that fills an operational parameter an engineer selects/operates the part by (a structural prior for usefulness). 'aliases' grandfather every historical type string so existing data validates; new claims must use a canonical type. validate_parts.py enforces canonical-or-alias. Promote to a SKOS scheme at w3id.org/seqmake/claim-types once stable.",
+  "version": "0.2.0",
+  "$comment": "Controlled vocabulary for functional_claims[].type. Decision-oriented: types are grouped by the datasheet SECTION a designer consults and tagged with the part CLASSES they apply to. 'datasheet_slot' marks a type that fills an operational parameter an engineer selects/operates the part by (a structural prior for usefulness). 'aliases' grandfather every historical type string so existing data validates; new claims must use a canonical type. validate_parts.py enforces canonical-or-alias. Promote to a SKOS scheme at w3id.org/seqmake/claim-types once stable. 'value' fixes the form of a claim's value for the facts people compare between parts (tools/key_facts.py).",
 
   "part_classes": [
     "promoter", "terminator", "operator", "replicon", "resistance",
@@ -21,7 +21,14 @@
 
   "claim_types": {
     "regulation":        {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal)."},
-    "inducer":           {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The small-molecule/signal that activates or de-represses, ideally with effective concentration."},
+    "inducer":           {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The small-molecule/signal that activates or de-represses, ideally with effective concentration.",
+      "value": {"type": "object", "required": ["inducer"], "properties": {
+        "inducer": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "as named in schema/substances.json, a list when there are several"},
+        "concentration": {"type": "string", "minLength": 1, "description": "with its unit, as in the source"},
+        "host": {"type": "string", "minLength": 1},
+        "cells": {"type": "string", "minLength": 1},
+        "mode": {"type": "string", "minLength": 1}
+      }} },
     "repressor":         {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The repressor/activator protein acting on the part."},
     "dynamic_range":     {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Fold change between ON and OFF (induction or repression); value carries direction + fold."},
     "leakiness":         {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Basal/uninduced expression level."},
@@ -31,7 +38,16 @@
     "strength":             {"section": "performance", "datasheet_slot": true, "applies_to": ["promoter"],      "description": "Promoter strength (relative/absolute transcription initiation)."},
     "termination_efficiency":{"section": "performance","datasheet_slot": true, "applies_to": ["terminator"],    "description": "Fraction of transcripts terminated; directionality."},
     "expression_yield":     {"section": "performance", "datasheet_slot": true, "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "Accumulation level of product (e.g. % total cellular protein)."},
-    "copy_number":          {"section": "performance", "datasheet_slot": true, "applies_to": ["replicon"],      "description": "Plasmid copies per cell and what sets it."},
+    "copy_number":          {"section": "performance", "datasheet_slot": true, "applies_to": ["replicon"],      "description": "Plasmid copies per cell and what sets it.",
+      "value": {"type": "object", "required": ["copies", "unit", "plasmid", "host"], "additionalProperties": false, "properties": {
+        "copies": {"type": "string", "minLength": 1, "pattern": "^(about )?[0-9]", "description": "the number in the source's own words: '21 ± 2', '40 to 300', 'about 20'"},
+        "unit": {"enum": ["per cell", "per chromosome", "per genome", "copies"], "description": "the source's own unit, never converted; 'copies' when it names none"},
+        "plasmid": {"type": "string", "minLength": 1, "description": "the plasmid it was measured on"},
+        "host": {"type": "string", "minLength": 1, "description": "species and strain"},
+        "condition": {"type": "string", "description": "medium, temperature, growth phase; empty when not given"},
+        "with_parts": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "slugs of parts the plasmid must carry for this number"},
+        "without_parts": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "slugs of parts it must not carry"}
+      }} },
     "solubility":           {"section": "performance", "datasheet_slot": true, "applies_to": ["fusion_domain", "protein_tag"], "description": "Effect on soluble yield of a fusion passenger."},
     "detection":            {"section": "performance", "datasheet_slot": true, "applies_to": ["protein_tag"],   "description": "Detection sensitivity/limit and the probe/readout."},
 
@@ -48,6 +64,14 @@
     "domain_function":   {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["fusion_domain", "protein_tag"], "description": "Function attributable to a specific domain/region."},
     "structure":         {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["fusion_domain", "protein_tag"], "description": "Domain architecture / fold relevant to use."},
     "biophysics":        {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["fusion_domain", "protein_tag"], "description": "Oligomeric state, stability, and similar biophysical properties."},
+    "fluorescence": { "section": "performance", "datasheet_slot": true, "applies_to": ["protein_tag", "fusion_domain"], "description": "The colors of a fluorescent part: the peaks of its excitation and emission.",
+      "value": {"type": "object", "required": ["excitation_nm", "emission_nm"], "additionalProperties": false, "properties": {
+        "excitation_nm": {"type": "number", "minimum": 200, "maximum": 2000, "description": "peak of excitation"},
+        "emission_nm": {"type": "number", "minimum": 200, "maximum": 2000, "description": "peak of emission"},
+        "state": {"type": "string", "minLength": 1, "description": "when the part has several colors: which one, as 'with calcium' or 'after violet light'"},
+        "extinction_coefficient": {"type": "number", "minimum": 0, "description": "per molar per centimeter"},
+        "quantum_yield": {"type": "number", "minimum": 0, "maximum": 1}
+      }} },
     "sequence_variant":  {"section": "composition_structure", "datasheet_slot": true,  "applies_to": ["promoter", "terminator", "operator", "protein_tag", "fusion_domain", "cleavage_site"], "description": "Named variants/mutants and minimal motifs, and how they differ from this part."},
     "sequence_feature":  {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["promoter", "terminator", "operator"], "description": "A mapped sub-feature (TSS, spacer, dyad) not captured as a structured feature."},
 
