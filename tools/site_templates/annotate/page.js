@@ -322,7 +322,7 @@
     if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
     if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
-      <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
+      <p>${x.yours.length ? `Your file names a piece of it: ${esc(list(x.yours))}. ` : ""}${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
       ${protein(x)}
       ${search("blastp", x.protein, "protein")}</div>`;
     if (x.own) {

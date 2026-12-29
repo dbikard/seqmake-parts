@@ -400,6 +400,44 @@ def test_the_files_own_features_are_compared_and_kept(page):
 
 
 @engine
+@pytest.mark.parametrize("back", [False, True])
+def test_a_frame_shows_when_the_file_names_only_a_piece_of_it(page, back):
+    """The file draws a gene without the start it has here: the whole frame is listed, with the file's gene in it.
+    A file that draws the whole gene, with or without its stop, gets no second arrow over it."""
+    lead, gene = "ATG" + "GCTGAACTG" * 9, _open(560, 5)[3:] + "TAA"
+    whole = _filler(500, 61) + lead + gene + _filler(400, 62)
+    a, b, c = 500, 500 + len(lead), 500 + len(lead) + len(gene)
+
+    def run(*drawn):
+        n, seq = len(whole), whole
+        if back:
+            seq, drawn = whole.translate(str.maketrans("ACGT", "TGCA"))[::-1], [(n - e, n - s) for s, e in drawn]
+        r = _annotate(page, _file(seq, *[("CDS", s, e, -1 if back else 1, {"label": [f"gene {k}"]}) for k, (s, e) in enumerate(drawn)]), "x.gb")
+        return [x for x in r["orfs"] if x["codons"] > 400], r["molecule"]["features"]
+    for drawn in ([(b, c - 3)], [(b, c)], [(b, b + 900), (b + 960, c)]):
+        rows, features = run(*drawn)
+        assert len(rows) == 1 and sorted(rows[0]["yours"]) == [f"gene {k}" for k in range(len(drawn))]
+        assert {f["label"]: f.get("parent") for f in features if f["label"].startswith("gene")} == {f"gene {k}": rows[0]["label"] for k in range(len(drawn))}
+        assert json.loads(page.frames('{"shown": false}'))["orfs"] == []          # turned off: the file's gene alone, on its own
+        assert all(not f.get("parent") for f in json.loads(page.frames('{"shown": false}'))["molecule"]["features"] if f["label"].startswith("gene"))
+    for drawn in ([(a, c)], [(a, c - 3)]):
+        rows, features = run(*drawn)
+        assert not rows and sum(f["label"] == "gene 0" and not f.get("parent") for f in features) == 1
+
+
+@engine
+def test_the_files_own_start_codon_is_trusted_unless_a_tag_stands_before_it(page):
+    gene = _open(560, 6) + "TAA"
+
+    def rows(lead):
+        seq = _filler(500, 63) + lead + gene + _filler(400, 64)
+        a = 500 + len(lead)
+        return [x for x in _annotate(page, _file(seq, ("CDS", a, a + len(gene), 1, {"label": ["my gene"]})), "x.gb")["orfs"] if x["codons"] > 400]
+    assert not rows("ATG" + "GCTGAACTG" * 3)                # an ATG that happens to stand upstream
+    assert len(rows("ATG" + _coded(_part("3xFLAG"))[:66] + "GCTGAACTG")) == 1
+
+
+@engine
 def test_a_gene_of_the_file_is_not_a_domain_on_the_other_strand(page):
     """A frame the file marks across REC2 of Cas9, read the other way, is no other name for REC2."""
     from Bio import SeqIO

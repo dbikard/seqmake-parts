@@ -203,12 +203,14 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
     """The open reading frames nothing else explains join the record as CDS; returns their rows for the list.
     ``asked`` is what the visitor chose: ``shown``, ``least`` (codons), ``alt`` (GTG and TTG start one too).
     A frame the engine drew itself, as a fusion, is listed whatever was chosen: it stays on the map."""
-    rows = stretches.open_frames(rec, _cards, asked["least"], ("ATG", "GTG", "TTG") if asked["alt"] else ("ATG",)) if asked["shown"] else []
+    theirs = [f for f in rec.features if _is_own(f) and f.type in ("CDS", "gene")]
+    rows = stretches.open_frames(rec, _cards, asked["least"], ("ATG", "GTG", "TTG") if asked["alt"] else ("ATG",), theirs) if asked["shown"] else []
     listed = {(r["start"], r["end"], r["strand"]) for r in rows if r["location"] is None}
     rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
         row["hit"] = hit = _named.get(row["protein"])
-        where, within = row.pop("location"), None
+        where, within, held = row.pop("location"), None, row.pop("yours")
+        row["yours"] = [f.qualifiers["label"][0] for f in held]
         if hit:
             before, behind = hit["start"] - 1, len(row["protein"].rstrip("*")) - hit["end"]
             if max(before, behind) >= 10:       # only a part of the frame is this protein: drawn where it lies
@@ -222,6 +224,10 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
             row["label"] = "-".join([f"[{before} aa]"] * (before > 0) + [row["label"]] + [f"[{behind} aa]"] * (behind > 0))
             within.qualifiers["parent"] = [row["label"]]
             rec.features.append(within)
+        for f in held:              # the file's genes in it are drawn as pieces of it; the record without frames keeps its own
+            g = copy.copy(f)
+            g.qualifiers = {**f.qualifiers, "parent": [row["label"]]}
+            rec.features[next(i for i, x in enumerate(rec.features) if x is f)] = g
         rec.features.append(SeqFeature(where, type="CDS", qualifiers={
             "label": [row["label"]], "note": [protein_note(hit) if hit else ORF_NOTE], **({"db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"]} if hit else {}), "codon_start": ["1"], "translation": [row["protein"]],
             **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
