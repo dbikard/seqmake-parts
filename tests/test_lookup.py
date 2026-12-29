@@ -117,3 +117,17 @@ def test_the_lookup_sends_nothing(site):
     secret = pad(120, 9)
     paste(site, secret)
     assert all(m == "GET" and d is None and u.startswith(site.base) and secret[:12] not in u.upper() for m, u, d in asked)
+
+
+def test_the_page_filters_and_says_what_is_not_stated(site):
+    site.goto(site.base + "parts/?t=origin&copies=1+to+10")
+    names = site.locator("section li:not([hidden]) a").all_text_contents()
+    assert "p15A" in names and "pUC ori" not in names
+    assert "is not stated for" in site.inner_text("#nofact")
+    site.select_option("[data-f=copies]", "not stated")
+    assert not site.locator("#nofact").is_visible() and site.locator("section li:not([hidden])").count() > 10
+    site.select_option("#ftype", "recombination_site")
+    site.fill("[data-f=enzyme]", "cre")                                     # many values: typed, in either case
+    assert "loxP" in site.locator("section li:not([hidden]) a").all_text_contents() and "enzyme=cre" in site.url
+    site.select_option("#ftype", "")
+    assert not site.locator("#facts").is_visible()

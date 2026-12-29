@@ -39,6 +39,7 @@ import markdown
 import build_exports
 import build_rdf
 import contributors
+import part_filters
 import release
 import source_text
 import vocabulary
@@ -735,11 +736,13 @@ def browse_page(manifest: dict) -> str:
 <div class="bar" id="filters" hidden><label>Type <select id="ftype"><option value="">All types</option>{types}</select></label>
 <label>Works in <select id="fhost"><option value="">Any host</option>{hosts}</select></label>
 <input id="ftext" type="search" placeholder="Name or words" aria-label="Name or words" autocomplete="off"><span class="src" id="fcount" role="status"></span></div>
+<div class="bar facts" id="facts" hidden></div><p class="src" id="nofact" role="status" hidden></p>
 <ul class="blist" id="found" hidden></ul>
 <p id="none" hidden>No part fits. <button type="button" class="sugbtn" data-suggest="missing">Add a part</button></p>
 {sections}
 <h2>Collections</h2><p>{cols}</p></div>
-<script type="application/json" id="hosts">{json.dumps(broader)}</script>"""
+<script type="application/json" id="hosts">{json.dumps(broader)}</script>
+<script type="application/json" id="factdata">{json.dumps(part_filters.for_page(manifest["parts"]), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>"""
     return page("All parts", f"All {len(manifest['parts'])} parts, by type.", body, "../", here="browse",
                 scripts='<script src="../assets/browse.js"></script>\n')
 
