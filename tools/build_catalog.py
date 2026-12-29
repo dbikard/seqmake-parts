@@ -371,6 +371,8 @@ def build_agent_index(manifest: dict) -> dict:
         "catalog": f"{SITE_URL}/catalog.json",
         "rdf": f"{SITE_URL}/catalog.ttl",
         "schema": f"{SITE_URL}/schema/part.schema.json",
+        "format": f"{SITE_URL}/format/",
+        "format_version": manifest["format_version"],
         "origin_compatibility": f"{SITE_URL}/replicons.json",
         "queries": f"{REPO_URL}/blob/main/QUERIES.md",
         "url_templates": {
@@ -476,6 +478,7 @@ A pair that is missing is unknown: do not read it as compatible. In the index, a
 - RDF (SBOL 3, Sequence Ontology): {SITE_URL}/catalog.ttl or {SITE_URL}/catalog.jsonld
 - SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/QUERIES.md
 - JSON Schema of a part: {SITE_URL}/schema/part.schema.json
+- What each field means, and the changes of the format: {SITE_URL}/format/
 - Releases, for the same result later: {REPO_URL}/blob/main/releases.json
 - Parts renamed, changed or withdrawn: {REPO_URL}/blob/main/changes.json
 
@@ -546,6 +549,7 @@ def main() -> None:
     # Manifest covers every part (validated + candidate), minus the internal ``_seq``.
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        "format_version": json.loads((ROOT / "schema" / "format.json").read_text(encoding="utf-8"))["version"],
         # The last release prepared in this tree (releases.json); a tree past its
         # v<version> tag is a development build of the next release.
         "release": _latest_release(),

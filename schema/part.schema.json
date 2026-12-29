@@ -4,226 +4,719 @@
   "title": "DNA parts catalog -- canonical part record",
   "description": "The canonical, authored representation of one part. The .gb file is generated from this by tools/build_gb.py; prose lives in the sibling <slug>.md.",
   "type": "object",
-  "required": ["schema_version", "slug", "locus", "id", "description",
-               "molecule_type", "sequence", "features"],
+  "required": [
+    "schema_version",
+    "slug",
+    "locus",
+    "id",
+    "description",
+    "molecule_type",
+    "sequence",
+    "features"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"type": "string"},
-    "slug": {"type": "string", "minLength": 1},
-    "locus": {"type": "string", "description": "GenBank LOCUS identifier (<=16 chars)"},
-    "id": {"type": "string"},
-    "description": {"type": "string", "description": "GenBank DEFINITION line"},
-    "molecule_type": {"type": "string", "enum": ["DNA", "RNA", "protein"]},
+    "schema_version": {
+      "type": "string",
+      "description": "The major form of the record. It changes only when a file written for the old form can no longer be read."
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The part's name in links and file names, and the one to store. The rare renames are in changes.json."
+    },
+    "locus": {
+      "type": "string",
+      "description": "The name on the first line of the GenBank file."
+    },
+    "id": {
+      "type": "string",
+      "description": "The name in the GenBank file, sometimes shortened. The name to show is the 'label' of the first feature."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the part is and what it is used for, in at most three sentences for a person at the bench."
+    },
+    "molecule_type": {
+      "type": "string",
+      "enum": [
+        "DNA",
+        "RNA",
+        "protein"
+      ],
+      "description": "What the letters of the sequence stand for."
+    },
     "locus_annotations": {
       "type": "object",
-      "description": "LOCUS-line annotations carried for a faithful .gb (topology, division, date).",
-      "additionalProperties": {"type": "string"}
+      "description": "What the first line of the GenBank file carries: topology, division, date.",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
-    "sequence": {"type": "string", "minLength": 1},
+    "sequence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The bases, or the amino acids of a protein part."
+    },
     "references": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "authors": {"type": "string"},
-          "title": {"type": "string"},
-          "journal": {"type": "string"},
-          "pubmed_id": {"type": "string"},
-          "medline_id": {"type": "string"},
-          "consrtm": {"type": "string"},
-          "comment": {"type": "string", "description": "carries the DOI as 'doi:<id>'"}
+          "authors": {
+            "type": "string",
+            "description": "Authors, last name and initials."
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the paper."
+          },
+          "journal": {
+            "type": "string",
+            "description": "Journal, year, volume and pages."
+          },
+          "pubmed_id": {
+            "type": "string",
+            "description": "PubMed number."
+          },
+          "medline_id": {
+            "type": "string",
+            "description": "Old MEDLINE number."
+          },
+          "consrtm": {
+            "type": "string",
+            "description": "Consortium, when it signs the paper."
+          },
+          "comment": {
+            "type": "string",
+            "description": "The DOI, written 'doi:10.…'."
+          }
         }
-      }
+      },
+      "description": "The papers the part rests on. A feature cites them by their place in this list."
     },
     "features": {
       "type": "array",
       "minItems": 1,
-      "description": "GenBank features in file order; the first parent-less feature is the main part.",
+      "description": "The part itself first, then what lies inside it, such as the -35 and -10 boxes of a promoter.",
       "items": {
         "type": "object",
-        "required": ["type", "start", "end", "strand", "qualifiers"],
+        "required": [
+          "type",
+          "start",
+          "end",
+          "strand",
+          "qualifiers"
+        ],
         "additionalProperties": false,
         "properties": {
           "type": {
             "type": "string",
-            "description": "GenBank/INSDC feature key (the shared vocabulary with the seqmake app), plus the de-facto synbio extension protein_domain. The Sequence Ontology accession is a derived /db_xref, mapped by tools/so_terms.py from this key and its typing qualifier (/regulatory_class on regulatory, /rpt_type on repeat_region, /mobile_element_type on mobile_element). Deprecated INSDC keys are expressed the INSDC way: -35_signal/-10_signal/enhancer/polyA_signal/... as regulatory + /regulatory_class, LTR as repeat_region + /rpt_type=long_terminal_repeat, transposon/insertion_seq as mobile_element + /mobile_element_type. The display-only 'resistance' pseudo-type is not a feature key.",
-            "enum": ["CDS", "gene", "promoter", "terminator", "RBS", "regulatory",
-                     "protein_bind", "misc_binding", "rep_origin", "oriT",
-                     "misc_recomb", "stem_loop", "sig_peptide", "mat_peptide",
-                     "primer_bind", "misc_RNA", "misc_feature", "protein_domain",
-                     "repeat_region", "mobile_element", "intron", "exon"]
+            "description": "The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'db_xref' (tools/so_terms.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'.",
+            "enum": [
+              "CDS",
+              "gene",
+              "promoter",
+              "terminator",
+              "RBS",
+              "regulatory",
+              "protein_bind",
+              "misc_binding",
+              "rep_origin",
+              "oriT",
+              "misc_recomb",
+              "stem_loop",
+              "sig_peptide",
+              "mat_peptide",
+              "primer_bind",
+              "misc_RNA",
+              "misc_feature",
+              "protein_domain",
+              "repeat_region",
+              "mobile_element",
+              "intron",
+              "exon"
+            ]
           },
-          "start": {"type": "integer", "minimum": 0, "description": "0-based inclusive start"},
-          "end": {"type": "integer", "minimum": 1, "description": "0-based exclusive end"},
-          "strand": {"type": "integer", "enum": [1, -1]},
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "First position, counted from 0."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Position after the last one, counted from 0: start 0 and end 6 are the first six bases."
+          },
+          "strand": {
+            "type": "integer",
+            "enum": [
+              1,
+              -1
+            ],
+            "description": "1, or -1 for the other strand."
+          },
           "qualifiers": {
             "type": "object",
-            "additionalProperties": {"type": "array", "items": {"type": "string"}},
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "properties": {
+              "label": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Its name."
+              },
+              "synonym": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other names."
+              },
+              "note": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What there is to know about it."
+              },
+              "parent": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The feature it lies in, by name."
+              },
+              "citation": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The references it rests on, by their place in the list: '[1]' is the first."
+              },
+              "db_xref": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Its Sequence Ontology term and its numbers in other databases."
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "'experimental' when an experiment located it."
+              },
+              "variant_of": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "On the first feature: the part this one was made from, by name."
+              },
+              "component": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "On the first feature: parts it is made of, by name."
+              },
+              "sub_region_of": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "On the first feature: the longer part it is a piece of, by name."
+              },
+              "cognate": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Parts it works with, by name, such as an origin and its replication protein."
+              },
+              "regulated_by": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What controls it, by name."
+              },
+              "bound_moiety": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What binds there."
+              },
               "regulatory_class": {
-                "type": "array", "minItems": 1, "maxItems": 1,
-                "description": "INSDC /regulatory_class controlled vocabulary (insdc.org, controlled-vocabulary-regulatoryclass); 'other' with a /note for a class not in it. Only on a regulatory feature, where it is mandatory.",
-                "items": {"enum": ["attenuator", "CAAT_signal", "DNase_I_hypersensitive_site",
-                                   "enhancer", "enhancer_blocking_element", "GC_signal",
-                                   "imprinting_control_region", "insulator",
-                                   "locus_control_region", "matrix_attachment_region",
-                                   "minus_35_signal", "minus_10_signal",
-                                   "polyA_signal_sequence", "promoter",
-                                   "recoding_stimulatory_region", "recombination_enhancer",
-                                   "replication_regulatory_region", "response_element",
-                                   "ribosome_binding_site", "riboswitch", "silencer",
-                                   "TATA_box", "terminator",
-                                   "transcriptional_cis_regulatory_region", "uORF", "other"]}
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "description": "What kind of regulatory feature it is, in the INSDC's words. Always on a 'regulatory' feature.",
+                "items": {
+                  "enum": [
+                    "attenuator",
+                    "CAAT_signal",
+                    "DNase_I_hypersensitive_site",
+                    "enhancer",
+                    "enhancer_blocking_element",
+                    "GC_signal",
+                    "imprinting_control_region",
+                    "insulator",
+                    "locus_control_region",
+                    "matrix_attachment_region",
+                    "minus_35_signal",
+                    "minus_10_signal",
+                    "polyA_signal_sequence",
+                    "promoter",
+                    "recoding_stimulatory_region",
+                    "recombination_enhancer",
+                    "replication_regulatory_region",
+                    "response_element",
+                    "ribosome_binding_site",
+                    "riboswitch",
+                    "silencer",
+                    "TATA_box",
+                    "terminator",
+                    "transcriptional_cis_regulatory_region",
+                    "uORF",
+                    "other"
+                  ]
+                }
               },
               "rpt_type": {
-                "type": "array", "minItems": 1,
-                "description": "INSDC /rpt_type controlled vocabulary (insdc.org, controlled-vocabulary-rpttype-qualifier), written lower case; repeatable (an inverted terminal repeat is rpt_type inverted + terminal). Only on repeat_region or mobile_element.",
-                "items": {"enum": ["tandem", "inverted", "flanking", "terminal", "direct",
-                                   "dispersed", "nested", "long_terminal_repeat",
-                                   "non_ltr_retrotransposon_polymeric_tract",
-                                   "x_element_combinatorial_repeat", "y_prime_element",
-                                   "telomeric_repeat", "centromeric_repeat", "other"]}
+                "type": "array",
+                "minItems": 1,
+                "description": "What kind of repeat it is, in the INSDC's words, in lower case; there can be several.",
+                "items": {
+                  "enum": [
+                    "tandem",
+                    "inverted",
+                    "flanking",
+                    "terminal",
+                    "direct",
+                    "dispersed",
+                    "nested",
+                    "long_terminal_repeat",
+                    "non_ltr_retrotransposon_polymeric_tract",
+                    "x_element_combinatorial_repeat",
+                    "y_prime_element",
+                    "telomeric_repeat",
+                    "centromeric_repeat",
+                    "other"
+                  ]
+                }
               },
               "mobile_element_type": {
-                "type": "array", "minItems": 1, "maxItems": 1,
-                "description": "INSDC /mobile_element_type '<type>[:<name>]' (Feature Table Definition); 'other' requires a name. Only on a mobile_element feature, where it is mandatory.",
-                "items": {"type": "string",
-                          "pattern": "^((transposon|retrotransposon|integron|insertion sequence|non-LTR retrotransposon|SINE|MITE|LINE)(:.+)?|other:.+)$"}
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "description": "What kind of mobile element it is, in the INSDC's words, with its name: 'transposon:Tn10'.",
+                "items": {
+                  "type": "string",
+                  "pattern": "^((transposon|retrotransposon|integron|insertion sequence|non-LTR retrotransposon|SINE|MITE|LINE)(:.+)?|other:.+)$"
+                }
               }
-            }
+            },
+            "description": "Name and details (see below). Each is a list of texts."
           }
         },
         "allOf": [
-          {"if": {"properties": {"type": {"const": "regulatory"}}},
-           "then": {"properties": {"qualifiers": {"required": ["regulatory_class"]}}},
-           "else": {"properties": {"qualifiers": {"not": {"required": ["regulatory_class"]}}}}},
-          {"if": {"properties": {"type": {"const": "mobile_element"}}},
-           "then": {"properties": {"qualifiers": {"required": ["mobile_element_type"]}}},
-           "else": {"properties": {"qualifiers": {"not": {"required": ["mobile_element_type"]}}}}},
-          {"if": {"properties": {"type": {"enum": ["repeat_region", "mobile_element"]}}},
-           "then": true,
-           "else": {"properties": {"qualifiers": {"not": {"required": ["rpt_type"]}}}}}
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "regulatory"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "qualifiers": {
+                  "required": [
+                    "regulatory_class"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "qualifiers": {
+                  "not": {
+                    "required": [
+                      "regulatory_class"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "mobile_element"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "qualifiers": {
+                  "required": [
+                    "mobile_element_type"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "qualifiers": {
+                  "not": {
+                    "required": [
+                      "mobile_element_type"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "repeat_region",
+                    "mobile_element"
+                  ]
+                }
+              }
+            },
+            "then": true,
+            "else": {
+              "properties": {
+                "qualifiers": {
+                  "not": {
+                    "required": [
+                      "rpt_type"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         ]
       }
     },
     "provenance": {
       "type": "object",
-      "description": "How this record was produced (free-form; e.g. migrated_from, asserting agent/model).",
+      "description": "Where the sequence comes from: 'sequence_source' names the public record and the positions in it, 'closest_deposit' the nearest record when none is identical.",
       "additionalProperties": true
     },
     "functional_claims": {
       "type": "array",
-      "description": "Prose-derived functional knowledge (inducer, dynamic range, host range, ...). Each claim is self-describing: its source, extraction provenance, and the orthogonal trust axes (confidence, usefulness, claim type) plus its verification lifecycle (analysis_status / cross_checked) travel with it so the knowledge base can self-correct (a nanopublication shape, kept mutable in git). See proposals/cross-check/CLAIM-MODEL.md.",
+      "description": "Statements about what the part does, each with its source and how it was checked.",
       "items": {
         "type": "object",
-        "required": ["id", "type", "label", "source", "provenance",
-                     "confidence", "analysis_status", "cross_checked"],
+        "required": [
+          "id",
+          "type",
+          "label",
+          "source",
+          "provenance",
+          "confidence",
+          "analysis_status",
+          "cross_checked"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string", "description": "stable id unique within the part"},
-          "type": {"type": "string", "description": "claim kind, e.g. inducer / repression_dynamic_range / induction_dynamic_range / strength_class / host_range / mechanism"},
-          "label": {"type": "string", "description": "human-readable statement of the claim"},
-          "value": {"type": "object", "additionalProperties": true,
-                    "description": "structured value (e.g. {fold: 80, unit: 'fold'} or {inducer: '...'})"},
+          "id": {
+            "type": "string",
+            "description": "Its name within the part. It never changes."
+          },
+          "type": {
+            "type": "string",
+            "description": "What kind of statement it is, from schema/claim_types.json."
+          },
+          "label": {
+            "type": "string",
+            "description": "The statement, as a sentence."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The same as data. Copy number, inducer and fluorescence have a fixed form (below); in other kinds of statements it is free."
+          },
           "ontology": {
             "type": "object",
-            "description": "verified ontology mappings (ChEBI/OM/NCBI-taxon); a key may be null when not yet mapped (no guessed IRIs).",
-            "additionalProperties": {"type": ["string", "null"]}
+            "description": "Empty: outside numbers are kept in schema/substances.json and schema/hosts.json.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           },
           "source": {
             "type": "object",
             "additionalProperties": false,
-            "description": "the literature the claim is drawn from, as granular as possible: prefer a verbatim quote and/or a figure/table/page locator over a bare PMID.",
+            "description": "The paper or record it comes from, with the passage it rests on.",
             "properties": {
-              "pmid": {"type": "string"},
-              "doi": {"type": "string"},
-              "url": {"type": "string"},
-              "quote": {"type": "string", "description": "verbatim supporting text"},
-              "quote_source": {"type": "string", "description": "where the quote was taken from: 'primary' (the paper) or 'catalog-doc' (the curated .md)"},
-              "figure": {"type": "string", "description": "e.g. 'Fig 2', 'Fig 3B'"},
-              "table": {"type": "string"},
-              "page": {"type": "string"},
-              "section": {"type": "string"}
+              "pmid": {
+                "type": "string",
+                "description": "PubMed number."
+              },
+              "doi": {
+                "type": "string",
+                "description": "DOI, without https://doi.org/."
+              },
+              "url": {
+                "type": "string",
+                "description": "Address of the source, when it has no PubMed number or DOI."
+              },
+              "quote": {
+                "type": "string",
+                "description": "The passage, word for word."
+              },
+              "quote_source": {
+                "type": "string",
+                "description": "'primary' when it was read in the paper itself, 'catalog-doc' when in our own page text."
+              },
+              "figure": {
+                "type": "string",
+                "description": "The figure, such as 'Fig 3B'."
+              },
+              "table": {
+                "type": "string",
+                "description": "The table."
+              },
+              "page": {
+                "type": "string",
+                "description": "The page."
+              },
+              "section": {
+                "type": "string",
+                "description": "The section, such as Results."
+              }
             }
           },
           "provenance": {
             "type": "object",
             "additionalProperties": true,
-            "description": "how the claim was produced: method, asserting agent/model, source doc, timestamp"
+            "description": "Who or what wrote it, and when."
           },
-          "confidence": {"type": "string", "enum": ["low", "medium", "high"],
-            "description": "how well the cited primary source supports the claim"},
-          "usefulness": {"type": "string", "enum": ["low", "medium", "high"],
-            "description": "how much the claim helps a designer choose/operate the part (orthogonal to truth); scored by the cross-check pass, so absent until a claim has been analyzed"},
-          "usefulness_rationale": {"type": "string",
-            "description": "one line: which datasheet slot it fills, or which anti-pattern makes it low"},
-          "analysis_status": {"type": "string",
-            "enum": ["pending", "verified", "sources-pending", "flagged"],
-            "description": "verification lifecycle: pending=authored, not yet independently cross-checked; verified=cross-checked against the primary source and supported (implies cross_checked=true); sources-pending=a pass needed the primary source but could not access it (a sourcing/REQUESTS.md entry is filed); flagged=source was read but the claim is only partially supported, was downgraded, or has been superseded (see comment / supersedes)"},
-          "cross_checked": {"type": "boolean",
-            "description": "true iff this claim has been independently verified against its cited primary source (analysis_status=verified)"},
-          "last_checked": {"type": "string",
-            "description": "ISO-8601 date (YYYY-MM-DD) of the last analysis pass over this claim"},
-          "source_read": {"type": "string", "enum": ["full_text", "abstract", "none"],
-            "description": "how much of the cited source the last check could read; 'none' = title or record only"},
-          "comment": {"type": ["string", "null"],
-            "description": "verification caveat / uncertainty note attached by a downgrade or supersede"},
-          "supersedes": {"type": ["string", "null"],
-            "description": "id of a prior claim this one corrects"},
-          "superseded_by": {"type": ["string", "null"],
-            "description": "id of the corrected claim that supersedes this one (set on the retained, flagged original)"}
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "How well the source supports it."
+          },
+          "usefulness": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "How much it helps somebody choose or use the part."
+          },
+          "usefulness_rationale": {
+            "type": "string",
+            "description": "Why, in one line."
+          },
+          "analysis_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "verified",
+              "sources-pending",
+              "flagged"
+            ],
+            "description": "'verified': a second reader confirmed it in the source. 'pending': not yet read a second time. 'sources-pending': the second reader could not get the paper. 'flagged': only partly supported, or replaced."
+          },
+          "cross_checked": {
+            "type": "boolean",
+            "description": "True when 'analysis_status' is 'verified'."
+          },
+          "last_checked": {
+            "type": "string",
+            "description": "Date of the last check."
+          },
+          "source_read": {
+            "type": "string",
+            "enum": [
+              "full_text",
+              "abstract",
+              "none"
+            ],
+            "description": "How much of the source the last check could read: 'full_text', 'abstract' or 'none'."
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the check found."
+          },
+          "supersedes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The statement this one replaces."
+          },
+          "superseded_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The statement that replaces this one. Leave out statements that have it."
+          }
         }
       }
     },
     "part_type": {
-      "description": "The one plain-language type the part is filed under, from the controlled vocabulary schema/part_types.json, which defines each. tools/validate_parts.py requires it and checks it against the main feature's Sequence Ontology term.",
-      "enum": ["promoter", "enhancer_insulator", "operator", "rbs_utr", "terminator", "intron", "rna", "origin", "transfer", "partition", "recombination_site", "transposon", "viral_element", "cloning_site", "resistance", "marker", "fluorescent", "reporter", "regulator", "editing", "recombinase", "replication", "viral_protein", "tag", "localization", "linker_cleavage", "degron", "switch", "protein"]
+      "description": "The one plain word the part is filed under (see the list below). Every part has one.",
+      "enum": [
+        "promoter",
+        "enhancer_insulator",
+        "operator",
+        "rbs_utr",
+        "terminator",
+        "intron",
+        "rna",
+        "origin",
+        "transfer",
+        "partition",
+        "recombination_site",
+        "transposon",
+        "viral_element",
+        "cloning_site",
+        "resistance",
+        "marker",
+        "fluorescent",
+        "reporter",
+        "regulator",
+        "editing",
+        "recombinase",
+        "replication",
+        "viral_protein",
+        "tag",
+        "localization",
+        "linker_cleavage",
+        "degron",
+        "switch",
+        "protein"
+      ]
     },
     "hosts": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "description": "Optional. The organisms or host groups the part is meant to work in, from the controlled vocabulary schema/hosts.json (e_coli, bacteria, bacterial groups such as pseudomonas or bacillus, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro, any); every group the part is used in is listed. A bacterial group other than e_coli needs a functional claim that names the organism. tools/validate_parts.py checks both.",
-      "items": {"enum": ["e_coli", "bacteria", "pseudomonas", "agrobacterium", "bacteroides",
-                         "cyanobacteria", "bacillus", "staphylococcus", "clostridia",
-                         "lactic_acid_bacteria", "streptococcus", "streptomyces",
-                         "mycobacteria", "corynebacterium", "rhodococcus",
-                         "s_cerevisiae", "yeast", "mammalian",
-                         "insect", "zebrafish", "plants", "in_vitro", "any"]}
+      "description": "The organisms the part is meant to work in (see the list below).",
+      "items": {
+        "enum": [
+          "e_coli",
+          "bacteria",
+          "pseudomonas",
+          "agrobacterium",
+          "bacteroides",
+          "cyanobacteria",
+          "bacillus",
+          "staphylococcus",
+          "clostridia",
+          "lactic_acid_bacteria",
+          "streptococcus",
+          "streptomyces",
+          "mycobacteria",
+          "corynebacterium",
+          "rhodococcus",
+          "s_cerevisiae",
+          "yeast",
+          "mammalian",
+          "insect",
+          "zebrafish",
+          "plants",
+          "in_vitro",
+          "any"
+        ]
+      }
     },
     "marker": {
       "type": "string",
       "pattern": "^[A-Z][A-Za-z0-9]*R(/[A-Z][A-Za-z0-9]*R)*$",
-      "description": "Optional, for a selectable-marker gene: the short resistance phenotype it confers (AmpR, NeoR/KanR, HygR, ...). The part's name stays the specific gene or allele (blaTEM-116, aph(3')-IIa); displays show the marker after it, as \"blaTEM-116 (AmpR)\" (catalog.json display_name)."
+      "description": "For a resistance gene, the short name of the resistance it gives, such as 'AmpR'."
     },
     "variant_rationale": {
       "type": "string",
-      "description": "Why this protein is INTENTIONALLY a variant of its UniProt accession (e.g. dCas9 = catalytically-dead SpCas9 D10A/H840A). When set, the UniProt importer KEEPS the part's variant sequence; when absent, an incidental close variant (a few SNPs) is normalized to UniProt's canonical sequence."
+      "description": "For a protein part that differs from its UniProt entry on purpose: why."
     },
     "uniprot_features": {
       "type": "array",
-      "description": "Protein features imported from UniProt (domains, active/binding sites, signal peptides) -- a cached projection of the authoritative source, NOT hand-authored. Coordinates are 0-based, end-exclusive, in residue space. Regenerate with tools/import_uniprot_features.py; baked into the generated .gb so GenBank consumers get them.",
+      "description": "What UniProt or a paper says lies inside a protein part: domains, active sites, binding sites. Positions count residues from 0, the end is not included.",
       "items": {
         "type": "object",
-        "required": ["type", "start", "end", "label"],
+        "required": [
+          "type",
+          "start",
+          "end",
+          "label"
+        ],
         "additionalProperties": false,
         "properties": {
-          "type": {"type": "string", "description": "GenBank feature type (protein_domain, sig_peptide, binding, misc_feature, ...)"},
-          "start": {"type": "integer", "minimum": 0},
-          "end": {"type": "integer", "minimum": 1},
-          "label": {"type": "string"},
-          "so_term": {"type": ["string", "null"]},
-          "description": {"type": "string"},
-          "uniprot_type": {"type": "string", "description": "the original UniProt feature type"},
-          "source": {"type": "string", "description": "the paper the limits come from (schema/protein_domains.json), when not the UniProt entry"},
-          "domain_group": {"type": "string", "description": "the domain this is a piece of, where one domain is made of separate stretches of the protein (RuvC of Cas9); the same on each piece (schema/protein_domains.json, groups)"}
+          "type": {
+            "type": "string",
+            "description": "GenBank feature type (protein_domain, sig_peptide, binding, misc_feature, ...)"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string"
+          },
+          "so_term": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "uniprot_type": {
+            "type": "string",
+            "description": "the original UniProt feature type"
+          },
+          "source": {
+            "type": "string",
+            "description": "the paper the limits come from (schema/protein_domains.json), when not the UniProt entry"
+          },
+          "domain_group": {
+            "type": "string",
+            "description": "the domain this is a piece of, where one domain is made of separate stretches of the protein (RuvC of Cas9); the same on each piece (schema/protein_domains.json, groups)"
+          }
         }
       }
     },
     "uniprot_import": {
       "type": "object",
-      "description": "provenance of the uniprot_features cache (accession, UniProt release, fetch date, sequence-match status).",
+      "description": "Which UniProt entry and release these come from.",
       "additionalProperties": true
     }
   }

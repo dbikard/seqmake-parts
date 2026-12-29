@@ -1,0 +1,369 @@
+# The format of our files
+
+<!-- Written by tools/build_format.py from schema/. Do not edit. -->
+
+Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
+the files, so it always matches them. This is version 1.1.0.
+
+- One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
+- All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
+- As RDF: [catalog.ttl](https://plasmidpedia.github.io/catalog.ttl)
+- Origins that can share a cell: [replicons.json](https://plasmidpedia.github.io/replicons.json)
+- The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
+
+Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
+[changes.json](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/changes.json).
+
+## A part
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `schema_version` | text | always | The major form of the record. It changes only when a file written for the old form can no longer be read. |
+| `slug` | text | always | The part's name in links and file names, and the one to store. The rare renames are in changes.json. |
+| `locus` | text | always | The name on the first line of the GenBank file. |
+| `id` | text | always | The name in the GenBank file, sometimes shortened. The name to show is the 'label' of the first feature. |
+| `description` | text | always | What the part is and what it is used for, in at most three sentences for a person at the bench. |
+| `molecule_type` | one of `DNA`, `RNA`, `protein` | always | What the letters of the sequence stand for. |
+| `locus_annotations` | group |  | What the first line of the GenBank file carries: topology, division, date. |
+| `sequence` | text | always | The bases, or the amino acids of a protein part. |
+| `references` | list |  | The papers the part rests on. A feature cites them by their place in this list. |
+| `features` | list | always | The part itself first, then what lies inside it, such as the -35 and -10 boxes of a promoter. |
+| `provenance` | group |  | Where the sequence comes from: 'sequence_source' names the public record and the positions in it, 'closest_deposit' the nearest record when none is identical. |
+| `functional_claims` | list |  | Statements about what the part does, each with its source and how it was checked. |
+| `part_type` | text |  | The one plain word the part is filed under (see the list below). Every part has one. |
+| `hosts` | list of texts |  | The organisms the part is meant to work in (see the list below). |
+| `marker` | text |  | For a resistance gene, the short name of the resistance it gives, such as 'AmpR'. |
+| `variant_rationale` | text |  | For a protein part that differs from its UniProt entry on purpose: why. |
+| `uniprot_features` | list |  | What UniProt or a paper says lies inside a protein part: domains, active sites, binding sites. Positions count residues from 0, the end is not included. |
+| `uniprot_import` | group |  | Which UniProt entry and release these come from. |
+
+## Its features
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `type` | text | always | The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'db_xref' (tools/so_terms.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'. |
+| `start` | whole number | always | First position, counted from 0. |
+| `end` | whole number | always | Position after the last one, counted from 0: start 0 and end 6 are the first six bases. |
+| `strand` | one of `1`, `-1` | always | 1, or -1 for the other strand. |
+| `qualifiers` | group | always | Name and details (see below). Each is a list of texts. |
+
+The `qualifiers` of a feature:
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `label` | list of texts |  | Its name. |
+| `synonym` | list of texts |  | Other names. |
+| `note` | list of texts |  | What there is to know about it. |
+| `parent` | list of texts |  | The feature it lies in, by name. |
+| `citation` | list of texts |  | The references it rests on, by their place in the list: '[1]' is the first. |
+| `db_xref` | list of texts |  | Its Sequence Ontology term and its numbers in other databases. |
+| `evidence` | list of texts |  | 'experimental' when an experiment located it. |
+| `variant_of` | list of texts |  | On the first feature: the part this one was made from, by name. |
+| `component` | list of texts |  | On the first feature: parts it is made of, by name. |
+| `sub_region_of` | list of texts |  | On the first feature: the longer part it is a piece of, by name. |
+| `cognate` | list of texts |  | Parts it works with, by name, such as an origin and its replication protein. |
+| `regulated_by` | list of texts |  | What controls it, by name. |
+| `bound_moiety` | list of texts |  | What binds there. |
+| `regulatory_class` | list of texts |  | What kind of regulatory feature it is, in the INSDC's words. Always on a 'regulatory' feature. |
+| `rpt_type` | list of texts |  | What kind of repeat it is, in the INSDC's words, in lower case; there can be several. |
+| `mobile_element_type` | list of texts |  | What kind of mobile element it is, in the INSDC's words, with its name: 'transposon:Tn10'. |
+
+## Its references
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `authors` | text |  | Authors, last name and initials. |
+| `title` | text |  | Title of the paper. |
+| `journal` | text |  | Journal, year, volume and pages. |
+| `pubmed_id` | text |  | PubMed number. |
+| `medline_id` | text |  | Old MEDLINE number. |
+| `consrtm` | text |  | Consortium, when it signs the paper. |
+| `comment` | text |  | The DOI, written 'doi:10.…'. |
+
+## Its statements
+
+The entries of `functional_claims`.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `id` | text | always | Its name within the part. It never changes. |
+| `type` | text | always | What kind of statement it is, from schema/claim_types.json. |
+| `label` | text | always | The statement, as a sentence. |
+| `value` | group |  | The same as data. Copy number, inducer and fluorescence have a fixed form (below); in other kinds of statements it is free. |
+| `ontology` | group |  | Empty: outside numbers are kept in schema/substances.json and schema/hosts.json. |
+| `provenance` | group | always | Who or what wrote it, and when. |
+| `confidence` | one of `low`, `medium`, `high` | always | How well the source supports it. |
+| `usefulness` | one of `low`, `medium`, `high` |  | How much it helps somebody choose or use the part. |
+| `usefulness_rationale` | text |  | Why, in one line. |
+| `analysis_status` | one of `pending`, `verified`, `sources-pending`, `flagged` | always | 'verified': a second reader confirmed it in the source. 'pending': not yet read a second time. 'sources-pending': the second reader could not get the paper. 'flagged': only partly supported, or replaced. |
+| `cross_checked` | true or false | always | True when 'analysis_status' is 'verified'. |
+| `last_checked` | text |  | Date of the last check. |
+| `source_read` | one of `full_text`, `abstract`, `none` |  | How much of the source the last check could read: 'full_text', 'abstract' or 'none'. |
+| `comment` | text |  | What the check found. |
+| `supersedes` | text |  | The statement this one replaces. |
+| `superseded_by` | text |  | The statement that replaces this one. Leave out statements that have it. |
+
+The `source` of a statement:
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `pmid` | text |  | PubMed number. |
+| `doi` | text |  | DOI, without https://doi.org/. |
+| `url` | text |  | Address of the source, when it has no PubMed number or DOI. |
+| `quote` | text |  | The passage, word for word. |
+| `quote_source` | text |  | 'primary' when it was read in the paper itself, 'catalog-doc' when in our own page text. |
+| `figure` | text |  | The figure, such as 'Fig 3B'. |
+| `table` | text |  | The table. |
+| `page` | text |  | The page. |
+| `section` | text |  | The section, such as Results. |
+
+## Facts with a fixed form
+
+For these kinds of statements `value` always has the same fields, so parts can be compared. Some older statements do not have the form yet; [claims_to_convert.json](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/schema/claims_to_convert.json) names them.
+
+
+### `inducer`
+
+The small-molecule/signal that activates or de-represses, ideally with effective concentration.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `inducer` | text or list of texts | always | As named in schema/substances.json, a list when there are several. |
+| `concentration` | text |  | With its unit, as in the source. |
+| `host` | text |  | Species and strain it was shown in. |
+| `cells` | text |  | Cell line it was shown in. |
+| `mode` | text |  | How it acts, such as 'de-repression'. |
+
+### `copy_number`
+
+Plasmid copies per cell and what sets it.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `copies` | text | always | The number in the source's own words: '21 ± 2', '40 to 300', 'about 20'. |
+| `unit` | one of `per cell`, `per chromosome`, `per genome`, `copies` | always | The source's own unit, never converted; 'copies' when it names none. |
+| `plasmid` | text | always | The plasmid it was measured on. |
+| `host` | text | always | Species and strain. |
+| `condition` | text |  | Medium, temperature, growth phase; empty when not given. |
+| `with_parts` | list of texts |  | Slugs of parts the plasmid must carry for this number. |
+| `without_parts` | list of texts |  | Slugs of parts it must not carry. |
+
+### `fluorescence`
+
+The colors of a fluorescent part: the peaks of its excitation and emission.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `excitation_nm` | number | always | Peak of excitation. |
+| `emission_nm` | number | always | Peak of emission. |
+| `state` | text |  | When the part has several colors: which one, as 'with calcium' or 'after violet light'. |
+| `extinction_coefficient` | number |  | Per molar per centimeter. |
+| `quantum_yield` | number |  | Light given out per light taken in, 0 to 1. |
+
+## Which origins can share a cell
+
+Each entry of `pairs` in `replicons.json`.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `a` | text | always | One replicon, by its name under replicons. |
+| `b` | text | always | The other. |
+| `compatible` | true or false | always | True when both can be kept in one cell. |
+| `host` | text | always | An id of schema/hosts.json: where the pair was tested, or what the source speaks of. |
+| `tested` | true or false | always | True when an experiment of a cited source shows it. |
+| `sources` | list of texts | always | Papers, each with the passage it rests on. |
+| `note` | text |  | What else to know. |
+
+## Types of parts
+
+| Type | Name | Meaning |
+| --- | --- | --- |
+| `promoter` | Promoter | Starts transcription of what follows it. |
+| `enhancer_insulator` | Enhancer or insulator | Raises, or shields, the transcription of a gene nearby without starting it. |
+| `operator` | Operator | Site where a transcription regulator binds the DNA. |
+| `rbs_utr` | RBS or UTR | Part of an mRNA outside the protein that sets how well it is translated: ribosome binding sites, Kozak sequences, IRES, 5' and 3' untranslated regions. |
+| `terminator` | Terminator or polyA signal | Ends a transcript. |
+| `intron` | Intron or splice site | Is spliced out of an RNA, or directs its splicing. |
+| `rna` | Functional RNA | Works as an RNA: guide RNA scaffolds, ribozymes, tRNAs, microRNA parts, protein-binding hairpins. |
+| `origin` | Origin | Site where the copying of a plasmid starts, alone or with what sets how many copies there are. |
+| `transfer` | Origin of transfer | Site where the transfer of a plasmid to another cell by conjugation starts. |
+| `partition` | Centromere or partition site | Site that shares a plasmid out between the daughter cells when a cell divides. |
+| `recombination_site` | Recombination site | Site recognised by a recombinase or integrase, or an arm for homologous recombination. |
+| `transposon` | Transposon or T-DNA element | End of a transposon or of the T-DNA, with the sites that help it move, and insertion sequences. |
+| `viral_element` | Viral element | DNA or RNA element of a virus used to build viral vectors: ITRs, LTRs, packaging signals, WPRE. |
+| `cloning_site` | Cloning site | DNA that is there to be cut or replaced when cloning: multiple cloning sites, rare cutter sites, stuffers. |
+| `resistance` | Resistance gene | Protects cells from an antibiotic, a drug, a herbicide or another toxic compound, so that they can be selected. |
+| `marker` | Selection marker | Picks out cells without a resistance: nutritional markers, counter-selection and toxin genes, markers seen by eye or by antibody. |
+| `fluorescent` | Fluorescent protein | Protein that fluoresces, or a piece of a split one. |
+| `reporter` | Reporter or biosensor | Gives a signal to measure other than plain fluorescence: luciferases, beta-galactosidase, calcium sensors. |
+| `regulator` | Transcription factor | Turns genes on or off: repressors, activators, and the domains that do it when fused to another protein. |
+| `editing` | Genome editing protein | Protein of a CRISPR system or of another tool that cuts, marks or rewrites a chosen sequence. |
+| `recombinase` | Recombinase or transposase | Moves, inserts or recombines DNA, including the phage proteins of recombineering. |
+| `replication` | Replication protein | Protein that copies, keeps or transfers a plasmid. |
+| `viral_protein` | Viral protein | Protein of a virus or phage used to make virus particles or carried along in viral vectors. |
+| `tag` | Tag | Is fused to a protein to detect, purify, label or solubilise it. |
+| `localization` | Localization signal | Sends a protein to a place in or outside the cell: nuclear localization signals, signal peptides, membrane anchors. |
+| `linker_cleavage` | Linker or cleavage peptide | Joins the pieces of a fusion protein, or is where they come apart or are spliced. |
+| `degron` | Degron | Makes the protein it is fused to short-lived, always or when a drug is added or removed. |
+| `switch` | Light- or drug-controlled protein | Changes activity, binding or location when light shines or a small molecule is added: channelrhodopsins, light-sensitive domains, dimerizers, designer receptors. |
+| `protein` | Protein | Any other protein or domain: degrons, dimerization domains, antibody regions, light-gated channels, enzymes. |
+
+## Organisms
+
+With their numbers in the NCBI Taxonomy.
+
+| Value | Name | NCBI Taxonomy |
+| --- | --- | --- |
+| `bacteria` | Bacteria | [2](http://purl.obolibrary.org/obo/NCBITaxon_2) |
+| `e_coli` | E. coli | [562](http://purl.obolibrary.org/obo/NCBITaxon_562) |
+| `pseudomonas` | Pseudomonas | [286](http://purl.obolibrary.org/obo/NCBITaxon_286) |
+| `agrobacterium` | Agrobacterium | [357](http://purl.obolibrary.org/obo/NCBITaxon_357) |
+| `bacteroides` | Bacteroides | [816](http://purl.obolibrary.org/obo/NCBITaxon_816) |
+| `cyanobacteria` | Cyanobacteria | [1117](http://purl.obolibrary.org/obo/NCBITaxon_1117) |
+| `bacillus` | Bacillus | [1386](http://purl.obolibrary.org/obo/NCBITaxon_1386) |
+| `staphylococcus` | Staphylococcus | [1279](http://purl.obolibrary.org/obo/NCBITaxon_1279) |
+| `clostridia` | Clostridia | [1485](http://purl.obolibrary.org/obo/NCBITaxon_1485), [1870884](http://purl.obolibrary.org/obo/NCBITaxon_1870884) |
+| `lactic_acid_bacteria` | Lactic acid bacteria | [1357](http://purl.obolibrary.org/obo/NCBITaxon_1357), [33958](http://purl.obolibrary.org/obo/NCBITaxon_33958) |
+| `streptococcus` | Streptococci, enterococci | [1301](http://purl.obolibrary.org/obo/NCBITaxon_1301), [1350](http://purl.obolibrary.org/obo/NCBITaxon_1350) |
+| `streptomyces` | Streptomyces | [1883](http://purl.obolibrary.org/obo/NCBITaxon_1883) |
+| `mycobacteria` | Mycobacteria | [1762](http://purl.obolibrary.org/obo/NCBITaxon_1762) |
+| `corynebacterium` | Corynebacterium | [1716](http://purl.obolibrary.org/obo/NCBITaxon_1716) |
+| `rhodococcus` | Rhodococcus | [1827](http://purl.obolibrary.org/obo/NCBITaxon_1827) |
+| `yeast` | Yeast | [147537](http://purl.obolibrary.org/obo/NCBITaxon_147537), [4896](http://purl.obolibrary.org/obo/NCBITaxon_4896) |
+| `s_cerevisiae` | S. cerevisiae | [4932](http://purl.obolibrary.org/obo/NCBITaxon_4932) |
+| `mammalian` | Mammalian cells | [40674](http://purl.obolibrary.org/obo/NCBITaxon_40674) |
+| `insect` | Insect cells | [50557](http://purl.obolibrary.org/obo/NCBITaxon_50557) |
+| `zebrafish` | Zebrafish | [7955](http://purl.obolibrary.org/obo/NCBITaxon_7955) |
+| `plants` | Plants | [33090](http://purl.obolibrary.org/obo/NCBITaxon_33090) |
+| `in_vitro` | In vitro |  |
+| `any` | Organism-independent |  |
+
+## Substances
+
+Inducers and antibiotics, with their numbers in ChEBI.
+
+| Name | ChEBI | Selects for |
+| --- | --- | --- |
+| 3OC12-HSL | [44534](http://purl.obolibrary.org/obo/CHEBI_44534) |  |
+| 3OC6-HSL | [63789](http://purl.obolibrary.org/obo/CHEBI_63789) |  |
+| 4-hydroxytamoxifen | [44616](http://purl.obolibrary.org/obo/CHEBI_44616) |  |
+| abscisic acid | [2365](http://purl.obolibrary.org/obo/CHEBI_2365) |  |
+| ampicillin | [28971](http://purl.obolibrary.org/obo/CHEBI_28971) | AmpR |
+| anhydrotetracycline | [17146](http://purl.obolibrary.org/obo/CHEBI_17146) |  |
+| apramycin | [2790](http://purl.obolibrary.org/obo/CHEBI_2790) | AprR |
+| arabinose | [30849](http://purl.obolibrary.org/obo/CHEBI_30849) |  |
+| biotin | [15956](http://purl.obolibrary.org/obo/CHEBI_15956) |  |
+| blasticidin S | [15353](http://purl.obolibrary.org/obo/CHEBI_15353) | BlastR |
+| bleomycin | [22907](http://purl.obolibrary.org/obo/CHEBI_22907) |  |
+| cadmium | [48775](http://purl.obolibrary.org/obo/CHEBI_48775) |  |
+| cadmium chloride | [35456](http://purl.obolibrary.org/obo/CHEBI_35456) |  |
+| calcium | [29108](http://purl.obolibrary.org/obo/CHEBI_29108) |  |
+| carbenicillin | [3393](http://purl.obolibrary.org/obo/CHEBI_3393) |  |
+| chitin | [17029](http://purl.obolibrary.org/obo/CHEBI_17029) |  |
+| chloramphenicol | [17698](http://purl.obolibrary.org/obo/CHEBI_17698) | CmR |
+| clindamycin | [3745](http://purl.obolibrary.org/obo/CHEBI_3745) |  |
+| clozapine N-oxide | [169893](http://purl.obolibrary.org/obo/CHEBI_169893) |  |
+| copper | [29036](http://purl.obolibrary.org/obo/CHEBI_29036) |  |
+| crystal violet | [41688](http://purl.obolibrary.org/obo/CHEBI_41688) |  |
+| cumate | [28122](http://purl.obolibrary.org/obo/CHEBI_28122) |  |
+| cyclohexanone | [17854](http://purl.obolibrary.org/obo/CHEBI_17854) |  |
+| DAPG | [78688](http://purl.obolibrary.org/obo/CHEBI_78688) |  |
+| dexamethasone | [41879](http://purl.obolibrary.org/obo/CHEBI_41879) |  |
+| doxorubicin | [28748](http://purl.obolibrary.org/obo/CHEBI_28748) |  |
+| doxycycline | [50845](http://purl.obolibrary.org/obo/CHEBI_50845) |  |
+| erythromycin | [48923](http://purl.obolibrary.org/obo/CHEBI_48923) | EmR |
+| estradiol | [16469](http://purl.obolibrary.org/obo/CHEBI_16469) |  |
+| G418 | [42768](http://purl.obolibrary.org/obo/CHEBI_42768) |  |
+| galactose | [12936](http://purl.obolibrary.org/obo/CHEBI_12936) |  |
+| ganciclovir | [465284](http://purl.obolibrary.org/obo/CHEBI_465284) |  |
+| gentamicin | [17833](http://purl.obolibrary.org/obo/CHEBI_17833) | GmR |
+| glufosinate | [52136](http://purl.obolibrary.org/obo/CHEBI_52136) | BlpR |
+| glutathione | [16856](http://purl.obolibrary.org/obo/CHEBI_16856) |  |
+| hydrogen peroxide | [16240](http://purl.obolibrary.org/obo/CHEBI_16240) |  |
+| hygromycin B | [16976](http://purl.obolibrary.org/obo/CHEBI_16976) | HygR |
+| ionomycin | [63954](http://purl.obolibrary.org/obo/CHEBI_63954) |  |
+| IPTG | [61448](http://purl.obolibrary.org/obo/CHEBI_61448) |  |
+| isoproterenol | [64317](http://purl.obolibrary.org/obo/CHEBI_64317) |  |
+| kanamycin | [6104](http://purl.obolibrary.org/obo/CHEBI_6104) | KanR, NeoR/KanR |
+| lipopolysaccharide | [16412](http://purl.obolibrary.org/obo/CHEBI_16412) |  |
+| m-toluate | [28795](http://purl.obolibrary.org/obo/CHEBI_28795) |  |
+| maltose | [17306](http://purl.obolibrary.org/obo/CHEBI_17306) |  |
+| mercury | [16793](http://purl.obolibrary.org/obo/CHEBI_16793) |  |
+| methotrexate | [44185](http://purl.obolibrary.org/obo/CHEBI_44185) |  |
+| mycophenolic acid | [168396](http://purl.obolibrary.org/obo/CHEBI_168396) |  |
+| neomycin | [7507](http://purl.obolibrary.org/obo/CHEBI_7507) | NeoR/KanR |
+| nisin | [71629](http://purl.obolibrary.org/obo/CHEBI_71629) |  |
+| nitric oxide | [16480](http://purl.obolibrary.org/obo/CHEBI_16480) |  |
+| nourseothricin |  | NrsR |
+| paraquat | [34905](http://purl.obolibrary.org/obo/CHEBI_34905) |  |
+| paromomycin | [7934](http://purl.obolibrary.org/obo/CHEBI_7934) | ParoR |
+| propionate | [17272](http://purl.obolibrary.org/obo/CHEBI_17272) |  |
+| puromycin | [17939](http://purl.obolibrary.org/obo/CHEBI_17939) | PuroR |
+| pyrimethamine | [8673](http://purl.obolibrary.org/obo/CHEBI_8673) | PyrR |
+| rapamycin | [9168](http://purl.obolibrary.org/obo/CHEBI_9168) |  |
+| rhamnose | [62345](http://purl.obolibrary.org/obo/CHEBI_62345) |  |
+| rifampicin | [28077](http://purl.obolibrary.org/obo/CHEBI_28077) | RifR |
+| sodium arsenite | [29678](http://purl.obolibrary.org/obo/CHEBI_29678) |  |
+| spectinomycin | [9215](http://purl.obolibrary.org/obo/CHEBI_9215) | SpecR, SmR/SpecR |
+| streptomycin | [17076](http://purl.obolibrary.org/obo/CHEBI_17076) | SmR, SmR/SpecR |
+| tetracycline | [27902](http://purl.obolibrary.org/obo/CHEBI_27902) | TcR |
+| thiostrepton | [29693](http://purl.obolibrary.org/obo/CHEBI_29693) | ThioR |
+| trimethoprim | [45924](http://purl.obolibrary.org/obo/CHEBI_45924) | TmpR |
+| tunicamycin | [29699](http://purl.obolibrary.org/obo/CHEBI_29699) |  |
+| uracil | [17568](http://purl.obolibrary.org/obo/CHEBI_17568) |  |
+| vanillic acid | [30816](http://purl.obolibrary.org/obo/CHEBI_30816) |  |
+| viomycin | [15782](http://purl.obolibrary.org/obo/CHEBI_15782) | VioR |
+| xylose | [65327](http://purl.obolibrary.org/obo/CHEBI_65327) |  |
+| Zeocin | [75046](http://purl.obolibrary.org/obo/CHEBI_75046) | ZeoR |
+| zinc | [29105](http://purl.obolibrary.org/obo/CHEBI_29105) |  |
+| zinc sulfate | [35176](http://purl.obolibrary.org/obo/CHEBI_35176) |  |
+
+## Kinds of statements
+
+| Type | Meaning |
+| --- | --- |
+| `regulation` | Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal). |
+| `inducer` | The small-molecule/signal that activates or de-represses, ideally with effective concentration. |
+| `repressor` | The repressor/activator protein acting on the part. |
+| `dynamic_range` | Fold change between ON and OFF (induction or repression); value carries direction + fold. |
+| `leakiness` | Basal/uninduced expression level. |
+| `induction_kinetics` | Speed/shape of the ON or OFF transition. |
+| `orthogonality` | Cross-talk/insulation versus other regulators or host machinery. |
+| `strength` | Promoter strength (relative/absolute transcription initiation). |
+| `termination_efficiency` | Fraction of transcripts terminated; directionality. |
+| `expression_yield` | Accumulation level of product (e.g. % total cellular protein). |
+| `copy_number` | Plasmid copies per cell and what sets it. |
+| `solubility` | Effect on soluble yield of a fusion passenger. |
+| `detection` | Detection sensitivity/limit and the probe/readout. |
+| `binding_affinity` | Quantitative binding strength (Kd/Ka) to a partner. |
+| `ligand` | Native ligand/substrate underlying a binding handle. |
+| `affinity_matrix` | Purification matrix the part binds and the elution condition. |
+| `antibody_recognition` | Antibodies that recognise the epitope and their requirements. |
+| `tag_removal` | Protease and site used to remove the tag/cleave the fusion. |
+| `recognition_specificity` | Sequence specificity of an enzyme acting on the part (cleavage/recombination). |
+| `post_translational` | PTMs the part can undergo (sulfation, phosphorylation, ...) and their consequence. |
+| `mechanism` | How the part works at the molecular level. |
+| `domain_function` | Function attributable to a specific domain/region. |
+| `structure` | Domain architecture / fold relevant to use. |
+| `biophysics` | Oligomeric state, stability, and similar biophysical properties. |
+| `fluorescence` | The colors of a fluorescent part: the peaks of its excitation and emission. |
+| `sequence_variant` | Named variants/mutants and minimal motifs, and how they differ from this part. |
+| `sequence_feature` | A mapped sub-feature (TSS, spacer, dyad) not captured as a structured feature. |
+| `host_range` | Organisms/contexts the part is validated or expected to work in. |
+| `application` | A concrete use the part enables (e.g. dSTORM imaging, two-step purification). |
+| `placement` | N-/C-terminal or positional constraints on use. |
+| `conditions` | Buffer/temperature/redox conditions required or tolerated. |
+| `selection_marker` | Selectable phenotype the part confers. |
+| `incompatibility_group` | Replicon incompatibility/compatibility group. |
+| `caveat` | Failure mode, interference, context-dependence, or scar a user must plan around. |
+| `origin` | Provenance/derivation of the sequence. Useful only when it discriminates the part. |
+| `function` | GENERIC fallback. Discouraged — re-type to a specific claim_type; a bare 'function' claim is usually low-usefulness or mis-typed. |
+
+## Changes of the format
+
+The first number goes up when a program that reads the files must be adapted, the second when something was added.
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1.1.0 | 2026-12-29 | Copy number, inducer and fluorescence statements have a fixed form. Organisms carry NCBI Taxonomy numbers, substances ChEBI numbers. Origins that can share a cell are in replicons.json. |
+| 1.0.0 | 2026-06-14 | First format of the part records. |

@@ -83,6 +83,7 @@ def main() -> int:
     # catalog and the RDF are built from the .gb files, so those come first
     failed += run_stage([tool("regenerate .gb", "build_gb.py")], workers)
     failed += run_stage([
+        tool("write FORMAT.md from the schema", "build_format.py"),
         tool("rebuild catalog.json + downloads", "build_catalog.py"),
         tool("rebuild RDF", "build_rdf.py"),
         tool("README counts", "readme_counts.py"),
