@@ -39,7 +39,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
 5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything
-   (about a minute). If you changed a name or a sequence, run `python tools/changes.py record` first.
+   (several minutes; `-j 3` runs three at a time). If you changed a name or a sequence, run `python tools/changes.py record` first.
    Commit your change with the rebuilt files, then run it once more: "generated artifacts up to date"
    passes only after the commit.
 6. **Propose it.** `git push`, `gh pr create`. In the
@@ -57,13 +57,19 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 2. Find the deposit its bases come from (GenBank, UniProt), then
    `python tools/new_part.py --help`; `--from` takes the bases from the deposit and records the source:
    `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
-   is stored as its protein). If it is nearly identical to a part we have, add `--variant-of <that part>`.
+   is stored as its protein). A sequence that is only in the PDB or a paper goes in with `--sequence`, and
+   `sequence_source` says which record or figure; look for a GenBank record that holds it too. Leave out what
+   belongs to one construct: a tag, a linker, residues of the vector. If it is nearly identical to a part we have, add `--variant-of <that part>`.
 3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
    for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
    they show where the part begins and ends and which form is common. Neither is required. If several forms
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
-   rules on names, variants and overlaps; read "The model" before you choose the ends.
-4. Then steps 5 to 7 above.
+   rules on names, variants and overlaps; read "The model" before you choose the ends. If the records or
+   papers disagree on an end, follow a deposit and name the others in the feature's note.
+4. A statement on what it does (`functional_claims`) needs a paper and its own words. Copy the form of one in a
+   similar part; [`FORMAT.md`](FORMAT.md) lists the kinds and what each must hold. Mark it `pending`:
+   someone else checks it. A new part goes in `parts/candidate/` and needs no `.md` page.
+5. Then steps 5 to 7 above.
 
 ## For AI agents
 

@@ -16392,6 +16392,29 @@ part:TEV_leader a sbol:Component ;
     cat:slug "TEV_leader" ;
     cat:sourceAccession "GenBank:M11458" .
 
+part:TGP a sbol:Component ;
+    rdfs:label "TGP" ;
+    dcterms:description "Green fluorescent protein that withstands heat: at 90 °C it takes about six hours to lose half its fluorescence. It was made from the heat-stable eCGP123, which clumps, by changing its surface so that it stays in solution." ;
+    dcterms:references pubmed:25287913 ;
+    dcterms:title "TGP" ;
+    sbol:displayId "TGP" ;
+    sbol:hasFeature part:TGP_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TGP_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "Thermal green protein",
+        "Thermostable green protein" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:TGP_claim_colors,
+        part:TGP_claim_crystal_structure,
+        part:TGP_claim_solubility,
+        part:TGP_claim_thermal_stability_90C ;
+    cat:host "any" ;
+    cat:partType "fluorescent" ;
+    cat:slug "TGP" .
+
 part:TMV_omega a sbol:Component ;
     rdfs:label "TMV omega" ;
     dcterms:description "Leader of tobacco mosaic virus RNA, placed before the start codon to raise translation. In cell-free extracts of plant, animal and bacterial cells it typically raised translation 2- to 10-fold." ;
@@ -17086,6 +17109,32 @@ part:TurboRFP a sbol:Component ;
     cat:partType "fluorescent" ;
     cat:slug "TurboRFP" ;
     cat:sourceAccession "NCBI:ADK12947" .
+
+part:U6_promoter_Phaeodactylum a sbol:Component ;
+    rdfs:label "U6 promoter (Phaeodactylum)" ;
+    dcterms:description "Promoter of the diatom Phaeodactylum tricornutum, used there to make CRISPR guide RNAs. Transcription starts two bases before its end. In a test on one gene, guides that start at that point edited far better than guides that start two bases later." ;
+    dcterms:references <https://doi.org/10.1101/2025.09.15.676419>,
+        pubmed:27108533,
+        pubmed:29928285,
+        pubmed:42308031 ;
+    dcterms:title "U6 promoter (Phaeodactylum)" ;
+    sbol:displayId "U6_promoter_Phaeodactylum" ;
+    sbol:hasFeature part:U6_promoter_Phaeodactylum_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:U6_promoter_Phaeodactylum_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MH143578.1> ;
+    skos:altLabel "P. tricornutum U6 snRNA promoter",
+        "Phaeodactylum tricornutum U6 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:U6_promoter_Phaeodactylum_claim_guide_position,
+        part:U6_promoter_Phaeodactylum_claim_guide_rna,
+        part:U6_promoter_Phaeodactylum_claim_transcription_start ;
+    cat:partType "promoter" ;
+    cat:slug "U6_promoter_Phaeodactylum" ;
+    cat:sourceAccession "GenBank:MH143578.1" .
 
 part:UBQ10_promoter a sbol:Component ;
     rdfs:label "UBQ10 promoter" ;
@@ -103512,6 +103561,107 @@ part:TEV_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TGP_claim_colors a cat:FunctionalClaim ;
+    rdfs:label "Absorbs most at 493 nm and emits most at 507 nm, with a quantum yield of 0.66." ;
+    dcterms:references pubmed:25287913 ;
+    prov:wasDerivedFrom pubmed:25287913 ;
+    prov:wasGeneratedBy part:TGP_claim_colors_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"absorption_max_nm\": 493, \"emission_max_nm\": 507, \"quantum_yield\": 0.66}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "The absorption maxima (λmaxAbs) for TGP and eCGP123 (both at 493 nm) are marginally red-shifted by 2 nm relative to mAG (491 nm), and the emission maximum for TGP (507 nm) shows a slight red-shift relative to mAG and eCGP123 (both at 504 nm)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results and Discussion, Table II" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Spectral data for choosing a green channel" .
+
+part:TGP_claim_colors_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:TGP_claim_crystal_structure a cat:FunctionalClaim ;
+    rdfs:label "Crystal structure solved at 1.9 Å (PDB 4TZA)." ;
+    dcterms:references pubmed:25287913 ;
+    prov:wasDerivedFrom pubmed:25287913 ;
+    prov:wasGeneratedBy part:TGP_claim_crystal_structure_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"pdb\": \"4TZA\", \"resolution_A\": 1.9}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "the X-ray crystal structure of TGP was determined to 1.9 Å resolution" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "Structure for design" .
+
+part:TGP_claim_crystal_structure_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:TGP_claim_solubility a cat:FunctionalClaim ;
+    rdfs:label "No visible clumping after a night in phosphate-buffered saline at about 1.3 mg/ml, where its parent eCGP123 clumped; clumps were seen only above 50 mg/ml." ;
+    dcterms:references pubmed:25287913 ;
+    prov:wasDerivedFrom pubmed:25287913 ;
+    prov:wasGeneratedBy part:TGP_claim_solubility_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "solubility" ;
+    cat:claimValue "{\"visible_aggregation_above_mg_per_ml\": 50}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "After overnight equilibration, eCGP123 was clearly aggregated while TGP showed no signs of visible aggregation (Figure 3A–B). It was necessary to increase the concentration of TGP to >50mg/ml before any aggregation became visible." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results and Discussion" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Fusion partner for aggregation-prone proteins" .
+
+part:TGP_claim_solubility_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:TGP_claim_thermal_stability_90C a cat:FunctionalClaim ;
+    rdfs:label "Held at 90 °C, TGP lost half its fluorescence in about 380 minutes, its parent eCGP123 in about 175; monomeric Azami Green lost it at once." ;
+    dcterms:references pubmed:25287913 ;
+    prov:wasDerivedFrom pubmed:25287913 ;
+    prov:wasGeneratedBy part:TGP_claim_thermal_stability_90C_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"half_time_90C_min\": {\"TGP\": 380, \"eCGP123\": 175}}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "In this case, mAG lost fluorescence immediately, whereas the time taken to reduce fluorescence by half was ~175 minutes for eCPG123 and ~380 minutes for TGP." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results and Discussion" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "Heat tolerance in one assay at 90 °C" .
+
+part:TGP_claim_thermal_stability_90C_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:TGP_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:25287913 ;
+    dcterms:title "Chromophore (Q62-Y63-G64)" ;
+    sbol:displayId "TGP_feature_0" ;
+    sbol:hasLocation part:TGP_feature_0_range ;
+    sbol:role so:0000001 .
+
+part:TGP_feature_0_range a sbol:Range ;
+    sbol:end 64 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TGP_sequence ;
+    sbol:start 62 .
+
 part:TMV_omega_sequence a sbol:Sequence ;
     sbol:displayId "TMV_omega_sequence" ;
     sbol:elements "TATTTTTACAACAATTACCAACAACAACAAACAACAAACAACATTACAATTACTATTTACAATTACA" ;
@@ -109378,6 +109528,88 @@ part:TyrRS_M_jannaschii_feature_6_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:TyrRS_M_jannaschii_sequence ;
     sbol:start 143 .
+
+part:U6_promoter_Phaeodactylum_claim_guide_position a cat:FunctionalClaim ;
+    rdfs:label "With guides against the ZEP1 gene, starting the guide RNA at the native start gave about 80% of colonies partly or fully edited, against under 5% two bases later." ;
+    dcterms:references pubmed:42308031 ;
+    prov:wasDerivedFrom pubmed:42308031 ;
+    prov:wasGeneratedBy part:U6_promoter_Phaeodactylum_claim_guide_position_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceFigure "Fig. 1B" ;
+    cat:sourceQuote "sgRNA expression using the native U6 start site (+1) drastically increased gene editing efficiency, resulting in ~80% of colonies with partial or complete disruption of ZEP1 compared to <5% using the previously annotated +3 site" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "decides whether editing works" .
+
+part:U6_promoter_Phaeodactylum_claim_guide_position_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:U6_promoter_Phaeodactylum_claim_guide_rna a cat:FunctionalClaim ;
+    rdfs:label "Used to express the single guide RNA for CRISPR/Cas9 gene editing in Phaeodactylum tricornutum." ;
+    dcterms:references pubmed:27108533 ;
+    prov:wasDerivedFrom pubmed:27108533 ;
+    prov:wasGeneratedBy part:U6_promoter_Phaeodactylum_claim_guide_rna_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "the single guide RNA (sgRNA) was under control of the P. tricornutum U6 promoter" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what it is used for" .
+
+part:U6_promoter_Phaeodactylum_claim_guide_rna_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:U6_promoter_Phaeodactylum_claim_transcription_start a cat:FunctionalClaim ;
+    rdfs:label "In Phaeodactylum tricornutum, transcription starts two bases before the end of this sequence, not at the site used earlier for guide RNAs." ;
+    dcterms:references pubmed:42308031 ;
+    prov:wasDerivedFrom pubmed:42308031 ;
+    prov:wasGeneratedBy part:U6_promoter_Phaeodactylum_claim_transcription_start_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceFigure "SI Appendix, Fig. S1B" ;
+    cat:sourceQuote "we identified the start site of the native P. tricornutum U6 promoter (+1) using 5’-RACE and showed that it is different than the +3 site previously used for sgRNA expression in P. tricornutum" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where to put the guide" .
+
+part:U6_promoter_Phaeodactylum_claim_transcription_start_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:U6_promoter_Phaeodactylum_feature_0 a sbol:SequenceFeature ;
+    dcterms:references <https://doi.org/10.1101/2025.09.15.676419>,
+        pubmed:42308031 ;
+    dcterms:title "+1" ;
+    sbol:displayId "U6_promoter_Phaeodactylum_feature_0" ;
+    sbol:hasLocation part:U6_promoter_Phaeodactylum_feature_0_range ;
+    sbol:role so:0000315 .
+
+part:U6_promoter_Phaeodactylum_feature_0_range a sbol:Range ;
+    sbol:end 278 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:U6_promoter_Phaeodactylum_sequence ;
+    sbol:start 278 .
 
 part:UBQ10_promoter_2kb_claim_intron a cat:FunctionalClaim ;
     rdfs:label "Removing the 5' intron from UBQ10 promoter constructs lowered reporter activity 2.5- to 3-fold in transient assays in Arabidopsis leaves." ;
@@ -159316,6 +159548,12 @@ part:TEV_site_ENLYFQS_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TGP_sequence a sbol:Sequence ;
+    sbol:displayId "TGP_sequence" ;
+    sbol:elements "ASVIKPEMKIKLRMEGAVNGHKFVIEGEGIGKPYEGTQTLDLTVEEGAPLPFSYDILTPAFQYGNRAFTKYPEDIPDYFKQAFPEGYSWERSMTYEDQGICIATSDITMEGDCFFYEIRFDGTNFPPNGPVMQKKTLKWEPSTEKMYVEDGVLKGDVEMALLLEGGGHYRCDFKTTYKAKKDVRLPDAHEVDHRIEILSHDKDYNKVRLYEHAEARYSGGGSGGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TP901-1_attB_sequence a sbol:Sequence ;
     sbol:displayId "TP901-1_attB_sequence" ;
     sbol:elements "CACAATTAACATCTCAATCAAGGTAAATGCT" ;
@@ -159873,6 +160111,12 @@ part:Tol2_transposase a sbol:Component ;
     cat:sourceAccession "NCBI:BAA87039.1" ;
     cat:worksWith part:Tol2_left_end,
         part:Tol2_right_end .
+
+part:U6_promoter_Phaeodactylum_sequence a sbol:Sequence ;
+    sbol:displayId "U6_promoter_Phaeodactylum_sequence" ;
+    sbol:elements "GTTGGCTCGGAAGTTGGTGTTGACGGTGAGCTGGAAATTGGTTGTCGGTCACTGCTAGCGAGAAGAAAACGGAGGACAGAAGGAAGTGAAACTCGGTTCGTTCTCGACAGCCTCACTGTCAATATGCTCATTTTCAATCCTTAGCGCTTTTAATGTCGAATTGACGGTAAATTGAATAGGATCTATAATATCTACAAGGTACTTTGACACGCCAAGTATTCATTGTTAGTCAACAATATTTTAGAGCTTTATAAGGTCAAAAAACACCTTCAAAGTCGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:UbC_promoter_sequence a sbol:Sequence ;
     sbol:displayId "UbC_promoter_sequence" ;
