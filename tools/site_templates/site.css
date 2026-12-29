@@ -158,10 +158,14 @@ details>summary{cursor:pointer}
 .err{color:var(--warn);font-weight:600}
 #status:empty{display:none}
 .bench{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(400px,1fr);gap:0 36px;padding-block:14px 60px}
-.tick{display:flex;gap:7px;align-items:baseline;width:fit-content;padding:3px 0;font-size:15px;line-height:1.35;color:var(--soft);cursor:pointer}
+.tick{display:flex;gap:8px;align-items:center;width:fit-content;padding:3px 0;font-size:15px;line-height:1.35;color:var(--soft);cursor:pointer}
 .tick[hidden]{display:none}
 .tick:hover{color:var(--ink)}
-.tick input{flex:none;margin:0;width:14px;height:14px;accent-color:var(--act);translate:0 2px}
+.tick input{appearance:none;flex:none;margin:0;width:28px;height:16px;border-radius:8px;background:var(--edge);cursor:pointer;transition:background .15s}
+.tick input::before{content:"";display:block;width:12px;height:12px;margin:2px;border-radius:50%;background:var(--bg);transition:translate .15s}
+.tick input:checked{background:var(--act)}
+.tick input:checked::before{translate:12px}
+@media(forced-colors:active){.tick input{appearance:auto}.tick input::before{content:none}}
 .panel h2+.tick{margin:-6px 0 10px}
 .seqv{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
 .panel h1{font-size:40px;outline:none}
