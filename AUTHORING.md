@@ -675,6 +675,9 @@ Some facts are what people choose a part by, and must be comparable between part
 - `fluorescence`: `{"excitation_nm": 488, "emission_nm": 507}`, the two peaks. The light somebody used in an
   experiment is not a peak.
 
+A change of the format of the files gets a version: `python tools/build_format.py --bump minor "what changed"`
+writes it to `schema/format.json` and `FORMAT.md`, the page that explains every field.
+
 Older claims that do not have the form yet are listed in `schema/claims_to_convert.json`; convert one, take it out
 of the list, and never add one. `python tools/key_facts.py` prints them.
 

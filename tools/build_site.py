@@ -1081,13 +1081,20 @@ def main() -> int:
         (TEMPLATES / "annotation-rules.html").read_text(encoding="utf-8").replace(
             "{{RULES}}", markdown.markdown(rules, extensions=["tables", "sane_lists", "toc"])), "../"), encoding="utf-8")
 
+    text = re.sub(r"\A# .*\n+<!--.*?-->\n", "", (ROOT / "FORMAT.md").read_text(encoding="utf-8"), flags=re.S)
+    (out / "format").mkdir()
+    (out / "format" / "index.html").write_text(page(
+        "The format of our files", "What each field of a part's file means, the lists of values, and how the format has changed.",
+        '<div class="w page prose">\n<h1>The format of our files</h1>\n' + markdown.markdown(text, extensions=["tables", "sane_lists", "toc"]) + "\n</div>\n",
+        "../"), encoding="utf-8")
+
     build_exports.build(out / "downloads")
     (out / "downloads" / "index.html").write_text(page(
         "Download the parts", "The parts of Plasmidpedia as feature libraries for SnapGene, Benchling, Geneious, ApE and pLannotate, and from Python.",
         (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "contribute/", "privacy/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "contribute/", "privacy/", "downloads/", "format/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

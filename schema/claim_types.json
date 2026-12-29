@@ -25,9 +25,9 @@
       "value": {"type": "object", "required": ["inducer"], "properties": {
         "inducer": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "as named in schema/substances.json, a list when there are several"},
         "concentration": {"type": "string", "minLength": 1, "description": "with its unit, as in the source"},
-        "host": {"type": "string", "minLength": 1},
-        "cells": {"type": "string", "minLength": 1},
-        "mode": {"type": "string", "minLength": 1}
+        "host": {"type": "string", "minLength": 1, "description": "species and strain it was shown in"},
+        "cells": {"type": "string", "minLength": 1, "description": "cell line it was shown in"},
+        "mode": {"type": "string", "minLength": 1, "description": "how it acts, such as 'de-repression'"}
       }} },
     "repressor":         {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The repressor/activator protein acting on the part."},
     "dynamic_range":     {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Fold change between ON and OFF (induction or repression); value carries direction + fold."},
@@ -70,7 +70,7 @@
         "emission_nm": {"type": "number", "minimum": 200, "maximum": 2000, "description": "peak of emission"},
         "state": {"type": "string", "minLength": 1, "description": "when the part has several colors: which one, as 'with calcium' or 'after violet light'"},
         "extinction_coefficient": {"type": "number", "minimum": 0, "description": "per molar per centimeter"},
-        "quantum_yield": {"type": "number", "minimum": 0, "maximum": 1}
+        "quantum_yield": {"type": "number", "minimum": 0, "maximum": 1, "description": "light given out per light taken in, 0 to 1"}
       }} },
     "sequence_variant":  {"section": "composition_structure", "datasheet_slot": true,  "applies_to": ["promoter", "terminator", "operator", "protein_tag", "fusion_domain", "cleavage_site"], "description": "Named variants/mutants and minimal motifs, and how they differ from this part."},
     "sequence_feature":  {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["promoter", "terminator", "operator"], "description": "A mapped sub-feature (TSS, spacer, dyad) not captured as a structured feature."},

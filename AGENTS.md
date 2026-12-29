@@ -41,6 +41,7 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
 python tools/check_content.py && python tools/check_requests.py && python tools/check_links.py
 python tools/validate_parts.py     # schema + SO coverage + claim model/vocab
 python tools/build_gb.py           # regenerate each part's .gb from its JSON
+python tools/build_format.py       # regenerate FORMAT.md from the schema
 python tools/build_catalog.py      # regenerate catalog.json / index.json / llms.txt / downloads
 python tools/check_library.py      # library quality gate: unique names, declared overlaps, sizes
 python tools/check_descriptions.py # descriptions written for a person
