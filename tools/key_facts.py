@@ -6,10 +6,7 @@ parts (copy number, inducer, excitation and emission), ``value`` has a fixed for
 written as a small JSON Schema under ``value`` in ``schema/claim_types.json``.
 Inducers are named as in ``schema/substances.json``, which holds their ChEBI numbers.
 
-Claims written before a form was set are listed in ``schema/claims_to_convert.json``.
-The list may only get shorter: a claim that fits must leave it, and no new one may join.
-
-    python tools/key_facts.py        # what is still to convert
+    python tools/key_facts.py        # claims whose value does not fit, if any
 """
 from __future__ import annotations
 
@@ -24,7 +21,6 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = ROOT / "schema" / "claim_types.json"
 SUBSTANCES = ROOT / "schema" / "substances.json"
-WAITING = ROOT / "schema" / "claims_to_convert.json"
 OBO = "http://purl.obolibrary.org/obo/"
 _N = r"(\d[\d,]*(?:\.\d+)?)"
 
@@ -98,33 +94,15 @@ def misfits(claim: dict) -> list[str]:
     return out
 
 
-def waiting() -> set[str]:
-    return set(json.loads(WAITING.read_text(encoding="utf-8"))["claims"])
-
-
-def problems(name: str, part: dict, old: set[str]) -> list[str]:
-    out = []
-    for c in part.get("functional_claims") or []:
-        key, wrong = f"{part.get('slug')}/{c.get('id')}", misfits(c)
-        if wrong and key not in old:
-            out.append(f"{name}: the value of claim {c.get('id')!r} does not have the form of {c['type']!r} "
-                       f"(schema/claim_types.json): {'; '.join(wrong)}")
-        elif key in old and not wrong:
-            out.append(f"{name}: claim {c.get('id')!r} now has the right form; take it out of schema/claims_to_convert.json")
-    return out
+def problems(name: str, part: dict) -> list[str]:
+    return [f"{name}: the value of claim {c.get('id')!r} does not have the form of {c['type']!r} (schema/claim_types.json): {'; '.join(wrong)}"
+            for c in part.get("functional_claims") or [] if (wrong := misfits(c))]
 
 
 def main() -> int:
-    old, seen = waiting(), set()
-    for f in sorted((ROOT / "parts").glob("*/*.json")):
-        part = json.loads(f.read_text(encoding="utf-8"))
-        for c in part.get("functional_claims") or []:
-            if wrong := misfits(c):
-                key = f"{part['slug']}/{c['id']}"
-                seen.add(key)
-                print(f"{'waiting' if key in old else 'WRONG  '} {key} ({c['type']}): {'; '.join(wrong)}")
-    print(f"{len(seen)} to convert")
-    return 1 if seen - old else 0
+    found = [p for f in sorted((ROOT / "parts").glob("*/*.json")) for p in problems(f.name, json.loads(f.read_text(encoding="utf-8")))]
+    print("\n".join([*found, f"{len(found)} values do not fit"]))
+    return 1 if found else 0
 
 
 if __name__ == "__main__":

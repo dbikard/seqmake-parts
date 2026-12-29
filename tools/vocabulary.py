@@ -46,6 +46,8 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "method": ("value", "method", "How the statement was taken from its source."),
     "agent": ("value", "agent", "Who or what wrote the statement."),
     "fromDoc": ("value", "read from", "What was read to write the statement."),
+    "shownIn": ("value", "shown in", "An organism or kind of cell in which the source shows the part working, by name."),
+    "shownNotIn": ("value", "shown not to work in", "An organism or kind of cell in which the source shows that the part does not work, by name."),
     "inducer": ("value", "inducer", "The substance or signal that switches the part on, by name."),
     "inducerSubstance": ("link", "inducer (substance)", "The same substance in ChEBI."),
     "regulation": ("value", "regulation", "How the part is controlled, such as inducible."),

@@ -3,7 +3,7 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.1.0.
+the files, so it always matches them. This is version 1.2.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
@@ -119,7 +119,7 @@ The `source` of a statement:
 
 ## Facts with a fixed form
 
-For these kinds of statements `value` always has the same fields, so parts can be compared. Some older statements do not have the form yet; [claims_to_convert.json](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/schema/claims_to_convert.json) names them.
+For these kinds of statements `value` always has the same fields, so parts can be compared.
 
 
 ### `inducer`
@@ -133,6 +133,18 @@ The small-molecule/signal that activates or de-represses, ideally with effective
 | `host` | text |  | Species and strain it was shown in. |
 | `cells` | text |  | Cell line it was shown in. |
 | `mode` | text |  | How it acts, such as 'de-repression'. |
+
+### `strength`
+
+Promoter strength (relative/absolute transcription initiation).
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `compared_with` | list |  | What it was compared with: its name, and how many times as strong this part is ('times': '2.2', '10-15', '0.03'), or, without a number, whether this part 'is' stronger, equal or weaker. |
+| `level` | one of `strong`, `intermediate`, `weak` |  | The source's own word, when it compares with nothing in particular. |
+| `host` | text |  | Species, cells or tissue it was measured in. |
+| `readout` | text |  | What was measured. |
+| `condition` | text |  | What else it depends on. |
 
 ### `copy_number`
 
@@ -159,6 +171,17 @@ The colors of a fluorescent part: the peaks of its excitation and emission.
 | `state` | text |  | When the part has several colors: which one, as 'with calcium' or 'after violet light'. |
 | `extinction_coefficient` | number |  | Per molar per centimeter. |
 | `quantum_yield` | number |  | Light given out per light taken in, 0 to 1. |
+
+### `host_range`
+
+Organisms/contexts the part is validated or expected to work in.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `hosts` | list of texts |  | Where it was shown to work, one by one: 'Pseudomonas putida KT2440', 'human HEK293T cells'. |
+| `not_in` | list of texts |  | Where it was shown not to work. |
+| `plasmid` | text |  | The plasmid it was tested in. |
+| `requires` | text |  | What the host must have or be given. |
 
 ## Which origins can share a cell
 
@@ -286,6 +309,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | isoproterenol | [64317](http://purl.obolibrary.org/obo/CHEBI_64317) |  |
 | kanamycin | [6104](http://purl.obolibrary.org/obo/CHEBI_6104) | KanR, NeoR/KanR |
 | lipopolysaccharide | [16412](http://purl.obolibrary.org/obo/CHEBI_16412) |  |
+| lysine | [25094](http://purl.obolibrary.org/obo/CHEBI_25094) |  |
 | m-toluate | [28795](http://purl.obolibrary.org/obo/CHEBI_28795) |  |
 | maltose | [17306](http://purl.obolibrary.org/obo/CHEBI_17306) |  |
 | mercury | [16793](http://purl.obolibrary.org/obo/CHEBI_16793) |  |
@@ -307,6 +331,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | spectinomycin | [9215](http://purl.obolibrary.org/obo/CHEBI_9215) | SpecR, SmR/SpecR |
 | streptomycin | [17076](http://purl.obolibrary.org/obo/CHEBI_17076) | SmR, SmR/SpecR |
 | tetracycline | [27902](http://purl.obolibrary.org/obo/CHEBI_27902) | TcR |
+| thiocarbamates | [38127](http://purl.obolibrary.org/obo/CHEBI_38127) |  |
 | thiostrepton | [29693](http://purl.obolibrary.org/obo/CHEBI_29693) | ThioR |
 | trimethoprim | [45924](http://purl.obolibrary.org/obo/CHEBI_45924) | TmpR |
 | tunicamycin | [29699](http://purl.obolibrary.org/obo/CHEBI_29699) |  |
@@ -365,5 +390,6 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.2.0 | 2026-12-29 | Host range and strength statements have a fixed form, and all older statements were converted to theirs. |
 | 1.1.0 | 2026-12-29 | Copy number, inducer and fluorescence statements have a fixed form. Organisms carry NCBI Taxonomy numbers, substances ChEBI numbers. Origins that can share a cell are in replicons.json. |
 | 1.0.0 | 2026-06-14 | First format of the part records. |

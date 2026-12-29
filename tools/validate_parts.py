@@ -191,7 +191,7 @@ def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     """``hosts`` is optional; when present, every value is in ``schema/hosts.json``
     ``any`` (organism-independent) stands alone, and a value that has ``names`` (a
     bacterial group other than E. coli) is backed by a functional claim naming the
-    organism in its label, quote or ``value.host``."""
+    organism in its label, quote or ``value``."""
     hosts = data.get("hosts")
     if hosts is None:
         return []
@@ -199,7 +199,7 @@ def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     if "any" in hosts and len(hosts) > 1:
         out.append(f"{name}: host 'any' (organism-independent) is listed with other hosts")
     texts = [" ".join((c.get("label") or "", (c.get("source") or {}).get("quote") or "",
-                       str((c.get("value") or {}).get("host") or "")))
+                       " ".join(h for k in ("hosts", "host") for h in key_facts.as_list((c.get("value") or {}).get(k)))))
              for c in data.get("functional_claims") or []]
     for h in hosts:
         names = (vocab.get(h) or {}).get("names")
@@ -266,7 +266,6 @@ def problems() -> list[str]:
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
     hosts = host_vocab()
     types = part_types()
-    to_convert = key_facts.waiting()
     out: list[str] = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
@@ -283,7 +282,7 @@ def problems() -> list[str]:
             out.extend(_coordinate_problems(jf.name, data))
             out.extend(_claim_verification_problems(jf.name, data))
             out.extend(_claim_type_problems(jf.name, data))
-            out.extend(key_facts.problems(jf.name, data, to_convert))
+            out.extend(key_facts.problems(jf.name, data))
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
             out.extend(_part_type_problems(jf.name, data, types))

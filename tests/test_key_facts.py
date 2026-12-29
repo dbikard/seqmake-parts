@@ -24,13 +24,11 @@ def test_copy_numbers_are_read_from_the_words_of_the_source(text, numbers):
     assert key_facts.copies(text) == numbers
 
 
-def test_a_wrong_form_is_refused_and_an_old_one_waits():
-    part = {"slug": "x", "functional_claims": [{"id": "a", "type": "copy_number", "value": {"copies": "20"}}]}
-    assert "does not have the form" in key_facts.problems("x.json", part, set())[0]
-    assert key_facts.problems("x.json", part, {"x/a"}) == []
+def test_a_wrong_form_is_refused():
+    part = {"functional_claims": [{"id": "a", "type": "copy_number", "value": {"copies": "20"}}]}
+    assert "does not have the form" in key_facts.problems("x.json", part)[0]
     part["functional_claims"][0]["value"] = {"copies": "20", "unit": "per cell", "plasmid": "p", "host": "E. coli"}
-    assert key_facts.problems("x.json", part, set()) == []
-    assert "take it out" in key_facts.problems("x.json", part, {"x/a"})[0]
+    assert key_facts.problems("x.json", part) == []
 
 
 def test_an_inducer_has_one_name():
@@ -38,11 +36,6 @@ def test_an_inducer_has_one_name():
     assert wrong({"inducer": ["IPTG", "heat"]}) == []
     assert "is called 'cumate' here" in wrong({"inducer": "p-cumate"})[0]
     assert "not in schema/substances.json" in wrong({"inducer": "moonlight"})[0]
-
-
-def test_the_waiting_list_names_real_claims_and_does_not_grow():
-    assert key_facts.waiting() <= set(CLAIMS)
-    assert len(key_facts.waiting()) <= 29
 
 
 def test_each_name_belongs_to_one_substance():
@@ -66,3 +59,10 @@ def test_every_measured_copy_number_reaches_the_queries_or_is_ambiguous():
     unread = {c["value"]["copies"] for c in CLAIMS.values()
               if c["type"] == "copy_number" and c["value"].get("copies") and not key_facts.copies(c["value"]["copies"])}
     assert all(" or " in t or "(" in t for t in unread), unread
+
+
+def test_a_comparison_of_strength_has_a_number_or_a_word():
+    wrong = lambda v: key_facts.misfits({"type": "strength", "value": v})  # noqa: E731
+    assert wrong({"compared_with": [{"name": "proD", "times": "0.03"}, {"name": "J23101", "is": "weaker"}]}) == []
+    assert wrong({"level": "strong", "host": "Arabidopsis"}) == []
+    assert wrong({"level": "strong"}) and wrong({"compared_with": [{"name": "proD"}]})

@@ -318,6 +318,10 @@ def add_numbers(g: Graph, cu: URIRef, kind: str, val: dict) -> None:
         for key, pred in (("with_parts", CAT.withPart), ("without_parts", CAT.withoutPart)):
             for slug in val.get(key) or []:
                 g.add((cu, pred, PART[slug]))
+    if kind == "host_range":
+        for key, pred in (("hosts", CAT.shownIn), ("not_in", CAT.shownNotIn)):
+            for host in val.get(key) or []:
+                g.add((cu, pred, Literal(host)))
     # Peaks only: 'excitation_nm' of another kind of claim is often the light somebody used.
     if kind == "fluorescence":
         for key, pred in (("excitation_nm", CAT.excitationPeak), ("emission_nm", CAT.emissionPeak)):

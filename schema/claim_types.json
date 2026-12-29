@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "$comment": "Controlled vocabulary for functional_claims[].type. Decision-oriented: types are grouped by the datasheet SECTION a designer consults and tagged with the part CLASSES they apply to. 'datasheet_slot' marks a type that fills an operational parameter an engineer selects/operates the part by (a structural prior for usefulness). 'aliases' grandfather every historical type string so existing data validates; new claims must use a canonical type. validate_parts.py enforces canonical-or-alias. Promote to a SKOS scheme at w3id.org/seqmake/claim-types once stable. 'value' fixes the form of a claim's value for the facts people compare between parts (tools/key_facts.py).",
 
   "part_classes": [
@@ -35,7 +35,14 @@
     "induction_kinetics":{"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Speed/shape of the ON or OFF transition."},
     "orthogonality":     {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Cross-talk/insulation versus other regulators or host machinery."},
 
-    "strength":             {"section": "performance", "datasheet_slot": true, "applies_to": ["promoter"],      "description": "Promoter strength (relative/absolute transcription initiation)."},
+    "strength":             {"section": "performance", "datasheet_slot": true, "applies_to": ["promoter"],      "description": "Promoter strength (relative/absolute transcription initiation).",
+      "value": {"type": "object", "anyOf": [{"required": ["compared_with"]}, {"required": ["level", "host"]}], "additionalProperties": false, "properties": {
+        "compared_with": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name"], "oneOf": [{"required": ["times"]}, {"required": ["is"]}], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "times": {"type": "string", "minLength": 1}, "is": {"enum": ["stronger", "equal", "equal or stronger", "weaker"]}}}, "description": "what it was compared with: its name, and how many times as strong this part is ('times': '2.2', '10-15', '0.03'), or, without a number, whether this part 'is' stronger, equal or weaker"},
+        "level": {"enum": ["strong", "intermediate", "weak"], "description": "the source's own word, when it compares with nothing in particular"},
+        "host": {"type": "string", "minLength": 1, "description": "species, cells or tissue it was measured in"},
+        "readout": {"type": "string", "minLength": 1, "description": "what was measured"},
+        "condition": {"type": "string", "minLength": 1, "description": "what else it depends on"}
+      }} },
     "termination_efficiency":{"section": "performance","datasheet_slot": true, "applies_to": ["terminator"],    "description": "Fraction of transcripts terminated; directionality."},
     "expression_yield":     {"section": "performance", "datasheet_slot": true, "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "Accumulation level of product (e.g. % total cellular protein)."},
     "copy_number":          {"section": "performance", "datasheet_slot": true, "applies_to": ["replicon"],      "description": "Plasmid copies per cell and what sets it.",
@@ -75,7 +82,13 @@
     "sequence_variant":  {"section": "composition_structure", "datasheet_slot": true,  "applies_to": ["promoter", "terminator", "operator", "protein_tag", "fusion_domain", "cleavage_site"], "description": "Named variants/mutants and minimal motifs, and how they differ from this part."},
     "sequence_feature":  {"section": "composition_structure", "datasheet_slot": false, "applies_to": ["promoter", "terminator", "operator"], "description": "A mapped sub-feature (TSS, spacer, dyad) not captured as a structured feature."},
 
-    "host_range":        {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["promoter", "terminator", "operator", "replicon", "resistance", "protein_tag", "fusion_domain"], "description": "Organisms/contexts the part is validated or expected to work in."},
+    "host_range":        {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["promoter", "terminator", "operator", "replicon", "resistance", "protein_tag", "fusion_domain"], "description": "Organisms/contexts the part is validated or expected to work in.",
+      "value": {"type": "object", "anyOf": [{"required": ["hosts"]}, {"required": ["not_in"]}], "properties": {
+        "hosts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "where it was shown to work, one by one: 'Pseudomonas putida KT2440', 'human HEK293T cells'"},
+        "not_in": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "where it was shown not to work"},
+        "plasmid": {"type": "string", "minLength": 1, "description": "the plasmid it was tested in"},
+        "requires": {"type": "string", "minLength": 1, "description": "what the host must have or be given"}
+      }} },
     "application":       {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "A concrete use the part enables (e.g. dSTORM imaging, two-step purification)."},
     "placement":         {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "cleavage_site"], "description": "N-/C-terminal or positional constraints on use."},
     "conditions":        {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "Buffer/temperature/redox conditions required or tolerated."},
