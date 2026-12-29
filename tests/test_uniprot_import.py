@@ -237,3 +237,28 @@ def test_cas9_carries_the_domains_of_its_structure_paper():
     from import_uniprot_features import lost_residue
     left = {f["start"] + 1 for f in marks if f["uniprot_type"] == "Active site" and not lost_residue(f, dead)}
     assert left == {762, 839, 863, 983, 986}
+
+
+def test_the_pieces_of_one_domain_say_they_belong_together():
+    """RuvC is three stretches of Cas9: a map draws them in one color, from ``domain_group`` in the .gb."""
+    import json
+    from pathlib import Path
+    from import_uniprot_features import _CURATED, curated
+    from part_json import json_to_record
+    marks = curated("Q99ZW2", [])
+    assert [m["label"] for m in marks if m.get("domain_group") == "RuvC"] == ["RuvC-I", "RuvC-II", "RuvC-III"]
+    assert "domain_group" not in next(m for m in marks if m["label"] == "HNH")
+    seen = set()
+    for path in sorted((Path(__file__).resolve().parents[1] / "parts").glob("*/*.json")):
+        part = json.loads(path.read_text(encoding="utf-8"))
+        accession = ((part.get("uniprot_import") or {}).get("accession") or "").split(":")[-1]
+        groups = _CURATED.get(accession, {}).get("groups", {}) if accession else {}
+        want = {name: g for g, names in groups.items() for name in names}
+        got = {f["label"]: f["domain_group"] for f in part.get("uniprot_features") or [] if f.get("domain_group")}
+        assert got == want, part["slug"]
+        if want:
+            seen.add(accession)
+            written = {f.qualifiers["label"][0]: f.qualifiers["domain_group"][0]
+                       for f in json_to_record(part).features if "domain_group" in f.qualifiers}
+            assert written == want, part["slug"]
+    assert seen == {a for a, c in _CURATED.items() if isinstance(c, dict) and c.get("groups")}

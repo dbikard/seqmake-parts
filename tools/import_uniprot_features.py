@@ -264,13 +264,16 @@ def curated(accession: str | None, feats: list[dict]) -> list[dict]:
     c = _CURATED.get(accession or "")
     if not c:
         return feats
+    group = {name: g for g, names in c.get("groups", {}).items() for name in names}
     if "domains" not in c:
-        return [{**f, "label": c["rename"].get(f["label"], f["label"])} for f in feats]
+        named = [{**f, "label": c.get("rename", {}).get(f["label"], f["label"])} for f in feats]
+        return [{**f, "domain_group": group[f["label"]]} if f["label"] in group else f for f in named]
     replaced = {"Domain", "Region", "Active site", "Binding site", "Motif", "Site"}
     out = [f for f in feats if f["uniprot_type"] not in replaced or f["description"] in c["keep"]]
     for name, first, last in c["domains"]:
         out.append({"type": "protein_domain", "start": first - 1, "end": last, "label": name, "so_term": "SO:0000417",
-                    "description": name, "uniprot_type": "Domain", "source": c["source"]})
+                    "description": name, "uniprot_type": "Domain", "source": c["source"],
+                    **({"domain_group": group[name]} if name in group else {})})
     for name, at in c["sites"]:
         out.append({"type": "misc_feature", "start": at - 1, "end": at, "label": name, "so_term": "SO:0000110",
                     "description": name, "uniprot_type": "Active site", "source": c["source"]})
