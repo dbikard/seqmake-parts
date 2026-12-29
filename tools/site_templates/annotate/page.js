@@ -141,7 +141,7 @@
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
-  let items = [], mol = null, sel = null, kid = null, minor = false, cuts = false, map = null, seq = null, toExact = null;
+  let items = [], mol = null, sel = null, kid = null, minor = false, remarks = false, cuts = false, map = null, seq = null, toExact = null;
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
@@ -357,7 +357,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");
@@ -368,8 +368,8 @@
     const one = (f, i) => `<div class="fbox"><h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (${out(f.url, f.source)})` : ""}</p>`
       + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>`
       + suggest("Not right?", { suggest: "finding", part: f.slug || "annotation page", field: "result on the annotation page", private: `${f.title}. ${f.text}` }) + "</div></div>";
-    const h = all.map((f, i) => minor || !f.minor ? one(f, i) : "").join("");
-    $("findings").innerHTML = h && `<h2>What the sequence shows</h2>${h}`;
+    const h = all.map((f, i) => remarks || !f.minor ? one(f, i) : "").join(""), more = all.filter((f) => f.minor).length;
+    $("findings").innerHTML = (h || more) && `<h2>What the sequence shows</h2>${more ? `<label class="tick"><input type="checkbox" role="switch" id="remarks"${remarks ? " checked" : ""}><span>Show ${plural(more, "minor remark")}</span></label>` : ""}${h}`;
   }
   function fileCheck(c) {
     $("filecheck").hidden = !c;
@@ -432,7 +432,7 @@
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
   function show(r) {
-    shown = r; sel = kid = null; minor = false; cuts = false; orfs.asked = 0;
+    shown = r; sel = kid = null; minor = remarks = false; cuts = false; orfs.asked = 0;
     view(true);
     const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
     document.title = `${name}, annotated`;
@@ -445,9 +445,9 @@
     const theirs = (x.map_check?.only_yours || []).filter((y) => y.drawn).length;
     $("theirs").hidden = !theirs; $("filenames").checked = fromFile;
     $("theirs").lastChild.textContent = `Include ${plural(theirs, "feature")} from your file that ${theirs > 1 ? "match" : "matches"} none of our parts`;
-    const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
-    $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
-    $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
+    const hidden = r.parts.filter((p) => p.minor).length;
+    $("lesser").hidden = !hidden; $("minor").checked = false;
+    $("lesser").lastChild.textContent = `Show ${plural(hidden, "minor feature")}`;
     gaps(r.beside, x.short_gaps || []); fileCheck(x.map_check);
     draw();
     const slug = Site.params().get("part");
@@ -459,7 +459,8 @@
 
   $("cutters").onchange = () => { cuts = $("cutters").checked; views(); if (sel !== null) point(); };
   $("filenames").onchange = () => { fromFile = $("filenames").checked; askFrames(); fileCheck(shown.insights.map_check); };
-  $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
+  $("minor").onchange = () => { minor = $("minor").checked; draw(); };
+  $("findings").addEventListener("change", (e) => { if (e.target.id === "remarks") { remarks = e.target.checked; findings(shown.insights.findings); $("remarks").focus(); } });
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
   // opens the card of the part, or the card it is a sub-feature of
   function goToPart(is) {

@@ -117,3 +117,17 @@ def test_the_lookup_sends_nothing(site):
     secret = pad(120, 9)
     paste(site, secret)
     assert all(m == "GET" and d is None and u.startswith(site.base) and secret[:12] not in u.upper() for m, u, d in asked)
+
+
+def test_a_few_bases_find_the_short_parts_that_hold_them(site):
+    def typed(text):
+        site.goto(site.base)
+        site.fill("#q", text)
+        site.wait_for_load_state("networkidle")
+        site.wait_for_timeout(400)
+        return site.locator("#qlist li").all_inner_texts()
+    assert "contains your sequence" in typed("TAAGGAGG")[0] and typed("aggagg")[0].startswith("Shine-Dalgarno")
+    assert "same sequence" in typed("taaggaggt")[0]
+    none = typed("gattaca")                        # inside many longer parts by chance: that is not an answer
+    assert len(none) == 1 and "at least 12 bases" in none[0]
+    assert typed("gfp")[0].startswith(("GFP", "EGFP"))
