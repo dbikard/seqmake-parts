@@ -152,6 +152,8 @@ def json_to_record(data: dict) -> SeqRecord:
         src = f"source: {acc}" if acc else "source: UniProt"
         for f in uf:
             q = {"label": [f["label"]], "parent": [main_label], "note": [f"source: {f['source']}" if f.get("source") else src]}
+            if f.get("domain_group"):   # pieces of one domain, which a map draws in one color
+                q["domain_group"] = [f["domain_group"]]
             so_acc = f.get("so_term")
             if not so_acc:
                 m = so_for(f["type"])
