@@ -166,7 +166,7 @@ def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer
     page.wait_for_function("n => [...document.querySelectorAll('#feats b')].filter(b => /^ORF [(]/.test(b.textContent)).length > n", arg=before, timeout=10000)
     page.wait_for_timeout(300)
     n = listed()
-    assert drawn() == n and f"ORFs {n}" in frame.evaluate("() => document.body.innerText")
+    assert drawn() == n and (f"ORFs ({n} unnamed)" if n else "ORFs") in frame.evaluate("() => document.body.innerText")
     assert frame.get_by_role("dialog").count() == 1                              # still open for the next choice
     assert "Pbla" in page.locator("#feats > li.open").inner_text()
     ready = lambda: page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=10000)   # the file comes a moment after the map

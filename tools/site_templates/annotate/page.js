@@ -163,8 +163,8 @@
   }
   const orfControl = () => ({
     enabled: orfs.set.shown, setEnabled: (shown) => setOrfs({ shown }), minLengthAa: orfs.set.least, setMinLengthAa: (least) => setOrfs({ least }),
-    altStarts: orfs.set.alt, setAltStarts: (alt) => setOrfs({ alt }), count: shown.orfs.length, loading: !!orfs.asked,
-    note: (orfs.set.least <= 75 ? "At this length, most are there by chance. " : "") + "Those inside known parts are not shown.",
+    altStarts: orfs.set.alt, setAltStarts: (alt) => setOrfs({ alt }), count: shown.orfs.length ? `(${shown.orfs.length} unnamed)` : "", loading: !!orfs.asked,
+    note: (orfs.set.least <= 75 ? "At this length, most are there by chance. " : "") + "Genes and proteins that match a part have its name instead.",
   });
   const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
   const bare = (label) => label.replace(/_\d+$/, "");
