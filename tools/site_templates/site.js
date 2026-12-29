@@ -115,12 +115,13 @@ const Site = (() => {
   });
   const taken = () => shelf("readwrite", (s) => { const r = s.get("one"); s.delete("one"); return r; }).catch(() => null);
   let onPlasmid = null;             // the annotation page takes plasmids itself
-  async function give(name, bytes) {
+  const FRAGMENT = 1500;            // pasted DNA shorter than this is taken for a linear piece, not for a plasmid
+  async function give(name, bytes, circular = true) {
     if (bytes.byteLength > MAX_FILE) return toast(`${name || "This"} is ${(bytes.byteLength / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`);
     if (!bytes.byteLength) return toast(`${name || "This"} is empty.`);
-    if (onPlasmid) return onPlasmid(name, bytes);
-    if (engine) return engine.annotate(name, bytes);
-    hand({ name, bytes });
+    if (onPlasmid) return onPlasmid(name, bytes, circular);
+    if (engine) return engine.annotate(name, bytes, circular);
+    hand({ name, bytes, circular });
   }
   // to the annotation page, with the result when this page has it already
   async function hand(plasmid) {
@@ -150,12 +151,12 @@ const Site = (() => {
       }
     };
     worker.postMessage({ type: "boot" });
-    engine = { annotate(name, bytes) {
-      asked = { name, bytes };
+    engine = { annotate(name, bytes, circular) {
+      asked = { name, bytes, circular };
       toast(cards ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…", true);
       clearTimeout(slow); slow = setTimeout(stop, 60000);
       let orfs = ""; try { orfs = localStorage.getItem("orfs") || ""; } catch (e) { /* the usual settings */ }
-      worker.postMessage({ type: "annotate", id: ++last, name, bytes: bytes.slice(0), circular: true, orfs });
+      worker.postMessage({ type: "annotate", id: ++last, name, bytes: bytes.slice(0), circular, orfs });
     } };
   }
   function start() { if (!start.done && document.body.hasAttribute("data-home")) { start.done = true; warm(); } }
@@ -165,12 +166,27 @@ const Site = (() => {
     e.preventDefault();
     try { give("", await (await fetch(ROOT + "annotate/example-pUC19.fasta")).arrayBuffer()); } catch (err) { location.href = a.href; }
   });
-  const giveText = (text) => give("", new TextEncoder().encode(text).buffer);
+  const giveText = (text) => give("", new TextEncoder().encode(text).buffer, bases(text) >= FRAGMENT);
   const giveFile = async (f) => { if (f.size > MAX_FILE) toast(`${f.name} is ${(f.size / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`); else give(f.name, await f.arrayBuffer()); };
+
+  // ---------------------------------------------------------------- finding a part by its sequence
+  let looking = null;
+  const lookup = () => looking ||= Promise.all([
+    new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT + "assets/lookup.js"; s.onload = ok; s.onerror = no; document.head.append(s); }),
+    fetch(ROOT + "assets/sequences.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  ]).then(([, d]) => (text) => Lookup.find(text, d)).catch((e) => { looking = null; throw e; });
+  const LONGEST = 8000;             // longer than every part: nothing to look up, it can only be annotated
+  const letters = (text) => text.replace(/^>.*$/gm, "").replace(/[\s\d*]/g, "");
+  // a protein, or DNA too short to look for inside parts, is also a word: "GAATTC", "DYKDDDDK"
+  const maybe = (q) => /^[ACDEFGHIKLMNPQRSTVWY]{5,}$/.test(letters(q));
+  function told(h) {
+    const what = h.n ? `, ${plural(h.n, h.unit)} ${h.n === 1 ? "differs" : "differ"}` : "";
+    return (h.how === "same" ? (h.unit === "residue" ? "same protein" : "same sequence") : h.how === "inside" ? "contains your sequence" : "inside your sequence").replace(/^same (.*)/, h.n ? "nearly the same $1" : "$&") + what;
+  }
 
   function box() {
     const inp = $("#q"), ul = $("#qlist"); if (!inp) return;
-    let rows = [], at = 0, asked = 0;
+    let rows = [], at = 0, asked = 0, pasted = "";
     const close = () => { rows = []; draw(); };
     function draw() {
       ul.innerHTML = rows.map((r, i) => `<li role="option" id="q${i}" data-i="${i}" aria-selected="${i === at}">${r.html}</li>`).join("");
@@ -181,26 +197,50 @@ const Site = (() => {
     const go = (i) => { const r = rows[i]; if (!r) return; close(); r.go(); };
     const open = (p) => () => { location.href = `${ROOT}parts/${encodeURIComponent(p.s)}/`; };
     const row = (p) => ({ html: `<b>${esc(p.c || p.n)}</b>${p.c ? ` <span>${esc(p.n)}</span>` : ""} <small>${num(p.l)} ${p.u}</small>`, go: open(p) });
-    async function look() {
+    async function look(fresh = false) {
       const q = inp.value.trim(), n = bases(q), me = ++asked; at = 0;
       if (!q) return close();
-      if (n) { rows = [{ html: `<b>Annotate this sequence</b> <small>${num(n)} letters</small>`, go: () => giveText(q) }]; return draw(); }
+      const all_of_it = pasted && letters(pasted) === letters(q) ? pasted : q;
+      const annotate = { html: `<b>Annotate this sequence</b> <small>${num(n)} letters</small>`, go: () => giveText(all_of_it) };
+      let hits = [];
+      if (n ? n <= LONGEST && !/^LOCUS\s/.test(q) : maybe(q)) {
+        if (n) { rows = [annotate]; draw(); }
+        try { const [find, known] = await Promise.all([lookup(), index()]); const by = new Map(known.parts.map((p) => [p.s, p]));
+          if (me !== asked) return;
+          hits = find(letters(q)).filter((h) => by.has(h.slug)).map((h) => ({ ...h, p: by.get(h.slug) })); } catch (e) { /* it can still be annotated */ }
+        if (me !== asked) return;
+      }
+      const found = hits.map((h) => ({ html: `<b>${esc(h.p.c || h.p.n)}</b>${h.p.c ? ` <span>${esc(h.p.n)}</span>` : ""} <small>${told(h)}</small>`, go: open(h.p) }));
+      if (n) {
+        // a part, or a piece of one: show it first. Anything that holds more than a part is for the annotation.
+        const is = hits.length && hits[0].how !== "holds";
+        if (fresh && !is && n >= FRAGMENT) return annotate.go();
+        rows = is ? [...found.slice(0, 7), annotate] : [annotate, ...found.slice(0, 7)];
+        return draw();
+      }
       let d; try { d = await index(); } catch (e) { return toast("The list of parts could not be loaded. Check your connection."); }
       if (me !== asked) return;
       const all = search(d, q), some = all.length ? all.slice(0, 8) : near(d, q);
-      rows = some.map(row);
+      const exact = hits.filter((h) => h.how === "same"), own = new Set(exact.map((h) => h.slug));
+      rows = [...found.slice(0, Math.min(exact.length, 4)), ...some.filter((p) => !own.has(p.s)).map(row)].slice(0, 8);
       if (all.length > 8) rows.push({ html: `All ${num(all.length)} parts for “${esc(q)}”`, go: () => { location.href = `${ROOT}parts/?q=${encodeURIComponent(q)}`; } });
       if (!all.length) rows.push({ html: `<b>${some.length ? "None of these?" : `No part called “${esc(q)}”.`}</b> Add a missing part`, go: () => $("[data-suggest=missing]")?.click() });
       draw();
     }
     inp.addEventListener("focus", () => index().catch(() => {}), { once: true });
-    inp.addEventListener("input", look);
+    let busy = null; const see = (fresh) => { const b = busy = look(fresh).finally(() => { if (busy === b) busy = null; }); };
+    inp.addEventListener("input", () => see());
     inp.addEventListener("focus", () => { if (inp.value.trim() && !rows.length) look(); });
     inp.addEventListener("blur", () => setTimeout(close, 150));
-    inp.addEventListener("paste", (e) => { const t = e.clipboardData.getData("text"); if (bases(t)) { e.preventDefault(); giveText(t); } });
+    inp.addEventListener("paste", (e) => { 
+      const t = e.clipboardData.getData("text"); if (!bases(t)) return;
+      e.preventDefault();
+      if (/^LOCUS\s/.test(t.trim()) || bases(t) > LONGEST || (t.match(/^>/gm) || []).length > 1) return giveText(t);
+      pasted = t; inp.value = letters(t); see(true);
+    });
     inp.addEventListener("keydown", async (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (rows.length) { at = (at + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length; draw(); } }
-      else if (e.key === "Enter") { e.preventDefault(); if (!rows.length) await look(); go(at); }
+      else if (e.key === "Enter") { e.preventDefault(); if (busy) await busy; else if (!rows.length) await look(); go(at); }
       else if (e.key === "Escape") { e.stopPropagation(); close(); }
     });
     ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); go(+li.dataset.i); } });
