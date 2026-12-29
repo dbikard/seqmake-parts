@@ -287052,6 +287052,9 @@
       },
       "cat:slug": "pUB110_RepU",
       "cat:sourceAccession": "UniProt:Q7DJ51",
+      "cat:worksWith": {
+        "@id": "part:pUB110_dso"
+      },
       "dcterms:description": "Protein that starts replication of pUB110, a Staphylococcus aureus plasmid. Shuttle vectors carry it to replicate in Bacillus subtilis, staphylococci and other Gram-positive hosts. In B. subtilis, pUB110 is kept at about 50 copies per chromosome.",
       "dcterms:references": [
         {
@@ -287202,6 +287205,359 @@
       "sbol:elements": "MGVSFNIMCPNSSIYSDEKSRVLVDKTKSGKVRPWREKKIANVDYFELLHILEFKKAERVKDCAEILEYKQNRETGERKLYRVWFCKSRLCPMCNWRRAMKHGIQSQKVVAEVIKQKPTVRWLFLTLTVKNVYDGEELNKSLSDMAQGFRRMMQYKKINKNLVGFMRATEVTINNKDNSYNQHMHVLVCVEPTYFKNTENYVNQKQWIQFWKKAMKLDYDPNVKVQMIRPKNKYKSDIQSAIDETAKYPVKDTDFMTDDEEKNLKRLSDLEEGLHRKRLISYGGLLKEIHKKLNLDDTEEGDLIHTDDDEKADEDGFSIIAMWNWERKNYFIKE",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pUB110_dso",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pUB110_dso_claim_nick_site"
+        },
+        {
+          "@id": "part:pUB110_dso_claim_termination"
+        },
+        {
+          "@id": "part:pUB110_dso_claim_needs_RepU"
+        },
+        {
+          "@id": "part:pUB110_dso_claim_works_in_bacillus"
+        },
+        {
+          "@id": "part:pUB110_dso_claim_copy_number_measured"
+        }
+      ],
+      "cat:host": [
+        "bacillus",
+        "staphylococcus"
+      ],
+      "cat:partType": "origin",
+      "cat:replicon": {
+        "@id": "https://w3id.org/seqmake/parts/replicon/pUB110"
+      },
+      "cat:slug": "pUB110_dso",
+      "cat:sourceAccession": "GenBank:M19465",
+      "cat:worksWith": {
+        "@id": "part:pUB110_RepU"
+      },
+      "dcterms:description": "Site where the Staphylococcus aureus plasmid pUB110 starts and ends its replication, used in shuttle vectors for Gram-positive bacteria. It needs the initiator protein RepU; vectors with this origin carry the gene for it close by.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7596815"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2722752"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2845367"
+        }
+      ],
+      "dcterms:title": "pUB110 dso",
+      "rdfs:label": "pUB110 dso",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M19465"
+      },
+      "sbol:displayId": "pUB110_dso",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:pUB110_dso_feature_0"
+        },
+        {
+          "@id": "part:pUB110_dso_feature_1"
+        },
+        {
+          "@id": "part:pUB110_dso_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pUB110_dso_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pUB110 double-strand origin",
+        "pUB110 plus origin",
+        "pUB110 ori",
+        "pUB110 origin of replication",
+        "oriU"
+      ]
+    },
+    {
+      "@id": "part:pUB110_dso_claim_copy_number_measured",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"condition\": \"\", \"copies\": \"about 50\", \"host\": \"Bacillus subtilis\", \"plasmid\": \"pUB110\", \"unit\": \"per chromosome\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "In B. subtilis, pUB110 is stably maintained at about 50 copies per chromosome",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "copy number is what an origin is chosen by",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:418411"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:418411"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pUB110_dso_claim_copy_number_measured_provenance"
+      },
+      "rdfs:label": "pUB110 was stably maintained at about 50 copies per chromosome in Bacillus subtilis."
+    },
+    {
+      "@id": "part:pUB110_dso_claim_copy_number_measured_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pUB110_dso_claim_needs_RepU",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"does_not_work_with\": \"RepH of pC194\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-29"
+      },
+      "cat:sourceQuote": "RepH (the pC194 replication initiation protein) failed to initiate replication in trans at oriU.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2845367"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2845367"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pUB110_dso_claim_needs_RepU_provenance"
+      },
+      "rdfs:label": "The replication protein of pC194, RepH, cannot start replication at the pUB110 origin."
+    },
+    {
+      "@id": "part:pUB110_dso_claim_needs_RepU_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pUB110_dso_claim_nick_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"positions\": \"4299-4292 (M19465)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-29"
+      },
+      "cat:sourceQuote": "These results localize the nick generated by the pUB110 Rep protein to 8 bp, between bp 11 and 18, of the 18-bp sequence",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pUB110_dso_claim_nick_site_provenance"
+      },
+      "rdfs:label": "The replication protein cuts the plus origin of pUB110 within 8 bp, at bp 4299 to 4292 of the plasmid."
+    },
+    {
+      "@id": "part:pUB110_dso_claim_nick_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pUB110_dso_claim_termination",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"length_bp\": 18}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-29"
+      },
+      "cat:sourceQuote": "While the 18 bp are necessary and sufficient for accurate termination, a larger sequence including the 18 bp may be required for initiation.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pUB110_dso_claim_termination_provenance"
+      },
+      "rdfs:label": "18 bp of the pUB110 origin are necessary and sufficient to end replication correctly; starting it may need more."
+    },
+    {
+      "@id": "part:pUB110_dso_claim_termination_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pUB110_dso_claim_works_in_bacillus",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"host\": \"Staphylococcus aureus, Bacillus subtilis\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-29"
+      },
+      "cat:sourceQuote": "This plasmid was originally isolated from S. aureus (22) and was found to be replicative in B. subtilis (17).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pUB110_dso_claim_works_in_bacillus_provenance"
+      },
+      "rdfs:label": "pUB110 comes from Staphylococcus aureus and also replicates in Bacillus subtilis."
+    },
+    {
+      "@id": "part:pUB110_dso_claim_works_in_bacillus_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pUB110_dso_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2845367"
+      },
+      "dcterms:title": "initiation region",
+      "sbol:displayId": "pUB110_dso_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pUB110_dso_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000001"
+      }
+    },
+    {
+      "@id": "part:pUB110_dso_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pUB110_dso_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:pUB110_dso_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2722752"
+      },
+      "dcterms:title": "termination signal",
+      "sbol:displayId": "pUB110_dso_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:pUB110_dso_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000001"
+      }
+    },
+    {
+      "@id": "part:pUB110_dso_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 26,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pUB110_dso_sequence"
+      },
+      "sbol:start": 9
+    },
+    {
+      "@id": "part:pUB110_dso_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7596815"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2722752"
+        }
+      ],
+      "dcterms:title": "RepU nick site",
+      "sbol:displayId": "pUB110_dso_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:pUB110_dso_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:pUB110_dso_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pUB110_dso_sequence"
+      },
+      "sbol:start": 23
+    },
+    {
+      "@id": "part:pUB110_dso_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pUB110_dso_sequence",
+      "sbol:elements": "TGAACTTGTTCTTTCTTATCTTGATACATATAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -298714,9 +299070,14 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/EU547236"
       },
       "sbol:displayId": "repBST1_replicon",
-      "sbol:hasFeature": {
-        "@id": "part:repBST1_replicon_feature_0"
-      },
+      "sbol:hasFeature": [
+        {
+          "@id": "part:repBST1_replicon_feature_0"
+        },
+        {
+          "@id": "part:repBST1_replicon_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -298864,6 +299225,30 @@
         "@id": "part:repBST1_replicon_sequence"
       },
       "sbol:start": 657
+    },
+    {
+      "@id": "part:repBST1_replicon_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pUB110 dso",
+      "sbol:displayId": "repBST1_replicon_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:repBST1_replicon_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      }
+    },
+    {
+      "@id": "part:repBST1_replicon_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 1974,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:repBST1_replicon_sequence"
+      },
+      "sbol:start": 1941
     },
     {
       "@id": "part:repBST1_replicon_sequence",
