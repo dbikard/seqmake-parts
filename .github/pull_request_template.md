@@ -10,7 +10,7 @@ with the words that support it. -->
 - [ ] `python tools/check_all.py` passes, and the regenerated files are committed.
 - [ ] Nothing here is confidential, and I may release it under **CC BY 4.0**.
 
-[FIXING.md](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/FIXING.md) has the steps for one correction or one part.
+[CONTRIBUTING.md](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/CONTRIBUTING.md) has the steps for one correction or one part.
 
 ## Credit (optional)
 

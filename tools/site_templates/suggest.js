@@ -109,11 +109,11 @@
       : "Help me propose a correction to an open catalog of DNA parts.\n\n" + row("Repository", REPO)
         + row("Part", f.part) + row("File", about.file) + row("Where in it", f.where) + row("It says now", f.now)
         + row("What I think it should say", f.proposed) + row("My evidence", f.evidence) + row("Credit me as", f.who);
-    return `${head}\nFollow ${RAW}FIXING.md${missing() ? ' (section "Add a missing part")' : ""}. In short: check it against a source `
+    return `${head}\nFollow ${RAW}CONTRIBUTING.md${missing() ? ' (section "Add a missing part")' : ""}. In short: check it against a source `
       + "you open yourself, never from memory; I may be wrong, so tell me if the source says otherwise. "
       + "Change as little as possible, run the checks, and show me the change and the source's own words "
       + "before you open a pull request or an issue in my name."
-      + (f.who ? " Draft the sentence that credits me, name yourself in it as FIXING.md says, and show it to me too."
+      + (f.who ? " Draft the sentence that credits me, name yourself in it as CONTRIBUTING.md says, and show it to me too."
         : " I have not asked for credit: do not put my name in the text, and tell me that GitHub will still show my account name.") + "\n";
   }
 

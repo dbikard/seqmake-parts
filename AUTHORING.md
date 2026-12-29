@@ -2,7 +2,7 @@
 
 **This is the single source of truth for what a part is and how it is defined,
 added, and validated** — the standard operating procedure for the `/add-part`
-agent and for human contributors alike. [`CONTRIBUTING.md`](CONTRIBUTING.md) is
+agent and for human contributors alike. [`MAINTAINING.md`](MAINTAINING.md) is
 the practical on-ramp (how to submit a contribution) and
 [`schema/part.schema.json`](schema/part.schema.json) is the machine contract for a
 record; both defer to this document for the rules. When they disagree, this wins.

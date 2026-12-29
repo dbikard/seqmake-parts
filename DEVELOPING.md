@@ -1,7 +1,8 @@
 # Working on Plasmidpedia itself
 
 For people who want to improve the website, the annotation page, the data format or the checks.
-To correct or add a part, [`FIXING.md`](FIXING.md) is enough.
+To correct or add a part, [`CONTRIBUTING.md`](CONTRIBUTING.md) is enough. Looking for something to do? The
+[open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labels/help%20wanted) say what is needed and where to start.
 
 ## How it fits together
 

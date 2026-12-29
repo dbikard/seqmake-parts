@@ -4,7 +4,7 @@ A *validated* part must be a curated record — sourced provenance, >=1 referenc
 >=1 functional_claim — not just a sequence. Legacy GenBank-migrated parts are
 grandfathered on the sourcing criterion only. Candidates (bare parts) are exempt.
 SO typing of every feature is a separate, all-parts gate (_so_coverage_problems),
-also exercised here. See CONTRIBUTING.md (curation tiers) + AUTHORING.md."""
+also exercised here. See MAINTAINING.md (curation tiers) + AUTHORING.md."""
 import sys
 from pathlib import Path
 

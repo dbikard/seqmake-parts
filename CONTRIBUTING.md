@@ -1,134 +1,84 @@
-# Contributing
+# Contributing: correct a statement, or add a part
 
-**One correction, or one missing part?** Start with [`FIXING.md`](FIXING.md): one page, by hand or
-with your AI agent. This page is for people who add or maintain many parts.
+For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an improvement"
+button on the site, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose):
+one sentence and a PMID is a complete contribution, and someone else makes the change.
+**A programmer?** To work on the site, the annotation page or the data format, see [`DEVELOPING.md`](DEVELOPING.md)
+and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labels/help%20wanted).
 
-Thank you for helping grow the catalog! The canonical record of each part is a
-schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
-(`tools/build_gb.py`) and prose lives in a sibling `<slug>.md`.
+## Fix a statement
 
-> **The rules for what a part is — how it is sourced, typed, annotated, validated,
-> and promoted — live in one place: [`AUTHORING.md`](AUTHORING.md)**, the single
-> source of truth, written for the `/add-part` agent and human authors alike. This
-> page covers only the *mechanics* of contributing; when in doubt, AUTHORING.md
-> wins.
+1. **Get your own copy.** `gh repo fork plasmidpedia/plasmidpedia.github.io --clone && cd plasmidpedia.github.io`, then
+   `git switch -c fix-<part>`. In a Python 3.12 environment (the version the checks use):
+   `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
+2. **Find the text.** `grep -rl "<some words of it>" parts stories`
 
-## Two ways to add a part
+   | What you read | Where it lives |
+   |---|---|
+   | description, feature note, claim, reference, names | `parts/<status>/<slug>.json` |
+   | the story ("Where it came from") | `stories/<key>.json` |
+   | the longer page ("In detail") | `parts/validated/<slug>.md` |
 
-- **With an agent** — run the **`/add-part`** command (Claude Code). It executes
-  the [`AUTHORING.md`](AUTHORING.md) procedure end to end: source a cited sequence,
-  annotate sub-features, write functional claims with provenance, then validate and
-  build.
-- **By hand** — follow that same procedure. `tools/new_part.py` scaffolds a
-  schema-valid `<slug>.json` skeleton (main feature + SO `db_xref`) to start from;
-  edit the JSON, never the generated `.gb`.
+   One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
+   search for the number or the PMID too, and correct every copy, related parts included.
 
-Parts are split by **curation tier**: a **candidate** (`parts/candidate/`) is a
-bare sourced sequence; a **validated** part (`parts/validated/`) clears the
-completeness bar *and* carries a curated `<slug>.md`. The exact bar, the tiers, and
-the separate per-claim **verification lifecycle** (`analysis_status`:
-`pending → verified`, or `sources-pending` / `flagged`; plus `cross_checked`,
-`confidence`, `usefulness`) are defined in [`AUTHORING.md`](AUTHORING.md) and
-[`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md);
-`tools/validate_parts.py` enforces the machine-checkable part of it. A `.gb` in
-`parts/validated/` **must** have a `.md`; one in `parts/candidate/` **must not** —
-the build flags misplaced files.
+   [`FORMAT.md`](FORMAT.md) says what each field of the JSON means and which values it takes
+   ([the same as a web page](https://plasmidpedia.github.io/format/)).
 
-## Open a pull request
+   In the JSON, a feature's `start` counts from 0 and its `end` is not included: bases 10 to 41 are
+   `"start": 9, "end": 41`. Text counts bases from 1. Move an end only when a source, text or figure, puts
+   it there; if sources differ, say in the note which one the feature follows.
 
-Commit the `<slug>.json`, its generated `.gb`, the curated `<slug>.md` (for a
-validated part), and the regenerated `catalog.json` + `catalog.ttl` / `.jsonld`
-together. CI validates the JSON against the schema, regenerates the `.gb` / catalog
-/ RDF and fails if any committed artifact is stale, checks the SHACL shapes, and
-runs the content + requests guards. The independent `cross-check` pass later
-promotes claims to `analysis_status: verified` once their primary source is read.
+   Everything else (`.gb`, `catalog.json`, `index.json`, `llms.txt`, RDF) is generated: do not edit it.
+3. **Open the source** and read the passage. An abstract is enough when it states the fact itself, not when
+   the sentence goes further than it.
+   Never write from memory. Compare word by word: no dropped qualifier, no cause the authors do not
+   give, no number without its condition, nothing about a relative credited to this part.
+   **In doubt, delete the statement**; that is a good contribution too.
+4. **Change as little as possible.** In a story, each sentence keeps a quote in `facts` that supports
+   all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
+   Text says what the part is, never how the text changed.
+5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything
+   (about a minute). If you changed a name or a sequence, run `python tools/changes.py record` first.
+   Commit your change with the rebuilt files, then run it once more: "generated artifacts up to date"
+   passes only after the commit.
+6. **Propose it.** `git push`, `gh pr create`. In the
+   pull request give the source and its own words. Someone checks them before merging.
+7. **Credit, only if you want it.** With the address of the pull request, run
+   `python tools/contributors.py add --id <a short name for you> --name "<your name>" --part <slug>
+   --said "<one sentence on what you did>" --role did --link <the pull request>`, then commit and push again.
+   It writes `contributors/<id>.json`, a file of your own. If an agent worked with you, see `--help` for `--role`
+   and `--agent`. If you skip this step, Plasmidpedia names nobody.
 
-## Regenerate locally
+## Add a missing part
 
-```bash
-pip install -r requirements.txt
-python tools/build_gb.py          # regenerate every .gb from its canonical JSON
-python tools/build_catalog.py     # rebuild catalog.json, index.json, llms.txt + the downloads
-python tools/build_rdf.py         # rebuild catalog.ttl + catalog.jsonld
-python tools/build_site.py        # build the website into site/
-python tools/fetch_pyodide.py     # only to try the annotate page: Pyodide into site/pyodide/
-python -m http.server -d site     # preview the site at http://127.0.0.1:8000
-```
+1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
+   parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
+2. Find the deposit its bases come from (GenBank, UniProt), then
+   `python tools/new_part.py --help`; `--from` takes the bases from the deposit and records the source:
+   `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
+   is stored as its protein). If it is nearly identical to a part we have, add `--variant-of <that part>`.
+3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
+   for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
+   they show where the part begins and ends and which form is common. Neither is required. If several forms
+   circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
+   rules on names, variants and overlaps; read "The model" before you choose the ends.
+4. Then steps 5 to 7 above.
 
-Before committing, run the full gate suite in one command — it mirrors CI, so
-"passes here" means "passes CI":
+## For AI agents
 
-```bash
-python tools/check_all.py
-```
+Do the above on the person's behalf, and:
 
-**The canonical record of each part is `parts/<status>/<slug>.json`** (validated
-against [`schema/part.schema.json`](schema/part.schema.json)); the `.gb`,
-`catalog.json`, `catalog.ttl`, and `catalog.jsonld` are *generated* projections of
-it. Never hand-edit a generated file — edit the JSON and regenerate. Prose stays in
-the sibling `<slug>.md`. Commit the JSON and the regenerated artifacts together —
-CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The
-website (`site/`) and the per-part downloads it serves (`docs/parts/files/`) are
-generated too, but git-ignored: CI rebuilds them on deploy.
-
-## Content guard
-
-Part content is **lab-agnostic and tool-agnostic** — it describes what a part
-*is*. `tools/check_content.py` enforces this over the canonical `parts/**/*.json`
-(including the `functional_claims` prose that lives only there), the generated
-`*.gb`, and the curated `*.md`, and it must pass before a push (it runs in CI and
-as a `pre-push` hook). A part record must not:
-
-- name a consuming tool;
-- reference a specific *using* lab, person, or internal/unpublished plasmid
-  lineage (naming the *originating* lab of a part — e.g. "the Bujard-lab pZ
-  system" — is fine, like citing an author);
-- define the part by negation/comparison ("this is not the …"). State what it
-  *is*. (Legitimate scientific negation — "RNA-based control, no protein
-  operator" — is fine.)
-
-A second guard, `tools/check_requests.py`, keeps `sourcing/REQUESTS.md` to active
-requests only (see [`sourcing/README.md`](sourcing/README.md)). Enable both as a
-local push guard once per clone:
-
-```bash
-git config core.hooksPath scripts/hooks   # runs the content + requests guards on push
-```
-
-## The website, the format and the code
-
-[`DEVELOPING.md`](DEVELOPING.md) says how the pieces fit together, how to run the site and how to test it.
-[`FORMAT.md`](FORMAT.md) says what every field of the files means.
-
-## Scope & licensing
-
-Keep parts **lab-agnostic** and generally useful. By contributing you agree to
-release your contribution under **CC BY 4.0** (the catalog's license). Only
-contribute sequences/annotations you have the right to share.
-
-## Crediting a contributor
-
-When a suggestion or pull request is merged and its author left a name, record it in the same change:
-
-```bash
-python tools/contributors.py add --id jdoe --name "Jane Doe" --orcid 0000-0002-1825-0097 \
-  --part ColE1 --said "Corrected the copy number, from the 1988 paper." --role did --link <the issue or pull request>
-```
-
-`--said` is one plain sentence on what the person did. It is written with the change, not worked out from the
-files afterwards, because the files do not show whose idea it was. The contributor sees it and agrees to it;
-whoever merges checks that it fits the change and holds no praise. Whose idea it was, and how much an agent did,
-is the contributor's word: nobody can verify it, the site says so, and both kinds of credit count the same. "Checked" is
-the one word to be strict about: use it only when the contributor names the source and quotes the passage they read. One piece of work on many parts gets one sentence
-(repeat `--part`).
-
-`--role` is the person's part in it. An agent is always named beside the person who answers for its work, never alone:
-
-| `--role` | The person | The page adds |
-|---|---|---|
-| `did` | did it themselves | nothing |
-| `idea` | had the idea or spotted the mistake, and an agent made the change | "Change made by Claude." (`--agent Claude`) |
-| `responsible` | let an agent work on its own | "Work done by Claude, under Jane Doe's responsibility." |
-
-The name then shows on the part's page and on a page of its own, and the next release
-(`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it. If somebody left no name, do not ask for one: merge the change, thank them, and leave it there.
+- Check their suggestion against a source you open. If the sources disagree with them, or none settles it,
+  change nothing: say what the sources say, in their words, and stop there.
+- Show them the change and the source's words, and get their yes, before you push, open a pull
+  request or post an issue: these are public and in their name.
+- If you cannot open the source or run the checks, say which, and offer the text of an issue instead.
+- Do not include their own plasmid's sequence or name unless they ask you to.
+- Credit is their choice. If they did not ask for it, do not add their name anywhere, and do not press them.
+  Tell them that GitHub still shows the account the suggestion is sent from.
+- If they want credit, draft one sentence on what they did ("Pointed out that the copy number was measured
+  at 42 °C.") and show it to them with the change. In a pull request, add it as in step 7, with `--role idea`
+  (they had the idea, you made the change) or `--role responsible` (you worked on your own), and `--agent`
+  with your own name. In an issue, write the same things as text; it is added when the change is made.
+  Do not say they checked a source that only you opened. They answer for what you do in their name.
