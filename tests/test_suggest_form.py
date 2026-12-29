@@ -14,8 +14,8 @@ SITE = ROOT / "site"
 
 def test_the_guide_the_agents_are_sent_to_exists():
     js = (ROOT / "tools" / "site_templates" / "suggest.js").read_text(encoding="utf-8")
-    guide = (ROOT / "FIXING.md").read_text(encoding="utf-8")
-    assert "FIXING.md" in js and "## Add a missing part" in guide
+    guide = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "CONTRIBUTING.md" in js and "## Add a missing part" in guide
     for tool in re.findall(r"tools/\w+\.py", guide):
         assert (ROOT / tool).exists(), tool
 
@@ -68,7 +68,7 @@ def test_a_story_suggestion_names_the_part_the_text_and_the_file(page):
     page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
     text = page.evaluate("navigator.clipboard.readText()")
     file = re.search(r"File: (\S+)", text)[1]
-    assert (ROOT / file).exists() and "FIXING.md" in text and "Say which strain." in text
+    assert (ROOT / file).exists() and "CONTRIBUTING.md" in text and "Say which strain." in text
     page.keyboard.press("Escape")
     assert not page.locator("dialog[open]").count()
 
@@ -154,4 +154,4 @@ def test_the_copied_prompt_is_the_one_shown(page):
     copied = page.evaluate("navigator.clipboard.readText()")
     page.click(".prompt summary")
     assert page.locator("#agent-prompt").is_visible() and copied.split() == page.inner_text("#agent-prompt").split()
-    assert "main/FIXING.md" in copied and "GitHub issue" in copied
+    assert "main/CONTRIBUTING.md" in copied and "GitHub issue" in copied

@@ -37,7 +37,7 @@ annotated record with Sequence Ontology typing and located sub-features.
 
 **Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
 any part page, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose).
-To make the change yourself, or have your AI agent make it: [`FIXING.md`](FIXING.md), one page.
+To make the change yourself, or have your AI agent make it: [`CONTRIBUTING.md`](CONTRIBUTING.md), one page.
 
 > [!WARNING]
 > **AI-generated, under active development.** The records were written by AI
@@ -136,7 +136,7 @@ the strategic review in [`LANDSCAPE.md`](LANDSCAPE.md).
 ## Contributing
 
 New parts and documentation pages are welcome — see
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for the mechanics. The **single source of
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for one part, [`MAINTAINING.md`](MAINTAINING.md) for many. The **single source of
 truth for what a part is and how it is defined, added, and validated** (for both
 the `/add-part` agent and human authors) is [`AUTHORING.md`](AUTHORING.md). Each
 part's canonical record is a `<slug>.json` (validated against

@@ -488,7 +488,7 @@ A pair that is missing is unknown: do not read it as compatible. In the index, a
 
 - Permanent identifier of a part, for citing: {BASE_IRI}/part/{{slug}}
 - Licence: CC BY 4.0
-- Correct a statement or add a part: {REPO_URL}/blob/main/FIXING.md
+- Correct a statement or add a part: {REPO_URL}/blob/main/CONTRIBUTING.md
 - Repository: {REPO_URL}
 """
 

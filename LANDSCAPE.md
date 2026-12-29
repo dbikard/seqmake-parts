@@ -248,7 +248,7 @@ taken while it was still open.
 - iGEM Registry of Standard Biological Parts (parts.igem.org); Addgene
   (addgene.org); bioparts.org.
 - This repository: [`README.md`](README.md), [`RDF.md`](RDF.md),
-  [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AUTHORING.md`](AUTHORING.md),
+  [`MAINTAINING.md`](MAINTAINING.md), [`AUTHORING.md`](AUTHORING.md),
   [`schema/part.schema.json`](schema/part.schema.json).
 </content>
 </invoke>
