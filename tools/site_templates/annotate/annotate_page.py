@@ -447,15 +447,32 @@ _last: tuple | None = None              # the annotated record without its open 
 _shown = None                           # that record with the open reading frames asked for
 
 
+def file_genes(rec: SeqRecord) -> list[dict]:
+    """The proteins of the genes drawn from the visitor's file, to look for in Swiss-Prot when asked, and what was found."""
+    out = []
+    for f in filter(_is_own, rec.features):
+        if protein := stretches.protein_of(rec, f):
+            inside = [g for g in stretches.top_parts(rec) if _cards.get(_part_slug(g), {}).get("coding") and g.location.strand == f.location.strand
+                      and all(any(a <= s and e <= b for a, b in spans(f)) for s, e in spans(g))]
+            a, b = bounds(f, len(rec.seq))
+            out.append({"label": f.qualifiers["label"][0], "start": a, "end": b, "protein": protein,
+                        "known": [k for k in stretches.known_in(rec, protein, inside) if k[0] >= 0], "hit": _named.get(protein)})
+    return out
+
+
 def with_frames(asked: dict | None = None) -> dict:
-    """What depends on the open reading frames asked for, of the record annotated last."""
+    """What depends on the open reading frames asked for, of the record annotated last. ``file`` false in ``asked``: without
+    the features only the visitor's file has."""
     global _shown
     bare, left, yours = _last
     rec = copy.copy(bare)
-    rec.features = list(bare.features)
+    use = (asked or {}).get("file", True)
+    rec.features = [f for f in bare.features if use or not _is_own(f)]
+    yours = yours if use else []
+    genes = file_genes(rec)
     frames = add_open_frames(rec, {**ORFS, **(asked or {})})
     _shown = rec
-    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames + stretches.lying_in(yours, left, len(rec.seq)))}
+    return {"molecule": molecule_info(rec), "orfs": frames, "genes": genes, "beside": stretches.beside_frames(rec, left, frames + stretches.lying_in(yours, left, len(rec.seq)))}
 
 
 def rest() -> str:

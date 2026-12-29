@@ -310,3 +310,50 @@ def test_a_reading_frame_is_named_only_when_asked(site_copy):
     page.close()
     assert human["name"] in said and (human["gene"] or human["name"]) in said
     assert asked and all(re.search(r"/(fingerprints|p\d+)\.gz$", u) for u in asked) and not errors
+
+
+def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_here(site_copy):
+    """Off, the map, the list and the download are those of the bases alone. A gene the file names can be compared with Swiss-Prot on
+    the visitor's computer, as an open reading frame can, and keeps its name."""
+    root, browser, url = site_copy
+    import sys
+    sys.path.insert(0, str(PAGE))
+    import proteins
+    files = SITE / "proteins"
+    if not files.exists():
+        pytest.skip("site not built (tools/fetch_proteins.py)")
+    if not (root / "proteins").exists():
+        (root / "proteins").symlink_to(files)
+    human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
+    codon = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
+    pad = "TAACTAGCTAATTAG" * 20
+    dna = pad + "".join(codon[a] for a in human["sequence"]) + "TAA" + pad
+    bases = "\n".join(f"{i + 1:>9} {dna[i:i + 60].lower()}" for i in range(0, len(dna), 60))
+    gb = (f"LOCUS       x {len(dna)} bp    DNA     circular SYN 01-JAN-2026\nFEATURES             Location/Qualifiers\n"
+          f"     CDS             301..{len(dna) - 300}\n                     /label=\"my gene\"\nORIGIN\n{bases}\n//\n")
+    page, errors = browser.new_page(), []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url + "annotate/")
+    page.set_input_files("#file", {"name": "x.gb", "mimeType": "text/plain", "buffer": gb.encode()})
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    names = lambda: page.locator("#feats li b").all_inner_texts()
+    download = lambda: page.evaluate("async () => (await fetch(document.getElementById('dlgb').href)).text()")
+    ready = "document.getElementById('dlgb').hasAttribute('href')"
+    switch = page.locator("#filenames")
+    assert switch.inner_text() == "Names from your file (1)" and "my gene" in names()
+    switch.click()
+    page.wait_for_function("/ORF \\(/.test(document.getElementById('feats').innerText)")
+    page.wait_for_function(ready)
+    assert "my gene" not in names() and "my gene" not in page.inner_text(".map") and "my gene" not in download() and switch.get_attribute("aria-pressed") == "false"
+    switch.click()
+    page.wait_for_function("/my gene/.test(document.getElementById('feats').innerText)")
+    page.wait_for_function(ready)
+    assert not any(n.startswith("ORF") for n in names()) and "my gene" in download()
+    page.locator("#feats li", has_text="my gene").locator("button").first.click()
+    page.click("[data-find]")
+    page.wait_for_function("/Closest protein in Swiss-Prot/.test(document.getElementById('feats').innerText)", timeout=60000)
+    assert human["name"] in page.inner_text("#feats") and "my gene" in names()
+    page.set_input_files("#file", {"name": "y.fasta", "mimeType": "text/plain", "buffer": f">y\n{dna}\n".encode()})
+    page.wait_for_function("document.getElementById('filenames').hidden && !document.getElementById('result').hidden", timeout=90000)
+    page.close()
+    assert not errors

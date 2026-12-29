@@ -84,7 +84,7 @@
   const QUIET = -1;
   function remind() {
     if (!worker || !shown || busy) return;
-    worker.postMessage({ type: "annotate", id: QUIET, name: input.name, bytes: input.bytes.slice(0), circular: input.circular, orfs: JSON.stringify(orfs.set) });
+    worker.postMessage({ type: "annotate", id: QUIET, name: input.name, bytes: input.bytes.slice(0), circular: input.circular, orfs: wanted() });
   }
   // "Ready" promises that the page works offline: wait until its files are kept. What was loaded before the service
   // worker was there, it takes from the browser's own cache.
@@ -114,13 +114,14 @@
     if (ready) progress(.93);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
     const bytes = input.bytes.slice(0);
-    worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
+    worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: wanted() }, [bytes]);
   }
   function give(name, bytes, circular) {
     take(name, bytes, circular); run(); happened("plasmid-annotated");
   }
   const happened = (what) => document.dispatchEvent(new Event(what));      // for count.js, which learns only that it happened
   function take(name, bytes, circular = true) {
+    fromFile = true;
     const head = new Uint8Array(bytes.slice(0, 5));
     // a GenBank or SnapGene file says itself whether it is circular
     input = { name, bytes, circular, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
@@ -144,14 +145,19 @@
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
+  let fromFile = true;                     // whether the features only the visitor's file has are shown; a new plasmid starts with them
+  const wanted = () => JSON.stringify({ ...orfs.set, file: fromFile });
   function setOrfs(change) {
     Object.assign(orfs.set, change);
     try { localStorage.setItem("orfs", JSON.stringify(orfs.set)); } catch { /* for this visit only */ }
+    askFrames();
+  }
+  function askFrames() {
     if (orfs.due) return;
     orfs.due = true;                       // one click may set two things
     setTimeout(() => {
       orfs.due = false; orfs.asked = ++orfs.last;
-      worker.postMessage({ type: "orfs", id: orfs.asked, orfs: JSON.stringify(orfs.set) });
+      worker.postMessage({ type: "orfs", id: orfs.asked, orfs: wanted() });
       update();
     });
   }
@@ -210,7 +216,10 @@
     const told = new Set(r.insights.stories.map((s) => s.slug)), seen = new Set();
     items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
       .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
-    for (const x of (r.insights.map_check?.only_yours || []).filter((y) => y.drawn)) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
+    for (const x of (r.insights.map_check?.only_yours || []).filter((y) => y.drawn && fromFile)) {
+      const g = (r.genes || []).find((q) => q.label === x.yours && q.start === x.start && q.end === x.end);
+      items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside, ...(g && { protein: g.protein, known: g.known, hit: g.hit }) });
+    }
     for (const x of r.orfs) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
     group(r);
@@ -302,7 +311,7 @@
   let finding = null, asks = 0;            // {id, protein, error}: the last one asked for; id 0 when answered
   function find(x) {
     finding = { id: ++asks, protein: x.protein };
-    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: JSON.stringify(orfs.set) });
+    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: wanted() });
     paint(false);
   }
   function protein(x) {
@@ -326,8 +335,9 @@
       ${protein(x)}
       ${search("blastp", x.protein, "protein")}</div>`;
     if (x.own) {
-      const p = proteinIn(x);
+      const p = x.protein || proteinIn(x);
       return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
+        ${x.protein ? protein(x) : ""}
         ${p ? search("blastp", p, "protein") : search("blastn", bases(x), "stretch")}</div>`;
     }
     const c = cards[x.slug] || {}, s = x.story, own = shown.insights.findings.filter((q) => q.slug === x.slug);
@@ -364,7 +374,7 @@
   function fileCheck(c) {
     $("filecheck").hidden = !c;
     if (!c) return;
-    const on = c.only_yours.filter((x) => x.drawn), off = c.only_yours.filter((x) => !x.drawn);
+    const on = c.only_yours.filter((x) => x.drawn && fromFile), off = c.only_yours.filter((x) => !x.drawn);
     const renamed = c.matched.filter((m) => !m.same_name), link = (x, t) => x.slug ? `<a href="${partUrl(x.slug)}">${esc(t)}</a>` : esc(t);
     const table = (title, head, rows) => rows.length ? `<details class="flist"><summary>${title}</summary><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></details>` : "";
     const pos = (x) => `<td class="num">${range(x)}</td>`;
@@ -432,6 +442,8 @@
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
     $("cutters").setAttribute("aria-pressed", "false");
+    const theirs = (x.map_check?.only_yours || []).filter((y) => y.drawn).length;
+    $("filenames").hidden = !theirs; $("filenames").textContent = `Names from your file (${num(theirs)})`; $("filenames").setAttribute("aria-pressed", fromFile);
     const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
     $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
@@ -445,6 +457,7 @@
   }
 
   $("cutters").onclick = () => { cuts = !cuts; $("cutters").setAttribute("aria-pressed", cuts); views(); if (sel !== null) point(); };
+  $("filenames").onclick = () => { fromFile = !fromFile; $("filenames").setAttribute("aria-pressed", fromFile); askFrames(); fileCheck(shown.insights.map_check); };
   $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
   // opens the card of the part, or the card it is a sub-feature of
