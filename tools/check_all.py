@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 GENERATED = ["parts", "catalog.json", "index.json", "llms.txt",
-             "catalog.ttl", "catalog.jsonld", "tools/catalog_context.jsonld", "README.md"]
+             "catalog.ttl", "catalog.jsonld", "vocabulary.ttl", "tools/catalog_context.jsonld", "README.md"]
 Gate = tuple[str, list[str]]
 
 

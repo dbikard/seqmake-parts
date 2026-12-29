@@ -39,9 +39,9 @@ jobs:
       - run: python tools/fetch_proteins.py  # reviewed proteins, to name open reading frames (hash-checked)
       - name: Publish machine artifacts + schema next to the site
         run: |
-          cp catalog.ttl catalog.jsonld catalog.json index.json llms.txt replicons.json site/
+          cp catalog.ttl catalog.jsonld vocabulary.ttl catalog.json index.json llms.txt replicons.json changes.json site/
           mkdir -p site/schema
-          cp schema/part.schema.json site/schema/
+          cp schema/*.json site/schema/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

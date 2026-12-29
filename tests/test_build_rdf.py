@@ -8,7 +8,7 @@ from pyshacl import validate
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from build_rdf import build_graph, load_graph  # noqa: E402
+from build_rdf import load_graph  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SBOL = rdflib.Namespace("http://sbols.org/v3#")
@@ -117,3 +117,27 @@ def test_retired_parts_stay_as_deprecated_resources():
         assert (r, rdflib.namespace.SKOS.historyNote, None) in g
         if m["replaced_by"]:
             assert (r, rdflib.namespace.DCTERMS.isReplacedBy, PART[m["replaced_by"]]) in g
+
+
+def test_every_term_of_our_own_is_defined_and_used_right():
+    """A term without a definition means nothing to a reader; a link is a resource, a value a literal."""
+    import vocabulary
+    g, _ = load_graph()
+    ns, uses = str(CAT), {}
+    for _, p, o in g:
+        if str(p).startswith(ns):
+            uses.setdefault(str(p)[len(ns):], set()).add("value" if isinstance(o, rdflib.Literal) else "link")
+    classes = {str(o)[len(ns):] for o in g.objects(None, rdflib.RDF.type) if str(o).startswith(ns)}
+    assert not (set(uses) | classes) - set(vocabulary.TERMS)
+    assert not {t: kinds for t, kinds in uses.items() if kinds != {vocabulary.TERMS[t][0]}}
+    assert all(vocabulary.TERMS[t][0] == "class" for t in classes)
+    # nothing left behind: every defined term is still written by the code
+    code = (ROOT / "tools" / "build_rdf.py").read_text(encoding="utf-8")
+    assert not [t for t in vocabulary.TERMS if f"CAT.{t}" not in code]
+
+
+def test_the_dataset_says_what_it_is_and_under_which_licence():
+    g, _ = load_graph()
+    d = rdflib.URIRef("https://w3id.org/seqmake/parts/")
+    assert (d, rdflib.RDF.type, rdflib.URIRef("http://www.w3.org/ns/dcat#Dataset")) in g
+    assert str(g.value(d, rdflib.URIRef("http://purl.org/dc/terms/license"))) == "https://creativecommons.org/licenses/by/4.0/"

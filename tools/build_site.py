@@ -37,9 +37,11 @@ from pathlib import Path
 import markdown
 
 import build_exports
+import build_rdf
 import contributors
 import release
 import source_text
+import vocabulary
 from build_catalog import BASE_IRI, build_molecule_json, load_hosts  # the real widget contract
 from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
@@ -585,6 +587,35 @@ def _cite_html(part: dict) -> str:
             f'<p class="src">This address is permanent: it will lead here even if the site moves.</p>')
 
 
+def _ld(data: dict) -> str:
+    """Structured data for search engines and harvesters (schema.org)."""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>\n'
+
+
+def dataset_ld() -> str:
+    latest = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))[-1]
+    licence = "https://creativecommons.org/licenses/by/4.0/"
+    return _ld({"@type": "Dataset", "@id": BASE_IRI + "/", "name": NAME, "url": SITE_URL, "description": build_rdf.DESCRIPTION,
+                "license": licence, "isAccessibleForFree": True, "version": latest["version"], "dateModified": latest["date"],
+                "keywords": ["plasmid", "DNA parts", "synthetic biology", "molecular cloning", "SBOL", "Sequence Ontology"],
+                "creator": {"@type": "Organization", "name": NAME, "url": SITE_URL},
+                "distribution": [{"@type": "DataDownload", "contentUrl": SITE_URL + f, "encodingFormat": m} for f, m in build_rdf.FILES.items()]})
+
+
+def part_ld(part: dict, desc: str) -> str:
+    """One part as a schema.org BioChemEntity (Protein for a protein), after the Bioschemas profiles."""
+    files = f"{SITE_URL}parts/files/{part['slug']}"
+    data = {"@type": "Protein" if part.get("kind") == "protein" else "BioChemEntity", "@id": f"{BASE_IRI}/part/{part['slug']}",
+            "identifier": part["slug"], "name": part["name"], "url": f"{SITE_URL}parts/{part['slug']}/", "description": desc,
+            "alternateName": part.get("synonyms") or None,
+            "additionalType": f"http://purl.obolibrary.org/obo/{part['so_term'].replace(':', '_')}" if part.get("so_term") else None,
+            "subjectOf": {"@type": "Dataset", "@id": BASE_IRI + "/", "name": NAME, "description": build_rdf.DESCRIPTION,
+                          "license": "https://creativecommons.org/licenses/by/4.0/"}}
+    return (_ld({k: v for k, v in data.items() if v})
+            + "".join(f'<link rel="alternate" type="{m}" href="{files}.{x}">\n' for x, m in (("json", "application/json"), ("ttl", "text/turtle"))))
+
+
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
     """A part: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
     slug, name, t, root = part["slug"], part["name"], part.get("part_type") or "", "../../"
@@ -634,7 +665,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 <div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
 {f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
-    return page(part.get("display_name") or name, desc, body, root, band=t, card=f"parts/{part['slug']}/card.png",
+    return page(part.get("display_name") or name, desc, body, root, band=t, head=part_ld(part, desc), card=f"parts/{part['slug']}/card.png",
                 scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')
 
 
@@ -675,7 +706,7 @@ def home_page(manifest: dict) -> str:
                  "N_CONFIRMED": f"{sum(map(is_confirmed, claims)):,}"}.items():
         body = body.replace("{{" + k + "}}", v)
     return page(f"{NAME}: know what's on your plasmid",
-                "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True)
+                "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True, head=dataset_ld())
 
 
 def _part_rows(parts: list[dict], root: str) -> str:
@@ -741,6 +772,21 @@ def renamed_slugs() -> dict[str, str]:
         if c.get("change") == "slug":
             out = {old: c["to"] if new == c["from"] else new for old, new in out.items()} | {c["from"]: c["to"]}
     return out
+
+
+def vocabulary_page() -> str:
+    """The terms of our own in the RDF. Each has its anchor, so a term's address (…/ns#term) lands on its definition."""
+    kinds = (("class", "Kinds of things"), ("link", "Links to another resource"), ("value", "Values: a text, a number, a date"))
+    rows = "".join(f"<h2>{title}</h2><dl>" + "".join(
+        f'<dt id="{t}"><code>cat:{t}</code></dt><dd>{E(definition)}</dd>'
+        for t, (k, _, definition) in vocabulary.TERMS.items() if k == kind) + "</dl>" for kind, title in kinds)
+    return page("Vocabulary", "The terms Plasmidpedia adds to standard vocabularies in its RDF files.",
+                f'''<div class="w page prose"><h1>Vocabulary</h1>
+<p>The RDF files describe parts with standard vocabularies: SBOL 3, the Sequence Ontology, SBO, PROV-O and Dublin Core. Hosts are
+in the NCBI Taxonomy and substances in ChEBI. These are the terms of our own, for what no standard says.
+<code>cat:</code> stands for <code>{BASE_IRI}/ns#</code>.</p>
+<p><a href="../vocabulary.ttl">The same as Turtle</a>, <a href="{REPO}/blob/main/RDF.md">how the graph is built</a>,
+<a href="{REPO}/blob/main/QUERIES.md">example queries</a>.</p>{rows}</div>''', "../")
 
 
 def retired_page(entry: dict, names: dict[str, str]) -> str:
@@ -1082,6 +1128,9 @@ def main() -> int:
             "{{RULES}}", markdown.markdown(rules, extensions=["tables", "sane_lists", "toc"])), "../"), encoding="utf-8")
 
     text = re.sub(r"\A# .*\n+<!--.*?-->\n", "", (ROOT / "FORMAT.md").read_text(encoding="utf-8"), flags=re.S)
+    (out / "vocabulary").mkdir()
+    (out / "vocabulary" / "index.html").write_text(vocabulary_page(), encoding="utf-8")
+
     (out / "format").mkdir()
     (out / "format" / "index.html").write_text(page(
         "The format of our files", "What each field of a part's file means, the lists of values, and how the format has changed.",

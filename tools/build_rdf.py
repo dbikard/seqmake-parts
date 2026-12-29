@@ -29,11 +29,12 @@ from decimal import Decimal
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, VOID, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import key_facts  # noqa: E402
 import replicons  # noqa: E402
+import vocabulary  # noqa: E402
 from build_catalog import (  # noqa: E402
     CANDIDATE_DIR,
     ROOT,
@@ -60,6 +61,11 @@ COLL = Namespace("https://w3id.org/seqmake/parts/collection/")
 CAT = Namespace("https://w3id.org/seqmake/parts/ns#")
 PUBMED = Namespace("https://identifiers.org/pubmed:")
 SO_NS = Namespace("https://identifiers.org/SO:")
+LICENSE = URIRef("https://creativecommons.org/licenses/by/4.0/")
+SITE = "https://plasmidpedia.github.io/"
+FILES = {"catalog.ttl": "text/turtle", "catalog.jsonld": "application/ld+json", "catalog.json": "application/json"}
+DESCRIPTION = ("An open catalog of the DNA parts found on plasmids: promoters, origins, resistance genes, tags, terminators and more, "
+               "each with its sequence, the public record it comes from, what lies inside it, and sourced statements about what it does.")
 SBO = Namespace("https://identifiers.org/SBO:")
 
 # Term IRIs pinned from the official pySBOL3 constants (sbol3.SBO_DNA, ...), so
@@ -453,6 +459,50 @@ def add_retired(g: Graph, retired: dict) -> None:
             g.add((r, DCTERMS.isReplacedBy, PART[m["replaced_by"]]))
 
 
+def add_vocabulary(g: Graph) -> None:
+    """Our own terms, defined (tools/vocabulary.py), so that a term's address explains it."""
+    ns = URIRef(str(CAT).rstrip("#"))
+    g.add((ns, RDF.type, OWL.Ontology))
+    g.add((ns, DCTERMS.title, Literal("Plasmidpedia vocabulary")))
+    g.add((ns, DCTERMS.description, Literal("The terms Plasmidpedia uses beside SBOL 3, the Sequence Ontology, PROV-O and Dublin Core.")))
+    g.add((ns, DCTERMS.license, LICENSE))
+    kind = {"class": OWL.Class, "link": OWL.ObjectProperty, "value": OWL.DatatypeProperty}
+    for term, (what, label, definition) in vocabulary.TERMS.items():
+        g.add((CAT[term], RDF.type, kind[what]))
+        g.add((CAT[term], RDFS.label, Literal(label)))
+        g.add((CAT[term], SKOS.definition, Literal(definition)))
+        g.add((CAT[term], RDFS.isDefinedBy, ns))
+
+
+def add_dataset(g: Graph) -> None:
+    """What the whole is, for catalogs of data (DCAT) and for RDF tools (VoID): name, licence, release, files."""
+    d = URIRef(str(BASE))
+    latest = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))[-1]
+    g.add((d, RDF.type, DCAT.Dataset))
+    g.add((d, RDF.type, VOID.Dataset))
+    g.add((d, DCTERMS.title, Literal("Plasmidpedia")))
+    g.add((d, DCTERMS.description, Literal(DESCRIPTION)))
+    g.add((d, DCTERMS.license, LICENSE))
+    g.add((d, DCTERMS.publisher, URIRef(SITE)))
+    g.add((d, OWL.versionInfo, Literal(latest["version"])))
+    g.add((d, DCTERMS.modified, Literal(latest["date"], datatype=XSD.date)))
+    g.add((d, FOAF.homepage, URIRef(SITE)))
+    g.add((d, DCAT.landingPage, URIRef(SITE)))
+    g.add((d, VOID.uriSpace, Literal(str(PART))))
+    g.add((d, VOID.exampleResource, PART["Plac"]))
+    for v in (str(SBOL), str(CAT), str(PROV), str(DCTERMS), str(SKOS)):
+        g.add((d, VOID.vocabulary, URIRef(v)))
+    for name, media in FILES.items():
+        f = URIRef(SITE + name)
+        g.add((d, DCAT.distribution, f))
+        g.add((f, RDF.type, DCAT.Distribution))
+        g.add((f, DCAT.downloadURL, f))
+        g.add((f, DCAT.mediaType, URIRef("https://www.iana.org/assignments/media-types/" + media)))
+        g.add((f, DCTERMS.license, LICENSE))
+        if media == "text/turtle":
+            g.add((d, VOID.dataDump, f))
+
+
 def _bind(g: Graph) -> None:
     g.bind("sbol", SBOL)
     g.bind("so", SO_NS)
@@ -465,6 +515,9 @@ def _bind(g: Graph) -> None:
     g.bind("collection", COLL)
     g.bind("pubmed", PUBMED)
     g.bind("owl", OWL)
+    g.bind("dcat", DCAT)
+    g.bind("void", VOID)
+    g.bind("foaf", FOAF)
 
 
 def part_turtle(part: dict, by_slug: dict[str, dict]) -> str:
@@ -492,6 +545,8 @@ def build_graph(parts: list[dict], coll_meta: dict) -> Graph:
     add_collections(g, parts, coll_meta)
     add_replicons(g, replicons.load(), by_slug)
     add_retired(g, load_retired())
+    add_vocabulary(g)
+    add_dataset(g)
     if n_claims:
         print(f"functional claims projected: {n_claims}")
     if log:
@@ -517,6 +572,9 @@ JSONLD_CONTEXT = {
     "pubmed": str(PUBMED),
     "rdfs": str(RDFS),
     "owl": str(OWL),
+    "dcat": str(DCAT),
+    "void": str(VOID),
+    "foaf": str(FOAF),
 }
 
 
@@ -557,6 +615,11 @@ def main() -> None:
     _write_jsonld(g, ROOT / "catalog.jsonld")
     (Path(__file__).resolve().parent / "catalog_context.jsonld").write_text(
         json.dumps({"@context": JSONLD_CONTEXT}, indent=2) + "\n", encoding="utf-8")
+
+    v = Graph()
+    _bind(v)
+    add_vocabulary(v)
+    (ROOT / "vocabulary.ttl").write_text(v.serialize(format="turtle"), encoding="utf-8")
 
     print(f"rdf: {len(parts)} parts -> {len(g)} triples "
           f"(catalog.ttl + catalog.jsonld)")

@@ -9,7 +9,7 @@ currently have no `sequence_source`, no references, no `functional_claims` —
 
 This is driven by the **`/add-part` → `annotate-part` engine** (proposal-only;
 merge via `tools/merge_part.py`; gates via `tools/check_all.py`). Per
-[AUTHORING.md](../../AUTHORING.md): sequence from a cited source never memory; coding
+[AUTHORING.md](../../../AUTHORING.md): sequence from a cited source never memory; coding
 parts are protein-canonical and defer biology to UniProt (`import_uniprot_features.py`);
 short **synthetic** epitope/motif peptides (His, FLAG, Strep, protease sites) have **no
 UniProt entry** — their `sequence_source` is the **defining publication**, recorded in
