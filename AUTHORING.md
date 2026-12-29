@@ -409,7 +409,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    and for a new form of an existing part):
    - a paper or preprint measured what it does; for a form, how it differs from the
      original;
-   - its exact sequence is in a public record (GenBank, Addgene) that can be fetched again;
+   - its exact sequence is in a public record (GenBank, UniProt, PDB, Addgene) that can be fetched again;
    - others can reuse it on its own: it is not just a piece of one construct.
 
    A part that enters this way is a candidate. Until others use it, its description says

@@ -248,7 +248,7 @@ def main() -> None:
     ap.add_argument("--carrier-name", help="name of a carrier already in the sequence store "
                     "(tools/sequences.py); resolved to its local file")
     ap.add_argument("--refs", default="", help="comma-separated reference accessions to diverge against (e.g. J01749,L08752)")
-    ap.add_argument("--window", default="1980:2010", help="ENTREZ deposit-date window for the oldest-source search")
+    ap.add_argument("--window", default="1980:3000", help="ENTREZ deposit-date window for the oldest-source search")
     ap.add_argument("--rid", help="re-fetch a finished BLAST RID")
     ap.add_argument("--max-wait", type=int, default=300)
     a = ap.parse_args()

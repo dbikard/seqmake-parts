@@ -168,7 +168,13 @@ def backfill(ref: str = "main") -> list[dict]:
 
 
 def _base(arg: str | None) -> str:
-    return arg or _git("merge-base", "main", "HEAD").strip()
+    if arg:
+        return arg
+    have = _git("for-each-ref", "--format=%(refname:short)", "refs/heads/main", "refs/remotes/upstream/main",
+                "refs/remotes/origin/main").split()      # a clone of one branch has no local main
+    if not have:
+        sys.exit("no main branch here: git fetch origin main:main, or name the base (record <commit>)")
+    return _git("merge-base", have[0], "HEAD").strip()
 
 
 def main() -> int:
