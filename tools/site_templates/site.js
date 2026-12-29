@@ -178,7 +178,8 @@ const Site = (() => {
   const LONGEST = 8000;             // longer than every part: nothing to look up, it can only be annotated
   const letters = (text) => text.replace(/^>.*$/gm, "").replace(/[\s\d*]/g, "");
   // a protein, or DNA too short to look for inside parts, is also a word: "GAATTC", "DYKDDDDK"
-  const maybe = (q) => /^[ACDEFGHIKLMNPQRSTVWY]{5,}$/.test(letters(q));
+  const maybe = (q) => /^[ACDEFGHIKLMNPQRSTVWY]{5,}$/.test(letters(q)) || few(q);
+  const few = (q) => /^[ACGTU]{5,11}$/i.test(letters(q));
   function told(h) {
     const what = h.n ? `, ${plural(h.n, h.unit)} ${h.n === 1 ? "differs" : "differ"}` : "";
     return (h.how === "same" ? (h.unit === "residue" ? "same protein" : "same sequence") : h.how === "inside" ? "contains your sequence" : "inside your sequence").replace(/^same (.*)/, h.n ? "nearly the same $1" : "$&") + what;
@@ -220,11 +221,12 @@ const Site = (() => {
       }
       let d; try { d = await index(); } catch (e) { return toast("The list of parts could not be loaded. Check your connection."); }
       if (me !== asked) return;
-      const all = search(d, q), some = all.length ? all.slice(0, 8) : near(d, q);
-      const exact = hits.filter((h) => h.how === "same"), own = new Set(exact.map((h) => h.slug));
+      const all = search(d, q), some = all.length ? all.slice(0, 8) : few(q) ? [] : near(d, q);
+      const exact = hits.filter((h) => h.how === "same" || few(q)), own = new Set(exact.map((h) => h.slug));
       rows = [...found.slice(0, Math.min(exact.length, 4)), ...some.filter((p) => !own.has(p.s)).map(row)].slice(0, 8);
       if (all.length > 8) rows.push({ html: `All ${num(all.length)} parts for “${esc(q)}”`, go: () => { location.href = `${ROOT}parts/?q=${encodeURIComponent(q)}`; } });
-      if (!all.length) rows.push({ html: `<b>${some.length ? "None of these?" : `No part called “${esc(q)}”.`}</b> Add a missing part`, go: () => $("[data-suggest=missing]")?.click() });
+      if (!all.length && few(q)) rows.push({ html: `${rows.length ? "" : "<b>No short part has this sequence.</b> "}To search inside longer parts, give at least 12 bases`, go: () => inp.focus() });
+      else if (!all.length) rows.push({ html: `<b>${some.length ? "None of these?" : `No part called “${esc(q)}”.`}</b> Add a missing part`, go: () => $("[data-suggest=missing]")?.click() });
       draw();
     }
     inp.addEventListener("focus", () => index().catch(() => {}), { once: true });
