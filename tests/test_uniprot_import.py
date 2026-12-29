@@ -284,3 +284,20 @@ def test_a_piece_with_a_change_or_two_places_is_not_a_fragment():
     assert fragment_offset("MKTAYIA", "MKTAYIA") is None            # the whole protein
     assert fragment_offset("AYIW", "MKTAYIAKQR") is None            # one residue differs
     assert fragment_offset("GGS", "MGGSKKGGSQ") is None             # fits in two places
+
+
+def test_a_binding_site_names_the_substrate_or_is_left_out():
+    site = {"type": "Binding site", "location": {"start": {"value": 27}, "end": {"value": 27}},
+            "ligand": {"name": "substrate"}}
+    entry = {"sequence": {"value": "M" * 159}, "features": [site]}
+    assert [f["label"] for f in features_from_uniprot({**entry, "primaryAccession": "P0ABQ4"})] == ["Binds dihydrofolate"]
+    assert features_from_uniprot({**entry, "primaryAccession": "Q9BYF1"}) == []
+
+
+def test_no_part_carries_a_mark_that_only_says_substrate():
+    import json
+    root = Path(__file__).resolve().parent.parent / "parts"
+    bare = [(p.stem, f["label"]) for p in sorted(root.glob("*/*.json"))
+            for f in json.loads(p.read_text(encoding="utf-8")).get("uniprot_features") or []
+            if f["label"].lower().startswith(("binds substrate", "site: substrate binding"))]
+    assert bare == []

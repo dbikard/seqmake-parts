@@ -68,6 +68,8 @@ _NOT_A_NAME = re.compile(
 
 # Limits taken from the paper that describes them, for proteins whose entry has none, or a mixture that overlaps.
 _CURATED = json.loads((ROOT / "schema" / "protein_domains.json").read_text(encoding="utf-8"))
+# What "substrate" is, for the enzymes whose entry leaves one answer.
+_SUBSTRATES = json.loads((ROOT / "schema" / "protein_substrates.json").read_text(encoding="utf-8"))
 
 
 def _get_json(url: str) -> dict:
@@ -223,10 +225,17 @@ def _label(uf: dict) -> str:
     return f"{t}: {desc}" if desc else t
 
 
+def _only_substrate(uf: dict) -> bool:
+    """True when the entry says that a residue binds the substrate, and not what that is."""
+    return (uf.get("type") == "Binding site" and _ligand(uf).lower() == "substrate") or (
+        uf.get("type") == "Site" and (uf.get("description") or "").strip().lower() == "substrate binding")
+
+
 def features_from_uniprot(entry: dict) -> list[dict]:
     """The entry's features worth marking. A domain that is nearly the whole protein is left out: it marks
     nothing within it, and on a map it would stand beside the part's own name."""
     out = []
+    substrate = (_SUBSTRATES.get(entry.get("primaryAccession") or "") or {}).get("name")
     whole = 0.85 * len((entry.get("sequence") or {}).get("value", ""))
     for uf in entry.get("features", []):
         mapped = _TYPE_MAP.get(uf.get("type"))
@@ -243,14 +252,19 @@ def features_from_uniprot(entry: dict) -> list[dict]:
         if uf.get("type") == "Region" and (_NOT_A_NAME.search(what) or not _NAMED_REGION.search(what)):
             continue
         gb_type, so = mapped
+        label = _label(uf)
+        if _only_substrate(uf):
+            if not substrate:
+                continue
+            label = f"Binds {substrate}"
         # a residue that holds two ions of a kind is one mark
-        if any((x["start"], x["end"], x["label"]) == (int(b) - 1, int(e), _label(uf)) for x in out):
+        if any((x["start"], x["end"], x["label"]) == (int(b) - 1, int(e), label) for x in out):
             continue
         out.append({
             "type": gb_type,
             "start": int(b) - 1,          # UniProt 1-based inclusive -> 0-based
             "end": int(e),                # -> end-exclusive
-            "label": _label(uf),
+            "label": label,
             "so_term": so,
             "description": (uf.get("description") or "").strip(),
             "uniprot_type": uf.get("type"),
