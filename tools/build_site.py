@@ -1012,7 +1012,12 @@ def main() -> int:
     (assets / "site.css").write_text(site_css(), encoding="utf-8")
     (assets / "signs.svg").write_text(signs_svg(), encoding="utf-8")
     (assets / "search.json").write_text(json.dumps(search_index(manifest["parts"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    for name in ("site.js", "count.js", "browse.js", "part.js", "suggest.js"):
+    records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "parts").glob("*/*.json"))]
+    (assets / "sequences.json").write_text(json.dumps({     # what a pasted sequence is compared with, see lookup.js
+        kind: [[d["slug"], d["sequence"].upper().replace("U", "T") if kind == "dna" else d["sequence"].upper()]
+               for d in records if (d["molecule_type"] == "protein") == (kind == "protein")]
+        for kind in ("dna", "protein")}, separators=(",", ":")), encoding="utf-8")
+    for name in ("site.js", "lookup.js", "count.js", "browse.js", "part.js", "suggest.js"):
         shutil.copyfile(TEMPLATES / name, assets / name)
     if WIDGET.exists():
         shutil.copyfile(WIDGET, assets / "seqmake-part-view.js")
