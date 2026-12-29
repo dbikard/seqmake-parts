@@ -24633,36 +24633,6 @@ part:pSSU1_ori a sbol:Component ;
     cat:slug "pSSU1_ori" ;
     cat:sourceAccession "GenBank:AB019522" .
 
-part:pUB110_RepU a sbol:Component ;
-    rdfs:label "pUB110 RepU" ;
-    dcterms:description "Protein that starts replication of pUB110, a Staphylococcus aureus plasmid. Shuttle vectors carry it to replicate in Bacillus subtilis, staphylococci and other Gram-positive hosts. In B. subtilis, pUB110 is kept at about 50 copies per chromosome." ;
-    dcterms:references pubmed:2841567,
-        pubmed:3010356,
-        pubmed:7596815 ;
-    dcterms:title "pUB110 RepU" ;
-    sbol:displayId "pUB110_RepU" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pUB110_RepU_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q7DJ51> ;
-    skos:altLabel "RepU",
-        "pUB110 Rep",
-        "pUB110 RepB",
-        "pUB110 replication protein",
-        "repU" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:pUB110_RepU_claim_copy_number_measured,
-        part:pUB110_RepU_claim_copy_number_measured_2,
-        part:pUB110_RepU_claim_works_in_staphylococcus ;
-    cat:host "bacillus",
-        "staphylococcus" ;
-    cat:partType "replication" ;
-    cat:replicon <https://w3id.org/seqmake/parts/replicon/pUB110> ;
-    cat:slug "pUB110_RepU" ;
-    cat:sourceAccession "UniProt:Q7DJ51" .
-
 part:pUC_ori a sbol:Component ;
     rdfs:label "pUC ori" ;
     dcterms:description "High-copy origin of replication for E. coli, found in pUC19 and many current mammalian, lentiviral and AAV vectors. It is the pBR322 origin with one base changed, which raises the copy number at 37 °C. pUC plasmids have also lost the rop gene, which adds to the effect. Growth at 30 °C or the Rop protein suppresses the effect of the changed base." ;
@@ -139929,6 +139899,37 @@ part:pT181_dso_feature_0_range a sbol:Range ;
     sbol:sequence part:pT181_dso_sequence ;
     sbol:start 113 .
 
+part:pUB110_RepU a sbol:Component ;
+    rdfs:label "pUB110 RepU" ;
+    dcterms:description "Protein that starts replication of pUB110, a Staphylococcus aureus plasmid. Shuttle vectors carry it to replicate in Bacillus subtilis, staphylococci and other Gram-positive hosts. In B. subtilis, pUB110 is kept at about 50 copies per chromosome." ;
+    dcterms:references pubmed:2841567,
+        pubmed:3010356,
+        pubmed:7596815 ;
+    dcterms:title "pUB110 RepU" ;
+    sbol:displayId "pUB110_RepU" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pUB110_RepU_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q7DJ51> ;
+    skos:altLabel "RepU",
+        "pUB110 Rep",
+        "pUB110 RepB",
+        "pUB110 replication protein",
+        "repU" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pUB110_RepU_claim_copy_number_measured,
+        part:pUB110_RepU_claim_copy_number_measured_2,
+        part:pUB110_RepU_claim_works_in_staphylococcus ;
+    cat:host "bacillus",
+        "staphylococcus" ;
+    cat:partType "replication" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pUB110> ;
+    cat:slug "pUB110_RepU" ;
+    cat:sourceAccession "UniProt:Q7DJ51" ;
+    cat:worksWith part:pUB110_dso .
+
 part:pUB110_RepU_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "pUB110 was stably maintained at about 50 copies per chromosome in Bacillus subtilis." ;
     dcterms:references pubmed:418411 ;
@@ -140000,6 +140001,188 @@ part:pUB110_RepU_sequence a sbol:Sequence ;
     sbol:elements "MGVSFNIMCPNSSIYSDEKSRVLVDKTKSGKVRPWREKKIANVDYFELLHILEFKKAERVKDCAEILEYKQNRETGERKLYRVWFCKSRLCPMCNWRRAMKHGIQSQKVVAEVIKQKPTVRWLFLTLTVKNVYDGEELNKSLSDMAQGFRRMMQYKKINKNLVGFMRATEVTINNKDNSYNQHMHVLVCVEPTYFKNTENYVNQKQWIQFWKKAMKLDYDPNVKVQMIRPKNKYKSDIQSAIDETAKYPVKDTDFMTDDEEKNLKRLSDLEEGLHRKRLISYGGLLKEIHKKLNLDDTEEGDLIHTDDDEKADEDGFSIIAMWNWERKNYFIKE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pUB110_dso a sbol:Component ;
+    rdfs:label "pUB110 dso" ;
+    dcterms:description "Site where the Staphylococcus aureus plasmid pUB110 starts and ends its replication, used in shuttle vectors for Gram-positive bacteria. It needs the initiator protein RepU; vectors with this origin carry the gene for it close by." ;
+    dcterms:references pubmed:2722752,
+        pubmed:2845367,
+        pubmed:7596815 ;
+    dcterms:title "pUB110 dso" ;
+    sbol:displayId "pUB110_dso" ;
+    sbol:hasFeature part:pUB110_dso_feature_0,
+        part:pUB110_dso_feature_1,
+        part:pUB110_dso_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pUB110_dso_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M19465> ;
+    skos:altLabel "oriU",
+        "pUB110 double-strand origin",
+        "pUB110 ori",
+        "pUB110 origin of replication",
+        "pUB110 plus origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pUB110_dso_claim_copy_number_measured,
+        part:pUB110_dso_claim_needs_RepU,
+        part:pUB110_dso_claim_nick_site,
+        part:pUB110_dso_claim_termination,
+        part:pUB110_dso_claim_works_in_bacillus ;
+    cat:host "bacillus",
+        "staphylococcus" ;
+    cat:partType "origin" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pUB110> ;
+    cat:slug "pUB110_dso" ;
+    cat:sourceAccession "GenBank:M19465" ;
+    cat:worksWith part:pUB110_RepU .
+
+part:pUB110_dso_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "pUB110 was stably maintained at about 50 copies per chromosome in Bacillus subtilis." ;
+    dcterms:references pubmed:418411 ;
+    prov:wasDerivedFrom pubmed:418411 ;
+    prov:wasGeneratedBy part:pUB110_dso_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"about 50\", \"host\": \"Bacillus subtilis\", \"plasmid\": \"pUB110\", \"unit\": \"per chromosome\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "In B. subtilis, pUB110 is stably maintained at about 50 copies per chromosome" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "copy number is what an origin is chosen by" .
+
+part:pUB110_dso_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pUB110_dso_claim_needs_RepU a cat:FunctionalClaim ;
+    rdfs:label "The replication protein of pC194, RepH, cannot start replication at the pUB110 origin." ;
+    dcterms:references pubmed:2845367 ;
+    prov:wasDerivedFrom pubmed:2845367 ;
+    prov:wasGeneratedBy part:pUB110_dso_claim_needs_RepU_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"does_not_work_with\": \"RepH of pC194\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "RepH (the pC194 replication initiation protein) failed to initiate replication in trans at oriU." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" ;
+    cat:usefulness "medium" .
+
+part:pUB110_dso_claim_needs_RepU_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pUB110_dso_claim_nick_site a cat:FunctionalClaim ;
+    rdfs:label "The replication protein cuts the plus origin of pUB110 within 8 bp, at bp 4299 to 4292 of the plasmid." ;
+    dcterms:references pubmed:2722752 ;
+    prov:wasDerivedFrom pubmed:2722752 ;
+    prov:wasGeneratedBy part:pUB110_dso_claim_nick_site_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"positions\": \"4299-4292 (M19465)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "These results localize the nick generated by the pUB110 Rep protein to 8 bp, between bp 11 and 18, of the 18-bp sequence" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "medium" .
+
+part:pUB110_dso_claim_nick_site_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pUB110_dso_claim_termination a cat:FunctionalClaim ;
+    rdfs:label "18 bp of the pUB110 origin are necessary and sufficient to end replication correctly; starting it may need more." ;
+    dcterms:references pubmed:2722752 ;
+    prov:wasDerivedFrom pubmed:2722752 ;
+    prov:wasGeneratedBy part:pUB110_dso_claim_termination_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"length_bp\": 18}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "While the 18 bp are necessary and sufficient for accurate termination, a larger sequence including the 18 bp may be required for initiation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "medium" .
+
+part:pUB110_dso_claim_termination_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pUB110_dso_claim_works_in_bacillus a cat:FunctionalClaim ;
+    rdfs:label "pUB110 comes from Staphylococcus aureus and also replicates in Bacillus subtilis." ;
+    dcterms:references pubmed:2722752 ;
+    prov:wasDerivedFrom pubmed:2722752 ;
+    prov:wasGeneratedBy part:pUB110_dso_claim_works_in_bacillus_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"host\": \"Staphylococcus aureus, Bacillus subtilis\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "This plasmid was originally isolated from S. aureus (22) and was found to be replicative in B. subtilis (17)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Introduction" ;
+    cat:usefulness "high" .
+
+part:pUB110_dso_claim_works_in_bacillus_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pUB110_dso_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2845367 ;
+    dcterms:title "initiation region" ;
+    sbol:displayId "pUB110_dso_feature_0" ;
+    sbol:hasLocation part:pUB110_dso_feature_0_range ;
+    sbol:role so:0000001 .
+
+part:pUB110_dso_feature_0_range a sbol:Range ;
+    sbol:end 25 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUB110_dso_sequence ;
+    sbol:start 2 .
+
+part:pUB110_dso_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2722752 ;
+    dcterms:title "termination signal" ;
+    sbol:displayId "pUB110_dso_feature_1" ;
+    sbol:hasLocation part:pUB110_dso_feature_1_range ;
+    sbol:role so:0000001 .
+
+part:pUB110_dso_feature_1_range a sbol:Range ;
+    sbol:end 26 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUB110_dso_sequence ;
+    sbol:start 9 .
+
+part:pUB110_dso_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2722752,
+        pubmed:7596815 ;
+    dcterms:title "RepU nick site" ;
+    sbol:displayId "pUB110_dso_feature_2" ;
+    sbol:hasLocation part:pUB110_dso_feature_2_range ;
+    sbol:role so:0000410 .
+
+part:pUB110_dso_feature_2_range a sbol:Range ;
+    sbol:end 24 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUB110_dso_sequence ;
+    sbol:start 23 .
 
 part:pUC_ori_589_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "A pUC-origin plasmid averaged 61 copies per cell in E. coli NEB 10-beta growing exponentially at 37 °C in M9 medium." ;
@@ -144084,7 +144267,8 @@ part:repBST1_replicon a sbol:Component ;
         pubmed:40632236 ;
     dcterms:title "repBST1 replicon" ;
     sbol:displayId "repBST1_replicon" ;
-    sbol:hasFeature part:repBST1_replicon_feature_0 ;
+    sbol:hasFeature part:repBST1_replicon_feature_0,
+        part:repBST1_replicon_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:repBST1_replicon_sequence ;
     sbol:role so:0000296 ;
@@ -144183,6 +144367,18 @@ part:repBST1_replicon_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:repBST1_replicon_sequence ;
     sbol:start 657 .
+
+part:repBST1_replicon_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "pUB110 dso" ;
+    sbol:displayId "repBST1_replicon_feature_1" ;
+    sbol:hasLocation part:repBST1_replicon_feature_1_range ;
+    sbol:role so:0000296 .
+
+part:repBST1_replicon_feature_1_range a sbol:Range ;
+    sbol:end 1974 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repBST1_replicon_sequence ;
+    sbol:start 1941 .
 
 part:repBST1_sequence a sbol:Sequence ;
     sbol:displayId "repBST1_sequence" ;
@@ -158924,12 +159120,6 @@ part:repA101ts_vector_form_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:repBST1_replicon_sequence a sbol:Sequence ;
-    sbol:displayId "repBST1_replicon_sequence" ;
-    sbol:elements "TTCCTTAAGGAACGTACAGACGGCTTAAAAGCCTTTAAAAACGTTTTTAAGGGGTTTGTAGACAAGGTAAAGGATAAAACAGCACAATTCCAAGAAAAACACGATTTAGAACCTAAAAAGAACGAATTTGAACTAACTCATAACCGAGAGGTAAAAAAAGAACGAAGTCGATTCGAGCACTACAGGAACAAAAAAGAGCGATGATTGAAGGAACGCAAAAACAAGAGAAGGTCACATTGGAAATAGCAGCGACAACGGAGGACAAGACAACAGAGGACAAGAGGACAAAAAAACAGGGATGGCTGTCGAGAATTTTTGGAAAATAGACCTTGTCGCGACTCGAAGATTAGTAGTACAATAGAGACAACATAACAGAACGGGACAAAATAGAAGAGCTTCCGAAGCGTGTGTAAGTGGTGCTCCCAACACCGTTCGCCGTACTCGCCCTACGGCAAACACCTGCTCGAAAGCTCTTGTGTTAACATATTTATGCCTTGTCTTCATTTTAATGCATAGATATGTTGAATGCAAGAGCGAAACGCTTGGAAATTTTCGTTTTTCCTCCGATGAGAGCGTGTTTGCCTGCGTATTAATGTACGGCAACGCGCTCTTTTGTTTGTCCCGAAAAATTCGGGAGAAACGGGAGGAGAACGGAAATGTACATAATCACTAGCGAACAATTCACGCAACTGAAAGAAATCGAGAGAGTCACAGATTTCGTTTATAAACGCCGTAAGATTAAAAATGAGCTGATGGAGCGTATCGCCGACGCATTAGGCCGCAAGTTCCGCAAAGCGCAAAAAACAACGCGCGTCATCGACGAAATTGTTTGGCTCGCAACAGACCGCGGTTTTTCGTTCCCAGGGCGCGAAACGCTTGCCAAAAAGTTAGGCGTGTCCTTGCCGACTGTTGATCGTGCTACTCGCATGCTCAAAGACTCGGGCGAAGTCGTCGTTTGCTATCGTGAGAATCCGAATAGTAACGGACCTAAAACGCCTGTATTCATTTTCCGGAGCCATGCAAATTTCGAGCGTATTGCAGCCGTTTTAAACTTGCGTGACAACGAAGCTGATAAAGTAGAAAACGCCGAAAAGCCTACGGAATCAAGCGATTTAGCGCGTAAAACGGACGCTACCATTAGTTCACCAGTTGAAAAACATGACGATATTAATAAATTAATAGACAATACACATCCGTTGGATAAAATTGTAAAATACGTCACTATTAAAGTGAACGAAGTGCAGAAGCGTCATCCTTACGGCATTCGATATCTATCCGCATACATAAACAAAACACTCGACGACCTAATGCAACGTGCAAAAGCGAAGGTCAAAGCCGAAAAAGCTCGCGCCCAACAACGCAAACAAGCCGACTATCAACCGACCGCGACCGGCTTAATTTGGTACGACTTCACGGCGGACACAAGCGCCAGCCAGCCGACAAGCCAGCGCAAGCCAGCGTTTGACAGCGAAGACATGTTTGCGCCGTTATTGCAGGCTGTTGCACGAATTAAGGGCGTTGAGGTGTGACACACTCGTTTTAAGGCGTCTAACAGGCGCGTAGAGACGTCTTTAAGTCGGGGGAATATTAAAAATTCCACGCCTCCTAAAACGCGATATACGCCGATTATGACGGTCGTTTGCTTACGTACTCGTGCAACTACCTTCGCTCACATCGTCCAAAAATCGTCATAGTCAACGTCTTTCTTCGTGAGCTGGCGCAAAGCCTTAATGATTTTCGATGCCGTTTTTATTGTCGGCGAAAATTTATCTGACTGGCAAAGGCGGCTGATCGTGCTTTTGCTGACGCCTGCTTTGTTTGCGACGTCTTGCTGCGTGATGCCGTGTTTGTCTAAAAATCGCGCAAATTTTGATCGAGATCAGGGAATGAGTTTATAAAATAAAAAAAGCACCTGAAAAGGTGTCTTTTTTTGATGGTTTTGAACTTGTTCTTTCTTATCTTGATACATATAGAAATAACGTCATTTTTATTTTAGTTGCTGAAAGGTGCGTTGAAGTGTTGGTATGTATGTGTTTTAAAGTATTGAAAACCCTTAAAATTGGTTGCACAGAAAAACCCCATCTGTTAAAGTTATAAGTGACTAAACAAATAACTAAATAGATGGGGGTTTCTTTTAATATTATGTGTCCTAATAGTAGCATTTATTCAGATGAAAAATCAAGGGTTTTAGTGGACAAGACAAAAAGTGGAAAAGTGAGACCAT" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:rep_pSC101_pKD46_sequence a sbol:Sequence ;
     sbol:displayId "rep_pSC101_pKD46_sequence" ;
     sbol:elements "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI" ;
@@ -161544,6 +161734,12 @@ part:repA101ts_vector_form a sbol:Component ;
         part:pSC101_ori_biobrick,
         part:pSC101_ori_vector .
 
+part:repBST1_replicon_sequence a sbol:Sequence ;
+    sbol:displayId "repBST1_replicon_sequence" ;
+    sbol:elements "TTCCTTAAGGAACGTACAGACGGCTTAAAAGCCTTTAAAAACGTTTTTAAGGGGTTTGTAGACAAGGTAAAGGATAAAACAGCACAATTCCAAGAAAAACACGATTTAGAACCTAAAAAGAACGAATTTGAACTAACTCATAACCGAGAGGTAAAAAAAGAACGAAGTCGATTCGAGCACTACAGGAACAAAAAAGAGCGATGATTGAAGGAACGCAAAAACAAGAGAAGGTCACATTGGAAATAGCAGCGACAACGGAGGACAAGACAACAGAGGACAAGAGGACAAAAAAACAGGGATGGCTGTCGAGAATTTTTGGAAAATAGACCTTGTCGCGACTCGAAGATTAGTAGTACAATAGAGACAACATAACAGAACGGGACAAAATAGAAGAGCTTCCGAAGCGTGTGTAAGTGGTGCTCCCAACACCGTTCGCCGTACTCGCCCTACGGCAAACACCTGCTCGAAAGCTCTTGTGTTAACATATTTATGCCTTGTCTTCATTTTAATGCATAGATATGTTGAATGCAAGAGCGAAACGCTTGGAAATTTTCGTTTTTCCTCCGATGAGAGCGTGTTTGCCTGCGTATTAATGTACGGCAACGCGCTCTTTTGTTTGTCCCGAAAAATTCGGGAGAAACGGGAGGAGAACGGAAATGTACATAATCACTAGCGAACAATTCACGCAACTGAAAGAAATCGAGAGAGTCACAGATTTCGTTTATAAACGCCGTAAGATTAAAAATGAGCTGATGGAGCGTATCGCCGACGCATTAGGCCGCAAGTTCCGCAAAGCGCAAAAAACAACGCGCGTCATCGACGAAATTGTTTGGCTCGCAACAGACCGCGGTTTTTCGTTCCCAGGGCGCGAAACGCTTGCCAAAAAGTTAGGCGTGTCCTTGCCGACTGTTGATCGTGCTACTCGCATGCTCAAAGACTCGGGCGAAGTCGTCGTTTGCTATCGTGAGAATCCGAATAGTAACGGACCTAAAACGCCTGTATTCATTTTCCGGAGCCATGCAAATTTCGAGCGTATTGCAGCCGTTTTAAACTTGCGTGACAACGAAGCTGATAAAGTAGAAAACGCCGAAAAGCCTACGGAATCAAGCGATTTAGCGCGTAAAACGGACGCTACCATTAGTTCACCAGTTGAAAAACATGACGATATTAATAAATTAATAGACAATACACATCCGTTGGATAAAATTGTAAAATACGTCACTATTAAAGTGAACGAAGTGCAGAAGCGTCATCCTTACGGCATTCGATATCTATCCGCATACATAAACAAAACACTCGACGACCTAATGCAACGTGCAAAAGCGAAGGTCAAAGCCGAAAAAGCTCGCGCCCAACAACGCAAACAAGCCGACTATCAACCGACCGCGACCGGCTTAATTTGGTACGACTTCACGGCGGACACAAGCGCCAGCCAGCCGACAAGCCAGCGCAAGCCAGCGTTTGACAGCGAAGACATGTTTGCGCCGTTATTGCAGGCTGTTGCACGAATTAAGGGCGTTGAGGTGTGACACACTCGTTTTAAGGCGTCTAACAGGCGCGTAGAGACGTCTTTAAGTCGGGGGAATATTAAAAATTCCACGCCTCCTAAAACGCGATATACGCCGATTATGACGGTCGTTTGCTTACGTACTCGTGCAACTACCTTCGCTCACATCGTCCAAAAATCGTCATAGTCAACGTCTTTCTTCGTGAGCTGGCGCAAAGCCTTAATGATTTTCGATGCCGTTTTTATTGTCGGCGAAAATTTATCTGACTGGCAAAGGCGGCTGATCGTGCTTTTGCTGACGCCTGCTTTGTTTGCGACGTCTTGCTGCGTGATGCCGTGTTTGTCTAAAAATCGCGCAAATTTTGATCGAGATCAGGGAATGAGTTTATAAAATAAAAAAAGCACCTGAAAAGGTGTCTTTTTTTGATGGTTTTGAACTTGTTCTTTCTTATCTTGATACATATAGAAATAACGTCATTTTTATTTTAGTTGCTGAAAGGTGCGTTGAAGTGTTGGTATGTATGTGTTTTAAAGTATTGAAAACCCTTAAAATTGGTTGCACAGAAAAACCCCATCTGTTAAAGTTATAAGTGACTAAACAAATAACTAAATAGATGGGGGTTTCTTTTAATATTATGTGTCCTAATAGTAGCATTTATTCAGATGAAAAATCAAGGGTTTTAGTGGACAAGACAAAAAGTGGAAAAGTGAGACCAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:repE_sequence a sbol:Sequence ;
     sbol:displayId "repE_sequence" ;
     sbol:elements "MAETAVINHKKRKNSPRIVQSNDLTEAAYSLSRDQKRMLYLFVDQIRKSDGTLQEHDGICEIHVAKYAEIFGLTSAEASKDIRQALKSFAGKEVVFYRPEEDAGDEKGYESFPWFIKRAHSPSRGLYSVHINPYLIPFFIGLQNRFTQFRLSETKEITNPYAMRLYESLCQYRKPDGSGIVSLKIDWIIERYQLPQSYQRMPDFRRRFLQVCVNEINSRTPMRLSYIEKKKGRQTTHIVFSFRDITSMTTG" ;
@@ -163099,6 +163295,12 @@ part:pR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pUB110_dso_sequence a sbol:Sequence ;
+    sbol:displayId "pUB110_dso_sequence" ;
+    sbol:elements "TGAACTTGTTCTTTCTTATCTTGATACATATAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:phiC31_attP_sequence a sbol:Sequence ;
     sbol:displayId "phiC31_attP_sequence" ;
     sbol:elements "CCCCAACTGGGGTAACCTTTGAGTTCTCTCAGTTGGGGG" ;
@@ -164453,12 +164655,6 @@ part:wrmScarlet_11_sequence a sbol:Sequence ;
     cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/pRE8424> ;
     cat:incompatibleWith <https://w3id.org/seqmake/parts/replicon/pRE2895> .
 
-<https://w3id.org/seqmake/parts/replicon/pUB110> a cat:Replicon ;
-    rdfs:label "pUB110" ;
-    cat:incompatibilityGroup "Inc13" ;
-    cat:incompatibleWith <https://w3id.org/seqmake/parts/replicon/pBST1>,
-        <https://w3id.org/seqmake/parts/replicon/pUB110> .
-
 part:3xP3_promoter_sequence a sbol:Sequence ;
     sbol:displayId "3xP3_promoter_sequence" ;
     sbol:elements "TAATTCAATTAGAGACTAATTCAATTAGAGCTAATTCAATTAGGATCCAAGCTTATCGATTTCGAACCCTCGACCGCCGGAGTATAAATAGAGGCGCTTCGTCTACGGAGCGACAATTCAATTCAAACAAGCAAAGTGAACACGTCGCTAAGCGAAAGCTAAGCAAATAAACAAGCGCAGCTGAACAAGCTAAACAATC" ;
@@ -165207,6 +165403,12 @@ part:xylE_sequence a sbol:Sequence ;
     cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/RSF1010>,
         <https://w3id.org/seqmake/parts/replicon/pBBR1> ;
     cat:incompatibilityGroup "IncW" .
+
+<https://w3id.org/seqmake/parts/replicon/pUB110> a cat:Replicon ;
+    rdfs:label "pUB110" ;
+    cat:incompatibilityGroup "Inc13" ;
+    cat:incompatibleWith <https://w3id.org/seqmake/parts/replicon/pBST1>,
+        <https://w3id.org/seqmake/parts/replicon/pUB110> .
 
 part:AAV1_cap_sequence a sbol:Sequence ;
     sbol:displayId "AAV1_cap_sequence" ;
