@@ -72,6 +72,18 @@ SELECT ?label ?role WHERE {
 }
 ```
 
+## Which origins can share a cell with p15A, and who says so
+A pair that does not come up is unknown, not compatible.
+```sparql
+SELECT DISTINCT ?origin ?host ?tested ?source WHERE {
+  <https://w3id.org/seqmake/parts/part/p15A> cat:replicon ?mine .
+  ?pair a cat:RepliconPair ; cat:compatible true ; cat:replicon ?mine, ?other ;
+        cat:host ?host ; cat:tested ?tested ; dcterms:references ?source .
+  FILTER(?other != ?mine)
+  ?other rdfs:label ?origin .
+}
+```
+
 ## Members of each collection
 ```sparql
 SELECT ?collection ?member WHERE {

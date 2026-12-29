@@ -67,6 +67,9 @@ def dangling(slug: str, names: list[str], root: Path) -> list[str]:
     col = root / "collections.json"
     if col.exists() and re.search(rf'"{re.escape(slug)}"', col.read_text(encoding="utf-8")):
         out.append("collections.json names it")
+    rep = root / "replicons.json"
+    if rep.exists() and re.search(rf'"{re.escape(slug)}"', rep.read_text(encoding="utf-8")):
+        out.append("replicons.json names it")
     return out
 
 

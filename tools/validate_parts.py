@@ -17,6 +17,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import replicons  # noqa: E402
 from so_terms import so_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -293,6 +294,9 @@ def problems() -> list[str]:
                 out.extend(_completeness_problems(jf.name, data))
             elif md.exists():
                 out.append(f"{jf.name}: candidate part must not have a .md page")
+    slugs = {f.stem for f in PARTS.glob("*/*.json")}
+    schema = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))
+    out.extend(replicons.problems(replicons.load(), slugs, set(hosts), schema))
     return out
 
 

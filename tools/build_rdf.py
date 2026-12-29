@@ -31,6 +31,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import replicons  # noqa: E402
 from build_catalog import (  # noqa: E402
     CANDIDATE_DIR,
     ROOT,
@@ -357,6 +358,36 @@ def add_functional_claims(g: Graph, part: dict) -> int:
     return len(claims)
 
 
+def add_replicons(g: Graph, data: dict, by_slug: dict) -> None:
+    """Origins that can or cannot share a cell (replicons.json): one ``cat:Replicon`` per replicon, one
+    ``cat:RepliconPair`` per pair with its host and sources, and the shortcut cat:compatibleWith /
+    cat:incompatibleWith between replicons for the simple question."""
+    iri = lambda r: URIRef(f"{BASE}replicon/{r}")  # noqa: E731
+    for r, d in data["replicons"].items():
+        g.add((iri(r), RDF.type, CAT.Replicon))
+        g.add((iri(r), RDFS.label, Literal(d["name"])))
+        if d.get("group"):
+            g.add((iri(r), CAT.incompatibilityGroup, Literal(d["group"])))
+        for s in d["parts"]:
+            if s in by_slug:
+                g.add((PART[s], CAT.replicon, iri(r)))
+    for p in data["pairs"]:
+        node = URIRef(f"{BASE}replicon-pair/{p['a']}--{p['b']}--{p['host']}")
+        short = CAT.compatibleWith if p["compatible"] else CAT.incompatibleWith
+        g.add((node, RDF.type, CAT.RepliconPair))
+        g.add((node, CAT.compatible, Literal(p["compatible"])))
+        g.add((node, CAT.tested, Literal(p["tested"])))
+        g.add((node, CAT.host, Literal(p["host"])))
+        for x, y in ((p["a"], p["b"]), (p["b"], p["a"])):
+            g.add((node, CAT.replicon, iri(x)))
+            g.add((iri(x), short, iri(y)))
+        if p.get("note"):
+            g.add((node, RDFS.comment, Literal(p["note"])))
+        for s in p["sources"]:
+            g.add((node, DCTERMS.references, PUBMED[s["pmid"]] if s.get("pmid")
+                   else URIRef(f"https://doi.org/{s['doi']}" if s.get("doi") else s["url"])))
+
+
 def add_collections(g: Graph, parts: list[dict], coll_meta: dict) -> None:
     groups: dict[str, list[dict]] = {}
     for p in parts:
@@ -428,6 +459,7 @@ def build_graph(parts: list[dict], coll_meta: dict) -> Graph:
         add_regulation(g, p, by_slug, log)
     n_claims = sum(add_functional_claims(g, p) for p in parts)
     add_collections(g, parts, coll_meta)
+    add_replicons(g, replicons.load(), by_slug)
     add_retired(g, load_retired())
     if n_claims:
         print(f"functional claims projected: {n_claims}")

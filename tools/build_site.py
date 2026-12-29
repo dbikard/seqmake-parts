@@ -219,6 +219,38 @@ def _copy_html(p: dict) -> str:
             'with this origin can differ.</p>') if lines else ""
 
 
+def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
+    """Which other origins a plasmid with this one can share a cell with. Each pair has its own source."""
+    c = p.get("compatibility")
+    if not c or not (c["compatible_with"] or c["incompatible_with"] or c.get("group")):
+        return ""
+
+    def row(r):
+        first = next((s for s in r["parts"] if s in names), None)
+        same = r["replicon"] == c["replicon"]
+        name = E(r["name"]) if not first or p["slug"] in r["parts"] else f'<a href="../{E(first)}/">{E(r["name"])}</a>'
+        if same:
+            name = f"another plasmid with the {name} origin"
+        where = "" if r["host"] in ("e_coli", "bacteria") else f', in {E(hosts.get(r["host"], {}).get("label", r["host"]))}'
+        said = "; ".join(f'{how}{where}: ' + ", ".join(_a(s["url"], E(s["name"])) for s in r["sources"] if s["tested"] is did)
+                         for how, did in (("tested", True), ("stated", False)) if any(s["tested"] is did for s in r["sources"]))
+        return f'<li>{name}<br><span class="src">{said}{". " + E(r["note"]) if r.get("note") else ""}</span></li>'
+
+    def block(title, rows):
+        if not rows:
+            return ""
+        li = [row(r) for r in rows]
+        more = f'<details><summary>{len(li) - 6} more</summary><ul class="tlist">{"".join(li[6:])}</ul></details>' if len(li) > 7 else ""
+        return f'<h3>{title}</h3><ul class="tlist">{"".join(li[:6] if more else li)}</ul>{more}'
+    group = (f'<p>Incompatibility group: <b>{E(c["group"])}</b> ({_a(c["group_source"]["url"], E(c["group_source"]["name"]))})</p>'
+             if c.get("group") else "")
+    order = lambda rows: sorted(rows, key=lambda r: not r["tested"])  # noqa: E731
+    return (f'<h2>Sharing a cell</h2>{group}{f"""<p>{E(c["note"])}</p>""" if c.get("note") else ""}'
+            + block("Can share a cell with", order(c["compatible_with"]))
+            + block("Cannot stay in one cell with", order(c["incompatible_with"]))
+            + '<p class="src">For an origin that is not listed, we do not know. Each plasmid also needs its own resistance gene.</p>')
+
+
 def lede(p: dict) -> str:
     """The description as it reads under the part's name: without "<name>: " in front."""
     d = (p.get("description") or "").strip()
@@ -592,7 +624,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 </div></div>
 <div class="w pbody">
 <div>{story_html(slug)}{_viewer(part, mol)}</div>
-<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}
+<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_compatibility_html(part, names, hosts)}{_related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
 {_cite_html(part)}
 <h2>Something wrong, or missing?</h2>
