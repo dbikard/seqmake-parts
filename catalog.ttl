@@ -1453,6 +1453,7 @@ part:ARS1 a sbol:Component ;
         "autonomously replicating sequence 1" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:ARS1_claim_copy_number_measured ;
     cat:host "s_cerevisiae" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_4932> ;
     cat:partType "origin" ;
@@ -3077,6 +3078,8 @@ part:CEN6-ARS209 a sbol:Component ;
         "yeast centromere/ARS" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:CEN6-ARS209_claim_copy_number_diploid,
+        part:CEN6-ARS209_claim_copy_number_haploid ;
     cat:host "s_cerevisiae" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_4932> ;
     cat:partType "origin" ;
@@ -4174,7 +4177,8 @@ part:CloDF13_ori a sbol:Component ;
         "CloDF13 origin" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:CloDF13_ori_claim_boundaries ;
+    cat:hasFunctionalClaim part:CloDF13_ori_claim_boundaries,
+        part:CloDF13_ori_claim_copy_number_measured ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -11837,6 +11841,7 @@ part:PARS1 a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:PARS1_claim_autonomous_replication,
+        part:PARS1_claim_copy_number_measured,
         part:PARS1_claim_needs_selection,
         part:PARS1_claim_reverse_promoter ;
     cat:host "yeast" ;
@@ -15239,30 +15244,6 @@ part:SV40_enhancer a sbol:Component ;
     cat:partType "enhancer_insulator" ;
     cat:slug "SV40_enhancer" ;
     cat:sourceAccession "GenBank:U47297" .
-
-part:SV40_ori_core a sbol:Component ;
-    rdfs:label "SV40 ori (core)" ;
-    dcterms:description "Smallest piece of the SV40 origin that still replicates in monkey or human cells with the large T antigen, such as COS cells. The sequences beside it in the virus make replication more efficient." ;
-    dcterms:references pubmed:2825183,
-        pubmed:3041016 ;
-    dcterms:title "SV40 ori (core)" ;
-    sbol:displayId "SV40_ori_core" ;
-    sbol:hasFeature part:SV40_ori_core_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SV40_ori_core_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02400> ;
-    skos:altLabel "SV40 core origin" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_ori_core_claim_core,
-        part:SV40_ori_core_claim_enhancer ;
-    cat:host "mammalian" ;
-    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
-    cat:partType "origin" ;
-    cat:slug "SV40_ori_core" ;
-    cat:sourceAccession "GenBank:J02400" .
 
 part:SV40_polyA_signal_early_and_late a sbol:Component ;
     rdfs:label "SV40 polyA signal (early and late)" ;
@@ -25537,7 +25518,9 @@ part:pAMbeta1_ori a sbol:Component ;
         "pIL253 ori" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pAMbeta1_ori_claim_host_range,
+    cat:hasFunctionalClaim part:pAMbeta1_ori_claim_copy_number_high,
+        part:pAMbeta1_ori_claim_copy_number_low,
+        part:pAMbeta1_ori_claim_host_range,
         part:pAMbeta1_ori_claim_requirement,
         part:pAMbeta1_ori_claim_works_in_bacillus ;
     cat:host "bacillus",
@@ -25653,7 +25636,8 @@ part:pBI143_ori a sbol:Component ;
         "pBI143 replicon" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pBI143_ori_claim_shuttle ;
+    cat:hasFunctionalClaim part:pBI143_ori_claim_copy_number_measured,
+        part:pBI143_ori_claim_shuttle ;
     cat:host "bacteroides" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_816> ;
     cat:partType "origin" ;
@@ -26072,7 +26056,8 @@ part:pSG5_Rep a sbol:Component ;
         "rep (pSG5)" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pSG5_Rep_claim_works_in_streptomyces ;
+    cat:hasFunctionalClaim part:pSG5_Rep_claim_copy_number_measured,
+        part:pSG5_Rep_claim_works_in_streptomyces ;
     cat:host "streptomyces" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1883> ;
     cat:partType "replication" ;
@@ -29142,14 +29127,16 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested false .
 
 <https://w3id.org/seqmake/parts/replicon-pair/ColE1--RSF1030--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:26021570,
+    dcterms:references pubmed:2578886,
+        pubmed:26021570,
         pubmed:32548481,
         <https://www.helmholtz-munich.de/fileadmin-userupload/user__winfried_meining/PEPP/Bacterial_expression_vectors/pRSFDuet-1_map.pdf> ;
+    rdfs:comment "Each raises the copy number of the other." ;
     cat:compatible true ;
     cat:host "e_coli" ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/ColE1>,
         <https://w3id.org/seqmake/parts/replicon/RSF1030> ;
-    cat:tested false .
+    cat:tested true .
 
 <https://w3id.org/seqmake/parts/replicon-pair/ColE1--p15A--e_coli> a cat:RepliconPair ;
     dcterms:references pubmed:1283002,
@@ -29487,6 +29474,15 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/pBL1>,
         <https://w3id.org/seqmake/parts/replicon/pCG1> ;
     cat:tested false .
+
+<https://w3id.org/seqmake/parts/replicon-pair/pBP1--pCB102--clostridia> a cat:RepliconPair ;
+    dcterms:references pubmed:30972463,
+        pubmed:33595667 ;
+    cat:compatible true ;
+    cat:host "clostridia" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1>,
+        <https://w3id.org/seqmake/parts/replicon/pCB102> ;
+    cat:tested true .
 
 <https://w3id.org/seqmake/parts/replicon-pair/pES213--pES213--bacteria> a cat:RepliconPair ;
     dcterms:references pubmed:20923782 ;
@@ -34036,6 +34032,33 @@ part:ARS1_YCplac_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ARS1_YCplac_sequence ;
     sbol:start 496 .
+
+part:ARS1_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "TRP1 RI circle, a 1,453 bp plasmid made only of the yeast TRP1 gene and ARS1, had 100 to 200 copies per cell." ;
+    dcterms:references pubmed:6287231 ;
+    prov:wasDerivedFrom pubmed:6287231 ;
+    prov:wasGeneratedBy part:ARS1_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"100 to 200\", \"host\": \"Saccharomyces cerevisiae\", \"plasmid\": \"TRP1 RI circle (TRP1 and ARS1, no centromere)\", \"unit\": \"per cell\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 200.0 ;
+    cat:copiesMin 100.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae" ;
+    cat:measuredOn "TRP1 RI circle (TRP1 and ARS1, no centromere)" ;
+    cat:sourceQuote "TRP1 RI Circle contains both the TRP1 gene and a sequence called ARS1. This plasmid is found in 100 to 200 copies per cell and is relatively stable during both mitotic and meiotic cell cycles." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:ARS1_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:ARS1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:1536007 ;
@@ -40179,6 +40202,62 @@ part:CEN4_feature_2_range a sbol:Range ;
     sbol:sequence part:CEN4_sequence ;
     sbol:start 123 .
 
+part:CEN6-ARS209_claim_copy_number_diploid a cat:FunctionalClaim ;
+    rdfs:label "In diploid baker's yeast such plasmids had 4 to 8 copies per cell." ;
+    dcterms:references pubmed:23107142 ;
+    prov:wasDerivedFrom pubmed:23107142 ;
+    prov:wasGeneratedBy part:CEN6-ARS209_claim_copy_number_diploid_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"complete synthetic medium, quantitative PCR\", \"copies\": \"4 to 8\", \"host\": \"Saccharomyces cerevisiae BY4743 (diploid)\", \"plasmid\": \"p413, p416 and p41K\", \"unit\": \"per cell\"}" ;
+    cat:condition "complete synthetic medium, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 8.0 ;
+    cat:copiesMin 4.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae BY4743 (diploid)" ;
+    cat:measuredOn "p413, p416 and p41K" ;
+    cat:sourceQuote "In this strain, the low-copy, CEN6/ARSH4 plasmids ranged from 4 to 8 copies per cell and the high copy 2μ plasmids with auxotrophic markers ranged from 28 to 58 copies per cell (Fig. 3b)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CEN6-ARS209_claim_copy_number_diploid_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CEN6-ARS209_claim_copy_number_haploid a cat:FunctionalClaim ;
+    rdfs:label "Plasmids p413 to p416, which carry this element, had 2 to 5 copies per cell in haploid baker's yeast." ;
+    dcterms:references pubmed:23107142 ;
+    prov:wasDerivedFrom pubmed:23107142 ;
+    prov:wasGeneratedBy part:CEN6-ARS209_claim_copy_number_haploid_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"complete synthetic medium, quantitative PCR\", \"copies\": \"2 to 5\", \"host\": \"Saccharomyces cerevisiae BY4741 trp1\\u0394 (haploid)\", \"plasmid\": \"p413, p414, p415 and p416\", \"unit\": \"per cell\"}" ;
+    cat:condition "complete synthetic medium, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 5.0 ;
+    cat:copiesMin 2.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae BY4741 trp1Δ (haploid)" ;
+    cat:measuredOn "p413, p414, p415 and p416" ;
+    cat:sourceQuote "In the BY4741 haploid strain, the low-copy, CEN6/ARSH4 plasmids ranged from 2 to 5 copies per cell and the high copy 2μ plasmids with auxotrophic markers had a wide range of 14 to 34 copies per cell (Fig. 3a)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CEN6-ARS209_claim_copy_number_haploid_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:CEN6-ARS209_sequence a sbol:Sequence ;
     sbol:displayId "CEN6-ARS209_sequence" ;
     sbol:elements "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC" ;
@@ -44737,6 +44816,34 @@ part:CloDF13_ori_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "pairwise alignment to GenBank X04466 and J01749 + PMID 6253936 abstract" ;
     cat:method "bioinformatic-alignment" .
+
+part:CloDF13_ori_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid CloDF13 had about 10 copies per cell in E. coli." ;
+    dcterms:references pubmed:4616938 ;
+    prov:wasDerivedFrom pubmed:4616938 ;
+    prov:wasGeneratedBy part:CloDF13_ori_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"segregation experiment in a strain with a temperature-sensitive DNA polymerase I\", \"copies\": \"about 10\", \"host\": \"E. coli\", \"plasmid\": \"CloDF13 (the complete natural plasmid)\", \"unit\": \"per cell\"}" ;
+    cat:condition "segregation experiment in a strain with a temperature-sensitive DNA polymerase I" ;
+    cat:confidence "high" ;
+    cat:copiesMax 10.0 ;
+    cat:copiesMin 10.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli" ;
+    cat:measuredOn "CloDF13 (the complete natural plasmid)" ;
+    cat:sourceQuote "mutant Clo DF13-harboring cells contain an average of 70 Clo DF13 copies per cell, whereas wild-type Clo DF13-harboring cells contain only about 10 Clo DF13 copies per cell." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CloDF13_ori_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:CloDF13_ori_sequence a sbol:Sequence ;
     sbol:displayId "CloDF13_ori_sequence" ;
@@ -80047,6 +80154,34 @@ part:PARS1_claim_autonomous_replication_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
+part:PARS1_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The PARS1 plasmid pPICH-ADE3 had about 30 copies per cell in Pichia pastoris (Komagataella phaffii)." ;
+    dcterms:references pubmed:32614905 ;
+    prov:wasDerivedFrom pubmed:32614905 ;
+    prov:wasGeneratedBy part:PARS1_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"YPD medium with zeocin, quantitative PCR\", \"copies\": \"about 30\", \"host\": \"Komagataella phaffii LA3\", \"plasmid\": \"pPICH-ADE3\", \"unit\": \"per cell\"}" ;
+    cat:condition "YPD medium with zeocin, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 30.0 ;
+    cat:copiesMin 30.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Komagataella phaffii LA3" ;
+    cat:measuredOn "pPICH-ADE3" ;
+    cat:sourceQuote "the strain transformed with centromeric plasmids carried less than one copy per cell, while the replicative plasmid was present at approximately 30 copies per cell." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:PARS1_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:PARS1_claim_needs_selection a cat:FunctionalClaim ;
     rdfs:label "Episomal plasmids need constant selection to stay in K. phaffii (Pichia pastoris)." ;
     dcterms:references pubmed:41028463 ;
@@ -89498,6 +89633,8 @@ part:R6Kgamma_ori a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:R6Kgamma_ori_claim_boundaries,
+        part:R6Kgamma_ori_claim_copy_number_pir,
+        part:R6Kgamma_ori_claim_copy_number_pir116,
         part:R6Kgamma_ori_claim_needs_pi ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
@@ -89528,6 +89665,62 @@ part:R6Kgamma_ori_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "literature" .
+
+part:R6Kgamma_ori_claim_copy_number_pir a cat:FunctionalClaim ;
+    rdfs:label "Vectors with the R6K gamma origin are kept at 15 copies per cell in E. coli strains with the normal pir gene (pir+) in the chromosome." ;
+    dcterms:references pubmed:8125283 ;
+    prov:wasDerivedFrom pubmed:8125283 ;
+    prov:wasGeneratedBy part:R6Kgamma_ori_claim_copy_number_pir_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"pir+ in the chromosome\", \"copies\": \"15\", \"host\": \"E. coli pir+\", \"plasmid\": \"R6K gamma origin vectors\", \"unit\": \"per cell\"}" ;
+    cat:condition "pir+ in the chromosome" ;
+    cat:confidence "high" ;
+    cat:copiesMax 15.0 ;
+    cat:copiesMin 15.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli pir+" ;
+    cat:measuredOn "R6K gamma origin vectors" ;
+    cat:sourceQuote "Escherichia coli hosts were constructed for maintenance of vectors containing the gamma replication origin of the R6K plasmid (oriRR6K gamma) at different copy numbers (15 or 250/cell). [...] New hosts carry pir+ or pir-116 on the chromosome within uidA, the E. coli gene encoding beta-glucuronidase." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:R6Kgamma_ori_claim_copy_number_pir116 a cat:FunctionalClaim ;
+    rdfs:label "The same vectors are kept at 250 copies per cell in E. coli strains with the mutant pir-116 gene." ;
+    dcterms:references pubmed:8125283 ;
+    prov:wasDerivedFrom pubmed:8125283 ;
+    prov:wasGeneratedBy part:R6Kgamma_ori_claim_copy_number_pir116_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"pir-116 in the chromosome\", \"copies\": \"250\", \"host\": \"E. coli pir-116\", \"plasmid\": \"R6K gamma origin vectors\", \"unit\": \"per cell\"}" ;
+    cat:condition "pir-116 in the chromosome" ;
+    cat:confidence "high" ;
+    cat:copiesMax 250.0 ;
+    cat:copiesMin 250.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli pir-116" ;
+    cat:measuredOn "R6K gamma origin vectors" ;
+    cat:sourceQuote "Escherichia coli hosts were constructed for maintenance of vectors containing the gamma replication origin of the R6K plasmid (oriRR6K gamma) at different copy numbers (15 or 250/cell). [...] New hosts carry pir+ or pir-116 on the chromosome within uidA, the E. coli gene encoding beta-glucuronidase." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:R6Kgamma_ori_claim_copy_number_pir116_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:R6Kgamma_ori_claim_copy_number_pir_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:R6Kgamma_ori_claim_needs_pi a cat:FunctionalClaim ;
     rdfs:label "A plasmid whose only origin is this one replicates only where the pi protein, the product of the pir gene, is made, such as in pir+ or pir-116 strains of E. coli." ;
@@ -91290,6 +91483,28 @@ part:RSF1010_oriV_claim_copy_number_measured a cat:FunctionalClaim ;
 part:RSF1010_oriV_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RSF1010_oriV_claim_needs_rep_proteins a cat:FunctionalClaim ;
+    rdfs:label "This origin needs three proteins of RSF1010: RepA, RepC and the primase RepB'." ;
+    dcterms:references pubmed:1986363 ;
+    prov:wasDerivedFrom pubmed:1986363 ;
+    prov:wasGeneratedBy part:RSF1010_oriV_claim_needs_rep_proteins_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepA, RepB' and RepC of RSF1010\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "If both ssiA and ssiB sites of RSF1010 were replaced by primosome assembly sites, protein RepB' was no longer essential for the replication at this origin, whereas proteins RepA and RepC of RSF1010 were still required." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:RSF1010_oriV_claim_needs_rep_proteins_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:RSF1010_oriV_claim_works_in_cyanobacteria a cat:FunctionalClaim ;
@@ -97258,7 +97473,8 @@ part:SV40_ori a sbol:Component ;
         "SV40 origin of replication" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_ori_claim_copy_number_measured ;
+    cat:hasFunctionalClaim part:SV40_ori_claim_copy_number_measured,
+        part:SV40_ori_claim_needs_t_antigen ;
     cat:host "mammalian" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
     cat:partType "origin" ;
@@ -97292,6 +97508,53 @@ part:SV40_ori_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
+
+part:SV40_ori_claim_needs_t_antigen a cat:FunctionalClaim ;
+    rdfs:label "Replication from this origin depends on the SV40 large T antigen; the 64 bp core of the origin is enough for it." ;
+    dcterms:references pubmed:2825183 ;
+    prov:wasDerivedFrom pubmed:2825183 ;
+    prov:wasGeneratedBy part:SV40_ori_claim_needs_t_antigen_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"SV40 large T antigen\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "the 64-base-pair SV40 core origin that supports T-antigen-dependent DNA replication both in vivo and in vitro" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:SV40_ori_claim_needs_t_antigen_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SV40_ori_core a sbol:Component ;
+    rdfs:label "SV40 ori (core)" ;
+    dcterms:description "Smallest piece of the SV40 origin that still replicates in monkey or human cells with the large T antigen, such as COS cells. The sequences beside it in the virus make replication more efficient." ;
+    dcterms:references pubmed:2825183,
+        pubmed:3041016 ;
+    dcterms:title "SV40 ori (core)" ;
+    sbol:displayId "SV40_ori_core" ;
+    sbol:hasFeature part:SV40_ori_core_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_ori_core_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02400> ;
+    skos:altLabel "SV40 core origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SV40_ori_core_claim_core,
+        part:SV40_ori_core_claim_enhancer ;
+    cat:host "mammalian" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
+    cat:partType "origin" ;
+    cat:slug "SV40_ori_core" ;
+    cat:sourceAccession "GenBank:J02400" ;
+    cat:worksWith part:SV40_large_T_antigen .
 
 part:SV40_ori_core_claim_core a cat:FunctionalClaim ;
     rdfs:label "These 64 bp are enough for replication that depends on the SV40 large T antigen." ;
@@ -138161,7 +138424,8 @@ part:ori2 a sbol:Component ;
     skos:altLabel "ori2" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:ori2_claim_copy_number_measured ;
+    cat:hasFunctionalClaim part:ori2_claim_copy_number_measured,
+        part:ori2_claim_needs_repe ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -138193,6 +138457,28 @@ part:ori2_claim_copy_number_measured a cat:FunctionalClaim ;
 part:ori2_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:ori2_claim_needs_repe a cat:FunctionalClaim ;
+    rdfs:label "Replication from ori2 needs the initiator protein RepE, which binds four repeats in the origin, and some proteins of the E. coli host." ;
+    dcterms:references pubmed:9003285 ;
+    prov:wasDerivedFrom pubmed:9003285 ;
+    prov:wasGeneratedBy part:ori2_claim_needs_repe_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepE\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "Replication of mini-F plasmids requires the initiator protein RepE, which binds specifically to four iterons within the origin (ori2), as well as some host factors that are involved in chromosomal DNA replication." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:ori2_claim_needs_repe_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:ori2_sequence a sbol:Sequence ;
@@ -139142,6 +139428,60 @@ part:pAL5000_oriM_feature_1_range a sbol:Range ;
     sbol:sequence part:pAL5000_oriM_sequence ;
     sbol:start 1248 .
 
+part:pAMbeta1_ori_claim_copy_number_high a cat:FunctionalClaim ;
+    rdfs:label "High-copy cloning vectors made from pAMβ1 had 45 to 85 copies in Lactococcus lactis." ;
+    dcterms:references pubmed:2844302 ;
+    prov:wasDerivedFrom pubmed:2844302 ;
+    prov:wasGeneratedBy part:pAMbeta1_ori_claim_copy_number_high_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"45-85\", \"host\": \"Lactococcus lactis (then called Streptococcus lactis)\", \"plasmid\": \"pAM\\u03b21 cloning vectors, high-copy form\", \"unit\": \"copies\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 85.0 ;
+    cat:copiesMin 45.0 ;
+    cat:copyUnit "copies" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Lactococcus lactis (then called Streptococcus lactis)" ;
+    cat:measuredOn "pAMβ1 cloning vectors, high-copy form" ;
+    cat:sourceQuote "They carry an easily selectable erythromycin resistance marker, are present at low (6-9) or high (45-85) copy number in S. lactis and possess a convenient polyrestriction site sequence." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pAMbeta1_ori_claim_copy_number_high_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pAMbeta1_ori_claim_copy_number_low a cat:FunctionalClaim ;
+    rdfs:label "Low-copy cloning vectors made from pAMβ1 had 6 to 9 copies in Lactococcus lactis." ;
+    dcterms:references pubmed:2844302 ;
+    prov:wasDerivedFrom pubmed:2844302 ;
+    prov:wasGeneratedBy part:pAMbeta1_ori_claim_copy_number_low_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"6-9\", \"host\": \"Lactococcus lactis (then called Streptococcus lactis)\", \"plasmid\": \"pAM\\u03b21 cloning vectors, low-copy form\", \"unit\": \"copies\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 9.0 ;
+    cat:copiesMin 6.0 ;
+    cat:copyUnit "copies" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Lactococcus lactis (then called Streptococcus lactis)" ;
+    cat:measuredOn "pAMβ1 cloning vectors, low-copy form" ;
+    cat:sourceQuote "They carry an easily selectable erythromycin resistance marker, are present at low (6-9) or high (45-85) copy number in S. lactis and possess a convenient polyrestriction site sequence." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pAMbeta1_ori_claim_copy_number_low_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
 part:pAMbeta1_ori_claim_host_range a cat:FunctionalClaim ;
     rdfs:label "Shuttle vectors with this origin work in Lactococcus, Enterococcus, Streptococcus and Lactobacillus." ;
     dcterms:references pubmed:8299952 ;
@@ -139566,6 +139906,34 @@ part:pBBR1_oriV_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pBI143_ori_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid pBI143 had on average about 5 copies per genome in cultures of Bacteroides fragilis; exposure to oxygen raises the number." ;
+    dcterms:references pubmed:38428395 ;
+    prov:wasDerivedFrom pubmed:38428395 ;
+    prov:wasGeneratedBy part:pBI143_ori_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"average over cultures, quantitative PCR\", \"copies\": \"about 5\", \"host\": \"Bacteroides fragilis\", \"plasmid\": \"pBI143 (the complete natural plasmid)\", \"unit\": \"per genome\"}" ;
+    cat:condition "average over cultures, quantitative PCR" ;
+    cat:confidence "medium" ;
+    cat:copiesMax 5.0 ;
+    cat:copiesMin 5.0 ;
+    cat:copyUnit "per genome" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Bacteroides fragilis" ;
+    cat:measuredOn "pBI143 (the complete natural plasmid)" ;
+    cat:sourceQuote "The copy number ratio of pBI143 to its B. fragilis host in culture calculated with qPCR primers was much lower (~5X on average) compared to its approximate copy number ratio in healthy metagenomes (~120X on average)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pBI143_ori_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:pBI143_ori_claim_shuttle a cat:FunctionalClaim ;
     rdfs:label "Plasmids that join pBI143 to pUC19 replicate in both B. fragilis and E. coli." ;
     dcterms:references pubmed:2995313 ;
@@ -139662,6 +140030,7 @@ part:pBP1_RepA a sbol:Component ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1485>,
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884> ;
     cat:partType "replication" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1> ;
     cat:slug "pBP1_RepA" ;
     cat:sourceAccession "UniProt:X5IH74" ;
     cat:worksWith part:pBP1_replicon .
@@ -139744,6 +140113,7 @@ part:pBP1_replicon a sbol:Component ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1485>,
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884> ;
     cat:partType "origin" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1> ;
     cat:slug "pBP1_replicon" ;
     cat:sourceAccession "GenBank:FJ797646" ;
     cat:worksWith part:pBP1_RepA .
@@ -140203,6 +140573,7 @@ part:pCB102_ori a sbol:Component ;
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884>,
         <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
     cat:partType "origin" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pCB102> ;
     cat:slug "pCB102_ori" ;
     cat:sourceAccession "GenBank:HQ263410" ;
     cat:worksWith part:repH .
@@ -141323,7 +141694,8 @@ part:pIP404_replicon a sbol:Component ;
         "pIP404 replication region" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pIP404_replicon_claim_ljungdahlii,
+    cat:hasFunctionalClaim part:pIP404_replicon_claim_copy_number_limosum,
+        part:pIP404_replicon_claim_ljungdahlii,
         part:pIP404_replicon_claim_minimal_origin,
         part:pIP404_replicon_claim_mode,
         part:pIP404_replicon_claim_perfringens ;
@@ -141334,6 +141706,34 @@ part:pIP404_replicon a sbol:Component ;
     cat:slug "pIP404_replicon" ;
     cat:sourceAccession "GenBank:M32882" ;
     cat:worksWith part:pIP404_Rep .
+
+part:pIP404_replicon_claim_copy_number_limosum a cat:FunctionalClaim ;
+    rdfs:label "The pIP404 plasmid pCL2 had about 60 copies per cell in Eubacterium limosum." ;
+    dcterms:references pubmed:35881468 ;
+    prov:wasDerivedFrom pubmed:35881468 ;
+    prov:wasGeneratedBy part:pIP404_replicon_claim_copy_number_limosum_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"liquid culture, quantitative PCR\", \"copies\": \"about 60\", \"host\": \"Eubacterium limosum\", \"plasmid\": \"pCL2\", \"unit\": \"per cell\"}" ;
+    cat:condition "liquid culture, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 60.0 ;
+    cat:copiesMin 60.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Eubacterium limosum" ;
+    cat:measuredOn "pCL2" ;
+    cat:sourceQuote "Our results support the finding that the pIP404 origin of replication is very active in E. limosum, with an average copy number of ∼60 copies per cell under normal liquid culture conditions (Fig. 3a)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pIP404_replicon_claim_copy_number_limosum_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
 
 part:pIP404_replicon_claim_ljungdahlii a cat:FunctionalClaim ;
     rdfs:label "A plasmid with the pIP404 origin, pCL2, transformed Clostridium ljungdahlii at about 1.7 × 10⁴ transformants per microgram of DNA." ;
@@ -142935,6 +143335,28 @@ part:pSC101_ori_claim_copy_number_measured_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:pSC101_ori_claim_needs_repa a cat:FunctionalClaim ;
+    rdfs:label "This origin of about 220 bp works only when the RepA (Rep) protein of pSC101 is supplied; the gene can be elsewhere in the cell." ;
+    dcterms:references pubmed:8376344 ;
+    prov:wasDerivedFrom pubmed:8376344 ;
+    prov:wasGeneratedBy part:pSC101_ori_claim_needs_repa_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"in_trans\": true, \"requires\": \"RepA (Rep) of pSC101\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "The minimal replication origin (ori) of the plasmid pSC101 was defined as an about 220-bp region under the condition that the Rep (or RepA) protein, a plasmid-encoded initiator protein, was supplied in trans." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:pSC101_ori_claim_needs_repa_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
 part:pSC101_ori_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:12501319,
         pubmed:8376344 ;
@@ -143185,6 +143607,33 @@ part:pSC101_par_sequence a sbol:Sequence ;
     sbol:elements "AATGACCTGTCACGGGATAATCCGAAGTGGTCAGACTGGAAAATCAGAGGGCAGGAACTGCTGAACAGCAAAAAGTCAGATAGCACCACATAGCAGACCCGCCATAAAACGCCCTGAGAAGCCCGTGACGGGCTTTTCTTGTATTATGGGTAGTTTCCTTGCATGAATCCATAAAAGGCGCCTGTAGTGCCATTTACCCCCATTCACTGCCAGAGCCGTGAGCGCAGCGAACTGAATGTCACGAAAAAGACAGCGACTCAGGTGCCTGATGGTCGGAGACAAAAGGAATATTCAGCGATTTGCCCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pSG5_Rep_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid pSG5 has about 20 to 50 copies per chromosome in Streptomyces ghanaensis." ;
+    dcterms:references pubmed:18297777 ;
+    prov:wasDerivedFrom pubmed:18297777 ;
+    prov:wasGeneratedBy part:pSG5_Rep_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"20-50\", \"host\": \"Streptomyces ghanaensis DSM 2932\", \"plasmid\": \"pSG5 (the complete natural plasmid)\", \"unit\": \"per chromosome\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 50.0 ;
+    cat:copiesMin 20.0 ;
+    cat:copyUnit "per chromosome" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Streptomyces ghanaensis DSM 2932" ;
+    cat:measuredOn "pSG5 (the complete natural plasmid)" ;
+    cat:sourceQuote "The cryptic plasmid pSG5 of Streptomyces ghanaensis 5/1B (DSM 2932) was characterized to have a molecular size of 12.7 kb and approximate copy number of 20-50 per chromosome." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pSG5_Rep_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:pSG5_Rep_claim_works_in_streptomyces a cat:FunctionalClaim ;
     rdfs:label "pSG5 is a natural, temperature-sensitive plasmid of Streptomyces ghanaensis and the replicon of the pGM vectors." ;
@@ -143535,6 +143984,7 @@ part:pT181_dso a sbol:Component ;
     cat:hasFunctionalClaim part:pT181_dso_claim_copy_number,
         part:pT181_dso_claim_incompatibility_group,
         part:pT181_dso_claim_minimal_origin,
+        part:pT181_dso_claim_needs_repc,
         part:pT181_dso_claim_origin_extent ;
     cat:host "staphylococcus" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1279> ;
@@ -143610,6 +144060,28 @@ part:pT181_dso_claim_minimal_origin a cat:FunctionalClaim ;
 part:pT181_dso_claim_minimal_origin_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pT181_dso_claim_needs_repc a cat:FunctionalClaim ;
+    rdfs:label "Replication of pT181 needs the RepC protein that the plasmid encodes." ;
+    dcterms:references pubmed:6956881 ;
+    prov:wasDerivedFrom pubmed:6956881 ;
+    prov:wasGeneratedBy part:pT181_dso_claim_needs_repc_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepC\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "the coding sequence for the repC protein, which is uniquely required for pT181 plasmid replication" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:pT181_dso_claim_needs_repc_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:pT181_dso_claim_origin_extent a cat:FunctionalClaim ;
@@ -148323,6 +148795,7 @@ part:repH a sbol:Component ;
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884>,
         <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
     cat:partType "replication" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pCB102> ;
     cat:slug "repH" ;
     cat:sourceAccession "NCBI:ABU90834.1" ;
     cat:worksWith part:pCB102_ori .
@@ -160282,60 +160755,6 @@ part:SUMO a sbol:Component ;
     cat:sourceAccession "UniProt:Q12306" ;
     cat:worksWith part:Ulp1 .
 
-part:SV40_large_T_antigen a sbol:Component ;
-    rdfs:label "SV40 large T antigen" ;
-    dcterms:description "Protein of the monkey virus SV40 that starts replication at the SV40 origin. Cells that make it, such as COS and 293T, multiply transfected plasmids carrying that origin. It is also an oncoprotein that transforms cells." ;
-    dcterms:references pubmed:11243895,
-        pubmed:31991682,
-        pubmed:6260373 ;
-    dcterms:title "SV40 large T antigen" ;
-    sbol:displayId "SV40_large_T_antigen" ;
-    sbol:hasFeature part:SV40_large_T_antigen_feature_0,
-        part:SV40_large_T_antigen_feature_1,
-        part:SV40_large_T_antigen_feature_10,
-        part:SV40_large_T_antigen_feature_11,
-        part:SV40_large_T_antigen_feature_12,
-        part:SV40_large_T_antigen_feature_13,
-        part:SV40_large_T_antigen_feature_14,
-        part:SV40_large_T_antigen_feature_15,
-        part:SV40_large_T_antigen_feature_16,
-        part:SV40_large_T_antigen_feature_17,
-        part:SV40_large_T_antigen_feature_18,
-        part:SV40_large_T_antigen_feature_19,
-        part:SV40_large_T_antigen_feature_2,
-        part:SV40_large_T_antigen_feature_20,
-        part:SV40_large_T_antigen_feature_21,
-        part:SV40_large_T_antigen_feature_22,
-        part:SV40_large_T_antigen_feature_23,
-        part:SV40_large_T_antigen_feature_3,
-        part:SV40_large_T_antigen_feature_4,
-        part:SV40_large_T_antigen_feature_5,
-        part:SV40_large_T_antigen_feature_6,
-        part:SV40_large_T_antigen_feature_7,
-        part:SV40_large_T_antigen_feature_8,
-        part:SV40_large_T_antigen_feature_9 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SV40_large_T_antigen_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03070> ;
-    skos:altLabel "LTAg",
-        "SV40 LT",
-        "TAg",
-        "large T antigen" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_large_T_antigen_claim_cos,
-        part:SV40_large_T_antigen_claim_oncoprotein,
-        part:SV40_large_T_antigen_claim_replication ;
-    cat:host "mammalian" ;
-    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
-    cat:partType "replication" ;
-    cat:slug "SV40_large_T_antigen" ;
-    cat:sourceAccession "UniProt:P03070" ;
-    cat:worksWith part:SV40_ori,
-        part:SV40_ori_pcDNA3 .
-
 part:SV40_ori_core_sequence a sbol:Sequence ;
     sbol:displayId "SV40_ori_core_sequence" ;
     sbol:elements "CACTACTTCTGGAATAGCTCAGAGGCCGAGGCGGCCTCGGCCTCTGCATAAATAAAAAAAATTA" ;
@@ -164689,6 +165108,7 @@ part:RSF1010_oriV a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:RSF1010_oriV_claim_copy_number_measured,
+        part:RSF1010_oriV_claim_needs_rep_proteins,
         part:RSF1010_oriV_claim_works_in_cyanobacteria ;
     cat:host "bacteria",
         "cyanobacteria",
@@ -164776,6 +165196,61 @@ part:SV40_enhancer_sequence a sbol:Sequence ;
     sbol:elements "GTGTGTCAGTTAGGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCAGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SV40_large_T_antigen a sbol:Component ;
+    rdfs:label "SV40 large T antigen" ;
+    dcterms:description "Protein of the monkey virus SV40 that starts replication at the SV40 origin. Cells that make it, such as COS and 293T, multiply transfected plasmids carrying that origin. It is also an oncoprotein that transforms cells." ;
+    dcterms:references pubmed:11243895,
+        pubmed:31991682,
+        pubmed:6260373 ;
+    dcterms:title "SV40 large T antigen" ;
+    sbol:displayId "SV40_large_T_antigen" ;
+    sbol:hasFeature part:SV40_large_T_antigen_feature_0,
+        part:SV40_large_T_antigen_feature_1,
+        part:SV40_large_T_antigen_feature_10,
+        part:SV40_large_T_antigen_feature_11,
+        part:SV40_large_T_antigen_feature_12,
+        part:SV40_large_T_antigen_feature_13,
+        part:SV40_large_T_antigen_feature_14,
+        part:SV40_large_T_antigen_feature_15,
+        part:SV40_large_T_antigen_feature_16,
+        part:SV40_large_T_antigen_feature_17,
+        part:SV40_large_T_antigen_feature_18,
+        part:SV40_large_T_antigen_feature_19,
+        part:SV40_large_T_antigen_feature_2,
+        part:SV40_large_T_antigen_feature_20,
+        part:SV40_large_T_antigen_feature_21,
+        part:SV40_large_T_antigen_feature_22,
+        part:SV40_large_T_antigen_feature_23,
+        part:SV40_large_T_antigen_feature_3,
+        part:SV40_large_T_antigen_feature_4,
+        part:SV40_large_T_antigen_feature_5,
+        part:SV40_large_T_antigen_feature_6,
+        part:SV40_large_T_antigen_feature_7,
+        part:SV40_large_T_antigen_feature_8,
+        part:SV40_large_T_antigen_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_large_T_antigen_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03070> ;
+    skos:altLabel "LTAg",
+        "SV40 LT",
+        "TAg",
+        "large T antigen" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SV40_large_T_antigen_claim_cos,
+        part:SV40_large_T_antigen_claim_oncoprotein,
+        part:SV40_large_T_antigen_claim_replication ;
+    cat:host "mammalian" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
+    cat:partType "replication" ;
+    cat:slug "SV40_large_T_antigen" ;
+    cat:sourceAccession "UniProt:P03070" ;
+    cat:worksWith part:SV40_ori,
+        part:SV40_ori_core,
+        part:SV40_ori_pcDNA3 .
 
 part:SrpR_sequence a sbol:Sequence ;
     sbol:displayId "SrpR_sequence" ;
@@ -167932,9 +168407,17 @@ part:unc-119_C_elegans_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+<https://w3id.org/seqmake/parts/replicon/pBP1> a cat:Replicon ;
+    rdfs:label "pBP1" ;
+    cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/pCB102> .
+
 <https://w3id.org/seqmake/parts/replicon/pBST1> a cat:Replicon ;
     rdfs:label "pBST1" ;
     cat:incompatibleWith <https://w3id.org/seqmake/parts/replicon/pUB110> .
+
+<https://w3id.org/seqmake/parts/replicon/pCB102> a cat:Replicon ;
+    rdfs:label "pCB102" ;
+    cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/pBP1> .
 
 <https://w3id.org/seqmake/parts/replicon/pJV1> a cat:Replicon ;
     rdfs:label "pJV1" ;
@@ -169817,7 +170300,8 @@ part:pSC101_ori a sbol:Component ;
     cat:documented true ;
     cat:hasFunctionalClaim part:pSC101_ori_claim_copy_number_measured,
         part:pSC101_ori_claim_copy_number_measured_2,
-        part:pSC101_ori_claim_copy_number_measured_3 ;
+        part:pSC101_ori_claim_copy_number_measured_3,
+        part:pSC101_ori_claim_needs_repa ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -172215,11 +172699,6 @@ part:SARS-CoV-2_spike_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-cat:Replicon a owl:Class ;
-    rdfs:label "Replicon" ;
-    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
-    skos:definition "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon." .
-
 part:FnCas12a_sequence a sbol:Sequence ;
     sbol:displayId "FnCas12a_sequence" ;
     sbol:elements "MSIYQEFVNKYSLSKTLRFELIPQGKTLENIKARGLILDDEKRAKDYKKAKQIIDKYHQFFIEEILSSVCISEDLLQNYSDVYFKLKKSDDDNLQKDFKSAKDTIKKQISEYIKDSEKFKNLFNQNLIDAKKGQESDLILWLKQSKDNGIELFKANSDITDIDEALEIIKSFKGWTTYFKGFHENRKNVYSSNDIPTSIIYRIVDDNLPKFLENKAKYESLKDKAPEAINYEQIKKDLAEELTFDIDYKTSEVNQRVFSLDEVFEIANFNNYLNQSGITKFNTIIGGKFVNGENTKRKGINEYINLYSQQINDKTLKKYKMSVLFKQILSDTESKSFVIDKLEDDSDVVTTMQSFYEQIAAFKTVEEKSIKETLSLLFDDLKAQKLDLSKIYFKNDKSLTDLSQQVFDDYSVIGTAVLEYITQQIAPKNLDNPSKKEQELIAKKTEKAKYLSLETIKLALEEFNKHRDIDKQCRFEEILANFAAIPMIFDEIAQNKDNLAQISIKYQNQGKKDLLQASAEDDVKAIKDLLDQTNNLLHKLKIFHISQSEDKANILDKDEHFYLVFEECYFELANIVPLYNKIRNYITQKPYSDEKFKLNFENSTLANGWDKNKEPDNTAILFIKDDKYYLGVMNKKNNKIFDDKAIKENKGEGYKKIVYKLLPGANKMLPKVFFSAKSIKFYNPSEDILRIRNHSTHTKNGSPQKGYEKFEFNIEDCRKFIDFYKQSISKHPEWKDFGFRFSDTQRYNSIDEFYREVENQGYKLTFENISESYIDSVVNQGKLYLFQIYNKDFSAYSKGRPNLHTLYWKALFDERNLQDVVYKLNGEAELFYRKQSIPKKITHPAKEAIANKNKDNPKKESVFEYDLIKDKRFTEDKFFFHCPITINFKSSGANKFNDEINLLLKEKANDVHILSIDRGERHLAYYTLVDGKGNIIKQDTFNIIGNDRMKTNYHDKLAAIEKDRDSARKDWKKINNIKEMKEGYLSQVVHEIAKLVIEYNAIVVFEDLNFGFKRGRFKVEKQVYQKLEKMLIEKLNYLVFKDNEFDKTGGVLRAYQLTAPFETFKKMGKQTGIIYYVPAGFTSKICPVTGFVNQLYPKYESVSKSQEFFSKFDKICYNLDKGYFEFSFDYKNFGDKAAKGKWTIASFGSRLINFRNSDKNHNWDTREVYPTKELEKLLKDYSIEYGHGECIKAAICGESDKKFFAKLTSVLNTILQMRNSKTGTELDYLISPVADVNGNFFDSRQAPKNMPQDADANGAYHIGLKGLMLLGRIKNNQEGKKLNLVIKNEEYFEFVQNRNN" ;
@@ -172231,6 +172710,11 @@ part:AsCas12a_sequence a sbol:Sequence ;
     sbol:elements "MTQFEGFTNLYQVSKTLRFELIPQGKTLKHIQEQGFIEEDKARNDHYKELKPIIDRIYKTYADQCLQLVQLDWENLSAAIDSYRKEKTEETRNALIEEQATYRNAIHDYFIGRTDNLTDAINKRHAEIYKGLFKAELFNGKVLKQLGTVTTTEHENALLRSFDKFTTYFSGFYENRKNVFSAEDISTAIPHRIVQDNFPKFKENCHIFTRLITAVPSLREHFENVKKAIGIFVSTSIEEVFSFPFYNQLLTQTQIDLYNQLLGGISREAGTEKIKGLNEVLNLAIQKNDETAHIIASLPHRFIPLFKQILSDRNTLSFILEEFKSDEEVIQSFCKYKTLLRNENVLETAEALFNELNSIDLTHIFISHKKLETISSALCDHWDTLRNALYERRISELTGKITKSAKEKVQRSLKHEDINLQEIISAAGKELSEAFKQKTSEILSHAHAALDQPLPTTLKKQEEKEILKSQLDSLLGLYHLLDWFAVDESNEVDPEFSARLTGIKLEMEPSLSFYNKARNYATKKPYSVEKFKLNFQMPTLASGWDVNKEKNNGAILFVKNGLYYLGIMPKQKGRYKALSFEPTEKTSEGFDKMYYDYFPDAAKMIPKCSTQLKAVTAHFQTHTTPILLSNNFIEPLEITKEIYDLNNPEKEPKKFQTAYAKKTGDQKGYREALCKWIDFTRDFLSKYTKTTSIDLSSLRPSSQYKDLGEYYAELNPLLYHISFQRIAEKEIMDAVETGKLYLFQIYNKDFAKGHHGKPNLHTLYWTGLFSPENLAKTSIKLNGQAELFYRPKSRMKRMAHRLGEKMLNKKLKDQKTPIPDTLYQELYDYVNHRLSHDLSDEARALLPNVITKEVSHEIIKDRRFTSDKFFFHVPITLNYQAANSPSKFNQRVNAYLKEHPETPIIGIDRGERNLIYITVIDSTGKILEQRSLNTIQQFDYQKKLDNREKERVAARQAWSVVGTIKDLKQGYLSQVIHEIVDLMIHYQAVVVLENLNFGFKSKRTGIAEKAVYQQFEKMLIDKLNCLVLKDYPAEKVGGVLNPYQLTDQFTSFAKMGTQSGFLFYVPAPYTSKIDPLTGFVDPFVWKTIKNHESRKHFLEGFDFLHYDVKTGDFILHFKMNRNLSFQRGLPGFMPAWDIVFEKNETQFDAKGTPFIAGKRIVPVIENHRFTGRYRDLYPANELIALLEEKGIVFRDGSNILPKLLENDDSHAIDTMVALIRSVLQMRNSNAATGEDYINSPVRDLNGVCFDSRFQNPEWPMDADANGAYHIALKGQLLLNHLKESKDLKLQNGISNQDWLAYIQELRN" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+cat:Replicon a owl:Class ;
+    rdfs:label "Replicon" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon." .
 
 <https://w3id.org/seqmake/parts/ns> a owl:Ontology ;
     dcterms:description "The terms Plasmidpedia uses beside SBOL 3, the Sequence Ontology, PROV-O and Dublin Core." ;
