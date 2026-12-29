@@ -116,14 +116,14 @@
     const bytes = input.bytes.slice(0);
     worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
   }
-  function give(name, bytes) {
-    take(name, bytes); run(); happened("plasmid-annotated");
+  function give(name, bytes, circular) {
+    take(name, bytes, circular); run(); happened("plasmid-annotated");
   }
   const happened = (what) => document.dispatchEvent(new Event(what));      // for count.js, which learns only that it happened
-  function take(name, bytes) {
+  function take(name, bytes, circular = true) {
     const head = new Uint8Array(bytes.slice(0, 5));
     // a GenBank or SnapGene file says itself whether it is circular
-    input = { name, bytes, circular: true, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
+    input = { name, bytes, circular, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
   }
   Site.onPlasmid = give;
   async function example() {
@@ -134,8 +134,8 @@
   const asked = Site.params();
   if (asked.has("example")) example();
   else if (asked.has("mine")) Site.taken().then((p) => {
-    if (p?.json) { take(p.name, p.bytes); cards = p.cards; show(JSON.parse(p.json)); remind(); happened("plasmid-annotated"); }
-    else if (p) give(p.name, p.bytes);
+    if (p?.json) { take(p.name, p.bytes, p.circular); cards = p.cards; show(JSON.parse(p.json)); remind(); happened("plasmid-annotated"); }
+    else if (p) give(p.name, p.bytes, p.circular);
   });
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
