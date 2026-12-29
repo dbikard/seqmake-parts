@@ -18942,6 +18942,32 @@ part:atl_terminator a sbol:Component ;
     cat:slug "atl_terminator" ;
     cat:sourceAccession "GenBank:KX085043" .
 
+part:attC_aacC1 a sbol:Component ;
+    rdfs:label "attC (aacC1)" ;
+    dcterms:description "Recombination site of the aacC1 gentamicin resistance cassette, right behind the gene. An integron integrase such as IntI1 joins it to another att site and so moves the cassette. Vectors with this gene often keep only the first part of the site." ;
+    dcterms:references pubmed:11257044,
+        pubmed:1311297,
+        pubmed:2549372 ;
+    dcterms:title "attC (aacC1)" ;
+    sbol:displayId "attC_aacC1" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:attC_aacC1_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U12338> ;
+    skos:altLabel "59-be (aacC1)",
+        "aacC1 59-base element",
+        "aacC1 attC site",
+        "attC aacC1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:attC_aacC1_claim_cassette_end ;
+    cat:host "bacteria" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
+    cat:partType "recombination_site" ;
+    cat:slug "attC_aacC1" ;
+    cat:sourceAccession "GenBank:U12338" .
+
 part:attC_aadA1 a sbol:Component ;
     rdfs:label "attC (aadA1)" ;
     dcterms:description "Recombination site of the aadA1 resistance cassette from integrons. An integron integrase such as IntI1 joins it to another att site and so moves the cassette. The integrase has to be supplied." ;
@@ -115721,6 +115747,33 @@ part:ars1_S_pombe_sequence a sbol:Sequence ;
 part:atl_terminator_sequence a sbol:Sequence ;
     sbol:displayId "atl_terminator_sequence" ;
     sbol:elements "GGATCAAAAGTCATCCCCCCACTATCAATCATGGGGGATGACCTTTGATCCCTTTTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:attC_aacC1_claim_cassette_end a cat:FunctionalClaim ;
+    rdfs:label "Everything of this site but its last 7 bases belongs to the gene cassette and moves with it." ;
+    dcterms:references pubmed:1311297 ;
+    prov:wasDerivedFrom pubmed:1311297 ;
+    prov:wasGeneratedBy part:attC_aacC1_claim_cassette_end_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "gene cassettes as consisting of the gene coding sequences, all except the last 7 bases of the 59-base element found at the 3' end of the gene, and the core site located 5' to the gene" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "what moves with the gene" .
+
+part:attC_aacC1_claim_cassette_end_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:attC_aacC1_sequence a sbol:Sequence ;
+    sbol:displayId "attC_aacC1_sequence" ;
+    sbol:elements "ACCTAACAATTCGTTCAAGCCGAGATCGGCTTCCCGGCCGCGGAGTTGTTCGGTAAATTGTCACAACGCCGCGGCCGCAAAGCGCTCCGGCTTAACTCAGGCGTTAGTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
