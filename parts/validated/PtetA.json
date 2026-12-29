@@ -191,7 +191,10 @@
       "type": "inducer",
       "label": "Tetracycline or anhydrotetracycline (aTc) makes TetR leave its operator tetO, which relieves repression; aTc is the more potent inducer.",
       "value": {
-        "inducer": "tetracycline / anhydrotetracycline (aTc)",
+        "inducer": [
+          "tetracycline",
+          "anhydrotetracycline"
+        ],
         "mode": "de-repression"
       },
       "ontology": {
@@ -253,8 +256,14 @@
       "type": "strength",
       "label": "Judged by mRNA synthesis under maximal induction, the Tn10 tetA promoter is 7 to 11 times more active than the two tetR promoters combined.",
       "value": {
-        "relative_to": "tetPR1 + tetPR2",
-        "ratio": "7-11"
+        "compared_with": [
+          {
+            "name": "tetPR1 + tetPR2",
+            "times": "7-11"
+          }
+        ],
+        "host": "Escherichia coli",
+        "readout": "mRNA"
       },
       "ontology": {},
       "source": {

@@ -201,6 +201,7 @@ none; no IRI is guessed. They give:
 | `cat:selectedWith` | resistance part | the substance it is selected with, `CHEBI_…` |
 | `cat:inducerSubstance` | claim | the inducer, `CHEBI_…` (`cat:inducer` keeps the name) |
 | `cat:copiesMin`, `cat:copiesMax`, `cat:copyUnit` | copy number claim | numbers in the source's own unit, with `cat:measuredOn` (plasmid) and `cat:measuredIn` (host) |
+| `cat:shownIn`, `cat:shownNotIn` | host range claim | species or cells, by name |
 | `cat:excitationPeak`, `cat:emissionPeak` | fluorescence claim | nanometers |
 
 ## Mutability & correction model

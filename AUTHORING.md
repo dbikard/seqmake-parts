@@ -674,12 +674,13 @@ Some facts are what people choose a part by, and must be comparable between part
   when it has none.
 - `fluorescence`: `{"excitation_nm": 488, "emission_nm": 507}`, the two peaks. The light somebody used in an
   experiment is not a peak.
+- `host_range`: `{"hosts": ["Pseudomonas putida KT2440", "human HEK293T cells"]}`, one entry each, with full species names;
+  `not_in` for where it was shown not to work.
+- `strength`: `{"compared_with": [{"name": "proD", "times": "0.03"}], "host": "Escherichia coli"}`, or `"is": "stronger"` without
+  a number; `{"level": "strong", "host": "Arabidopsis"}` when the source compares it with nothing in particular.
 
 A change of the format of the files gets a version: `python tools/build_format.py --bump minor "what changed"`
 writes it to `schema/format.json` and `FORMAT.md`, the page that explains every field.
-
-Older claims that do not have the form yet are listed in `schema/claims_to_convert.json`; convert one, take it out
-of the list, and never add one. `python tools/key_facts.py` prints them.
 
 ## Copy number of an origin
 
