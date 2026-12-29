@@ -143,3 +143,11 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6213446`
 - [ ] **PMID 9054972 / doi:10.1006/jmbi.1996.0774** — unblocks: L5_attP/arm_sites — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9054972 --doi 10.1006/jmbi.1996.0774`
+- [ ] **PMID 2722752 / doi:10.1128/jb.171.6.3366-3372.1989** — Replication origins of single-stranded-DNA plasmid pUB110 — unblocks: pUB110_dso (new part: position of the replication origin and nick site) — barrier: 403
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2722752 --doi 10.1128/jb.171.6.3366-3372.1989`
+- [ ] **PMID 2845367 / doi:10.1093/nar/16.19.9127** — Functional analysis of the leading strand replication origin of plasmid pUB110 in Bacillus subtilis — unblocks: pUB110_dso (new part: position of the replication origin and nick site) — barrier: 403
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2845367 --doi 10.1093/nar/16.19.9127`
+- [ ] **PMID 7596815 / doi:10.1093/nar/23.11.1894** — The level of the pUB110 replication initiator protein is autoregulated, which provides an additional control for plasmid copy number — unblocks: pUB110_dso (new part: position of the replication origin and nick site) — barrier: 403
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7596815 --doi 10.1093/nar/23.11.1894`
+- [ ] **PMID 2841567 / doi:10.1007/bf00334690** — Replication and incompatibility properties of plasmid pUB110 in Bacillus subtilis — unblocks: pUB110_dso (new part: position of the replication origin and nick site) — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2841567 --doi 10.1007/bf00334690`
