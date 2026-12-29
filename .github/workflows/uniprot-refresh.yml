@@ -2,12 +2,13 @@ name: Refresh UniProt features
 
 # Imports protein features (domains / active+binding sites / signal peptides) from
 # UniProt into the canonical part JSON, rebuilds the generated artifacts, validates
-# them, and commits the result directly to main. GitHub-hosted runners have the
+# them, and pushes the result to the branch data/uniprot-refresh for review. GitHub-hosted runners have the
 # network egress to rest.uniprot.org that the dev sandbox lacks. Scheduled monthly
 # (UniProt releases ~every 8 weeks) plus on-demand via "Run workflow".
 #
-# The commit to main triggers the Validate + Deploy workflows (push event), so the
-# site/manifest/RDF redeploy with the refreshed features.
+# main is protected: nothing reaches it without a pull request whose checks passed.
+# The job opens an issue that asks for one; a person opens the pull request, which
+# starts the checks (one opened by the job itself would not).
 
 on:
   schedule:
@@ -16,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: uniprot-refresh
@@ -46,14 +48,23 @@ jobs:
           pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
           pytest tests/ -q
 
-      - name: Commit the refreshed cache to main
+      - name: Push the refreshed cache to a branch and ask for a review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: data/uniprot-refresh
+          TITLE: UniProt features changed, review the update
         run: |
           if git diff --quiet; then
-            echo "UniProt cache already up to date; nothing to commit."
+            echo "UniProt cache already up to date; nothing to propose."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
           git add -A
           git commit -m "data: refresh UniProt protein features"
-          git push origin HEAD:main
+          # the branch belongs to this job: each run replaces the one before
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$TITLE" --body "The monthly import from UniProt changed some protein features. Open a pull request from \`$BRANCH\` to run the checks and review it: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
+          fi

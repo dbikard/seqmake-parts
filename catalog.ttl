@@ -8303,6 +8303,40 @@ part:Ig_lambda_constant_region_human a sbol:Component ;
     cat:slug "Ig_lambda_constant_region_human" ;
     cat:sourceAccession "UniProt:P0DOY2" .
 
+part:Intimin_N-terminal_fragment_Neae a sbol:Component ;
+    rdfs:label "Intimin N-terminal fragment (Neae)" ;
+    dcterms:description "N-terminal part of intimin, an adhesin of E. coli O157:H7. It anchors itself in the outer membrane, and a protein fused to its C-terminal end is displayed on the surface of E. coli. Used to display and select nanobodies." ;
+    dcterms:references pubmed:11717287,
+        pubmed:22658748,
+        pubmed:24086454,
+        pubmed:28772027,
+        pubmed:38380565 ;
+    dcterms:title "Intimin N-terminal fragment (Neae)" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae" ;
+    sbol:hasFeature part:Intimin_N-terminal_fragment_Neae_feature_0,
+        part:Intimin_N-terminal_fragment_Neae_feature_1,
+        part:Intimin_N-terminal_fragment_Neae_feature_2,
+        part:Intimin_N-terminal_fragment_Neae_feature_3,
+        part:Intimin_N-terminal_fragment_Neae_feature_4,
+        part:Intimin_N-terminal_fragment_Neae_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P43261> ;
+    skos:altLabel "Neae",
+        "intimin surface display anchor" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Intimin_N-terminal_fragment_Neae_claim_application_display,
+        part:Intimin_N-terminal_fragment_Neae_claim_application_lectins,
+        part:Intimin_N-terminal_fragment_Neae_claim_caveat_expression,
+        part:Intimin_N-terminal_fragment_Neae_claim_level ;
+    cat:host "e_coli" ;
+    cat:partType "localization" ;
+    cat:slug "Intimin_N-terminal_fragment_Neae" ;
+    cat:sourceAccession "UniProt:P43261" .
+
 part:JEDI-1P a sbol:Component ;
     rdfs:label "JEDI-1P" ;
     dcterms:description "Voltage sensor for ordinary (one-photon) fluorescence microscopy: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. It is brighter and faster than ASAP2s and ASAP3 and can image the whole cortex of a mouse. For two-photon microscopes, JEDI-2P bleaches less." ;
@@ -14577,7 +14611,7 @@ part:Sec61-beta_human a sbol:Component ;
 
 part:Shine-Dalgarno_sequence a sbol:Component ;
     rdfs:label "Shine-Dalgarno sequence" ;
-    dcterms:description "Consensus sequence that bacterial ribosomes recognize in an mRNA, a few bases before the start codon. It pairs with the end of the 16S ribosomal RNA. Natural ribosome binding sites usually contain part or all of it." ;
+    dcterms:description "Consensus sequence that bacterial ribosomes recognize in an mRNA, a few bases before the start codon. It pairs with the end of the 16S ribosomal RNA. Natural ribosome binding sites usually contain part or all of it, and its core is AGGAGG." ;
     dcterms:references pubmed:1107998,
         pubmed:4598299,
         pubmed:7528374 ;
@@ -63343,6 +63377,166 @@ part:IntN2_pNBU2_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:IntN2_pNBU2_sequence ;
     sbol:start 377 .
+
+part:Intimin_N-terminal_fragment_Neae_claim_application_display a cat:FunctionalClaim ;
+    rdfs:label "Nanobodies fused to the C-terminal end of this fragment are displayed on the surface of E. coli, and libraries of them can be selected there." ;
+    dcterms:references pubmed:28772027 ;
+    prov:wasDerivedFrom pubmed:28772027 ;
+    prov:wasGeneratedBy part:Intimin_N-terminal_fragment_Neae_claim_application_display_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"C-terminal\", \"host\": \"Escherichia coli\", \"use\": \"surface display\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "For Nb display, we constructed a plasmid vector for cloning the VHHs in frame with the N‐terminal fragment of EHEC intimin (Neae; residues 1–654) comprising the β‐barrel domain and the first Ig‐like domain called D0 (Salema et al ., 2013 )." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Intimin fusions are optimal for E. coli display of Nbs" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the part is used for and which end to fuse" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_application_display_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_application_lectins a cat:FunctionalClaim ;
+    rdfs:label "The same fragment displayed two human lectins, galectin-3 and the mannose-binding lectin, in functional form on E. coli." ;
+    dcterms:references pubmed:38380565 ;
+    prov:wasDerivedFrom pubmed:38380565 ;
+    prov:wasGeneratedBy part:Intimin_N-terminal_fragment_Neae_claim_application_lectins_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"displayed\": [\"galectin-3\", \"mannose-binding lectin\"], \"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "Herein, we demonstrate that the Neae polypeptide allows the successful display of functional Gal3 and MBL on the surface of E. coli ." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Introduction" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "shows it carries proteins other than nanobodies" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_application_lectins_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_caveat_expression a cat:FunctionalClaim ;
+    rdfs:label "For libraries, mild induction (0.05 mM IPTG at 30 °C) was used to limit possible toxicity of too much fusion protein, which could favor some clones." ;
+    dcterms:references pubmed:28772027 ;
+    prov:wasDerivedFrom pubmed:28772027 ;
+    prov:wasGeneratedBy part:Intimin_N-terminal_fragment_Neae_claim_caveat_expression_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\", \"induction\": \"0.05 mM IPTG, 30 \\u00b0C\", \"plasmid\": \"pNeae2\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "we used mild induction conditions (i.e. 0.05 mM IPTG at 30 °C) to minimize potential toxicity effects of Neae‐VHH fusion overexpression from this multicopy vector, which may cause a growth bias of specific clones within the libraries" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Intimin fusions are optimal for E. coli display of Nbs" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "an induction that worked, and why" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_caveat_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_level a cat:FunctionalClaim ;
+    rdfs:label "Between 6000 and 8000 molecules of a nanobody fusion were displayed per bacterium, on average." ;
+    dcterms:references pubmed:24086454 ;
+    prov:wasDerivedFrom pubmed:24086454 ;
+    prov:wasGeneratedBy part:Intimin_N-terminal_fragment_Neae_claim_level_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"copies_per_cell\": \"6000-8000\", \"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:sourceQuote "at good expression levels with both C-EhaA and Neae, with an average between 6000-8000 molecules/bacterium" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Discussion" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many molecules to expect on a cell" .
+
+part:Intimin_N-terminal_fragment_Neae_claim_level_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Intimin_N-terminal_fragment_Neae_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Signal" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_0" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_0_range ;
+    sbol:role so:0000418 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_0_range a sbol:Range ;
+    sbol:end 39 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 1 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "LysM domain" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_1" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_1_range a sbol:Range ;
+    sbol:end 112 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 63 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Outer membrane beta-barrel" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_2" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_2_range a sbol:Range ;
+    sbol:end 411 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 210 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Linker inside the barrel" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_3" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_3_range ;
+    sbol:role so:0000417 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_3_range a sbol:Range ;
+    sbol:end 449 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 412 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "D00 domain" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_4" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_4_range ;
+    sbol:role so:0000417 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_4_range a sbol:Range ;
+    sbol:end 550 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 450 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "D0 Ig-like domain" ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_feature_5" ;
+    sbol:hasLocation part:Intimin_N-terminal_fragment_Neae_feature_5_range ;
+    sbol:role so:0000417 .
+
+part:Intimin_N-terminal_fragment_Neae_feature_5_range a sbol:Range ;
+    sbol:end 653 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Intimin_N-terminal_fragment_Neae_sequence ;
+    sbol:start 560 .
 
 part:J23100 a sbol:Component ;
     rdfs:label "J23100" ;
@@ -164386,6 +164580,12 @@ part:HIV-1_Rev_sequence a sbol:Sequence ;
 part:HSV_TK_sequence a sbol:Sequence ;
     sbol:displayId "HSV_TK_sequence" ;
     sbol:elements "MASYPCHQHASAFDQAARSRGHSNRRTALRPRRQQEATEVRLEQKMPTLLRVYIDGPHGMGKTTTTQLLVALGSRDDIVYVPEPMTYWQVLGASETIANIYTTQHRLDQGEISAGDAAVVMTSAQITMGMPYAVTDAVLAPHIGGEAGSSHAPPPALTLIFDRHPIAALLCYPAARYLMGSMTPQAVLAFVALIPPTLPGTNIVLGALPEDRHIDRLAKRQRPGERLDLAMLAAIRRVYGLLANTVRYLQGGGSWREDWGQLSGTAVPPQGAEPQSNAGPRPHIGDTLFTLFRAPELLAPNGDLYNVFAWALDVLAKRLRPMHVFILDYDQSPAGCRDALLQLTSGMVQTHVTTPGSIPTICDLARTFAREMGEAN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Intimin_N-terminal_fragment_Neae_sequence a sbol:Sequence ;
+    sbol:displayId "Intimin_N-terminal_fragment_Neae_sequence" ;
+    sbol:elements "MITHGCYTRTRHKHKLKKTLIMLSAGLGLFFYVNQNSFANGENYFKLGSDSKLLTHDSYQNRLFYTLKTGETVADLSKSQDINLSTIWSLNKHLYSSESEMMKAAPGQQIILPLKKLPFEYSALPLLGSAPLVAAGGVAGHTNKLTKMSPDVTKSNMTDDKALNYAAQQAASLGSQLQSRSLNGDYAKDTALGIAGNQASSQLQAWLQHYGTAEVNLQSGNNFDGSSLDFLLPFYDSEKMLAFGQVGARYIDSRFTANLGAGQRFFLPANMLGYNVFIDQDFSGDNTRLGIGGEYWRDYFKSSVNGYFRMSGWHESYNKKDYDERPANGFDIRFNGYLPSYPALGAKLIYEQYYGDNVALFNSDKLQSNPGAATVGVNYTPIPLVTMGIDYRHGTGNENDLLYSMQFRYQFDKSWSQQIEPQYVNELRTLSGSRYDLVQRNNNIILEYKKQDILSLNIPHDINGTEHSTQKIQLIVKSKYGLDRIVWDDSALRSQGGQIQHSGSQSAQDYQAILPAYVQGGSNIYKVTARAYDRNGNSSNNVQLTITVLSNGQVVDQVGVTDFTADKTSAKADNADTITYTATVKKNGVAQANVPVSFNIVSGTATLGANSAKTDANGKATVTLKSSTPGQVVVSAKTAEMTSALNASAVIFFD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
