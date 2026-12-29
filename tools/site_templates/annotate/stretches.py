@@ -355,23 +355,62 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
-def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",)) -> list[dict]:
+def _named_in(rec, o, theirs, cards: dict) -> list:
+    """The genes of the visitor's file that lie in the frame ``o``, in its reading frame, when none of them is the gene
+    of that frame: one with its stop (drawn with or without it) and its start, or a start codon of its own with no known
+    protein or tag before it. What the file draws says nothing of the rest of a longer frame. [] when one is its gene."""
+    n, out = len(rec.seq), []
+    segs = o.segments or [(o.start, o.end)]
+    size = sum(e - s for s, e in segs)
+    first = o.start if o.strand == 1 else o.end
+    def before(f):          # bases of the frame ahead of it
+        a, b = bounds(f, n)
+        return (a - 1 - first) % n if o.strand == 1 else (first - b) % n
+    for f in theirs:
+        if f.location.strand != o.strand or (bounds(f, n)[1] - bounds(f, n)[0]) % n + 1 != _size(f):
+            continue        # another strand, or a gene in pieces
+        lead = before(f)
+        tail = size - lead - _size(f)
+        if lead % 3 or tail < 0:
+            continue
+        if tail in (0, 3) and (lead == 0 or str(f.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG") and not any(
+                f.location.strand == o.strand and before(f) % 3 == 0 and before(f) + _size(f) <= lead + 3 for f in top_parts(rec) if _in_orf(f, segs) and cards.get(slug_of(f), {}).get("coding"))):
+            return []
+        out.append(f)
+    return out
+
+
+def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",), theirs=()) -> list[dict]:
     """The open reading frames (start codon to stop) with ``least`` codons or more that lie in nothing already drawn,
     as the engine picks them (``unexplained_orfs``), each as a row for the page, with its ``location``. A frame the engine
-    drew already, as a fusion of known parts and unnamed residues, keeps that feature (``location`` None) and its name."""
+    drew already, as a fusion of known parts and unnamed residues, keeps that feature (``location`` None) and its name.
+    ``theirs``: the genes only the visitor's file has. A frame that goes on beyond them is listed too, with them in it (``yours``)."""
     from Bio.SeqFeature import CompoundLocation, SimpleLocation
     n = len(rec.seq)
     drawn = [f for f in rec.features if f.location is not None and f.type != "source" and "minor" not in f.qualifiers.get("tier", [])]
     made = [f for f in drawn if "fusion" in f.qualifiers.get("source", [])]
     rows = []
-    for o in unexplained_orfs(rec, least, set(starts), [f for f in drawn if f not in made]):
+    explained = [f for f in drawn if f not in made]
+    hits = [(o, []) for o in unexplained_orfs(rec, least, set(starts), explained)]
+    if theirs:
+        # the file says which reading frame is the gene's: a longer one on the other strand does not push it out
+        seen, own, longest = {(o.start, o.end, o.strand) for o, _ in hits}, set(map(id, theirs)), {}
+        known = [iv for f in explained if id(f) not in own for iv in spans(f)]
+        for o in detect_orfs(rec, least, set(starts), dedup_alt_starts=False).orfs:       # longest first
+            longest.setdefault((o.strand, o.end if o.strand == 1 else o.start), o)
+        hits = [(o, _named_in(rec, o, theirs, cards)) for o, _ in hits]
+        for o in longest.values():
+            covered = {i for s, e in o.segments or [(o.start, o.end)] for x, y in known for i in range(max(s, x), min(e, y))}
+            if (o.start, o.end, o.strand) not in seen and o.length_aa - len(covered) // 3 >= least and (held := _named_in(rec, o, theirs, cards)):
+                hits.append((o, held))
+    for o, held in hits:
         segs = o.segments or [(o.start, o.end)]
         size = sum(e - s for s, e in segs)
         parts = [SimpleLocation(s, e, o.strand) for s, e in segs]
         row = {"label": f"ORF ({o.length_aa:,} codons)", "start": o.start % n + 1, "end": (o.end - 1) % n + 1, "strand": "-" if o.strand == -1 else "+",
                "codons": o.length_aa, "protein": o.protein_seq, "at": [o.start % n + 1, (o.end - 1) % n + 1][::o.strand],
                "location": parts[0] if len(parts) == 1 else CompoundLocation(parts)}
-        row["seq"] = str(row["location"].extract(rec.seq))
+        row["seq"], row["yours"] = str(row["location"].extract(rec.seq)), held
         inside = sorted((f for f in top_parts(rec) if f in drawn and cards.get(slug_of(f), {}).get("coding") and f.location.strand == o.strand and _in_orf(f, segs)
                          and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq), key=lambda f: (bounds(f, n)[0] - o.start) % n)
         row["holds"] = list(dict.fromkeys(_called(f, cards) for f in inside[::o.strand]))
