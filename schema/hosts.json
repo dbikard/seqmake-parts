@@ -1,17 +1,23 @@
 {
-  "version": "1.1.0",
-  "date": "2026-12-23",
-  "$comment": "Controlled vocabulary for a part's optional top-level 'hosts' field: the organisms or host groups the part is meant to work in. Kept small so it can serve as a browse filter. A part lists every group it is used in (a broad-host-range origin that replicates in E. coli and Pseudomonas lists 'e_coli', 'pseudomonas' and 'bacteria'). 'broader' names the group a value narrows: a filter on a group also returns the parts listed under its narrower values (Bacteria returns E. coli and Bacillus parts; E. coli does not return parts listed only under Bacteria). The bacterial groups are the genera or groups people choose as a chassis; one is added when at least four parts have evidence for it. A value with 'names' is listed only when a source shows the part working in that organism: a functional claim of the part must name it by one of these names, at the start of a word. validate_parts.py enforces the vocabulary; build_catalog.py projects it into catalog.json and index.json and the site uses it as the Organism filter.",
+  "version": "1.2.0",
+  "date": "2026-12-29",
+  "$comment": "Controlled vocabulary for a part's optional top-level 'hosts' field: the organisms or host groups the part is meant to work in. Kept small so it can serve as a browse filter. A part lists every group it is used in (a broad-host-range origin that replicates in E. coli and Pseudomonas lists 'e_coli', 'pseudomonas' and 'bacteria'). 'broader' names the group a value narrows: a filter on a group also returns the parts listed under its narrower values (Bacteria returns E. coli and Bacillus parts; E. coli does not return parts listed only under Bacteria). The bacterial groups are the genera or groups people choose as a chassis; one is added when at least four parts have evidence for it. A value with 'names' is listed only when a source shows the part working in that organism: a functional claim of the part must name it by one of these names, at the start of a word. validate_parts.py enforces the vocabulary; build_catalog.py projects it into catalog.json and index.json and the site uses it as the Organism filter. 'taxon' gives the NCBI Taxonomy numbers of the organisms a value covers (none for in vitro and organism-independent).",
   "hosts": {
     "bacteria": {
       "label": "Bacteria",
       "broader": null,
-      "definition": "Works in bacteria beyond those listed under it: a broad-host-range part (which also lists the narrower groups it has been shown in), a part shown in a bacterium that has no value of its own (Vibrio, Listeria, Acinetobacter), or one whose bacterial hosts are not documented."
+      "definition": "Works in bacteria beyond those listed under it: a broad-host-range part (which also lists the narrower groups it has been shown in), a part shown in a bacterium that has no value of its own (Vibrio, Listeria, Acinetobacter), or one whose bacterial hosts are not documented.",
+      "taxon": [
+        2
+      ]
     },
     "e_coli": {
       "label": "E. coli",
       "broader": "bacteria",
-      "definition": "Works in Escherichia coli (and close enterobacteria): E. coli promoters, RBSs, terminators, ColE1-type and other narrow-host origins, markers selected in E. coli."
+      "definition": "Works in Escherichia coli (and close enterobacteria): E. coli promoters, RBSs, terminators, ColE1-type and other narrow-host origins, markers selected in E. coli.",
+      "taxon": [
+        562
+      ]
     },
     "pseudomonas": {
       "label": "Pseudomonas",
@@ -21,6 +27,9 @@
         "Pseudomonas",
         "P. putida",
         "P. aeruginosa"
+      ],
+      "taxon": [
+        286
       ]
     },
     "agrobacterium": {
@@ -30,6 +39,9 @@
       "names": [
         "Agrobacterium",
         "A. tumefaciens"
+      ],
+      "taxon": [
+        357
       ]
     },
     "bacteroides": {
@@ -40,6 +52,9 @@
         "Bacteroides",
         "B. thetaiotaomicron",
         "B. fragilis"
+      ],
+      "taxon": [
+        816
       ]
     },
     "cyanobacteria": {
@@ -52,6 +67,9 @@
         "Synechocystis",
         "Anabaena",
         "Nostoc"
+      ],
+      "taxon": [
+        1117
       ]
     },
     "bacillus": {
@@ -63,6 +81,9 @@
         "bacilli",
         "B. subtilis",
         "B. megaterium"
+      ],
+      "taxon": [
+        1386
       ]
     },
     "staphylococcus": {
@@ -73,6 +94,9 @@
         "Staphylococcus",
         "staphylococc",
         "S. aureus"
+      ],
+      "taxon": [
+        1279
       ]
     },
     "clostridia": {
@@ -85,6 +109,10 @@
         "clostridi",
         "C. difficile",
         "C. perfringens"
+      ],
+      "taxon": [
+        1485,
+        1870884
       ]
     },
     "lactic_acid_bacteria": {
@@ -98,6 +126,10 @@
         "lactic acid bacteria",
         "L. lactis",
         "L. plantarum"
+      ],
+      "taxon": [
+        1357,
+        33958
       ]
     },
     "streptococcus": {
@@ -111,6 +143,10 @@
         "S. pneumoniae",
         "S. pyogenes",
         "S. suis"
+      ],
+      "taxon": [
+        1301,
+        1350
       ]
     },
     "streptomyces": {
@@ -121,6 +157,9 @@
         "Streptomyces",
         "S. lividans",
         "S. coelicolor"
+      ],
+      "taxon": [
+        1883
       ]
     },
     "mycobacteria": {
@@ -133,6 +172,9 @@
         "M. smegmatis",
         "M. tuberculosis",
         "BCG"
+      ],
+      "taxon": [
+        1762
       ]
     },
     "corynebacterium": {
@@ -143,6 +185,9 @@
         "Corynebacterium",
         "corynebacteri",
         "C. glutamicum"
+      ],
+      "taxon": [
+        1716
       ]
     },
     "rhodococcus": {
@@ -152,47 +197,71 @@
       "names": [
         "Rhodococcus",
         "R. erythropolis"
+      ],
+      "taxon": [
+        1827
       ]
     },
     "yeast": {
       "label": "Yeast",
       "broader": null,
-      "definition": "Works across yeasts (S. cerevisiae and others, e.g. Pichia, S. pombe): heterologous markers selected in yeasts."
+      "definition": "Works across yeasts (S. cerevisiae and others, e.g. Pichia, S. pombe): heterologous markers selected in yeasts.",
+      "taxon": [
+        147537,
+        4896
+      ]
     },
     "s_cerevisiae": {
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "definition": "Works in the budding yeast Saccharomyces cerevisiae: its promoters, terminators, CEN/ARS and 2-micron replicons, auxotrophic markers."
+      "definition": "Works in the budding yeast Saccharomyces cerevisiae: its promoters, terminators, CEN/ARS and 2-micron replicons, auxotrophic markers.",
+      "taxon": [
+        4932
+      ]
     },
     "mammalian": {
       "label": "Mammalian cells",
       "broader": null,
-      "definition": "Works in mammalian cells: mammalian and mammalian-virus promoters, polyA signals and introns, the vertebrate Kozak context, retroviral, lentiviral and AAV vector elements, markers selected in mammalian cells."
+      "definition": "Works in mammalian cells: mammalian and mammalian-virus promoters, polyA signals and introns, the vertebrate Kozak context, retroviral, lentiviral and AAV vector elements, markers selected in mammalian cells.",
+      "taxon": [
+        40674
+      ]
     },
     "insect": {
       "label": "Insect cells",
       "broader": null,
-      "definition": "Works in insect cells: baculovirus promoters, insect transposon ends."
+      "definition": "Works in insect cells: baculovirus promoters, insect transposon ends.",
+      "taxon": [
+        50557
+      ]
     },
     "zebrafish": {
       "label": "Zebrafish",
       "broader": null,
-      "definition": "Works in zebrafish (Danio rerio) embryos and fish: zebrafish promoters and the transposon ends used for zebrafish transgenesis, such as Tol2."
+      "definition": "Works in zebrafish (Danio rerio) embryos and fish: zebrafish promoters and the transposon ends used for zebrafish transgenesis, such as Tol2.",
+      "taxon": [
+        7955
+      ]
     },
     "plants": {
       "label": "Plants",
       "broader": null,
-      "definition": "Works in plant cells: plant and plant-virus promoters and terminators, T-DNA borders, markers selected in plants."
+      "definition": "Works in plant cells: plant and plant-virus promoters and terminators, T-DNA borders, markers selected in plants.",
+      "taxon": [
+        33090
+      ]
     },
     "in_vitro": {
       "label": "In vitro",
       "broader": null,
-      "definition": "Used outside cells: phage RNA polymerase promoters for in vitro transcription, Gateway BP/LR sites, lambda cos for in vitro packaging."
+      "definition": "Used outside cells: phage RNA polymerase promoters for in vitro transcription, Gateway BP/LR sites, lambda cos for in vitro packaging.",
+      "taxon": []
     },
     "any": {
       "label": "Organism-independent",
       "broader": null,
-      "definition": "Works in any organism it is put in: protein tags, cleavage sites, reporters and enzymes stored as protein (the coding sequence is chosen for the host), recombinase and meganuclease sites, cloning sites."
+      "definition": "Works in any organism it is put in: protein tags, cleavage sites, reporters and enzymes stored as protein (the coding sequence is chosen for the host), recombinase and meganuclease sites, cloning sites.",
+      "taxon": []
     }
   }
 }

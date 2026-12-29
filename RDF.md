@@ -195,11 +195,17 @@ into the primary PDFs are filled "when possible" — the exemplars quote the cur
 `.md` (the text actually read) and leave paper figure numbers for the
 review / PDF-extraction pass rather than guessing them.
 
-Ontology mapping is **lazy**: a claim names its inducer/unit/host as a label and
-fills the ChEBI / OM / NCBI-Taxonomy IRI only when verified (`null` otherwise) —
-no guessed IRIs. Worked claims live on `PphlF` (DAPG inducer + ~80× repression)
-and `PtetA` (aTc inducer). Bulk extraction across the catalog, gated by review,
-is the remaining Phase 2 work.
+Outside identifiers live in our own lists, not in each claim, so a number is looked up and corrected in one
+place: `schema/substances.json` (ChEBI) and `schema/hosts.json` (NCBI Taxonomy). An entry without a match has
+none; no IRI is guessed. They give:
+
+| Predicate | On | Value |
+|---|---|---|
+| `cat:hostTaxon` | part | the organisms it is meant to work in, `NCBITaxon_…` |
+| `cat:selectedWith` | resistance part | the substance it is selected with, `CHEBI_…` |
+| `cat:inducerSubstance` | claim | the inducer, `CHEBI_…` (`cat:inducer` keeps the name) |
+| `cat:copiesMin`, `cat:copiesMax`, `cat:copyUnit` | copy number claim | numbers in the source's own unit, with `cat:measuredOn` (plasmid) and `cat:measuredIn` (host) |
+| `cat:excitationPeak`, `cat:emissionPeak` | fluorescence claim | nanometers |
 
 ## Mutability & correction model
 

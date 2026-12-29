@@ -663,6 +663,21 @@ It also reads `provenance.sequence_source`, `provenance.closest_deposit`, the no
 the part page too. They name the public record and how it compares ("UniProt:P0C2P0, identical over 130 aa."), never
 the script, the fetch or the check behind it, and positions are written as bases or residues counted from 1.
 
+## Facts with a fixed form
+
+Some facts are what people choose a part by, and must be comparable between parts. Their claims have a fixed
+`value`, set in `schema/claim_types.json` and checked by `validate_parts.py`:
+
+- `copy_number`: see the next section.
+- `inducer`: `{"inducer": "IPTG"}`, or a list. The name is the one in `schema/substances.json`, which also holds
+  the substance's ChEBI number. A new substance is added there first, with a number read from ChEBI, or `null`
+  when it has none.
+- `fluorescence`: `{"excitation_nm": 488, "emission_nm": 507}`, the two peaks. The light somebody used in an
+  experiment is not a peak.
+
+Older claims that do not have the form yet are listed in `schema/claims_to_convert.json`; convert one, take it out
+of the list, and never add one. `python tools/key_facts.py` prints them.
+
 ## Copy number of an origin
 
 An origin gives the copy number measured for a plasmid that carries it, as a `copy_number` claim with this

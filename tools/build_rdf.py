@@ -25,12 +25,14 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import key_facts  # noqa: E402
 import replicons  # noqa: E402
 from build_catalog import (  # noqa: E402
     CANDIDATE_DIR,
@@ -40,6 +42,8 @@ from build_catalog import (  # noqa: E402
     load_retired,
     parse_part,
 )
+
+HOSTS = json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]
 
 # --------------------------------------------------------------------------
 # Namespaces
@@ -151,6 +155,11 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
         g.add((p, CAT.partType, Literal(part["part_type"])))
     for h in part.get("hosts") or []:
         g.add((p, CAT.host, Literal(h)))
+        for taxon in HOSTS[h]["taxon"]:
+            g.add((p, CAT.hostTaxon, URIRef(f"{key_facts.OBO}NCBITaxon_{taxon}")))
+    for name in key_facts.selected_with(part.get("marker") or ""):
+        if iri := key_facts.substance_iri(name):
+            g.add((p, CAT.selectedWith, URIRef(iri)))
     if part.get("source_accession"):
         acc = part["source_accession"]
         g.add((p, CAT.sourceAccession, Literal(acc)))
@@ -290,6 +299,25 @@ def _claim_source_uri(source: dict) -> URIRef | None:
     return None
 
 
+def add_numbers(g: Graph, cu: URIRef, kind: str, val: dict) -> None:
+    """Copy numbers and colors as numbers, so a query can compare parts. The unit stays the
+    source's own: copies per cell and per chromosome are different measurements."""
+    if kind == "copy_number" and val.get("copies"):
+        if span := key_facts.copies(val["copies"]):
+            g.add((cu, CAT.copiesMin, Literal(Decimal(str(span[0])))))
+            g.add((cu, CAT.copiesMax, Literal(Decimal(str(span[1])))))
+        for key, pred in (("unit", CAT.copyUnit), ("plasmid", CAT.measuredOn), ("host", CAT.measuredIn), ("condition", CAT.condition)):
+            if val.get(key):
+                g.add((cu, pred, Literal(val[key])))
+        for key, pred in (("with_parts", CAT.withPart), ("without_parts", CAT.withoutPart)):
+            for slug in val.get(key) or []:
+                g.add((cu, pred, PART[slug]))
+    # Peaks only: 'excitation_nm' of another kind of claim is often the light somebody used.
+    if kind == "fluorescence":
+        for key, pred in (("excitation_nm", CAT.excitationPeak), ("emission_nm", CAT.emissionPeak)):
+            g.add((cu, pred, Literal(val[key])))
+
+
 def add_functional_claims(g: Graph, part: dict) -> int:
     """Project a part's functional_claims (from its canonical JSON) into the graph
     in the nanopublication shape: each claim is an assertion node carrying its own
@@ -327,8 +355,11 @@ def add_functional_claims(g: Graph, part: dict) -> int:
         if c["type"] in ("dynamic_range", "repression_dynamic_range", "induction_dynamic_range") \
                 and isinstance(val.get("fold"), (int, float)):
             g.add((cu, CAT.foldChange, Literal(val["fold"], datatype=XSD.decimal)))
-        if val.get("inducer"):
-            g.add((cu, CAT.inducer, Literal(val["inducer"])))
+        for name in key_facts.as_list(val.get("inducer")):
+            g.add((cu, CAT.inducer, Literal(name)))
+            if iri := key_facts.substance_iri(name):
+                g.add((cu, CAT.inducerSubstance, URIRef(iri)))
+        add_numbers(g, cu, c["type"], val)
         if val.get("regulation"):
             g.add((cu, CAT.regulation, Literal(val["regulation"])))
         # Assertion provenance (the nanopublication idea, as plain PROV-O), with

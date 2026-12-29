@@ -84,6 +84,34 @@ SELECT DISTINCT ?origin ?host ?tested ?source WHERE {
 }
 ```
 
+## Origins with fewer than 20 copies per cell
+Copies per cell and per chromosome are different measurements: ask for one unit.
+```sparql
+SELECT ?origin ?min ?max ?plasmid ?host WHERE {
+  ?origin cat:hasFunctionalClaim ?c .
+  ?c cat:copyUnit "per cell" ; cat:copiesMin ?min ; cat:copiesMax ?max ;
+     cat:measuredOn ?plasmid ; cat:measuredIn ?host .
+  FILTER(?max < 20)
+} ORDER BY ?max
+```
+
+## Parts that answer to a substance, by its ChEBI number
+`CHEBI_50845` is doxycycline.
+```sparql
+SELECT ?part ?statement WHERE {
+  ?part cat:hasFunctionalClaim ?c .
+  ?c cat:inducerSubstance <http://purl.obolibrary.org/obo/CHEBI_50845> ; rdfs:label ?statement .
+}
+```
+
+## Resistance genes that work in *Bacillus*
+`NCBITaxon_1386` is the genus *Bacillus*.
+```sparql
+SELECT ?part ?substance WHERE {
+  ?part cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1386> ; cat:selectedWith ?substance .
+}
+```
+
 ## Members of each collection
 ```sparql
 SELECT ?collection ?member WHERE {

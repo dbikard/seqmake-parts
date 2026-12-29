@@ -17,6 +17,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import key_facts  # noqa: E402
 import replicons  # noqa: E402
 from so_terms import so_for  # noqa: E402
 
@@ -265,6 +266,7 @@ def problems() -> list[str]:
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
     hosts = host_vocab()
     types = part_types()
+    to_convert = key_facts.waiting()
     out: list[str] = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
@@ -281,6 +283,7 @@ def problems() -> list[str]:
             out.extend(_coordinate_problems(jf.name, data))
             out.extend(_claim_verification_problems(jf.name, data))
             out.extend(_claim_type_problems(jf.name, data))
+            out.extend(key_facts.problems(jf.name, data, to_convert))
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
             out.extend(_part_type_problems(jf.name, data, types))
