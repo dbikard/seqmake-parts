@@ -27,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2      # the merge of the pull request, and main as it was then
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -74,8 +76,7 @@ jobs:
           fi
       - name: changes.json records every rename, sequence change and retirement in the PR
         if: github.event_name == 'pull_request'
-        run: |
-          git fetch --no-tags --depth=1 origin ${{ github.base_ref }}
-          python tools/changes.py check FETCH_HEAD
+        # against the main it was merged with: a part added to main since then is not "removed" by it
+        run: python tools/changes.py check HEAD^1
       - name: Validate RDF against SHACL shapes
         run: pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
