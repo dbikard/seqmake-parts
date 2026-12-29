@@ -245,7 +245,8 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     page.wait_for_function(opened, arg="SpCas9", timeout=5000)
     page.wait_for_timeout(500)
     assert drawn.locator("svg text", has_text="HNH").count()
-    color = page.evaluate("Site.typeColor('editing')")
+    from seqmake.annotate.feature_types import ROLE_COLORS
+    color = ROLE_COLORS["editing"]
     bands = drawn.locator(f'svg path[fill="{color}" i]')
     assert bands.count(), "SpCas9 is not drawn in the color of its card"
     x, y = bands.first.evaluate("(p) => { const m = p.getPointAtLength(p.getTotalLength() * .2).matrixTransform(p.getScreenCTM()); const s = p.ownerSVGElement.querySelector('circle').getBoundingClientRect(), cx = s.x + s.width / 2, cy = s.y + s.height / 2, d = Math.hypot(m.x - cx, m.y - cy); return [m.x - (m.x - cx) / d * 6, m.y - (m.y - cy) / d * 6]; }")

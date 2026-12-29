@@ -218,20 +218,19 @@
       const s = x.slug && !relative(x) && r.insights.stories.find((q) => q.slug === x.slug);
       if (s) { x.story = s; x.first = !seen.has(s.key); seen.add(s.key); }
     }
-    const color = {};
-    for (const x of items) if (x.type) color[x.type] ||= Site.typeColor(x.type);
     // the item a feature of the map belongs to
     const itemOf = (f) => {
       const here = (x) => x.start === f.start + 1 && x.end === f.end;
       return items.find((x) => here(x) && (x.exact === f.label || x.exact === bare(f.label))) || items.find((x) => here(x) && !x.own) || items.find(here);
     };
+    const shade = (x) => x?.type ? { part_type: x.type } : { color: Site.UNKNOWN };
     const features = r.molecule.features.filter((f) => minor || !isMinor(f) || (!f.parent && itemOf(f)?.story)).map((f) => {
       const q = { ...f.qualifiers }; delete q.tier;
       if (f.parent) return { ...f, qualifiers: q, label: name(f.label), parent: name(f.parent) };
       const x = itemOf(f);
-      return { ...f, qualifiers: q, label: name(f.label), color: color[x?.type] || "#94a3b8", item: x };
+      return { ...f, qualifiers: q, label: name(f.label), ...shade(x), item: x };
     });
-    for (const x of items) if (x.within) Object.assign(features.find((f) => f.parent && sits(f, x)), { item: x, color: color[x.type] });
+    for (const x of items) if (x.within) Object.assign(features.find((f) => f.parent && sits(f, x)), { item: x, ...shade(x) });
     mol = { ...r.molecule, features };
     toExact = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
     for (const x of items) {
@@ -261,7 +260,7 @@
     const box = document.querySelector(".map"), sites = cuts ? (shown.restriction_sites || []).filter((e) => e.suppliers >= 6) : undefined;
     const molecule = drawn();
     map = SeqmakePartView.mount(box, molecule, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
-      restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });
+      restrictionSites: sites, onSelect: clicked(() => seq) });
     Site.fit(box);
     seq = SeqmakePartView.mount(document.querySelector(".seqv"), molecule, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
@@ -457,7 +456,7 @@
   // a stretch of the plasmid that is no feature: the feature it touches most is opened, else it is only pointed out
   function goTo(o) {
     if (goToPart((x) => x.start === o.start && x.end === o.end) || (o.slug && goToPart((x) => x.slug === o.slug))) return;
-    const f = { label: "This stretch", type: "misc_feature", strand: 0, start: o.start - 1, end: o.end, qualifiers: {}, color: "#94a3b8" };
+    const f = { label: "This stretch", type: "misc_feature", strand: 0, start: o.start - 1, end: o.end, qualifiers: {}, color: Site.UNKNOWN };
     const base = mol; mol = { ...mol, features: [...mol.features, f] }; sel = kid = null; paint(false); views(); mol = base;
     map.select(key(f)); seq.select(key(f));
   }

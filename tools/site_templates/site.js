@@ -216,20 +216,10 @@ const Site = (() => {
     });
   }
 
-  // ---------------------------------------------------------------- the viewer (shared with seqmake) in the site's look
-  // It is written for dark ground and inverted for light, so a color is given to it inverted: a type
-  // then shows in its own color on white, and as a pale one on black.
-  const ground = (hex) => {
-    const c = [1, 3, 5].map((i) => ((parseInt(hex.slice(i, i + 2), 16) / 255 - .5) / 1.4 + .5) / .95);
-    const m = [[-.574, 1.43, .144], [.426, .43, .144], [.426, 1.43, -.856]];
-    return "#" + m.map((w) => Math.round(255 * Math.min(1, Math.max(0, 1 - w.reduce((a, k, i) => a + k * c[i], 0)))).toString(16).padStart(2, "0")).join("");
-  };
-  function typeColor(t) {
-    const e = document.createElement("i"); e.className = "i-" + t; document.body.append(e);
-    const c = getComputedStyle(e).getPropertyValue("--i").trim(); e.remove();
-    return /^#[0-9a-f]{6}$/i.test(c) ? ground(c) : "#94a3b8";
-  }
-  const MAP = { featureWidth: 30, viewBoxHalf: 290, cropHeight: true, heads: "all", restOpacity: 1, fontSize: 14, labelColor: "#f1f5f9" };
+  // ---------------------------------------------------------------- the viewer, shared with seqmake
+  // It colors a feature by the ``part_type`` it is given, in the colors of this site. What is no part here (a frame
+  // no part covers, a feature of the visitor's own) stays grey: the color would say more than the page knows.
+  const UNKNOWN = "#8e9cb0";
   // The sequence viewer counts the bases that fit on a line when it starts, often before its font has arrived, and
   // counts again only when its width changes: with a narrower font in the meantime, the lines end up too long.
   // So its frame gets one pixel narrower once the font is there. Call it right after mounting the viewer in ``el``.
@@ -249,5 +239,5 @@ const Site = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", () => { paint(); box(); });
-  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, typeColor, MAP, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
+  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, UNKNOWN, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
 })();

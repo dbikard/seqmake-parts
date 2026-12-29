@@ -5,7 +5,7 @@
   if (!box) return;
   const mol = JSON.parse($("script", box).textContent), unit = mol.kind === "protein" ? "residues" : "bases";
   const main = mol.features.find((f) => !f.parent), kids = mol.features.filter((f) => f.parent);
-  if (main) main.color = Site.typeColor(box.dataset.t);
+  if (main) main.part_type = box.dataset.t;
   let map = null, seq = null;
   if (!kids.length) $(".pnote").hidden = true;    // its space is kept for the note of a clicked sub-feature
   const picked = (other) => (f) => {
@@ -14,7 +14,7 @@
     const note = k && [].concat(k.qualifiers?.note || []).join(" ");
     $(".pnote").innerHTML = k ? `<b>${esc(k.label)}</b>, ${unit} ${num(k.start + 1)}–${num(k.end)}${note ? `. ${esc(note)}` : ""}` : "";
   };
-  const o = { selectMain: true, bare: true, mapConfig: Site.MAP }, n = mol.length_bp || mol.watson.length, rows = Math.ceil(n / 70);
+  const o = { selectMain: true, bare: true }, n = mol.length_bp || mol.watson.length, rows = Math.ceil(n / 70);
   // on a short part the sequence shows every sub-feature at once; a map would only repeat it.
   // The viewer has no map of a protein: it would draw the residues as single-stranded DNA.
   if (kids.length && n > 600 && mol.kind !== "protein") {
