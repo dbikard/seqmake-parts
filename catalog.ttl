@@ -42435,10 +42435,12 @@ part:Cas13X_1 a sbol:Component ;
     sbol:hasSequence part:Cas13X_1_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/RKY08123.1> ;
     skos:altLabel "Cas13bt3" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:Cas13X_1_claim_collateral,
+        part:Cas13X_1_claim_inactive_form,
         part:Cas13X_1_claim_pfs,
         part:Cas13X_1_claim_same_as_bt3,
         part:Cas13X_1_claim_small ;
@@ -42446,7 +42448,7 @@ part:Cas13X_1 a sbol:Component ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
     cat:partType "editing" ;
     cat:slug "Cas13X_1" ;
-    cat:sourceAccession "UniParc:UPI00215A0D51" ;
+    cat:sourceAccession "NCBI:RKY08123.1" ;
     cat:worksWith part:Cas13X_1_direct_repeat .
 
 part:Cas13X_1_claim_collateral a cat:FunctionalClaim ;
@@ -42465,6 +42467,26 @@ part:Cas13X_1_claim_collateral a cat:FunctionalClaim ;
     cat:usefulness "high" .
 
 part:Cas13X_1_claim_collateral_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas13X_1_claim_inactive_form a cat:FunctionalClaim ;
+    rdfs:label "With the changes R84A, H89A, R739A and H744A in its HEPN domains, Cas13X.1 is catalytically inactive." ;
+    dcterms:references pubmed:36027912 ;
+    prov:wasDerivedFrom pubmed:36027912 ;
+    prov:wasGeneratedBy part:Cas13X_1_claim_inactive_form_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "we solved the crystal structure of the catalytically inactive dCas13bt3 (R84A/H89A/R739A/H744A)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:Cas13X_1_claim_inactive_form_provenance a prov:Activity ;
     cat:agent "add-part" ;
     cat:fromDoc "full text" ;
     cat:method "ai-extraction" .
@@ -42606,7 +42628,7 @@ part:Cas13X_1_direct_repeat_sequence a sbol:Sequence ;
 
 part:Cas13X_1_sequence a sbol:Sequence ;
     sbol:displayId "Cas13X_1_sequence" ;
-    sbol:elements "MAQVSKQTSKKRELSIDEYQGARKWCFTIAFNKALVNRDKNDGLFVESLLRHEKYSKHDWYDEDTRALIKCSTQAANAKAEALANYFSAYRHSPGCLTFTAEDELRTIMERAYERAIFECRRRETEVIIEFPSLFEGDRITTAGVVFFVSFFVERRVLDRLYGAVSGLKKNEGQYKLTRKALSMYCLKDSRFTKAWDKRVLLFRDILAQLGRIPAEAYEYYHGEQGDKKRANDNEGTNPKRHKDKFIEFALHYLEAQHSEICFGRRHIVREEAGAGDEHKKHRTKGKVVVDFSKKDEDQSYYISKNNVIVRIDKNAGPRSYRMGLNELKYLVLLSLQGKGDDAIAKLYRYRQHVENILDVVKVTDKDNHVFLPRFVLEQHGIGRKAFKQRIDGRVKHVRGVWEKKKAATNEMTLHEKARDILQYVNENCTRSFNPGEYNRLLVCLVGKDVENFQAGLKRLQLAERIDGRVYSIFAQTSTINEMHQVVCDQILNRLCRIGDQKLYDYVGLGKKDEIDYKQKVAWFKEHISIRRGFLRKKFWYDSKKGFAKLVEEHLESGGGQRDVGLDKKYYHIDAIGRFEGANPALYETLARDRLCLMMAQYFLGSVRKELGNKIVWSNDSIELPVEGSVGNEKSIVFSVSDYGKLYVLDDAEFLGRICEYFMPHEKGKIRYHTVYEKGFRAYNDLQKKCVEAVLAFEEKVVKAKKMSEKEGAHYIDFREILAQTMCKEAEKTAVNKVARAFFAHHLKFVIDEFGLFSDVMKKYGIEKEWKFPVK" ;
+    sbol:elements "MAQVSKQTSKKRELSIDEYQGARKWCFTIAFNKALVNRDKNDGLFVESLLRHEKYSKHDWYDEDTRALIKCSTQAANAKAEALRNYFSHYRHSPGCLTFTAEDELRTIMERAYERAIFECRRRETEVIIEFPSLFEGDRITTAGVVFFVSFFVERRVLDRLYGAVSGLKKNEGQYKLTRKALSMYCLKDSRFTKAWDKRVLLFRDILAQLGRIPAEAYEYYHGEQGDKKRANDNEGTNPKRHKDKFIEFALHYLEAQHSEICFGRRHIVREEAGAGDEHKKHRTKGKVVVDFSKKDEDQSYYISKNNVIVRIDKNAGPRSYRMGLNELKYLVLLSLQGKGDDAIAKLYRYRQHVENILDVVKVTDKDNHVFLPRFVLEQHGIGRKAFKQRIDGRVKHVRGVWEKKKAATNEMTLHEKARDILQYVNENCTRSFNPGEYNRLLVCLVGKDVENFQAGLKRLQLAERIDGRVYSIFAQTSTINEMHQVVCDQILNRLCRIGDQKLYDYVGLGKKDEIDYKQKVAWFKEHISIRRGFLRKKFWYDSKKGFAKLVEEHLESGGGQRDVGLDKKYYHIDAIGRFEGANPALYETLARDRLCLMMAQYFLGSVRKELGNKIVWSNDSIELPVEGSVGNEKSIVFSVSDYGKLYVLDDAEFLGRICEYFMPHEKGKIRYHTVYEKGFRAYNDLQKKCVEAVLAFEEKVVKAKKMSEKEGAHYIDFREILAQTMCKEAEKTAVNKVRRAFFHHHLKFVIDEFGLFSDVMKKYGIEKEWKFPVK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
