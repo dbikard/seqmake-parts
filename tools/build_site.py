@@ -44,6 +44,7 @@ import part_filters
 import release
 import source_text
 import vocabulary
+import worked_example
 from build_catalog import BASE_IRI, build_molecule_json, load_hosts  # the real widget contract
 from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
@@ -1167,6 +1168,10 @@ def main() -> int:
     (out / "contribute").mkdir()
     (out / "contribute" / "index.html").write_text(page("Contribute", "Correct a statement or add a part, yourself or with your AI agent. One sentence is enough.",
                                                         (TEMPLATES / "contribute.html").read_text(encoding="utf-8"), "../", here="contribute"), encoding="utf-8")
+    (out / "contribute" / "example").mkdir()
+    (out / "contribute" / "example" / "index.html").write_text(page(
+        "How to write a part", "One small promoter, from its GenBank record to the finished page, step by step.",
+        worked_example.page_body((TEMPLATES / "example.html").read_text(encoding="utf-8")), "../../", here="contribute"), encoding="utf-8")
 
     (out / "privacy").mkdir()
     (out / "privacy" / "index.html").write_text(page("Privacy", "What happens to your sequence, and what Plasmidpedia counts.",
@@ -1195,7 +1200,7 @@ def main() -> int:
         (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "contribute/", "privacy/", "downloads/", "format/", "annotation-rules/", "annotate/", "parts/", "origins/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "contribute/", "contribute/example/", "privacy/", "downloads/", "format/", "annotation-rules/", "annotate/", "parts/", "origins/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

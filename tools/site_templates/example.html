@@ -1,0 +1,49 @@
+<div class="w page prose">
+<h1>How to write a part: a worked example</h1>
+<p>{{NAME}} is a small promoter that already has <a href="../../parts/{{NAME}}/">its page</a>. Here is how you would write it from
+  the start. Follow the same steps with your own part.</p>
+
+<h2>1. See whether we have it</h2>
+<p>Paste its sequence in the search box above. A part can be there under another name, or in a form that differs by a few bases.
+  If yours is a new form of a part we have, you add it as a variant of that part.</p>
+
+<h2>2. Find where its sequence comes from</h2>
+<p>The bases must come from a public record that anyone can open, such as GenBank or UniProt, and never from memory or from
+  your own map. {{NAME}} is in GenBank record KX353595, a plasmid from the lab that built the promoter.</p>
+<p><b>Then choose where it begins and ends.</b> That record marks a longer stretch as the promoter, bases 2789 to 2839. The part
+  begins at its -35 box, base 2805, because the 16 bases before it are not part of the promoter's core. When records or
+  papers disagree on an end, follow one of them and say so.</p>
+
+<h2>3. Make the file</h2>
+<p>With <a href="https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/CONTRIBUTING.md#fix-a-statement">your own copy of the
+  catalog</a>, one command takes the bases from the record and writes down where they came from:</p>
+<pre>{{COMMAND}}</pre>
+<p>It writes a file in <code>parts/candidate/</code>, with the {{LENGTH}} bases, the paper and one feature that covers the whole part.
+  In <code>sequence_source</code>, replace “FILL IN” with why the part has these ends.</p>
+
+<h2>4. Mark what is inside</h2>
+<pre>{{RULER}}</pre>
+<p>Each of these is a sub-feature. This is the -10 box in the file:</p>
+<pre class="wrap">{{FEATURE}}</pre>
+<p><code>start</code> counts from 0 and <code>end</code> is not included. The note says what someone should know when they click it on
+  their own plasmid. Mark only what a source shows or what the bases themselves show.</p>
+
+<h2>5. Say what it is</h2>
+<p>One to three sentences, for someone at the bench who has just found it on a plasmid: what it is, what it is used for, and what it
+  needs to work.</p>
+<blockquote>{{DESCRIPTION}}</blockquote>
+
+<h2>6. Back each statement with a paper</h2>
+<p>What the part does goes in <code>functional_claims</code>. Each statement gives a paper and the paper's own words, and says no more
+  than those words do:</p>
+<pre class="wrap">{{CLAIM}}</pre>
+<p>Leave it <code>pending</code> and <code>false</code>: someone else opens the paper and checks it. A part with no statement yet is welcome too.
+  <a href="../../format/">What each field means</a></p>
+
+<h2>7. Check it and send it</h2>
+<pre>python tools/check_all.py</pre>
+<p>This rebuilds the files made from yours and says what is missing or wrong. Then open a pull request. We read it, check the
+  sources and tell you if something should change.</p>
+<p class="acts"><a class="btn go" href="https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/CONTRIBUTING.md#add-a-missing-part">Open the guide</a>
+  <a class="btn" href="../">Back to Contribute</a></p>
+</div>
