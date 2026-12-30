@@ -52,6 +52,8 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 
 ## Add a missing part
 
+[A worked example](https://plasmidpedia.github.io/contribute/example/) shows these steps on one small promoter.
+
 1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
    parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
 2. Find the deposit its bases come from (GenBank, UniProt), then
