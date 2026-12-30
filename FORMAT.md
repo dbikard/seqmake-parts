@@ -3,7 +3,7 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.2.0.
+the files, so it always matches them. This is version 1.3.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
@@ -134,6 +134,14 @@ The small-molecule/signal that activates or de-represses, ideally with effective
 | `cells` | text |  | Cell line it was shown in. |
 | `mode` | text |  | How it acts, such as 'de-repression'. |
 
+### `constitutive`
+
+The promoter is always on: it needs no inducer, in the host its source names.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `host` | text | always | Species or kind of cells it is always on in. |
+
 ### `strength`
 
 Promoter strength (relative/absolute transcription initiation).
@@ -182,6 +190,17 @@ Organisms/contexts the part is validated or expected to work in.
 | `not_in` | list of texts |  | Where it was shown not to work. |
 | `plasmid` | text |  | The plasmid it was tested in. |
 | `requires` | text |  | What the host must have or be given. |
+
+### `temperature_sensitivity`
+
+Plasmids that replicate with this part are lost when it gets too warm.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `replicates_at_c` | number |  | A temperature in °C at which its source kept the plasmid. |
+| `lost_at_c` | number |  | A temperature in °C at which its source lost the plasmid. |
+| `natural` | true or false |  | True when the natural plasmid is so, without a mutation. |
+| `host` | text |  | Species it was shown in. |
 
 ## Which origins can share a cell
 
@@ -353,6 +372,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | --- | --- |
 | `regulation` | Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal). |
 | `inducer` | The small-molecule/signal that activates or de-represses, ideally with effective concentration. |
+| `constitutive` | The promoter is always on: it needs no inducer, in the host its source names. |
 | `repressor` | The repressor/activator protein acting on the part. |
 | `dynamic_range` | Fold change between ON and OFF (induction or repression); value carries direction + fold. |
 | `leakiness` | Basal/uninduced expression level. |
@@ -381,6 +401,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | `host_range` | Organisms/contexts the part is validated or expected to work in. |
 | `application` | A concrete use the part enables (e.g. dSTORM imaging, two-step purification). |
 | `placement` | N-/C-terminal or positional constraints on use. |
+| `temperature_sensitivity` | Plasmids that replicate with this part are lost when it gets too warm. |
 | `conditions` | Buffer/temperature/redox conditions required or tolerated. |
 | `selection_marker` | Selectable phenotype the part confers. |
 | `incompatibility_group` | Replicon incompatibility/compatibility group. |
@@ -394,6 +415,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.3.0 | 2026-12-30 | Two facts have a fixed form: constitutive (promoters) and temperature_sensitivity (origins and their proteins). |
 | 1.2.0 | 2026-12-29 | Host range and strength statements have a fixed form, and all older statements were converted to theirs. |
 | 1.1.0 | 2026-12-29 | Copy number, inducer and fluorescence statements have a fixed form. Organisms carry NCBI Taxonomy numbers, substances ChEBI numbers. Origins that can share a cell are in replicons.json. |
 | 1.0.0 | 2026-06-14 | First format of the part records. |
