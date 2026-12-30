@@ -24015,8 +24015,9 @@ part:mCMV_promoter a sbol:Component ;
 
 part:mCardinal a sbol:Component ;
     rdfs:label "mCardinal" ;
-    dcterms:description "Monomeric far-red fluorescent protein, excited at 604 nm and emitting at 659 nm. Common red lasers near 635 nm excite it well, which suits imaging in living animals and next to orange-red proteins." ;
-    dcterms:references pubmed:24633408 ;
+    dcterms:description "Far-red fluorescent protein, excited at 604 nm and emitting at 659 nm. Common red lasers near 635 nm excite it well, which suits imaging in living animals and next to orange-red proteins. Later work found it to be a dimer, which can matter in fusions; mKelly2 is a monomeric form." ;
+    dcterms:references pubmed:24633408,
+        pubmed:30425172 ;
     dcterms:title "mCardinal" ;
     sbol:displayId "mCardinal" ;
     sbol:hasFeature part:mCardinal_feature_0,
@@ -24030,7 +24031,8 @@ part:mCardinal a sbol:Component ;
     skos:altLabel "mCardinal far-red fluorescent protein" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:mCardinal_claim_hela,
+    cat:hasFunctionalClaim part:mCardinal_claim_dimer,
+        part:mCardinal_claim_hela,
         part:mCardinal_claim_spectrum ;
     cat:host "any" ;
     cat:partType "fluorescent" ;
@@ -136466,6 +136468,28 @@ part:mCMV_promoter_sequence a sbol:Sequence ;
     sbol:elements "TACTGAGTCATTAGGGACTTTCCAATGGGTTTTGCCCAGTACATAAGGTCAATAGGGGTGAATCAACAGGAAAGTCCCATTGGAGCCAAGTACACTGAGTCAATAGGGACTTTCCATTGGGTTTTGCCCAGTACAAAAGGTCAATAGGGGGTGAGTCAATGGGTTTTTCCCATTATTGGCACGTACATAAGGTCAATAGGGGTGAGTCATTGGGTTTTTCCAGCCAATTTAATTAAAACGCCATGTACTTTCCCACCATTGACGTCAATGGGCTATTGAAACTAATGCAACGTGACCTTTAAACGGTACTTTCCCATAGCTGATTAATGGGAAAGTACCGTTCTCGAGCCAATACACGTCAATGGGAAGTGAAAGGGCAGCCAAAACGTAACACCGCCCCGGTTTTCCCCTGGAAATTCCATATTGGCACGCATTCTATTGGCTGAGCTGCGTTCTACGTGGGTATAAGAGGCGCGACCAGCGTCGGTACCGTCGCAGTCTTCGGTCTGACCACCGTAGAACGCAGAGCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mCardinal_claim_dimer a cat:FunctionalClaim ;
+    rdfs:label "mCardinal is a dimer; monomeric variants were made from it later." ;
+    dcterms:references pubmed:30425172 ;
+    prov:wasDerivedFrom pubmed:30425172 ;
+    prov:wasGeneratedBy part:mCardinal_claim_dimer_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "we report the generation of monomeric variants of HcRed and mCardinal, both far-red dimers" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "choice of a fusion tag" .
+
+part:mCardinal_claim_dimer_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:mCardinal_claim_hela a cat:FunctionalClaim ;
     rdfs:label "In HeLa cells mCardinal was about 50% brighter than the original mNeptune." ;
