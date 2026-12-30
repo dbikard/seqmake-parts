@@ -50,7 +50,7 @@
         if (!shown || busy) return;             // it belongs to a plasmid that is being replaced
         const r = JSON.parse(m.json);
         shown.restriction_sites = r.restriction_sites; offer(r.genbank);
-        if (options) { options.restrictionSites = cutSites(); update(); }        // they come a moment after the map
+        if (map) update();        // they come a moment after the map
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
         orfs.asked = 0; reframe(JSON.parse(m.json));
@@ -141,7 +141,7 @@
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
-  let items = [], mol = null, sel = null, kid = null, minor = false, map = null, options = null, toExact = null;
+  let items = [], mol = null, sel = null, kid = null, minor = false, map = null, toExact = null;
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
@@ -164,7 +164,7 @@
   const orfControl = () => ({
     enabled: orfs.set.shown, setEnabled: (shown) => setOrfs({ shown }), minLengthAa: orfs.set.least, setMinLengthAa: (least) => setOrfs({ least }),
     altStarts: orfs.set.alt, setAltStarts: (alt) => setOrfs({ alt }), count: shown.orfs.length ? `(${shown.orfs.length} unnamed)` : "", loading: !!orfs.asked,
-    note: (orfs.set.least <= 75 ? "At this length, most are there by chance. " : "") + "Genes and proteins that match a part have its name instead.",
+    note: (shown.orfs.length ? `${num(shown.orfs.length)} on this map match${shown.orfs.length === 1 ? "es" : ""} no part. ` : "") + (orfs.set.least <= 75 ? "At this length, most are there by chance. " : "") + "Genes and proteins that match a part have its name instead.",
   });
   const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
   const bare = (label) => label.replace(/_\d+$/, "");
@@ -334,14 +334,13 @@
   function views() {
     // one viewer: the map above the sequence, one menu for both
     const box = document.querySelector(".map"), high = Math.round(Math.min(600, box.clientWidth * .86)) + 400;
-    options = { height: high, panels: ["map", "sequence"], stacked: true, cutSitesOff: true, selectMain: false, bare: true,
-      restrictionSites: cutSites(), onSelect: clicked, orfControl: orfControl() };
-    map = SeqmakePartView.mount(box, drawn(), options);
+    map = SeqmakePartView.mount(box, drawn(), { height: high, panels: ["map", "sequence"], stacked: true, cutSitesOff: true, selectMain: false, bare: true,
+      restrictionSites: cutSites(), onSelect: clicked, orfControl: orfControl() });
     Site.recount(box);
   }
   function update() {                      // other features in the same views
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, molecule = drawn();
-    map.update({ molecule, feature, orfControl: orfControl() });
+    map.update({ molecule, feature, orfControl: orfControl(), restrictionSites: cutSites() });
   }
   function point() {
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]);
@@ -520,7 +519,7 @@
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
   function show(r) {
-    shown = r; sel = kid = null; minor = false; options = null; orfs.asked = 0;
+    shown = r; sel = kid = null; minor = false; map = null; orfs.asked = 0;
     view(true);
     const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
     document.title = `${name}, annotated`;
