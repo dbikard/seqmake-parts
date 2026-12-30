@@ -139,6 +139,10 @@ def test_nothing_is_cut_at_the_edge_of_the_map(viewer):
     assert "blaTEM-116 (AmpR)" in drawn.evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
 
 
+def test_a_plasmid_with_nothing_to_report_shows_nothing_there(viewer):
+    assert viewer.page.inner_text("#findings") == ""        # it once showed the count, 0
+
+
 def test_map_sequence_and_list_stay_on_one_feature(viewer):
     page = viewer.page
     row = page.locator("#feats > li", has_text="Pbla").locator("button").first
