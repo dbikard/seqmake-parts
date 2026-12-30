@@ -178,6 +178,34 @@ def test_a_difference_of_the_copy_is_marked_as_one(page):
     assert page.inner_text(".plist li > p") == "Your copy has an extra A here, after base 32 of the reference sequence."
 
 
+def test_a_shortened_part_says_how_much_of_it_is_left(page):
+    """"bom (1-100)" says nothing to who does not know that bom has 141 bases."""
+    seq = lambda slug: json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"]
+    puc = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
+    ires = seq("EMCV_IRES")
+    text = f"{puc[:2400]}{ires[:32]}A{ires[32:400]}{puc[2400:]}"               # it cuts the resistance gene in two
+    page.goto(page.base + "annotate/")
+    page.set_input_files("input[type=file]", {"name": "t.fasta", "mimeType": "text/plain", "buffer": f">t\n{text}\n".encode()})
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    titles = [x.strip() for x in page.locator("#feats button > b").all_inner_texts()]
+    page.locator("#feats button", has_text="EMCV").first.click()
+    card = page.inner_text("#feats .open .in")
+    kept = int(re.search(r"This copy has bases 1–(\d+) of the 553 of this part\.", card)[1])            # a few bases behind the cut may fit by chance
+    assert 400 <= kept < 410 and f"The last {553 - kept} are missing." in card and "One base differs" not in card, card
+    share = 100 * kept // 553
+    assert f"EMCV IRES {share}% of the part differs: 32insA" in titles, titles
+    assert page.frame_locator(".map iframe").locator("svg text", has_text=f"{share}% of EMCV IRES").count() == 1
+    # in two pieces, neither says that the bases of the other are missing
+    assert sum(x.startswith("blaTEM-116") and "% of the part" in x for x in titles) == 2, titles
+    page.locator("#feats button", has_text="blaTEM-116").first.click()
+    card = page.inner_text("#feats .open .in")
+    assert re.search(r"This piece has residues \d+–\d+ of the 286 of this part\.", card) and "missing" not in card, card
+    # the file to download has the positions
+    with page.expect_download() as got:
+        page.click("#dlgb")
+    assert f"EMCV IRES (1-{kept}" in Path(got.value.path()).read_text(encoding="utf-8")
+
+
 def test_every_page_has_a_link_to_report_a_mistake(page):
     pages = [p for p in SITE.rglob("index.html") if "pyodide" not in p.parts]
     without = [str(p.relative_to(SITE)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")
