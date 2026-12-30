@@ -169,13 +169,13 @@ def test_a_difference_of_the_copy_is_marked_as_one(page):
     assert titles == ["EMCV IRES differs: 32insA", f"EMCV IRES differs: {change}"], titles
     page.locator("#feats button", has_text="32insA").first.click()
     card = page.inner_text("#feats .open .in")
-    assert "Your copy has an extra A after base 32." in card and change not in card             # not the other copy's
-    assert card.index("Your copy has") < card.index("The usual vector copy")                    # before the story
+    assert change not in card                                                                  # not the other copy's
     assert page.locator("[data-kid]", has_text="32insA").count() == 1                           # listed once, and not as a sub-feature
-    assert card.index("Differences from the reference sequence") < card.index("32insA") < card.index("The usual vector copy")
+    assert card.index("Your copy") < card.index("32insA") < card.index("an extra A") < card.index("The usual vector copy")
     assert "Sub-features" not in card or "32insA" not in card.split("Sub-features")[1]
     page.locator("[data-kid]", has_text="32insA").click()
-    assert page.inner_text(".plist li > p") == "Your copy has an extra A here, after base 32 of the reference sequence."
+    told = page.inner_text(".mine .told")
+    assert re.fullmatch(r"Your copy has an extra A here, after base 32 of the reference sequence\. At [\d,]+ of your plasmid\.", told), told
 
 
 def test_a_shortened_part_says_how_much_of_it_is_left(page):
@@ -190,8 +190,8 @@ def test_a_shortened_part_says_how_much_of_it_is_left(page):
     titles = [x.strip() for x in page.locator("#feats button > b").all_inner_texts()]
     page.locator("#feats button", has_text="EMCV").first.click()
     card = page.inner_text("#feats .open .in")
-    kept = int(re.search(r"This copy has bases 1–(\d+) of the 553 of this part\.", card)[1])            # a few bases behind the cut may fit by chance
-    assert 400 <= kept < 410 and f"The last {553 - kept} are missing." in card and "One base differs" not in card, card
+    kept = int(re.search(r"bases 1–(\d+) of 553;", card)[1])            # a few bases behind the cut may fit by chance
+    assert 400 <= kept < 410 and f"the last {553 - kept} are missing" in card and "One base differs" not in card, card
     share = 100 * kept // 553
     assert f"EMCV IRES {share}% of the part differs: 32insA" in titles, titles
     assert page.frame_locator(".map iframe").locator("svg text", has_text=f"{share}% of EMCV IRES").count() == 1
@@ -199,7 +199,7 @@ def test_a_shortened_part_says_how_much_of_it_is_left(page):
     assert sum(x.startswith("blaTEM-116") and "% of the part" in x for x in titles) == 2, titles
     page.locator("#feats button", has_text="blaTEM-116").first.click()
     card = page.inner_text("#feats .open .in")
-    assert re.search(r"This piece has residues \d+–\d+ of the 286 of this part\.", card) and "missing" not in card, card
+    assert re.search(r"this piece: residues \d+–\d+ of 286", card) and "missing" not in card, card
     # the file to download has the positions; it comes a moment after the map
     page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=30000)
     with page.expect_download() as got:

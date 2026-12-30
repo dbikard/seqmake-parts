@@ -272,6 +272,12 @@
     if (!a && !c) return "Your copy differs from the reference sequence here.";
     return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`;
   }
+  function briefly(k) {
+    const [, a, b, c, d, , put] = CHANGE.exec(kidName(k));
+    if (kidName(k).startsWith("Δ")) return "missing";
+    if (put) return `${/\d/.test(put) ? put : put.length === 1 ? "an extra " + put : put} put in`.replace(/^(an extra .+) put in$/, "$1");
+    return b === "*" ? `stop codon instead of ${AA[a]}` : a ? `${AA[b]} instead of ${AA[a]}` : c ? `${d.toUpperCase()} instead of ${c.toUpperCase()}` : "";
+  }
   // E166K of a TEM beta-lactamase is residue 164 of the protein: papers count otherwise
   function numbered(x, k) {
     const c = cards[x.slug], at = k.qualifiers?.residue_numbering && c?.scheme && /^\D*(\d+)/.exec(kidName(k));
@@ -282,20 +288,21 @@
   const differsTag = (what) => ` <i class="diff">differs: ${esc(what)}</i>`;
   // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
   const ONE_CHANGE = /^(?:[A-Z]\d+[A-Z*]|[acgt]-?\d+[acgt]|\d+(?:_\d+)?(?:del)?ins.+|Δ.+|fs@\d+|start lost|\d+ (?:other )?changes?)$/;
-  function title(x) {
-    const label = x.left ? uncut(x.exact) : x.label, left = x.left ? ` <i class="part">${x.left.percent}% of the part</i>` : "";
+  function title(x, open) {
+    const gives = !x.left && x.label !== x.exact && x.label.startsWith(x.exact) ? x.label.slice(x.exact.length) : "";       // " (AmpR)"
+    const label = x.left ? uncut(x.exact) : gives ? x.exact : x.label, left = x.left && !open ? ` <i class="part">${x.left.percent}% of the part</i>` : "";
     const m = x.slug && /^(.+?) ?([[(])([^()[\]]+)([)\]])(_\d+)?$/.exec(label), said = m ? m[3].split(", ") : [];
-    if (m && m[2] === "(" && said.some((t) => /^[A-Z]\d+[A-Z*]$/.test(t))) return esc(label) + left;     // changes of residues stand in [ ]: "dCas9 (D10A, N863A)" is a name
+    if (m && m[2] === "(" && said.some((t) => /^[A-Z]\d+[A-Z*]$/.test(t))) return esc(label + gives) + left;     // changes of residues stand in [ ]: "dCas9 (D10A, N863A)" is a name
     const other = said.filter((t) => !ONE_CHANGE.test(t)), diff = said.filter((t) => ONE_CHANGE.test(t));
-    if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(label) + left;
-    return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "")) + left + differsTag(diff.join(", "));
+    if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(label + gives) + left;
+    return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "") + gives) + left + (open ? "" : differsTag(diff.join(", ")));
   }
   function whatIsLeft({ from, to, of, unit }, others) {
     const one = unit.slice(0, -1), few = (n, side) => `the ${side} ${n === 1 ? one : num(n)}`, lost = [from > 1 && few(from - 1, "first"), to < of && few(of - to, "last")].filter(Boolean);
     const said = lost.join(" and "), many = lost.length > 1 || from > 2 || of - to > 1;
     // in two pieces: what one lacks the other may have
-    if (others) return `This piece has ${unit} ${num(from)}–${num(to)} of the ${num(of)} of this part.`;
-    return `This copy has ${unit} ${num(from)}–${num(to)} of the ${num(of)} of this part.` + (said ? ` T${said.slice(1)} ${many ? "are" : "is"} missing.` : "");
+    const has = `${unit} ${num(from)}–${num(to)} of ${num(of)}`;
+    return others ? `this piece: ${has}` : has + (said ? `; ${said} ${many ? "are" : "is"} missing` : "");
   }
   // the positions a finding gives again
   const POSITIONS = /^These [\d,]+ bp (?:encode residues|match positions) [\d,]+–[\d,]+ of .+?(?:, \d+% of it)?\.(?: |$)(?=[A-Z]|$)/;
@@ -379,6 +386,32 @@
   const notRight = (fs) => suggest("Not right?", { suggest: "finding", part: fs[0].slug || "annotation page", field: "result on the annotation page", private: fs.map((f) => `${f.title}. ${f.text}`).join(" ") });
   // a finding belongs in the card of its part, or of the feature that holds the part
   const about = (q, x) => q.slug && (q.slug === x.slug || (!items.some((y) => y.slug === q.slug) && x.kids.some((k) => k.slug === q.slug && k.start < q.end && k.end >= q.start)));
+  // What differs in this copy, and what else was found about it, in one white box. The changes stand in a line, each a
+  // button that shows it on the map and says more; a sentence that only lists them again is left out.
+  const LISTS = /^Your copy (?:carries|has|lacks) /, NUMBERING = / ?Numbers? in the name: .+?(?:Counted from the start of this part, (?:it is residue|they are residues) [^.]+\.)/g;
+  function yourCopy(x, own) {
+    const marks = x.kids.filter((k) => k.differs), names = new Set(marks.map(kidName));
+    const listed = (t) => {                // every change the sentence names is in the line above it
+      const said = t.match(/\b[A-Z]\d+[A-Z*]|\b[acgt]-?\d+[acgt]\b/g) || [], gone = [...t.matchAll(/lacks (?:base|residue) [A-Z]?([\d,]+)/g)].map((m) => m[1].replace(",", ""));
+      const run = /^Your copy lacks (?:bases|residues) ([\d,]+)–([\d,]+)\.$/.exec(t);
+      if (run) return names.has(`Δ${run[1]}-${run[2]}`.replace(/,/g, ""));
+      return LISTS.test(t) && said.length + gone.length > 0 && !/lacks (?:bases|residues)/.test(t) && said.every((n) => names.has(n)) && gone.every((n) => [...names].some((m) => m.replace(/^Δ[A-Z]?/, "") === n));
+    };
+    const short = (q) => {
+      let t = q.text;
+      if (x.left && q.kind === "piece" && q.start === x.start && /^Matches part of/.test(q.title)) t = t.replace(POSITIONS, "").replace(marks.length ? /(?:^| )(?:One base differs|It differs in \d+ places)\./ : "", "");
+      if (marks.length && DIFFERS.has(q.kind)) t = t.replace(NUMBERING, "").split(/(?<=\.) (?=[A-Z\d])/).filter((u) => !listed(u) && !(x.left && /^It also lacks its (?:first|last) /.test(u))).join(" ");
+      const plain = (x.left && q.kind === "piece") || t !== q.text || /^Your copy (carries|has|lacks|differs)/.test(q.text) || !q.title;
+      t = t.replace(/^Your copy differs from the catalog's .+? (in|at) (?=(?:at least )?\d)/, "It differs $1 ");
+      return t.trim() && `<p>${plain ? "" : `<b>${esc(q.title)}.</b> `}${esc(t)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`;
+    };
+    const left = x.left ? `<span>${whatIsLeft(x.left, items.some((y) => y !== x && y.slug === x.slug && y.left))}</span>` : "";
+    const chip = (k) => { const j = x.kids.indexOf(k); return `<button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}>${esc(kidName(k))}</button>${marks.length === 1 ? `<span>${esc(briefly(k))}</span>` : ""}`; };
+    const on = marks.find((k) => x.kids.indexOf(k) === kid), rest = own.map(short).join("") || (!own.length && !marks.length && x.unlike && !x.left ? `<p>${esc(x.unlike)}</p>` : "");
+    if (!left && !marks.length && !rest) return "";
+    return `<div class="mine"><div class="line"><b>Your copy</b>${left}${marks.map(chip).join("")}</div>`
+      + (on ? `<p class="told">${esc(marks.length === 1 && /instead/.test(briefly(on)) ? numbered(x, on).trim() : noteOf(x, on))} At ${on.end - on.start === 1 ? num(on.end) : `${num(on.start + 1)}–${num(on.end)}`} of your plasmid.</p>` : "") + rest + "</div>";
+  }
   function opened(x) {
     if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
     if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
@@ -395,23 +428,15 @@
     const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
     const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
     const own = shown.insights.findings.filter((q) => about(q, x) && (!twice || !DIFFERS.has(q.kind) || here(q)));
-    // what differs in this copy is no sub-feature of the part: two lists, of one kind of row
     const row = (k) => { const j = x.kids.indexOf(k); return `<li class="deep${k.differs ? 0 : k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${k.end - k.start === 1 ? num(k.end) : `${num(k.start + 1)}–${num(k.end)}`}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`; };
-    const rowsOf = (ks) => `<ul class="plist">${ks.map(row).join("")}</ul>`;
-    const marks = x.kids.filter((k) => k.differs), inside = x.kids.filter((k) => !k.differs);
-    const say = (fs) => fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) || !q.title ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("");
-    const unlike = own.filter((q) => DIFFERS.has(q.kind)), told = (x.left ? `<p>${whatIsLeft(x.left, items.some((y) => y !== x && y.slug === x.slug && y.left))}</p>` : "")
-      + (unlike.length ? say(unlike.map((q) => x.left && q.kind === "piece" && q.start === x.start && /^Matches part of/.test(q.title) ? { ...q, title: "", text: q.text.replace(POSITIONS, "").replace(marks.length ? /(?:^| )(?:One base differs|It differs in \d+ places)\./ : "", "") } : q).filter((q) => q.text)) : x.unlike && !x.left ? `<p>${esc(x.unlike)}</p>` : "");
-    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + say(fs) : "";
-    return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
-      + (c.about ? `<p>${esc(c.about)}</p>` : "") + copyNumber(x)
-      + (told || marks.length ? `<h2>Differences from the reference sequence</h2>${told}${marks.length ? rowsOf(marks) : ""}` : "")
-      + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
-      + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind))) + (own.length ? `<p class="src">${notRight(own)}</p>` : "")
-      + (inside.length ? `<h2>Sub-features</h2>${rowsOf(inside)}` : "")
-      + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
-      + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
-        : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
+    const inside = x.kids.filter((k) => !k.differs), block = (title, h) => h ? `<div><h2>${title}</h2>${h}</div>` : "";
+    return `<div class="in">${relative(x) ? `<p>The closest part here is ${esc(c.name)}:</p>` : ""}<p>${esc(c.about || c.type || "")}</p>`
+      + yourCopy(x, own) + block("Copy number", copyNumber(x))
+      + (s ? `<div class="story"><h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}</div>` : "")
+      + block("Sub-features", inside.length ? `<ul class="plist">${inside.map(row).join("")}</ul>` : "")
+      + `<p class="foot"><a href="${partUrl(x.slug)}">Part page</a>`
+      + suggest("Suggest a correction", { ...(s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
+        : { suggest: "part", part: x.slug, name: c.name }), private: own.map((f) => `${f.title}. ${f.text}`).join(" ") }) + "</p></div>";
   }
   // a gene that cannot be read from its own start says so on the closed card too
   const unread = (x) => x.slug && shown.insights.findings.some((q) => q.kind === "broken" && q.slug === x.slug && q.start === x.start && /has no start codon here/.test(q.title)) ? ' <i class="diff">no start codon here</i>' : "";
@@ -419,7 +444,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x)}${unread(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
+      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x, on)}${on ? "" : unread(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const open = $("feats").querySelector(".open"), panel = $("panel"), li = open.querySelector("[data-kid][aria-current]") || open;
@@ -461,7 +486,7 @@
   function copyNumber(x) {
     return (shown.insights.profile.copies || []).filter((c) => c.slug === x.slug && !x.left).map((c) => {
       const where = c.plasmid.replace(/ \(.*\)$/, "") + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
-      return `<p>Copy number: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).</p>`;
+      return `<p><b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).</p>`;
     }).join("");
   }
 
