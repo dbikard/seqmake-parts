@@ -51,7 +51,7 @@ The modules beside it then prepare what the page says:
 | `findings.py`, `facts.py`, `insights.py` | what is said beside the map |
 | `check.py` | a last look: labels are read again from the sequence |
 
-These modules also run in ordinary Python, which is how `tests/test_annotate_page.py` tries them.
+These modules also run in ordinary Python, which is how `tests/annotate_page/` tries them.
 
 **The page reports what it finds on the sequence.** It names features and measures differences. It does not
 guess what a plasmid is for or what will happen in a cell. A new rule has to help many plasmids and harm none; one
@@ -84,7 +84,7 @@ python -m http.server -d site        # http://127.0.0.1:8000
 ```bash
 ruff check
 python tools/check_all.py                          # rebuilds what is generated, then every check and test
-pytest -q tests/test_annotate_page.py -k fusion    # one file, or a few tests
+pytest -q tests/annotate_page/test_naming.py -k fusion    # one file, or a few tests
 ```
 
 The tests that open a browser also need `python -m playwright install chromium` and the built site; without them they are
