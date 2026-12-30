@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_site as b  # noqa: E402
 
-SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a"]  # a short part, a protein, a map and many sub-features, a long protein
+SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a", "MCS_pUC18_19"]  # a short part, a protein, a map and many sub-features, a long protein, a cloning site
 WIDTHS = [390, 1024, 1300, 1440, 1920]
 
 # A slow start: for half a second the viewer's own font is not there, and what it measures is the visitor's
@@ -116,3 +116,29 @@ def test_a_long_protein_is_shown_once_and_never_as_dna(page):
     page.wait_for_function(f"({ROWS})().rows.length > 0", timeout=60000)
     frames = page.evaluate("() => [...document.querySelectorAll('#viewer iframe')].map(f => f.contentDocument.body.innerText)")
     assert len(frames) == 1 and "ssDNA" not in "".join(frames)
+
+
+@pytest.mark.parametrize("width", [1300, 390])
+def test_the_details_of_a_cut_site_leave_its_line_in_view(page, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(f"{page.base}MCS_pUC18_19/")
+    page.wait_for_function(f"({ROWS})().rows.length > 0", timeout=60000)
+    page.wait_for_timeout(900)
+    page.locator(".pseq").scroll_into_view_if_needed()
+    view = page.frame_locator(".pseq iframe")
+
+    def span(x):                                # top and bottom, from the top of the viewer
+        box, top = x.bounding_box(timeout=3000), page.locator(".pseq iframe").bounding_box()["y"]
+        return box["y"] - top, box["y"] + box["height"] - top
+    for enzyme, where in (("EcoRI", "pos 1-6"), ("HindIII", "pos 52-57")):
+        site = view.get_by_text(enzyme, exact=True).first
+        before = span(site)
+        site.click(timeout=3000)
+        close = view.get_by_title("Close")
+        close.wait_for(timeout=3000)
+        page.wait_for_timeout(300)
+        popup = close.locator("xpath=../..")
+        assert span(site) == pytest.approx(before, abs=1)
+        assert before[0] > 0 and span(popup)[1] <= page.locator(".pseq iframe").bounding_box()["height"]
+        assert where in popup.inner_text(timeout=3000)
+        close.click(timeout=3000)

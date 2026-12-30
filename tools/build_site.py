@@ -444,8 +444,7 @@ def _cut_table(seq: str, cuts: list[dict]) -> str:
     """Each enzyme, where it cuts its site and the ends it leaves: EcoRI, G^AATTC, 5' AATT."""
     rows = []
     for c in cuts:
-        a, top, low = c["recognition_start"], c["cut_watson"], c["cut_crick"]
-        b = a + len(c["recognition_seq"])             # the scan gives 0 for the end of the sequence
+        a, b, top, low = c["recognition_start"], c["recognition_end"], c["cut_watson"], c["cut_crick"]
         cut = E(seq[a:top]) + '<span class="cutmark">^</span>' + E(seq[top:b]) if a <= top <= b else E(seq[a:b])
         end = "blunt" if top == low else f"{'5′' if top < low else '3′'} {seq[min(top, low):max(top, low)]}"
         rows.append(f"<tr><td>{E(c['enzyme'])}</td><td>{a + 1}–{b}</td><td><code>{cut}</code></td><td>{end}</td></tr>")
