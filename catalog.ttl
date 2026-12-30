@@ -1453,6 +1453,7 @@ part:ARS1 a sbol:Component ;
         "autonomously replicating sequence 1" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:ARS1_claim_copy_number_measured ;
     cat:host "s_cerevisiae" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_4932> ;
     cat:partType "origin" ;
@@ -3077,6 +3078,8 @@ part:CEN6-ARS209 a sbol:Component ;
         "yeast centromere/ARS" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:CEN6-ARS209_claim_copy_number_diploid,
+        part:CEN6-ARS209_claim_copy_number_haploid ;
     cat:host "s_cerevisiae" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_4932> ;
     cat:partType "origin" ;
@@ -4174,7 +4177,8 @@ part:CloDF13_ori a sbol:Component ;
         "CloDF13 origin" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:CloDF13_ori_claim_boundaries ;
+    cat:hasFunctionalClaim part:CloDF13_ori_claim_boundaries,
+        part:CloDF13_ori_claim_copy_number_measured ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -11837,6 +11841,7 @@ part:PARS1 a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:PARS1_claim_autonomous_replication,
+        part:PARS1_claim_copy_number_measured,
         part:PARS1_claim_needs_selection,
         part:PARS1_claim_reverse_promoter ;
     cat:host "yeast" ;
@@ -15239,30 +15244,6 @@ part:SV40_enhancer a sbol:Component ;
     cat:partType "enhancer_insulator" ;
     cat:slug "SV40_enhancer" ;
     cat:sourceAccession "GenBank:U47297" .
-
-part:SV40_ori_core a sbol:Component ;
-    rdfs:label "SV40 ori (core)" ;
-    dcterms:description "Smallest piece of the SV40 origin that still replicates in monkey or human cells with the large T antigen, such as COS cells. The sequences beside it in the virus make replication more efficient." ;
-    dcterms:references pubmed:2825183,
-        pubmed:3041016 ;
-    dcterms:title "SV40 ori (core)" ;
-    sbol:displayId "SV40_ori_core" ;
-    sbol:hasFeature part:SV40_ori_core_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SV40_ori_core_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02400> ;
-    skos:altLabel "SV40 core origin" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_ori_core_claim_core,
-        part:SV40_ori_core_claim_enhancer ;
-    cat:host "mammalian" ;
-    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
-    cat:partType "origin" ;
-    cat:slug "SV40_ori_core" ;
-    cat:sourceAccession "GenBank:J02400" .
 
 part:SV40_polyA_signal_early_and_late a sbol:Component ;
     rdfs:label "SV40 polyA signal (early and late)" ;
@@ -18941,6 +18922,32 @@ part:atl_terminator a sbol:Component ;
     cat:partType "terminator" ;
     cat:slug "atl_terminator" ;
     cat:sourceAccession "GenBank:KX085043" .
+
+part:attC_aacC1 a sbol:Component ;
+    rdfs:label "attC (aacC1)" ;
+    dcterms:description "Recombination site of the aacC1 gentamicin resistance cassette, right behind the gene. An integron integrase such as IntI1 joins it to another att site and so moves the cassette." ;
+    dcterms:references pubmed:11257044,
+        pubmed:1311297,
+        pubmed:2549372 ;
+    dcterms:title "attC (aacC1)" ;
+    sbol:displayId "attC_aacC1" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:attC_aacC1_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U12338> ;
+    skos:altLabel "59-be (aacC1)",
+        "aacC1 59-base element",
+        "aacC1 attC site",
+        "attC aacC1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:attC_aacC1_claim_cassette_end ;
+    cat:host "bacteria" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
+    cat:partType "recombination_site" ;
+    cat:slug "attC_aacC1" ;
+    cat:sourceAccession "GenBank:U12338" .
 
 part:attC_aadA1 a sbol:Component ;
     rdfs:label "attC (aadA1)" ;
@@ -25511,7 +25518,8 @@ part:pAMbeta1_ori a sbol:Component ;
         "pIL253 ori" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pAMbeta1_ori_claim_host_range,
+    cat:hasFunctionalClaim part:pAMbeta1_ori_claim_copy_number_high,
+        part:pAMbeta1_ori_claim_host_range,
         part:pAMbeta1_ori_claim_requirement,
         part:pAMbeta1_ori_claim_works_in_bacillus ;
     cat:host "bacillus",
@@ -25627,7 +25635,8 @@ part:pBI143_ori a sbol:Component ;
         "pBI143 replicon" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pBI143_ori_claim_shuttle ;
+    cat:hasFunctionalClaim part:pBI143_ori_claim_copy_number_measured,
+        part:pBI143_ori_claim_shuttle ;
     cat:host "bacteroides" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_816> ;
     cat:partType "origin" ;
@@ -26046,7 +26055,8 @@ part:pSG5_Rep a sbol:Component ;
         "rep (pSG5)" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pSG5_Rep_claim_works_in_streptomyces ;
+    cat:hasFunctionalClaim part:pSG5_Rep_claim_copy_number_measured,
+        part:pSG5_Rep_claim_works_in_streptomyces ;
     cat:host "streptomyces" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1883> ;
     cat:partType "replication" ;
@@ -29116,14 +29126,16 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested false .
 
 <https://w3id.org/seqmake/parts/replicon-pair/ColE1--RSF1030--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:26021570,
+    dcterms:references pubmed:2578886,
+        pubmed:26021570,
         pubmed:32548481,
         <https://www.helmholtz-munich.de/fileadmin-userupload/user__winfried_meining/PEPP/Bacterial_expression_vectors/pRSFDuet-1_map.pdf> ;
+    rdfs:comment "Each raises the copy number of the other." ;
     cat:compatible true ;
     cat:host "e_coli" ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/ColE1>,
         <https://w3id.org/seqmake/parts/replicon/RSF1030> ;
-    cat:tested false .
+    cat:tested true .
 
 <https://w3id.org/seqmake/parts/replicon-pair/ColE1--p15A--e_coli> a cat:RepliconPair ;
     dcterms:references pubmed:1283002,
@@ -29461,6 +29473,15 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/pBL1>,
         <https://w3id.org/seqmake/parts/replicon/pCG1> ;
     cat:tested false .
+
+<https://w3id.org/seqmake/parts/replicon-pair/pBP1--pCB102--clostridia> a cat:RepliconPair ;
+    dcterms:references pubmed:30972463,
+        pubmed:33595667 ;
+    cat:compatible true ;
+    cat:host "clostridia" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1>,
+        <https://w3id.org/seqmake/parts/replicon/pCB102> ;
+    cat:tested true .
 
 <https://w3id.org/seqmake/parts/replicon-pair/pES213--pES213--bacteria> a cat:RepliconPair ;
     dcterms:references pubmed:20923782 ;
@@ -34010,6 +34031,33 @@ part:ARS1_YCplac_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ARS1_YCplac_sequence ;
     sbol:start 496 .
+
+part:ARS1_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "TRP1 RI circle, a 1,453 bp plasmid made only of the yeast TRP1 gene and ARS1, had 100 to 200 copies per cell." ;
+    dcterms:references pubmed:6287231 ;
+    prov:wasDerivedFrom pubmed:6287231 ;
+    prov:wasGeneratedBy part:ARS1_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"100 to 200\", \"host\": \"Saccharomyces cerevisiae\", \"plasmid\": \"TRP1 RI circle (TRP1 and ARS1, no centromere)\", \"unit\": \"per cell\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 200.0 ;
+    cat:copiesMin 100.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae" ;
+    cat:measuredOn "TRP1 RI circle (TRP1 and ARS1, no centromere)" ;
+    cat:sourceQuote "TRP1 RI Circle contains both the TRP1 gene and a sequence called ARS1. This plasmid is found in 100 to 200 copies per cell and is relatively stable during both mitotic and meiotic cell cycles." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:ARS1_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:ARS1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:1536007 ;
@@ -40153,6 +40201,62 @@ part:CEN4_feature_2_range a sbol:Range ;
     sbol:sequence part:CEN4_sequence ;
     sbol:start 123 .
 
+part:CEN6-ARS209_claim_copy_number_diploid a cat:FunctionalClaim ;
+    rdfs:label "In diploid baker's yeast such plasmids had 4 to 8 copies per cell." ;
+    dcterms:references pubmed:23107142 ;
+    prov:wasDerivedFrom pubmed:23107142 ;
+    prov:wasGeneratedBy part:CEN6-ARS209_claim_copy_number_diploid_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"complete synthetic medium, quantitative PCR\", \"copies\": \"4 to 8\", \"host\": \"Saccharomyces cerevisiae BY4743 (diploid)\", \"plasmid\": \"p413, p416 and p41K\", \"unit\": \"per cell\"}" ;
+    cat:condition "complete synthetic medium, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 8.0 ;
+    cat:copiesMin 4.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae BY4743 (diploid)" ;
+    cat:measuredOn "p413, p416 and p41K" ;
+    cat:sourceQuote "In this strain, the low-copy, CEN6/ARSH4 plasmids ranged from 4 to 8 copies per cell and the high copy 2μ plasmids with auxotrophic markers ranged from 28 to 58 copies per cell (Fig. 3b)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CEN6-ARS209_claim_copy_number_diploid_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CEN6-ARS209_claim_copy_number_haploid a cat:FunctionalClaim ;
+    rdfs:label "Plasmids p413 to p416, which carry this element, had 2 to 5 copies per cell in haploid baker's yeast." ;
+    dcterms:references pubmed:23107142 ;
+    prov:wasDerivedFrom pubmed:23107142 ;
+    prov:wasGeneratedBy part:CEN6-ARS209_claim_copy_number_haploid_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"complete synthetic medium, quantitative PCR\", \"copies\": \"2 to 5\", \"host\": \"Saccharomyces cerevisiae BY4741 trp1\\u0394 (haploid)\", \"plasmid\": \"p413, p414, p415 and p416\", \"unit\": \"per cell\"}" ;
+    cat:condition "complete synthetic medium, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 5.0 ;
+    cat:copiesMin 2.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Saccharomyces cerevisiae BY4741 trp1Δ (haploid)" ;
+    cat:measuredOn "p413, p414, p415 and p416" ;
+    cat:sourceQuote "In the BY4741 haploid strain, the low-copy, CEN6/ARSH4 plasmids ranged from 2 to 5 copies per cell and the high copy 2μ plasmids with auxotrophic markers had a wide range of 14 to 34 copies per cell (Fig. 3a)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CEN6-ARS209_claim_copy_number_haploid_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:CEN6-ARS209_sequence a sbol:Sequence ;
     sbol:displayId "CEN6-ARS209_sequence" ;
     sbol:elements "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC" ;
@@ -41766,6 +41870,80 @@ part:CRISPR_leader_S_pyogenes_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CRISPR_leader_type_IV-A3_claim_conserved a cat:FunctionalClaim ;
+    rdfs:label "The 65 bp between the Cas genes and the array are nearly the same in all the type IV-A3 plasmids compared." ;
+    dcterms:references pubmed:32903441 ;
+    prov:wasDerivedFrom pubmed:32903441 ;
+    prov:wasGeneratedBy part:CRISPR_leader_type_IV-A3_claim_conserved_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"length_bp\": 65}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "A highly conserved 65 bp leader sequence occurring between the CRISPR-Cas loci and the CRISPR array was observed in all the sequences" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "gives the limits of the leader" .
+
+part:CRISPR_leader_type_IV-A3_claim_conserved_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_leader_type_IV-A3_claim_crrna_expression a cat:FunctionalClaim ;
+    rdfs:label "The natural leader of a type IV-A3 array from another K. pneumoniae plasmid drove guide RNAs in E. coli." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:CRISPR_leader_type_IV-A3_claim_crrna_expression_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "The expression of the crRNAs was set under the control of the original leader (promoter) sequence as it was found in the CRISPR locus of the IV-A3 CRISPR–Cas system" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows it can drive a guide array" .
+
+part:CRISPR_leader_type_IV-A3_claim_crrna_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_leader_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:CRISPR_leader_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:CRISPR_leader_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_leader_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "CRISPR_leader_type_IV-A3_sequence" ;
+    sbol:elements "CTCCAAAAGCTGGTGGATTTTAGTGGCGCTATTTAATATTTTATAATCAACCGGTTATTTTTAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CRISPR_repeat_E_coli a sbol:Component ;
     rdfs:label "CRISPR repeat (E. coli type I-E)" ;
     dcterms:description "Repeat of the E. coli K-12 CRISPR arrays (type I-E): a spacer between two copies becomes a guide for the Cascade complex, which works with Cas3. Ordinary K-12 represses its Cascade genes, so an added spacer against phage lambda gave no detectable protection. Cas9 plasmids carry a different repeat." ;
@@ -41846,6 +42024,148 @@ part:CRISPR_repeat_S_pyogenes_claim_works_in_streptococcus_provenance a prov:Act
 part:CRISPR_repeat_S_pyogenes_sequence a sbol:Sequence ;
     sbol:displayId "CRISPR_repeat_S_pyogenes_sequence" ;
     sbol:elements "GTTTTAGAGCTATGCTGTTTTGAATGGTCCCAAAAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CRISPR_repeat_type_IV-A3_claim_five_prime_tag a cat:FunctionalClaim ;
+    rdfs:label "Each guide RNA keeps 7 letters of the repeat in front of its spacer." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_five_prime_tag_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"tag_nt\": 7}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "7 nucleotides (positions −6 to 0) in type IV-A3, agrees with our previous RNAseq analysis of both complexes" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says where the transcript is cut" .
+
+part:CRISPR_repeat_type_IV-A3_claim_five_prime_tag_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:CRISPR_repeat_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_claim_new_spacers a cat:FunctionalClaim ;
+    rdfs:label "The system has no Cas1 or Cas2 of its own; it takes up new spacers with those of the type I-E system of its host." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_new_spacers_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "explains why the locus lacks adaptation genes" .
+
+part:CRISPR_repeat_type_IV-A3_claim_new_spacers_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "The target needs a short motif (PAM) directly before it, on the 5' side; AAG works, and a library test also found other motifs such as AHN and KAG." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_pam_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"pam\": [\"AHN\", \"KAG\", \"AGG\", \"GAC\", \"GTG\"], \"side\": \"5'\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 1D" ;
+    cat:sourceQuote "we considered the 5′-AHN-3′, 5′-KAG-3′, 5′-AGG-3′, 5′-GAC-3′, and 5′-GTG-3′ motifs, which were comparatively depleted from the former strain, as type IV-A3 PAMs" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "needed to choose a target" .
+
+part:CRISPR_repeat_type_IV-A3_claim_pam_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:CRISPR_repeat_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_claim_spacer_length a cat:FunctionalClaim ;
+    rdfs:label "The full-length spacers of a type IV-A3 array are 32 bp long." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_type_IV-A3_claim_spacer_length_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"spacer_bp\": 32}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 1B" ;
+    cat:sourceQuote "carry the first four full-length spacers (32 bp each) of the native CRISPR array as targeted protospacers with the 5′-AAG-3′ motif at their 5′ end" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "sets the length of a new spacer" .
+
+part:CRISPR_repeat_type_IV-A3_claim_spacer_length_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "CRISPR_repeat_type_IV-A3_sequence" ;
+    sbol:elements "GTATTCCCCCCGTGTGCGGGGGTTATCGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -42425,7 +42745,7 @@ part:Calmodulin_human_sequence a sbol:Sequence ;
 
 part:Cas13X_1 a sbol:Component ;
     rdfs:label "Cas13X.1" ;
-    dcterms:description "Very small CRISPR enzyme that cuts RNA, used to knock down transcripts in mammalian cells and small enough for AAV vectors. Its shortened, inactive form, fused to a deaminase, serves as an RNA base editor. Once active, it also cuts other RNA nearby." ;
+    dcterms:description "Very small CRISPR enzyme that cuts RNA, used to knock down transcripts in mammalian cells and small enough for AAV vectors. Its shortened, inactive form, fused to a deaminase, serves as an RNA base editor. In the test tube, once it has recognised its target, it also cuts other RNA." ;
     dcterms:references pubmed:33941935,
         pubmed:34462587,
         pubmed:36027912 ;
@@ -42456,11 +42776,12 @@ part:Cas13X_1_claim_collateral a cat:FunctionalClaim ;
     dcterms:references pubmed:34462587 ;
     prov:wasDerivedFrom pubmed:34462587 ;
     prov:wasGeneratedBy part:Cas13X_1_claim_collateral_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "caveat" ;
     cat:claimValue "{}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:sourceQuote "In vitro evaluation of Cas13bt3 showed that Cas13bt also performs target-specific collateral RNA cleavage" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "full text" ;
@@ -42476,11 +42797,12 @@ part:Cas13X_1_claim_inactive_form a cat:FunctionalClaim ;
     dcterms:references pubmed:36027912 ;
     prov:wasDerivedFrom pubmed:36027912 ;
     prov:wasGeneratedBy part:Cas13X_1_claim_inactive_form_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "sequence_variant" ;
     cat:claimValue "{}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:sourceQuote "we solved the crystal structure of the catalytically inactive dCas13bt3 (R84A/H89A/R739A/H744A)" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Results" ;
@@ -42631,6 +42953,482 @@ part:Cas13X_1_sequence a sbol:Sequence ;
     sbol:elements "MAQVSKQTSKKRELSIDEYQGARKWCFTIAFNKALVNRDKNDGLFVESLLRHEKYSKHDWYDEDTRALIKCSTQAANAKAEALRNYFSHYRHSPGCLTFTAEDELRTIMERAYERAIFECRRRETEVIIEFPSLFEGDRITTAGVVFFVSFFVERRVLDRLYGAVSGLKKNEGQYKLTRKALSMYCLKDSRFTKAWDKRVLLFRDILAQLGRIPAEAYEYYHGEQGDKKRANDNEGTNPKRHKDKFIEFALHYLEAQHSEICFGRRHIVREEAGAGDEHKKHRTKGKVVVDFSKKDEDQSYYISKNNVIVRIDKNAGPRSYRMGLNELKYLVLLSLQGKGDDAIAKLYRYRQHVENILDVVKVTDKDNHVFLPRFVLEQHGIGRKAFKQRIDGRVKHVRGVWEKKKAATNEMTLHEKARDILQYVNENCTRSFNPGEYNRLLVCLVGKDVENFQAGLKRLQLAERIDGRVYSIFAQTSTINEMHQVVCDQILNRLCRIGDQKLYDYVGLGKKDEIDYKQKVAWFKEHISIRRGFLRKKFWYDSKKGFAKLVEEHLESGGGQRDVGLDKKYYHIDAIGRFEGANPALYETLARDRLCLMMAQYFLGSVRKELGNKIVWSNDSIELPVEGSVGNEKSIVFSVSDYGKLYVLDDAEFLGRICEYFMPHEKGKIRYHTVYEKGFRAYNDLQKKCVEAVLAFEEKVVKAKKMSEKEGAHYIDFREILAQTMCKEAEKTAVNKVRRAFFHHHLKFVIDEFGLFSDVMKKYGIEKEWKFPVK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas5_type_IV-A3_claim_arginine_loop a cat:FunctionalClaim ;
+    rdfs:label "Arginines 102, 104, 105 and 110 grip the DNA; changing them to alanine ended protection against phage lambda." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas5_type_IV-A3_claim_arginine_loop_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2e" ;
+    cat:sourceQuote "arginines in Cas5’s thumb motif annulled this protection (R102A, R104A, R105A and R110A; they otherwise form extensive polar contacts with the dsDNA phosphate backbone)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "names residues the protein needs" .
+
+part:Cas5_type_IV-A3_claim_arginine_loop_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas5_type_IV-A3_claim_base_editor a cat:FunctionalClaim ;
+    rdfs:label "Cas5 fused to the cytidine deaminase PmCDA1 is a base editor in E. coli; it was used to switch off trpR." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas5_type_IV-A3_claim_base_editor_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "conjugative transfer of the Cas5–PmCDA1 base editor into E. coli deactivated the tryptophan repressor gene, boosting IAA production" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a tested fusion and use" .
+
+part:Cas5_type_IV-A3_claim_base_editor_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas5_type_IV-A3_claim_essential a cat:FunctionalClaim ;
+    rdfs:label "Without Cas5 the system no longer represses its target." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas5_type_IV-A3_claim_essential_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "The IV-A3_Δcas5 system did not affect GFP expression (Supplementary Fig. S2C), indicating that the Cas5 subunit is essential for the formation of IV-A3 ribonucleoprotein (RNP) complex with DNA binding activity strong enough to induce transcriptional downregulation" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows that the gene cannot be left out" .
+
+part:Cas5_type_IV-A3_claim_essential_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas5_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:Cas5_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:Cas5_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Cas5_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas5_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:Cas5_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas5_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "Cas5_type_IV-A3_sequence" ;
+    sbol:elements "MLNFKPYRVIMSSLTPVVISGIAPSLDGILYEALSQAIPSNEPGVVLARLKEILLFNDELGVFHASSLRFGITPEQGIGATTSMRCDYLSPEKLSTAMFSPRTRRGLFTRVLLTGGPTKRRMTTRPAYSAPYLTFDFVGSSEAVEILLNHAHVGVGYDYFSAANGEFNNVTILPLDIDTSISNEGMALRPVPVNSGLNGIKGVSPLIPPYFVGEKLNIVHPAPVRTQLISSLLRG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas6_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:Cas6_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:Cas6_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Cas6_type_IV-A3_claim_position a cat:FunctionalClaim ;
+    rdfs:label "In the complex, Cas6 sits on the 3' end of the guide RNA." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas6_type_IV-A3_claim_position_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 1d, e" ;
+    cat:sourceQuote "Cas6 caps each complex at the 3’-end of the crRNA" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "low" ;
+    cat:usefulnessRationale "places the subunit in the complex" .
+
+part:Cas6_type_IV-A3_claim_position_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas6_type_IV-A3_claim_processing a cat:FunctionalClaim ;
+    rdfs:label "Cas6 cuts the transcript of the CRISPR array into guide RNAs." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas6_type_IV-A3_claim_processing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "Processing of the CRISPR-array-transcribed precursor CRISPR-RNA (pre-crRNA) by Cas6 (Csf5) endoribonucleases yields mature crRNA guides containing individual MGE-derived spacers" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says why a guide array needs this gene" .
+
+part:Cas6_type_IV-A3_claim_processing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas6_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas6_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:Cas6_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas6_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "Cas6_type_IV-A3_sequence" ;
+    sbol:elements "MIFYDNAFRLRISHTSVYRIHQHLDFFMQERKGEKLPYSFKIFPGTGNDSRLLVRTATALELPGEKKRELILSEGHEIKFITSMAIFHKGTKLEGHGRRQFAPSDEASYQMALTKLAKAGLDSRQIVVSGPEFVHIDKGNARRGFMLPVFTVQGAATISNQQEAEMAIVYGVGPKRVFGCGFMHLAGE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas7_type_IV-A3_claim_backbone a cat:FunctionalClaim ;
+    rdfs:label "Six Cas7 subunits form the backbone of the complex." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas7_type_IV-A3_claim_backbone_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"copies_per_complex\": 6}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 1e" ;
+    cat:sourceQuote "Five Cas7 subunits assemble a helical filament along the crRNA spine in type IV-A1, while six subunits form the Cas7-backbone in type IV-A3" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "gives the make-up of the complex" .
+
+part:Cas7_type_IV-A3_claim_backbone_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas7_type_IV-A3_claim_ding_contact a cat:FunctionalClaim ;
+    rdfs:label "Cas7 is the main contact that brings DinG to the complex." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas7_type_IV-A3_claim_ding_contact_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 8" ;
+    cat:sourceQuote "the interface between DinG HD2 α-helices (α22, α23) and Cas7’s palm primarily determines DinG recruitment" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says what links target binding to silencing" .
+
+part:Cas7_type_IV-A3_claim_ding_contact_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas7_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:Cas7_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:Cas7_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Cas7_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas7_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:Cas7_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas7_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "Cas7_type_IV-A3_sequence" ;
+    sbol:elements "MRTLNFNGKISTLEPLTVTVKNAVSTSGHRLPRNGGFNAAPYFPGTSIRGTLRHAAHKVIVDRVGLNADGKSPFDLAEHFMLAQGVDINGEAETFAPGEINAGAELRSKNPLISLFGRWGLSGKVGIGNAIPDGDNQWGMFGGGARSIMFQRDESLMEFLETDQVDRLERLLEEQAEASVDISQIKTEQDALKKAMKSADKDTKAELQIKVRELDEKIQARKDQKQESRESIRRPIDPYEAFITGAELSHRMSIKNATDEEAGLFISALIRFAAEPRFGGHANHNCGLVEAHWTVTTWKPGELVPVTLGEIVITPNGVEITGDELFAMVKAFNENQSFDFTAR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas8_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:Cas8_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:Cas8_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Cas8_type_IV-A3_claim_nuclease_fusion a cat:FunctionalClaim ;
+    rdfs:label "With the nuclease domain of I-TevI fused to its N-terminus, Cas8 makes the system cut the E. coli chromosome, if DinG is left out and an I-TevI site (CNNNG) lies 30 to 32 bp before the PAM." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas8_type_IV-A3_claim_nuclease_fusion_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "We enabled the IV-A3 CRISPR–Cas system to introduce lethal, sequence-specific double-stranded (ds)DNA breaks in the E. coli chromosome by fusing the nuclease domain of the I-TevI nuclease to the Cas8 N-terminus" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract; conditions from Results, Fig 4A and 4F" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a tested fusion site and use" .
+
+part:Cas8_type_IV-A3_claim_nuclease_fusion_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas8_type_IV-A3_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "Cas8 and Cas5 together hold the motif next to the target (PAM); a zinc-finger loop of Cas8 reads it." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:Cas8_type_IV-A3_claim_pam_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2b" ;
+    cat:sourceQuote "the dsDNA 3’-TTN-5’ PAM (ref. 12) is recognized by a bipartite interface involving the Znf-containing N-terminal domain of Cas8 and the thumb motif of Cas5" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says which subunits set the target motif" .
+
+part:Cas8_type_IV-A3_claim_pam_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas8_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas8_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:Cas8_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas8_type_IV-A3_claim_without_cas8 a cat:FunctionalClaim ;
+    rdfs:label "Without Cas8 the complex still binds DNA but represses the target gene less." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:Cas8_type_IV-A3_claim_without_cas8_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2G" ;
+    cat:sourceQuote "this binding does not suppress GFP expression as strongly as in the presence of Cas8" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows what is lost when the gene is missing" .
+
+part:Cas8_type_IV-A3_claim_without_cas8_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cas8_type_IV-A3_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Binds Zn2+ (C30)" ;
+    sbol:displayId "Cas8_type_IV-A3_feature_0" ;
+    sbol:hasLocation part:Cas8_type_IV-A3_feature_0_range ;
+    sbol:role so:0000409 .
+
+part:Cas8_type_IV-A3_feature_0_range a sbol:Range ;
+    sbol:end 30 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Cas8_type_IV-A3_sequence ;
+    sbol:start 30 .
+
+part:Cas8_type_IV-A3_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binds Zn2+ (C33)" ;
+    sbol:displayId "Cas8_type_IV-A3_feature_1" ;
+    sbol:hasLocation part:Cas8_type_IV-A3_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:Cas8_type_IV-A3_feature_1_range a sbol:Range ;
+    sbol:end 33 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Cas8_type_IV-A3_sequence ;
+    sbol:start 33 .
+
+part:Cas8_type_IV-A3_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binds Zn2+ (C58)" ;
+    sbol:displayId "Cas8_type_IV-A3_feature_2" ;
+    sbol:hasLocation part:Cas8_type_IV-A3_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:Cas8_type_IV-A3_feature_2_range a sbol:Range ;
+    sbol:end 58 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Cas8_type_IV-A3_sequence ;
+    sbol:start 58 .
+
+part:Cas8_type_IV-A3_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binds Zn2+ (C61)" ;
+    sbol:displayId "Cas8_type_IV-A3_feature_3" ;
+    sbol:hasLocation part:Cas8_type_IV-A3_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:Cas8_type_IV-A3_feature_3_range a sbol:Range ;
+    sbol:end 61 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Cas8_type_IV-A3_sequence ;
+    sbol:start 61 .
 
 part:CasMINI a sbol:Component ;
     rdfs:label "CasMINI v3.1" ;
@@ -44046,6 +44844,34 @@ part:CloDF13_ori_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "pairwise alignment to GenBank X04466 and J01749 + PMID 6253936 abstract" ;
     cat:method "bioinformatic-alignment" .
+
+part:CloDF13_ori_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid CloDF13 had about 10 copies per cell in E. coli." ;
+    dcterms:references pubmed:4616938 ;
+    prov:wasDerivedFrom pubmed:4616938 ;
+    prov:wasGeneratedBy part:CloDF13_ori_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"segregation experiment in a strain with a temperature-sensitive DNA polymerase I\", \"copies\": \"about 10\", \"host\": \"E. coli\", \"plasmid\": \"CloDF13 (the complete natural plasmid)\", \"unit\": \"per cell\"}" ;
+    cat:condition "segregation experiment in a strain with a temperature-sensitive DNA polymerase I" ;
+    cat:confidence "high" ;
+    cat:copiesMax 10.0 ;
+    cat:copiesMin 10.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli" ;
+    cat:measuredOn "CloDF13 (the complete natural plasmid)" ;
+    cat:sourceQuote "mutant Clo DF13-harboring cells contain an average of 70 Clo DF13 copies per cell, whereas wild-type Clo DF13-harboring cells contain only about 10 Clo DF13 copies per cell." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:CloDF13_ori_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:CloDF13_ori_sequence a sbol:Sequence ;
     sbol:displayId "CloDF13_ori_sequence" ;
@@ -46996,6 +47822,126 @@ part:DhfR_claim_works_in_pseudomonas_provenance a prov:Activity ;
 part:DhfR_sequence a sbol:Sequence ;
     sbol:displayId "DhfR_sequence" ;
     sbol:elements "MKLSLMVAISKNGVIGNGPDIPWSAKGEQLLFKAITYNQWLLVGRKTFESMGALPNRKYAVVTRSSFTSDNENVLIFPSIKDALTNLKKITDHVIVSGGGEIYKSLIDQVDTLHISTIDIEPEGDVYFPEIPSNFRPVFTQDFASNINYSYQIWQKG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:DinG_type_IV-A3_claim_distinct a cat:FunctionalClaim ;
+    rdfs:label "Unlike the DinG of type IV-A1 systems, it has no extra N-terminal domain." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:DinG_type_IV-A3_claim_distinct_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "type IV-A3 DinG features no additional domains, such as the accessory N-terminal domain of type IV-A1 DinG" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "low" ;
+    cat:usefulnessRationale "warns against swapping it with the type IV-A1 protein" .
+
+part:DinG_type_IV-A3_claim_distinct_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:DinG_type_IV-A3_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "Takes up new spacers in its natural host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages." ;
+    dcterms:references pubmed:38754416 ;
+    prov:wasDerivedFrom pubmed:38754416 ;
+    prov:wasGeneratedBy part:DinG_type_IV-A3_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Klebsiella pneumoniae\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:shownIn "Klebsiella pneumoniae" ;
+    cat:sourceQuote "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the organism the system was studied in" .
+
+part:DinG_type_IV-A3_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:DinG_type_IV-A3_claim_recruitment a cat:FunctionalClaim ;
+    rdfs:label "DinG is held by Cas7: changing tyrosine 527 to alanine at that contact abolishes gene silencing." ;
+    dcterms:references pubmed:39468082 ;
+    prov:wasDerivedFrom pubmed:39468082 ;
+    prov:wasGeneratedBy part:DinG_type_IV-A3_claim_recruitment_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 8b" ;
+    cat:sourceQuote "substitutions at the DinG HD2 to Cas7.1 and Cas7.2 palm interfaces (Y527A and R537A/T538W/F539A) abrogated interference, similarly to the non-targeting guide" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "gives a mutation that inactivates the system" .
+
+part:DinG_type_IV-A3_claim_recruitment_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:DinG_type_IV-A3_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:DinG_type_IV-A3_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2D" ;
+    cat:sourceQuote "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the system does and where to aim the guide" .
+
+part:DinG_type_IV-A3_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:DinG_type_IV-A3_claim_without_ding a cat:FunctionalClaim ;
+    rdfs:label "Without DinG the complex represses strongly only when it is aimed at the promoter; targets inside the gene give moderate, low or no repression." ;
+    dcterms:references pubmed:41414668 ;
+    prov:wasDerivedFrom pubmed:41414668 ;
+    prov:wasGeneratedBy part:DinG_type_IV-A3_claim_without_ding_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceFigure "Fig 2F" ;
+    cat:sourceQuote "The IV-A3_ΔdinG system strongly suppressed GFP expression when targeting protospacers located in the promoter region. In contrast, targeting the coding strand in a region that partially overlaps with the promoter, as well as protospacers located in the first half of the gene on the forward strand, resulted in only moderate to low GFP downregulation. The remaining protospacers did not affect GFP expression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows what is lost when the gene is missing" .
+
+part:DinG_type_IV-A3_claim_without_ding_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:DinG_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "DinG_type_IV-A3_sequence" ;
+    sbol:elements "MNTSAVFESAGLSLRKVQQDYIEAAAGALTQDHKVALISAETGVGKTLGYLVPALLILLKNPEAKFVIATNSHALMHQIFRSDRPLLEQIAEQCGIKVTFSRLMGKANYVSLEKVRGLLLMDEFTDLDTVKVLEKLANWSKPLVEFEEEYGELPAQITPEMVTYSIWDDIQDIDDIRLNALSANFIVTTHAMVMVDCMCNHRILGDKENMYLIIDEADIFVDMLEVWKQRRFNLRELTSAFNEHIPRNGVHVIDQLMNDVTSIAGDLHFCSTPAAVALFDNSFNALSKVGREIKNEAARKAFFDCIYSWEMLGLSGGQKGVGVSNKRREPALIAVNPFIGMNVGRYCTQWRSALLTSATLSITSTPETGMEWLCKALGLTSDTISIRKIFSPDVYGSMKLTIAGADFPKVFNDPKEQIFSGQWLKAVVEQLSCIQGPALVLTASHYETRMIANQLGEVSQPVYIQKAGQALSEIIKQYQEKPGILISAGASVGVSPRGENGEQIFQDLIITRIPFLPPDRMKAESLYGYLKERGYSRTFEAVNRNIYLENLRKVIRKAKQSVGRGIRSENDTVRIIILDPRFPEPTDLSSKHRSLEHIIPVRFRREYRSCEILSPAYFEEDIQC" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -79241,6 +80187,34 @@ part:PARS1_claim_autonomous_replication_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
+part:PARS1_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The PARS1 plasmid pPICH-ADE3 had about 30 copies per cell in Pichia pastoris (Komagataella phaffii)." ;
+    dcterms:references pubmed:32614905 ;
+    prov:wasDerivedFrom pubmed:32614905 ;
+    prov:wasGeneratedBy part:PARS1_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"YPD medium with zeocin, quantitative PCR\", \"copies\": \"about 30\", \"host\": \"Komagataella phaffii LA3\", \"plasmid\": \"pPICH-ADE3\", \"unit\": \"per cell\"}" ;
+    cat:condition "YPD medium with zeocin, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 30.0 ;
+    cat:copiesMin 30.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Komagataella phaffii LA3" ;
+    cat:measuredOn "pPICH-ADE3" ;
+    cat:sourceQuote "the strain transformed with centromeric plasmids carried less than one copy per cell, while the replicative plasmid was present at approximately 30 copies per cell." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:PARS1_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:PARS1_claim_needs_selection a cat:FunctionalClaim ;
     rdfs:label "Episomal plasmids need constant selection to stay in K. phaffii (Pichia pastoris)." ;
     dcterms:references pubmed:41028463 ;
@@ -88692,6 +89666,8 @@ part:R6Kgamma_ori a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:R6Kgamma_ori_claim_boundaries,
+        part:R6Kgamma_ori_claim_copy_number_pir,
+        part:R6Kgamma_ori_claim_copy_number_pir116,
         part:R6Kgamma_ori_claim_needs_pi ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
@@ -88722,6 +89698,62 @@ part:R6Kgamma_ori_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "literature" .
+
+part:R6Kgamma_ori_claim_copy_number_pir a cat:FunctionalClaim ;
+    rdfs:label "Vectors with the R6K gamma origin are kept at 15 copies per cell in E. coli strains with the normal pir gene (pir+) in the chromosome." ;
+    dcterms:references pubmed:8125283 ;
+    prov:wasDerivedFrom pubmed:8125283 ;
+    prov:wasGeneratedBy part:R6Kgamma_ori_claim_copy_number_pir_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"pir+ in the chromosome\", \"copies\": \"15\", \"host\": \"E. coli pir+\", \"plasmid\": \"R6K gamma origin vectors\", \"unit\": \"per cell\"}" ;
+    cat:condition "pir+ in the chromosome" ;
+    cat:confidence "high" ;
+    cat:copiesMax 15.0 ;
+    cat:copiesMin 15.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli pir+" ;
+    cat:measuredOn "R6K gamma origin vectors" ;
+    cat:sourceQuote "Escherichia coli hosts were constructed for maintenance of vectors containing the gamma replication origin of the R6K plasmid (oriRR6K gamma) at different copy numbers (15 or 250/cell). Such vectors require the trans-acting II protein (the pir gene product) for replication. New hosts carry pir+ or pir-116 on the chromosome within uidA, the E. coli gene encoding beta-glucuronidase." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:R6Kgamma_ori_claim_copy_number_pir116 a cat:FunctionalClaim ;
+    rdfs:label "The same vectors are kept at 250 copies per cell in E. coli strains with the mutant pir-116 gene." ;
+    dcterms:references pubmed:8125283 ;
+    prov:wasDerivedFrom pubmed:8125283 ;
+    prov:wasGeneratedBy part:R6Kgamma_ori_claim_copy_number_pir116_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"pir-116 in the chromosome\", \"copies\": \"250\", \"host\": \"E. coli pir-116\", \"plasmid\": \"R6K gamma origin vectors\", \"unit\": \"per cell\"}" ;
+    cat:condition "pir-116 in the chromosome" ;
+    cat:confidence "high" ;
+    cat:copiesMax 250.0 ;
+    cat:copiesMin 250.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "E. coli pir-116" ;
+    cat:measuredOn "R6K gamma origin vectors" ;
+    cat:sourceQuote "Escherichia coli hosts were constructed for maintenance of vectors containing the gamma replication origin of the R6K plasmid (oriRR6K gamma) at different copy numbers (15 or 250/cell). Such vectors require the trans-acting II protein (the pir gene product) for replication. New hosts carry pir+ or pir-116 on the chromosome within uidA, the E. coli gene encoding beta-glucuronidase." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:R6Kgamma_ori_claim_copy_number_pir116_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:R6Kgamma_ori_claim_copy_number_pir_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:R6Kgamma_ori_claim_needs_pi a cat:FunctionalClaim ;
     rdfs:label "A plasmid whose only origin is this one replicates only where the pi protein, the product of the pir gene, is made, such as in pir+ or pir-116 strains of E. coli." ;
@@ -90484,6 +91516,28 @@ part:RSF1010_oriV_claim_copy_number_measured a cat:FunctionalClaim ;
 part:RSF1010_oriV_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RSF1010_oriV_claim_needs_rep_proteins a cat:FunctionalClaim ;
+    rdfs:label "This origin needs three proteins of RSF1010: RepA, RepC and the primase RepB'." ;
+    dcterms:references pubmed:1986363 ;
+    prov:wasDerivedFrom pubmed:1986363 ;
+    prov:wasGeneratedBy part:RSF1010_oriV_claim_needs_rep_proteins_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepA, RepB' and RepC of RSF1010\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "If both ssiA and ssiB sites of RSF1010 were replaced by primosome assembly sites, protein RepB' was no longer essential for the replication at this origin, whereas proteins RepA and RepC of RSF1010 were still required." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:RSF1010_oriV_claim_needs_rep_proteins_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:RSF1010_oriV_claim_works_in_cyanobacteria a cat:FunctionalClaim ;
@@ -96452,7 +97506,8 @@ part:SV40_ori a sbol:Component ;
         "SV40 origin of replication" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_ori_claim_copy_number_measured ;
+    cat:hasFunctionalClaim part:SV40_ori_claim_copy_number_measured,
+        part:SV40_ori_claim_needs_t_antigen ;
     cat:host "mammalian" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
     cat:partType "origin" ;
@@ -96486,6 +97541,53 @@ part:SV40_ori_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
+
+part:SV40_ori_claim_needs_t_antigen a cat:FunctionalClaim ;
+    rdfs:label "Replication from this origin depends on the SV40 large T antigen; the 64 bp core of the origin is enough for it." ;
+    dcterms:references pubmed:2825183 ;
+    prov:wasDerivedFrom pubmed:2825183 ;
+    prov:wasGeneratedBy part:SV40_ori_claim_needs_t_antigen_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"SV40 large T antigen\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "the 64-base-pair SV40 core origin that supports T-antigen-dependent DNA replication both in vivo and in vitro" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:SV40_ori_claim_needs_t_antigen_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SV40_ori_core a sbol:Component ;
+    rdfs:label "SV40 ori (core)" ;
+    dcterms:description "Smallest piece of the SV40 origin that still replicates in monkey or human cells with the large T antigen, such as COS cells. The sequences beside it in the virus make replication more efficient." ;
+    dcterms:references pubmed:2825183,
+        pubmed:3041016 ;
+    dcterms:title "SV40 ori (core)" ;
+    sbol:displayId "SV40_ori_core" ;
+    sbol:hasFeature part:SV40_ori_core_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_ori_core_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02400> ;
+    skos:altLabel "SV40 core origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SV40_ori_core_claim_core,
+        part:SV40_ori_core_claim_enhancer ;
+    cat:host "mammalian" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
+    cat:partType "origin" ;
+    cat:slug "SV40_ori_core" ;
+    cat:sourceAccession "GenBank:J02400" ;
+    cat:worksWith part:SV40_large_T_antigen .
 
 part:SV40_ori_core_claim_core a cat:FunctionalClaim ;
     rdfs:label "These 64 bp are enough for replication that depends on the SV40 large T antigen." ;
@@ -115743,6 +116845,34 @@ part:ars1_S_pombe_sequence a sbol:Sequence ;
 part:atl_terminator_sequence a sbol:Sequence ;
     sbol:displayId "atl_terminator_sequence" ;
     sbol:elements "GGATCAAAAGTCATCCCCCCACTATCAATCATGGGGGATGACCTTTGATCCCTTTTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:attC_aacC1_claim_cassette_end a cat:FunctionalClaim ;
+    rdfs:label "Everything of this site but its last 7 bases belongs to the gene cassette and moves with it." ;
+    dcterms:references pubmed:1311297 ;
+    prov:wasDerivedFrom pubmed:1311297 ;
+    prov:wasGeneratedBy part:attC_aacC1_claim_cassette_end_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "gene cassettes as consisting of the gene coding sequences, all except the last 7 bases of the 59-base element found at the 3' end of the gene, and the core site located 5' to the gene" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "what moves with the gene" .
+
+part:attC_aacC1_claim_cassette_end_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:attC_aacC1_sequence a sbol:Sequence ;
+    sbol:displayId "attC_aacC1_sequence" ;
+    sbol:elements "ACCTAACAATTCGTTCAAGCCGAGATCGGCTTCCCGGCCGCGGAGTTGTTCGGTAAATTGTCACAACGCCGCGGCCGCAAAGCGCTCCGGCTTAACTCAGGCGTTAGTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -137328,7 +138458,8 @@ part:ori2 a sbol:Component ;
     skos:altLabel "ori2" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:ori2_claim_copy_number_measured ;
+    cat:hasFunctionalClaim part:ori2_claim_copy_number_measured,
+        part:ori2_claim_needs_repe ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -137360,6 +138491,28 @@ part:ori2_claim_copy_number_measured a cat:FunctionalClaim ;
 part:ori2_claim_copy_number_measured_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:ori2_claim_needs_repe a cat:FunctionalClaim ;
+    rdfs:label "Replication from ori2 needs the initiator protein RepE, which binds four repeats in the origin, and some proteins of the E. coli host." ;
+    dcterms:references pubmed:9003285 ;
+    prov:wasDerivedFrom pubmed:9003285 ;
+    prov:wasGeneratedBy part:ori2_claim_needs_repe_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepE\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "Replication of mini-F plasmids requires the initiator protein RepE, which binds specifically to four iterons within the origin (ori2), as well as some host factors that are involved in chromosomal DNA replication." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:ori2_claim_needs_repe_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:ori2_sequence a sbol:Sequence ;
@@ -138309,6 +139462,33 @@ part:pAL5000_oriM_feature_1_range a sbol:Range ;
     sbol:sequence part:pAL5000_oriM_sequence ;
     sbol:start 1248 .
 
+part:pAMbeta1_ori_claim_copy_number_high a cat:FunctionalClaim ;
+    rdfs:label "High-copy cloning vectors made from pAMβ1 had 45 to 85 copies in Lactococcus lactis." ;
+    dcterms:references pubmed:2844302 ;
+    prov:wasDerivedFrom pubmed:2844302 ;
+    prov:wasGeneratedBy part:pAMbeta1_ori_claim_copy_number_high_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"45-85\", \"host\": \"Lactococcus lactis (then called Streptococcus lactis)\", \"plasmid\": \"pAM\\u03b21 cloning vectors, high-copy form\", \"unit\": \"copies\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 85.0 ;
+    cat:copiesMin 45.0 ;
+    cat:copyUnit "copies" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Lactococcus lactis (then called Streptococcus lactis)" ;
+    cat:measuredOn "pAMβ1 cloning vectors, high-copy form" ;
+    cat:sourceQuote "They carry an easily selectable erythromycin resistance marker, are present at low (6-9) or high (45-85) copy number in S. lactis and possess a convenient polyrestriction site sequence." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pAMbeta1_ori_claim_copy_number_high_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
 part:pAMbeta1_ori_claim_host_range a cat:FunctionalClaim ;
     rdfs:label "Shuttle vectors with this origin work in Lactococcus, Enterococcus, Streptococcus and Lactobacillus." ;
     dcterms:references pubmed:8299952 ;
@@ -138733,6 +139913,34 @@ part:pBBR1_oriV_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pBI143_ori_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid pBI143 had on average about 5 copies per genome in cultures of Bacteroides fragilis; exposure to oxygen raises the number." ;
+    dcterms:references pubmed:38428395 ;
+    prov:wasDerivedFrom pubmed:38428395 ;
+    prov:wasGeneratedBy part:pBI143_ori_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"average over cultures, quantitative PCR\", \"copies\": \"about 5\", \"host\": \"Bacteroides fragilis\", \"plasmid\": \"pBI143 (the complete natural plasmid)\", \"unit\": \"per genome\"}" ;
+    cat:condition "average over cultures, quantitative PCR" ;
+    cat:confidence "medium" ;
+    cat:copiesMax 5.0 ;
+    cat:copiesMin 5.0 ;
+    cat:copyUnit "per genome" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Bacteroides fragilis" ;
+    cat:measuredOn "pBI143 (the complete natural plasmid)" ;
+    cat:sourceQuote "The copy number ratio of pBI143 to its B. fragilis host in culture calculated with qPCR primers was much lower (~5X on average) compared to its approximate copy number ratio in healthy metagenomes (~120X on average)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pBI143_ori_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:pBI143_ori_claim_shuttle a cat:FunctionalClaim ;
     rdfs:label "Plasmids that join pBI143 to pUC19 replicate in both B. fragilis and E. coli." ;
     dcterms:references pubmed:2995313 ;
@@ -138829,6 +140037,7 @@ part:pBP1_RepA a sbol:Component ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1485>,
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884> ;
     cat:partType "replication" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1> ;
     cat:slug "pBP1_RepA" ;
     cat:sourceAccession "UniProt:X5IH74" ;
     cat:worksWith part:pBP1_replicon .
@@ -138911,6 +140120,7 @@ part:pBP1_replicon a sbol:Component ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1485>,
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884> ;
     cat:partType "origin" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pBP1> ;
     cat:slug "pBP1_replicon" ;
     cat:sourceAccession "GenBank:FJ797646" ;
     cat:worksWith part:pBP1_RepA .
@@ -139370,6 +140580,7 @@ part:pCB102_ori a sbol:Component ;
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884>,
         <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
     cat:partType "origin" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pCB102> ;
     cat:slug "pCB102_ori" ;
     cat:sourceAccession "GenBank:HQ263410" ;
     cat:worksWith part:repH .
@@ -140490,7 +141701,8 @@ part:pIP404_replicon a sbol:Component ;
         "pIP404 replication region" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pIP404_replicon_claim_ljungdahlii,
+    cat:hasFunctionalClaim part:pIP404_replicon_claim_copy_number_limosum,
+        part:pIP404_replicon_claim_ljungdahlii,
         part:pIP404_replicon_claim_minimal_origin,
         part:pIP404_replicon_claim_mode,
         part:pIP404_replicon_claim_perfringens ;
@@ -140501,6 +141713,34 @@ part:pIP404_replicon a sbol:Component ;
     cat:slug "pIP404_replicon" ;
     cat:sourceAccession "GenBank:M32882" ;
     cat:worksWith part:pIP404_Rep .
+
+part:pIP404_replicon_claim_copy_number_limosum a cat:FunctionalClaim ;
+    rdfs:label "The pIP404 plasmid pCL2 had about 60 copies per cell in Eubacterium limosum." ;
+    dcterms:references pubmed:35881468 ;
+    prov:wasDerivedFrom pubmed:35881468 ;
+    prov:wasGeneratedBy part:pIP404_replicon_claim_copy_number_limosum_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"liquid culture, quantitative PCR\", \"copies\": \"about 60\", \"host\": \"Eubacterium limosum\", \"plasmid\": \"pCL2\", \"unit\": \"per cell\"}" ;
+    cat:condition "liquid culture, quantitative PCR" ;
+    cat:confidence "high" ;
+    cat:copiesMax 60.0 ;
+    cat:copiesMin 60.0 ;
+    cat:copyUnit "per cell" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Eubacterium limosum" ;
+    cat:measuredOn "pCL2" ;
+    cat:sourceQuote "Our results support the finding that the pIP404 origin of replication is very active in E. limosum, with an average copy number of ∼60 copies per cell under normal liquid culture conditions (Fig. 3a)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pIP404_replicon_claim_copy_number_limosum_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
 
 part:pIP404_replicon_claim_ljungdahlii a cat:FunctionalClaim ;
     rdfs:label "A plasmid with the pIP404 origin, pCL2, transformed Clostridium ljungdahlii at about 1.7 × 10⁴ transformants per microgram of DNA." ;
@@ -142102,6 +143342,28 @@ part:pSC101_ori_claim_copy_number_measured_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:pSC101_ori_claim_needs_repa a cat:FunctionalClaim ;
+    rdfs:label "This origin of about 220 bp works only when the RepA (Rep) protein of pSC101 is supplied; the gene can be elsewhere in the cell." ;
+    dcterms:references pubmed:8376344 ;
+    prov:wasDerivedFrom pubmed:8376344 ;
+    prov:wasGeneratedBy part:pSC101_ori_claim_needs_repa_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"in_trans\": true, \"requires\": \"RepA (Rep) of pSC101\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "The minimal replication origin (ori) of the plasmid pSC101 was defined as an about 220-bp region under the condition that the Rep (or RepA) protein, a plasmid-encoded initiator protein, was supplied in trans." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:pSC101_ori_claim_needs_repa_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
 part:pSC101_ori_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:12501319,
         pubmed:8376344 ;
@@ -142352,6 +143614,33 @@ part:pSC101_par_sequence a sbol:Sequence ;
     sbol:elements "AATGACCTGTCACGGGATAATCCGAAGTGGTCAGACTGGAAAATCAGAGGGCAGGAACTGCTGAACAGCAAAAAGTCAGATAGCACCACATAGCAGACCCGCCATAAAACGCCCTGAGAAGCCCGTGACGGGCTTTTCTTGTATTATGGGTAGTTTCCTTGCATGAATCCATAAAAGGCGCCTGTAGTGCCATTTACCCCCATTCACTGCCAGAGCCGTGAGCGCAGCGAACTGAATGTCACGAAAAAGACAGCGACTCAGGTGCCTGATGGTCGGAGACAAAAGGAATATTCAGCGATTTGCCCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pSG5_Rep_claim_copy_number_measured a cat:FunctionalClaim ;
+    rdfs:label "The natural plasmid pSG5 of Streptomyces ghanaensis has about 20 to 50 copies per chromosome." ;
+    dcterms:references pubmed:18297777 ;
+    prov:wasDerivedFrom pubmed:18297777 ;
+    prov:wasGeneratedBy part:pSG5_Rep_claim_copy_number_measured_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"condition\": \"\", \"copies\": \"20-50\", \"host\": \"Streptomyces (strain used for the measurement not stated in the abstract)\", \"plasmid\": \"pSG5 (the complete natural plasmid)\", \"unit\": \"per chromosome\"}" ;
+    cat:confidence "high" ;
+    cat:copiesMax 50.0 ;
+    cat:copiesMin 20.0 ;
+    cat:copyUnit "per chromosome" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:measuredIn "Streptomyces (strain used for the measurement not stated in the abstract)" ;
+    cat:measuredOn "pSG5 (the complete natural plasmid)" ;
+    cat:sourceQuote "The cryptic plasmid pSG5 of Streptomyces ghanaensis 5/1B (DSM 2932) was characterized to have a molecular size of 12.7 kb and approximate copy number of 20-50 per chromosome." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how many copies a cell holds" .
+
+part:pSG5_Rep_claim_copy_number_measured_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:pSG5_Rep_claim_works_in_streptomyces a cat:FunctionalClaim ;
     rdfs:label "pSG5 is a natural, temperature-sensitive plasmid of Streptomyces ghanaensis and the replicon of the pGM vectors." ;
@@ -142702,6 +143991,7 @@ part:pT181_dso a sbol:Component ;
     cat:hasFunctionalClaim part:pT181_dso_claim_copy_number,
         part:pT181_dso_claim_incompatibility_group,
         part:pT181_dso_claim_minimal_origin,
+        part:pT181_dso_claim_needs_repc,
         part:pT181_dso_claim_origin_extent ;
     cat:host "staphylococcus" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1279> ;
@@ -142777,6 +144067,28 @@ part:pT181_dso_claim_minimal_origin a cat:FunctionalClaim ;
 part:pT181_dso_claim_minimal_origin_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pT181_dso_claim_needs_repc a cat:FunctionalClaim ;
+    rdfs:label "Replication of pT181 needs the RepC protein that the plasmid encodes." ;
+    dcterms:references pubmed:6956881 ;
+    prov:wasDerivedFrom pubmed:6956881 ;
+    prov:wasGeneratedBy part:pT181_dso_claim_needs_repc_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requires\": \"RepC\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
+    cat:sourceQuote "the coding sequence for the repC protein, which is uniquely required for pT181 plasmid replication" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protein must be supplied" .
+
+part:pT181_dso_claim_needs_repc_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
 part:pT181_dso_claim_origin_extent a cat:FunctionalClaim ;
@@ -142932,7 +144244,7 @@ part:pUB110_RepU_sequence a sbol:Sequence ;
 
 part:pUB110_dso a sbol:Component ;
     rdfs:label "pUB110 dso" ;
-    dcterms:description "Site where the Staphylococcus aureus plasmid pUB110 starts and ends its replication, used in shuttle vectors for Gram-positive bacteria. It needs the initiator protein RepU; vectors with this origin carry the gene for it close by." ;
+    dcterms:description "Site where the Staphylococcus aureus plasmid pUB110 starts and ends its replication, used in shuttle vectors for Gram-positive bacteria. It needs the initiator protein RepU." ;
     dcterms:references pubmed:2722752,
         pubmed:2845367,
         pubmed:7596815 ;
@@ -143000,12 +144312,12 @@ part:pUB110_dso_claim_needs_RepU a cat:FunctionalClaim ;
     dcterms:references pubmed:2845367 ;
     prov:wasDerivedFrom pubmed:2845367 ;
     prov:wasGeneratedBy part:pUB110_dso_claim_needs_RepU_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"does_not_work_with\": \"RepH of pC194\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:sourceQuote "RepH (the pC194 replication initiation protein) failed to initiate replication in trans at oriU." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" ;
@@ -143021,12 +144333,12 @@ part:pUB110_dso_claim_nick_site a cat:FunctionalClaim ;
     dcterms:references pubmed:2722752 ;
     prov:wasDerivedFrom pubmed:2722752 ;
     prov:wasGeneratedBy part:pUB110_dso_claim_nick_site_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"positions\": \"4299-4292 (M19465)\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:sourceQuote "These results localize the nick generated by the pUB110 Rep protein to 8 bp, between bp 11 and 18, of the 18-bp sequence" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Results" ;
@@ -143042,12 +144354,12 @@ part:pUB110_dso_claim_termination a cat:FunctionalClaim ;
     dcterms:references pubmed:2722752 ;
     prov:wasDerivedFrom pubmed:2722752 ;
     prov:wasGeneratedBy part:pUB110_dso_claim_termination_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"length_bp\": 18}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:sourceQuote "While the 18 bp are necessary and sufficient for accurate termination, a larger sequence including the 18 bp may be required for initiation." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Results" ;
@@ -143063,12 +144375,12 @@ part:pUB110_dso_claim_works_in_bacillus a cat:FunctionalClaim ;
     dcterms:references pubmed:2722752 ;
     prov:wasDerivedFrom pubmed:2722752 ;
     prov:wasGeneratedBy part:pUB110_dso_claim_works_in_bacillus_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"hosts\": [\"Staphylococcus aureus\", \"Bacillus subtilis\"]}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-29"^^xsd:date ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-30"^^xsd:date ;
     cat:shownIn "Bacillus subtilis",
         "Staphylococcus aureus" ;
     cat:sourceQuote "This plasmid was originally isolated from S. aureus (22) and was found to be replicative in B. subtilis (17)." ;
@@ -147490,6 +148802,7 @@ part:repH a sbol:Component ;
         <http://purl.obolibrary.org/obo/NCBITaxon_1870884>,
         <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
     cat:partType "replication" ;
+    cat:replicon <https://w3id.org/seqmake/parts/replicon/pCB102> ;
     cat:slug "repH" ;
     cat:sourceAccession "NCBI:ABU90834.1" ;
     cat:worksWith part:pCB102_ori .
@@ -159449,60 +160762,6 @@ part:SUMO a sbol:Component ;
     cat:sourceAccession "UniProt:Q12306" ;
     cat:worksWith part:Ulp1 .
 
-part:SV40_large_T_antigen a sbol:Component ;
-    rdfs:label "SV40 large T antigen" ;
-    dcterms:description "Protein of the monkey virus SV40 that starts replication at the SV40 origin. Cells that make it, such as COS and 293T, multiply transfected plasmids carrying that origin. It is also an oncoprotein that transforms cells." ;
-    dcterms:references pubmed:11243895,
-        pubmed:31991682,
-        pubmed:6260373 ;
-    dcterms:title "SV40 large T antigen" ;
-    sbol:displayId "SV40_large_T_antigen" ;
-    sbol:hasFeature part:SV40_large_T_antigen_feature_0,
-        part:SV40_large_T_antigen_feature_1,
-        part:SV40_large_T_antigen_feature_10,
-        part:SV40_large_T_antigen_feature_11,
-        part:SV40_large_T_antigen_feature_12,
-        part:SV40_large_T_antigen_feature_13,
-        part:SV40_large_T_antigen_feature_14,
-        part:SV40_large_T_antigen_feature_15,
-        part:SV40_large_T_antigen_feature_16,
-        part:SV40_large_T_antigen_feature_17,
-        part:SV40_large_T_antigen_feature_18,
-        part:SV40_large_T_antigen_feature_19,
-        part:SV40_large_T_antigen_feature_2,
-        part:SV40_large_T_antigen_feature_20,
-        part:SV40_large_T_antigen_feature_21,
-        part:SV40_large_T_antigen_feature_22,
-        part:SV40_large_T_antigen_feature_23,
-        part:SV40_large_T_antigen_feature_3,
-        part:SV40_large_T_antigen_feature_4,
-        part:SV40_large_T_antigen_feature_5,
-        part:SV40_large_T_antigen_feature_6,
-        part:SV40_large_T_antigen_feature_7,
-        part:SV40_large_T_antigen_feature_8,
-        part:SV40_large_T_antigen_feature_9 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SV40_large_T_antigen_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03070> ;
-    skos:altLabel "LTAg",
-        "SV40 LT",
-        "TAg",
-        "large T antigen" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:SV40_large_T_antigen_claim_cos,
-        part:SV40_large_T_antigen_claim_oncoprotein,
-        part:SV40_large_T_antigen_claim_replication ;
-    cat:host "mammalian" ;
-    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
-    cat:partType "replication" ;
-    cat:slug "SV40_large_T_antigen" ;
-    cat:sourceAccession "UniProt:P03070" ;
-    cat:worksWith part:SV40_ori,
-        part:SV40_ori_pcDNA3 .
-
 part:SV40_ori_core_sequence a sbol:Sequence ;
     sbol:displayId "SV40_ori_core_sequence" ;
     sbol:elements "CACTACTTCTGGAATAGCTCAGAGGCCGAGGCGGCCTCGGCCTCTGCATAAATAAAAAAAATTA" ;
@@ -163856,6 +165115,7 @@ part:RSF1010_oriV a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:RSF1010_oriV_claim_copy_number_measured,
+        part:RSF1010_oriV_claim_needs_rep_proteins,
         part:RSF1010_oriV_claim_works_in_cyanobacteria ;
     cat:host "bacteria",
         "cyanobacteria",
@@ -163943,6 +165203,61 @@ part:SV40_enhancer_sequence a sbol:Sequence ;
     sbol:elements "GTGTGTCAGTTAGGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCAGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SV40_large_T_antigen a sbol:Component ;
+    rdfs:label "SV40 large T antigen" ;
+    dcterms:description "Protein of the monkey virus SV40 that starts replication at the SV40 origin. Cells that make it, such as COS and 293T, multiply transfected plasmids carrying that origin. It is also an oncoprotein that transforms cells." ;
+    dcterms:references pubmed:11243895,
+        pubmed:31991682,
+        pubmed:6260373 ;
+    dcterms:title "SV40 large T antigen" ;
+    sbol:displayId "SV40_large_T_antigen" ;
+    sbol:hasFeature part:SV40_large_T_antigen_feature_0,
+        part:SV40_large_T_antigen_feature_1,
+        part:SV40_large_T_antigen_feature_10,
+        part:SV40_large_T_antigen_feature_11,
+        part:SV40_large_T_antigen_feature_12,
+        part:SV40_large_T_antigen_feature_13,
+        part:SV40_large_T_antigen_feature_14,
+        part:SV40_large_T_antigen_feature_15,
+        part:SV40_large_T_antigen_feature_16,
+        part:SV40_large_T_antigen_feature_17,
+        part:SV40_large_T_antigen_feature_18,
+        part:SV40_large_T_antigen_feature_19,
+        part:SV40_large_T_antigen_feature_2,
+        part:SV40_large_T_antigen_feature_20,
+        part:SV40_large_T_antigen_feature_21,
+        part:SV40_large_T_antigen_feature_22,
+        part:SV40_large_T_antigen_feature_23,
+        part:SV40_large_T_antigen_feature_3,
+        part:SV40_large_T_antigen_feature_4,
+        part:SV40_large_T_antigen_feature_5,
+        part:SV40_large_T_antigen_feature_6,
+        part:SV40_large_T_antigen_feature_7,
+        part:SV40_large_T_antigen_feature_8,
+        part:SV40_large_T_antigen_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_large_T_antigen_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03070> ;
+    skos:altLabel "LTAg",
+        "SV40 LT",
+        "TAg",
+        "large T antigen" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SV40_large_T_antigen_claim_cos,
+        part:SV40_large_T_antigen_claim_oncoprotein,
+        part:SV40_large_T_antigen_claim_replication ;
+    cat:host "mammalian" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_40674> ;
+    cat:partType "replication" ;
+    cat:slug "SV40_large_T_antigen" ;
+    cat:sourceAccession "UniProt:P03070" ;
+    cat:worksWith part:SV40_ori,
+        part:SV40_ori_core,
+        part:SV40_ori_pcDNA3 .
 
 part:SrpR_sequence a sbol:Sequence ;
     sbol:displayId "SrpR_sequence" ;
@@ -167099,9 +168414,17 @@ part:unc-119_C_elegans_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+<https://w3id.org/seqmake/parts/replicon/pBP1> a cat:Replicon ;
+    rdfs:label "pBP1" ;
+    cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/pCB102> .
+
 <https://w3id.org/seqmake/parts/replicon/pBST1> a cat:Replicon ;
     rdfs:label "pBST1" ;
     cat:incompatibleWith <https://w3id.org/seqmake/parts/replicon/pUB110> .
+
+<https://w3id.org/seqmake/parts/replicon/pCB102> a cat:Replicon ;
+    rdfs:label "pCB102" ;
+    cat:compatibleWith <https://w3id.org/seqmake/parts/replicon/pBP1> .
 
 <https://w3id.org/seqmake/parts/replicon/pJV1> a cat:Replicon ;
     rdfs:label "pJV1" ;
@@ -167145,6 +168468,12 @@ part:CMV_pcDNA3_form_sequence a sbol:Sequence ;
 part:CadC_sequence a sbol:Sequence ;
     sbol:displayId "CadC_sequence" ;
     sbol:elements "MQQPVVRVGEWLVTPSINQISRNGRQLTLEPRLIDLLVFFAQHSGEVLSRDELIDNVWKRSIVTNHVVTQSISELRKSLKDNDEDSPVYIATVPKRGYKLMVPVIWYSEEEGEEIMLSSPPPIPEAVPATDSPSHSLNIQNTATPPEQSPVKSKRFTTFWVWFFFLLSLGICVALVAFSSLDTRLPMSKSRILLNPRDIDINMVNKSCNSWSSPYQLSYAIGVGDLVATSLNTFSTFMVHDKINYNIDEPSSSGKTLSIAFVNQRQYRAQQCFMSIKLVDNADGSTMLDKRYVITNGNQLAIQNDLLESLSKALNQPWPQRMQETLQKILPHRGALLTNFYQAHDYLLHGDDKSLNRASELLGEIVQSSPEFTYARAEKALVDIVRHSQHPLDEKQLAALNTEIDNIVTLPELNNLSIIYQIKAVSALVKGKTDESYQAINTGIDLEMSWLNYVLLGKVYEMKGMNREAADAYLTAFNLRPGANTLYWIENGIFQTSVPYVVPYLDKFLASE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas8_type_IV-A3_sequence a sbol:Sequence ;
+    sbol:displayId "Cas8_type_IV-A3_sequence" ;
+    sbol:elements "MNHPVESVYSALTSILLPYMGEPVPVQRNCSCCGRAPSEFDGVGFELVNAYRERVVHCRPCQTFFVSAPELMGVENPKKPTTGQKFGMWSGVGAVINVEDNSSVLLAPQGVVNKLPEHFFDHVEVITATSGQHLEYLFNTELKFPLIYIQNFGVKTYELVRSLRVSLSADAIYTCADQLLTRQNEVLYMLDLKKAKELHQEIKNYSKKEMDIFIRTVTLLAYSRITPEAASNEFKKNNLIPLLLLLPTDPHQRLSILHLLKKV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -168175,6 +169504,39 @@ part:CMV_with_TSS_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CRISPR_leader_type_IV-A3 a sbol:Component ;
+    rdfs:label "CRISPR leader (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Leader between the last Cas gene and the CRISPR array of the type IV-A3 systems on Klebsiella plasmids. A study in E. coli used the natural leader of such a system to drive its guide RNAs." ;
+    dcterms:references pubmed:32903441,
+        pubmed:38754416,
+        pubmed:41414668 ;
+    dcterms:title "CRISPR leader (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "CRISPR_leader_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CRISPR_leader_type_IV-A3_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "type IV-A3 CRISPR leader" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CRISPR_leader_type_IV-A3_claim_conserved,
+        part:CRISPR_leader_type_IV-A3_claim_crrna_expression,
+        part:CRISPR_leader_type_IV-A3_claim_hosts ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "promoter" ;
+    cat:slug "CRISPR_leader_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_repeat_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:Cas8_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
 part:CRISPR_repeat_S_pyogenes a sbol:Component ;
     rdfs:label "CRISPR repeat (S. pyogenes)" ;
     dcterms:description "Repeat of the natural Cas9 CRISPR array of Streptococcus pyogenes. To make guides from an array, place each spacer between two repeats: tracrRNA pairs with them, and RNase III then helps cut out the individual guide RNAs." ;
@@ -168212,11 +169574,232 @@ part:CRISPR_repeat_S_pyogenes a sbol:Component ;
         part:nCas9_H840A,
         part:tracrRNA_S_pyogenes .
 
+part:CRISPR_repeat_type_IV-A3 a sbol:Component ;
+    rdfs:label "CRISPR repeat (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Repeat of the type IV-A3 CRISPR arrays found on Klebsiella plasmids. A 32-letter spacer between two copies becomes a guide RNA that silences the matching gene. It works with the five Cas proteins of the system, and the target must follow a short motif such as AAG." ;
+    dcterms:references pubmed:32903441,
+        pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "CRISPR repeat (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "CRISPR_repeat_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CRISPR_repeat_type_IV-A3_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "type IV-A3 CRISPR repeat" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CRISPR_repeat_type_IV-A3_claim_five_prime_tag,
+        part:CRISPR_repeat_type_IV-A3_claim_hosts,
+        part:CRISPR_repeat_type_IV-A3_claim_new_spacers,
+        part:CRISPR_repeat_type_IV-A3_claim_pam,
+        part:CRISPR_repeat_type_IV-A3_claim_silencing,
+        part:CRISPR_repeat_type_IV-A3_claim_spacer_length ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "rna" ;
+    cat:slug "CRISPR_repeat_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:Cas8_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
 part:CaMV_polyA_signal_177_sequence a sbol:Sequence ;
     sbol:displayId "CaMV_polyA_signal_177_sequence" ;
     sbol:elements "TTTCTCCATAAATAATGTGTGAGTAGTTTCCCGATAAGGGAAATTAGGGTTCTTATAGGGTTTCGCTCATGTGTTGAGCATATAAGAAACCCTTAGTATGTATTTGTATTTGTAAAATACTTCTATCAATAAAATTTCTAATTCCTAAAACCAAAATCCAGTACTAAAATCCAGATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cas5_type_IV-A3 a sbol:Component ;
+    rdfs:label "Cas5 (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Cas5 subunit of the type IV-A3 CRISPR complex, which silences genes instead of cutting DNA. It holds the front end of the guide RNA and helps to grip the DNA next to the target. The system does not work without it." ;
+    dcterms:references pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "Cas5 (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "Cas5_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Cas5_type_IV-A3_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "Cas5 (type IV-A3)",
+        "Csf3 (type IV-A3)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Cas5_type_IV-A3_claim_arginine_loop,
+        part:Cas5_type_IV-A3_claim_base_editor,
+        part:Cas5_type_IV-A3_claim_essential,
+        part:Cas5_type_IV-A3_claim_hosts,
+        part:Cas5_type_IV-A3_claim_silencing ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "editing" ;
+    cat:slug "Cas5_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:CRISPR_repeat_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:Cas8_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
+part:Cas6_type_IV-A3 a sbol:Component ;
+    rdfs:label "Cas6 (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Enzyme of the type IV-A3 CRISPR system that cuts the long CRISPR transcript into single guide RNAs. It stays on the guide RNA as part of the complex, which silences genes instead of cutting DNA. Silencing also takes the other Cas proteins of the system and a guide RNA." ;
+    dcterms:references pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "Cas6 (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "Cas6_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Cas6_type_IV-A3_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "Cas6 (type IV-A3)",
+        "Cas6e/f (type IV-A3)",
+        "Csf5 (type IV-A3)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Cas6_type_IV-A3_claim_hosts,
+        part:Cas6_type_IV-A3_claim_position,
+        part:Cas6_type_IV-A3_claim_processing,
+        part:Cas6_type_IV-A3_claim_silencing ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "editing" ;
+    cat:slug "Cas6_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:CRISPR_repeat_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:Cas8_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
+part:Cas7_type_IV-A3 a sbol:Component ;
+    rdfs:label "Cas7 (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Backbone subunit of the type IV-A3 CRISPR complex, which silences genes instead of cutting DNA. Six copies line up along the guide RNA. Silencing also takes the other Cas proteins of the system and a guide RNA." ;
+    dcterms:references pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "Cas7 (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "Cas7_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Cas7_type_IV-A3_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "Cas7 (type IV-A3)",
+        "Csf2 (type IV-A3)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Cas7_type_IV-A3_claim_backbone,
+        part:Cas7_type_IV-A3_claim_ding_contact,
+        part:Cas7_type_IV-A3_claim_hosts,
+        part:Cas7_type_IV-A3_claim_silencing ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "editing" ;
+    cat:slug "Cas7_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:CRISPR_repeat_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas8_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
+part:Cas8_type_IV-A3 a sbol:Component ;
+    rdfs:label "Cas8 (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Small Cas8 subunit of the type IV-A3 CRISPR complex, which silences genes instead of cutting DNA. It helps to recognize the short motif next to the target and to bring in the helicase DinG. Silencing also takes the other Cas proteins of the system and a guide RNA." ;
+    dcterms:references pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "Cas8 (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "Cas8_type_IV-A3" ;
+    sbol:hasFeature part:Cas8_type_IV-A3_feature_0,
+        part:Cas8_type_IV-A3_feature_1,
+        part:Cas8_type_IV-A3_feature_2,
+        part:Cas8_type_IV-A3_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Cas8_type_IV-A3_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "Cas8 (type IV-A3)",
+        "Cas8-like protein (type IV-A3)",
+        "Csf1 (type IV-A3)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Cas8_type_IV-A3_claim_hosts,
+        part:Cas8_type_IV-A3_claim_nuclease_fusion,
+        part:Cas8_type_IV-A3_claim_pam,
+        part:Cas8_type_IV-A3_claim_silencing,
+        part:Cas8_type_IV-A3_claim_without_cas8 ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "editing" ;
+    cat:slug "Cas8_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:CRISPR_repeat_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:DinG_type_IV-A3 .
+
+part:DinG_type_IV-A3 a sbol:Component ;
+    rdfs:label "DinG (K. pneumoniae type IV-A3)" ;
+    dcterms:description "Helicase of the type IV-A3 CRISPR system. The other Cas proteins find the target with a guide RNA and DinG then joins them, which silences genes around the target without cutting the DNA. Without DinG, only targets in or close to a promoter are repressed well." ;
+    dcterms:references pubmed:38754416,
+        pubmed:39468082,
+        pubmed:41414668 ;
+    dcterms:title "DinG (K. pneumoniae type IV-A3)" ;
+    sbol:displayId "DinG_type_IV-A3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:DinG_type_IV-A3_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JBDIXN010000002> ;
+    skos:altLabel "CasDinG (type IV-A3)",
+        "Csf4 (type IV-A3)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:DinG_type_IV-A3_claim_distinct,
+        part:DinG_type_IV-A3_claim_hosts,
+        part:DinG_type_IV-A3_claim_recruitment,
+        part:DinG_type_IV-A3_claim_silencing,
+        part:DinG_type_IV-A3_claim_without_ding ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2>,
+        <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
+    cat:partType "editing" ;
+    cat:slug "DinG_type_IV-A3" ;
+    cat:sourceAccession "GenBank:JBDIXN010000002" ;
+    cat:worksWith part:CRISPR_leader_type_IV-A3,
+        part:CRISPR_repeat_type_IV-A3,
+        part:Cas5_type_IV-A3,
+        part:Cas6_type_IV-A3,
+        part:Cas7_type_IV-A3,
+        part:Cas8_type_IV-A3 .
 
 part:EF1a_lentiGuide_sequence a sbol:Sequence ;
     sbol:displayId "EF1a_lentiGuide_sequence" ;
@@ -168724,7 +170307,8 @@ part:pSC101_ori a sbol:Component ;
     cat:documented true ;
     cat:hasFunctionalClaim part:pSC101_ori_claim_copy_number_measured,
         part:pSC101_ori_claim_copy_number_measured_2,
-        part:pSC101_ori_claim_copy_number_measured_3 ;
+        part:pSC101_ori_claim_copy_number_measured_3,
+        part:pSC101_ori_claim_needs_repa ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -171122,11 +172706,6 @@ part:SARS-CoV-2_spike_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-cat:Replicon a owl:Class ;
-    rdfs:label "Replicon" ;
-    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
-    skos:definition "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon." .
-
 part:FnCas12a_sequence a sbol:Sequence ;
     sbol:displayId "FnCas12a_sequence" ;
     sbol:elements "MSIYQEFVNKYSLSKTLRFELIPQGKTLENIKARGLILDDEKRAKDYKKAKQIIDKYHQFFIEEILSSVCISEDLLQNYSDVYFKLKKSDDDNLQKDFKSAKDTIKKQISEYIKDSEKFKNLFNQNLIDAKKGQESDLILWLKQSKDNGIELFKANSDITDIDEALEIIKSFKGWTTYFKGFHENRKNVYSSNDIPTSIIYRIVDDNLPKFLENKAKYESLKDKAPEAINYEQIKKDLAEELTFDIDYKTSEVNQRVFSLDEVFEIANFNNYLNQSGITKFNTIIGGKFVNGENTKRKGINEYINLYSQQINDKTLKKYKMSVLFKQILSDTESKSFVIDKLEDDSDVVTTMQSFYEQIAAFKTVEEKSIKETLSLLFDDLKAQKLDLSKIYFKNDKSLTDLSQQVFDDYSVIGTAVLEYITQQIAPKNLDNPSKKEQELIAKKTEKAKYLSLETIKLALEEFNKHRDIDKQCRFEEILANFAAIPMIFDEIAQNKDNLAQISIKYQNQGKKDLLQASAEDDVKAIKDLLDQTNNLLHKLKIFHISQSEDKANILDKDEHFYLVFEECYFELANIVPLYNKIRNYITQKPYSDEKFKLNFENSTLANGWDKNKEPDNTAILFIKDDKYYLGVMNKKNNKIFDDKAIKENKGEGYKKIVYKLLPGANKMLPKVFFSAKSIKFYNPSEDILRIRNHSTHTKNGSPQKGYEKFEFNIEDCRKFIDFYKQSISKHPEWKDFGFRFSDTQRYNSIDEFYREVENQGYKLTFENISESYIDSVVNQGKLYLFQIYNKDFSAYSKGRPNLHTLYWKALFDERNLQDVVYKLNGEAELFYRKQSIPKKITHPAKEAIANKNKDNPKKESVFEYDLIKDKRFTEDKFFFHCPITINFKSSGANKFNDEINLLLKEKANDVHILSIDRGERHLAYYTLVDGKGNIIKQDTFNIIGNDRMKTNYHDKLAAIEKDRDSARKDWKKINNIKEMKEGYLSQVVHEIAKLVIEYNAIVVFEDLNFGFKRGRFKVEKQVYQKLEKMLIEKLNYLVFKDNEFDKTGGVLRAYQLTAPFETFKKMGKQTGIIYYVPAGFTSKICPVTGFVNQLYPKYESVSKSQEFFSKFDKICYNLDKGYFEFSFDYKNFGDKAAKGKWTIASFGSRLINFRNSDKNHNWDTREVYPTKELEKLLKDYSIEYGHGECIKAAICGESDKKFFAKLTSVLNTILQMRNSKTGTELDYLISPVADVNGNFFDSRQAPKNMPQDADANGAYHIGLKGLMLLGRIKNNQEGKKLNLVIKNEEYFEFVQNRNN" ;
@@ -171138,6 +172717,11 @@ part:AsCas12a_sequence a sbol:Sequence ;
     sbol:elements "MTQFEGFTNLYQVSKTLRFELIPQGKTLKHIQEQGFIEEDKARNDHYKELKPIIDRIYKTYADQCLQLVQLDWENLSAAIDSYRKEKTEETRNALIEEQATYRNAIHDYFIGRTDNLTDAINKRHAEIYKGLFKAELFNGKVLKQLGTVTTTEHENALLRSFDKFTTYFSGFYENRKNVFSAEDISTAIPHRIVQDNFPKFKENCHIFTRLITAVPSLREHFENVKKAIGIFVSTSIEEVFSFPFYNQLLTQTQIDLYNQLLGGISREAGTEKIKGLNEVLNLAIQKNDETAHIIASLPHRFIPLFKQILSDRNTLSFILEEFKSDEEVIQSFCKYKTLLRNENVLETAEALFNELNSIDLTHIFISHKKLETISSALCDHWDTLRNALYERRISELTGKITKSAKEKVQRSLKHEDINLQEIISAAGKELSEAFKQKTSEILSHAHAALDQPLPTTLKKQEEKEILKSQLDSLLGLYHLLDWFAVDESNEVDPEFSARLTGIKLEMEPSLSFYNKARNYATKKPYSVEKFKLNFQMPTLASGWDVNKEKNNGAILFVKNGLYYLGIMPKQKGRYKALSFEPTEKTSEGFDKMYYDYFPDAAKMIPKCSTQLKAVTAHFQTHTTPILLSNNFIEPLEITKEIYDLNNPEKEPKKFQTAYAKKTGDQKGYREALCKWIDFTRDFLSKYTKTTSIDLSSLRPSSQYKDLGEYYAELNPLLYHISFQRIAEKEIMDAVETGKLYLFQIYNKDFAKGHHGKPNLHTLYWTGLFSPENLAKTSIKLNGQAELFYRPKSRMKRMAHRLGEKMLNKKLKDQKTPIPDTLYQELYDYVNHRLSHDLSDEARALLPNVITKEVSHEIIKDRRFTSDKFFFHVPITLNYQAANSPSKFNQRVNAYLKEHPETPIIGIDRGERNLIYITVIDSTGKILEQRSLNTIQQFDYQKKLDNREKERVAARQAWSVVGTIKDLKQGYLSQVIHEIVDLMIHYQAVVVLENLNFGFKSKRTGIAEKAVYQQFEKMLIDKLNCLVLKDYPAEKVGGVLNPYQLTDQFTSFAKMGTQSGFLFYVPAPYTSKIDPLTGFVDPFVWKTIKNHESRKHFLEGFDFLHYDVKTGDFILHFKMNRNLSFQRGLPGFMPAWDIVFEKNETQFDAKGTPFIAGKRIVPVIENHRFTGRYRDLYPANELIALLEEKGIVFRDGSNILPKLLENDDSHAIDTMVALIRSVLQMRNSNAATGEDYINSPVRDLNGVCFDSRFQNPEWPMDADANGAYHIALKGQLLLNHLKESKDLKLQNGISNQDWLAYIQELRN" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+cat:Replicon a owl:Class ;
+    rdfs:label "Replicon" ;
+    rdfs:isDefinedBy <https://w3id.org/seqmake/parts/ns> ;
+    skos:definition "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon." .
 
 <https://w3id.org/seqmake/parts/ns> a owl:Ontology ;
     dcterms:description "The terms Plasmidpedia uses beside SBOL 3, the Sequence Ontology, PROV-O and Dublin Core." ;
