@@ -155,6 +155,26 @@ def test_a_picked_sub_feature_says_what_it_is(page):
     assert page.locator(".plist li > p").count() == 1 and "Every plasmid with the pUC origin has this base" in page.inner_text(".plist li > p")
 
 
+def test_a_difference_of_the_copy_is_marked_as_one(page):
+    """Not "EMCV IRES (32insA)", which may be the name of the part: the title gives the part, a tag the difference."""
+    ires = json.loads(next((ROOT / "parts").glob("*/EMCV_IRES.json")).read_text(encoding="utf-8"))["sequence"]
+    puc = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
+    other = {"A": "C", "C": "A", "G": "T", "T": "G"}[ires[300]]
+    seq = f"{puc}{ires[:32]}A{ires[32:]}{puc[600:680]}{ires[:300]}{other}{ires[301:]}"
+    page.goto(page.base + "annotate/")
+    page.set_input_files("input[type=file]", {"name": "t.fasta", "mimeType": "text/plain", "buffer": f">t\n{seq}\n".encode()})
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    titles = [x.strip() for x in page.locator("#feats button > b").all_inner_texts() if "EMCV" in x]
+    change = f"{ires[300].lower()}301{other.lower()}"
+    assert titles == ["EMCV IRES differs: 32insA", f"EMCV IRES differs: {change}"], titles
+    page.locator("#feats button", has_text="32insA").first.click()
+    card = page.inner_text("#feats .open .in")
+    assert "Your copy has an extra A after base 32." in card and change not in card             # not the other copy's
+    assert card.index("Your copy has") < card.index("The usual vector copy")                    # before the story
+    page.locator("[data-kid]", has_text="32insA").click()
+    assert page.inner_text(".plist li > p") == "Your copy has an extra A here, after base 32 of the reference sequence."
+
+
 def test_every_page_has_a_link_to_report_a_mistake(page):
     pages = [p for p in SITE.rglob("index.html") if "pyodide" not in p.parts]
     without = [str(p.relative_to(SITE)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")

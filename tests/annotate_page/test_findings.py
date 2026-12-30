@@ -504,3 +504,14 @@ def test_a_shortened_promoter_is_told_though_an_origin_lies_in_it(page):
     q = _part("PSV40")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 2321) + q[61:136] + "G" + q[137:] + _filler(300, 2322))
     assert any("without its first 61 bases" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_base_put_in_or_left_out_is_told_in_words(page):
+    ires = _part("EMCV_IRES")
+    def told(s):
+        r = _annotate(page, _filler(300, 81) + s + _filler(300, 82))
+        return " ".join(f["text"] for f in r["insights"]["findings"] if f["slug"] == "EMCV_IRES")
+    assert "Your copy has an extra A after base 32." in told(ires[:32] + "A" + ires[32:])
+    assert "Your copy lacks base " in told(ires[:100] + ires[101:])
+    assert "Your copy carries " in told(ires[:100] + {"A": "C", "C": "A", "G": "T", "T": "G"}[ires[100]] + ires[101:])
