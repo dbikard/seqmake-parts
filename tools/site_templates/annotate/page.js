@@ -141,7 +141,7 @@
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
-  let items = [], mol = null, sel = null, kid = null, minor = false, remarks = false, map = null, options = null, toExact = null;
+  let items = [], mol = null, sel = null, kid = null, minor = false, map = null, options = null, toExact = null;
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
@@ -376,6 +376,9 @@
     if (wait) return "<p>Looking for it…</p>";
     return `<div class="opt"><button class="btn" data-find aria-describedby="findnote">Find this protein</button><p id="findnote">${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p></div>`;
   }
+  const notRight = (fs) => suggest("Not right?", { suggest: "finding", part: fs[0].slug || "annotation page", field: "result on the annotation page", private: fs.map((f) => `${f.title}. ${f.text}`).join(" ") });
+  // a finding belongs in the card of its part, or of the feature that holds the part
+  const about = (q, x) => q.slug && (q.slug === x.slug || (!items.some((y) => y.slug === q.slug) && x.kids.some((k) => k.slug === q.slug && k.start < q.end && k.end >= q.start)));
   function opened(x) {
     if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
     if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
@@ -391,7 +394,7 @@
     }
     const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
     const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
-    const own = shown.insights.findings.filter((q) => q.slug === x.slug && (!twice || !DIFFERS.has(q.kind) || here(q)));
+    const own = shown.insights.findings.filter((q) => about(q, x) && (!twice || !DIFFERS.has(q.kind) || here(q)));
     // what differs in this copy is no sub-feature of the part: two lists, of one kind of row
     const row = (k) => { const j = x.kids.indexOf(k); return `<li class="deep${k.differs ? 0 : k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${k.end - k.start === 1 ? num(k.end) : `${num(k.start + 1)}–${num(k.end)}`}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`; };
     const rowsOf = (ks) => `<ul class="plist">${ks.map(row).join("")}</ul>`;
@@ -401,32 +404,33 @@
       + (unlike.length ? say(unlike.map((q) => x.left && q.kind === "piece" && q.start === x.start && /^Matches part of/.test(q.title) ? { ...q, title: "", text: q.text.replace(POSITIONS, "").replace(marks.length ? /(?:^| )(?:One base differs|It differs in \d+ places)\./ : "", "") } : q).filter((q) => q.text)) : x.unlike && !x.left ? `<p>${esc(x.unlike)}</p>` : "");
     const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + say(fs) : "";
     return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
-      + (c.about ? `<p>${esc(c.about)}</p>` : "")
+      + (c.about ? `<p>${esc(c.about)}</p>` : "") + copyNumber(x)
       + (told || marks.length ? `<h2>Differences from the reference sequence</h2>${told}${marks.length ? rowsOf(marks) : ""}` : "")
       + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
-      + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
+      + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind))) + (own.length ? `<p class="src">${notRight(own)}</p>` : "")
       + (inside.length ? `<h2>Sub-features</h2>${rowsOf(inside)}` : "")
       + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
         : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
   }
+  // a gene that cannot be read from its own start says so on the closed card too
+  const unread = (x) => x.slug && shown.insights.findings.some((q) => q.kind === "broken" && q.slug === x.slug && q.start === x.start && /has no start codon here/.test(q.title)) ? ' <i class="diff">no start codon here</i>' : "";
   function paint(scroll) {
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
+      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x)}${unread(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const open = $("feats").querySelector(".open"), panel = $("panel"), li = open.querySelector("[data-kid][aria-current]") || open;
     if (getComputedStyle(panel).overflowY === "auto") panel.scrollTop += li.getBoundingClientRect().top - panel.getBoundingClientRect().top;
   }
 
+  // what is said of the sequence is in the card of the feature it is about; below the list stands what is about none
   function findings(all) {
-    const one = (f, i) => `<div class="fbox"><h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (${out(f.url, f.source)})` : ""}</p>`
-      + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>`
-      + suggest("Not right?", { suggest: "finding", part: f.slug || "annotation page", field: "result on the annotation page", private: `${f.title}. ${f.text}` }) + "</div></div>";
-    const h = all.map((f, i) => remarks || !f.minor ? one(f, i) : "").join(""), more = all.filter((f) => f.minor).length;
-    $("findings").innerHTML = !h && !more ? "" : `<h2>What the sequence shows</h2>${more ? `<label class="tick"><input type="checkbox" role="switch" id="remarks"${remarks ? " checked" : ""}><span>Show ${plural(more, "minor remark")}</span></label>` : ""}${h}`;
+    const h = all.map((f, i) => f.slug && (f.minor || shown.parts.some((p) => p.slug === f.slug)) ? "" : `<div class="fbox"><h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (${out(f.url, f.source)})` : ""}</p>`
+      + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>${notRight([f])}</div></div>`).join("");
+    $("findings").innerHTML = h && `<h2>Also in this sequence</h2>${h}`;
   }
   function fileCheck(c) {
     $("filecheck").hidden = !c;
@@ -453,17 +457,12 @@
         + suggest("Know what this is? Add it", { suggest: "missing", private: g.seq }) + "</div>";
     }).join("") + (short.length ? `<p class="src">${all.length ? "Shorter stretches" : "Short stretches"}: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.</p>` : "");
   }
-  function facts(p) {
-    const f = [], short = (s) => s.replace(/ \(.*\)$/, "");
-    if (p.origins.length) f.push(`${p.origins.length > 1 ? "Origins" : "Origin"} of replication: <b>${esc(list(p.origins))}</b>.`);
-    for (const c of p.copies || []) {
-      const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
-      f.push(`Copy number of the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
-    }
-    // AmpR and the like are resistances; URA3 and the like let a strain grow without a nutrient
-    for (const [what, those] of [["Resistance genes", p.markers.filter((m) => m.endsWith("R"))], ["Nutritional marker genes", p.markers.filter((m) => !m.endsWith("R"))]])
-      if (those.length) f.push(`${what}: ${those.map((m) => `<b>${esc(m)}</b>`).join(", ")}.`);
-    return f.join(" ");
+  // what was measured for an origin: how many copies, of which plasmid, where
+  function copyNumber(x) {
+    return (shown.insights.profile.copies || []).filter((c) => c.slug === x.slug && !x.left).map((c) => {
+      const where = c.plasmid.replace(/ \(.*\)$/, "") + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
+      return `<p>Copy number: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).</p>`;
+    }).join("");
   }
 
   function refill() {                      // the features again, on the same one
@@ -489,21 +488,20 @@
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
   function show(r) {
-    shown = r; sel = kid = null; minor = remarks = false; options = null; orfs.asked = 0;
+    shown = r; sel = kid = null; minor = false; options = null; orfs.asked = 0;
     view(true);
     const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
     document.title = `${name}, annotated`;
     $("rname").textContent = name;
-    $("rmeta").textContent = `${num(r.length)} bp, ${r.topology}.`;
-    $("rfacts").innerHTML = facts(x.profile);
+    $("rmeta").textContent = `${num(r.length)} bp, ${r.topology}`;
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
     const theirs = (x.map_check?.only_yours || []).filter((y) => y.drawn).length;
     $("theirs").hidden = !theirs; $("filenames").checked = fromFile;
-    $("theirs").lastChild.textContent = `Include ${plural(theirs, "feature")} from your file that ${theirs > 1 ? "match" : "matches"} none of our parts`;
+    $("theirs").lastChild.textContent = `Show ${num(theirs)} only in your file`;
     const hidden = r.parts.filter((p) => p.minor).length;
     $("lesser").hidden = !hidden; $("minor").checked = false;
-    $("lesser").lastChild.textContent = `Show ${plural(hidden, "minor feature")}`;
+    $("lesser").lastChild.textContent = `Show ${num(hidden)} minor`;
     gaps(r.beside, x.short_gaps || []); fileCheck(x.map_check);
     draw();
     const slug = Site.params().get("part");
@@ -515,7 +513,6 @@
 
   $("filenames").onchange = () => { fromFile = $("filenames").checked; askFrames(); fileCheck(shown.insights.map_check); };
   $("minor").onchange = () => { minor = $("minor").checked; draw(); };
-  $("findings").addEventListener("change", (e) => { if (e.target.id === "remarks") { remarks = e.target.checked; findings(shown.insights.findings); $("remarks").focus(); } });
   $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
   // opens the card of the part, or the card it is a sub-feature of
   function goToPart(is) {

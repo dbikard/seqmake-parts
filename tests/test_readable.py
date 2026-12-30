@@ -56,7 +56,7 @@ def test_every_word_and_button_can_be_read(base, theme):
         page.goto(base + "annotate/")
         page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
         page.set_input_files("input[type=file]", {"name": "mine.gb", "mimeType": "text/plain", "buffer": gb.encode()})
-        page.wait_for_selector("#rfacts", state="visible", timeout=90000)
+        page.wait_for_selector("#feats > li", state="visible", timeout=90000)
         cards = page.locator("#feats > li")
         for i in range(cards.count()):
             page.locator("#feats > li > button").nth(i).click()
