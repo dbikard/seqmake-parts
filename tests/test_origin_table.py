@@ -30,6 +30,11 @@ def test_a_mark_says_what_the_record_says():
     assert "Two plasmids with ColE1 / pMB1 / pUC: incompatible, shown by experiment" in PAGE
 
 
+def test_no_origin_of_the_table_is_left_open_with_itself():
+    assert all(origin_table.between(DATA, r, r) for r in FIRST)
+    assert "Two plasmids with CloDF13: incompatible, according to the cited source" in PAGE
+
+
 def test_copy_numbers_run_from_the_lowest_to_the_highest_measured():
     text = lambda r: re.sub("<[^>]+>", " ", origin_table.copies(DATA["replicons"][r], PARTS, build_site.copy_numbers)).split()  # noqa: E731
     assert text("R6K") == ["15", "to", "250"]                # two strains, two numbers: never only one of them
