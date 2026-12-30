@@ -1,4 +1,4 @@
-"""Which plasmid origins can share a cell: reads and checks ``replicons.json``.
+"""Compatibility of plasmid origins: reads and checks ``replicons.json``.
 
 A pair of origins is written once, in that file, and every page and export takes it from there, so two pages
 cannot contradict each other. ``for_part`` gives what one part's page says.
@@ -25,8 +25,8 @@ def _source(s: dict) -> dict:
 
 
 def for_part(slug: str, data: dict) -> dict | None:
-    """What is known of the replicon ``slug`` belongs to, or None: its group, and the replicons it can and cannot
-    share a cell with. A replicon stands for all its parts, so each entry lists them."""
+    """What is known of the replicon ``slug`` belongs to, or None: its group, and the replicons it is
+    compatible and incompatible with. A replicon stands for all its parts, so each entry lists them."""
     reps = data["replicons"]
     me = next((r for r, d in reps.items() if slug in d["parts"]), None)
     if me is None:

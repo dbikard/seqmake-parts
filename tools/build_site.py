@@ -225,7 +225,7 @@ def _copy_html(p: dict) -> str:
 
 
 def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
-    """Which other origins a plasmid with this one can share a cell with. Each pair has its own source."""
+    """Which other origins this one is compatible with, and which not. Each pair has its own source."""
     c = p.get("compatibility")
     if not c or not (c["compatible_with"] or c["incompatible_with"] or c.get("group")):
         return ""
@@ -237,8 +237,8 @@ def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
         if same:
             name = f"another plasmid with the {name} origin"
         where = "" if r["host"] in ("e_coli", "bacteria") else f', in {E(hosts.get(r["host"], {}).get("label", r["host"]))}'
-        said = "; ".join(f'{how}{where}: ' + ", ".join(_a(s["url"], E(s["name"])) for s in r["sources"] if s["tested"] is did)
-                         for how, did in (("tested", True), ("stated", False)) if any(s["tested"] is did for s in r["sources"]))
+        said = "; ".join(f'{how}{where}{":" if did else ""} ' + ", ".join(_a(s["url"], E(s["name"])) for s in r["sources"] if s["tested"] is did)
+                         for how, did in (("shown by experiment", True), ("according to", False)) if any(s["tested"] is did for s in r["sources"]))
         return f'<li>{name}<br><span class="src">{said}{". " + E(r["note"]) if r.get("note") else ""}</span></li>'
 
     def block(title, rows):
@@ -250,9 +250,9 @@ def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
     group = (f'<p>Incompatibility group: <b>{E(c["group"])}</b> ({_a(c["group_source"]["url"], E(c["group_source"]["name"]))})</p>'
              if c.get("group") else "")
     order = lambda rows: sorted(rows, key=lambda r: not r["tested"])  # noqa: E731
-    return (f'<h2 id="sharing">Sharing a cell</h2>{group}{f"""<p>{E(c["note"])}</p>""" if c.get("note") else ""}'
-            + block("Can share a cell with", order(c["compatible_with"]))
-            + block("Cannot stay in one cell with", order(c["incompatible_with"]))
+    return (f'<h2 id="compatibility">Compatibility</h2>{group}{f"""<p>{E(c["note"])}</p>""" if c.get("note") else ""}'
+            + block("Compatible with", order(c["compatible_with"]))
+            + block("Incompatible with", order(c["incompatible_with"]))
             + '<p class="src">For an origin that is not listed, we do not know. Each plasmid also needs its own resistance gene. <a href="../../origins/">Compare the origins</a></p>')
 
 
@@ -760,7 +760,7 @@ def browse_page(manifest: dict) -> str:
                        for t, x in PART_TYPES.items() if t in by)
     data = {
         "types": [{"v": t, "label": x["label"], "about": x["definition"], "group": {"dna": "DNA", "protein": "Proteins"}.get(x["level"], x["level"])}
-                  | ({"more": ["../origins/", "Which origins can share a cell"]} if t == "origin" else {})
+                  | ({"more": ["../origins/", "Compatibility of plasmid origins"]} if t == "origin" else {})
                   for t, x in PART_TYPES.items() if t in by],
         "hosts": [{"v": h["id"], "label": h["label"], "broader": h["broader"]} for h in _hosts_list(manifest) if h["id"] != "any"]}
     told = part_filters.for_page(manifest["parts"])
@@ -1189,7 +1189,7 @@ def main() -> int:
     (out / "parts" / "index.html").write_text(browse_page(manifest), encoding="utf-8")
     (out / "origins").mkdir()
     (out / "origins" / "index.html").write_text(page(
-        "Which origins can share a cell", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
+        "Compatibility of plasmid origins", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
         origin_table.body(origin_table.load(), by_slug, load_hosts(), copy_numbers), "../", band="origin", here="browse"), encoding="utf-8")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

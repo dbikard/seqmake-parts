@@ -3,12 +3,12 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.3.0.
+the files, so it always matches them. This is version 1.3.1.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
 - As RDF: [catalog.ttl](https://plasmidpedia.github.io/catalog.ttl)
-- Origins that can share a cell: [replicons.json](https://plasmidpedia.github.io/replicons.json)
+- Compatibility of plasmid origins: [replicons.json](https://plasmidpedia.github.io/replicons.json)
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
@@ -202,7 +202,7 @@ Plasmids that replicate with this part are lost when it gets too warm.
 | `natural` | true or false |  | True when the natural plasmid is so, without a mutation. |
 | `host` | text |  | Species it was shown in. |
 
-## Which origins can share a cell
+## Compatibility of plasmid origins
 
 Each entry of `pairs` in `replicons.json`.
 
@@ -415,6 +415,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.3.1 | 2026-12-30 | Origins are called compatible or incompatible throughout; nothing in a file changes. |
 | 1.3.0 | 2026-12-30 | Two facts have a fixed form: constitutive (promoters) and temperature_sensitivity (origins and their proteins). |
 | 1.2.0 | 2026-12-29 | Host range and strength statements have a fixed form, and all older statements were converted to theirs. |
 | 1.1.0 | 2026-12-29 | Copy number, inducer and fluorescence statements have a fixed form. Organisms carry NCBI Taxonomy numbers, substances ChEBI numbers. Origins that can share a cell are in replicons.json. |

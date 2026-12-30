@@ -402,7 +402,7 @@ def add_functional_claims(g: Graph, part: dict) -> int:
 
 
 def add_replicons(g: Graph, data: dict, by_slug: dict) -> None:
-    """Origins that can or cannot share a cell (replicons.json): one ``cat:Replicon`` per replicon, one
+    """Compatible and incompatible origins (replicons.json): one ``cat:Replicon`` per replicon, one
     ``cat:RepliconPair`` per pair with its host and sources, and the shortcut cat:compatibleWith /
     cat:incompatibleWith between replicons for the simple question."""
     iri = lambda r: URIRef(f"{BASE}replicon/{r}")  # noqa: E731

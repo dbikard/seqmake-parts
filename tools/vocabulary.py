@@ -62,7 +62,7 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "withoutPart": ("link", "without part", "The measurement holds when the plasmid does not carry this part."),
     "excitationPeak": ("value", "excitation peak", "In nanometers."),
     "emissionPeak": ("value", "emission peak", "In nanometers."),
-    # origins that can share a cell
+    # compatibility of origins
     "replicon": ("link", "replicon", "The replicon a part belongs to, or one of the two of a pair."),
     "incompatibilityGroup": ("value", "incompatibility group", "As the source names it, such as IncP."),
     "compatible": ("value", "compatible", "Whether both replicons of a pair can be kept in one cell."),

@@ -104,7 +104,7 @@ the files, so it always matches them. This is version {fmt['version']}.
 - One part: `{SITE}/parts/files/<slug>.json`
 - All parts: [catalog.json]({SITE}/catalog.json), or the short list [index.json]({SITE}/index.json)
 - As RDF: [catalog.ttl]({SITE}/catalog.ttl)
-- Origins that can share a cell: [replicons.json]({SITE}/replicons.json)
+- Compatibility of plasmid origins: [replicons.json]({SITE}/replicons.json)
 - The schema: [part.schema.json]({SITE}/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
@@ -118,7 +118,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
     for t, d in claims["claim_types"].items():
         if d.get("value"):
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]
-    out += ["\n## Which origins can share a cell\n\nEach entry of `pairs` in `replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
+    out += ["\n## Compatibility of plasmid origins\n\nEach entry of `pairs` in `replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
             "\n## Types of parts\n", _table(("Type", "Name", "Meaning"), [(f"`{t['id']}`", t["one"], t["definition"]) for t in types]),
             "\n## Organisms\n\nWith their numbers in the NCBI Taxonomy.\n",
             _table(("Value", "Name", "NCBI Taxonomy"), [(f"`{k}`", h["label"], ", ".join(obo("NCBITaxon", n) for n in h["taxon"])) for k, h in hosts.items()]),

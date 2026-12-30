@@ -348,9 +348,9 @@ def build_agent_index(manifest: dict) -> dict:
         if p.get("works_with"):
             entry["works_with"] = p["works_with"]
         if shared := p.get("compatibility"):
-            # origins it can share a cell with, by slug; hosts, sources and the pairs that fail are in replicons.json
+            # compatible origins, by slug; hosts, sources and the pairs that fail are in replicons.json
             entry["replicon"] = shared["replicon"]
-            entry["can_share_a_cell_with"] = sorted({s for r in shared["compatible_with"] for s in r["parts"]})
+            entry["compatible_with"] = sorted({s for r in shared["compatible_with"] for s in r["parts"]})
         parts.append(entry)
     return {
         "schema_version": manifest["schema_version"],
@@ -463,13 +463,13 @@ tag, ...). `hosts` lists where the part is meant to work. The index defines the 
 `part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 
-## Can two plasmids share a cell?
+## Are two origins compatible?
 
 {SITE_URL}/replicons.json says which origins of replication are compatible. `replicons` groups the parts
 of one origin (ColE1, pUC and pBR322 are one replicon) and gives its incompatibility group; `pairs` gives,
 for two replicons, `compatible` (true or false), the host, whether it was `tested`, and the sources.
 A pair that is missing is unknown: do not read it as compatible. In the index, an origin has
-`can_share_a_cell_with`. Two plasmids kept together also need different resistance genes.
+`compatible_with`. Two plasmids kept together also need different resistance genes.
 
 ## The whole catalog
 
@@ -543,7 +543,7 @@ def main() -> None:
         if prov.get("closest_deposit"):
             p["closest_deposit"] = prov["closest_deposit"]
         p["functional_claims"] = data.get("functional_claims", [])
-        if shared := replicons.for_part(p["slug"], pairs):    # which origins it can share a cell with
+        if shared := replicons.for_part(p["slug"], pairs):    # which origins are compatible with it
             p["compatibility"] = shared
         if data.get("uniprot_import"):
             p["uniprot_import"] = data["uniprot_import"]
