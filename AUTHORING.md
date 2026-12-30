@@ -697,6 +697,24 @@ differs several-fold between plasmids, so a value without its plasmid is not a c
 holds only with, or without, another part, say so: `"with_parts": ["rop"]` or `"without_parts": ["rop"]`;
 the annotate page then shows it only on a plasmid that fits. Nothing measured: no claim.
 
+## Compatibility of origins
+
+Which origins are compatible is written in one file, `replicons.json`, and never on a part. The page
+[Compatibility of plasmid origins](https://plasmidpedia.github.io/origins/), the section on the page of each
+origin, the index, the RDF and the filters are all made from it, so a new pair appears everywhere at the next build.
+
+- A **replicon** groups the parts of one origin (`"parts"`, the main one first), with its incompatibility group and the source of it.
+- A **pair** is written once, and holds both ways:
+
+```json
+{"a": "p15A", "b": "pSC101", "compatible": true, "host": "e_coli", "tested": true,
+ "sources": [{"pmid": "...", "quote": "the sentence of the paper", "read": "full_text", "tested": true}]}
+```
+
+`tested` is true when the source shows an experiment, such as two plasmids kept together or one lost, and false
+when it only says so. Then run `python tools/cited.py --write`: it adds the
+authors and the title of a new paper to `papers.json`. A pair nobody reported is left out: it shows as not known. `python tools/validate_parts.py` checks the file, and refuses a pair written on a part.
+
 ## Part stories
 
 `stories/<key>.json` tells where a part came from: a one-line hook and two to four sentences,

@@ -1,4 +1,4 @@
-"""replicons.json: which origins can share a cell. Written once per pair, told the same way everywhere."""
+"""replicons.json: the compatibility of origins. Written once per pair, told the same way everywhere."""
 import copy
 import json
 import sys
@@ -64,3 +64,9 @@ def test_the_graph_answers_the_question_both_ways():
     pairs = {frozenset((p["a"], p["b"])) for p in DATA["pairs"] if p["compatible"]}
     assert ttl.count("a cat:RepliconPair") == len(DATA["pairs"])
     assert pairs and "cat:compatibleWith" in ttl
+
+
+def test_a_pair_is_not_written_on_a_part():
+    claim = {"id": "x", "type": "incompatibility_group", "value": {"compatible_with": ["pIJ101"]}}
+    assert "replicons.json" in replicons.misplaced("a.json", {"functional_claims": [claim]})[0]
+    assert not replicons.misplaced("a.json", {"functional_claims": [{**claim, "value": {"group": "Inc3"}}]})

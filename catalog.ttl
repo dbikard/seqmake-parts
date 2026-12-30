@@ -4475,8 +4475,7 @@ part:ColA_ori a sbol:Component ;
         "pCOLA ori" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:ColA_ori_claim_compatibility,
-        part:ColA_ori_claim_family ;
+    cat:hasFunctionalClaim part:ColA_ori_claim_family ;
     cat:host "e_coli" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_562> ;
     cat:partType "origin" ;
@@ -26665,8 +26664,7 @@ part:pRE2895_ori a sbol:Component ;
         "pRE2895 replicon" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pRE2895_ori_claim_compatibility,
-        part:pRE2895_ori_claim_copy_number_measured,
+    cat:hasFunctionalClaim part:pRE2895_ori_claim_copy_number_measured,
         part:pRE2895_ori_claim_host_range ;
     cat:host "rhodococcus" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1827> ;
@@ -26693,8 +26691,7 @@ part:pRE8424_ori a sbol:Component ;
         "pRE8424 replicon" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pRE8424_ori_claim_compatibility,
-        part:pRE8424_ori_claim_copy_number_measured,
+    cat:hasFunctionalClaim part:pRE8424_ori_claim_copy_number_measured,
         part:pRE8424_ori_claim_host_range ;
     cat:host "rhodococcus" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_1827> ;
@@ -29792,7 +29789,8 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested false .
 
 <https://w3id.org/seqmake/parts/replicon-pair/CloDF13--ColA--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:40730232 ;
+    dcterms:references pubmed:24988485,
+        pubmed:40730232 ;
     cat:compatible true ;
     cat:host "e_coli" ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/CloDF13>,
@@ -29827,7 +29825,8 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested true .
 
 <https://w3id.org/seqmake/parts/replicon-pair/ColE1--ColA--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:2832700,
+    dcterms:references pubmed:24988485,
+        pubmed:2832700,
         pubmed:32548481,
         pubmed:40730232 ;
     cat:compatible true ;
@@ -30053,7 +30052,8 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested false .
 
 <https://w3id.org/seqmake/parts/replicon-pair/RSF1030--ColA--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:40730232 ;
+    dcterms:references pubmed:24988485,
+        pubmed:40730232 ;
     cat:compatible true ;
     cat:host "e_coli" ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/ColA>,
@@ -30078,7 +30078,8 @@ part:zeta_LTR_Y_lipolytica a sbol:Component ;
     cat:tested false .
 
 <https://w3id.org/seqmake/parts/replicon-pair/p15A--ColA--e_coli> a cat:RepliconPair ;
-    dcterms:references pubmed:40730232 ;
+    dcterms:references pubmed:24988485,
+        pubmed:40730232 ;
     cat:compatible true ;
     cat:host "e_coli" ;
     cat:replicon <https://w3id.org/seqmake/parts/replicon/ColA>,
@@ -47127,28 +47128,6 @@ part:CoChR_sequence a sbol:Sequence ;
     sbol:elements "MLGNGSAIVPIDQCFCLAWTDSLGSDTEQLVANILQWFAFGFSILILMFYAYQTWRATCGWEEVYVCCVELTKVIIEFFHEFDDPSMLYLANGHRVQWLRYAEWLLTCPVILIHLSNLTGLKDDYSKRTMRLLVSDVGTIVWGATSAMSTGYVKVIFFVLGCIYGANTFFHAAKVYIESYHVVPKGRPRTVVRIMAWLFFLSWGMFPVLFVVGPEGFDAISVYGSTIGHTIIDLMSKNCWGLLGHYLRVLIHQHIIIYGDIRKKTKINVAGEEMEVETMVDQEDEETV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:ColA_ori_claim_compatibility a cat:FunctionalClaim ;
-    rdfs:label "pCOLADuet-1 is compatible with pETDuet-1, pCDFDuet-1, pRSFDuet-1 and pACYCDuet-1." ;
-    dcterms:references pubmed:24988485 ;
-    prov:wasDerivedFrom pubmed:24988485 ;
-    prov:wasGeneratedBy part:ColA_ori_claim_compatibility_provenance ;
-    cat:analysisStatus "verified" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"compatible_with\": [\"pETDuet-1\", \"pCDFDuet-1\", \"pRSFDuet-1\", \"pACYCDuet-1\"]}" ;
-    cat:confidence "high" ;
-    cat:crossChecked true ;
-    cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "The compatible vectors pETDuet-1, pCDFDuet-1, pRSFDuet-1, pACYCDuet-1, and pCOLADue-1 were purchased from Novagen" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Materials and Methods" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "decides which plasmids can share a cell" .
-
-part:ColA_ori_claim_compatibility_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
 
 part:ColA_ori_claim_family a cat:FunctionalClaim ;
     rdfs:label "The ColA replication region coding for RNA I and RNA II is highly homologous to those of ColE1 and CloDF13." ;
@@ -148313,8 +148292,7 @@ part:pJV1_ori a sbol:Component ;
         "pJV1 replication origin" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pJV1_ori_claim_compatibility,
-        part:pJV1_ori_claim_copy_number,
+    cat:hasFunctionalClaim part:pJV1_ori_claim_copy_number,
         part:pJV1_ori_claim_copy_number_2,
         part:pJV1_ori_claim_stability ;
     cat:host "bacteria",
@@ -148326,27 +148304,6 @@ part:pJV1_ori a sbol:Component ;
     cat:slug "pJV1_ori" ;
     cat:sourceAccession "GenBank:U23762" ;
     cat:worksWith part:pJV1_Rep .
-
-part:pJV1_ori_claim_compatibility a cat:FunctionalClaim ;
-    rdfs:label "The pJV1-based vector pFD666 is compatible with vectors derived from pIJ101." ;
-    dcterms:references pubmed:1547947 ;
-    prov:wasDerivedFrom pubmed:1547947 ;
-    prov:wasGeneratedBy part:pJV1_ori_claim_compatibility_provenance ;
-    cat:analysisStatus "verified" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"compatible_with\": \"pIJ101\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked true ;
-    cat:lastChecked "2026-12-23"^^xsd:date ;
-    cat:sourceQuote "utilizes the origin of replication (ori) of the broad-host-range plasmid, pJV1, from Streptomyces phaeochromogenes, for replication in actinomycetes and is compatible with vectors derived from pIJ101" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
-    cat:usefulness "high" .
-
-part:pJV1_ori_claim_compatibility_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
 
 part:pJV1_ori_claim_copy_number a cat:FunctionalClaim ;
     rdfs:label "The shuttle vector pYS191 had 2 to 3 copies per chromosome in Saccharopolyspora erythraea." ;
@@ -149032,28 +148989,6 @@ part:pR a sbol:Component ;
     cat:slug "pR" ;
     cat:sourceAccession "GenBank:J02459" .
 
-part:pRE2895_ori_claim_compatibility a cat:FunctionalClaim ;
-    rdfs:label "Vectors with the pRE2895 origin are compatible with vectors that carry the pRE8424 origin." ;
-    dcterms:references pubmed:15345444 ;
-    prov:wasDerivedFrom pubmed:15345444 ;
-    prov:wasGeneratedBy part:pRE2895_ori_claim_compatibility_provenance ;
-    cat:analysisStatus "verified" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"compatible_with\": [\"pRE8424\"]}" ;
-    cat:confidence "high" ;
-    cat:crossChecked true ;
-    cat:lastChecked "2026-12-27"^^xsd:date ;
-    cat:sourceQuote "The new expression vectors originating from pRE8424 were compatible with those derived from pRE2895." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "decides whether two plasmids can share a cell" .
-
-part:pRE2895_ori_claim_compatibility_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
 part:pRE2895_ori_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "In R. erythropolis, the vector pNit-QC2 with this origin was kept at about 47 copies per cell." ;
     dcterms:references pubmed:15345444 ;
@@ -149130,28 +149065,6 @@ part:pRE2895_ori_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pRE2895_ori_sequence ;
     sbol:start 1423 .
-
-part:pRE8424_ori_claim_compatibility a cat:FunctionalClaim ;
-    rdfs:label "Vectors with the pRE8424 origin are compatible with vectors that carry the pRE2895 origin." ;
-    dcterms:references pubmed:15345444 ;
-    prov:wasDerivedFrom pubmed:15345444 ;
-    prov:wasGeneratedBy part:pRE8424_ori_claim_compatibility_provenance ;
-    cat:analysisStatus "verified" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"compatible_with\": [\"pRE2895\"]}" ;
-    cat:confidence "high" ;
-    cat:crossChecked true ;
-    cat:lastChecked "2026-12-27"^^xsd:date ;
-    cat:sourceQuote "The new expression vectors originating from pRE8424 were compatible with those derived from pRE2895." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "decides whether two plasmids can share a cell" .
-
-part:pRE8424_ori_claim_compatibility_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
 
 part:pRE8424_ori_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "In R. erythropolis, the vector pNit-RC2 with this origin was kept at about 64 copies per cell." ;
@@ -155076,8 +154989,7 @@ part:repBST1_replicon a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:repBST1_replicon_claim_ecoli,
-        part:repBST1_replicon_claim_hosts,
-        part:repBST1_replicon_claim_incompatible ;
+        part:repBST1_replicon_claim_hosts ;
     cat:host "bacteria" ;
     cat:hostTaxon <http://purl.obolibrary.org/obo/NCBITaxon_2> ;
     cat:partType "origin" ;
@@ -155129,28 +155041,6 @@ part:repBST1_replicon_claim_hosts a cat:FunctionalClaim ;
 part:repBST1_replicon_claim_hosts_provenance a prov:Activity ;
     cat:agent "add-part" ;
     cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:repBST1_replicon_claim_incompatible a cat:FunctionalClaim ;
-    rdfs:label "It cannot share a cell with the pUB110 origin or its derivatives." ;
-    dcterms:references pubmed:40632236 ;
-    prov:wasDerivedFrom pubmed:40632236 ;
-    prov:wasGeneratedBy part:repBST1_replicon_claim_incompatible_provenance ;
-    cat:analysisStatus "verified" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"incompatible_with\": \"pUB110\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked true ;
-    cat:lastChecked "2026-12-28"^^xsd:date ;
-    cat:sourceQuote "the pUB110 ori and its derivates were found to be incompatible with the pBST1 ori and each other, but not with the remaining oris in the series" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "full text" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "which second plasmid to choose" .
-
-part:repBST1_replicon_claim_incompatible_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "full text" ;
     cat:method "ai-extraction" .
 
 part:repBST1_replicon_feature_0 a sbol:SequenceFeature ;

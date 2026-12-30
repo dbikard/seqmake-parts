@@ -16,7 +16,7 @@ def load(path: Path = FILE) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"replicons": {}, "pairs": []}
 
 
-def _source(s: dict) -> dict:
+def source(s: dict) -> dict:
     """A source as the exports carry it: how to find it, and a link."""
     url = (f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/" if s.get("pmid")
            else f"https://doi.org/{s['doi']}" if s.get("doi") else s["url"])
@@ -33,7 +33,7 @@ def for_part(slug: str, data: dict) -> dict | None:
         return None
     out = {"replicon": me, "name": reps[me]["name"], "compatible_with": [], "incompatible_with": []}
     if reps[me].get("group"):
-        out |= {"group": reps[me]["group"], "group_source": _source(reps[me]["group_source"])}
+        out |= {"group": reps[me]["group"], "group_source": source(reps[me]["group_source"])}
     if reps[me].get("note"):
         out["note"] = reps[me]["note"]
     for p in data["pairs"]:
@@ -42,9 +42,16 @@ def for_part(slug: str, data: dict) -> dict | None:
         other = p["b"] if p["a"] == me else p["a"]
         out["compatible_with" if p["compatible"] else "incompatible_with"].append(
             {"replicon": other, "name": reps[other]["name"], "parts": reps[other]["parts"], "host": p["host"],
-             "tested": p["tested"], "sources": [_source(s) | {"tested": bool(s.get("tested"))} for s in p["sources"]]}
+             "tested": p["tested"], "sources": [source(s) | {"tested": bool(s.get("tested"))} for s in p["sources"]]}
             | ({"note": p["note"]} if p.get("note") else {}))
     return out
+
+
+def misplaced(name: str, part: dict) -> list[str]:
+    """A part that says itself what its origin is compatible with: the table of origins would not know."""
+    return [f"{name}: claim {c['id']!r} says which origins are compatible: write the pair in replicons.json instead"
+            for c in part.get("functional_claims", []) if c.get("type") == "incompatibility_group"
+            and {"compatible_with", "incompatible_with"} & set(c.get("value") or {})]
 
 
 def problems(data: dict, slugs: set[str], hosts: set[str], schema: dict) -> list[str]:
