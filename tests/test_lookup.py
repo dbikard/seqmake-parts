@@ -119,6 +119,45 @@ def test_the_lookup_sends_nothing(site):
     assert all(m == "GET" and d is None and u.startswith(site.base) and secret[:12] not in u.upper() for m, u, d in asked)
 
 
+def test_the_page_filters_and_says_what_is_not_stated(site):
+    def choose(fid, value, typed=""):
+        site.click(f"[data-open={fid}]")
+        if typed:
+            site.fill("#fmenu input", typed)
+        site.locator("#fmenu [role=option]").filter(has=site.get_by_text(value, exact=True)).click()
+
+    def shown():
+        return site.locator("section li:not([hidden])").count()
+
+    site.goto(site.base + "parts/?t=origin&copies=1+to+10")
+    site.wait_for_selector("#filters:not([hidden])")
+    few = shown()
+    assert 3 < few < 60 and site.inner_text("#fcount").startswith(f"{few} of ")
+    assert "is not stated for" in site.inner_text("#nofact")
+    choose("copies", "Not stated")
+    assert not site.inner_text("#nofact") and shown() > 10 and "copies=not+stated" in site.url
+    # the number beside a value is what choosing it leaves
+    site.click("[data-open=host]")
+    told = int(site.locator("#fmenu [role=option]").first.locator("small").inner_text())
+    assert site.locator("#fmenu [role=listbox]").evaluate("e => e.scrollTop") == 0
+    site.keyboard.press("ArrowDown")
+    site.keyboard.press("Enter")
+    assert shown() == told and not site.locator("#fmenu").is_visible()
+    # another type drops the facts of the last one; many values are searched, in either case
+    choose("t", "Recombination sites", "recombination s")
+    assert "copies" not in site.url
+    site.click("[data-drop=host]")
+    choose("enzyme", "Cre", "cre")
+    assert "loxP" in site.locator("section li:not([hidden]) a").all_text_contents() and shown() < 40
+    site.click("#fclear")
+    assert "enzyme" not in site.url and "t=recombination_site" in site.url
+    site.click("[data-drop=t]")
+    assert site.locator("[data-open]").count() == 2 and site.inner_text("#ptitle") == "All parts"
+    site.click("[data-open=t]")
+    site.keyboard.press("Escape")
+    assert not site.locator("#fmenu").is_visible()
+
+
 def test_a_few_bases_find_the_short_parts_that_hold_them(site):
     def typed(text):
         site.goto(site.base)

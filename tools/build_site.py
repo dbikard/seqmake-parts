@@ -39,6 +39,7 @@ import markdown
 import build_exports
 import build_rdf
 import contributors
+import part_filters
 import release
 import source_text
 import vocabulary
@@ -757,20 +758,23 @@ def browse_page(manifest: dict) -> str:
         by.setdefault(p["part_type"], []).append(p)
     sections = "".join(f'<section data-t="{t}"><h2>{E(x["label"])}</h2><ul class="blist">{_part_rows(by[t], "../")}</ul></section>'
                        for t, x in PART_TYPES.items() if t in by)
-    types = "".join(f'<option value="{t}" title="{E(x["definition"])}">{E(x["label"])}</option>' for t, x in PART_TYPES.items() if t in by)
-    hosts = "".join(f'<option value="{h["id"]}">{"&nbsp;&nbsp;" if h["broader"] else ""}{E(h["label"])} ({h["total"]})</option>'
-                    for h in _hosts_list(manifest) if h["id"] != "any")
-    broader = {h: x.get("broader") for h, x in load_hosts().items() if x.get("broader")}
+    data = {
+        "types": [{"v": t, "label": x["label"], "about": x["definition"], "group": {"dna": "DNA", "protein": "Proteins"}.get(x["level"], x["level"])}
+                  for t, x in PART_TYPES.items() if t in by],
+        "hosts": [{"v": h["id"], "label": h["label"], "broader": h["broader"]} for h in _hosts_list(manifest) if h["id"] != "any"]}
+    told = part_filters.for_page(manifest["parts"])
+    data |= {"filters": told["types"], "facts": told["parts"]}
     cols = ", ".join(f'<a href="../collections/{E(c["id"])}/">{E(c["name"])}</a>' for c in manifest.get("collections", []))
-    body = f"""<div class="w page"><h1 id="ptitle">All parts</h1><p id="pabout"></p>
-<div class="bar" id="filters" hidden><label>Type <select id="ftype"><option value="">All types</option>{types}</select></label>
-<label>Works in <select id="fhost"><option value="">Any host</option>{hosts}</select></label>
-<input id="ftext" type="search" placeholder="Name or words" aria-label="Name or words" autocomplete="off"><span class="src" id="fcount" role="status"></span></div>
+    body = f"""<div class="w page"><div class="ptop"><h1 id="ptitle">All parts</h1><span class="src" id="fcount" role="status"></span></div><p id="pabout"></p>
+<div class="fbar" id="filters" hidden><div class="fset"></div>
+<label class="fword"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="ftext" type="search" placeholder="Name or words" aria-label="Name or words" autocomplete="off"></label>
+<div class="fmenu" id="fmenu" role="dialog" hidden></div></div>
+<p class="src" id="fnote" hidden><span id="nofact" role="status"></span> <button type="button" class="sugbtn" id="fclear">Clear filters</button></p>
 <ul class="blist" id="found" hidden></ul>
 <p id="none" hidden>No part fits. <button type="button" class="sugbtn" data-suggest="missing">Add a part</button></p>
 {sections}
 <h2>Collections</h2><p>{cols}</p></div>
-<script type="application/json" id="hosts">{json.dumps(broader)}</script>"""
+<script type="application/json" id="filterdata">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>"""
     return page("All parts", f"All {len(manifest['parts'])} parts, by type.", body, "../", here="browse",
                 scripts='<script src="../assets/browse.js"></script>\n')
 

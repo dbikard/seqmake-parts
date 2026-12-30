@@ -93,14 +93,49 @@ footer .w>:first-child{margin-right:auto}
 .page ul.plain{list-style:disc;padding-left:22px;margin-top:10px;max-width:70ch}
 .page ol{list-style:decimal;padding-left:22px;margin-top:10px;max-width:70ch}
 .page pre{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5;max-width:92ch}
-.bar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:20px}
-.bar select,.bar input{border:1px solid var(--edge);border-radius:var(--r);background:var(--panel);padding:8px 10px;max-width:100%}
+.ptop{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.ptop h1{font-size:46px}
+/* the filters are the head of the list: one line, nothing boxed but what is in use */
+.fbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:4px 20px;margin-top:16px;padding-block:7px;background:var(--bg);border-bottom:1px solid var(--ink);font-size:15.5px}
+.fset{display:flex;flex-wrap:wrap;gap:4px;margin-left:-10px;min-width:0}
+.fset:has(>.on:first-child){margin-left:0}
+.fone{display:flex;border-radius:var(--r);white-space:nowrap}
+.fbar button{border:0;background:none;border-radius:var(--r);height:34px}
+.fopen{display:flex;align-items:center;gap:6px;padding:0 10px}
+.fopen b{font-weight:600}
+.fbar svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fopen:hover,.fopen[aria-expanded=true],.fdrop:hover,.fone.on{background:var(--well)}
+.fone.on .fopen{padding-right:4px}
+.fdrop{padding:0 9px;color:var(--soft)}
+.fdrop:hover{color:var(--ink)}
+.fword{display:flex;align-items:center;gap:8px;flex:0 1 190px;color:var(--soft)}
+.fbar .fword svg{width:16px;height:16px}
+.fword input{width:100%;min-width:0;height:34px;border:0;background:none;padding:0;color:var(--ink)}
+.fword:focus-within{box-shadow:0 2px var(--focus)}
+.fword input:focus-visible{outline:none}
+.fmenu{position:absolute;top:calc(100% + 5px);width:max-content;min-width:230px;max-width:min(400px,100%);background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 8px 24px rgb(0 0 0/.16)}
+.fmenu input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 14px;outline:none}
+.fmenu [role=listbox]{max-height:min(400px,60vh);overflow:auto;padding:5px 0;outline:none}
+.fmenu [role=option]{display:flex;align-items:center;gap:10px;padding:5px 14px;cursor:pointer}
+.fmenu [role=option]:hover,.fmenu .at{background:var(--well)}
+.fmenu [aria-selected=true]{font-weight:600}
+.fmenu small{margin-left:auto;padding-left:18px;color:var(--soft);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.fmenu .sub{padding-left:30px}
+.fmenu .last{border-top:1px solid var(--line);margin-top:5px;padding-top:9px;color:var(--soft)}
+.fmenu .fgroup{padding:8px 14px 3px;color:var(--soft);font-size:14px}
+.fmenu .sg{width:24px;height:24px;flex:none}
+.fbar .sg .sign{width:20px;height:20px;stroke-width:inherit}
+.fmenu p{padding:5px 14px}
+#fnote{margin-top:8px;max-width:none}
 .blist{margin-top:14px}
 .blist li{display:grid;grid-template-columns:44px minmax(0,1fr) 90px auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 72px}
 .sg{background:var(--i);color:#fff;border-radius:var(--r);width:44px;height:44px;display:grid;place-items:center}
 .sg .sign{width:34px;height:34px}
 .blist a{font-weight:600}
 .blist p{color:var(--soft);font-size:15.5px}
+.blist .ln{text-align:right;font-variant-numeric:tabular-nums}
+.blist .btn{border-color:transparent;background:none;color:var(--soft);font-weight:400;margin-right:-14px}
+.blist .btn:hover{background:var(--well);color:var(--ink)}
 .tlist li{padding:9px 0;border-bottom:1px solid var(--line)}
 
 /* ---- a part */
@@ -264,11 +299,11 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   .box .btn{padding-inline:10px}
   .blist li{grid-template-columns:44px minmax(0,1fr) auto}
   .blist .ln{display:none}
+  .fbar{position:relative;flex-direction:column;align-items:stretch}
+  .fset{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:6px 16px;scrollbar-width:none}
+  .fword{flex:none;order:-1}
   .panel{margin-top:18px}
   .feats .in{padding-left:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
 @media print{.box,.top nav,.theme,.acts,.tick,footer{display:none}}
-
-/* filters never wider than the page */
-#filters label,#filters select,#filters input{max-width:100%;min-width:0}
