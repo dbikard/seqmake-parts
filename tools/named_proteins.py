@@ -42,9 +42,11 @@ def main() -> int:
     args = ap.parse_args()
     raw = Path(args.src).read_text() if args.src else urllib.request.urlopen(API, timeout=120).read().decode()
     known = [p for p in json.loads(raw) if len(p.get("seq") or "") >= 180 and PLAIN.fullmatch(p["name"])]
-    ours = proteins()
+    ours, named = proteins(), part_names()
     out = {}
     for p in sorted(known, key=lambda p: p["name"].lower()):
+        if p["name"].lower() in named:       # a part of its own
+            continue
         near = [(len(d), slug, d) for slug, q in ours.items()
                 if abs(len(q) - len(p["seq"])) < 16 and (d := changes(q, p["seq"].upper())) is not None]
         near.sort()
@@ -54,6 +56,15 @@ def main() -> int:
     path.write_text(json.dumps({"source": "FPbase", "proteins": out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"named_proteins.json: {len(out)} proteins")
     return 0
+
+
+def part_names() -> set[str]:
+    """Every name and synonym of a part, in small letters."""
+    out = set()
+    for f in (ROOT / "parts").glob("*/*.json"):
+        q = json.loads(f.read_text(encoding="utf-8"))["features"][0]["qualifiers"]
+        out |= {str(n).lower() for n in (*q.get("label", []), *q.get("synonym", []))}
+    return out
 
 
 def proteins() -> dict[str, str]:
