@@ -296,6 +296,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | doxycycline | [50845](http://purl.obolibrary.org/obo/CHEBI_50845) |  |
 | erythromycin | [48923](http://purl.obolibrary.org/obo/CHEBI_48923) | EmR |
 | estradiol | [16469](http://purl.obolibrary.org/obo/CHEBI_16469) |  |
+| ethanol | [16236](http://purl.obolibrary.org/obo/CHEBI_16236) |  |
 | G418 | [42768](http://purl.obolibrary.org/obo/CHEBI_42768) |  |
 | galactose | [12936](http://purl.obolibrary.org/obo/CHEBI_12936) |  |
 | ganciclovir | [465284](http://purl.obolibrary.org/obo/CHEBI_465284) |  |
@@ -313,6 +314,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | m-toluate | [28795](http://purl.obolibrary.org/obo/CHEBI_28795) |  |
 | maltose | [17306](http://purl.obolibrary.org/obo/CHEBI_17306) |  |
 | mercury | [16793](http://purl.obolibrary.org/obo/CHEBI_16793) |  |
+| methanol | [17790](http://purl.obolibrary.org/obo/CHEBI_17790) |  |
 | methotrexate | [44185](http://purl.obolibrary.org/obo/CHEBI_44185) |  |
 | mycophenolic acid | [168396](http://purl.obolibrary.org/obo/CHEBI_168396) |  |
 | neomycin | [7507](http://purl.obolibrary.org/obo/CHEBI_7507) | NeoR/KanR |
@@ -321,6 +323,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | nourseothricin |  | NrsR |
 | paraquat | [34905](http://purl.obolibrary.org/obo/CHEBI_34905) |  |
 | paromomycin | [7934](http://purl.obolibrary.org/obo/CHEBI_7934) | ParoR |
+| phorbol 12-myristate 13-acetate | [37537](http://purl.obolibrary.org/obo/CHEBI_37537) |  |
 | propionate | [17272](http://purl.obolibrary.org/obo/CHEBI_17272) |  |
 | puromycin | [17939](http://purl.obolibrary.org/obo/CHEBI_17939) | PuroR |
 | pyrimethamine | [8673](http://purl.obolibrary.org/obo/CHEBI_8673) | PyrR |
@@ -330,6 +333,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | sodium arsenite | [29678](http://purl.obolibrary.org/obo/CHEBI_29678) |  |
 | spectinomycin | [9215](http://purl.obolibrary.org/obo/CHEBI_9215) | SpecR, SmR/SpecR |
 | streptomycin | [17076](http://purl.obolibrary.org/obo/CHEBI_17076) | SmR, SmR/SpecR |
+| sucrose | [17992](http://purl.obolibrary.org/obo/CHEBI_17992) |  |
 | tetracycline | [27902](http://purl.obolibrary.org/obo/CHEBI_27902) | TcR |
 | thiocarbamates | [38127](http://purl.obolibrary.org/obo/CHEBI_38127) |  |
 | thiostrepton | [29693](http://purl.obolibrary.org/obo/CHEBI_29693) | ThioR |
