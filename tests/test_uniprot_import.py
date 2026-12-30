@@ -185,16 +185,6 @@ def test_a_replaced_residue_is_not_an_active_site():
     assert not lost_residue(site, None)
 
 
-def test_beta_lactamase_residues_carry_their_ambler_numbers():
-    import json
-    from pathlib import Path
-    from import_uniprot_features import _ambler
-    assert [_ambler(n) for n in (68, 236, 237, 249, 250)] == [70, 238, 240, 252, 254]
-    part = json.loads(next(Path(__file__).parents[1].glob("parts/*/bla.json")).read_text())
-    labels = " ".join(f["label"] for f in part["uniprot_features"])
-    assert all(f"({x})" in labels for x in ("S70", "K73", "S130", "E166", "C77-C123")), labels
-
-
 def test_a_domain_that_is_the_whole_protein_is_not_a_mark():
     # ubiquitin's one domain is ubiquitin: on a map it took the place of the protein's own name
     def domain(name, start, end):

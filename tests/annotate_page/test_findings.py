@@ -25,7 +25,7 @@ def test_a_base_change_in_a_gene_is_reported_with_its_residue(page):
     changed = cds[:i] + "TGG" + cds[i + 3:]
     x = _annotate(page, PUC19[:a] + str(Seq(changed).reverse_complement()) + PUC19[b:])["insights"]
     f = next(f for f in x["findings"] if f["kind"] == "difference")
-    assert "101W" in f["text"] and not f["minor"] and f["slug"] == "blaTEM-116"
+    assert "V103W" in f["text"] and "it is residue 101" in f["text"] and not f["minor"] and f["slug"] == "blaTEM-116"
 
 
 @engine
@@ -534,6 +534,7 @@ def test_residues_put_in_or_left_out_are_not_called_bases(page):
     q = _part("EGFP").rstrip("*")
     def told(p):
         return " ".join(f["text"] for f in _annotate(page, _filler(300, 95) + _coded(p) + _filler(300, 96))["insights"]["findings"] if f["slug"] == "EGFP")
-    assert "Your copy has the extra residues GA after residue 100." in told(q[:100] + "GA" + q[100:])
-    assert "Your copy lacks residues 101\u2013103." in told(q[:100] + q[103:])
-    assert f"Your copy lacks residue {q[100]}101." in told(q[:100] + q[101:])
+    # numbered as papers do, without the valine behind the first Met
+    assert "Your copy has the extra residues GA after residue 99." in told(q[:100] + "GA" + q[100:])
+    assert "Your copy lacks residues 100\u2013102." in told(q[:100] + q[103:])
+    assert f"Your copy lacks residue {q[100]}100." in told(q[:100] + q[101:])

@@ -50,7 +50,7 @@
         if (!shown || busy) return;             // it belongs to a plasmid that is being replaced
         const r = JSON.parse(m.json);
         shown.restriction_sites = r.restriction_sites; offer(r.genbank);
-        if (cuts) { views(); if (sel !== null) point(); }
+        if (options) { options.restrictionSites = cutSites(); update(); }        // they come a moment after the map
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
         orfs.asked = 0; reframe(JSON.parse(m.json));
@@ -141,7 +141,7 @@
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
-  let items = [], mol = null, sel = null, kid = null, minor = false, remarks = false, cuts = false, map = null, seq = null, toExact = null;
+  let items = [], mol = null, sel = null, kid = null, minor = false, remarks = false, map = null, options = null, toExact = null;
   // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
   const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
   try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
@@ -272,12 +272,20 @@
     if (!a && !c) return "Your copy differs from the reference sequence here.";
     return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`;
   }
+  // E166K of a TEM beta-lactamase is residue 164 of the protein: papers count otherwise
+  function numbered(x, k) {
+    const c = cards[x.slug], at = k.qualifiers?.residue_numbering && c?.scheme && /^\D*(\d+)/.exec(kidName(k));
+    if (!at) return "";
+    const off = c.numbering.find(([a, b, o]) => +at[1] + o >= a && +at[1] + o <= b);
+    return off ? ` Number in the name: ${c.scheme}. Counted from the start of this part, it is residue ${num(+at[1] + off[2])}.` : "";
+  }
   const differsTag = (what) => ` <i class="diff">differs: ${esc(what)}</i>`;
   // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
   const ONE_CHANGE = /^(?:[A-Z]\d+[A-Z*]|[acgt]-?\d+[acgt]|\d+(?:_\d+)?(?:del)?ins.+|Δ.+|fs@\d+|start lost|\d+ (?:other )?changes?)$/;
   function title(x) {
     const label = x.left ? uncut(x.exact) : x.label, left = x.left ? ` <i class="part">${x.left.percent}% of the part</i>` : "";
     const m = x.slug && /^(.+?) ?([[(])([^()[\]]+)([)\]])(_\d+)?$/.exec(label), said = m ? m[3].split(", ") : [];
+    if (m && m[2] === "(" && said.some((t) => /^[A-Z]\d+[A-Z*]$/.test(t))) return esc(label) + left;     // changes of residues stand in [ ]: "dCas9 (D10A, N863A)" is a name
     const other = said.filter((t) => !ONE_CHANGE.test(t)), diff = said.filter((t) => ONE_CHANGE.test(t));
     if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(label) + left;
     return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "")) + left + differsTag(diff.join(", "));
@@ -296,39 +304,34 @@
   const loadNotes = () => reading ||= fetch(Site.ROOT + "assets/subfeatures.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { notes = d; if (kid !== null) paint(false); }).catch(() => { reading = null; });
   function noteOf(x, k) {
-    if (k.differs) return difference(k);
+    if (k.differs) return difference(k) + numbered(x, k);
     if (!notes) { loadNotes(); return ""; }
     const of = notes[x.slug] || {}, n = relative(x) ? "" : of[k.label] || of[kidName(k)] || "";
     return n;
   }
-  function clicked(other) {
-    return (k) => {
-      const f = k && mol.features.find((g) => g.start === k.start && g.end === k.end && (g.label === k.label || kidName(g) === k.label));
-      other().select(f ? key(f) : null);
-      const own = f?.item ? items.indexOf(f.item) : -1, top = own < 0 && f ? items.findIndex((x) => x.kids.includes(f)) : own;
-      sel = top < 0 ? null : top; kid = own < 0 && sel !== null ? items[sel].kids.indexOf(f) : null;
-      paint(true);
-    };
+  function clicked(k) {
+    const f = k && mol.features.find((g) => g.start === k.start && g.end === k.end && (g.label === k.label || kidName(g) === k.label));
+    const own = f?.item ? items.indexOf(f.item) : -1, top = own < 0 && f ? items.findIndex((x) => x.kids.includes(f)) : own;
+    sel = top < 0 ? null : top; kid = own < 0 && sel !== null ? items[sel].kids.indexOf(f) : null;
+    paint(true);
   }
   const drawn = () => ({ ...mol, features: mol.features.map(({ item, slug, deep, differs, ...f }) => f) });
+  const cutSites = () => (shown.restriction_sites || []).filter((e) => e.suppliers >= 6);       // of the enzymes most suppliers sell
   function views() {
-    const box = document.querySelector(".map"), sites = cuts ? (shown.restriction_sites || []).filter((e) => e.suppliers >= 6) : undefined;
-    const molecule = drawn();
-    map = SeqmakePartView.mount(box, molecule, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
-      restrictionSites: sites, onSelect: clicked(() => seq) });
-    Site.fit(box);
-    seq = SeqmakePartView.mount(document.querySelector(".seqv"), molecule, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
-      restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
-    Site.recount(document.querySelector(".seqv"));
+    // one viewer: the map above the sequence, one menu for both
+    const box = document.querySelector(".map"), high = Math.round(Math.min(600, box.clientWidth * .86)) + 400;
+    options = { height: high, panels: ["map", "sequence"], stacked: true, cutSitesOff: true, selectMain: false, bare: true,
+      restrictionSites: cutSites(), onSelect: clicked, orfControl: orfControl() };
+    map = SeqmakePartView.mount(box, drawn(), options);
+    Site.recount(box);
   }
   function update() {                      // other features in the same views
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, molecule = drawn();
-    map.update({ molecule, feature }); seq.update({ molecule, feature, orfControl: orfControl() });
-    Site.fit(document.querySelector(".map"));   // more labels can make the drawing taller
+    map.update({ molecule, feature, orfControl: orfControl() });
   }
   function point() {
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]);
-    map.select(f ? key(f) : null); seq.select(f ? key(f) : null);
+    map.select(f ? key(f) : null);
   }
   function pick(i, k = null) { sel = i; kid = k; point(); paint(true); }
 
@@ -486,7 +489,7 @@
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
   function show(r) {
-    shown = r; sel = kid = null; minor = remarks = false; cuts = false; orfs.asked = 0;
+    shown = r; sel = kid = null; minor = remarks = false; options = null; orfs.asked = 0;
     view(true);
     const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
     document.title = `${name}, annotated`;
@@ -495,7 +498,6 @@
     $("rfacts").innerHTML = facts(x.profile);
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
-    $("cutters").checked = false;
     const theirs = (x.map_check?.only_yours || []).filter((y) => y.drawn).length;
     $("theirs").hidden = !theirs; $("filenames").checked = fromFile;
     $("theirs").lastChild.textContent = `Include ${plural(theirs, "feature")} from your file that ${theirs > 1 ? "match" : "matches"} none of our parts`;
@@ -511,7 +513,6 @@
     $("rname").focus({ preventScroll: true });
   }
 
-  $("cutters").onchange = () => { cuts = $("cutters").checked; views(); if (sel !== null) point(); };
   $("filenames").onchange = () => { fromFile = $("filenames").checked; askFrames(); fileCheck(shown.insights.map_check); };
   $("minor").onchange = () => { minor = $("minor").checked; draw(); };
   $("findings").addEventListener("change", (e) => { if (e.target.id === "remarks") { remarks = e.target.checked; findings(shown.insights.findings); $("remarks").focus(); } });
@@ -527,7 +528,7 @@
     if (goToPart((x) => x.start === o.start && x.end === o.end) || (o.slug && goToPart((x) => x.slug === o.slug))) return;
     const f = { label: "This stretch", type: "misc_feature", strand: 0, start: o.start - 1, end: o.end, qualifiers: {}, color: Site.UNKNOWN };
     const base = mol; mol = { ...mol, features: [...mol.features, f] }; sel = kid = null; paint(false); views(); mol = base;
-    map.select(key(f)); seq.select(key(f));
+    map.select(key(f));
   }
   $("panel").addEventListener("click", (e) => {
     if (e.target.closest("[data-find]")) return find(items[sel]);

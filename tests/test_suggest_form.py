@@ -200,7 +200,8 @@ def test_a_shortened_part_says_how_much_of_it_is_left(page):
     page.locator("#feats button", has_text="blaTEM-116").first.click()
     card = page.inner_text("#feats .open .in")
     assert re.search(r"This piece has residues \d+–\d+ of the 286 of this part\.", card) and "missing" not in card, card
-    # the file to download has the positions
+    # the file to download has the positions; it comes a moment after the map
+    page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=30000)
     with page.expect_download() as got:
         page.click("#dlgb")
     assert f"EMCV IRES (1-{kept}" in Path(got.value.path()).read_text(encoding="utf-8")

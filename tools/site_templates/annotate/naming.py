@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 
-from seqmake.annotate.label_format import change_tokens, piece_range
+from seqmake.annotate.label_format import MAX_INLINE_CHANGES, WORN, canonical_library_name, change_tokens, piece_range
 
 from record import (
     _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, slug_of,
@@ -84,7 +84,7 @@ def full_names(rec, cards: dict) -> None:
 
 def counted_changes(rec, seqs: dict) -> None:
     """A gene that was recognised whole although much of it differs says how many changes it has. A stretch
-    left out or put in is one change."""
+    left out or put in is one change. Under 95% it is a relative of the part, as the engine names one."""
     vague = re.compile(r" \[(another form|a relative)\]")
     for f in [f for f in rec.features if vague.search(str((f.qualifiers.get("label") or [""])[0]))]:
         raw = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
@@ -93,7 +93,9 @@ def counted_changes(rec, seqs: dict) -> None:
             skip = (1 - span[0]) % 3
             dna, there = dna[skip:], there[(span[0] - 1 + skip) // 3:span[1] // 3]
         here = _translate(rec, dna).partition("*")[0]
-        if "(with introns)" in raw:             # ``whole_genes`` marks it when three residues or more are not the part's
+        if raw.startswith("relative of "):
+            put = ""
+        elif "(with introns)" in raw:             # ``whole_genes`` marks it when three residues or more are not the part's
             put = " [at least 3 changes]"
         elif not span and open_intron(dna, there):
             put = " (with an intron)"
@@ -102,6 +104,10 @@ def counted_changes(rec, seqs: dict) -> None:
         else:
             k = count_changes(there, here, span[0] <= 1 if span else True)
             put = f" [{k} change{'s' if k != 1 else ''}]" if k else ""
+            if k > MAX_INLINE_CHANGES and (same := 1 - k / len(there)) < WORN:
+                name, where = canonical_library_name(vague.sub("", raw)), f" ({span[0]}-{span[1]})" if span else ""
+                rename(rec, f, f"relative of {name} ({int(100 * same)}%){where}")
+                continue
         rename(rec, f, vague.sub(put, raw))
 
 
@@ -117,6 +123,8 @@ def changes_in_fusions(rec) -> None:
         at = 0
         for g in sorted(inside, key=lambda g: ((bounds(g, n)[0] - s) if f.location.strand == 1 else (e - bounds(g, n)[1])) % n):
             whole = re.sub(r"_\d+$", "", _label(g))
+            if away := re.fullmatch(r"relative of (.+) (\(\d+%\))(?: \([\d,]+-[\d,]+\))?", whole):
+                whole = f"{away[1]} [{away[2][1:-1]} identical]"
             m = re.fullmatch(r"(.+?)(?: \([\d,]+-[\d,]+\))?((?: \[[^\]]+\])+|(?: [A-Z]\d+[A-Z],?)+)", whole)
             base, change = (m[1], m[2].strip()) if m else (whole, "")
             hit = re.compile(rf"(?:^|(?<=-)){re.escape(base)}(?=-|$)").search(told, at)
@@ -178,7 +186,7 @@ def name_stretches(rec, own: list, cards: dict) -> None:
             token = f"[{b - a} aa]"
             if raw.count(token) != 1 or [y - x for x, y in empty].count(b - a) != 1:
                 continue
-            fills = {name for g, name in [(g, re.sub(r" \[[^]]*\]$", "", _label(g))) for g in inside if not is_piece_of_part(g, cards) and "[a relative]" not in _label(g)]
+            fills = {name for g, name in [(g, canonical_library_name(_label(g)) if _label(g).startswith("relative of ") else re.sub(r" \[[^]]*\]$", "", _label(g))) for g in inside if not is_piece_of_part(g, cards) and "[a relative]" not in _label(g)]
                      + [(g, re.sub(r"_\d$", "", own_label(g))) for g in theirs]        # the number of a copy is no name
                      for x, y in [codons(g)] if min(b, y) - max(a, x) >= 0.8 * max(b - a, y - x)}
             if len(fills) == 1:

@@ -204,8 +204,19 @@ def test_a_protein_is_named_after_its_nearest_published_relative(page):
 @engine
 def test_the_fc_is_numbered_as_antibody_papers_do(page):
     from record import paper_numbers
-    card = {"numbering": json.loads((ROOT / "page_notes.json").read_text())["numbering"]["IgG1_Fc_human"]["offsets"]}
+    card = {"numbering": [[1, 227, -220]]}
     assert paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
+    assert paper_numbers(["Δ106-107", "100ins5aa", "fs@113"], card) == ["Δ326-327", "320ins5aa", "fs@333"]
+
+
+@engine
+def test_the_map_and_the_card_use_the_numbers_papers_do(page):
+    """E166K of TEM-116 is residue 164: its name, its mark and the sentence say 166, as the active site beside it does."""
+    r = _annotate(page, _filler(300, 851) + _coded(_changed("blaTEM-116", "E164K")) + _filler(300, 852))
+    names = [f["label"] for f in r["molecule"]["features"]]
+    assert "blaTEM-116 [E166K]" in names and "E166K" in names, names
+    told = next(f["text"] for f in r["insights"]["findings"] if f["slug"] == "blaTEM-116" and f["kind"] == "difference")
+    assert told.startswith("Your copy carries E166K.") and "Ambler numbering" in told and "it is residue 164." in told
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
@@ -273,15 +284,27 @@ def test_the_protein_of_the_worm_gfp_has_its_name():
 
 @engine
 def test_the_name_says_how_much_differs_and_hides_no_tag(page):
-    """A gene with many changes says how many; a fusion keeps the tags in front of its protein in its name."""
+    """A gene with many changes says so; a fusion keeps the tags in front of its protein in its name."""
     q = _part("mRFP1")
     put = {i: ("A" if q[i] != "A" else "G") for i in range(8, len(q) - 8, 12)}
     other = "".join(put.get(i, x) for i, x in enumerate(q))
     s = _part("pUC_ori") + _filler(300, 2131) + "ATG" + _coded(_part("DsbA_signal_peptide").removeprefix("M") + _part("mScarlet-I")) + "TGA" + _filler(300, 2132) + _coded(other) + "TGA" + _filler(300, 2133)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
-    assert f"mRFP1 [{len(put)} changes]" in names, names
+    assert "relative of mRFP1 (92%)" in names, names          # under 95% the engine names a relative
     assert "DsbA signal peptide-mScarlet-I" in names, " | ".join(names)
     assert not any("another form" in x or "a relative" in x for x in names), " | ".join(names)
+
+
+@engine
+def test_a_relative_is_told_as_one(page):
+    """"relative of TadA (93%)" is no single change named 93%, and a fusion that holds it does not read as holding TadA."""
+    q = _part("TadA").rstrip("*")
+    other = "".join(("A" if x != "A" else "G") if i % 15 == 8 else x for i, x in enumerate(q))
+    r = _annotate(page, _filler(300, 861) + _coded(other + "GGGGSGGGGS" + _part("mScarlet-I")[1:]) + _filler(300, 862))
+    told = next(f for f in r["insights"]["findings"] if f["title"].startswith("A relative of "))
+    assert "of its residues are those of the catalog's part." in told["text"] and "carries 9" not in told["text"], told
+    names = [f["label"] for f in r["molecule"]["features"]]
+    assert any(re.search(r"\[9\d% identical\]-", x) for x in names), names
 
 
 @engine

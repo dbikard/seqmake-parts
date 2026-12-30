@@ -28,6 +28,7 @@ from Bio.SeqFeature import FeatureLocation, Reference as BioReference, SeqFeatur
 from Bio.SeqRecord import SeqRecord
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from residue_numbering import explained  # noqa: E402
 from so_terms import so_for  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
@@ -152,6 +153,8 @@ def json_to_record(data: dict) -> SeqRecord:
         src = f"source: {acc}" if acc else "source: UniProt"
         for f in uf:
             q = {"label": [f["label"]], "parent": [main_label], "note": [f"source: {f['source']}" if f.get("source") else src]}
+            if told := explained(data, f["label"], int(f["start"]), int(f["end"])):
+                q["note"].insert(0, told)
             if f.get("domain_group"):   # pieces of one domain, which a map draws in one color
                 q["domain_group"] = [f["domain_group"]]
             so_acc = f.get("so_term")

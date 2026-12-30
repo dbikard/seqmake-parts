@@ -118,12 +118,23 @@ def paper_numbers(residues: list, c: dict) -> list[str]:
     from counting residues of the protein: EGFP's extra valine makes V163A residue 164."""
     out = []
     for t in residues:
-        m = re.fullmatch(r"([A-Z])(\d+)([A-Z*])", t)
-        off = next((o for lo, hi, o in c.get("numbering", []) if m and lo <= int(m[2]) <= hi), None)
-        if off is None:
+        # the numbers before what an insertion brings: 100insGA, Δ8-10, fs@24
+        head, ins, rest = re.fullmatch(r"(.*?)((?:del)?ins|$)(.*)", t).groups()
+        at = [int(x) for x in re.findall(r"\d+", head)]
+        off = [next((o for lo, hi, o in c.get("numbering", []) if lo <= x <= hi), None) for x in at]
+        if not at or None in off:
             return []
-        out.append(f"{m[1]}{int(m[2]) - off}{m[3]}")
+        off = iter(off)
+        out.append(re.sub(r"\d+", lambda m: str(int(m[0]) - next(off)), head) + ins + rest)
     return out if out != residues else []
+
+
+def counted(residues: list, c: dict) -> str:
+    """Whose numbers the changes were told in, and which residues these are when one counts from the start of the
+    protein, as the numbers in the sequence view do."""
+    at = [re.search(r"\d+(?:-\d+)?", t)[0].replace("-", "\u2013") for t in residues]
+    one = len(at) == 1
+    return f" Number{'' if one else 's'} in the name: {c.get('scheme', 'as papers count')}. Counted from the start of this part, {'it is residue' if one else 'they are residues'} {_join(at)}."
 
 
 def _overlap_span(f, a: int, b: int, n: int) -> int:
