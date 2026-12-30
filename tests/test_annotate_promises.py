@@ -118,7 +118,7 @@ def test_offline_and_no_request_carries_the_sequence():
         page.keyboard.press("Enter")
         page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
         page.wait_for_timeout(500)
-        assert "AmpR" in page.inner_text("#rfacts") and page.locator("#feats li > button > span").count()
+        assert "AmpR" in page.inner_text("#feats") and page.locator("#feats li > button > span").count()
         # the viewer loads its own file a second time, inside its frame: offline too
         page.wait_for_function("""() => /Cut sites/.test(
             document.querySelector('.map iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
@@ -269,7 +269,7 @@ def test_a_plasmid_given_on_the_homepage_is_annotated_there(site_copy):
     chooser.value.set_files(root / "annotate" / "example-pUC19.fasta")
     page.wait_for_url("**/annotate/**", timeout=90000)
     page.wait_for_function("!document.getElementById('result').hidden", timeout=8000)      # sooner than an engine can start
-    assert "AmpR" in page.inner_text("#rfacts") and "What this can miss" in page.inner_text("#panel")
+    assert "AmpR" in page.inner_text("#feats") and "What this can miss" in page.inner_text("#panel")
     left = page.evaluate("""() => new Promise((ok) => { const o = indexedDB.open("seqmake-parts-handover", 1);
         o.onsuccess = () => { const r = o.result.transaction("plasmid").objectStore("plasmid").count(); r.onsuccess = () => ok(r.result); }; })""")
     page.close()

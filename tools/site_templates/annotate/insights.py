@@ -182,7 +182,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             continue
         if at and not turned and not g.get("marker") and not re.search(r"\bMob\b|\bRep[A-Z]?\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
                                                   if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
-            finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
+            before = next((slug_of(x) for x in top_parts(rec) if _names(cards.get(slug_of(x), {}), slug_of(x)) == g["into"]), "")
+            finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": before, "start": g["start"], "end": g["end"], "score": 36,
                           "title": f"The reading frame is open before {g['into']}",
                           "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}."})
     if rec.annotations.get("topology") == "circular" and len(rec.seq) >= 1500 and not any(

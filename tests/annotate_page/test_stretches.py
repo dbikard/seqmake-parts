@@ -94,7 +94,7 @@ def test_an_open_frame_before_a_gene_is_no_fusion(page):
     s = _filler(300, 941) + "ATG" + _coded(_protein(400, 7) + _changed("EGFP")) + _filler(900, 942)
     r = _annotate(page, s)
     gap = next(g for g in r["insights"]["unexplained"] if g["into"])
-    assert gap["opens"] and any(f["kind"] == "open_before" for f in r["insights"]["findings"])
+    assert gap["opens"] and any(f["kind"] == "open_before" and f["slug"] == "EGFP" for f in r["insights"]["findings"])
     r = _annotate(page, s.replace(_coded(_changed("EGFP")), _coded(_changed("EGFP")[1:])))        # no start codon of its own
     assert not any(f["kind"] == "open_before" for f in r["insights"]["findings"])
 

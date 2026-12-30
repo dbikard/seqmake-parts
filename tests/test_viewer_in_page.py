@@ -3,6 +3,7 @@ the built annotation page (the viewer draws in an iframe, where it once missed e
 mouse release and click outside a menu)."""
 import functools
 import http.server
+import re
 import threading
 from pathlib import Path
 
@@ -279,3 +280,14 @@ def test_the_cut_sites_are_there_when_asked_for(viewer):
     page.wait_for_timeout(500)
     assert "HindIII" in " ".join(frame.evaluate(names)), frame.evaluate(names)
     frame.get_by_text("Off", exact=True).click()                # the choice may be kept for the next plasmid
+
+
+def test_the_list_of_features_comes_first(viewer):
+    """The name, the length and one row of buttons, then the features. What the page knows of a feature is in its card."""
+    page = viewer.page
+    top = page.evaluate("document.querySelector('#feats').getBoundingClientRect().top - document.querySelector('#panel').getBoundingClientRect().top + document.querySelector('#panel').scrollTop")
+    assert top < 110, top
+    page.locator("#feats button", has_text="pUC ori").first.click()
+    card = page.inner_text("#feats .open .in")
+    page.locator("#feats button", has_text="pUC ori").first.click()
+    assert re.search(r"Copy number: \d+ per cell, measured for .+ in E\. coli .+PMID", card), card
