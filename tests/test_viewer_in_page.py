@@ -291,3 +291,19 @@ def test_the_list_of_features_comes_first(viewer):
     card = page.inner_text("#feats .open .in")
     page.locator("#feats button", has_text="pUC ori").first.click()
     assert re.search(r"Copy number\s+\d+ per cell, measured for .+ in E\. coli .+PMID", card), card
+
+
+@pytest.mark.parametrize("width", [375, 1280, 1440])
+def test_the_menu_over_the_map_is_one_line(viewer, width):
+    """With and without the count of unnamed reading frames; on a phone the search is a button that opens."""
+    page, frame = viewer.page, viewer.frame
+    size = page.viewport_size
+    page.set_viewport_size({"width": width, "height": 900})
+    try:
+        page.wait_for_timeout(500)
+        tops = frame.evaluate("""() => { const at = (w) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith(w)).getBoundingClientRect();
+          return ['Cut sites', 'ORFs', 'Translation', 'View'].map((w) => [Math.round(at(w).top), at(w).right <= innerWidth]); }""")
+        assert len({t for t, _ in tops}) == 1 and all(inside for _, inside in tops), tops
+    finally:
+        page.set_viewport_size(size)
+        page.wait_for_timeout(300)
