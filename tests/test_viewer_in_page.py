@@ -290,4 +290,4 @@ def test_the_list_of_features_comes_first(viewer):
     page.locator("#feats button", has_text="pUC ori").first.click()
     card = page.inner_text("#feats .open .in")
     page.locator("#feats button", has_text="pUC ori").first.click()
-    assert re.search(r"Copy number: \d+ per cell, measured for .+ in E\. coli .+PMID", card), card
+    assert re.search(r"Copy number\s+\d+ per cell, measured for .+ in E\. coli .+PMID", card), card
