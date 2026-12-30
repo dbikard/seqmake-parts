@@ -233,10 +233,10 @@ def _nearest_relative(core: str, own: str, table: dict) -> tuple[str, list] | No
 
 
 def _keep_marks(rec, f, raw: str, c: dict, same_part: bool, its_own: list) -> None:
-    """The marks of the changes of ``f``, about to get its published name: numbered as papers do, like the name.
+    """The marks of the changes of ``f``, about to get its published name. What differs in this copy counts from the start.
     They count from the part it was drawn as, so they go when the name belongs to another part.
-    The part's own marks have the published numbers already: only one that counts residues of ``f`` changes.
-    ``its_own``: what makes it the published relative, which is no difference of this copy and is not named like one."""
+    ``its_own``: what makes it the published relative, which is no difference of this copy, is not named like one, and is
+    numbered as the papers on it do, like the marks of a part."""
     if not same_part:
         _drop_changes(rec, raw)
     size, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
@@ -246,8 +246,9 @@ def _keep_marks(rec, f, raw: str, c: dict, same_part: bool, its_own: list) -> No
             a, b = bounds(g, size)
             residue = ((e - b if f.location.strand == -1 else a - s) % size) // 3 + 1
             if t[1:-1] == str(residue):
-                said = (paper_numbers([t], c) or [t])[0]
-                g.qualifiers["label"] = [(f"{said[-1]}{said[1:-1]} ({said[0]} in {c['name']})" if t in its_own else said) + n]
+                if t in its_own:
+                    said = (paper_numbers([t], c) or [t])[0]
+                    g.qualifiers["label"] = [f"{said[-1]}{said[1:-1]} ({said[0]} in {c['name']})" + n]
 
 
 def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -276,7 +277,6 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
             name, url, base, diff, _ = min(table[q], key=lambda x: x[0].lower())
             c = cards[base]
             changed = [f"{q[i]}{i + 1}{x}" for i, x in off]
-            changed = paper_numbers(changed, c) or changed
             f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
             _is_whole(f)
             _keep_marks(rec, f, raw, c, base == slug, diff)

@@ -12,7 +12,7 @@ from seqmake.annotate.qualifiers import is_minor
 from record import (
     open_intron,
     glows, _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _join, _names, _overlap, _overlap_span, _pct,
-    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, paper_numbers, rename, slug_of, top_parts)
+    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
 from naming import colour
 
 
@@ -627,7 +627,7 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
         out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": name, "start": a, "end": b, "score": 50,
                     "title": f"{kin[0] if kin else _names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
                     "text": f"Its {len(exons)} exons, joined, encode the {'' if twin else 'whole '}protein" + (" but for its first residues" if twin else "") + (
-                        f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(paper_numbers(changed, card) or changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
+                        f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
     return out
 
 

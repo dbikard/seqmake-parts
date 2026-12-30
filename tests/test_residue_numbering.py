@@ -62,3 +62,22 @@ def test_no_mark_counts_otherwise_than_its_part():
             m = re.search(r"\(([A-Z]?)(\d+)", f["label"])
             if m and f["uniprot_type"] in ("Active site", "Binding site", "Site", "Modified residue", "Disulfide bond"):
                 assert int(m[2]) == (published(p, f["start"] + 1) or f["start"] + 1), (slug, f["label"])
+
+
+def test_every_numbered_mark_says_whose_number_it_has():
+    """In the page's notes and in the .gb, from which seqmake shows them."""
+    from build_site import subfeature_notes
+    from part_json import json_to_record
+    from residue_numbering import scheme
+    bare = []
+    for slug, p in NUMBERED.items():
+        notes = subfeature_notes([p]).get(slug, {})
+        for f in json_to_record(p).features:
+            q = f.qualifiers
+            if "parent" not in q or not explained(p, q["label"][0], int(f.location.start), int(f.location.end)):
+                continue
+            number = re.search(r"\d+", q["label"][0])[0]
+            for said in (" ".join(q["note"]), notes.get(q["label"][0], "")):
+                if scheme(p) not in said and "umbering" not in said and f"esidue {number} of" not in said:
+                    bare.append((slug, q["label"][0], said))
+    assert not bare

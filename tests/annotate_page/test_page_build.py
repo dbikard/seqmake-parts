@@ -335,7 +335,7 @@ def test_second_untouched_set(page):
     q = list(_part("mVenus"))
     q[46], q[48] = "F", "S"
     r = _annotate(page, _filler(300, 6393) + _coded("".join(q)) + _filler(300, 6394))
-    assert any("L46F" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "mVenus")
+    assert any("L47F" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "mVenus")
     # a longer His tag of the same protein is a His tag
     r = _annotate(page, _filler(300, 6395) + "ATGGGC" + "CACCAT" * 3 + "CAC" + "GGCAGC" + _coded(_part("sfGFP"))[3:] + "CTCGAGCACCACCACCACCACCACTGA" + _filler(300, 6396))
     assert not any(f["title"].endswith("(6xHis) is not on sfGFP") for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]

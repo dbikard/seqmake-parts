@@ -361,7 +361,8 @@ counted from 1 in the part, published number = position + offset, such as `1:+2,
 the next one or to the end of the protein; a residue in no range has no published number. `numbering_source` says who counts
 so; its first words, up to a full stop, colon or semicolon, name the scheme and are shown to readers beside each numbered
 mark ("Ambler numbering, the standard one for class A beta-lactamases"). `tests/test_residue_numbering.py` compares it with
-the marks of the part.
+the marks of the part. What differs in a visitor's copy is counted from the start of the part (E164K); its description
+gives the papers' number (E166K) and the scheme.
 
 ## Procedure
 

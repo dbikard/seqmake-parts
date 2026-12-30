@@ -962,7 +962,8 @@ def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
         for x in part["features"]:
             q = x["qualifiers"]
             if q.get("parent"):
-                notes.setdefault(q["label"][0], set()).add(" ".join(q.get("note") or []))
+                said = " ".join(q.get("note") or [])
+                notes.setdefault(q["label"][0], set()).add(f"{said} {residue_numbering.missing(part, q['label'][0], x['start'], x['end'], said)}".strip())
         for x in part.get("uniprot_features") or []:
             notes.setdefault(x["label"], set()).add(residue_numbering.explained(part, x["label"], x["start"], x["end"]))
         if kept := {k: next(iter(v)) for k, v in notes.items() if len(v) == 1 and any(v)}:

@@ -129,14 +129,6 @@ def paper_numbers(residues: list, c: dict) -> list[str]:
     return out if out != residues else []
 
 
-def counted(residues: list, c: dict) -> str:
-    """Whose numbers the changes were told in, and which residues these are when one counts from the start of the
-    protein, as the numbers in the sequence view do."""
-    at = [re.search(r"\d+(?:-\d+)?", t)[0].replace("-", "\u2013") for t in residues]
-    one = len(at) == 1
-    return f" Number{'' if one else 's'} in the name: {c.get('scheme', 'as papers count')}. Counted from the start of this part, {'it is residue' if one else 'they are residues'} {_join(at)}."
-
-
 def _overlap_span(f, a: int, b: int, n: int) -> int:
     """Bases of ``f`` in the stretch from ``a`` to ``b`` (0-based; ``b`` may lie past the origin)."""
     return sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in spans(f) for d in (0, n))
