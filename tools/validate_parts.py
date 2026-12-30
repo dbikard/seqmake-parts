@@ -18,6 +18,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import key_facts  # noqa: E402
+import cited  # noqa: E402
 import replicons  # noqa: E402
 from so_terms import so_for  # noqa: E402
 
@@ -286,6 +287,7 @@ def problems() -> list[str]:
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
             out.extend(_part_type_problems(jf.name, data, types))
+            out.extend(replicons.misplaced(jf.name, data))
             md = jf.with_suffix(".md")
             is_validated = d.name == "validated"
             if is_validated:
@@ -299,6 +301,7 @@ def problems() -> list[str]:
     slugs = {f.stem for f in PARTS.glob("*/*.json")}
     schema = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))
     out.extend(replicons.problems(replicons.load(), slugs, set(hosts), schema))
+    out.extend(cited.problems())
     return out
 
 
