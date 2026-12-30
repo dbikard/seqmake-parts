@@ -77,7 +77,9 @@ def changes(original: str, variant: str) -> tuple[list[tuple[int, int, str, str]
 
 
 def _short(label: str) -> str:
-    """``Thr2Ala`` as ``T2A``: the long form is for a change whose short name is also a part's."""
+    """``Thr2Ala`` as ``T2A``: the long form is for a change whose short name is also a part's.
+    ``pUC mutation c148t`` as ``c148t``: a change known by a name carries it."""
+    label = re.sub(r"^.+ mutation (?=\S+$)", "", label)
     m = re.fullmatch(r"([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})", label)
     return f"{_ONE[m[1]]}{m[2]}{_ONE[m[3]]}" if m and m[1] in _ONE and m[3] in _ONE else label
 

@@ -185,6 +185,18 @@ const Site = (() => {
     return (h.how === "same" ? (h.unit === "residue" ? "same protein" : "same sequence") : h.how === "inside" ? "contains your sequence" : "inside your sequence").replace(/^same (.*)/, h.n ? "nearly the same $1" : "$&") + what;
   }
 
+  // the parts like a sequence, the closest first; null when the text is no sequence (suggest.js)
+  const isSequence = (text) => bases(text) || (/^[ACDEFGHIKLMNPQRSTVWY]{12,}$/i.test(letters(text)) ? letters(text).length : 0);
+  async function compare(text) {
+    if (!isSequence(text) || letters(text).length > LONGEST) return null;
+    const [find, known] = await Promise.all([lookup(), index()]), by = new Map(known.parts.map((p) => [p.s, p]));
+    return find(letters(text).toUpperCase()).filter((h) => by.has(h.slug)).map((h) => ({ ...h, name: by.get(h.slug).c || by.get(h.slug).n }));
+  }
+  async function called(name) {
+    const p = (await index()).parts.find((x) => x.q.some(([, s]) => s === norm(name)));
+    return p ? { slug: p.s, name: p.c || p.n } : null;
+  }
+
   function box() {
     const inp = $("#q"), ul = $("#qlist"); if (!inp) return;
     let rows = [], at = 0, asked = 0, pasted = "";
@@ -281,5 +293,5 @@ const Site = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", () => { paint(); box(); });
-  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, UNKNOWN, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
+  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, compare, called, isSequence, taken, UNKNOWN, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
 })();

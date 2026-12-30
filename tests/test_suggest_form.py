@@ -1,6 +1,7 @@
 """The suggestion form, used as a visitor does: what it sends, and what it keeps back."""
 import functools
 import http.server
+import json
 import re
 import threading
 from pathlib import Path
@@ -13,7 +14,7 @@ SITE = ROOT / "site"
 
 
 def test_the_guide_the_agents_are_sent_to_exists():
-    js = (ROOT / "tools" / "site_templates" / "suggest.js").read_text(encoding="utf-8")
+    js = (ROOT / "tools" / "site_templates" / "contribute.html").read_text(encoding="utf-8")
     guide = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     assert "CONTRIBUTING.md" in js and "## Add a missing part" in guide
     for tool in re.findall(r"tools/\w+\.py", guide):
@@ -64,11 +65,8 @@ def test_a_story_suggestion_names_the_part_the_text_and_the_file(page):
     assert set(q) == {"title", "body"} and "lacZ_alpha" in q["title"] and len(now) > 50
     for text in ("lacZ_alpha", "story", now.split("\n")[0], "Say which strain.", "PMID 1093175"):
         assert text in q["body"], text                      # every box reaches GitHub
-    page.click("#sg-agent")
-    page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
-    text = page.evaluate("navigator.clipboard.readText()")
-    file = re.search(r"File: (\S+)", text)[1]
-    assert (ROOT / file).exists() and "CONTRIBUTING.md" in text and "Say which strain." in text
+    file = re.search(r"stories/\S+?\.json", q["body"])[0]
+    assert (ROOT / file).exists()
     page.keyboard.press("Escape")
     assert not page.locator("dialog[open]").count()
 
@@ -80,10 +78,6 @@ def test_nobody_is_named_unless_they_give_a_name(page):
     page.fill("#sg-new", "Say which strain.")
     url, q = sent(page)
     assert "Credit" not in q["body"]
-    page.evaluate("navigator.clipboard.writeText('')")
-    page.click("#sg-agent")
-    page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
-    assert "do not put my name" in page.evaluate("navigator.clipboard.readText()")
     page.fill("#sg-who", "Jane Doe")
     assert "Jane Doe" in sent(page)[1]["body"]
 
@@ -123,11 +117,40 @@ def test_a_feature_of_the_file_without_a_part_can_be_added_from_the_list(page):
     page.check("#sg-priv")
     page.fill("#sg-ref", "")
     assert gene in sent(page)[1]["body"]
-    page.click("#sg-agent")
-    page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
-    text = page.evaluate("navigator.clipboard.readText()")
-    assert "Look for a paper that describes it, " in text and "Addgene 69669" in text
     page.keyboard.press("Escape")
+
+
+def test_a_new_part_is_compared_with_the_catalog_before_it_is_sent(page):
+    page.goto(page.base + "contribute/")
+    page.click("main [data-suggest=missing]")
+    assert page.evaluate("document.activeElement.id") == "sg-seq"
+    origin = json.loads((ROOT / "parts/candidate/pUC_ori.json").read_text(encoding="utf-8"))["sequence"]
+    other = origin[:300] + ("A" if origin[300] != "A" else "C") + origin[301:]
+    for text, said in ((origin, "We have this one already: pUC ori."), (other, "Nearly the same as pUC ori: 1 base differs."),
+                       ("GATTACACCTGAGTCA" * 10, "We found no part with this sequence.")):
+        page.fill("#sg-seq", text)
+        page.wait_for_function("t => document.getElementById('sg-same').textContent.startsWith(t)", arg=said)
+    page.fill("#sg-name", "EGFP")
+    page.wait_for_function("document.getElementById('sg-called').textContent.includes('EGFP')")
+    page.fill("#sg-name", "my part")
+    page.fill("#sg-new", "A test.")
+    _, q = sent(page)
+    assert "my part" in q["title"] and "GATTACACCTGAGTCA" in q["body"]
+    page.fill("#sg-seq", "GenBank L09137")                  # an accession is a source, not a sequence
+    page.wait_for_function("!document.getElementById('sg-same').textContent")
+    _, q = sent(page)
+    assert "GenBank L09137" in q["body"] and "GATTACACCTGAGTCA" not in q["body"]
+    assert page.locator("dialog[open] .sg-act button").count() == 1
+    page.keyboard.press("Escape")
+
+
+def test_a_picked_sub_feature_says_what_it_is(page):
+    page.goto(page.base + "annotate/?example=pUC19")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    page.locator("#feats button", has_text="pUC ori").first.click()
+    page.locator("[data-kid]", has_text="pUC mutation c148t").click()
+    page.wait_for_selector(".plist li > p")
+    assert page.locator(".plist li > p").count() == 1 and "Every plasmid with the pUC origin has this base" in page.inner_text(".plist li > p")
 
 
 def test_every_page_has_a_link_to_report_a_mistake(page):

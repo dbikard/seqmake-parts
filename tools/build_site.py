@@ -963,6 +963,21 @@ def own_numbering(slug: str) -> list | None:
     return [[3, len(d["sequence"]), off.pop()]] if len(marked) > 1 and len(off) == 1 and off != {0} else None
 
 
+def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
+    """What each part says of its sub-features, for the annotate page: part -> name -> note. A name that
+    stands for several copies with different notes is left out: the page could not tell them apart."""
+    out: dict[str, dict[str, str]] = {}
+    for part in records:
+        notes: dict[str, set[str]] = {}
+        for x in part["features"]:
+            q = x["qualifiers"]
+            if q.get("parent"):
+                notes.setdefault(q["label"][0], set()).add(" ".join(q.get("note") or []))
+        if kept := {k: next(iter(v)) for k, v in notes.items() if len(v) == 1 and any(v)}:
+            out[part["slug"]] = kept
+    return out
+
+
 def page_notes(slug: str) -> dict:
     """What page_notes.json holds on a part: its known forms."""
     if not _NOTES:
@@ -1095,6 +1110,7 @@ def main() -> int:
     (assets / "signs.svg").write_text(signs_svg(), encoding="utf-8")
     (assets / "search.json").write_text(json.dumps(search_index(manifest["parts"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "parts").glob("*/*.json"))]
+    (assets / "subfeatures.json").write_text(json.dumps(subfeature_notes(records), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (assets / "sequences.json").write_text(json.dumps({     # what a pasted sequence is compared with, see lookup.js
         kind: [[d["slug"], d["sequence"].upper().replace("U", "T") if kind == "dna" else d["sequence"].upper()]
                for d in records if (d["molecule_type"] == "protein") == (kind == "protein")]

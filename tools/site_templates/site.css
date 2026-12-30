@@ -270,7 +270,9 @@ details>summary{cursor:pointer}
 .feats .in .src,.feats .in .sugbtn:not(.btn){color:inherit}
 .plist li{border-bottom:1px solid rgb(255 255 255/.35)}
 .plist button{display:flex;gap:10px;width:100%;border:0;background:none;padding:7px 6px;text-align:left;align-items:center}
-.plist li:has(>a){display:flex;align-items:center;gap:10px}
+.plist li:has(>a){display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.plist li:has(>a)>button{flex:1;width:auto}
+.plist li>p{flex:1 0 100%;padding:8px 6px 10px;font-size:15.5px;line-height:1.4}
 .plist a{color:inherit;font-size:15px;white-space:nowrap}
 .plist .deep1{padding-left:18px}
 .plist .deep2,.plist .deep3{padding-left:36px}
@@ -305,7 +307,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .sugg input:not([type=checkbox]),.sugg textarea{width:100%;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--r);background:var(--bg);font-weight:400}
 .sugg .sg-chk{display:flex;align-items:start;gap:8px;font-weight:400}
 .sugg pre{max-height:140px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:12.5px;margin:0}
-.sg-act{display:flex;flex-wrap:wrap;gap:8px}
+.sg-act{position:sticky;bottom:-22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 -2px -22px;padding:12px 2px 18px;background:var(--bg);border-top:1px solid var(--line)}
+.sg-act p{flex:1 1 240px;font-size:14.5px;line-height:1.35}
+.sg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.sg-two[hidden]{display:none}
+.sg-two label{align-content:space-between}
+.sg-same{font-size:15px;margin-top:-6px}.sg-same:empty{display:none}
 .sg-note:empty{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.18s;z-index:90;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}

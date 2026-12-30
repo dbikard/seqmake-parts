@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 FAMILY = {
     # slug: (status dir, length, template slug, (variant label, start, end) or None)
     "ColE1": ("validated", 771, None, None),
-    "pUC_ori": ("candidate", 771, "ColE1", ("c148t", 147, 148)),
+    "pUC_ori": ("candidate", 771, "ColE1", ("pUC mutation c148t", 147, 148)),
     "ColE1_589": ("validated", 589, None, None),
-    "pUC_ori_589": ("candidate", 589, "ColE1_589", ("c148t", 147, 148)),
+    "pUC_ori_589": ("candidate", 589, "ColE1_589", ("pUC mutation c148t", 147, 148)),
 }
-VARIANT_LABELS = {"c148t"}
+VARIANT_LABELS = {"pUC mutation c148t"}
 LENGTH_ONLY = {"replication start", "DnaA box", "pas (L strand)"}
 
 
