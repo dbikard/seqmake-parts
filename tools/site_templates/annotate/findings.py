@@ -850,6 +850,25 @@ def _shift_told(name: str, slug: str, s: int, e: int, at: int, size: int) -> dic
                     "but they are read in another frame, so the protein ends in other residues."}
 
 
+def _in_words(tokens: list[str]) -> str:
+    """The changes of a copy as a sentence. Bases put in or left out are said in words: next to the name of
+    a part, "32insA" does not tell whose A it is."""
+    subs, more, lost = [], [], []
+    for t in tokens:
+        if m := re.fullmatch(r"(\d+)ins(?:([ACGT]+)|(\d+)bp)", t):
+            what = f"{m[3]} extra bases" if m[3] else f"an extra {m[2]}" if len(m[2]) == 1 else f"the extra bases {m[2]}"
+            more.append(f"{what} after base {int(m[1]):,}")
+        elif m := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", t):
+            lost.append(f"{int(m[1]):,}" + (f"\u2013{int(m[2]):,}" if m[2] else ""))
+        else:
+            subs.append(t)
+    if any(re.search("ins|Δ|fs@|dup", t) for t in subs):
+        return f"Your copy carries {_join(tokens)}."
+    one = len(lost) == 1 and "\u2013" not in lost[0]
+    said = [f"{verb} {_join(them)}" for verb, them in (("carries", subs), ("has", more), ("lacks base" if one else "lacks bases", lost)) if them]
+    return f"Your copy {_join(said)}."
+
+
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -993,7 +1012,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
-        text = (f"Your copy carries {_join(tokens)}." if not count
+        text = (_in_words(tokens) if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
                 else f"Your copy differs from the catalog's {name} in at least {k} bases, missing and extra ones counted." if len(both[0].partition("|")[0]) <= 3000
                 else f"Your copy differs from the catalog's {name} at {k} places.")

@@ -256,11 +256,27 @@
   const key = (f) => f && { label: f.label, start: f.start, end: f.end };
   const kidName = (f) => bare(f.label);
   // where this copy is not like the part: the only marks named like a mutation, in a color of their own
-  const DIFFERENT = "#d01c1c", CHANGE = /^(?:([A-Z])\d+([A-Z*])|([acgt])\d+([acgt]))$/;
+  const DIFFERENT = "#d01c1c", CHANGE = /^(?:([A-Z])\d+([A-Z*])|([acgt])-?\d+([acgt])|(\d+)ins([A-Z]+|\d+(?:bp|aa))|\d+(?:_\d+)?(?:del)?ins.+|insertion \(.+\)|Δ[A-Z*]?\d+(?:-\d+)?|fs@\d+|start lost)$/;
   const differs = (f, r) => CHANGE.test(bare(f.label)) && !r.parts.some((q) => sits(f, q));
   const AA = Object.fromEntries("A Ala C Cys D Asp E Glu F Phe G Gly H His I Ile K Lys L Leu M Met N Asn P Pro Q Gln R Arg S Ser T Thr V Val W Trp Y Tyr".match(/\w \w+/g).map((x) => x.split(" ")));
-  const difference = (k) => { const [, a, b, c, d] = CHANGE.exec(kidName(k));
-    return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`; };
+  function difference(k) {
+    const [, a, b, c, d, at, put] = CHANGE.exec(kidName(k)), protein = k.type === "protein_domain" || /aa$/.test(put || "");
+    if (at) {
+      const n = /\d/.test(put) ? parseInt(put, 10) : put.length, unit = protein ? "residue" : "base";
+      return `Your copy has ${n === 1 ? "an extra " + put : `${n} extra ${unit}s`} here, after ${unit} ${num(+at)} of the reference sequence.`;
+    }
+    if (!a && !c) return "Your copy differs from the reference sequence here.";
+    return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`;
+  }
+  const differsTag = (what) => ` <i class="diff">${what ? "differs: " + esc(what) : "differs"}</i>`;
+  // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
+  const ONE_CHANGE = /^(?:[A-Z]\d+[A-Z*]|[acgt]-?\d+[acgt]|\d+(?:_\d+)?(?:del)?ins.+|Δ.+|fs@\d+|start lost|\d+ (?:other )?changes?)$/;
+  function title(x) {
+    const m = x.slug && /^(.+?) ?([[(])([^()[\]]+)([)\]])(_\d+)?$/.exec(x.label), said = m ? m[3].split(", ") : [];
+    const other = said.filter((t) => !ONE_CHANGE.test(t)), diff = said.filter((t) => ONE_CHANGE.test(t));
+    if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(x.label);
+    return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "")) + differsTag(diff.join(", "));
+  }
   // what the part says of a sub-feature; not for a relative of the part
   let notes = null, reading = null;
   const loadNotes = () => reading ||= fetch(Site.ROOT + "assets/subfeatures.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -356,15 +372,17 @@
         ${x.protein ? protein(x) : ""}
         ${p ? search("blastp", p, "protein") : search("blastn", bases(x), "stretch")}</div>`;
     }
-    const c = cards[x.slug] || {}, s = x.story, own = shown.insights.findings.filter((q) => q.slug === x.slug);
-    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p><b>${esc(q.title)}.</b> ${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
+    const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
+    const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
+    const own = shown.insights.findings.filter((q) => q.slug === x.slug && (!twice || !DIFFERS.has(q.kind) || here(q)));
+    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
     return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
       + (c.about ? `<p>${esc(c.about)}</p>` : "")
-      + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
       + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
       + (x.unlike && !own.some((q) => DIFFERS.has(q.kind)) ? `<h2>Differences from the reference sequence</h2><p>${esc(x.unlike)}</p>` : "")
+      + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
       + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
-      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li class="deep${k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}${k.differs ? ' <i class="diff">differs</i>' : ""}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`).join("")}</ul>` : "")
+      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li class="deep${k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}${k.differs ? differsTag() : ""}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`).join("")}</ul>` : "")
       + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
         : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
@@ -373,7 +391,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
+      + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const open = $("feats").querySelector(".open"), panel = $("panel"), li = open.querySelector("[data-kid][aria-current]") || open;
