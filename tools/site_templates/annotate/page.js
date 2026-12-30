@@ -169,12 +169,16 @@
   const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
   const bare = (label) => label.replace(/_\d+$/, "");
 
+  // "bom (1-100)" says nothing to who does not know how long bom is: on the map a shortened part is "71% of bom", and its
+  // card has the positions. The file to download keeps them in the name.
+  const uncut = (label) => label.replace(/ ?\(\d+-\d+\)/, "").replace(/\(\d+-\d+, /, "(");
   // a resistance gene by its own name and what it gives: "blaTEM-1 (AmpR)". Not for a piece, a broken copy or a relative under its own name.
   function marked(parts) {
     const names = new Map();
     for (const p of parts) {
       const c = cards[p.slug], own = c && (p.label === c.name || p.label.startsWith(c.name + " ["));
-      if (own && c.marker && !p.piece && !/stop codon|frame broken/.test(p.label)) names.set(p.label, `${p.label} (${c.marker})`);
+      if (p.left) names.set(p.label, `${p.left.percent}% of ${uncut(p.label)}`);
+      else if (own && c.marker && !p.piece && !/stop codon|frame broken/.test(p.label)) names.set(p.label, `${p.label} (${c.marker})`);
     }
     return names;
   }
@@ -268,15 +272,25 @@
     if (!a && !c) return "Your copy differs from the reference sequence here.";
     return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`;
   }
-  const differsTag = (what) => ` <i class="diff">${what ? "differs: " + esc(what) : "differs"}</i>`;
+  const differsTag = (what) => ` <i class="diff">differs: ${esc(what)}</i>`;
   // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
   const ONE_CHANGE = /^(?:[A-Z]\d+[A-Z*]|[acgt]-?\d+[acgt]|\d+(?:_\d+)?(?:del)?ins.+|Δ.+|fs@\d+|start lost|\d+ (?:other )?changes?)$/;
   function title(x) {
-    const m = x.slug && /^(.+?) ?([[(])([^()[\]]+)([)\]])(_\d+)?$/.exec(x.label), said = m ? m[3].split(", ") : [];
+    const label = x.left ? uncut(x.exact) : x.label, left = x.left ? ` <i class="part">${x.left.percent}% of the part</i>` : "";
+    const m = x.slug && /^(.+?) ?([[(])([^()[\]]+)([)\]])(_\d+)?$/.exec(label), said = m ? m[3].split(", ") : [];
     const other = said.filter((t) => !ONE_CHANGE.test(t)), diff = said.filter((t) => ONE_CHANGE.test(t));
-    if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(x.label);
-    return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "")) + differsTag(diff.join(", "));
+    if (!diff.length || (cards[x.slug]?.name || "").includes(m[2] + m[3] + m[4])) return esc(label) + left;
+    return esc(m[1] + (other.length ? ` ${m[2]}${other.join(", ")}${m[4]}` : "") + (m[5] || "")) + left + differsTag(diff.join(", "));
   }
+  function whatIsLeft({ from, to, of, unit }, others) {
+    const one = unit.slice(0, -1), few = (n, side) => `the ${side} ${n === 1 ? one : num(n)}`, lost = [from > 1 && few(from - 1, "first"), to < of && few(of - to, "last")].filter(Boolean);
+    const said = lost.join(" and "), many = lost.length > 1 || from > 2 || of - to > 1;
+    // in two pieces: what one lacks the other may have
+    if (others) return `This piece has ${unit} ${num(from)}–${num(to)} of the ${num(of)} of this part.`;
+    return `This copy has ${unit} ${num(from)}–${num(to)} of the ${num(of)} of this part.` + (said ? ` T${said.slice(1)} ${many ? "are" : "is"} missing.` : "");
+  }
+  // the positions a finding gives again
+  const POSITIONS = /^These [\d,]+ bp (?:encode residues|match positions) [\d,]+–[\d,]+ of .+?(?:, \d+% of it)?\.(?: |$)(?=[A-Z]|$)/;
   // what the part says of a sub-feature; not for a relative of the part
   let notes = null, reading = null;
   const loadNotes = () => reading ||= fetch(Site.ROOT + "assets/subfeatures.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -375,14 +389,20 @@
     const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
     const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
     const own = shown.insights.findings.filter((q) => q.slug === x.slug && (!twice || !DIFFERS.has(q.kind) || here(q)));
-    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
+    // what differs in this copy is no sub-feature of the part: two lists, of one kind of row
+    const row = (k) => { const j = x.kids.indexOf(k); return `<li class="deep${k.differs ? 0 : k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${k.end - k.start === 1 ? num(k.end) : `${num(k.start + 1)}–${num(k.end)}`}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`; };
+    const rowsOf = (ks) => `<ul class="plist">${ks.map(row).join("")}</ul>`;
+    const marks = x.kids.filter((k) => k.differs), inside = x.kids.filter((k) => !k.differs);
+    const say = (fs) => fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) || !q.title ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("");
+    const unlike = own.filter((q) => DIFFERS.has(q.kind)), told = (x.left ? `<p>${whatIsLeft(x.left, items.some((y) => y !== x && y.slug === x.slug && y.left))}</p>` : "")
+      + (unlike.length ? say(unlike.map((q) => x.left && q.kind === "piece" && q.start === x.start && /^Matches part of/.test(q.title) ? { ...q, title: "", text: q.text.replace(POSITIONS, "").replace(marks.length ? /(?:^| )(?:One base differs|It differs in \d+ places)\./ : "", "") } : q).filter((q) => q.text)) : x.unlike && !x.left ? `<p>${esc(x.unlike)}</p>` : "");
+    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + say(fs) : "";
     return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
       + (c.about ? `<p>${esc(c.about)}</p>` : "")
-      + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
-      + (x.unlike && !own.some((q) => DIFFERS.has(q.kind)) ? `<h2>Differences from the reference sequence</h2><p>${esc(x.unlike)}</p>` : "")
+      + (told || marks.length ? `<h2>Differences from the reference sequence</h2>${told}${marks.length ? rowsOf(marks) : ""}` : "")
       + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
       + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
-      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li class="deep${k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}${k.differs ? differsTag() : ""}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`).join("")}</ul>` : "")
+      + (inside.length ? `<h2>Sub-features</h2>${rowsOf(inside)}` : "")
       + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
         : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";

@@ -515,3 +515,15 @@ def test_a_base_put_in_or_left_out_is_told_in_words(page):
     assert "Your copy has an extra A after base 32." in told(ires[:32] + "A" + ires[32:])
     assert "Your copy lacks base " in told(ires[:100] + ires[101:])
     assert "Your copy carries " in told(ires[:100] + {"A": "C", "C": "A", "G": "T", "T": "G"}[ires[100]] + ires[101:])
+
+
+@engine
+def test_what_is_left_of_a_shortened_part(page):
+    def left(s, slug):
+        return [p["left"] for p in _annotate(page, _filler(300, 91) + s + _filler(300, 92))["parts"] if p["slug"] == slug]
+    ires, egfp = _part("EMCV_IRES"), _coded(_part("EGFP").rstrip("*"))
+    n = len(ires)
+    assert left(ires, "EMCV_IRES") == [None]
+    assert left(ires[100:], "EMCV_IRES") == [{"percent": 100 * (n - 100) // n, "from": 101, "to": n, "of": n, "unit": "bases"}]
+    got = left(egfp[300:600], "EGFP")
+    assert len(got) == 1 and got[0]["unit"] == "residues" and got[0]["from"] >= 101 and got[0]["to"] <= 200 and got[0]["of"] == 239, got

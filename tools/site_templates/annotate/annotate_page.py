@@ -25,6 +25,7 @@ from Bio.SeqRecord import SeqRecord
 
 from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
+from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import feature_label, is_minor
 from seqmake.annotate.resolve import one_kind, same_element
 
@@ -340,6 +341,22 @@ def unlike(f, rec, dna: str) -> str:
     return f"{size}; {apart} differences" if size else f"{apart} differences"
 
 
+def left_of_part(label: str, c: dict) -> dict | None:
+    """What a shortened copy keeps of its part: the share of its length, and the first and last base, or the
+    first and last whole residue of a protein. The label of the engine counts bases in both."""
+    span, bp = piece_range(label), int(c.get("bp") or 0)
+    if not span or not 1 <= span[0] <= span[1] <= bp:
+        return None
+    a, b, of, unit = *span, bp, "bases"
+    size = len(_seqs.get(c.get("slug") or "", ("", ""))[1].rstrip("*")) if c.get("coding") else 0
+    if size and 3 * size <= bp:
+        x, y = (a + 1) // 3 + 1, min(b // 3, size)
+        if x <= y:
+            a, b, of, unit = x, y, size, "residues"
+    # rounded down: a part that lacks one base is not all there
+    return {"percent": max(1, min(99, 100 * (span[1] - span[0] + 1) // bp)), "from": a, "to": b, "of": of, "unit": unit}
+
+
 def parts_table(rec: SeqRecord) -> list[dict]:
     """One row per catalog part found (features carrying a part IRI), in order
     along the sequence; 1-based inclusive coordinates as people read them."""
@@ -357,6 +374,7 @@ def parts_table(rec: SeqRecord) -> list[dict]:
         rows.append({"label": display_label(f), "type": f.type, "slug": slug,
                      "start": s + 1, "end": e, "strand": "-" if f.location.strand == -1 else "+",
                      "minor": is_minor(f), "piece": is_piece_of_part(f, _cards),
+                     "left": left_of_part(display_label(f), {**_cards.get(slug, {}), "slug": slug}),
                      "unlike": unlike(f, rec, _seqs.get(slug, ("", ""))[0].partition("|")[0].upper())})
     rows.sort(key=lambda r: (r["start"], -r["end"]))
     return rows
