@@ -85,6 +85,8 @@ def problems(people: list[dict], slugs: set[str]) -> list[str]:
                 out.append(f"{who}: role is one of {', '.join(ROLES)}, not {role}")
             elif bool(w.get("agent")) != (role != "did"):
                 out.append(f"{who}: {said!r} " + ("names an agent, so its role is idea or responsible" if role == "did" else "does not name the agent"))
+            if w.get("about") and w.get("parts"):
+                out.append(f"{who}: {said!r} is about parts or about the website, not both")
             if not str(w.get("link", "")).startswith("https://"):
                 out.append(f"{who}: {said!r} has no link to the public record of it")
     return out
@@ -132,6 +134,7 @@ def main() -> None:
     for x in ("id", "said", "link"):
         a.add_argument(f"--{x}", required=True)
     a.add_argument("--part", action="append", default=[], help="repeat for several parts")
+    a.add_argument("--about", default="", help="for work on the website and not on a part: what of it, such as 'search'")
     a.add_argument("--role", required=True, choices=ROLES, help="; ".join(f"{k}: they {v}" if k != "responsible" else f"{k}: the person {v}" for k, v in ROLES.items()))
     for x in ("name", "orcid", "url", "agent"):
         a.add_argument(f"--{x}", default="")
@@ -146,7 +149,7 @@ def main() -> None:
             p = {"id": a.id, "name": a.name, "work": []}
             people.append(p)
         p.update({k: getattr(a, k) for k in ("name", "orcid", "url") if getattr(a, k)})
-        p["work"].append({k: v for k, v in (("parts", a.part), ("said", a.said), ("role", a.role), ("agent", a.agent), ("date", a.date), ("link", a.link)) if v})
+        p["work"].append({k: v for k, v in (("parts", a.part), ("about", a.about), ("said", a.said), ("role", a.role), ("agent", a.agent), ("date", a.date), ("link", a.link)) if v})
     bad = problems(people, {f.stem for f in (ROOT / "parts").glob("*/*.json")})
     if bad:
         raise SystemExit("\n".join(bad))

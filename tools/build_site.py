@@ -573,7 +573,7 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     def row(p, w):
         """The parts it is about, then what was done. A long list stays folded."""
         links = [f'<a href="../../parts/{E(x)}/">{E(names.get(x, x))}</a>' for x in w.get("parts", [])]
-        head = ", ".join(links[:3]) or '<a href="../../parts/">The whole catalog</a>'
+        head = ", ".join(links[:3]) or (f'<a href="../../">The website: {E(w["about"])}</a>' if w.get("about") else '<a href="../../parts/">The whole catalog</a>')
         more = f'<details><summary>{len(links) - 3} more parts</summary>{", ".join(links[3:])}</details>' if len(links) > 3 else ""
         iri = f"<br>{BASE_IRI}/part/{E(w['parts'][0])}" if len(links) == 1 else ""
         return f'<li>{head}<br><span class="src">{told(p, w)}{iri}</span>{more}</li>'
