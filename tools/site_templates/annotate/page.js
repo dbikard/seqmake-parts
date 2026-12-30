@@ -378,7 +378,7 @@
       + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>`
       + suggest("Not right?", { suggest: "finding", part: f.slug || "annotation page", field: "result on the annotation page", private: `${f.title}. ${f.text}` }) + "</div></div>";
     const h = all.map((f, i) => remarks || !f.minor ? one(f, i) : "").join(""), more = all.filter((f) => f.minor).length;
-    $("findings").innerHTML = (h || more) && `<h2>What the sequence shows</h2>${more ? `<label class="tick"><input type="checkbox" role="switch" id="remarks"${remarks ? " checked" : ""}><span>Show ${plural(more, "minor remark")}</span></label>` : ""}${h}`;
+    $("findings").innerHTML = !h && !more ? "" : `<h2>What the sequence shows</h2>${more ? `<label class="tick"><input type="checkbox" role="switch" id="remarks"${remarks ? " checked" : ""}><span>Show ${plural(more, "minor remark")}</span></label>` : ""}${h}`;
   }
   function fileCheck(c) {
     $("filecheck").hidden = !c;
