@@ -218,7 +218,8 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   link runs from the derived form to its original (blaTEM-116 is a variant of
   blaTEM-1), whichever is more common. When the literature numbers residues
   differently, the label takes its number and the note gives the residue in this
-  part. Say what a change does only with a source that shows it. A form that is
+  part. A change known by a name carries it (`pUC mutation c148t`), and its note says what it is to
+  someone who sees it on their own plasmid. Say what a change does only with a source that shows it. A form that is
   only longer or shorter, or too different to align beyond doubt, has none (the
   tool lists those). Differences recorded against UniProt are annotated too.
 - **Operators are parts; inside a larger part they are derived from them.**
