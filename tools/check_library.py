@@ -730,9 +730,15 @@ def check_retired(root: Path = ROOT) -> list[str]:
 def check_variants(root: Path = ROOT) -> list[str]:
     """Every change that makes a part a variant is annotated: undoing the annotated changes gives the
     original back (tools/variant_features.py), and so does each difference recorded from UniProt."""
-    from variant_features import is_change, load, problem
+    from variant_features import is_change, load, problem, reads_as_mutation
     out, parts = [], load(root)
+    names = {str(n) for p in parts.values() for k in ("label", "synonym") for n in p["features"][0]["qualifiers"].get(k, [])}
     for slug, p in parts.items():
+        for f in p["features"][1:]:
+            label = (f["qualifiers"].get("label") or [""])[0]
+            if label not in names and (said := reads_as_mutation(label)):
+                out.append(f"[variant] {slug}: {label!r} holds {said!r}, which reads like a mutation of the reader's plasmid; "
+                           "name what is there, as in 'V184 (A in blaTEM-1)'")
         if why := problem(p, parts):
             out.append(f"[variant] {slug}: {why} (tools/variant_features.py --write adds what is missing)")
         marked = {i for f in p["features"] if is_change((f["qualifiers"].get("label") or [""])[0])

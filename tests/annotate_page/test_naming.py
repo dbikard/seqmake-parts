@@ -130,8 +130,8 @@ def test_the_nearest_relative_gives_the_name(page):
 def test_a_renamed_protein_keeps_the_marks_of_its_changes_in_a_fusion(page):
     nls, cas = _part("NLS_nucleoplasmin").rstrip("*"), _changed("dCas9", "N863A")
     r = _annotate(page, _filler(300, 61) + _coded("M" + nls + cas) + _filler(300, 62))
-    marks = {f["label"]: f["parent"] for f in r["molecule"]["features"] if f["label"] in ("D10A", "N863A")}
-    assert "N863A" in marks and all("Cas9" in x and "NLS" not in x for x in marks.values()), marks
+    marks = {f["label"]: f["parent"] for f in r["molecule"]["features"] if f["label"] in ("A10 (D in SpCas9)", "N863A")}
+    assert len(marks) == 2 and all("Cas9" in x and "NLS" not in x for x in marks.values()), marks
 
 
 @engine
@@ -140,8 +140,9 @@ def test_the_marks_of_a_protein_with_a_published_name_are_numbered_like_its_name
     r = _annotate(page, _filler(300, 63) + _coded(emerald) + _filler(300, 64))
     top = next(f["label"] for f in r["molecule"]["features"] if "Emerald" in f["label"])
     marks = {f["label"] for f in r["molecule"]["features"] if f.get("parent") == top}
-    assert top == "Emerald L64F" and marks >= {"L64F", "S72A", "N149K", "M153T", "I167T"}, (top, marks)
-    assert not marks & {"L65F", "S71A", "N148K", "M152T", "I166T"}, marks  # neither counted from the start nor lowered twice
+    assert top == "Emerald L64F" and marks >= {"L64F", "A72 (S in EGFP)", "K149 (N in EGFP)", "T153 (M in EGFP)", "T167 (I in EGFP)"}, (top, marks)
+    assert not any(re.match("L65|[AS]71|[KN]148|[TM]152|[TI]166", x) for x in marks), marks  # neither counted from the start nor lowered twice
+    assert not marks & {"S72A", "N149K", "M153T", "I167T"}, marks                         # Emerald has these: only L64F is a change
 
 
 @engine

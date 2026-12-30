@@ -295,11 +295,17 @@ def _called(f, cards: dict) -> str:
     return next((r[0] for r in c.get("relatives") or [] if plain == r[0]), None) or _names(c, slug_of(f))
 
 
-def _drop_changes(rec, raw: str, but=()) -> None:
-    """Take the marks of single changes off a feature that turned out to be another part, or to start elsewhere:
-    all ``but`` those that still hold."""
-    rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and g.type == "misc_feature"
-                    and (m := re.fullmatch(r"([A-Z]\d+[A-Z])(_\d+)?", str(g.qualifiers["label"][0]))) and m[1] not in but)]
+def _drop_changes(rec, raw: str, but=None) -> None:
+    """Take marks off a feature that turned out to be another part, or to start elsewhere. Two kinds stand there:
+    what sets the part apart from its original ("V184 (A in blaTEM-1)"), which goes only with the part, and
+    where the copy differs from the part ("N863A", the engine's), all ``but`` those that still hold."""
+    def gone(g):
+        label = str((g.qualifiers.get("label") or [""])[0])
+        if raw not in map(str, g.qualifiers.get("parent", [])) or g.type != "misc_feature":
+            return False
+        m = re.fullmatch(r"([A-Z]\d+[A-Z])(_\d+)?", label)
+        return m[1] not in (but or ()) if m else but is None and bool(re.fullmatch(r"[A-Z]\d+ \([A-Z] in .+\)(_\d+)?", label))
+    rec.features = [g for g in rec.features if not gone(g)]
 
 
 def _set_span(f, lo: int, hi: int, n: int) -> None:

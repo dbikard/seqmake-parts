@@ -32,11 +32,11 @@ def colour(q: str) -> str:
 
 
 def plain_children(rec, cards: dict, seqs: dict) -> None:
-    """A sub-feature that is a catalog part to the last base needs no list of changes behind its name."""
+    """A sub-feature that is a catalog part to the last base is not called the form of another part."""
     by_name = {c.get("name"): s for s, c in cards.items()}
     for f in rec.features:
         raw = str(f.qualifiers.get("label", [""])[0])
-        m = re.fullmatch(r"(.+) \(((?:[acgt]\d+[acgt](?:, )?)+)\)", raw)
+        m = re.fullmatch(r"(.+) \(.+ form\)", raw)
         slug = by_name.get(m[1]) if m and f.qualifiers.get("parent") else None
         if slug and str(f.extract(rec.seq)).upper() == (seqs.get(slug) or ("",))[0].partition("|")[0].upper():
             f.qualifiers["label"] = [m[1]]
@@ -224,10 +224,11 @@ def _nearest_relative(core: str, own: str, table: dict) -> tuple[str, list] | No
     return (found[0][2], found[0][3]) if found and found[0][0] < len(mine) else None
 
 
-def _keep_marks(rec, f, raw: str, c: dict, same_part: bool) -> None:
+def _keep_marks(rec, f, raw: str, c: dict, same_part: bool, its_own: list) -> None:
     """The marks of the changes of ``f``, about to get its published name: numbered as papers do, like the name.
     They count from the part it was drawn as, so they go when the name belongs to another part.
-    The part's own marks have the published numbers already: only one that counts residues of ``f`` changes."""
+    The part's own marks have the published numbers already: only one that counts residues of ``f`` changes.
+    ``its_own``: what makes it the published relative, which is no difference of this copy and is not named like one."""
     if not same_part:
         _drop_changes(rec, raw)
     size, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
@@ -236,8 +237,9 @@ def _keep_marks(rec, f, raw: str, c: dict, same_part: bool) -> None:
             t, n = re.fullmatch(r"(.*?)((?:_\d+)?)", str(g.qualifiers["label"][0])).groups()
             a, b = bounds(g, size)
             residue = ((e - b if f.location.strand == -1 else a - s) % size) // 3 + 1
-            if t[1:-1] == str(residue) and (papers := paper_numbers([t], c)):
-                g.qualifiers["label"] = [papers[0] + n]
+            if t[1:-1] == str(residue):
+                said = (paper_numbers([t], c) or [t])[0]
+                g.qualifiers["label"] = [(f"{said[-1]}{said[1:-1]} ({said[0]} in {c['name']})" if t in its_own else said) + n]
 
 
 def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -269,7 +271,7 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
             changed = paper_numbers(changed, c) or changed
             f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
             _is_whole(f)
-            _keep_marks(rec, f, raw, c, base == slug)
+            _keep_marks(rec, f, raw, c, base == slug, diff)
             s, e = bounds(f, len(rec.seq))
             finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 48,
                           "title": f"Closest to {name}, with {_join(changed)}",
@@ -284,7 +286,7 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
         c = cards[base]
         f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
         _is_whole(f)
-        _keep_marks(rec, f, raw, c, base == slug)
+        _keep_marks(rec, f, raw, c, base == slug, diff)
         others = sorted({x[0] for x in fits if x[0] != name})
         told = f" It differs from {_names(c, base)} by {_join(paper_numbers(diff, c) or diff)}." if len(diff) <= 6 and not what else ""
         s, e = bounds(f, len(rec.seq))

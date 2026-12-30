@@ -210,15 +210,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   or by a sub-feature labelled with that part's name over the copy — use the link
   when the sub-feature's label carries position information worth keeping
   (`lac operator O4`, `tetO2`).
-- **A variant annotates its changes.** A part that declares `variant_of` carries one
-  `misc_feature` per change from that part: `V84I` in a protein, `c148t` in DNA,
-  `delTATA` / `insGCC` for a few letters lost or gained. `tools/variant_features.py
+- **A variant annotates its changes, and no sub-feature reads like a mutation.** A part that declares
+  `variant_of` carries one `misc_feature` per change from that part. Its name says what is there, then what the
+  original has: `V184 (A in blaTEM-1)` in a protein, `base T148 (C in ColE1)` in DNA, `extra GCC (not in X)`,
+  `lacks TATA (present in X)`. Never `A184V` or `c148t` (owner's rule, 2026-12-30): on a plasmid that is how a
+  difference between the copy and the part is written, and a reader could not tell the two apart. `tools/variant_features.py
   --write` computes them from the two sequences, and `tools/check_library.py`
   proves them: undoing the annotated changes must give the original back. The
   link runs from the derived form to its original (blaTEM-116 is a variant of
   blaTEM-1), whichever is more common. When the literature numbers residues
   differently, the label takes its number and the note gives the residue in this
-  part. A change known by a name carries it (`pUC mutation c148t`), and its note says what it is to
+  part. A change known by a name carries it (`pUC high-copy base T148 (C in pBR322)`), and its note says what it is to
   someone who sees it on their own plasmid. Say what a change does only with a source that shows it. A form that is
   only longer or shorter, or too different to align beyond doubt, has none (the
   tool lists those). Differences recorded against UniProt are annotated too.
@@ -228,7 +230,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   their 30 bp footprint). An operator sub-feature inside a promoter takes the
   operator part's name, feature type and bases on its strand, and the promoter
   declares it with `component` (owner's rule, 2026-12-02). A copy with changes is
-  named with them in the part's own numbering (`tetO1 (t19c)`). Never draw an
+  named after the part it is in (`tetO2 (Pmyc1tetO form)`), and its note says which bases differ. Never draw an
   operator's extent by hand. The feature type matters to seqmake: an engine keeps
   the promoter's child and drops a standalone operator match only when the two
   have the same type and the child covers the match. `check_library.py`

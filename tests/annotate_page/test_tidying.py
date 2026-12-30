@@ -180,3 +180,12 @@ def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
     labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
     site = [x for x in labels() if x.startswith("Active site") and "(E166)" in x]
     assert site and not set(site) & set(labels("E164A"))
+
+
+@engine
+def test_a_base_that_sets_a_part_apart_is_marked_only_where_the_copy_has_it(page):
+    ori = _part("pUC_ori")
+    marks = lambda s: [f["label"] for f in _annotate(page, _filler(300, 71) + s + _filler(300, 72))["molecule"]["features"] if "148" in f["label"]]
+    assert marks(ori) == ["pUC high-copy base T148 (C in pBR322)"]
+    other = marks(ori[:147] + "G" + ori[148:])
+    assert not any("T148" in x for x in other) and {"c148g", "t148g"} & set(other), other     # a change of this copy, told as one

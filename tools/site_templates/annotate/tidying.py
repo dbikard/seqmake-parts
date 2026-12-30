@@ -31,12 +31,27 @@ def starts_a_protein(rec, own: list, cards: dict) -> None:
 
 
 def marks_that_hold(rec) -> None:
-    """A mark on one residue, a site ("Active site (E166)") or a named change ("H148D"), stays where the copy has that residue."""
+    """A mark on one residue, a site ("Active site (E166)") a residue that sets the part apart ("D148 (H in EGFP)") or a change ("N863A"), stays where the copy has that residue."""
     def holds(f):
+        if slug_of(f) or not f.qualifiers.get("parent"):
+            return True
         lab = re.sub(r"_\d+$", "", _label(f))
-        m = re.search(r"\(([A-Z])\d+\)$", lab) or re.fullmatch(r"[A-Z]\d+([A-Z])", lab)
-        return slug_of(f) or not m or _size(f) != 3 or not f.qualifiers.get("parent") or str(f.extract(rec.seq).translate()) == m[1]
-    rec.features = [f for f in rec.features if holds(f)]
+        # bases that set a part apart, "base A36 (T in X)": the engine puts a change of the copy behind the name
+        if m := re.match(r"(?:.* )?(?:bases? ([ACGT]+)[ \d-]+\([ACGT]+ in |extra ([ACGT]+) \(not in )", lab):
+            return str(f.extract(rec.seq)).upper() == (m[1] or m[2])
+        m = re.search(r"\(([A-Z])\d+\)$", lab) or re.fullmatch(r"([A-Z])\d+ \([A-Z] in .+\)", lab) or re.fullmatch(r"[A-Z]\d+([A-Z])", lab)
+        return not m or _size(f) != 3 or str(f.extract(rec.seq).translate()) == m[1]
+    gone = [f for f in rec.features if not holds(f)]
+    here = lambda f: (int(f.location.start), int(f.location.end))
+    # what the engine marked inside such a mark counts from the mark, not from the part
+    rec.features = [f for f in rec.features if not any(f is g for g in gone) and not any(
+        _label(g) in map(str, f.qualifiers.get("parent", [])) and here(f) == here(g) for g in gone)]
+    for g in gone:                      # one base that is not the part's: a change of this copy, by its place in the part
+        m = re.match(r"(?:.* )?base ([ACGT])(\d+) \(", _label(g))
+        if m and not any(f.type == "misc_feature" and here(f) == here(g) for f in rec.features):
+            g.qualifiers["label"] = [f"{m[1].lower()}{m[2]}{str(g.extract(rec.seq)).lower()}"]
+            g.qualifiers.pop("note", None)
+            rec.features.append(g)
 
 
 def waiting_tags(rec, cards: dict, seqs: dict) -> None:
