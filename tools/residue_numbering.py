@@ -45,3 +45,14 @@ def explained(part: dict, label: str, start: int, end: int) -> str:
     if end - start == 1 or not re.search(rf"(?<!\d){b}(?!\d)", label):
         return f"Number in the name: {scheme(part)}. Counted from the start of this part, it is residue {start + 1}."
     return f"Numbers in the name: {scheme(part)}. Counted from the start of this part, they are residues {start + 1} {'to' if "-" + str(b) in label else 'and'} {end}."
+
+
+def missing(part: dict, label: str, start: int, end: int, note: str) -> str:
+    """What the note of a sub-feature leaves unsaid about the numbers in its name."""
+    told = explained(part, label, start, end)
+    number = re.search(r"\d+", label)
+    if not told or "umbering" in note or scheme(part) in note or f"esidue {number[0]} of" in note:
+        return ""
+    if re.search(rf"esidue {start + 1} of this (?:part|sequence)", note):       # only whose number it is
+        return told.partition(" Counted from the start")[0]
+    return told

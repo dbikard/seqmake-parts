@@ -28,7 +28,7 @@ from Bio.SeqFeature import FeatureLocation, Reference as BioReference, SeqFeatur
 from Bio.SeqRecord import SeqRecord
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from residue_numbering import explained  # noqa: E402
+from residue_numbering import explained, missing  # noqa: E402
 from so_terms import so_for  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
@@ -138,6 +138,9 @@ def json_to_record(data: dict) -> SeqRecord:
             type=f["type"],
             qualifiers=_with_so_dbxref(
                 f["type"], {k: list(v) for k, v in f["qualifiers"].items()})))
+        q = rec.features[-1].qualifiers
+        if "parent" in q and "label" in q and (told := missing(data, q["label"][0], int(f["start"]), int(f["end"]), " ".join(q.get("note") or []))):
+            q["note"] = [*(q.get("note") or []), told]
     # the resistance a gene gives, for tools that read only the .gb
     if data.get("marker") and (main := next((g for g in rec.features if "parent" not in g.qualifiers), None)):
         main.qualifiers["marker"] = [data["marker"]]

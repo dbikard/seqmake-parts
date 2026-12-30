@@ -135,14 +135,14 @@ def test_a_renamed_protein_keeps_the_marks_of_its_changes_in_a_fusion(page):
 
 
 @engine
-def test_the_marks_of_a_protein_with_a_published_name_are_numbered_like_its_name(page):
+def test_the_marks_of_a_protein_with_a_published_name_are_numbered_as_papers_do(page):
     emerald = _changed("EGFP", "L65F", "S73A", "N150K", "M154T", "I168T")
     r = _annotate(page, _filler(300, 63) + _coded(emerald) + _filler(300, 64))
     top = next(f["label"] for f in r["molecule"]["features"] if "Emerald" in f["label"])
     marks = {f["label"] for f in r["molecule"]["features"] if f.get("parent") == top}
-    assert top == "Emerald L64F" and marks >= {"L64F", "A72 (S in EGFP)", "K149 (N in EGFP)", "T153 (M in EGFP)", "T167 (I in EGFP)"}, (top, marks)
-    assert not any(re.match("L65|[AS]71|[KN]148|[TM]152|[TI]166", x) for x in marks), marks  # neither counted from the start nor lowered twice
-    assert not marks & {"S72A", "N149K", "M153T", "I167T"}, marks                         # Emerald has these: only L64F is a change
+    assert top == "Emerald L65F" and marks >= {"L65F", "A72 (S in EGFP)", "K149 (N in EGFP)", "T153 (M in EGFP)", "T167 (I in EGFP)"}, (top, marks)
+    assert not any(re.match("L64|[AS]71|[KN]148|[TM]152|[TI]166", x) for x in marks), marks  # neither counted from the start nor lowered twice
+    assert not marks & {"S72A", "N149K", "M153T", "I167T"}, marks                         # Emerald has these: only L65F is a change
 
 
 @engine
@@ -210,13 +210,13 @@ def test_the_fc_is_numbered_as_antibody_papers_do(page):
 
 
 @engine
-def test_the_map_and_the_card_use_the_numbers_papers_do(page):
-    """E166K of TEM-116 is residue 164: its name, its mark and the sentence say 166, as the active site beside it does."""
+def test_a_difference_is_counted_from_the_start(page):
+    """One way to number what differs in a copy, whatever the papers on the protein do: E164K, which they call E166K."""
     r = _annotate(page, _filler(300, 851) + _coded(_changed("blaTEM-116", "E164K")) + _filler(300, 852))
     names = [f["label"] for f in r["molecule"]["features"]]
-    assert "blaTEM-116 [E166K]" in names and "E166K" in names, names
+    assert "blaTEM-116 [E164K]" in names and "E164K" in names, names
     told = next(f["text"] for f in r["insights"]["findings"] if f["slug"] == "blaTEM-116" and f["kind"] == "difference")
-    assert told.startswith("Your copy carries E166K.") and "Ambler numbering" in told and "it is residue 164." in told
+    assert told.startswith("Your copy carries E164K.") and "Ambler" not in told
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)

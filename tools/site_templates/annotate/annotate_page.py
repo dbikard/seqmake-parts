@@ -26,7 +26,7 @@ from Bio.SeqRecord import SeqRecord
 from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.label_format import piece_range
-from seqmake.annotate.numbering import count_residues, publish_numbers
+from seqmake.annotate.numbering import count_residues
 from seqmake.annotate.qualifiers import feature_label, is_minor
 from seqmake.annotate.resolve import one_kind, same_element
 
@@ -562,9 +562,8 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
     n_primers = sum(map(is_primer, own))
     own = [f for f in own if not is_primer(f)]
     annotate_from_library(rec, _catalog)
-    count_residues(rec)                 # the page's own steps count residues of the part; the names get the papers' numbers after them
+    count_residues(rec)                 # what differs in this copy is counted from the start of the part; the description gives the papers' number
     found = I.insights(rec, own, _cards, _stories, _seqs)
-    publish_numbers(rec, _catalog)
     rows = parts_table(rec)
     # a part a finding tells the differences of has them in the table in the same words
     told = {(x["slug"], x["start"], x["end"]): x["title"] for x in found["findings"] if x["kind"] == "difference" and x.get("slug")}

@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 
 
-from record import paper_numbers, _join
+from record import _join
 from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
@@ -111,7 +111,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             both = [f for f in top_parts(rec) if slug_of(f) == x["slug"] and piece_range(_label(f)) in (r1, r2)]
             said = sorted({t for f in both for t in re.findall(r"\b[A-Z]\d+[A-Z]\b", _changes_of_piece(f, *piece_range(_label(f)), (seqs or {}).get(x["slug"]), rec))}, key=lambda t: int(t[1:-1]))
             if 0 < len(said) <= 5 and "carries" not in x["text"]:       # D10A in the first part of a Cas9
-                x["text"] += f" It carries {_join(paper_numbers(said, cards.get(x['slug'], {})) or said)}."
+                x["text"] += f" It carries {_join(said)}."
             gap = min((a2 - b1 - 1) % len(rec.seq), (a1 - b2 - 1) % len(rec.seq))
             x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
     other_origins(rec, cards)

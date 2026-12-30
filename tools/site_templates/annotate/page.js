@@ -264,9 +264,9 @@
   const differs = (f, r) => CHANGE.test(bare(f.label)) && !r.parts.some((q) => sits(f, q));
   const AA = Object.fromEntries("A Ala C Cys D Asp E Glu F Phe G Gly H His I Ile K Lys L Leu M Met N Asn P Pro Q Gln R Arg S Ser T Thr V Val W Trp Y Tyr".match(/\w \w+/g).map((x) => x.split(" ")));
   function difference(k) {
-    const [, a, b, c, d, at, put] = CHANGE.exec(kidName(k)), protein = k.type === "protein_domain" || /\[[^[\]]*ins/.test(k.parent || "") || /aa$/.test(put || "");
+    const [, a, b, c, d, at, put] = CHANGE.exec(kidName(k)), residues = k.type === "protein_domain" || /\[[^[\]]*ins/.test(k.parent || "") || /aa$/.test(put || "");
     if (at) {
-      const n = /\d/.test(put) ? parseInt(put, 10) : put.length, unit = protein ? "residue" : "base";
+      const n = /\d/.test(put) ? parseInt(put, 10) : put.length, unit = residues ? "residue" : "base";
       return `Your copy has ${n === 1 ? "an extra " + put : `${n} extra ${unit}s`} here, after ${unit} ${num(+at)} of the reference sequence.`;
     }
     if (!a && !c) return "Your copy differs from the reference sequence here.";
@@ -278,12 +278,19 @@
     if (put) return `${/\d/.test(put) ? put : put.length === 1 ? "an extra " + put : put} put in`.replace(/^(an extra .+) put in$/, "$1");
     return b === "*" ? `stop codon instead of ${AA[a]}` : a ? `${AA[b]} instead of ${AA[a]}` : c ? `${d.toUpperCase()} instead of ${c.toUpperCase()}` : "";
   }
-  // E166K of a TEM beta-lactamase is residue 164 of the protein: papers count otherwise
-  function numbered(x, k) {
-    const c = cards[x.slug], at = k.qualifiers?.residue_numbering && c?.scheme && /^\D*(\d+)/.exec(kidName(k));
-    if (!at) return "";
-    const off = c.numbering.find(([a, b, o]) => +at[1] + o >= a && +at[1] + o <= b);
-    return off ? ` Number in the name: ${c.scheme}. Counted from the start of this part, it is residue ${num(+at[1] + off[2])}.` : "";
+  // What differs in a copy is counted from the start of the part. Papers may count otherwise: E164K of a TEM beta-lactamase
+  // is their E166K, beside its active site E166.
+  function inPapers(x, k) {
+    const c = cards[x.slug], m = c?.scheme && /^(Δ?[A-Z*]?|fs@)(\d+)(?:-(\d+))?(.*)$/.exec(kidName(k));
+    if (!m) return "";
+    const said = [m[2], m[3]].filter(Boolean).map((n) => { const r = c.numbering.find(([a, b]) => +n >= a && +n <= b); return r ? +n - r[2] : 0; });
+    if (said.includes(0) || said[0] === +m[2]) return "";
+    return ` In papers: ${m[1]}${said.join("-")}${m[4]}, ${c.scheme}.`;
+  }
+  // "T153 (M in EGFP)" of a published relative has the number of the papers, as the marks of a part do
+  function itsNumber(x, k) {
+    const c = cards[x.slug], m = c?.scheme && /^[A-Z](\d+) \([A-Z] in /.exec(kidName(k)), r = m && c.numbering.find(([a, b, o]) => +m[1] + o >= a && +m[1] + o <= b);
+    return r && r[2] ? `Number in the name: ${c.scheme}. Counted from the start of this part, it is residue ${num(+m[1] + r[2])}.` : "";
   }
   const differsTag = (what) => ` <i class="diff">differs: ${esc(what)}</i>`;
   // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
@@ -311,10 +318,10 @@
   const loadNotes = () => reading ||= fetch(Site.ROOT + "assets/subfeatures.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { notes = d; if (kid !== null) paint(false); }).catch(() => { reading = null; });
   function noteOf(x, k) {
-    if (k.differs) return difference(k) + numbered(x, k);
+    if (k.differs) return difference(k) + inPapers(x, k);
     if (!notes) { loadNotes(); return ""; }
     const of = notes[x.slug] || {}, n = relative(x) ? "" : of[k.label] || of[kidName(k)] || "";
-    return n;
+    return n || itsNumber(x, k);
   }
   function clicked(k) {
     const f = k && mol.features.find((g) => g.start === k.start && g.end === k.end && (g.label === k.label || kidName(g) === k.label));
@@ -388,7 +395,7 @@
   const about = (q, x) => q.slug && (q.slug === x.slug || (!items.some((y) => y.slug === q.slug) && x.kids.some((k) => k.slug === q.slug && k.start < q.end && k.end >= q.start)));
   // What differs in this copy, and what else was found about it, in one white box. The changes stand in a line, each a
   // button that shows it on the map and says more; a sentence that only lists them again is left out.
-  const LISTS = /^Your copy (?:carries|has|lacks) /, NUMBERING = / ?Numbers? in the name: .+?(?:Counted from the start of this part, (?:it is residue|they are residues) [^.]+\.)/g;
+  const LISTS = /^Your copy (?:carries|has|lacks) /;
   function yourCopy(x, own) {
     const marks = x.kids.filter((k) => k.differs), names = new Set(marks.map(kidName));
     const listed = (t) => {                // every change the sentence names is in the line above it
@@ -400,7 +407,7 @@
     const short = (q) => {
       let t = q.text;
       if (x.left && q.kind === "piece" && q.start === x.start && /^Matches part of/.test(q.title)) t = t.replace(POSITIONS, "").replace(marks.length ? /(?:^| )(?:One base differs|It differs in \d+ places)\./ : "", "");
-      if (marks.length && DIFFERS.has(q.kind)) t = t.replace(NUMBERING, "").split(/(?<=\.) (?=[A-Z\d])/).filter((u) => !listed(u) && !(x.left && /^It also lacks its (?:first|last) /.test(u))).join(" ");
+      if (marks.length && DIFFERS.has(q.kind)) t = t.split(/(?<=\.) (?=[A-Z\d])/).filter((u) => !listed(u) && !(x.left && /^It also lacks its (?:first|last) /.test(u))).join(" ");
       const plain = (x.left && q.kind === "piece") || t !== q.text || /^Your copy (carries|has|lacks|differs)/.test(q.text) || !q.title;
       t = t.replace(/^Your copy differs from the catalog's .+? (in|at) (?=(?:at least )?\d)/, "It differs $1 ");
       return t.trim() && `<p>${plain ? "" : `<b>${esc(q.title)}.</b> `}${esc(t)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`;
@@ -410,7 +417,7 @@
     const on = marks.find((k) => x.kids.indexOf(k) === kid), rest = own.map(short).join("") || (!own.length && !marks.length && x.unlike && !x.left ? `<p>${esc(x.unlike)}</p>` : "");
     if (!left && !marks.length && !rest) return "";
     return `<div class="mine"><div class="line"><b>Your copy</b>${left}${marks.map(chip).join("")}</div>`
-      + (on ? `<p class="told">${esc(marks.length === 1 && /instead/.test(briefly(on)) ? numbered(x, on).trim() : noteOf(x, on))} At ${on.end - on.start === 1 ? num(on.end) : `${num(on.start + 1)}–${num(on.end)}`} of your plasmid.</p>` : "") + rest + "</div>";
+      + (on ? `<p class="told">${esc(marks.length === 1 && /instead/.test(briefly(on)) ? inPapers(x, on).trim() : noteOf(x, on))} At ${on.end - on.start === 1 ? num(on.end) : `${num(on.start + 1)}–${num(on.end)}`} of your plasmid.</p>` : "") + rest + "</div>";
   }
   function opened(x) {
     if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
