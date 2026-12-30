@@ -12,6 +12,8 @@ from record import (
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
 
+PERMUTED = ("cpEGFP", "cpsfGFP")       # parts that are circularly permuted already
+
 
 def also_in(slug: str, a: int, b: int, cards: dict, seqs: dict) -> list[str]:
     """Names of the other parts that hold bases a-b (from 1) of this one: compared as
@@ -130,7 +132,7 @@ def _begins(f, rec) -> bool:
 def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
     """A fluorescent protein whose second half comes first, in one reading frame: a circularly permuted one, no scraps."""
     n, ring = len(rec.seq), rec.seq + rec.seq
-    shining = [f for f in top_parts(rec) if glows(cards.get(slug_of(f), {})) and slug_of(f) != "cpEGFP" and piece_range(str(f.qualifiers["label"][0]))]
+    shining = [f for f in top_parts(rec) if glows(cards.get(slug_of(f), {})) and slug_of(f) not in PERMUTED and piece_range(str(f.qualifiers["label"][0]))]
     for f in shining:
         for g in shining:
             a, b = (piece_range(str(x.qualifiers["label"][0])) for x in (f, g))
@@ -328,7 +330,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         out.append({"kind": "piece", "title": f"The calmodulin of {name}", "text": text.replace(f", {_pct(total)} of it.", ".", 1), "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40})
                         continue
                     text = text.replace(f", {_pct(total)} of it.", ".", 1) + f" Positions {x:,}\u2013{y:,} of it are at {u:,}\u2013{v:,}, on the same strand."
-                    if glows(c) and slug != "cpEGFP" and _turned_round(rec, f, a, b, rest):
+                    if glows(c) and slug not in PERMUTED and _turned_round(rec, f, a, b, rest):
                         title = f"A circularly permuted relative of {name}"
                         text = (f"Its second part comes first: positions {max((a, b), (x, y))[0]:,}\u2013{max((a, b), (x, y))[1]:,} of {name} are read before positions {min((a, b), (x, y))[0]:,}\u2013{min((a, b), (x, y))[1]:,}, "
                                 "in one reading frame. Many fluorescent sensors are built this way.")
@@ -356,7 +358,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of {name}. The chromophore is made of residues 65 to 67, "
                         f"which are {dark} here.")
             # the barrel of GFP and its like, not the infrared ones made from phytochromes
-            if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525) \
+            if fluorescent and slug not in PERMUTED and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525) \
                     and (_other_half(f, a <= 9, parts, cards, rec) or not _rest_beside(f, a, b, rec, seqs.get(slug))):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of it. Fluorescent proteins are often split near here for complementation assays (BiFC).")

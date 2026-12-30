@@ -2402,8 +2402,9 @@ def test_a_tta_with_the_changes_of_rtta_is_told_as_one(page):
         q[i - 1] = x
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4071) + _coded("".join(q)) + _filler(300, 4072))
     titles = [f["title"] for f in r["insights"]["findings"]]
-    assert any("reverse activator" in t for t in titles) and not any(t.startswith("tTA") for t in titles), titles
-    assert not any(p["label"].startswith("tTA") for p in r["parts"]), [p["label"] for p in r["parts"]]
+    labels = [p["label"] for p in r["parts"]]
+    assert any(x.startswith("rtTA") for x in labels) and not any(x.startswith("tTA") for x in labels), labels
+    assert not any(t.startswith("tTA") for t in titles), titles
 
 
 @engine
