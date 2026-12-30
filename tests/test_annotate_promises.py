@@ -340,7 +340,7 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     download = lambda: page.evaluate("async () => (await fetch(document.getElementById('dlgb').href)).text()")
     ready = "document.getElementById('dlgb').hasAttribute('href')"
     switch = page.locator("#filenames")
-    assert page.inner_text("#theirs") == "Include 1 feature from your file that matches none of our parts" and "my gene" in names()
+    assert page.inner_text("#theirs") == "Show 1 only in your file" and "my gene" in names()
     switch.click()
     page.wait_for_function("/ORF \\(/.test(document.getElementById('feats').innerText)")
     page.wait_for_function(ready)

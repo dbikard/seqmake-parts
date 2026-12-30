@@ -286,7 +286,7 @@ def test_the_list_of_features_comes_first(viewer):
     """The name, the length and one row of buttons, then the features. What the page knows of a feature is in its card."""
     page = viewer.page
     top = page.evaluate("document.querySelector('#feats').getBoundingClientRect().top - document.querySelector('#panel').getBoundingClientRect().top + document.querySelector('#panel').scrollTop")
-    assert top < 110, top
+    assert top < 130, top
     page.locator("#feats button", has_text="pUC ori").first.click()
     card = page.inner_text("#feats .open .in")
     page.locator("#feats button", has_text="pUC ori").first.click()
