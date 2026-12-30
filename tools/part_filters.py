@@ -18,7 +18,7 @@ from pathlib import Path
 import key_facts
 
 ROOT = Path(__file__).resolve().parent.parent
-COPIES = (("1 to 10", 0, 10), ("10 to 50", 10, 50), ("50 to 200", 50, 200), ("over 200", 200, float("inf")))
+COPIES = (("1 to 10", 0, 10), ("10 to 50", 10, 50), ("50 to 200", 50, 200), ("Over 200", 200, float("inf")))
 COLORS = (("blue", 0, 490), ("green", 490, 520), ("yellow", 520, 550), ("orange", 550, 580), ("red", 580, 640), ("far red", 640, 680), ("near infrared", 680, 2000))
 
 
