@@ -1,4 +1,4 @@
-"""The page that sets the origins side by side: which can share a cell (``replicons.json``).
+"""The page that sets the origins side by side: which are compatible (``replicons.json``).
 
 The origins used in E. coli make one table, each against each. The others are listed by the
 host the pair is known in. A pair nobody has reported is left empty: it is unknown.
@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HOST = "e_coli"
 E = lambda x: html.escape(str(x), quote=True)  # noqa: E731
-SAID = {(True, True): "can share a cell, tested", (True, False): "can share a cell, as its source states",
-        (False, True): "cannot stay together, tested", (False, False): "cannot stay together, as its source states"}
+SAID = {(True, True): "compatible, shown by experiment", (True, False): "compatible, according to the cited source",
+        (False, True): "incompatible, shown by experiment", (False, False): "incompatible, according to the cited source"}
 MARK = {True: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.3 3.3L13 5"/></svg>',
         False: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>'}
 
@@ -61,7 +61,7 @@ def body(data: dict, parts: dict, hosts: dict, measured) -> str:
 
     def link(r: str) -> str:
         first = next((s for s in R[r]["parts"] if s in parts), None)
-        return f'<a href="../parts/{E(first)}/#sharing">{E(R[r]["name"])}</a>' if first else E(R[r]["name"])
+        return f'<a href="../parts/{E(first)}/#compatibility">{E(R[r]["name"])}</a>' if first else E(R[r]["name"])
 
     def cell(a: str, b: str) -> str:
         p = best(between(data, a, b))
@@ -72,7 +72,7 @@ def body(data: dict, parts: dict, hosts: dict, measured) -> str:
         text = f'{both[0].upper() + both[1:] if a == b else both}: {SAID[p["compatible"], p["tested"]]}{where}'
         kind = ("yes" if p["compatible"] else "no") + ("" if p["tested"] else " said")
         first = next(s for s in R[a]["parts"] if s in parts)
-        return f'<td><a class="{kind}" href="../parts/{E(first)}/#sharing" title="{E(text)}">{MARK[p["compatible"]]}<span class="vh">{E(text)}</span></a></td>'
+        return f'<td><a class="{kind}" href="../parts/{E(first)}/#compatibility" title="{E(text)}">{MARK[p["compatible"]]}<span class="vh">{E(text)}</span></a></td>'
     first, rest = split(data)
     short = lambda r: R[r]["name"].split(" / ")[0]  # noqa: E731
     head = "".join(f'<th scope="col">{E(short(r))}</th>' for r in first)
@@ -90,10 +90,10 @@ def body(data: dict, parts: dict, hosts: dict, measured) -> str:
     label = lambda h: "Other bacteria" if h == "bacteria" else hosts.get(h, {}).get("label", h)  # noqa: E731
     others = "".join(f'<section><h3>{E(label(h))}</h3><ul>{"".join(map(line, by_host[h]))}</ul></section>'
                      for h in sorted(by_host, key=lambda h: (h == "bacteria", label(h))))
-    return f"""<div class="w page"><h1>Which origins can share a cell</h1>
-<p>Two plasmids stay together in a cell only if their origins of replication are compatible. Each plasmid also needs its own resistance gene.</p>
-<ul class="okey"><li><span class="yes">{MARK[True]}</span>can share a cell</li><li><span class="no">{MARK[False]}</span>cannot stay together</li>
-<li><span class="yes said">{MARK[True]}</span>stated by its source, not tested there</li><li>Empty: we do not know</li></ul>
+    return f"""<div class="w page"><h1>Compatibility of plasmid origins</h1>
+<p>Two plasmids with compatible origins of replication can be maintained in the same cell. With incompatible origins, one of the two tends to be lost as the cells divide. Each plasmid also needs its own resistance gene.</p>
+<ul class="okey"><li><span class="yes">{MARK[True]}</span>Compatible</li><li><span class="no">{MARK[False]}</span>Incompatible</li>
+<li><span class="yes said">{MARK[True]}</span><span class="no said">{MARK[False]}</span>Outlined: the cited source says so, but does not show an experiment</li><li>Empty: not known</li></ul>
 <div class="oscroll" tabindex="0" role="region" aria-label="Origins used in E. coli"><table class="otable"><caption>Origins used in E. coli</caption>
 <thead><tr><th scope="col">Origin</th><th scope="col" class="t">Copies measured</th><th scope="col" class="t">Incompatibility group</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p class="src">Copies are per cell or per chromosome, the lowest to the highest measured on different plasmids: the page of each origin names them. Follow a mark to its sources.</p>

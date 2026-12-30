@@ -53,8 +53,8 @@ def test_faults_are_refused():
 
 def test_the_exports_carry_it():
     index = {p["slug"]: p for p in json.loads((ROOT / "index.json").read_text(encoding="utf-8"))["parts"]}
-    assert "pSC101_ori" in index["p15A"]["can_share_a_cell_with"]
-    assert "pUC_ori" not in index["ColE1"].get("can_share_a_cell_with", [])
+    assert "pSC101_ori" in index["p15A"]["compatible_with"]
+    assert "pUC_ori" not in index["ColE1"].get("compatible_with", [])
     cat = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
     assert cat["RK2_oriV"]["compatibility"]["group"] == "IncP"
 

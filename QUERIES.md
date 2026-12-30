@@ -72,7 +72,7 @@ SELECT ?label ?role WHERE {
 }
 ```
 
-## Which origins can share a cell with p15A, and who says so
+## Which origins are compatible with p15A, and who says so
 A pair that does not come up is unknown, not compatible.
 ```sparql
 SELECT DISTINCT ?origin ?host ?tested ?source WHERE {

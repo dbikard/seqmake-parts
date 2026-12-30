@@ -175,6 +175,6 @@ def test_a_few_bases_find_the_short_parts_that_hold_them(site):
 def test_the_list_of_origins_leads_to_the_table_of_them(site):
     site.goto(site.base + "parts/?t=origin")
     site.click("#pabout a")
-    assert site.inner_text("h1") == "Which origins can share a cell"
+    assert site.inner_text("h1") == "Compatibility of plasmid origins"
     site.locator(".otable td a").first.click()
-    assert site.url.endswith("#sharing") and site.locator("#sharing").count() == 1
+    assert site.url.endswith("#compatibility") and site.locator("#compatibility").count() == 1

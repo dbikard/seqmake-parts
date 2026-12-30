@@ -27,7 +27,7 @@ def test_every_known_pair_is_on_the_page():
 def test_a_mark_says_what_the_record_says():
     say = lambda a, b: origin_table.best(origin_table.between(DATA, a, b))  # noqa: E731
     assert not say("ColE1", "ColE1")["compatible"] and say("ColE1", "p15A")["compatible"] and say("CloDF13", "pSC101") is None
-    assert "Two plasmids with ColE1 / pMB1 / pUC: cannot stay together, tested" in PAGE
+    assert "Two plasmids with ColE1 / pMB1 / pUC: incompatible, shown by experiment" in PAGE
 
 
 def test_copy_numbers_run_from_the_lowest_to_the_highest_measured():
@@ -38,4 +38,4 @@ def test_copy_numbers_run_from_the_lowest_to_the_highest_measured():
 
 
 def test_every_link_leads_to_a_part():
-    assert {m for m in re.findall(r'href="\.\./parts/([^/?"]+)/#sharing"', PAGE)} <= set(PARTS)
+    assert {m for m in re.findall(r'href="\.\./parts/([^/?"]+)/#compatibility"', PAGE)} <= set(PARTS)
