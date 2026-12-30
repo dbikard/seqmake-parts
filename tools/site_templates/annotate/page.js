@@ -264,7 +264,7 @@
   const differs = (f, r) => CHANGE.test(bare(f.label)) && !r.parts.some((q) => sits(f, q));
   const AA = Object.fromEntries("A Ala C Cys D Asp E Glu F Phe G Gly H His I Ile K Lys L Leu M Met N Asn P Pro Q Gln R Arg S Ser T Thr V Val W Trp Y Tyr".match(/\w \w+/g).map((x) => x.split(" ")));
   function difference(k) {
-    const [, a, b, c, d, at, put] = CHANGE.exec(kidName(k)), protein = k.type === "protein_domain" || /aa$/.test(put || "");
+    const [, a, b, c, d, at, put] = CHANGE.exec(kidName(k)), protein = k.type === "protein_domain" || /\[[^[\]]*ins/.test(k.parent || "") || /aa$/.test(put || "");
     if (at) {
       const n = /\d/.test(put) ? parseInt(put, 10) : put.length, unit = protein ? "residue" : "base";
       return `Your copy has ${n === 1 ? "an extra " + put : `${n} extra ${unit}s`} here, after ${unit} ${num(+at)} of the reference sequence.`;
