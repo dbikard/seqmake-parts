@@ -10,7 +10,7 @@
   "n_candidate": 1720,
   "n_documented": 77,
   "n_sourced": 1796,
-  "n_functional_claims": 2876,
+  "n_functional_claims": 2931,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -10074,10 +10074,11 @@
       "functional_claims": [
         {
           "id": "ethanol_induction",
-          "type": "regulation",
-          "label": "Repressed on most carbon sources and strongly induced on ethanol.",
+          "type": "inducer",
+          "label": "Ethanol strongly induces it, while most other carbon sources keep it repressed.",
           "value": {
-            "on": "ethanol"
+            "inducer": "ethanol",
+            "host": "Saccharomyces cerevisiae"
           },
           "ontology": {},
           "source": {
@@ -10090,15 +10091,16 @@
           "provenance": {
             "method": "ai-extraction",
             "from": "full-text",
-            "agent": "add-part",
-            "date": "2026-12-23"
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "source_read": "full_text",
-          "usefulness": "high"
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -12586,7 +12588,38 @@
       ],
       "sourced": true,
       "sequence_source": "GenBank FN392322 (Komagataella pastoris GS115 chromosome 4), bases 1549743..1550681 on the minus strand (reverse complement), 939 bp: the region immediately upstream of the AOX1 start codon. Its 3' 469 bp are also in GenBank U96967 (AOX1 gene, bases 1..469).",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Methanol strongly induces it, while glycerol and glucose strictly repress it.",
+          "value": {
+            "inducer": "methanol",
+            "host": "Komagataella (Pichia) pastoris"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27936065",
+            "doi": "10.1371/journal.pone.0167766",
+            "quote": "P. pastoris relies heavily on the AOX1 promoter (PAOX1), which is strongly induced by methanol but strictly repressed by glycerol and glucose.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "AOX1 terminator",
@@ -46402,6 +46435,37 @@
       "sequence_source": "U24215 (Pseudomonas putida F1 cym and cmt operons; Eaton) 11702..11727, identical over 26 bp, inside the record's 'cmt operator' feature (11698..11732).",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Cumate makes the repressor CymR let go of this operator, which lets the promoter work.",
+          "value": {
+            "inducer": "cumate",
+            "repressor": "CymR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17083727",
+            "doi": "10.1186/1472-6750-6-43",
+            "quote": "CymR was used to repress transcription from a mammalian promoter by binding an operator site (CuO) placed downstream of the initiation site. Addition of the inducer (cumate) to mammalian cells causes a change in the configuration of CymR such that it can no longer bind DNA and thus relieves repression",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "works_in_streptomyces",
           "type": "host_range",
           "label": "In Streptomyces, CymR and its operator CuO keep a CRISPR interference system off until cumate is added.",
@@ -46488,7 +46552,38 @@
       ],
       "sourced": true,
       "sequence_source": "GenBank NC_001140 (S. cerevisiae S288C chromosome VIII), reverse complement of 212777..213011.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Copper switches it on; zinc, cadmium and gold do not.",
+          "value": {
+            "inducer": "copper",
+            "host": "Saccharomyces cerevisiae"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6374656",
+            "doi": "10.1073/pnas.81.11.3332",
+            "quote": "The transcriptional activation has a specific requirement for copper. Zinc, cadmium, and gold were unable to regulate the galactokinase activity.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "Cya reporter",
@@ -66730,7 +66825,40 @@
       ],
       "sourced": true,
       "sequence_source": "K02115 (Saccharomyces cerevisiae GAL1-GAL10 inducible promoter and genes; Johnston et al. 1984) 368..809, identical over 442 bp; the oldest of 104 exact deposits. The S288C reference sequence (X76078 1717..2158; NC_001134 278568..279009) differs at 7 positions (24, 38, 202, 317, 322, 360, 387).",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Galactose induces the GAL1 gene about 1,000-fold, and glucose represses it.",
+          "value": {
+            "inducer": "galactose",
+            "host": "Saccharomyces cerevisiae",
+            "activator": "GAL4",
+            "fold": "about 1,000"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6092912",
+            "doi": "10.1128/mcb.4.8.1440-1448.1984",
+            "quote": "These two genes are stringently coregulated: their expression is induced ca. 1,000-fold in cells growing on galactose and is repressed by growth on glucose.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "GAL1,10 promoter",
@@ -66864,7 +66992,40 @@
       ],
       "sourced": true,
       "sequence_source": "K02115.1 (Saccharomyces cerevisiae GAL1-GAL10 inducible promoter and genes) 148..816, identical over 669 bp; also AF063585.2 (cloning vector pESC-URA) 2264..2932 and U03497.1 (vector pBM272) 7..675.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Galactose induces both genes, GAL1 and GAL10, about 1,000-fold, and glucose represses them.",
+          "value": {
+            "inducer": "galactose",
+            "host": "Saccharomyces cerevisiae",
+            "activator": "GAL4",
+            "fold": "about 1,000"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6092912",
+            "doi": "10.1128/mcb.4.8.1440-1448.1984",
+            "quote": "These two genes are stringently coregulated: their expression is induced ca. 1,000-fold in cells growing on galactose and is repressed by growth on glucose. [...] The region of DNA between GAL1 and GAL10 is sufficient for regulation of expression of these genes",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "GAL4",
@@ -78423,7 +78584,40 @@
       ],
       "sourced": true,
       "sequence_source": "GenBank KM519787 (cloning vector pH1TO-hEF1a-TetR-2A-TagBFP-2A-Bla; 2014) 4609..4703, identical over 95 bp, the oldest exact deposit found; also KM519788 and MH777596/MH777597.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Doxycycline switches on shRNA production from the H1 promoter with two tet operators, which TetR keeps off without it.",
+          "value": {
+            "inducer": "doxycycline",
+            "concentration": "1 \u03bcg/ml",
+            "repressor": "TetR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17426119",
+            "doi": "10.1093/nar/gkm193",
+            "quote": "This inducible promoter shows tight shRNA repression in absence of dox in all tested cell lines (Figure 3). Addition of 1 \u03bcg/ml dox induces shRNA expression",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "H2B",
@@ -88883,6 +89077,36 @@
       "sequence_source": "GenBank M14334.1 (C. elegans hsp16-41 and hsp16-2 genes) 1121..1512, identical over 392 bp; the same bases are in the vector pWormgate2 (AY551267.1, 5819..6210), built from pPD49.78, and in the C. elegans genome (NC_003283.11, chromosome V, complement(1804925..1805316)).",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Heat shock switches it on in almost all body cells of the worm, though it leaks without heat.",
+          "value": {
+            "inducer": "heat",
+            "host": "Caenorhabditis elegans"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37644049",
+            "doi": "10.1038/s41467-023-40957-9",
+            "quote": "from a heat-inducible promoter (hsp-16.2\u2014heat shock protein) being active in almost all somatic cells",
+            "quote_source": "primary",
+            "section": "figure legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "leaky",
           "type": "leakiness",
           "label": "The hsp-16.2 promoter of pPD49.78 is active in most somatic cells and gives some expression without heat shock, between 15 and 25 \u00b0C.",
@@ -89027,6 +89251,36 @@
       "sourced": true,
       "sequence_source": "GenBank M14334.1 (C. elegans hsp16-41 and hsp16-2 genes) complement(1167..1512), identical over 346 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Heat shock switches on the hsp-16 genes, hsp-16.41 among them, in transgenic worms.",
+          "value": {
+            "inducer": "heat",
+            "host": "Caenorhabditis elegans"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1550963",
+            "doi": "10.1091/mbc.3.2.221",
+            "quote": "Transcription of the hsp16-lacZ transgenes was totally heat-shock dependent and resulted in the rapid synthesis of detectable levels of beta-galactosidase.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "tissues",
           "type": "application",
@@ -89287,7 +89541,38 @@
       ],
       "sourced": true,
       "sequence_source": "Mouse genome NC_000083.6 (chromosome 17, C57BL/6J) 34971928..34972792, identical over 865 bp; Addgene 211942 carries the same bases at 2330..3194.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Heat or arsenite switches it on in transgenic mice; without stress no expression was seen.",
+          "value": {
+            "inducer": "heat",
+            "host": "mouse"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2557196",
+            "doi": "10.1242/dev.105.4.707",
+            "quote": "We conclude that the hsp68 promoter region included in the construct contains sufficient sequence information for heat and arsenite inducibility",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "hsp70 minimal promoter",
@@ -89447,6 +89732,36 @@
       "sourced": true,
       "sequence_source": "GenBank U59056 (P element vector pCaSpeR-hs) complement(601..1036), identical over 436 bp. The same bases are in U60735 (pCaSpeR-hs/act) complement(1076..1511), MF058598 (PRExpress) complement(8859..9294) and KY615609 (pUAST-FullHsp-Dam) 10679..11114.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "A heat shock switches it on in transgenic flies when 70 or more base pairs upstream of the start are present.",
+          "value": {
+            "inducer": "heat",
+            "host": "Drosophila melanogaster"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6089207",
+            "doi": "10.1073/pnas.81.17.5509",
+            "quote": "Heat-induced transcription was normal in lines transformed with hsp70-lambda genes having 194 and 146 base pairs of DNA upstream from the mRNA initiation site.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "upstream_requirement",
           "type": "mechanism",
@@ -104616,7 +104931,40 @@
       ],
       "sourced": true,
       "sequence_source": "J01636 (E. coli lac operon) 1246..1266, the record's 'lac repressor protein binding site', identical over 21 bp; inside the 24 bp lac operator sequence of Gilbert & Maxam 1973 (PMID 4587255), the record's bases 1243..1266.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "IPTG lowers the grip of the repressor LacI on the operator about 1000-fold, which relieves repression.",
+          "value": {
+            "inducer": "IPTG",
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24467947",
+            "doi": "10.1186/1754-1611-8-4",
+            "quote": "LacI represses transcription of the lacZYA operon mainly by binding its primary lac operator (lacO1) [...] Repression can be relieved by induction using lactose or its stable analog isopropyl \u03b2-D-1-thiogalactopyranoside (IPTG), which reduces the affinity of LacI towards its operator approximately 1000-fold",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "lacO3",
@@ -112503,6 +112851,37 @@
       "sequence_source": "AF170104 (V. fischeri luxR gene and luxICDABEG operon) 1116..1135, identical over 20 bp.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "The activator LuxR binds this site only when the signal 3OC6-HSL is added.",
+          "value": {
+            "inducer": "3OC6-HSL",
+            "activator": "LuxR",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "14729687",
+            "doi": "10.1128/jb.186.3.631-637.2004",
+            "quote": "Purified LuxR binds specifically and with high affinity to DNA containing a lux box. This binding requires addition of 3OC6-HSL to the assay reactions",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "position",
           "type": "sequence_feature",
           "label": "The lux box is a 20 bp inverted repeat centred 42.5 bp upstream of the transcription start of the lux operon.",
@@ -114470,6 +114849,38 @@
       "sourced": true,
       "sequence_source": "GenBank AF170104 (V. fischeri luxR gene and luxICDABEG operon) 969..1186, all bases between the two genes, identical over 218 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "The signal 3OC6-HSL, together with LuxR, switches on the luxI side.",
+          "value": {
+            "inducer": "3OC6-HSL",
+            "host": "Escherichia coli",
+            "activator": "LuxR",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1313412",
+            "doi": "10.1128/jb.174.8.2440-2448.1992",
+            "quote": "in Escherichia coli requires autoinducer (N-3-oxohexanoyl homoserine lactone) and LuxR protein, which activate transcription of luxICDABEG",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "ecoli",
           "type": "regulation",
@@ -128824,7 +129235,42 @@
       ],
       "sourced": true,
       "sequence_source": "AC008316.3 (D. melanogaster chromosome 3R BAC clone BACR23O04, first deposited 1999) complement(58903..59329), identical over 427 bp, the oldest exact deposit; also the reference genome NT_033777.3 complement(9784315..9784741), upstream of MtnA. The MtnA gene record X03758.1 (Maroni et al. 1986) 2..428 reads T for C at position 181.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Copper or cadmium in the medium induces it in Drosophila cells, and the dose sets the level; copper is less toxic.",
+          "value": {
+            "inducer": [
+              "copper",
+              "cadmium"
+            ],
+            "host": "Drosophila melanogaster",
+            "cells": "Schneider line 2"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3125519",
+            "doi": "10.1093/nar/16.3.1043",
+            "quote": "Copper and cadmium, when added to the growth medium of Drosophila Schneider's line 2 cells, can produce a 30-100 fold induction of metallothionein mRNA levels. [...] Finally, a chimeric gene containing the metallothionein promoter shows a similar induction when transformed into the cells.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "Mtu RecA mini-intein CM",
@@ -133177,6 +133623,37 @@
       "sourced": true,
       "sequence_source": "GenBank X68307 (Lactococcus lactis nisin genes) 962..1156, identical over 195 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Nisin induces it: expression rises in line with the amount of nisin added, and there is none without it.",
+          "value": {
+            "inducer": "nisin",
+            "host": "Lactococcus lactis",
+            "activator": "NisR"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8837421",
+            "doi": "10.1128/aem.62.10.3662-3667.1996",
+            "quote": "In both strains, beta-glucuronidase activity was linearly dependent on the amount of nisin added to the medium. Without nisin, no beta-glucuronidase production was observed.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "dynamic_range",
           "type": "dynamic_range",
@@ -144183,6 +144660,39 @@
       "sequence_source": "U66310 (Expression vector pZE1PA1lacO-1 luc, complete sequence; Lutz et al. 1997) 7..90, identical over 84 bp. The same 84 bp is in the vectors that label it 'PA1/04/03 promoter', e.g. the mini-Tn7 delivery vectors DQ493878 (2006) and pKJK5::csg OP921802.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Adding 1 mM IPTG switches it on strongly; without IPTG the repressor LacI keeps it low.",
+          "value": {
+            "inducer": "IPTG",
+            "concentration": "1 mM",
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24467947",
+            "doi": "10.1186/1754-1611-8-4",
+            "quote": "in 96-well plates supplemented with relevant antibiotics and 0 mM or 1 mM IPTG, for non-induced and induced conditions, respectively. [...] PA1lacO-1, which contains a core and a proximal lacO, displays strong repression yet highly inducible expression",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "regulation",
           "type": "regulation",
           "label": "In Pseudomonas putida, production of LacI prevented the expression of a gene placed behind this promoter (called PA1-04/03 there).",
@@ -145405,7 +145915,39 @@
       ],
       "sourced": true,
       "sequence_source": "J01641 (E. coli araBAD promoter region and araC), positions 1004-1288, 100% over 285 bp",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Arabinose induces it and the dose sets the level, while glucose represses it.",
+          "value": {
+            "inducer": "arabinose",
+            "host": "Escherichia coli",
+            "regulator": "AraC"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7608087",
+            "doi": "10.1128/jb.177.14.4121-4130.1995",
+            "quote": "phoA expression can be modulated over a wide range of inducer (arabinose) concentrations and reduced to extremely low levels by the presence of glucose, which represses expression.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "PARS1 (Pichia pastoris)",
@@ -149268,33 +149810,36 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "Cyclohexanone-inducible; activated in trans by ChnR.",
+          "type": "inducer",
+          "label": "Cyclohexanone induces expression of chnB in E. coli, about 22-fold; the activator ChnR is needed.",
           "value": {
-            "regulation": "inducible",
             "inducer": "cyclohexanone",
-            "activator": "ChnR"
+            "host": "Escherichia coli",
+            "activator": "ChnR",
+            "mode": "activation",
+            "fold": "22"
           },
           "ontology": {},
           "source": {
             "pmid": "10543838",
+            "doi": "10.1128/aem.65.11.5158-5162.1999",
             "quote": "Inducible expression of cloned chnB in Escherichia coli depended upon the presence of chnR. A transcriptional chnB::lacZ fusion experiment revealed that cyclohexanone induces chnB expression in E. coli, in which a 22-fold increase in activity was observed.",
             "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "PchnB.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "abstract",
           "usefulness": "high",
-          "usefulness_rationale": "inducer and activator",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "usefulness_rationale": "names what switches it on"
         },
         {
           "id": "works_in_pseudomonas",
@@ -155628,7 +156173,39 @@
       ],
       "sourced": true,
       "sequence_source": "AF497760 (Pseudomonas fluorescens F113 2,4-diacetylphloroglucinol biosynthetic gene cluster; Abbas et al. 2002) complement(1210..1233), identical over 24 bp, inside the record's 'intergenic region containing phlF binding site' (1012..1428); the same 24 bp are printed as phO in Abbas et al. 2002, Fig. 3.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "DAPG loosens the repressor PhlF from this operator.",
+          "value": {
+            "inducer": "DAPG",
+            "repressor": "PhlF",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12003942",
+            "doi": "10.1128/jb.184.11.3008-3016.2002",
+            "quote": "PHL, which has previously been shown to be an autoinducer of PHL biosynthesis, interacts with PhlF to destabilize the PhlF-phO complex.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "PhoA signal peptide",
@@ -159148,7 +159725,40 @@
       ],
       "sourced": true,
       "sequence_source": "NC_001416 (Enterobacteria phage lambda, complete genome; Landsmann et al. 1982) 35446..35827, reverse strand, identical over 382 bp; the oldest of 112 exact deposits.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "With the heat-sensitive repressor cI857, moving the culture from 32 to 42 \u00b0C switches it on.",
+          "value": {
+            "inducer": "heat",
+            "host": "Escherichia coli",
+            "repressor": "cI857",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8451297",
+            "doi": "10.1111/j.1751-1097.1993.tb02299.x",
+            "quote": "Induction of transcription from the lambda PL promotor is achieved by shifting the growth temperature from 32 to 42 degrees C.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "Plac",
@@ -159298,33 +159908,35 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "LacI represses the lac promoter, and IPTG relieves this repression.",
+          "type": "inducer",
+          "label": "IPTG induces the lac promoter by relieving repression by LacI.",
           "value": {
-            "regulation": "inducible",
             "inducer": "IPTG",
-            "repressor": "LacI"
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
           },
           "ontology": {},
           "source": {
             "pmid": "1385795",
+            "doi": "10.1016/0378-1119(92)90632-y",
             "quote": "from the P(lac) promoter, controlled by the IPTG-inducible LacI repressor",
             "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
-          "confidence": "medium",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "abstract",
           "usefulness": "high",
-          "usefulness_rationale": "repressor and inducer are the operating parameters",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "usefulness_rationale": "names what switches it on"
         },
         {
           "id": "cap_activation",
@@ -159482,34 +160094,36 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "LacI represses the lac promoter, and IPTG relieves this repression.",
+          "type": "inducer",
+          "label": "IPTG induces the lac promoter by relieving repression by LacI.",
           "value": {
-            "regulation": "inducible",
             "inducer": "IPTG",
+            "host": "Escherichia coli",
             "repressor": "LacI",
+            "mode": "de-repression",
             "note": "the CAP site is not in this part"
           },
           "ontology": {},
           "source": {
             "pmid": "1385795",
+            "doi": "10.1016/0378-1119(92)90632-y",
             "quote": "from the P(lac) promoter, controlled by the IPTG-inducible LacI repressor",
             "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "Plac.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
-          "confidence": "medium",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "abstract",
           "usefulness": "high",
-          "usefulness_rationale": "repressor and inducer are the operating parameters",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -159600,7 +160214,46 @@
       ],
       "sourced": true,
       "sequence_source": "U66313 (Expression vector pUHS*2Plac/ara-1 MCS1, complete sequence; Lutz et al. 1997) 398..499, identical over 102 bp; the oldest of 2 exact deposits.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "IPTG and arabinose together control its activity over an 1800-fold range.",
+          "value": {
+            "inducer": [
+              "IPTG",
+              "arabinose"
+            ],
+            "host": "Escherichia coli",
+            "regulators": [
+              "LacI",
+              "AraC"
+            ],
+            "fold": "1800"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9092630",
+            "doi": "10.1093/nar/25.6.1203",
+            "quote": "whereas with IPTG and arabinose the activity of Plac/ara-1 may be controlled 1800-fold.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "PlacI",
@@ -160056,6 +160709,38 @@
       "sequence_source": "Addgene 189573 (reporter for Las activation), identical over 83 bp; the same bases are in Addgene 85155, 106900, 193630 and 204463. The P. aeruginosa PAO1 genome (NC_002516) has A instead of G at position 72.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "The signal 3OC12-HSL, bound to the activator LasR, raises transcription from it.",
+          "value": {
+            "inducer": "3OC12-HSL",
+            "host": "Pseudomonas aeruginosa",
+            "activator": "LasR",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37843294",
+            "doi": "10.1128/mbio.02039-23",
+            "quote": "PlasI was selected as this promoter is directly controlled by both the LasR/3OC12-HSL complex and RsaL (32, 33), and the LasR/3OC12-HSL-dependent increase of lasI transcription is generally considered as the triggering event for QS activation",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "activation",
           "type": "regulation",
           "label": "With LasR and its autoinducer, a lasI-lacZ fusion in E. coli rose about 60-fold.",
@@ -160222,6 +160907,36 @@
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 1 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "works_in_pseudomonas",
           "type": "host_range",
           "label": "Its activity was measured in Pseudomonas putida KT2440 as well as in E. coli W.",
@@ -160300,6 +161015,36 @@
       "sourced": true,
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 15 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_pseudomonas",
           "type": "host_range",
@@ -160380,6 +161125,36 @@
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 17 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "works_in_pseudomonas",
           "type": "host_range",
           "label": "Its activity was measured in Pseudomonas putida KT2440 as well as in E. coli W.",
@@ -160458,6 +161233,36 @@
       "sourced": true,
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 51 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_pseudomonas",
           "type": "host_range",
@@ -160538,6 +161343,36 @@
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 53 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "works_in_pseudomonas",
           "type": "host_range",
           "label": "Its activity was measured in Pseudomonas putida KT2440 as well as in E. coli W.",
@@ -160616,6 +161451,36 @@
       "sourced": true,
       "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 70 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli W"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33783967",
+            "doi": "10.1111/1751-7915.13808",
+            "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_pseudomonas",
           "type": "host_range",
@@ -160722,7 +161587,39 @@
       ],
       "sourced": true,
       "sequence_source": "U66311 (expression vector pZE1PLlacO-1 luc; Lutz & Bujard 1997) 7..80, identical over 74 bp: the PLlacO-1 promoter as Lutz & Bujard deposited it, between the vector's XhoI site and its 3' end (the same span as PLtetO-1 in U66309).",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "IPTG induces it.",
+          "value": {
+            "inducer": "IPTG",
+            "repressor": "LacI",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39324814",
+            "doi": "10.1128/aem.00348-24",
+            "quote": "Our initial construct contained synthetic, IPTG-inducible PLlacO-1 promoters upstream of the sgRNA and dcas9 genes",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "PLtetO-1",
@@ -160853,35 +161750,36 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "TetR represses this promoter and anhydrotetracycline (aTc) induces it, over a range of up to 5000-fold in E. coli.",
+          "type": "inducer",
+          "label": "Anhydrotetracycline induces it, over a range of up to 5000-fold; without it the repressor TetR keeps it off.",
           "value": {
-            "regulation": "inducible",
-            "inducer": "anhydrotetracycline (aTc)",
+            "inducer": "anhydrotetracycline",
+            "host": "Escherichia coli",
             "repressor": "TetR",
-            "range": "up to 5000-fold",
-            "host": "Escherichia coli"
+            "mode": "de-repression",
+            "fold": "up to 5000"
           },
           "ontology": {},
           "source": {
             "pmid": "21261817",
+            "doi": "10.1111/j.1751-7915.2007.00001.x",
             "quote": "developed a synthetic tet\u2010sensitive promoter, termed PLtetO\u20101, composed of the phage \u03bb PL promoter with tetO sequences replacing \u03bb cI repressor binding sites [...] the tet set\u2010up produced the largest regulatory window with about 5000\u2010fold induction of gene expression using anhydrotetracycline (atc) as an inducer",
             "quote_source": "primary",
-            "section": "review"
+            "section": "results"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "PLtetO-1.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
-          "confidence": "medium",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "repressor and inducer",
-          "last_checked": "2026-12-22",
-          "source_read": "full_text"
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -161222,6 +162120,38 @@
       "sourced": true,
       "sequence_source": "JX560387 (cloning vector pSEVA128, the XylS/Pm expression cargo of the Standard European Vector Architecture; Silva-Rocha et al. 2013) 1884..1964, identical over 81 bp; the oldest of 30 exact deposits, all SEVA x28 vectors. It differs from the native TOL plasmid pWW0 (AJ344068, 56137..56217, reverse strand) at one base: part position 54 is T where pWW0 has A, so the XbaI site TCTAGA of pWW0 reads TCTAGT.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "m-Toluate switches it on by activating XylS, which binds just upstream of the promoter.",
+          "value": {
+            "inducer": "m-toluate",
+            "activator": "XylS",
+            "mode": "activation",
+            "host": "Zymomonas mobilis"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42098833",
+            "doi": "10.1186/s12934-026-03013-x",
+            "quote": "A shows induction via m-toluate (m-Tol), activating XylS, which binds to a region upstream of Pm.",
+            "quote_source": "primary",
+            "section": "figure legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "regulation",
           "type": "regulation",
@@ -161937,33 +162867,33 @@
       "functional_claims": [
         {
           "id": "switch",
-          "type": "regulation",
-          "label": "MerR holds it off without mercury and activates it with mercury.",
+          "type": "inducer",
+          "label": "Mercury switches it on through MerR, which holds it off without mercury.",
           "value": {
-            "inducer": "mercury"
+            "inducer": "mercury",
+            "regulator": "MerR"
           },
           "ontology": {},
           "source": {
             "pmid": "1312997",
+            "doi": "10.1128/jb.174.7.2160-2171.1992",
             "quote": "Transcription of merTPCAD is repressed in the absence of Hg(II) and activated in the presence of Hg(II) by the regulatory protein, MerR.",
             "quote_source": "primary",
-            "section": "abstract",
-            "doi": "10.1128/jb.174.7.2160-2171.1992"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
-            "agent": "add-part",
-            "date": "2026-12-27"
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "how it switches",
           "source_read": "abstract",
-          "last_checked": "2026-12-28"
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
         },
         {
           "id": "sensors",
@@ -162668,6 +163598,40 @@
       "sourced": true,
       "sequence_source": "GU459075 (cloning vector pMC1s::WT-HIV2Pr) 5205..5308, identical over 104 bp, within the tetracycline-inducible promoter the record annotates. Same bases in MF498902 (pAP322) 5205..5308 and MF467526 (pAP257) 212..315.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "In mycobacteria that make TetR, 50 ng/ml anhydrotetracycline induced a reporter 150-fold.",
+          "value": {
+            "inducer": "anhydrotetracycline",
+            "concentration": "50 ng/ml",
+            "host": "Mycobacterium smegmatis",
+            "repressor": "TetR",
+            "mode": "de-repression",
+            "fold": "150"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "15687379",
+            "doi": "10.1093/nar/gni013",
+            "quote": "Addition of 50 ng/ml ATc to M.smegmatis transformed with Pmyc1tetO and Psmyc-tetR resulted in 150-fold induction of GFP",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "design",
           "type": "sequence_feature",
@@ -163421,33 +164385,35 @@
       "functional_claims": [
         {
           "id": "sensor",
-          "type": "application",
-          "label": "With NorR it makes nitric oxide sensors in Escherichia coli Nissle 1917.",
+          "type": "inducer",
+          "label": "With NorR it responds to nitric oxide, which serves for sensors in E. coli Nissle 1917.",
           "value": {
-            "inducer": "nitric oxide"
+            "inducer": "nitric oxide",
+            "host": "Escherichia coli Nissle 1917",
+            "activator": "NorR",
+            "mode": "activation"
           },
           "ontology": {},
           "source": {
             "pmid": "34551261",
+            "doi": "10.1021/acssynbio.1c00223",
             "quote": "we engineered a set of NO-responsive biosensors based on the PnorV promoter and its NorR regulator in the norRVW operon",
             "quote_source": "primary",
-            "section": "abstract",
-            "doi": "10.1021/acssynbio.1c00223"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
-            "agent": "add-part",
-            "date": "2026-12-27"
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "what it is used for",
           "source_read": "abstract",
-          "last_checked": "2026-12-28"
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
         },
         {
           "id": "sites",
@@ -164888,6 +165854,37 @@
       "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 401647..401707, identical over 61 bp.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Running out of phosphate induces the gene placed behind it.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli",
+            "activator": "PhoB"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1369014",
+            "doi": "10.1007/bf00169425",
+            "quote": "The parB locus in combination with the phoA promoter ensures both (i) plasmid stabilization due to the post-segregational killing of plasmid-free cells during growth and (ii) killing of the cells induced by the potential environmental signal phosphate limitation.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "production",
           "type": "application",
           "label": "In Escherichia coli it produced a human P450 enzyme in medium with limited phosphate.",
@@ -165405,6 +166402,38 @@
       "sequence_source": "KF536588 (expression vector pQF; Kaczmarczyk et al. 2013) 2443..2540, which the record annotates as PQ5, identical over 98 bp. Same bases in Addgene plasmid 48097 (2443..2540).",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Cumate induces it quickly.",
+          "value": {
+            "inducer": "cumate",
+            "host": "sphingomonads",
+            "repressor": "CymR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23995928",
+            "doi": "10.1128/aem.02296-13",
+            "quote": "The resulting promoter, termed PQ5, responds rapidly to the inducer cumate and shows a maximal induction ratio of 2 to 3 orders of magnitude in the different sphingomonads tested.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "induction_ratio",
           "type": "dynamic_range",
           "label": "In sphingomonads, cumate raises expression from PQ5 by up to 2 to 3 orders of magnitude.",
@@ -165662,35 +166691,35 @@
       "functional_claims": [
         {
           "id": "heat_switch",
-          "type": "regulation",
-          "label": "With the repressor cI857, pR is stringently repressed up to 30 \u00b0C and induced above 30 \u00b0C.",
+          "type": "inducer",
+          "label": "With the heat-sensitive repressor cI857, pR is off up to 30 \u00b0C and switched on above.",
           "value": {
-            "regulation": "inducible",
-            "inducer": "heat (above 30 \u00b0C)",
+            "inducer": "heat",
+            "host": "Escherichia coli",
             "repressor": "cI857",
-            "host": "Escherichia coli"
+            "mode": "de-repression"
           },
           "ontology": {},
           "source": {
             "pmid": "10227165",
+            "doi": "10.1111/j.1574-6968.1999.tb13524.x",
             "quote": "Expression of gene E is stringently repressed at temperatures up to 30 degrees C, whereas gene E expression, and thus cell lysis, is induced at temperatures higher than 30 degrees C due to thermal inactivation of the cI857 repressor.",
             "quote_source": "primary",
-            "section": "abstract",
-            "doi": "10.1111/j.1574-6968.1999.tb13524.x"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "sets growth and induction temperatures",
           "source_read": "abstract",
-          "last_checked": "2026-12-27"
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -166674,6 +167703,38 @@
       "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(2823819..2823879), identical over 61 bp.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "DNA damage, for example by mitomycin or UV light, induces it, and the response grows with the dose.",
+          "value": {
+            "inducer": "DNA damage",
+            "host": "Escherichia coli",
+            "repressor": "LexA",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9212407",
+            "doi": "10.1128/aem.63.7.2566-2571.1997",
+            "quote": "Plasmids were constructed in which DNA damage-inducible promoters recA, uvrA, and alkA from Escherichia coli were fused to the Vibrio fischeri luxCDABE operon. Introduction of these plasmids into E. coli allowed the detection of a dose-dependent response to DNA-damaging agents, such as mitomycin and UV irradiation.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "damage",
           "type": "application",
           "label": "With lux genes behind it, it reports DNA damage in Escherichia coli.",
@@ -166955,6 +168016,38 @@
       "sourced": true,
       "sequence_source": "X60472 (E. coli rhaBAD genes, Moralejo et al. 1993) 32..150, identical over 119 bp; the same bases are in the E. coli K-12 MG1655 genome (U00096.3, complement(4097472..4097590)).",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Rhamnose switches it on through the activator RhaS.",
+          "value": {
+            "inducer": "rhamnose",
+            "host": "Escherichia coli",
+            "activator": "RhaS",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "40210244",
+            "doi": "10.1093/nar/gkaf224",
+            "quote": "Activation of PRha is controlled by the binding of rhamnose-bound RhaS to the rhaI1 and rhaI2 half-sites. The absence of l-rhamnose results in no binding of RhaS",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_cyanobacteria",
           "type": "host_range",
@@ -171410,6 +172503,38 @@
       "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(1020942..1021007), identical over 66 bp.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "DNA-damaging agents induce sfiA (sulA), the gene behind this promoter.",
+          "value": {
+            "inducer": "DNA damage",
+            "host": "Escherichia coli",
+            "repressor": "LexA",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6821127",
+            "doi": "10.1073/pnas.79.19.5971",
+            "quote": "It is a colorimetric assay based on the induction by these agents of the SOS function sfiA, whose level of expression is monitored by means of a sfiA::lacZ operon fusion.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "lexa",
           "type": "regulation",
           "label": "In the test tube, purified LexA of Escherichia coli stops transcription from the sulA promoter.",
@@ -172249,33 +173374,36 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "LacI represses the promoter and IPTG induces it, as with the T5 promoter with two lac operators of pQE30-type expression vectors.",
+          "type": "inducer",
+          "label": "IPTG induces expression from the T5 promoter with lac operators.",
           "value": {
-            "regulation": "inducible",
             "inducer": "IPTG",
-            "repressor": "LacI"
+            "concentration": "1 mM",
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
           },
           "ontology": {},
           "source": {
             "pmid": "19171063",
-            "quote": "a plasmid expression system with well established components, closely analogous to the widely employed pQE30 backbone (a commercial vector from Qiagen). It consists of the strong inducible T5 promoter under control of two lac-operator [...] In the presence of sufficient LacI, this system is extremely well repressed [...] number, clone number induced with IPTG",
+            "doi": "10.1186/1475-2859-8-8",
+            "quote": "We studied the high-level expression of several robust non-toxic proteins using a T5 promoter under lac operator control. [...] Protein expression was induced at an OD600 of 0.5\u20130.8 by the addition of 1 mM IPTG.",
             "quote_source": "primary",
-            "section": "results"
+            "section": "abstract; methods"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "PT5_lacO.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
-          "confidence": "low",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "full_text",
           "usefulness": "high",
-          "usefulness_rationale": "inducer and repressor set how it is used",
-          "last_checked": "2026-12-22",
-          "source_read": "full_text"
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -172513,34 +173641,36 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "Strong, LacI-repressible / IPTG-inducible synthetic trp/lacUV5 hybrid.",
+          "type": "inducer",
+          "label": "A strong promoter that IPTG induces; strains with much Lac repressor (lacIQ) keep it off until then.",
           "value": {
-            "regulation": "inducible",
             "inducer": "IPTG",
+            "host": "Escherichia coli",
             "repressor": "LacI",
+            "mode": "de-repression",
             "strength": "strong"
           },
           "ontology": {},
           "source": {
             "pmid": "6363212",
+            "doi": "10.1016/0378-1119(83)90222-6",
             "quote": "A strong promoter has been cloned on a series of plasmid vectors that facilitate the expression of cloned genes. This promoter, named tac [...] contains the -10 region of the lacUV5 promoter and the -35 region of the trp promoter. [...] The tac promoter is repressed in lacIQ strains and can be induced by isopropylthio-beta-D-galactoside (IPTG).",
             "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "Ptac.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "abstract",
           "usefulness": "high",
-          "usefulness_rationale": "inducer, repressor and strength",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -173438,6 +174568,38 @@
       "sourced": true,
       "sequence_source": "GenBank U13872 (cloning vector pTrc99A) 193..248, identical over 56 bp. Same bases in M22744 193..248.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "IPTG induces it, but it leaks: genes behind it are often expressed enough to matter without IPTG.",
+          "value": {
+            "inducer": "IPTG",
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39302127",
+            "doi": "10.1128/spectrum.01306-24",
+            "quote": "semi-synthetic promoters such as Ptac and Ptrc, which are IPTG-inducible (11). [...] Ptac and Ptrc are sufficiently leaky such that genes placed under their control often complement deletion phenotypes in the absence of the inducer",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "activity_vs_tac",
           "type": "regulation",
@@ -175242,6 +176404,38 @@
       "sequence_source": "GenBank MH101718 (cloning vector pAJM.714) 73..122, identical over 50 bp, annotated there as PVanCC. Same bases in MH101730 (pAJM.773) 73..122.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Vanillic acid induces it by binding the repressor VanR-AM, which sits on both sides of the promoter.",
+          "value": {
+            "inducer": "vanillic acid",
+            "host": "Zymomonas mobilis",
+            "repressor": "VanR-AM",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42098833",
+            "doi": "10.1186/s12934-026-03013-x",
+            "quote": "D shows the induction via vanillic acid (Van), which binds to VanRAM, which binds to regions flanking PvanCC.",
+            "quote_source": "primary",
+            "section": "figure legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "ecoli",
           "type": "application",
           "label": "It belongs to the Marionette set of 12 sensors for E. coli with more than 100-fold induction.",
@@ -176771,33 +177965,35 @@
       "functional_claims": [
         {
           "id": "regulation",
-          "type": "regulation",
-          "label": "TetR-repressible / anhydrotetracycline (aTc)-inducible (S. aureus pRAB).",
+          "type": "inducer",
+          "label": "Anhydrotetracycline induces it strongly; without it the repressor TetR keeps it off.",
           "value": {
-            "regulation": "inducible",
-            "inducer": "anhydrotetracycline (aTc)",
-            "repressor": "TetR"
+            "inducer": "anhydrotetracycline",
+            "host": "Staphylococcus aureus",
+            "repressor": "TetR",
+            "mode": "de-repression"
           },
           "ontology": {},
           "source": {
             "pmid": "21921101",
+            "doi": "10.1099/mic.0.052548-0",
             "quote": "Plasmid pRAB11 was generated from pRMC2 by adding a second tet operator within the TetR-regulated promoter P(xyl/tet). Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug",
             "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
-            "method": "transcribed-from-doc",
-            "from": "Pxyl_tet.md",
-            "agent": "ai-assistant"
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
+          "source_read": "abstract",
           "usefulness": "high",
-          "usefulness_rationale": "names repressor and inducer",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "usefulness_rationale": "names what switches it on"
         }
       ]
     },
@@ -177044,7 +178240,40 @@
       ],
       "sourced": true,
       "sequence_source": "Addgene 124769 (pFD116; Depardieu & Bikard 2020) 4644..4672, identical over 29 bp; also Addgene 125546 (pFD152) 4981..5009. Addgene 124769 names it 'Ptet'. No GenBank record carries this form; the published Pxyl/tet differs from it at position 24.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "In the CRISPRi plasmid pFD152, anhydrotetracycline induces the dCas9 gene behind it.",
+          "value": {
+            "inducer": "anhydrotetracycline",
+            "host": "Escherichia coli",
+            "repressor": "TetR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "40996284",
+            "doi": "10.1128/jmbe.00135-25",
+            "quote": "An optimized CRISPRi system for use in E. coli is easily expressed from pFD152 using anhydrotetracycline (aTc) as an inducer of dCas9",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "PxylA (B. megaterium)",
@@ -177104,6 +178333,39 @@
       "sourced": true,
       "sequence_source": "GenBank AB517727 (Cre expression vector pBRTX2-cre) 6332..6539, identical over 208 bp. Identical in FJ946915, MH328011, MG323854, MK995028 and OP889290; MN443783 differs at one base.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Xylose (0.5%) in the medium induces genes placed behind it.",
+          "value": {
+            "inducer": "xylose",
+            "concentration": "0.5%",
+            "host": "Bacillus megaterium",
+            "repressor": "XylR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1367576",
+            "doi": "10.1007/bf00169622",
+            "quote": "All four genes were between 130-fold and 350-fold inducible by 0.5% xylose in the growth medium in B. megaterium.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "induction",
           "type": "dynamic_range",
@@ -177222,6 +178484,38 @@
       "sequence_source": "GenBank KX499656 (cloning vector pJG095) complement(6331..6569), identical over 239 bp. Identical in KX499657 to KX499659, KX499661 to KX499664 and MN443777.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Xylose induces it; of several similar sugars it is the only one that acts on the repressor.",
+          "value": {
+            "inducer": "xylose",
+            "host": "Bacillus subtilis W23",
+            "repressor": "XylR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1588910",
+            "doi": "10.1007/bf00266245",
+            "quote": "In vivo and in vitro induction studies suggest that, of several structurally similar sugars, xylose is the only molecular inducer of the Xyl repressor.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "induction",
           "type": "dynamic_range",
           "label": "Xylose induced a single-copy xyl-lacZ fusion 100-fold in B. subtilis 168.",
@@ -177303,6 +178597,38 @@
       "sourced": true,
       "sequence_source": "GenBank GU988753 (cloning vector pPM7g) 2202..2419, identical over 218 bp. Identical in FJ562210, FJ573043, GQ139362, KJ619486, LC648923 and PZ166000.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Xylose induces the xylose isomerase gene, xylA, in B. subtilis 168; glucose represses it.",
+          "value": {
+            "inducer": "xylose",
+            "host": "Bacillus subtilis 168",
+            "repressor": "XylR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2454911",
+            "doi": "10.1128/jb.170.7.3102-3109.1988",
+            "quote": "Expression of xylose isomerase was repressed in Bacillus subtilis strains W23, 168, and BR151 and could be induced in the presence of xylose.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_bacillus",
           "type": "host_range",
@@ -177396,6 +178722,38 @@
       "sourced": true,
       "sequence_source": "GenBank LC379923 (expression vector pXCEGFP) 3243..3438, identical over 196 bp. Identical in LC379924, MK368760 (pAP114), MK368761 (pIA33) and PX909972.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Xylose induces it, and the dose sets the level evenly from cell to cell.",
+          "value": {
+            "inducer": "xylose",
+            "host": "Clostridioides difficile",
+            "repressor": "XylR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30745377",
+            "doi": "10.1128/jb.00711-18",
+            "quote": "The xylose-inducible expression vector allows for \u223c100-fold induction of an mCherryOpt reporter gene. Induction is titratable and uniform from cell to cell.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "induction",
           "type": "dynamic_range",
@@ -177555,6 +178913,37 @@
       "sourced": true,
       "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(3790149..3790275), identical over 127 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Phosphate starvation induces it.",
+          "value": {
+            "inducer": "phosphate starvation",
+            "host": "Escherichia coli O157:H7 Sakai",
+            "activator": "PhoB"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21538251",
+            "doi": "10.1007/s12275-011-0360-6",
+            "quote": "we identified phosphate-starvation-inducible (psi) promoters located upstream of the yibD and ytfK genes.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "boxes",
           "type": "sequence_feature",
@@ -186941,6 +188330,37 @@
       "sequence_source": "GenBank MG897154 (cloning vector pXIPHOS, 2018) 1352..2051, identical over 700 bp; also MG680557 (vector pKOPIS) 1589..2288.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Damaged DNA or blocked DNA replication induces the RNR2 gene about 20-fold.",
+          "value": {
+            "inducer": "DNA damage",
+            "host": "Saccharomyces cerevisiae",
+            "fold": "about 20"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2685561",
+            "doi": "10.1128/mcb.9.12.5373-5386.1989",
+            "quote": "Transcription of this gene is induced approximately 20-fold in response to environmental stimuli that damage DNA or block DNA replication.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "strength",
           "type": "strength",
           "label": "An intermediate-strength promoter: Cas9 expressed from it left yeast with near wild-type fitness.",
@@ -194182,6 +195602,36 @@
       "sourced": true,
       "sequence_source": "GenBank X02730 (Bacillus subtilis sacB gene) 18..463, the 446 bp that end at the base before the sacB start codon.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Sucrose induces it in Bacillus subtilis.",
+          "value": {
+            "inducer": "sucrose",
+            "host": "Bacillus subtilis 168"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22503664",
+            "doi": "10.1016/j.pep.2012.03.015",
+            "quote": "the expression level of the recombinant enzyme was greatly enhanced by using the sucrose-inducible sacB promoter.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "works_in_bacillus",
           "type": "host_range",
@@ -206592,6 +208042,40 @@
       "sequence_source": "FJ773212 (reporter vector pGL4.33[luc2P/SRE/Hygro]) 33..147, identical over 115 bp.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Serum together with the phorbol ester PMA was used to switch on the reporter.",
+          "value": {
+            "inducer": [
+              "serum",
+              "phorbol 12-myristate 13-acetate"
+            ],
+            "host": "human",
+            "cells": "HEK293"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21331312",
+            "doi": "10.2174/1875397301004010084",
+            "quote": "we first used serum plus PMA to stimulate SRE reporter, and used serum alone to simulate SRF-RE reporter.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "copies",
           "type": "sequence_feature",
           "label": "The element was made as five copies of the SRE.",
@@ -206817,6 +208301,37 @@
       "sourced": true,
       "sequence_source": "FJ773213 (reporter vector pGL4.34[luc2P/SRF-RE/Hygro]) 33..147, identical over 115 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Serum alone was used to switch on the reporter.",
+          "value": {
+            "inducer": "serum",
+            "host": "human",
+            "cells": "HEK293"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21331312",
+            "doi": "10.2174/1875397301004010084",
+            "quote": "we first used serum plus PMA to stimulate SRE reporter, and used serum alone to simulate SRF-RE reporter.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "design",
           "type": "regulation",
@@ -208273,6 +209788,37 @@
       "sourced": true,
       "sequence_source": "JX206457 (reporter vector pGL4.52[luc2P/STAT5 RE/Hygro]) 285..359, identical over 75 bp.",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "The cytokine TSLP switches on a reporter with these sites in cells given the TSLP receptor.",
+          "value": {
+            "inducer": "TSLP",
+            "host": "human",
+            "cells": "HEK293T"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39726595",
+            "doi": "10.3389/fimmu.2024.1442588",
+            "quote": "It was observed that human TSLP could concentration-dependently drive reporter gene expression",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "copies",
           "type": "sequence_feature",
@@ -215353,6 +216899,38 @@
       "sequence_source": "U04894 (cloning vector pKSM711, 1994) 1..62, identical over 62 bp; the oldest exact deposit (with its sister records U04893, U04895 and U04896, same date), and the form the pET-type T7lac vectors carry, from the G of the BglII site (AGATCT) to the end of the lac operator.",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "In the pET system IPTG acts twice: it switches on the gene for T7 RNA polymerase and lifts the repression of T7lac.",
+          "value": {
+            "inducer": "IPTG",
+            "host": "Escherichia coli",
+            "repressor": "LacI",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39251381",
+            "doi": "10.1016/j.jbiosc.2024.08.008",
+            "quote": "isopropyl \u03b2-d-1-thiogalactopyranoside (IPTG) drives lacUV5 promoter to produce T7 RNA polymerase, simultaneously releasing the suppression of T7lac promoter.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "regulation",
           "type": "regulation",
           "label": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively.",
@@ -220475,6 +222053,38 @@
       "sequence_source": "JN635500 (cloning vector pRAB11, Helle et al. 2011), 4135..4153, 100% over 19 bp",
       "functional_claims": [
         {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "With this operator added to the Pxyl/tet promoter, TetR shuts it off tightly until anhydrotetracycline is present.",
+          "value": {
+            "inducer": "anhydrotetracycline",
+            "host": "Staphylococcus aureus",
+            "repressor": "TetR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21921101",
+            "doi": "10.1099/mic.0.052548-0",
+            "quote": "Plasmid pRAB11 was generated from pRMC2 by adding a second tet operator within the TetR-regulated promoter P(xyl/tet). Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
+        {
           "id": "works_in_staphylococcus",
           "type": "host_range",
           "label": "In Staphylococcus aureus, TetR and the Pxyl/tet promoter of the pRAB vectors keep a gene tightly off until anhydrotetracycline is added.",
@@ -221382,6 +222992,38 @@
       "sourced": true,
       "sequence_source": "J01830 (transposon Tn10 tetA/tetR control region), 1545..1600, 100% over 56 bp",
       "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Tetracycline induces both genes, tetA and tetR.",
+          "value": {
+            "inducer": "tetracycline",
+            "host": "Escherichia coli K-12",
+            "repressor": "TetR",
+            "mode": "de-repression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6311683",
+            "doi": "10.1016/0378-1119(83)90046-x",
+            "quote": "Expression of both tetA and tetR is induced by tetracycline.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        },
         {
           "id": "regulation__v2",
           "type": "regulation",
@@ -229521,7 +231163,42 @@
       "sourced": true,
       "sequence_source": "DQ520290 (mammalian expression vector pNBio, Kulman et al.; 2007, the oldest exact GenBank deposit) 15..374, identical over 360 bp.",
       "closest_deposit": "U89931 (cloning vector pTRE, Gossen & Bujard, 1997) 15..373: one base of the part missing (position 304, in the minimal CMV promoter).",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "In human cells that make the activator rtTA (Tet-On), doxycycline switches it on; with tTA (Tet-Off) it is the other way round.",
+          "value": {
+            "inducer": "doxycycline",
+            "host": "human",
+            "cells": "HeLa",
+            "activator": "rtTA",
+            "mode": "activation",
+            "fold": "more than 1000"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7792603",
+            "doi": "10.1126/science.7792603",
+            "quote": "thus, addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "TRE-Tight promoter",
@@ -229690,7 +231367,40 @@
       ],
       "sourced": true,
       "sequence_source": "DQ349230 (expression vector pe2TetOn/FKNF(PacI), B\u00e4ckman et al.; 2006, the oldest exact GenBank deposit) complement(8984..9298), identical over 315 bp; over 40 exact GenBank deposits.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "In mice that make the activator rtTA, doxycycline in the food switches on a gene behind it.",
+          "value": {
+            "inducer": "doxycycline",
+            "host": "mouse",
+            "activator": "rtTA",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38274405",
+            "doi": "10.1016/j.isci.2023.108653",
+            "quote": "a mouse strain expressing hAGPAT2 driven by TRE-tight/PminCMV promoter system [...] a mouse strain expressing rtTA driven by an adiponectin promoter5 [...] which, when fed a dox-diet, will express hAGPAT2",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "TRE3G promoter",
@@ -229827,7 +231537,39 @@
       ],
       "sourced": true,
       "sequence_source": "KY053834 (plasmid pMM265, M\u00fcller et al.; 2017, the oldest exact GenBank deposit) complement(58..436), identical over 379 bp.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Doxycycline lets the activator Tet-On 3G bind its tet operators and switch it on.",
+          "value": {
+            "inducer": "doxycycline",
+            "activator": "Tet-On 3G",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "43122703",
+            "doi": "10.1111/gtc.70170",
+            "quote": "system enables doxycycline (Dox)\u2010dependent transcriptional activation through binding of the reverse tetracycline\u2010controlled transactivator TetOn3G to the tet operator (tetO) sequences of the TRE3G promoter",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "TRE3GS promoter",
@@ -230197,7 +231939,41 @@
       ],
       "sourced": true,
       "sequence_source": "MH325103 (Vector pLVX.TRE3G.prot, complete sequence; Berman et al. 2018) 2206..2555, identical over 350 bp.",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "Doxycycline switches it on in cells that make the activator Tet-On 3G.",
+          "value": {
+            "inducer": "doxycycline",
+            "host": "human",
+            "cells": "induced pluripotent stem cells",
+            "activator": "Tet-On 3G",
+            "mode": "activation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39926351",
+            "doi": "10.12688/openreseurope.19024.1",
+            "quote": "First, we compared two dox-inducible promoters, TRE3VG (T3) and its modified variant, T11.",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "names what switches it on"
+        }
+      ]
     },
     {
       "name": "trfA",
