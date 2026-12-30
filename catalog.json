@@ -10,7 +10,7 @@
   "n_candidate": 1748,
   "n_documented": 77,
   "n_sourced": 1824,
-  "n_functional_claims": 3008,
+  "n_functional_claims": 3009,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -156640,10 +156640,10 @@
         },
         {
           "id": "temperature_sensitivity",
-          "type": "conditions",
+          "type": "temperature_sensitivity",
           "label": "Replication of pE194 is naturally temperature-sensitive.",
           "value": {
-            "property": "temperature-sensitive replication"
+            "natural": true
           },
           "ontology": {},
           "source": {
@@ -156825,33 +156825,35 @@
       "functional_claims": [
         {
           "id": "permissive_temperature",
-          "type": "conditions",
-          "label": "The pE194ts replicon of the shuttle vector pBT2 is stably inherited in staphylococci at 30 \u00b0C but not at about 42 \u00b0C.",
+          "type": "temperature_sensitivity",
+          "label": "Plasmids with this protein are kept by staphylococci at 30 \u00b0C and lost at about 42 \u00b0C.",
           "value": {
-            "permissive_temperature_c": 30,
-            "non_permissive_temperature_c": 42,
-            "plasmid": "pBT2 (pE194ts replicon)",
-            "host": "staphylococci"
+            "replicates_at_c": 30,
+            "lost_at_c": 42,
+            "host": "Staphylococcus"
           },
           "ontology": {},
           "source": {
             "pmid": "23378573",
+            "doi": "10.1099/mic.0.061705-0",
             "quote": "The pBT2 vector backbone, which carries a cat gene and the temperature sensitive pE194ts replicon, permits stable inheritance in staphylococci at 30 \u00b0C. Chromosomal integration of pBT2-derived knockout plasmids is expedited by a thermal upshift to temperatures of about 42 \u00b0C, which are non-permissive for pBT2.",
-            "quote_source": "primary",
+            "quote_source": "review",
             "section": "Plasmids: allelic replacement"
           },
           "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
+            "method": "direct extraction",
+            "from": "full text",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-30",
           "source_read": "full_text",
-          "usefulness": "high"
+          "usefulness": "high",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture"
         }
       ],
       "compatibility": {
@@ -176363,6 +176365,38 @@
           "usefulness_rationale": "how many copies a cell holds",
           "last_checked": "2026-12-30",
           "superseded_by": null
+        },
+        {
+          "id": "temperature_sensitivity",
+          "type": "temperature_sensitivity",
+          "label": "Vectors with the pSG5 replicon are lost from Streptomyces and related bacteria at 37 to 39 \u00b0C.",
+          "value": {
+            "lost_at_c": 39,
+            "host": "Streptomyces",
+            "natural": true
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30191290",
+            "doi": "10.1007/s00253-018-9334-5",
+            "quote": "The unique feature of pSG5, which distinguishes it from other Streptomyces plasmids, is its naturally thermosensitive mode of replication. This allows the efficient elimination of the plasmid from its host by simply shifting the incubation temperature to non-permissive 37-39 \u00b0C.",
+            "quote_source": "review",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "direct extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-30"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture",
+          "last_checked": "2026-12-30",
+          "source_read": "abstract"
         }
       ]
     },
@@ -187554,32 +187588,34 @@
       "functional_claims": [
         {
           "id": "temperature_sensitive_plasmids",
-          "type": "conditions",
-          "label": "The Red helper plasmids, pKD46 among them, are temperature-sensitive replicons and are cured by growth at 37 \u00b0C.",
+          "type": "temperature_sensitivity",
+          "label": "pKD46 and related helper plasmids, which carry this protein, are kept in E. coli at 30 \u00b0C and lost by growth at 37 \u00b0C.",
           "value": {
-            "restrictive": "37 \u00b0C"
+            "replicates_at_c": 30,
+            "lost_at_c": 37,
+            "host": "Escherichia coli"
           },
           "confidence": "high",
           "source": {
             "pmid": "10829079",
             "doi": "10.1073/pnas.120163297",
-            "quote": "The Red and FLP helper plasmids can be simply cured by growth at 37\u00b0C because they are temperature-sensitive replicons.",
+            "quote": "The Red and FLP helper plasmids can be simply cured by growth at 37\u00b0C because they are temperature-sensitive replicons. [...] Transformants carrying a Red helper plasmid were grown in 5-ml SOB cultures with ampicillin and L-arabinose at 30\u00b0C",
             "quote_source": "primary",
-            "section": "introduction"
+            "section": "introduction; Materials and Methods, Gene Disruption"
           },
-          "cross_checked": true,
-          "analysis_status": "verified",
+          "cross_checked": false,
+          "analysis_status": "pending",
           "provenance": {
-            "method": "ai-extraction",
+            "method": "direct extraction",
             "from": "full text",
             "agent": "ai-assistant",
-            "date": "2026-12-26"
+            "date": "2026-12-30"
           },
           "usefulness": "high",
-          "usefulness_rationale": "Tells the user how to lose the helper plasmid",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture",
           "supersedes": null,
           "source_read": "full_text",
-          "last_checked": "2026-12-27"
+          "last_checked": "2026-12-30"
         }
       ],
       "compatibility": {
@@ -188225,31 +188261,34 @@
         },
         {
           "id": "permissive_temperature",
-          "type": "conditions",
-          "label": "pIMAY replicates below 30 \u00b0C.",
+          "type": "temperature_sensitivity",
+          "label": "Plasmids with this protein replicate at 28 \u00b0C in Staphylococcus aureus and are lost at 37 \u00b0C.",
           "value": {
-            "permissive_temperature": "below 30 \u00b0C",
-            "plasmid": "pIMAY",
-            "host": "staphylococci"
+            "replicates_at_c": 28,
+            "lost_at_c": 37,
+            "host": "Staphylococcus aureus"
           },
           "source": {
             "pmid": "22434850",
-            "quote": "Growth at a temperature permissive for pIMAY replication (below 30\u00b0C)",
+            "doi": "10.1128/mBio.00277-11",
+            "quote": "The vector utilizes the plasmid pWV01ts replicon (21), which is highly temperature sensitive in staphylococci and thus allows plasmid integrants to be selected at 37\u00b0C. [...] A plasmid isolated from E. coli DC10B is transformed into staphylococci at 28\u00b0C, and single-crossover (SCO) integration was stimulated by growth at 37\u00b0C in the presence of chloramphenicol.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "Results; legend of Fig. 3"
           },
           "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
+            "method": "direct extraction",
+            "from": "full text",
             "agent": "ai-assistant",
-            "date": "2026-12-22"
+            "date": "2026-12-30"
           },
           "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
+          "analysis_status": "pending",
+          "cross_checked": false,
           "supersedes": null,
           "usefulness": "high",
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-30",
+          "source_read": "full_text",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture"
         },
         {
           "id": "works_in_bacillus",
@@ -188513,31 +188552,32 @@
         },
         {
           "id": "temperature_sensitive_replication__v2",
-          "type": "conditions",
-          "label": "Plasmids with this RepA stop replicating abruptly at 41.5 \u00b0C. At 37 \u00b0C the result depends on the strain: HB101 keeps them, but JM109 and DH5\u03b1 no longer grow on the antibiotic.",
+          "type": "temperature_sensitivity",
+          "label": "Plasmids with this protein replicate at 30 \u00b0C in E. coli and are lost at 41.5 \u00b0C; in strains such as JM109 and DH5\u03b1 they already fail at 37 \u00b0C.",
           "value": {
-            "permissive": "30 \u00b0C",
-            "restrictive": "41.5 \u00b0C; already 37 \u00b0C in JM109 and DH5\u03b1"
+            "replicates_at_c": 30,
+            "lost_at_c": 41.5,
+            "host": "Escherichia coli"
           },
           "confidence": "high",
           "source": {
             "pmid": "10607913",
             "doi": "10.1016/s0378-1119(99)00434-5",
-            "quote": "The ts-Rep plasmids were more ts in JM109 and DH5a than in HB101L+, probably because they could not replicate even at 37\u00b0C in the former strains.",
+            "quote": "These plasmids are fairly stable when inherited at 30\u00b0C, but not above 37\u00b0C or 41.5\u00b0C, depending on the repA mutations and host strains. [...] The ts-Rep plasmids exhibited abrupt cessation of their DNA replication at 41.5\u00b0C",
             "quote_source": "primary",
-            "section": "conclusions"
+            "section": "abstract; 3.5 Conclusions"
           },
-          "cross_checked": true,
-          "analysis_status": "verified",
+          "cross_checked": false,
+          "analysis_status": "pending",
           "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
+            "method": "direct extraction",
+            "from": "full text",
             "agent": "ai-assistant",
-            "date": "2026-12-09"
+            "date": "2026-12-30"
           },
           "usefulness": "high",
-          "usefulness_rationale": "permissive and restrictive temperatures",
-          "last_checked": "2026-12-24",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture",
+          "last_checked": "2026-12-30",
           "supersedes": null,
           "source_read": "full_text"
         }
@@ -188775,10 +188815,11 @@
         },
         {
           "id": "temperature_sensitive_replication",
-          "type": "conditions",
-          "label": "pHSG415 stops replicating at high temperature and is rapidly lost from cells grown at 37 \u00b0C and above.",
+          "type": "temperature_sensitivity",
+          "label": "Plasmids with this protein stop replicating at high temperature and are lost from E. coli grown at 37 \u00b0C and above.",
           "value": {
-            "restrictive": "37 \u00b0C and above"
+            "lost_at_c": 37,
+            "host": "Escherichia coli"
           },
           "confidence": "high",
           "source": {
@@ -188788,19 +188829,19 @@
             "quote_source": "primary",
             "section": "abstract"
           },
-          "cross_checked": true,
-          "analysis_status": "verified",
+          "cross_checked": false,
+          "analysis_status": "pending",
           "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
+            "method": "direct extraction",
+            "from": "abstract",
             "agent": "ai-assistant",
-            "date": "2026-12-26"
+            "date": "2026-12-30"
           },
           "usefulness": "high",
-          "usefulness_rationale": "tells at which temperature the plasmid is lost",
+          "usefulness_rationale": "the plasmid can be lost again by warming the culture",
           "supersedes": null,
           "source_read": "abstract",
-          "last_checked": "2026-12-27"
+          "last_checked": "2026-12-30"
         }
       ],
       "compatibility": {

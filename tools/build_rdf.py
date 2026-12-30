@@ -372,6 +372,8 @@ def add_functional_claims(g: Graph, part: dict) -> int:
         add_numbers(g, cu, c["type"], val)
         if val.get("regulation"):
             g.add((cu, CAT.regulation, Literal(val["regulation"])))
+        if c.get("type") == "constitutive":
+            g.add((cu, CAT.regulation, Literal("constitutive")))
         # Assertion provenance (the nanopublication idea, as plain PROV-O), with
         # granular in-source locators (a quote and/or figure/table/page) so a
         # reviewer can find the evidence, not just the paper.

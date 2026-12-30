@@ -29,6 +29,10 @@
         "cells": {"type": "string", "minLength": 1, "description": "cell line it was shown in"},
         "mode": {"type": "string", "minLength": 1, "description": "how it acts, such as 'de-repression'"}
       }} },
+    "constitutive":      {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter"], "description": "The promoter is always on: it needs no inducer, in the host its source names.",
+      "value": {"type": "object", "required": ["host"], "additionalProperties": false, "properties": {
+        "host": {"type": "string", "minLength": 1, "description": "species or kind of cells it is always on in"}
+      }} },
     "repressor":         {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The repressor/activator protein acting on the part."},
     "dynamic_range":     {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Fold change between ON and OFF (induction or repression); value carries direction + fold."},
     "leakiness":         {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Basal/uninduced expression level."},
@@ -91,6 +95,13 @@
       }} },
     "application":       {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "A concrete use the part enables (e.g. dSTORM imaging, two-step purification)."},
     "placement":         {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "cleavage_site"], "description": "N-/C-terminal or positional constraints on use."},
+    "temperature_sensitivity": {"section": "context_deployment", "datasheet_slot": true, "applies_to": ["replicon"], "description": "Plasmids that replicate with this part are lost when it gets too warm.",
+      "value": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {
+        "replicates_at_c": {"type": "number", "description": "a temperature in °C at which its source kept the plasmid"},
+        "lost_at_c": {"type": "number", "description": "a temperature in °C at which its source lost the plasmid"},
+        "natural": {"type": "boolean", "description": "true when the natural plasmid is so, without a mutation"},
+        "host": {"type": "string", "minLength": 1, "description": "species it was shown in"}
+      }} },
     "conditions":        {"section": "context_deployment", "datasheet_slot": true,  "applies_to": ["protein_tag", "fusion_domain", "promoter"], "description": "Buffer/temperature/redox conditions required or tolerated."},
 
     "selection_marker":  {"section": "selection_replication", "datasheet_slot": true, "applies_to": ["resistance", "replicon"], "description": "Selectable phenotype the part confers."},

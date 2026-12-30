@@ -188,31 +188,32 @@
     },
     {
       "id": "temperature_sensitive_replication__v2",
-      "type": "conditions",
-      "label": "Plasmids with this RepA stop replicating abruptly at 41.5 °C. At 37 °C the result depends on the strain: HB101 keeps them, but JM109 and DH5α no longer grow on the antibiotic.",
+      "type": "temperature_sensitivity",
+      "label": "Plasmids with this protein replicate at 30 °C in E. coli and are lost at 41.5 °C; in strains such as JM109 and DH5α they already fail at 37 °C.",
       "value": {
-        "permissive": "30 °C",
-        "restrictive": "41.5 °C; already 37 °C in JM109 and DH5α"
+        "replicates_at_c": 30,
+        "lost_at_c": 41.5,
+        "host": "Escherichia coli"
       },
       "confidence": "high",
       "source": {
         "pmid": "10607913",
         "doi": "10.1016/s0378-1119(99)00434-5",
-        "quote": "The ts-Rep plasmids were more ts in JM109 and DH5a than in HB101L+, probably because they could not replicate even at 37°C in the former strains.",
+        "quote": "These plasmids are fairly stable when inherited at 30°C, but not above 37°C or 41.5°C, depending on the repA mutations and host strains. [...] The ts-Rep plasmids exhibited abrupt cessation of their DNA replication at 41.5°C",
         "quote_source": "primary",
-        "section": "conclusions"
+        "section": "abstract; 3.5 Conclusions"
       },
-      "cross_checked": true,
-      "analysis_status": "verified",
+      "cross_checked": false,
+      "analysis_status": "pending",
       "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
+        "method": "direct extraction",
+        "from": "full text",
         "agent": "ai-assistant",
-        "date": "2026-12-09"
+        "date": "2026-12-30"
       },
       "usefulness": "high",
-      "usefulness_rationale": "permissive and restrictive temperatures",
-      "last_checked": "2026-12-24",
+      "usefulness_rationale": "the plasmid can be lost again by warming the culture",
+      "last_checked": "2026-12-30",
       "supersedes": null,
       "source_read": "full_text"
     }
