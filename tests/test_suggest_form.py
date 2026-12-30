@@ -171,6 +171,9 @@ def test_a_difference_of_the_copy_is_marked_as_one(page):
     card = page.inner_text("#feats .open .in")
     assert "Your copy has an extra A after base 32." in card and change not in card             # not the other copy's
     assert card.index("Your copy has") < card.index("The usual vector copy")                    # before the story
+    assert page.locator("[data-kid]", has_text="32insA").count() == 1                           # listed once, and not as a sub-feature
+    assert card.index("Differences from the reference sequence") < card.index("32insA") < card.index("The usual vector copy")
+    assert "Sub-features" not in card or "32insA" not in card.split("Sub-features")[1]
     page.locator("[data-kid]", has_text="32insA").click()
     assert page.inner_text(".plist li > p") == "Your copy has an extra A here, after base 32 of the reference sequence."
 

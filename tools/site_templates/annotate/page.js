@@ -268,7 +268,7 @@
     if (!a && !c) return "Your copy differs from the reference sequence here.";
     return `Your copy has ${b === "*" ? "a stop codon" : b ? AA[b] : d.toUpperCase()} here. The reference sequence has ${a ? AA[a] : c.toUpperCase()}.`;
   }
-  const differsTag = (what) => ` <i class="diff">${what ? "differs: " + esc(what) : "differs"}</i>`;
+  const differsTag = (what) => ` <i class="diff">differs: ${esc(what)}</i>`;
   // "EMCV IRES (32insA)" as a title: the name of the part, and beside it, marked as such, what this copy has instead
   const ONE_CHANGE = /^(?:[A-Z]\d+[A-Z*]|[acgt]-?\d+[acgt]|\d+(?:_\d+)?(?:del)?ins.+|Δ.+|fs@\d+|start lost|\d+ (?:other )?changes?)$/;
   function title(x) {
@@ -375,14 +375,19 @@
     const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
     const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
     const own = shown.insights.findings.filter((q) => q.slug === x.slug && (!twice || !DIFFERS.has(q.kind) || here(q)));
-    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
+    // what differs in this copy is no sub-feature of the part: two lists, of one kind of row
+    const row = (k) => { const j = x.kids.indexOf(k); return `<li class="deep${k.differs ? 0 : k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${k.end - k.start === 1 ? num(k.end) : `${num(k.start + 1)}–${num(k.end)}`}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`; };
+    const list = (ks) => `<ul class="plist">${ks.map(row).join("")}</ul>`;
+    const marks = x.kids.filter((k) => k.differs), inside = x.kids.filter((k) => !k.differs);
+    const say = (fs) => fs.map((q) => `<p>${/^Your copy (carries|has|lacks)/.test(q.text) ? "" : `<b>${esc(q.title)}.</b> `}${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("");
+    const unlike = own.filter((q) => DIFFERS.has(q.kind)), told = unlike.length ? say(unlike) : x.unlike ? `<p>${esc(x.unlike)}</p>` : "";
+    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + say(fs) : "";
     return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
       + (c.about ? `<p>${esc(c.about)}</p>` : "")
-      + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
-      + (x.unlike && !own.some((q) => DIFFERS.has(q.kind)) ? `<h2>Differences from the reference sequence</h2><p>${esc(x.unlike)}</p>` : "")
+      + (told || marks.length ? `<h2>Differences from the reference sequence</h2>${told}${marks.length ? list(marks) : ""}` : "")
       + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
       + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
-      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li class="deep${k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}${k.differs ? differsTag() : ""}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`).join("")}</ul>` : "")
+      + (inside.length ? `<h2>Sub-features</h2>${list(inside)}` : "")
       + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
         : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
