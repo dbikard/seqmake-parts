@@ -44,3 +44,8 @@ def test_stated_strand_reads_complement_wording_and_each_mention():
     assert stated_strand(other, "J01636") is None
     second = "identical to J01749 (pBR322) and L08752. Re-delimited to pBR322 (J01749) 2534-3122, minus strand"
     assert stated_strand(second, "J01749") == "reverse"
+
+
+def test_a_six_letter_genome_project_record_is_read():
+    accs = accessions(_part("GenBank JBDIXN010000002 (plasmid p1530) 29786..29814"))
+    assert accs == [("nuc", "JBDIXN010000002")]

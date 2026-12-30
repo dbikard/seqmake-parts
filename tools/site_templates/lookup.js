@@ -4,6 +4,7 @@
 "use strict";
 const Lookup = (() => {
   const SHORTEST = 12;      // the fewest bases to look for inside parts: shorter ones turn up by chance
+  const FEWEST = 5;         // fewer still say something of a part no more than twice as long
   const PAIR = { A: "T", C: "G", G: "C", T: "A" };
   const flip = (s) => [...s].reverse().map((c) => PAIR[c] || "N").join("");
   const AA = "KNKNTTTTRSRSIIMIQHQHPPPPRRRRLLLLEDEDAAAAGGGGVVVV*Y*YSSSS*CWCLFLF", AT = { A: 0, C: 1, G: 2, T: 3 };
@@ -37,14 +38,21 @@ const Lookup = (() => {
     const f = fit(part, q); if (!f) return null;
     return { how: q.length - part.length <= slack ? "same" : "holds", at: f[0], n: f[1], length: part.length };
   }
+  // a few bases ("AGGAGG") and a part about as short: only letter for letter
+  function few(q, part) {
+    const [small, big] = q.length <= part.length ? [q, part] : [part, q];
+    if (small.length < FEWEST || big.length > 2 * small.length) return null;
+    const at = big.indexOf(small); if (at < 0) return null;
+    return { how: small.length === big.length ? "same" : big === part ? "inside" : "holds", at, n: 0, length: small.length };
+  }
   const better = (a, b) => !b || (a && (RANK[a.how] - RANK[b.how] || a.n - b.n) < 0) ? a : b;
   // d: {dna: [[slug, sequence]...], protein: [...]}. Gives [{slug, how, at, n, unit, length}], the closest first.
   function find(text, d) {
     const q = text.toUpperCase().replace(/U/g, "T").replace(/[^A-Z]/g, ""), out = [];
     const add = (slug, hit, unit) => { if (hit) out.push({ slug, unit, ...hit }); };
     if (/^[ACGTN]+$/.test(q)) {
-      const r = flip(q);
-      for (const [slug, s] of d.dna) add(slug, better(compare(q, s, SHORTEST), compare(r, s, SHORTEST)), "base");
+      const r = flip(q), vs = q.length < SHORTEST ? (a, b) => few(a, b) : (a, b) => compare(a, b, SHORTEST);
+      for (const [slug, s] of d.dna) add(slug, better(vs(q, s), vs(r, s)), "base");
       if (q.length >= SHORTEST) {
         const frames = [q, r].flatMap((s) => [0, 1, 2].map((k) => translate(s.slice(k)).replace(/\*$/, "")));
         for (const [slug, s] of d.protein) {

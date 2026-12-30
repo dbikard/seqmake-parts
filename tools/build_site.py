@@ -50,6 +50,7 @@ from part_types import PART_TYPES, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "tools" / "site_templates"
+LONGEST_CLONING_SITE = 300     # bp; a longer one is a stuffer, and what matters is outside it
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
 # IPs never reach Google.
@@ -327,7 +328,7 @@ _ACC_RE = re.compile(
     r"|(?P<addgene_pre>Addgene (?:plasmid )?#?)(?P<addgene>\d{4,6})\b"
     r"|(?P<patent>\b(?:US|EP|WO)\d{6,}[A-Z]\d?\b)"
     r"|(?P<prot>\b(?:[A-Z]{3}\d{5}|(?:WP|NP|YP|XP)_\d{6,9})(?:\.\d+)?\b)"
-    r"|(?P<nuc>\b(?:[A-Z]\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}\d{8}|[A-Z]{4}\d{8,10}|(?:NC|NZ|NG|NM|NR|NT|NW|AC)_\d{6,9})(?:\.\d+)?\b)")
+    r"|(?P<nuc>\b(?:[A-Z]\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}\d{8}|[A-Z]{4}\d{8,10}|[A-Z]{6}\d{9}|(?:NC|NZ|NG|NM|NR|NT|NW|AC)_\d{6,9})(?:\.\d+)?\b)")
 
 
 def _a(href: str, text: str) -> str:
@@ -423,12 +424,42 @@ def _source_html(part: dict) -> str:
             f'{near}<p>Know where it comes from? <a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p>')
 
 
+@functools.lru_cache(maxsize=1)
+def _cut_sites() -> dict[str, list[dict]]:
+    """The restriction sites of each short cloning site (tools/cut_sites.py), found by the vendored engine."""
+    parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
+    seqs = {}
+    for p in parts:
+        if p.get("part_type") == "cloning_site" and p.get("length", 0) <= LONGEST_CLONING_SITE:
+            seqs[p["slug"]] = json.loads(next((ROOT / "parts").glob(f"*/{p['slug']}.json")).read_text(encoding="utf-8"))["sequence"]
+    with tempfile.TemporaryDirectory() as tmp:
+        zipfile.ZipFile(next(ANNOTATE_WHEEL.glob("*.whl"))).extractall(tmp)
+        done = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "tools" / "cut_sites.py")], input=json.dumps(seqs),
+                              check=True, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": tmp})
+    return json.loads(done.stdout)
+
+
+def _cut_table(seq: str, cuts: list[dict]) -> str:
+    """Each enzyme, where it cuts its site and the ends it leaves: EcoRI, G^AATTC, 5' AATT."""
+    rows = []
+    for c in cuts:
+        a, top, low = c["recognition_start"], c["cut_watson"], c["cut_crick"]
+        b = a + len(c["recognition_seq"])             # the scan gives 0 for the end of the sequence
+        cut = E(seq[a:top]) + '<span class="cutmark">^</span>' + E(seq[top:b]) if a <= top <= b else E(seq[a:b])
+        end = "blunt" if top == low else f"{'5′' if top < low else '3′'} {seq[min(top, low):max(top, low)]}"
+        rows.append(f"<tr><td>{E(c['enzyme'])}</td><td>{a + 1}–{b}</td><td><code>{cut}</code></td><td>{end}</td></tr>")
+    return ('<table class="recs cuts"><thead><tr><th>Enzyme</th><th>Position</th><th>Cut on the top strand</th><th>Overhang</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
+
+
 def _viewer(part: dict, mol: dict | None) -> str:
     if not mol:
         return ""
-    j = json.dumps(mol, separators=(",", ":")).replace("<", "\\u003c")
-    return (f'<h2>Sequence ({_length(part)})</h2><div id="viewer" data-t="{part.get("part_type")}"><div class="pmap"></div><div class="pseq"></div>'
-            f'<p class="pnote" aria-live="polite"></p><script type="application/json">{j}</script></div>')
+    cuts = _cut_sites().get(part["slug"]) if part.get("part_type") == "cloning_site" else None
+    j = json.dumps({**mol, "sites": cuts} if cuts else mol, separators=(",", ":")).replace("<", "\\u003c")
+    told = '<p>Marked: the enzymes that cut this site once and recognize six bases or more. They may also cut elsewhere in your plasmid.</p>' if cuts else ""
+    return (f'<h2>Sequence ({_length(part)})</h2>{told}<div id="viewer" data-t="{part.get("part_type")}"><div class="pmap"></div><div class="pseq"></div>'
+            f'<p class="pnote" aria-live="polite"></p><script type="application/json">{j}</script></div>' + (_cut_table(mol["watson"], cuts) if cuts else ""))
 
 
 def _length(part: dict) -> str:

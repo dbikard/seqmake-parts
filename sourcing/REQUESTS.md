@@ -145,3 +145,5 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9054972 --doi 10.1006/jmbi.1996.0774`
 - [ ] **PMID 2841567 / doi:10.1007/bf00334690** — Replication and incompatibility properties of plasmid pUB110 in Bacillus subtilis — unblocks: pUB110_dso (new part: position of the replication origin and nick site) — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2841567 --doi 10.1007/bf00334690`
+- [ ] **PMID 38754416 / doi:10.1016/j.chom.2024.04.016** — Type IV-A3 CRISPR-Cas systems drive inter-plasmid conflicts by acquiring spacers in trans — unblocks: type IV-A3 CRISPR parts: leader and transcription start, guide RNA processing, PAM, plasmid silencing — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 38754416 --doi 10.1016/j.chom.2024.04.016`
