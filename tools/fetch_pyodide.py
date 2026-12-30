@@ -69,7 +69,7 @@ def _fetch(url: str, sha256: str, name: str) -> bytes:
 
 
 # Never imported by the page. Bio.SeqIO imports its other formats' modules, so
-# only whole subpackages nothing reaches are listed; tests/test_annotate_page.py
+# only whole subpackages nothing reaches are listed; tests/annotate_page/
 # checks none of them is loaded by a real annotation.
 UNUSED = (
     "Bio/Entrez/", "Bio/PDB/", "Bio/SearchIO/", "Bio/Phylo/", "Bio/Cluster/", "Bio/Graphics/",
