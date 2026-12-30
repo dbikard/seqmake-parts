@@ -494,8 +494,9 @@ def test_a_named_change_is_marked_only_where_the_copy_has_it(page):
     prot = _part("mCerulean")
     k = next(i for i in range(147, 150) if prot[i] == "D")
     labels = lambda p: [f["label"] for f in _annotate(page, _filler(400, 2615) + _coded(p) + _filler(400, 2616))["molecule"]["features"]]
-    assert "H148D" in labels(prot)
-    assert "H148D" not in labels(prot[:k] + "G" + prot[k + 1:])
+    own = "D148 (H in CFP)"
+    assert own in labels(prot), labels(prot)
+    assert own not in labels(prot[:k] + "G" + prot[k + 1:])
 
 
 @engine

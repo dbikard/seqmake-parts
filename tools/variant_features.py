@@ -1,12 +1,15 @@
 """Annotate, and prove, the changes that make a part a variant of another.
 
-A part that declares ``variant_of`` carries one ``misc_feature`` per change, labelled the way a bench
-biologist writes it: ``V84I`` in a protein, ``c148t`` in DNA, ``delTATA`` and ``insGCC`` for a few bases or
-residues lost or gained. The proof is in the sequences: undo the annotated changes and the original comes
-back, base for base (``unexplained``). ``tools/check_library.py`` holds every variant to it.
+A part that declares ``variant_of`` carries one ``misc_feature`` per change. Its name says what is there,
+then what the original has: ``V184 (A in blaTEM-1)`` in a protein, ``base T148 (C in ColE1)`` in DNA,
+``extra GCC (not in X)`` and ``lacks TATA (present in X)`` for letters gained or lost. It never reads like a
+mutation (``A184V``): on a plasmid, that is how a difference between the copy and the part is written, and a
+reader could not tell the two apart (``reads_as_mutation``). The proof is in the sequences: undo the annotated
+changes and the original comes back, base for base (``unexplained``). ``tools/check_library.py`` holds every
+variant to it.
 
-A label may use the numbering of the literature (V84I at residue 82 of TEM-116); the position of the
-feature, and the letters of the label, are what is checked.
+A name may use the numbering of the literature (V184 at residue 182 of TEM-116); the position of the
+feature, and the letters of the name, are what is checked.
 
 Not annotated: a form that is only longer or shorter, and a variant too different to align without doubt
 (a gap of more than 12, under 75% identity, or under a quarter of the longer form shared).
@@ -24,9 +27,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAX_GAP, MIN_IDENTITY, MIN_SHARED = 12, 0.75, 0.25
 _AA = dict(zip("ACDEFGHIKLMNPQRSTVWY", "Ala Cys Asp Glu Phe Gly His Ile Lys Leu Met Asn Pro Gln Arg Ser Thr Val Trp Tyr".split()))
-_ONE = {v: k for k, v in _AA.items()}
-_SUB = re.compile(r"([A-Za-z*])(\d+)([A-Za-z*])$")
-_INDEL = re.compile(r"(ins|del)([A-Za-z]+)$")
+_SUB = re.compile(r"(?:.* )?(?:([A-Z*])\d+|base ([ACGT])\d+|bases ([ACGT]+) \d+-\d+) \(([A-Z*]+) in .+\)$")
+_GAIN, _LOSS = re.compile(r"extra ([A-Z]+) \(not in .+\)$"), re.compile(r"lacks ([A-Z]+) \(present in .+\)$")
+_MUTATION = re.compile(r"(?<![\w-])(?:[A-Z]-?\d+[A-Z*]|[acgtu]-?\d+[acgtu]|[A-Z][a-z]{2}\d+[A-Z][a-z]{2})(?![\w'-])|^(?:ins|del)[A-Z]+$")
+
+
+def change(label: str) -> tuple[str, str] | None:
+    """What a name says the original has and what is here, ``V184 (A in blaTEM-1)`` -> ("A", "V"); None for a
+    name that is no change."""
+    if m := _GAIN.match(label):
+        return "", m[1]
+    if m := _LOSS.match(label):
+        return m[1], ""
+    m = _SUB.match(label)
+    return (m[4], m[1] or m[2] or m[3]) if m else None
+
+
+def is_change(label: str) -> bool:
+    return change(label) is not None
+
+
+def reads_as_mutation(label: str) -> str | None:
+    """The piece of a sub-feature's name a reader would take for a mutation of their own plasmid."""
+    m = _MUTATION.search(label)
+    return m[0] if m else None
 
 
 def _align(original: str, variant: str):
@@ -76,40 +100,20 @@ def changes(original: str, variant: str) -> tuple[list[tuple[int, int, str, str]
     return sorted(out), (a0, a1, b0, b1)
 
 
-def _short(label: str) -> str:
-    """``Thr2Ala`` as ``T2A``: the long form is for a change whose short name is also a part's.
-    ``pUC mutation c148t`` as ``c148t``: a change known by a name carries it."""
-    label = re.sub(r"^.+ mutation (?=\S+$)", "", label)
-    m = re.fullmatch(r"([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})", label)
-    return f"{_ONE[m[1]]}{m[2]}{_ONE[m[3]]}" if m and m[1] in _ONE and m[3] in _ONE else label
-
-
-def is_change(label: str) -> bool:
-    label = _short(label)
-    return all(_SUB.match(x) or _INDEL.match(x) for x in label.split(", "))
-
-
 def undo(variant: str, features: list[dict]) -> str | None:
-    """``variant`` with every annotated change undone; None when a label contradicts the sequence."""
+    """``variant`` with every annotated change undone; None when a name contradicts the sequence."""
     edits = []
     for f in features:
-        label = (f["qualifiers"].get("label") or [""])[0]
-        if not is_change(label):
+        found = change((f["qualifiers"].get("label") or [""])[0])
+        if not found:
             continue
-        parts, s, e = _short(label).split(", "), f["start"], f["end"]
-        if m := _INDEL.match(parts[0]):
-            word = m[2].upper()
-            if m[1] == "ins":
-                if variant[s:e] != word:
-                    return None
-                edits.append((s, e, ""))
-            else:                                     # drawn on the two letters it lies between
-                edits.append((s + 1, s + 1, word))
+        (old, new), s, e = found, f["start"], f["end"]
+        if not new:                                   # drawn on the two letters it lies between
+            edits.append((s + 1, s + 1, old))
             continue
-        subs = [_SUB.match(x) for x in parts]
-        if len(subs) != e - s or variant[s:e] != "".join(m[3] for m in subs).upper():
+        if variant[s:e] != new or old and len(old) != len(new):
             return None
-        edits.append((s, e, "".join(m[1] for m in subs).upper()))
+        edits.append((s, e, old))
     for s, e, old in sorted(edits, reverse=True):
         variant = variant[:s] + old + variant[e:]
     return variant
@@ -167,8 +171,8 @@ def features_for(part: dict, original: dict) -> list[dict]:
         return []
     protein = part["molecule_type"] == "protein"
     name = original["features"][0]["qualifiers"]["label"][0]
+    short = re.sub(r" \([^()]*\)$", "", name) if len(name) > 20 else name
     say = (lambda s: "-".join(_AA.get(x, x) for x in s)) if protein else str
-    case = str.upper if protein else str.lower
     groups: list[list] = []
     for c in found[0]:
         sub = len(c[2]) == len(c[3])
@@ -180,12 +184,13 @@ def features_for(part: dict, original: dict) -> list[dict]:
     for g in groups:
         s, e, old, new = g[0][0], g[-1][1], "".join(c[2] for c in g), "".join(c[3] for c in g)
         if len(old) == len(new):
-            label = ", ".join(f"{case(c[2])}{c[1]}{case(c[3])}" for c in g)
+            at = f"{new}{e}" if len(g) == 1 else f"{new} {s + 1}-{e}"
+            label = ("" if protein else "base " if len(g) == 1 else "bases ") + f"{at} ({old} in {short})"
             note = f"{say(new)} here, {say(old)} in {name}."
         elif not old:
-            label, note = f"ins{new}", f"{say(new)} is not in {name}."
+            label, note = f"extra {new} (not in {short})", f"{say(new)} is not in {name}."
         elif not new:
-            label, note, s, e = f"del{old}", f"{say(old)}, between these two in {name}, is missing here.", s - 1, s + 1
+            label, note, s, e = f"lacks {old} (present in {short})", f"{say(old)}, between these two in {name}, is missing here.", s - 1, s + 1
         else:
             continue
         out.append({"type": "misc_feature", "start": s, "end": e, "strand": 1, "qualifiers": {

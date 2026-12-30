@@ -148,8 +148,10 @@ def test_a_picked_sub_feature_says_what_it_is(page):
     page.goto(page.base + "annotate/?example=pUC19")
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
     page.locator("#feats button", has_text="pUC ori").first.click()
-    page.locator("[data-kid]", has_text="pUC mutation c148t").click()
+    page.locator("[data-kid]", has_text="pUC high-copy base T148").click()
     page.wait_for_selector(".plist li > p")
+    seen = page.locator("[data-kid][aria-current]").bounding_box()          # the list has moved to it
+    assert 0 <= seen["y"] < page.viewport_size["height"] - seen["height"]
     assert page.locator(".plist li > p").count() == 1 and "Every plasmid with the pUC origin has this base" in page.inner_text(".plist li > p")
 
 
