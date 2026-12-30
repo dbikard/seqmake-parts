@@ -16,7 +16,8 @@ from dataclasses import asdict
 
 def sites(seq: str) -> list[dict]:
     from seqmake.annotate.restriction_scan import get_neb_enzymes, scan_restriction_sites
-    return [asdict(h) for h in scan_restriction_sites(seq.upper(), get_neb_enzymes(), "linear")
+    # the scan writes the end of the sequence as 0, as on a circle
+    return [{**asdict(h), "recognition_end": h.recognition_end or len(seq)} for h in scan_restriction_sites(seq.upper(), get_neb_enzymes(), "linear")
             if h.n_cuts == 1 and re.fullmatch(r"[ACGT]{6,}", h.recognition_seq)]
 
 

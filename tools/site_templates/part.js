@@ -21,6 +21,8 @@
     map = SeqmakePartView.mount($(".pmap"), mol, { ...o, height: 200, panels: ["map"], onSelect: picked(() => seq) });
     Site.fit($(".pmap"), 420);
   }
-  seq = SeqmakePartView.mount($(".pseq"), mol, { ...o, height: Math.min(460, 90 + rows * (mol.sites ? 40 : kids.length ? 46 : 22)), panels: ["sequence"], onSelect: picked(() => map) });
+  // A clicked cut site opens its details under its line. Without room for them the viewer slides the line out of view.
+  const lines = Math.ceil(n / Math.max(10, Math.floor($(".pseq").clientWidth / 10)));
+  seq = SeqmakePartView.mount($(".pseq"), mol, { ...o, height: mol.sites ? 233 + 27 * lines : Math.min(460, 90 + rows * (kids.length ? 46 : 22)), panels: ["sequence"], onSelect: picked(() => map) });
   Site.recount($(".pseq"));
 })();
