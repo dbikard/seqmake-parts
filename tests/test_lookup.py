@@ -176,5 +176,10 @@ def test_the_list_of_origins_leads_to_the_table_of_them(site):
     site.goto(site.base + "parts/?t=origin")
     site.click("#pabout a")
     assert site.inner_text("h1") == "Compatibility of plasmid origins"
-    site.locator(".otable td a").first.click()
+    site.locator(".otable .yes").first.click()
+    box = site.locator(".obox:popover-open")
+    assert box.locator("q").count() >= 1 and "pubmed" in box.locator("li a").first.get_attribute("href")
+    box.get_by_label("Close").click()
+    assert box.count() == 0
+    site.locator(".otable th a").first.click()
     assert site.url.endswith("#compatibility") and site.locator("#compatibility").count() == 1

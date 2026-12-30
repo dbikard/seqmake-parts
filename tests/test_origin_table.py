@@ -1,4 +1,5 @@
 """The page of origins side by side says what replicons.json says, and nothing for an unknown pair."""
+import html
 import json
 import re
 import sys
@@ -20,8 +21,8 @@ def test_every_known_pair_is_on_the_page():
     table = PAGE.split("</table>")[0]
     known = {frozenset((p["a"], p["b"])) for p in DATA["pairs"]} & {frozenset((a, b)) for a in FIRST for b in FIRST}
     # a pair stands in two cells, a pair of an origin with itself in one
-    assert table.count("<td><a class=") == sum(2 if len(k) == 2 else 1 for k in known)
-    assert table.count(": not known</span>") == len(FIRST) ** 2 - table.count("<td><a class=")
+    assert table.count("<td><button ") == sum(2 if len(k) == 2 else 1 for k in known)
+    assert table.count(": not known</span>") == len(FIRST) ** 2 - table.count("<td><button ")
 
 
 def test_a_mark_says_what_the_record_says():
@@ -36,10 +37,29 @@ def test_no_origin_of_the_table_is_left_open_with_itself():
 
 
 def test_copy_numbers_run_from_the_lowest_to_the_highest_measured():
-    text = lambda r: re.sub("<[^>]+>", " ", origin_table.copies(DATA["replicons"][r], PARTS, build_site.copy_numbers)).split()  # noqa: E731
-    assert text("R6K") == ["15", "to", "250"]                # two strains, two numbers: never only one of them
-    assert text("ColE1")[:4] == ["7.3", "to", "55", "ColE1"] and "pUC" in text("ColE1")
+    text = lambda r: origin_table.copies(DATA["replicons"][r], PARTS, build_site.copy_numbers)  # noqa: E731
+    assert text("R6K") == [("15 to 250", "")]                # two strains, two numbers: never only one of them
+    assert text("ColE1")[0] == ("7.3 to 55", "ColE1") and "pUC" in text("ColE1")[1][1]
     assert text("ColA") == []
+
+
+def test_every_mark_and_number_opens_its_references():
+    boxes = dict(re.findall(r'<div popover id="([^"]+)"(.*?)</div>', PAGE, re.S))
+    opened = set(re.findall(r'popovertarget="([^"]+)"', PAGE))
+    assert opened == set(boxes) and len(boxes) > len(DATA["pairs"])
+    for p in DATA["pairs"]:
+        shown = next(boxes[k] for k in (f'{p["a"]}--{p["b"]}', f'{p["b"]}--{p["a"]}') if k in boxes)
+        for s in p["sources"]:
+            assert html.escape(s["quote"]) in shown and html.escape(origin_table.replicons.source(s)["url"]) in shown
+    assert "Lin-Chao et al. 1992" in PAGE and ">PMID " not in PAGE          # a paper goes by its authors
+
+
+def test_a_new_pair_shows_by_itself():
+    """The page is written from the data: nothing else has to be edited."""
+    new = {"a": "CloDF13", "b": "pSC101", "compatible": True, "host": "e_coli", "tested": True,
+           "sources": [{**DATA["pairs"][0]["sources"][0], "quote": "a passage of a new paper", "tested": True}]}
+    page = origin_table.body({**DATA, "pairs": [*DATA["pairs"], new]}, PARTS, build_site.load_hosts(), build_site.copy_numbers)
+    assert page.count('popovertarget="CloDF13--pSC101" title="') == 2 and "a passage of a new paper" in page
 
 
 def test_every_link_leads_to_a_part():

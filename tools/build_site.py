@@ -1188,6 +1188,7 @@ def main() -> int:
         pages.append(f"collections/{c['id']}/")
     (out / "parts" / "index.html").write_text(browse_page(manifest), encoding="utf-8")
     (out / "origins").mkdir()
+    shutil.copyfile(ROOT / "papers.json", out / "papers.json")
     (out / "origins" / "index.html").write_text(page(
         "Compatibility of plasmid origins", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
         origin_table.body(origin_table.load(), by_slug, load_hosts(), copy_numbers), "../", band="origin", here="browse"), encoding="utf-8")

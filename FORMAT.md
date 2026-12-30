@@ -3,12 +3,12 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.3.1.
+the files, so it always matches them. This is version 1.4.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
 - As RDF: [catalog.ttl](https://plasmidpedia.github.io/catalog.ttl)
-- Compatibility of plasmid origins: [replicons.json](https://plasmidpedia.github.io/replicons.json)
+- Compatibility of plasmid origins: [replicons.json](https://plasmidpedia.github.io/replicons.json), and the papers it cites: [papers.json](https://plasmidpedia.github.io/papers.json)
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
@@ -415,6 +415,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.4.0 | 2026-12-30 | Compatibility is written in replicons.json only, never on a part. The papers cited there and for copy numbers are described once, in papers.json. |
 | 1.3.1 | 2026-12-30 | Origins are called compatible or incompatible throughout; nothing in a file changes. |
 | 1.3.0 | 2026-12-30 | Two facts have a fixed form: constitutive (promoters) and temperature_sensitivity (origins and their proteins). |
 | 1.2.0 | 2026-12-29 | Host range and strength statements have a fixed form, and all older statements were converted to theirs. |
