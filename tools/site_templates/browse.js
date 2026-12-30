@@ -127,6 +127,7 @@
     const c = DATA.types.find((x) => x.v === t);
     $("#ptitle").textContent = c ? c.label : "All parts";
     $("#pabout").textContent = c ? c.about : "";
+    if (c?.more) { const a = document.createElement("a"); [a.href, a.textContent] = c.more; $("#pabout").append(" ", a); }
     Site.ink(t);
     if (push) {
       const u = new URLSearchParams([...all.map((f) => [f.id, picked[f.id]]), ["q", q]].filter((x) => x[1])).toString();

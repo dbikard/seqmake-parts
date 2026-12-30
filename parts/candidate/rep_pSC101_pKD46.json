@@ -92,32 +92,35 @@
   "functional_claims": [
     {
       "id": "temperature_sensitive_plasmids",
-      "type": "conditions",
-      "label": "The Red helper plasmids, pKD46 among them, are temperature-sensitive replicons and are cured by growth at 37 °C.",
+      "type": "temperature_sensitivity",
+      "label": "The plasmid pKD46, which carries this protein, is kept in E. coli at 30 °C and can be lost by growth at 37 °C.",
       "value": {
-        "restrictive": "37 °C"
+        "replicates_at_c": 30,
+        "lost_at_c": 37,
+        "host": "Escherichia coli"
       },
-      "confidence": "high",
+      "confidence": "medium",
       "source": {
         "pmid": "10829079",
         "doi": "10.1073/pnas.120163297",
-        "quote": "The Red and FLP helper plasmids can be simply cured by growth at 37°C because they are temperature-sensitive replicons.",
+        "quote": "The Red and FLP helper plasmids can be simply cured by growth at 37°C because they are temperature-sensitive replicons. [...] Transformants carrying a Red helper plasmid were grown in 5-ml SOB cultures with ampicillin and L-arabinose at 30°C",
         "quote_source": "primary",
-        "section": "introduction"
+        "section": "introduction; Materials and Methods, Gene Disruption"
       },
       "cross_checked": true,
       "analysis_status": "verified",
       "provenance": {
-        "method": "ai-extraction",
+        "method": "direct extraction",
         "from": "full text",
         "agent": "ai-assistant",
-        "date": "2026-12-26"
+        "date": "2026-12-30"
       },
       "usefulness": "high",
-      "usefulness_rationale": "Tells the user how to lose the helper plasmid",
+      "usefulness_rationale": "the plasmid can be lost again by warming the culture",
       "supersedes": null,
       "source_read": "full_text",
-      "last_checked": "2026-12-27"
+      "last_checked": "2026-12-30",
+      "superseded_by": null
     }
   ]
 }

@@ -29,3 +29,10 @@ def test_known_parts_state_what_their_sources_say():
 def test_a_range_counts_wherever_it_reaches():
     part = {"functional_claims": [{"type": "copy_number", "value": {"copies": "40 to 300"}}]}
     assert part_filters.copy_number(part, None) == ["10 to 50", "50 to 200", "Over 200"]
+
+
+def test_a_temperature_sensitive_protein_is_told_at_its_origin():
+    """The protein makes the plasmid so, not the DNA of the origin: the origin names the protein."""
+    assert HAVE["repA101ts"]["temperature"] == ["Temperature sensitive"]
+    assert "temperature" not in HAVE.get("rep_pSC101", {}) and "temperature" not in HAVE.get("repA", {})
+    assert "repA101ts" in HAVE["pSC101_ori"]["ts"] and "ts" not in HAVE["pUC_ori"]

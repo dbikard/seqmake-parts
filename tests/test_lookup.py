@@ -170,3 +170,11 @@ def test_a_few_bases_find_the_short_parts_that_hold_them(site):
     none = typed("gattaca")                        # inside many longer parts by chance: that is not an answer
     assert len(none) == 1 and "at least 12 bases" in none[0]
     assert typed("gfp")[0].startswith(("GFP", "EGFP"))
+
+
+def test_the_list_of_origins_leads_to_the_table_of_them(site):
+    site.goto(site.base + "parts/?t=origin")
+    site.click("#pabout a")
+    assert site.inner_text("h1") == "Which origins can share a cell"
+    site.locator(".otable td a").first.click()
+    assert site.url.endswith("#sharing") and site.locator("#sharing").count() == 1

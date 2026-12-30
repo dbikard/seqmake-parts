@@ -138,6 +138,30 @@ footer .w>:first-child{margin-right:auto}
 .blist .btn:hover{background:var(--well);color:var(--ink)}
 .tlist li{padding:9px 0;border-bottom:1px solid var(--line)}
 
+/* ---- which origins can share a cell */
+.okey{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15.5px}
+.okey li{display:flex;align-items:center;gap:8px}
+.okey span,.ohosts li>:first-child,.otable td>a{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r);border:1.5px solid transparent}
+.otable svg,.okey svg,.ohosts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yes{background:#1F6B45;color:#fff}.no{background:#A6212B;color:#fff}
+.okey .said,.ohosts .said,.otable .said{background:none}
+.yes.said{color:#1F6B45;border-color:currentColor!important}.no.said{color:#A6212B;border-color:currentColor!important}
+html[data-theme=dark] .yes.said{color:#6FCF9B}html[data-theme=dark] .no.said{color:#FF8D94}
+.oscroll{position:relative;overflow-x:auto;margin-top:18px}
+.otable{border-collapse:collapse;width:100%;font-size:15.5px}
+.otable caption{text-align:left;font:700 28px/1.1 var(--head);padding-bottom:10px;caption-side:top}
+.otable th,.otable td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.otable thead th{border-bottom-color:var(--ink);vertical-align:bottom;font-weight:600;line-height:1.2}
+.otable th[scope=row]{font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--bg);padding-left:0}
+.otable thead th:first-child{padding-left:0}
+.otable .t{padding-right:14px;line-height:1.3}
+.otable td>a:hover{outline:2px solid var(--focus);outline-offset:1px}
+.ohosts{columns:2;column-gap:48px}
+.ohosts section{break-inside:avoid;padding-bottom:18px}
+.ohosts{margin-top:14px}
+.ohosts h3{font-size:20px;margin-bottom:6px}
+.ohosts li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;line-height:1.35}
+
 /* ---- a part */
 .phead{padding-block:10px 30px}
 .phead .kind{display:flex;align-items:center;gap:10px;text-decoration:none;width:fit-content}
@@ -302,6 +326,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   .fbar{position:relative;flex-direction:column;align-items:stretch}
   .fset{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:6px 16px;scrollbar-width:none}
   .fword{flex:none;order:-1}
+  .ohosts{columns:1}
+  .otable .t{display:none}
   .panel{margin-top:18px}
   .feats .in{padding-left:16px}
 }

@@ -40,14 +40,32 @@ def inducer(part: dict, _) -> list[str]:
     return [x for v in _claims(part, "inducer") for x in key_facts.as_list(v.get("inducer"))]
 
 
+def regulation(part: dict, _) -> list[str]:
+    """Always on, or switched by something: only as a source says it."""
+    return [name for name, kind in (("Constitutive", "constitutive"), ("Inducible", "inducer")) if _claims(part, kind)]
+
+
+def temperature(part: dict, _) -> list[str]:
+    return ["Temperature sensitive"] if _claims(part, "temperature_sensitivity") else []
+
+
+def sensitive_form(part: dict, by_slug: dict) -> list[str]:
+    """The temperature-sensitive replication proteins of the origin's replicon: the protein makes a plasmid so, not the origin."""
+    return [by_slug[s]["name"] for r in _replicons() if part["slug"] in r["parts"] for s in r["parts"]
+            if s in by_slug and _claims(by_slug[s], "temperature_sensitivity")]
+
+
 def drug(part: dict, _) -> list[str]:
     return [x for m in key_facts.as_list(part.get("marker")) for x in key_facts.selected_with(m)]
 
 
 @functools.lru_cache(maxsize=1)
+def _replicons() -> list[dict]:
+    return list(json.loads((ROOT / "replicons.json").read_text(encoding="utf-8"))["replicons"].values())
+
+
 def _groups() -> dict[str, str]:
-    data = json.loads((ROOT / "replicons.json").read_text(encoding="utf-8"))["replicons"]
-    return {slug: r["group"] for r in data.values() if r.get("group") for slug in r["parts"]}
+    return {slug: r["group"] for r in _replicons() if r.get("group") for slug in r["parts"]}
 
 
 def group(part: dict, _) -> list[str]:
@@ -65,9 +83,10 @@ def partner(*types: str):
 # part type -> (id in the address, the words shown, how it is read)
 FILTERS = {
     "origin": (("copies", "Copies per cell", copy_number), ("group", "Incompatibility group", group),
-               ("rep", "Replication protein", partner("replication"))),
+               ("rep", "Replication protein", partner("replication")), ("ts", "Temperature-sensitive form", sensitive_form)),
+    "replication": (("temperature", "Temperature", temperature),),
     "resistance": (("drug", "Selected with", drug),),
-    "promoter": (("inducer", "Induced by", inducer), ("regulator", "Controlled by", partner("regulator", "switch"))),
+    "promoter": (("regulation", "Regulation", regulation), ("inducer", "Induced by", inducer), ("regulator", "Controlled by", partner("regulator", "switch"))),
     "operator": (("regulator", "Bound by", partner("regulator", "switch")),),
     "fluorescent": (("color", "Color", color),),
     "recombination_site": (("enzyme", "Recombinase", partner("recombinase")),),

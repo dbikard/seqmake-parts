@@ -66,6 +66,14 @@ def test_pages_name_the_people(tmp_path):
     assert "https://w3id.org/seqmake/parts/part/PT7" in own and "https://w3id.org/seqmake/parts/contributors/example/" in own
 
 
+def test_work_on_the_website_is_not_told_as_work_on_the_whole_catalog(tmp_path):
+    work = {"about": "search", "said": "Asked for a search by sequence.", "role": "idea", "agent": "Claude", "link": "https://example.org/2"}
+    _pages(tmp_path, [{**JANE, "work": [work]}])
+    own = (tmp_path / "out" / "contributors" / "example" / "index.html").read_text()
+    assert "The website: search" in own and "The whole catalog" not in own
+    assert C.problems([{**JANE, "work": [{**work, "parts": ["PT7"]}]}], {"PT7"})
+
+
 def test_the_site_says_what_rests_on_trust(tmp_path):
     many = {**JANE, "id": "zoe", "name": "Zoe Adams", "work": JANE["work"][:1]}
     _pages(tmp_path, [JANE, many])

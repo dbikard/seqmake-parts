@@ -147,3 +147,7 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2841567 --doi 10.1007/bf00334690`
 - [ ] **PMID 38754416 / doi:10.1016/j.chom.2024.04.016** — Type IV-A3 CRISPR-Cas systems drive inter-plasmid conflicts by acquiring spacers in trans — unblocks: type IV-A3 CRISPR parts: leader and transcription start, guide RNA processing, PAM, plasmid silencing — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 38754416 --doi 10.1016/j.chom.2024.04.016`
+- [ ] **PMID 9765382 / doi:10.1128/jvi.72.11.8463-8471.1998** — A third-generation lentivirus vector with a conditional packaging system — unblocks: RSV_U3_promoter/constitutive — barrier: other
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9765382 --doi 10.1128/jvi.72.11.8463-8471.1998`
+- [ ] **PMID 9198277 / doi:10.1111/j.1574-6968.1997.tb10387.x** — Gene replacement in Staphylococcus carnosus and Staphylococcus xylosus — unblocks: pE194_RepF_pE194ts/permissive_temperature — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9198277 --doi 10.1111/j.1574-6968.1997.tb10387.x`
