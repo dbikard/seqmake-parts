@@ -42,6 +42,7 @@ import contributors
 import origin_table
 import part_filters
 import release
+import residue_numbering
 import source_text
 import vocabulary
 import worked_example
@@ -952,18 +953,6 @@ def own_marks(slug: str) -> list | None:
             and (m := re.fullmatch(r"([A-Z])\d+([A-Z])", f["qualifiers"]["label"][0])) and d["sequence"][f["start"]] == m[2]] or None
 
 
-def own_numbering(slug: str) -> list | None:
-    """Where the changes marked in a protein part are all numbered as papers do, a fixed number of residues
-    off its own count (SUMOstar's R64T is residue 62), any other change in it is told in that count too."""
-    d = part_file(slug)
-    if d.get("molecule_type") != "protein":
-        return None
-    marked = [(f["start"] + 1, m) for f in d["features"][1:] if f["end"] - f["start"] == 1
-              and (m := re.fullmatch(r"[A-Z](\d+)([A-Z])", f["qualifiers"]["label"][0])) and d["sequence"][f["start"]] == m[2]]
-    off = {at - int(m[1]) for at, m in marked}
-    return [[3, len(d["sequence"]), off.pop()]] if len(marked) > 1 and len(off) == 1 and off != {0} else None
-
-
 def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
     """What each part says of its sub-features, for the annotate page: part -> name -> note. A name that
     stands for several copies with different notes is left out: the page could not tell them apart."""
@@ -974,6 +963,8 @@ def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
             q = x["qualifiers"]
             if q.get("parent"):
                 notes.setdefault(q["label"][0], set()).add(" ".join(q.get("note") or []))
+        for x in part.get("uniprot_features") or []:
+            notes.setdefault(x["label"], set()).add(residue_numbering.explained(part, x["label"], x["start"], x["end"]))
         if kept := {k: next(iter(v)) for k, v in notes.items() if len(v) == 1 and any(v)}:
             out[part["slug"]] = kept
     return out
@@ -984,8 +975,7 @@ def page_notes(slug: str) -> dict:
     if not _NOTES:
         _NOTES.update(json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8")))
     found = {"forms": _NOTES["forms"].get(slug),
-             "lacks": _NOTES["auxotrophs"].get(slug),
-             "numbering": _NOTES.get("numbering", {}).get(slug, {}).get("offsets")}
+             "lacks": _NOTES["auxotrophs"].get(slug)}
     if not _NAMED:
         for name, p in json.loads((ROOT / "named_proteins.json").read_text(encoding="utf-8"))["proteins"].items():
             _NAMED.setdefault(p["part"], []).append([name, " ".join(p["changes"]), p["url"]])
@@ -996,7 +986,8 @@ def page_notes(slug: str) -> dict:
                 for base, dead in (("nCas9_D10A", "D10A"), ("nCas9_H840A", "H840A"), ("dCas9", "D10A, H840A")):
                     _NAMED.setdefault(base, []).append([f"{name} ({dead})", " ".join(p["changes"]), p["url"], what if "PAM" in what else ""])
     found["relatives"] = _NAMED.get(slug)
-    found["numbering"] = found["numbering"] or own_numbering(slug)
+    if counted := residue_numbering.ranges(part_file(slug)):
+        found["numbering"], found["scheme"] = [[a, b, -o] for a, b, o in counted], residue_numbering.scheme(part_file(slug))
     found["marks"] = own_marks(slug)
     found["met"] = part_file(slug).get("molecule_type") == "protein" and part_file(slug)["sequence"][0] == "M"
     return {k: v for k, v in found.items() if v}

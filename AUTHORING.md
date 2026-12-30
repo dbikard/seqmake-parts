@@ -354,6 +354,15 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   stamps it; `validate_parts.py` checks the values and lists parts without it; the
   site offers it as the Organism filter.
 
+
+**When papers count residues differently** from our sequence (Ambler numbering of TEM, GFP without the valine after Met1, a
+domain counted in the whole protein), the main feature carries `residue_numbering`: comma-separated `start[-end]:offset`,
+counted from 1 in the part, published number = position + offset, such as `1:+2,237:+3,250:+4`. Without an end a range runs to
+the next one or to the end of the protein; a residue in no range has no published number. `numbering_source` says who counts
+so; its first words, up to a full stop, colon or semicolon, name the scheme and are shown to readers beside each numbered
+mark ("Ambler numbering, the standard one for class A beta-lactamases"). `tests/test_residue_numbering.py` compares it with
+the marks of the part.
+
 ## Procedure
 
 1. **Check it isn't already there — and that it's a part at all.** Search `catalog.json`

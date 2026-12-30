@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     glows, edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct,
-    _size, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
+    _size, _translate, followed, bounds, coverage_mask, counted, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
 
@@ -50,6 +50,13 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     if len(diff) > max(3, len(got) // 10):
         return ""
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
+
+
+def _carried(changed: str, c: dict) -> str:
+    """What ``_changes_of_piece`` says, to the end of the sentence, in the numbers of the name."""
+    here = re.findall(r"\b[A-Z]\d+[A-Z*]", changed)
+    papers = dict(zip(here, paper_numbers(here, c)))
+    return re.sub(r"\b[A-Z]\d+[A-Z*]", lambda m: papers.get(m[0], m[0]), changed) + "." + (counted(here, c) if papers else "")
 
 
 def _one_intron(rec, f, a: int, b: int, rest: tuple) -> bool:
@@ -160,11 +167,13 @@ def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
             return
 
 
-def _with_changes(f) -> str:
+def _with_changes(f, c: dict) -> str:
     """How the copy differs, in the words of its name: ", with 38 changes"."""
     _, dna, residues = change_tokens(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
     told = [x for x in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", x)]
-    return f", with {_join(told)}" if told else ""
+    if told and told[0].endswith("%"):
+        return f", {told[0]} identical"
+    return f", with {_join(paper_numbers(told, c) or told)}" if told else ""
 
 
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -235,7 +244,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"{name} without its {_join(lost)} bases",
-                            "text": f"Positions {a:,}\u2013{b:,} of the {c['bp']:,} are here{_with_changes(f)}."})
+                            "text": f"Positions {a:,}\u2013{b:,} of the {c['bp']:,} are here{_with_changes(f, c)}."})
                 if moved := _moved_end(rec, f, a, b, c, seqs.get(slug)):
                     out[-1] |= {"minor": False, "title": f"{name} with {moved[0]}", "text": moved[1]}
                 # a start codon stands right where the match begins: complete, from a later start
@@ -258,9 +267,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
                                         "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                    out[-1]["text"] += f" It carries {changed}."
-                    if papers := paper_numbers(re.findall(r"\b[A-Z]\d+[A-Z*]\b", changed), c):
-                        out[-1]["text"] += f" Papers number {'it' if len(papers) == 1 else 'them'} {_join(papers)}."
+                    out[-1]["text"] += f" It carries {_carried(changed, c)}"
                 # a cloning site between the start codon and the rest: the gene is read all the same
                 if slug.startswith("lacZalpha") and "interrupted" not in out[-1]["title"] and a > 1 and (a - 1) % 3 == 0:
                     ring = str(rec.seq + rec.seq).upper()
@@ -293,7 +300,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             whole, in_bases = (seqs.get(slug) or ("", ""))[1].rstrip("*"), text
             in_frame = whole and a % 3 == 1 and _size(f) % 3 == 0 and str(f.extract(rec.seq).translate()).rstrip("*") == whole[a // 3:b // 3]
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                text += f" It is not the same all along: it carries {changed}."
+                text += f" It is not the same all along: it carries {_carried(changed, c)}"
                 forms = c.get("forms") or {}
                 text += "".join(f" {forms[t]['text']}" for t in re.findall(r"[A-Z]\d+[A-Z*]", changed) if t in forms)
                 m = re.match(r"(\d+) ", changed)
@@ -373,7 +380,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "one protein, with other residues put into it.")
                     cite = {}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                    text += f" This part carries {changed}."
+                    text += f" This part carries {_carried(changed, c)}"
             ring = str(rec.seq + rec.seq).upper()
             behind = ring[e - 6:e + 40] if f.location.strand != -1 else str((rec.seq + rec.seq)[(s - 41) % n:(s - 41) % n + 46].reverse_complement()).upper()
             intron = c.get("coding") and b < c["bp"] - 30 and re.search("GTAAGTTTAAA|GTAAGTTTGAT", behind)
@@ -870,6 +877,11 @@ def _in_words(tokens: list[str], protein: bool) -> str:
     return f"Your copy {_join(said)}."
 
 
+def blanks(f, rec) -> str:
+    blank = len(re.findall("[^ACGT]", str(f.extract(rec.seq)).upper()))
+    return f" {blank} of its bases {'is' if blank == 1 else 'are'} undetermined in your file." if blank else ""
+
+
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -885,6 +897,13 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # a residue read as X comes from an undetermined base: it is not known to differ
         tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t) and not (t in dna and re.fullmatch(r"\d+ins[A-Z]*[^ACGTa-z\d][A-Z]*", t))]
         both = (seqs or {}).get(slug) or ("", "")
+        if share := next((t for t in residues if re.fullmatch(r"\d+%", t)), None):     # "relative of EBNA1 (94%)"
+            s, e = bounds(f, n)
+            told = _joined(_all_changes(f, rec, both), len(both[1].rstrip("*")), f, rec, cards) or []
+            seen[(slug, s, "relative")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40,
+                                           "title": f"A relative of {_names(c, slug)}", "text": f"{share} of its residues are those of the catalog's part."
+                                           + (f" Your copy carries {_join(paper_numbers(told, c) or told)}." + (counted(told, c) if paper_numbers(told, c) else "") if told else "") + blanks(f, rec)}
+            continue
         # the very first or last base alone belongs to the neighbour
         if len(tokens) == 1 and dna and not c.get("coding") and re.fullmatch(r"[acgt]\d+[acgt]", tokens[0]) and int(tokens[0][1:-1]) in (1, len(both[0].partition("|")[0])) and len(both[0].partition("|")[0]) > 60:
             continue
@@ -958,13 +977,14 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 if (cd or cr) and base and base not in hit:
                     hit.append(base)
         # a stretch of ten residues or more left out or put in is no "residue change"
-        lost = [(int(a), int(b)) for t in residues for a, b in re.findall(r"^Δ(\d+)-(\d+)$", t) if int(b) - int(a) >= 9]
-        more = [(int(a), int(k)) for t in residues for a, k in re.findall(r"^(\d+)ins(\d+)aa$", t) if int(k) >= 10]
+        named = paper_numbers(residues, c) or residues
+        lost = [(int(a), int(b)) for t in named for a, b in re.findall(r"^Δ(\d+)-(\d+)$", t) if int(b) - int(a) >= 9]
+        more = [(int(a), int(k)) for t in named for a, k in re.findall(r"^(\d+)ins(\d+)aa$", t) if int(k) >= 10]
         if (lost or more) and not count_label(tokens):
             s, e = bounds(f, n)
             stretch = _join([f"{a}\u2013{b}" for a, b in lost]) if lost else ""
             told = [f"Residues {stretch} of the catalog's part are not here."] * bool(lost) + [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
-            other = [t for t in residues if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]
+            other = [t for t in named if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]
             seen[key] = {"kind": "broken" if lost else "difference", "tone": "check" if lost and c.get("marker") else "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 88 if lost and c.get("marker") else 55,
                          "title": f"{name} without residues {stretch}" if lost else f"{name} with {_join([str(k) for _, k in more])} residues put in",
                          "text": " ".join(told) + (f" It also carries {_join(other)}." if other else "") + " The reading frame stays open to the end."}
@@ -1013,7 +1033,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
-        text = (_in_words(tokens, bool(residues)) if not count
+        if not count and (count := next((m for t in tokens if (m := re.fullmatch(r"(\d+) other changes?", t))), None)):
+            k += int(count[1]) - 1          # "D10A, H840A, 6 other changes" are eight
+        papers = paper_numbers(tokens, c) if residues and not dna and not count else []
+        text = (_in_words(papers or tokens, bool(residues)) if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
                 else f"Your copy differs from the catalog's {name} in at least {k} bases, missing and extra ones counted." if len(both[0].partition("|")[0]) <= 3000
                 else f"Your copy differs from the catalog's {name} at {k} places.")
@@ -1044,11 +1067,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                     text += f" {more} more {'base does' if more == 1 else 'bases do'} not match."
                     k, mixed = true, True        # the title counts them all, whatever they are
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
-            text, k = f"Your copy carries {_join(told)}.", len(told)
+            papers, k = paper_numbers(told, c), len(told)
+            text = f"Your copy carries {_join(papers or told)}." + (counted(told, c) if papers else "")
             if k != int(count[1]) and (label := str(f.qualifiers["label"][0])).count(f"[{count[1]} "):      # one count on the map and in the text
                 rename(rec, f, label.replace(f"[{count[1]} ", f"[{k} "))
-            if papers := paper_numbers(told, c):
-                text += f" Papers number {'it' if k == 1 else 'them'} {_join(papers)}."
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
             at, size = [int(t[1:-1]) for t in told], len(seqs[slug][1].rstrip("*"))
             at_end, at_front = at[-1] >= size - 1 and at[0] > size - 15, at[0] <= 3 and at[-1] < 15
@@ -1071,12 +1093,11 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                              "text": f"Its {'last' if at_end else 'first'} residues read {got[max(0, part_of.start - shift):part_of.stop - shift]}{more if len(more) <= 30 else ', and the frame goes on'}, "
                                      f"where the catalog's part has {seqs[slug][1].rstrip('*')[part_of]}. The rest is the same."}
                 continue
-        if not count and (papers := paper_numbers(residues, c)):
-            text += f" Papers number {'it' if len(residues) == 1 else 'them'} {_join(papers)}."
+        if papers and not count:
+            text += counted(tokens, c)
         if start:
             text += " " + start
-        if blank := len(re.findall("[^ACGT]", str(f.extract(rec.seq)).upper())):
-            text += f" {blank} of its bases {'is' if blank == 1 else 'are'} undetermined in your file."
+        text += blanks(f, rec)
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:

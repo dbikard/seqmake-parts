@@ -25,11 +25,11 @@ SEQUENCE = """() => {
 class Viewer:
     def __init__(self, page):
         self.page = page
-        self.frame = page.query_selector(".seqv iframe").content_frame()
+        self.frame = page.query_selector(".map iframe").content_frame()
 
     def at(self, x, y):
         """A point of the iframe, on the page."""
-        box = self.page.query_selector(".seqv iframe").bounding_box()
+        box = self.page.query_selector(".map iframe").bounding_box()
         return box["x"] + x, box["y"] + y
 
     def sequence(self):
@@ -76,11 +76,11 @@ def viewer(browser_page):
     page.evaluate("document.getElementById('result').hidden = true")
     page.set_input_files("#file", str(SITE / "annotate" / "example-pUC19.fasta"))
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
-    page.wait_for_function("""() => { const f = document.querySelector('.seqv iframe');
-      return f?.contentDocument && /Orientation/.test(f.contentDocument.body?.innerText); }""", timeout=10000)
-    page.evaluate("document.querySelector('.seqv iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
+    page.wait_for_function("""() => { const f = document.querySelector('.map iframe');
+      return f?.contentDocument && /Cut sites/.test(f.contentDocument.body?.innerText); }""", timeout=10000)
+    page.evaluate("document.querySelector('.map iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
     page.wait_for_timeout(900)              # the page scrolls to the result by itself first
-    page.evaluate("document.querySelector('.seqv iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
+    page.evaluate("document.querySelector('.map iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
     return Viewer(page)
 
 
@@ -121,10 +121,10 @@ def test_bases_are_selected_by_dragging_and_the_drag_ends(viewer):
 def test_menus_close_on_a_click_beside_them(viewer):
     frame, count = viewer.frame, "() => document.querySelectorAll('*').length"
     closed = frame.evaluate(count)
-    frame.locator('button:has-text("Orientation")').click()
+    frame.locator('button:has-text("View")').click()
     viewer.page.wait_for_timeout(200)
     assert frame.evaluate(count) > closed
-    viewer.page.mouse.click(*viewer.at(500, 12))
+    viewer.page.mouse.click(*viewer.at(30, 330))
     viewer.page.wait_for_timeout(200)
     assert frame.evaluate(count) == closed
 
@@ -266,3 +266,16 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     frame.locator("button").first.click()
     assert frame.locator("[data-find]").count() == 1
     page.close()
+
+
+def test_the_cut_sites_are_there_when_asked_for(viewer):
+    """They come a moment after the map: the viewer drawn before them has to get them."""
+    page, frame = viewer.page, viewer.frame
+    page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=10000)
+    names = "() => [...document.querySelectorAll('svg text')].map(t => t.textContent)"
+    assert "HindIII" not in " ".join(frame.evaluate(names))
+    frame.locator("button", has_text="Cut sites").click()
+    frame.get_by_text("Enzymes that cut once").click()
+    page.wait_for_timeout(500)
+    assert "HindIII" in " ".join(frame.evaluate(names)), frame.evaluate(names)
+    frame.get_by_text("Off", exact=True).click()                # the choice may be kept for the next plasmid

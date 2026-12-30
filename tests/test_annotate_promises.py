@@ -120,8 +120,8 @@ def test_offline_and_no_request_carries_the_sequence():
         page.wait_for_timeout(500)
         assert "AmpR" in page.inner_text("#rfacts") and page.locator("#feats li > button > span").count()
         # the viewer loads its own file a second time, inside its frame: offline too
-        page.wait_for_function("""() => /Orientation/.test(
-            document.querySelector('.seqv iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
+        page.wait_for_function("""() => /Cut sites/.test(
+            document.querySelector('.map iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
         # an empty file gets an answer, and leaves what is shown
         page.set_input_files("input[type=file]", {"name": "nothing.gb", "mimeType": "text/plain", "buffer": b""})
         page.wait_for_function("/nothing.gb is empty/.test(document.querySelector('.toast.on')?.textContent)", timeout=5000)
@@ -241,12 +241,12 @@ def test_the_end_of_the_sequence_can_be_reached_in_a_low_window(site_copy, heigh
     page = browser.new_page(viewport={"width": 1280, "height": height})
     page.goto(url + "annotate/?example=pUC19")
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
-    page.wait_for_selector(".seqv iframe")
+    page.wait_for_selector(".map iframe")
     page.mouse.move(380, 300)               # over the map
     for _ in range(4):
         page.mouse.wheel(0, 400)
         page.wait_for_timeout(100)
-    box = page.locator(".seqv iframe").bounding_box()
+    box = page.locator(".map iframe").bounding_box()
     assert box["height"] >= 240 and box["y"] + box["height"] <= height + 1
     page.close()
 

@@ -33,7 +33,7 @@ SLOW_FONT = """
 """
 
 ROWS = """() => {
-  const region = document.querySelector('.pseq iframe')?.contentDocument?.querySelector('[aria-label=Sequence]');
+  const region = document.querySelector('#viewer iframe')?.contentDocument?.querySelector('[aria-label=Sequence]');
   const rows = [...(region?.querySelectorAll('.items-end.font-mono') || [])].map((row) => {
     const text = row.children[1], r = document.createRange(); r.selectNodeContents(text);
     return {text: text.textContent.replace(/[^A-Z*]/gi, ''), over: r.getBoundingClientRect().right - row.getBoundingClientRect().right};

@@ -35,6 +35,7 @@ from Bio.SeqUtils.CheckSum import crc64
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from env import http_headers  # noqa: E402
+from residue_numbering import published  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -170,15 +171,6 @@ def _set_accession(data: dict, new_acc: str) -> None:
 
 # Features that mark residues, not regions: a protein has many of each, so the name says which residue.
 _RESIDUE_TYPES = {"Active site", "Binding site", "Site", "Modified residue", "Disulfide bond"}
-
-
-def _ambler(residue: int) -> int:
-    """The number papers give a residue of the TEM-1 precursor (Ambler numbering, which skips 239 and 253)."""
-    return residue + 2 + (residue + 2 >= 239) + (residue + 3 >= 253)
-
-
-# Families whose residues everyone counts by a shared scheme, by the UniProt accession the features come from.
-_NUMBERING = {"P62593": _ambler}
 
 
 def residue_label(label: str, uniprot_type: str, start: int, end: int, seq: str, number=lambda residue: residue) -> str:
@@ -319,14 +311,14 @@ def refresh_part(path: Path, entry: dict) -> str:
 def _marks(data: dict, entry: dict, link: dict) -> list[dict]:
     """The entry's marks that hold for this part, each naming its residue."""
     feats = [f for f in features_from_uniprot(entry) if not lost_residue(f, link.get("variants"))]
-    number = _NUMBERING.get(entry.get("primaryAccession"), lambda residue: residue)
+    number = lambda residue: published(data, residue) or residue  # noqa: E731 - as papers count, where the part says how
     if link.get("status") == "fragment":
         # a piece of the protein: keep the marks that lie whole inside it, named by the residues of the full protein
-        cut, whole = int(link["offset"]), number
+        cut = int(link["offset"])
         feats = [{**f, "start": f["start"] - cut, "end": f["end"] - cut} for f in feats
                  if f["start"] >= cut and f["end"] <= cut + len(data["sequence"])
                  and f["end"] - f["start"] < 0.85 * len(data["sequence"])]   # as above: not the whole part again
-        number = lambda residue: whole(residue + cut)  # noqa: E731
+        number = lambda residue: published(data, residue) or residue + cut  # noqa: E731
     for f in feats:
         f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"], number)
     return feats
