@@ -850,22 +850,23 @@ def _shift_told(name: str, slug: str, s: int, e: int, at: int, size: int) -> dic
                     "but they are read in another frame, so the protein ends in other residues."}
 
 
-def _in_words(tokens: list[str]) -> str:
-    """The changes of a copy as a sentence. Bases put in or left out are said in words: next to the name of
-    a part, "32insA" does not tell whose A it is."""
+def _in_words(tokens: list[str], protein: bool) -> str:
+    """The changes of a copy as a sentence. Bases or residues put in or left out are said in words: next to the
+    name of a part, "32insA" does not tell whose A it is. ``protein``: the changes are of residues."""
+    unit = "residue" if protein else "base"
     subs, more, lost = [], [], []
     for t in tokens:
-        if m := re.fullmatch(r"(\d+)ins(?:([ACGT]+)|(\d+)bp)", t):
-            what = f"{m[3]} extra bases" if m[3] else f"an extra {m[2]}" if len(m[2]) == 1 else f"the extra bases {m[2]}"
-            more.append(f"{what} after base {int(m[1]):,}")
-        elif m := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", t):
-            lost.append(f"{int(m[1]):,}" + (f"\u2013{int(m[2]):,}" if m[2] else ""))
+        if m := re.fullmatch(r"(\d+)ins(?:(\d+)(?:bp|aa)|([A-Z]+))", t):
+            what = f"{m[2]} extra {unit}s" if m[2] else f"an extra {m[3]}" if len(m[3]) == 1 else f"the extra {unit}s {m[3]}"
+            more.append(f"{what} after {unit} {int(m[1]):,}")
+        elif m := re.fullmatch(r"Δ([A-Z*]?)(\d+)(?:-(\d+))?", t):
+            lost.append(f"{m[1]}{int(m[2]):,}" + (f"\u2013{int(m[3]):,}" if m[3] else ""))
         else:
             subs.append(t)
     if any(re.search("ins|Δ|fs@|dup", t) for t in subs):
         return f"Your copy carries {_join(tokens)}."
     one = len(lost) == 1 and "\u2013" not in lost[0]
-    said = [f"{verb} {_join(them)}" for verb, them in (("carries", subs), ("has", more), ("lacks base" if one else "lacks bases", lost)) if them]
+    said = [f"{verb} {_join(them)}" for verb, them in (("carries", subs), ("has", more), (f"lacks {unit}" + "s" * (not one), lost)) if them]
     return f"Your copy {_join(said)}."
 
 
@@ -1012,7 +1013,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
-        text = (_in_words(tokens) if not count
+        text = (_in_words(tokens, bool(residues)) if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
                 else f"Your copy differs from the catalog's {name} in at least {k} bases, missing and extra ones counted." if len(both[0].partition("|")[0]) <= 3000
                 else f"Your copy differs from the catalog's {name} at {k} places.")

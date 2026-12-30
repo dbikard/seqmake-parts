@@ -527,3 +527,13 @@ def test_what_is_left_of_a_shortened_part(page):
     assert left(ires[100:], "EMCV_IRES") == [{"percent": 100 * (n - 100) // n, "from": 101, "to": n, "of": n, "unit": "bases"}]
     got = left(egfp[300:600], "EGFP")
     assert len(got) == 1 and got[0]["unit"] == "residues" and got[0]["from"] >= 101 and got[0]["to"] <= 200 and got[0]["of"] == 239, got
+
+
+@engine
+def test_residues_put_in_or_left_out_are_not_called_bases(page):
+    q = _part("EGFP").rstrip("*")
+    def told(p):
+        return " ".join(f["text"] for f in _annotate(page, _filler(300, 95) + _coded(p) + _filler(300, 96))["insights"]["findings"] if f["slug"] == "EGFP")
+    assert "Your copy has the extra residues GA after residue 100." in told(q[:100] + "GA" + q[100:])
+    assert "Your copy lacks residues 101\u2013103." in told(q[:100] + q[103:])
+    assert f"Your copy lacks residue {q[100]}101." in told(q[:100] + q[101:])
