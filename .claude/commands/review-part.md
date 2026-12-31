@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Write, Workflow
 
 You review the text of catalog parts (description, notes, sequence_source,
 closest_deposit, `.md`) against @schema/review_criteria.json and fix it through
-`tools/apply_review.py`. The procedure and the findings contract are in @REVIEW.md.
+`tools/apply_review.py`. The procedure and the findings contract are in @guides/REVIEW.md.
 
 Parts: **$ARGUMENTS** (slugs; ask if none are given, and do not review the whole
 catalog in one run).

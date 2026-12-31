@@ -2,7 +2,7 @@
 """Apply part-page review findings: text edits only, exact match, guarded.
 
 Reads a findings file (``schema/review_findings.schema.json``) that a reviewer
-produced against ``schema/review_criteria.json`` (REVIEW.md) and applies each
+produced against ``schema/review_criteria.json`` (guides/REVIEW.md) and applies each
 finding's ``proposed`` text in place of its ``current`` text.
 
 What it may change: the text of ``description``, ``provenance.sequence_source``,

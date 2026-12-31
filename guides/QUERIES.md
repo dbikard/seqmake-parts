@@ -1,7 +1,7 @@
 # Querying the catalog (SPARQL cookbook)
 
-The catalog ships an RDF graph — [`catalog.ttl`](catalog.ttl) (Turtle) and
-[`catalog.jsonld`](catalog.jsonld) (JSON-LD), also published next to the
+The catalog ships an RDF graph — [`catalog.ttl`](../catalog.ttl) (Turtle) and
+[`catalog.jsonld`](../catalog.jsonld) (JSON-LD), also published next to the
 [website](https://plasmidpedia.github.io/). Load it into any triple
 store, or locally:
 

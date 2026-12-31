@@ -1,5 +1,5 @@
 """Part-page review: the criteria file, the pre-check (tools/review_text.py) and the
-guarded applier (tools/apply_review.py). See REVIEW.md."""
+guarded applier (tools/apply_review.py). See guides/REVIEW.md."""
 import json
 import sys
 from pathlib import Path

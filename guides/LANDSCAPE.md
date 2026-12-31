@@ -131,7 +131,7 @@ It has no accounts, deposits, samples or access control: for a lab inventory or 
 platforms above.
 
 The name differs from JBEI's **BioParts** on purpose. The permanent addresses of the data are under
-`https://w3id.org/seqmake/parts/` (see [`w3id/README.md`](w3id/README.md)).
+`https://w3id.org/seqmake/parts/` (see [`w3id/README.md`](../w3id/README.md)).
 
 ## Sources
 
@@ -151,6 +151,6 @@ The name differs from JBEI's **BioParts** on purpose. The permanent addresses of
   *3*, 160018.
 - iGEM Registry of Standard Biological Parts (parts.igem.org); Addgene
   (addgene.org); bioparts.org.
-- This repository: [`README.md`](README.md), [`RDF.md`](RDF.md),
-  [`MAINTAINING.md`](MAINTAINING.md), [`AUTHORING.md`](AUTHORING.md),
-  [`schema/part.schema.json`](schema/part.schema.json).
+- This repository: [`README.md`](../README.md), [`RDF.md`](RDF.md),
+  [`MAINTAINING.md`](MAINTAINING.md), [`AUTHORING.md`](../AUTHORING.md),
+  [`schema/part.schema.json`](../schema/part.schema.json).

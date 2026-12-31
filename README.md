@@ -52,10 +52,10 @@ GenBank file**, the **`catalog.json`** manifest, and an **RDF graph**
 SPARQL-queryable and federates with UniProt. Protein parts **link out to UniProt**
 rather than duplicating its annotation.
 
-**Query:** see [`QUERIES.md`](QUERIES.md) and [`RDF.md`](RDF.md). **Cite:** see
+**Query:** see [`guides/QUERIES.md`](guides/QUERIES.md) and [`guides/RDF.md`](guides/RDF.md). **Cite:** see
 [`CITATION.cff`](CITATION.cff). Permanent links live under
 [`w3id.org/seqmake/parts`](w3id/README.md). Not to be confused with JBEI's
-[BioParts](https://bioparts.org) search portal: [`LANDSCAPE.md`](LANDSCAPE.md) says
+[BioParts](https://bioparts.org) search portal: [`guides/LANDSCAPE.md`](guides/LANDSCAPE.md) says
 how the two differ.
 
 ## What's here
@@ -101,8 +101,8 @@ docs/assets/                vendored viewer widget, fonts and annotation engine
   sequence, sub-features, citations, collections, and promoter↔TF regulation as
   SBOL3 `Interaction`s, plus prose-derived **functional claims** (inducer,
   dynamic range, …) carried as nanopublication-shaped assertions with their
-  source quote/figure, confidence, and review status. See [`RDF.md`](RDF.md) for
-  the model and [`QUERIES.md`](QUERIES.md) for a SPARQL cookbook (incl. UniProt
+  source quote/figure, confidence, and review status. See [`guides/RDF.md`](guides/RDF.md) for
+  the model and [`guides/QUERIES.md`](guides/QUERIES.md) for a SPARQL cookbook (incl. UniProt
   federation).
 - This catalog is a standalone, reusable dataset with no external dependencies.
 
@@ -131,21 +131,24 @@ assert. AI agents wrote all of the records.
 This is a curated, machine-readable **knowledge base** — not a registry platform,
 search portal, or physical repository. For how it relates to ICE/BioParts,
 SynBioHub, the iGEM Registry, and Addgene, and where it deliberately differs, see
-[`LANDSCAPE.md`](LANDSCAPE.md).
+[`guides/LANDSCAPE.md`](guides/LANDSCAPE.md).
 
 ## Contributing
 
-New parts and documentation pages are welcome — see
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for one part, [`MAINTAINING.md`](MAINTAINING.md) for many. The **single source of
-truth for what a part is and how it is defined, added, and validated** (for both
-the `/add-part` agent and human authors) is [`AUTHORING.md`](AUTHORING.md). Each
-part's canonical record is a `<slug>.json` (validated against
-[`schema/part.schema.json`](schema/part.schema.json)); the `.gb` is generated from
-it. Adding a `.md` page promotes a candidate to a validated part. CI validates the
-JSON, regenerates the `.gb`, and rebuilds the manifest + RDF.
+Every correction and every part is welcome. Read only the guide for what you want to do:
 
-**Want to work on the website, the annotation page, the data format or the checks?**
-[`DEVELOPING.md`](DEVELOPING.md) says how the pieces fit together and how to run and test them.
+| You want to | Read |
+|---|---|
+| correct a statement, or add one part | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| add many parts, or know every rule for a part | [`AUTHORING.md`](AUTHORING.md), then [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
+| work on the website, the annotation page or the checks | [`DEVELOPING.md`](DEVELOPING.md) |
+| send an AI agent | [`AGENTS.md`](AGENTS.md) |
+| use the files in your own program | [`FORMAT.md`](FORMAT.md) |
+| query the data as a graph | [`guides/QUERIES.md`](guides/QUERIES.md), [`guides/RDF.md`](guides/RDF.md) |
+| review the text of parts | [`guides/REVIEW.md`](guides/REVIEW.md) |
+
+A part's record is its `<slug>.json`, checked against [`schema/part.schema.json`](schema/part.schema.json). The other
+files are generated from it, and CI checks that they are up to date.
 
 ## License
 

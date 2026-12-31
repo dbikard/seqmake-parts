@@ -2,7 +2,7 @@
 
 **This is the single source of truth for what a part is and how it is defined,
 added, and validated** — the standard operating procedure for the `/add-part`
-agent and for human contributors alike. [`MAINTAINING.md`](MAINTAINING.md) is
+agent and for human contributors alike. [`guides/MAINTAINING.md`](guides/MAINTAINING.md) is
 the practical on-ramp (how to submit a contribution) and
 [`schema/part.schema.json`](schema/part.schema.json) is the machine contract for a
 record; both defer to this document for the rules. When they disagree, this wins.
@@ -112,7 +112,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   parts): that history is in git and `changes.json`. Where the bases were taken from is
   stated in `provenance.sequence_source` only, and only when true; a plasmid that merely
   carries the part is named, if at all, as an example carrier in the `.md` Use section.
-  These are the agreed criteria of [`REVIEW.md`](REVIEW.md); `tools/review_text.py` flags
+  These are the agreed criteria of [`guides/REVIEW.md`](guides/REVIEW.md); `tools/review_text.py` flags
   them.
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site

@@ -30,7 +30,7 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
 - **Text describes the part as it is now.** A description, note, `sequence_source` or `.md` never
   recounts how the part changed (that is git and `changes.json`), and "extracted from <plasmid>"
   belongs only in `sequence_source`, only when true. These are the agreed review criteria in
-  **[`REVIEW.md`](REVIEW.md)** (`schema/review_criteria.json`).
+  **[`guides/REVIEW.md`](guides/REVIEW.md)** (`schema/review_criteria.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
   `analysis_status` (`pending` / `verified` / `sources-pending` / `flagged`); a primary full text you
   can't reach → `sources-pending` + a `sourcing/REQUESTS.md` entry (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
@@ -74,7 +74,7 @@ Those that use a browser also need `playwright` and the built site; CI has both.
   CI checks every PR records its own.
 - `tools/review_text.py` — pre-check of part text against the review criteria (report only); a
   reviewer then emits findings and `tools/apply_review.py --findings <file> [--write]` applies the
-  text fixes, guarded (see [`REVIEW.md`](REVIEW.md)).
+  text fixes, guarded (see [`guides/REVIEW.md`](guides/REVIEW.md)).
 - `tools/named_proteins.py` — regenerate `named_proteins.json`, the published relatives of our fluorescent proteins
   (from FPbase) that the annotate page calls by their own names; run it after adding such a part.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).

@@ -823,8 +823,8 @@ def vocabulary_page() -> str:
 <p>The RDF files describe parts with standard vocabularies: SBOL 3, the Sequence Ontology, SBO, PROV-O and Dublin Core. Hosts are
 in the NCBI Taxonomy and substances in ChEBI. These are the terms of our own, for what no standard says.
 <code>cat:</code> stands for <code>{BASE_IRI}/ns#</code>.</p>
-<p><a href="../vocabulary.ttl">The same as Turtle</a>, <a href="{REPO}/blob/main/RDF.md">how the graph is built</a>,
-<a href="{REPO}/blob/main/QUERIES.md">example queries</a>.</p>{rows}</div>''', "../")
+<p><a href="../vocabulary.ttl">The same as Turtle</a>, <a href="{REPO}/blob/main/guides/RDF.md">how the graph is built</a>,
+<a href="{REPO}/blob/main/guides/QUERIES.md">example queries</a>.</p>{rows}</div>''', "../")
 
 
 def retired_page(entry: dict, names: dict[str, str]) -> str:

@@ -374,7 +374,7 @@ def build_agent_index(manifest: dict) -> dict:
         "format": f"{SITE_URL}/format/",
         "format_version": manifest["format_version"],
         "origin_compatibility": f"{SITE_URL}/replicons.json",
-        "queries": f"{REPO_URL}/blob/main/QUERIES.md",
+        "queries": f"{REPO_URL}/blob/main/guides/QUERIES.md",
         "url_templates": {
             "iri": f"{BASE_IRI}/part/{{slug}}",
             "page": f"{SITE_URL}/parts/{{slug}}/",
@@ -476,7 +476,7 @@ A pair that is missing is unknown: do not read it as compatible. In the index, a
 - Every part without its sequence, JSON, large: {SITE_URL}/catalog.json
 - Every part, GenBank: {SITE_URL}/downloads/plasmidpedia-parts.zip
 - RDF (SBOL 3, Sequence Ontology): {SITE_URL}/catalog.ttl or {SITE_URL}/catalog.jsonld
-- SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/QUERIES.md
+- SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/guides/QUERIES.md
 - JSON Schema of a part: {SITE_URL}/schema/part.schema.json
 - What each field means, and the changes of the format: {SITE_URL}/format/
 - Schema and lists of allowed values: {SITE_URL}/schema/part.schema.json, {SITE_URL}/schema/claim_types.json, {SITE_URL}/schema/hosts.json, {SITE_URL}/schema/substances.json

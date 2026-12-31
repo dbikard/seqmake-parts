@@ -7,7 +7,7 @@
 The catalog's IRIs live under a permanent, host-independent base:
 **`https://w3id.org/seqmake/parts/`** (`part/<slug>`, `collection/<id>`, local
 vocabulary at `ns#`). A [w3id.org](https://w3id.org) redirect — defined in
-[`w3id/seqmake/.htaccess`](w3id/seqmake/.htaccess) — forwards these to the
+[`w3id/seqmake/.htaccess`](../w3id/seqmake/.htaccess) — forwards these to the
 current GitHub Pages site, so the hosting (and even the repo name) can change
 without breaking any IRI that has been published or cited ("cool URIs don't
 change"). The redirect maps `part/<slug>` and `collection/<id>` to their pages
@@ -16,7 +16,7 @@ published as `/vocabulary/` and `vocabulary.ttl`).
 
 To register or update it, submit `w3id/seqmake/` as a PR to
 [`perma-id/w3id.org`](https://github.com/perma-id/w3id.org) (see
-[`w3id/README.md`](w3id/README.md)). The base lives in one place,
+[`w3id/README.md`](../w3id/README.md)). The base lives in one place,
 `tools/build_rdf.py` (`BASE`/`PART`/`COLL`/`CAT`); changing it regenerates the
 graph, and `tools/shapes.ttl` + the tests pin the same IRIs.
 

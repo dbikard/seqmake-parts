@@ -6,10 +6,10 @@ part, its `.md`. Review checks that text against an agreed list of criteria and
 fixes it through a guarded tool. Any coding agent or person can do it: the
 contract is two files, and nothing here needs Claude.
 
-- **Criteria:** [`schema/review_criteria.json`](schema/review_criteria.json),
+- **Criteria:** [`schema/review_criteria.json`](../schema/review_criteria.json),
   versioned. Each criterion has an `id`, the `fields` it applies to, the `rule`,
   fail and pass examples, a `severity` and a `fix` mode.
-- **Findings:** [`schema/review_findings.schema.json`](schema/review_findings.schema.json),
+- **Findings:** [`schema/review_findings.schema.json`](../schema/review_findings.schema.json),
   what a review emits: per finding the part, the criterion, the field, the exact
   current text, the proposed replacement and the rationale.
 
@@ -28,7 +28,7 @@ Agreed (2026-12-03):
 - **`no-change-history`**: the text says what the part is and where its bases
   come from, as of now. It never says how the part or its record changed
   (earlier lengths, bases, names, boundaries, parts split off or retired, or
-  when): that history is in git and in [`changes.json`](changes.json). A
+  when): that history is in git and in [`changes.json`](../changes.json). A
   still-true fact inside a history sentence is kept in the present tense ("the
   SpeI form is the part J23119 (SpeI)").
 - **`provenance-in-sequence-source`**: where the bases were taken from is stated
