@@ -571,3 +571,27 @@ def test_a_gene_without_its_end_tells_its_changes_too(page):
     changed = "".join(swap.get(a, a) if 100 <= i < 900 and i % 40 == 0 else a for i, a in enumerate(q))
     told = [f for f in _annotate(page, _filler(300, 9701) + _coded(changed) + _filler(300, 9702))["insights"]["findings"] if f["slug"] == "SARS-CoV-2_spike" and "without its last" in f["title"]]
     assert told and all("change" in f["text"] for f in told), told
+
+
+@engine
+def test_a_residue_lost_further_on_does_not_turn_the_rest_into_changes(page):
+    """Counted place by place, everything behind the second gap differs: the engine's own names stay."""
+    q = _changed("HygR")
+    for prot, told in ((q[0] + q[2:60] + "R" + q[60:], 2), (q[:8] + q[9:], 1)):
+        r = _annotate(page, _filler(300, 1101) + "TAACTAGTTAA" + _coded(prot) + _filler(900, 1102))
+        names = [f["label"] for f in r["molecule"]["features"] if f["label"].startswith("aph(4)-Ia")]
+        assert names and len(re.search(r"\[(.*)\]", names[0])[1].split(", ")) == told and "changes" not in names[0], names
+
+
+@engine
+def test_a_dna_part_that_differs_much_says_so_in_its_name(page):
+    import random
+    rng, dna = random.Random(5), list(_part("TDH3"))
+    for i in range(12, len(dna) - 12, 30):
+        if rng.random() < .95:
+            dna[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[dna[i].upper()]
+    for i in range(300, 380):                                 # one stretch that is not the part's at all
+        dna[i] = rng.choice("ACGT")
+    r = _annotate(page, _filler(300, 1103) + "".join(dna) + _filler(900, 1104))
+    names = [f["label"] for f in r["molecule"]["features"] if "TDH3 promoter" in f["label"]]
+    assert names and all(re.search(r"changes\)|\d+%", x) for x in names), names

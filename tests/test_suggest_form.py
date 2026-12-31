@@ -173,6 +173,8 @@ def test_a_difference_of_the_copy_is_marked_as_one(page):
     assert page.locator("[data-kid]", has_text="32insA").count() == 1                           # listed once, and not as a sub-feature
     assert card.index("Your copy") < card.index("32insA") < card.index("an extra A") < card.index("The usual vector copy")
     assert "Sub-features" not in card or "32insA" not in card.split("Sub-features")[1]
+    if page.locator("#feats .open .story").count():
+        assert "Your copy differs from it." in page.inner_text("#feats .open .story")            # the story is about the usual form
     page.locator("[data-kid]", has_text="32insA").click()
     told = page.inner_text(".mine .told")
     assert re.fullmatch(r"Your copy has an extra A here, after base 32 of the reference sequence\. At [\d,]+ of your plasmid\.", told), told

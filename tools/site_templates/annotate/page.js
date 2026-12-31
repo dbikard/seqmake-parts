@@ -418,6 +418,8 @@
     return `<div class="mine"><div class="line"><b>Your copy</b>${left}${marks.map(chip).join("")}</div>`
       + (on ? `<p class="told">${esc(marks.length === 1 && /instead/.test(briefly(on)) ? inPapers(x, on).trim() : noteOf(x, on))} At ${on.end - on.start === 1 ? num(on.end) : `${num(on.start + 1)}–${num(on.end)}`} of your plasmid.</p>` : "") + rest + "</div>";
   }
+  // a story is about the part as it usually is: on a copy that differs, the card says so
+  const changed = (x) => !!x.unlike || !!x.left || x.kids.some((k) => k.differs);
   function opened(x) {
     if (x.fusion && !x.orf) return `<div class="in"><p>One open reading frame that holds ${esc(list(x.fusion.map((y) => y.label)))}. ${x.fusion.length > 1 ? "Each has its" : "It has its"} own card below.</p></div>`;
     if (x.drawn && !x.own) return `<div class="in"><p>${esc(x.note)}</p></div>`;
@@ -438,7 +440,7 @@
     const inside = x.kids.filter((k) => !k.differs), block = (title, h) => h ? `<div><h2>${title}</h2>${h}</div>` : "";
     return `<div class="in">${relative(x) ? `<p>The closest part here is ${esc(c.name)}:</p>` : ""}<p>${esc(c.about || c.type || "")}</p>`
       + yourCopy(x, own) + block("Copy number", copyNumber(x))
-      + (s ? `<div class="story"><h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}</div>` : "")
+      + (s ? `<div class="story"><h3>${esc(s.hook)}</h3><p>${changed(x) ? "This is about the usual form. Your copy differs from it. " : ""}${esc(s.text)}</p>${sources(s)}</div>` : "")
       + block("Sub-features", inside.length ? `<ul class="plist">${inside.map(row).join("")}</ul>` : "")
       + `<p class="foot"><a href="${partUrl(x.slug)}">Part page</a>`
       + suggest("Suggest a correction", { ...(s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
@@ -451,7 +453,7 @@
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}${x.within ? " member" : ""}"><button data-i="${i}" aria-expanded="${on}">`
       + `${x.type || x.orf || x.fusion ? sign(x.type || "protein") : ""}<b>${title(x, on)}${on ? "" : unread(x)}</b><small>${x.minor ? "minor, " : ""}${range(x)}</small>`
-      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
+      + (x.first && !on ? `<span>${changed(x) ? "Of the usual form: " : ""}${esc(x.story.hook)}</span>` : "") + `</button>${x.slug || (x.drawn && !x.own) ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const open = $("feats").querySelector(".open"), panel = $("panel"), li = open.querySelector("[data-kid][aria-current]") || open;
     if (getComputedStyle(panel).overflowY === "auto") panel.scrollTop += li.getBoundingClientRect().top - panel.getBoundingClientRect().top;
