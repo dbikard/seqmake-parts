@@ -93,7 +93,7 @@ The entries of `functional_claims`.
 | `label` | text | always | The statement, as a sentence. |
 | `value` | group |  | The same as data. Copy number, inducer and fluorescence have a fixed form (below); in other kinds of statements it is free. |
 | `ontology` | group |  | Empty: outside numbers are kept in schema/substances.json and schema/hosts.json. |
-| `provenance` | group | always | Who or what wrote it, and when. |
+| `provenance` | group | always | Who or what wrote it, and when: 'method' ('manual', or 'ai-extraction' by an AI agent), 'agent' (their name), 'date', and 'from' ('primary' when read in the paper itself). |
 | `confidence` | one of `low`, `medium`, `high` | always | How well the source supports it. |
 | `usefulness` | one of `low`, `medium`, `high` |  | How much it helps somebody choose or use the part. |
 | `usefulness_rationale` | text |  | Why, in one line. |
@@ -105,7 +105,7 @@ The entries of `functional_claims`.
 | `supersedes` | text |  | The statement this one replaces. |
 | `superseded_by` | text |  | The statement that replaces this one. Leave out statements that have it. |
 
-The `source` of a statement:
+Every statement also has a `source`:
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |

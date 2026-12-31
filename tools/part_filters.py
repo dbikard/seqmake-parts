@@ -6,10 +6,13 @@ A filter reads only facts that are stored in a fixed form: a claim whose value h
 the link to the part it works with. It never reads sentences. A part without the fact is
 counted as "not stated".
 
-    python tools/part_filters.py      # how many parts of each type state each fact
+    python tools/part_filters.py                    # how many parts of each type state each fact
+    python tools/part_filters.py --missing          # the names of the facts
+    python tools/part_filters.py --missing color    # the parts that do not state one
 """
 from __future__ import annotations
 
+import argparse
 import functools
 import json
 import sys
@@ -132,7 +135,16 @@ def for_page(parts: list[dict]) -> dict:
 
 def main() -> int:
     parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
-    have = facts(parts)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--missing", nargs="?", const="", metavar="FACT", help="list the parts that do not state this fact")
+    wanted, have = ap.parse_args().missing, facts(parts)
+    known = {fid: label for filters in FILTERS.values() for fid, label, _ in filters}
+    if wanted is not None and wanted not in known:
+        print("facts: " + ", ".join(f"{fid} ({label})" for fid, label in known.items()))
+        return bool(wanted)
+    if wanted:
+        print("\n".join(p["slug"] for p in parts if wanted in {f[0] for f in FILTERS.get(p["part_type"], ())} and wanted not in have.get(p["slug"], {})))
+        return 0
     for t, filters in FILTERS.items():
         mine = [p["slug"] for p in parts if p["part_type"] == t]
         for fid, label, _ in filters:

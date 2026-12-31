@@ -5,7 +5,7 @@ per part), a documented SOP, and Python validation gates — so **any** coding a
 Codex, Cursor, Antigravity, Aider, …) or a human can contribute. CI runs the same gates on every PR,
 whoever authored it. Nothing here requires Claude.
 
-**Correcting one statement, or adding one part? [`CONTRIBUTING.md`](CONTRIBUTING.md) is all you need.** The rest of
+**Correcting one statement, adding one fact or one part? [`CONTRIBUTING.md`](CONTRIBUTING.md) is all you need.** The rest of
 this page is for larger work. **Changing the website, the annotation page or the format?** [`DEVELOPING.md`](DEVELOPING.md).
 
 ## The contract (what makes a contribution valid)
@@ -54,7 +54,8 @@ pytest tests/ -q
 Those that use a browser also need `playwright` and the built site; CI has both.)
 
 (`tools/check_all.py` runs the regenerate-and-gate sequence in one shot.) These are exactly what
-`.github/workflows/validate.yml` runs in CI — pass them locally and your PR passes.
+`.github/workflows/validate.yml` runs in CI — but tests that need a browser are skipped without `playwright` and the
+built site, and CI runs them too.
 
 ## Useful tools (plain CLIs, any agent)
 

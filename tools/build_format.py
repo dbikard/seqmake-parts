@@ -114,7 +114,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 ## A part
 """, _fields(part), "\n## Its features\n", _fields(feature), "\nThe `qualifiers` of a feature:\n", _fields(feature["properties"]["qualifiers"]), "\n## Its references\n", _fields(props["references"]["items"]),
            "\n## Its statements\n\nThe entries of `functional_claims`.\n", _fields(claim, ("source",)),
-           "\nThe `source` of a statement:\n", _fields(claim["properties"]["source"]),
+           "\nEvery statement also has a `source`:\n", _fields(claim["properties"]["source"]),
            "\n## Facts with a fixed form\n\nFor these kinds of statements `value` always has the same fields, so parts can be compared.\n"]
     for t, d in claims["claim_types"].items():
         if d.get("value"):

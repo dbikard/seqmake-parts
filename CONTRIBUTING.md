@@ -1,4 +1,4 @@
-# Contributing: correct a statement, or add a part
+# Contributing: correct a statement, add a fact, or add a part
 
 For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an improvement"
 button on the site, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose):
@@ -9,7 +9,8 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 ## Fix a statement
 
 1. **Get your own copy.** `gh repo fork plasmidpedia/plasmidpedia.github.io --clone && cd plasmidpedia.github.io`, then
-   `git switch -c fix-<part>`. In a Python 3.12 environment (the version the checks use):
+   `git switch -c fix-<part>`. Then a Python 3.12 environment (the version the checks use):
+   `python3.12 -m venv .venv && source .venv/bin/activate`, and
    `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
 2. **Find the text.** `grep -rl "<some words of it>" parts stories`
 
@@ -39,9 +40,9 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
 5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything
-   (several minutes; `-j 3` runs three at a time). If you changed a name or a sequence, run `python tools/changes.py record` first.
-   Commit your change with the rebuilt files, then run it once more: "generated artifacts up to date"
-   passes only after the commit.
+   (about ten minutes with `-j 3`, three at a time). If you changed a name or a sequence, run `python tools/changes.py record` first.
+   Commit your change with the rebuilt files. The first run ends with "generated artifacts up to date" failed, because
+   the rebuilt files were not committed yet: that is expected. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
 7. **Credit, only if you want it.** With the address of the pull request, run
@@ -49,6 +50,38 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    --said "<one sentence on what you did>" --role did --link <the pull request>`, then commit and push again.
    It writes `contributors/<id>.json`, a file of your own. If an agent worked with you, see `--help` for `--role`
    and `--agent`. If you skip this step, Plasmidpedia names nobody.
+
+## Add a fact to a part we have
+
+A measured strength, a copy number, the colors of a fluorescent protein: one entry in the `functional_claims` of
+`parts/<status>/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
+
+1. Find a part that lacks the fact. For the facts that the parts list can filter by,
+   `python tools/part_filters.py --missing` names them, and `--missing color` lists the parts without that one.
+2. Open the paper that measured it, and add the entry:
+
+   ```json
+   {
+     "id": "spectra",
+     "type": "fluorescence",
+     "label": "E2-Crimson has its excitation peak at 611 nm and its emission peak at 646 nm.",
+     "value": { "excitation_nm": 611, "emission_nm": 646 },
+     "source": {
+       "pmid": "19658435",
+       "doi": "10.1021/bi900870u",
+       "quote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
+       "quote_source": "primary"
+     },
+     "provenance": { "method": "manual", "agent": "<you, or your AI agent>", "date": "2027-01-01" },
+     "confidence": "high",
+     "analysis_status": "pending",
+     "cross_checked": false
+   }
+   ```
+
+3. [`FORMAT.md`](FORMAT.md) lists the kinds of statements (`type`) and which have a fixed `value`. `quote` is the paper's own
+   words. `pending` means that nobody has checked it a second time. If the paper gives two values and neither
+   is the main one, or measured another form of the part, leave it and choose another part.
 
 ## Add a missing part
 
@@ -68,9 +101,8 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read "The model" before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
-4. A statement on what it does (`functional_claims`) needs a paper and its own words. Copy the form of one in a
-   similar part; [`FORMAT.md`](FORMAT.md) lists the kinds and what each must hold. Mark it `pending`:
-   someone else checks it. A new part goes in `parts/candidate/` and needs no `.md` page.
+4. A statement on what it does (`functional_claims`) needs a paper and its own words: see
+   [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/candidate/` and needs no `.md` page.
 5. Then steps 5 to 7 above.
 
 ## For AI agents

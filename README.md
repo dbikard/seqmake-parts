@@ -25,8 +25,8 @@ annotated record with Sequence Ontology typing and located sub-features.
   and coordinates written on the part: for 1795 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent.
-- **3103 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 3103 of them with the supporting passage quoted. A second agent
+- **3104 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 3104 of them with the supporting passage quoted. A second agent
   re-reads the cited source to cross-check a claim; 3058 have been cross-checked so
   far (3058 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page
@@ -69,7 +69,7 @@ Every correction and every part is welcome. Read only the guide for what you wan
 
 | You want to | Read |
 |---|---|
-| correct a statement, or add one part | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| correct a statement, add a fact, or add one part | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | add many parts, or know every rule for a part | [`AUTHORING.md`](AUTHORING.md), then [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
 | work on the website, the annotation page or the checks | [`DEVELOPING.md`](DEVELOPING.md) |
 | send an AI agent | [`AGENTS.md`](AGENTS.md) |

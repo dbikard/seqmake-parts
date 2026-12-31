@@ -627,7 +627,6 @@ failures need a human.
   "functional_claims": [
     { "id": "inducer", "type": "inducer",
       "label": "Induced by X.", "value": { "inducer": "X", "mode": "..." },
-      "ontology": { "inducer_chebi": null },
       "source": { "pmid": "12345", "quote": "...", "quote_source": "primary", "figure": "Fig 2" },
       "provenance": { "method": "ai-extraction", "from": "primary", "agent": "ai-assistant" },
       "confidence": "medium", "analysis_status": "pending", "cross_checked": false, "supersedes": null }

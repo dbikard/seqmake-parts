@@ -5208,6 +5208,7 @@ part:E2-Crimson a sbol:Component ;
         "E2Crimson" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:E2-Crimson_claim_spectra ;
     cat:host "any" ;
     cat:partType "fluorescent" ;
     cat:slug "E2-Crimson" ;
@@ -51654,6 +51655,29 @@ part:E-tag_sequence a sbol:Sequence ;
     sbol:elements "GAPVPYPDPLEPR" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:E2-Crimson_claim_spectra a cat:FunctionalClaim ;
+    rdfs:label "E2-Crimson has its excitation peak at 611 nm and its emission peak at 646 nm." ;
+    dcterms:references pubmed:19658435 ;
+    prov:wasDerivedFrom pubmed:19658435 ;
+    prov:wasGeneratedBy part:E2-Crimson_claim_spectra_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "fluorescence" ;
+    cat:claimValue "{\"emission_nm\": 646, \"excitation_nm\": 611}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:emissionPeak 646 ;
+    cat:excitationPeak 611 ;
+    cat:sourceQuote "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceTable "Table 1" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "choice of laser and filter" .
+
+part:E2-Crimson_claim_spectra_provenance a prov:Activity ;
+    cat:agent "Claude Code" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
 
 part:E2-Crimson_feature_0 a sbol:SequenceFeature ;
     dcterms:title "V32 (E in DsRed-Express2)" ;
