@@ -162,7 +162,9 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     tidy(rec, cards)
     for f in [f for f in rec.features if f.qualifiers.pop("like", None)]:
         old = str(f.qualifiers["label"][0])
-        new = f"{re.sub(r' [(][0-9]+ changes[)]', '', old.replace(' [another form]', ''))} [a relative]"
+        if re.search(r"\([0-9]+ changes\)", old):       # the name says how much differs: it stays
+            continue
+        new = f"{old.replace(' [another form]', '')} [a relative]"
         for g in rec.features:
             if old in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [new]

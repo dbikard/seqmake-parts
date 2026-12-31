@@ -1126,8 +1126,6 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # a component's changes are those of the whole it belongs to, which is told on its own
         within = any(g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)
                      and _size(g) > 1.1 * _size(f) and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec))
-        if not c.get("coding") and count and _size(f) >= 150 and k > 0.1 * _size(f):
-            f.qualifiers["like"] = ["yes"]          # the map does not call it the part itself
         # several changes nobody has described: it may be a natural relative and not our part, changed
         kin = "Closest to " if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,

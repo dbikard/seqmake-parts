@@ -12,7 +12,7 @@ import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, rename, slug_of, top_parts
+from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, count_changes, rename, slug_of, top_parts
 
 
 def _protein(seqs: dict, slug: str) -> str:
@@ -162,6 +162,8 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         if any(change_tokens(re.sub(r"_\d+$", "", raw))[1:]):       # the start is told as such, the rest as changes
             full = "M" + (str(up.translate()) + got.rstrip("*"))[at + 1:]
             keep = [f"{q[i]}{i + 1}{full[i + shift]}" for i in range(len(there), min(len(q), len(full) - shift)) if full[i + shift] not in (q[i], "X")]
+            if 1 + len(keep) > count_changes(q, full):      # residues lost or put in inside the gene explain it with fewer changes
+                continue
             _drop_changes(rec, raw, keep)
             rename(rec, f, _plain(raw) + ("" if not keep else f" [{', '.join(keep)}]" if len(keep) <= 5 else f" [{len(keep)} changes]"))
         _set_span(f, x, y, n)
