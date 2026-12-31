@@ -243,18 +243,23 @@ def _translate(rec, dna: str) -> str:
     return str((rec.seq[:0] + dna[:len(dna) - len(dna) % 3]).translate())
 
 
+def set_label(rec, f, label: str) -> None:
+    """Give a feature exactly this label, and tell its children."""
+    old = str(f.qualifiers["label"][0])
+    for g in rec.features:
+        if old in map(str, g.qualifiers.get("parent", [])):
+            g.qualifiers["parent"] = [label]
+    f.qualifiers["label"] = [label]
+
+
 def rename(rec, f, name: str) -> str:
     """Give a feature a plain name, numbered when the map has it already, and keep its children."""
-    raw = str(f.qualifiers["label"][0])
     others = {str(g.qualifiers["label"][0]) for g in rec.features if g is not f and g.qualifiers.get("label")}
     new, k = name, 1
     while new in others:
         k += 1
         new = f"{name}_{k}"
-    for g in rec.features:
-        if raw in map(str, g.qualifiers.get("parent", [])):
-            g.qualifiers["parent"] = [new]
-    f.qualifiers["label"] = [new]
+    set_label(rec, f, new)
     if new != name:
         f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"original_label: {name}"]
     return new
@@ -280,10 +285,7 @@ def _rename_in_fusion(rec, f, old: str, new: str) -> None:
                 if here is not None:
                     copies.remove(here)
             if told != raw:
-                for k in rec.features:
-                    if raw in map(str, k.qualifiers.get("parent", [])):
-                        k.qualifiers["parent"] = [told]
-                g.qualifiers["label"] = [told]
+                set_label(rec, g, told)
 
 
 def _is_whole(f) -> None:

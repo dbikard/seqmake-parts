@@ -16,7 +16,7 @@ export const meta = {
 
 // Runs from the catalog repo root; `python` must resolve to the env with the
 // requirements.txt deps (biopython/requests) so tools/source_finder.py works.
-const REPO = '/home/dbikard/dna-parts-catalog'
+const REPO = '"$(git rev-parse --show-toplevel)"'
 
 // ---- args ------------------------------------------------------------------
 // Accept any of:

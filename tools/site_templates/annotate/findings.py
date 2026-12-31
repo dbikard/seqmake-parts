@@ -52,11 +52,6 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
-def _carried(changed: str, c: dict) -> str:
-    """What ``_changes_of_piece`` says, to the end of the sentence, in the numbers of the name."""
-    return changed + "."
-
-
 def _one_intron(rec, f, a: int, b: int, rest: tuple) -> bool:
     """Between two stretches of a protein, in their order, stands an intron of 40 to 150 bases: a cut from GT to AG
     leaves a reading frame of the right length."""
@@ -101,7 +96,7 @@ def _turned_round(rec, f, a: int, b: int, rest: tuple) -> bool:
     return (first - early[0] + late[0]) % 3 == 0 and "*" not in _translate(rec, read)
 
 
-def _open_between(rec, f, a: int, b: int, rest) -> bool:
+def _open_between(rec, f, a: int, rest) -> bool:
     """One open frame joins the piece and the other stretch of the protein, about as far apart as in the
     protein itself: it is not broken, but another protein that shares both."""
     x, y, u, v = rest
@@ -165,7 +160,7 @@ def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
             return
 
 
-def _with_changes(f, c: dict) -> str:
+def _with_changes(f) -> str:
     """How the copy differs, in the words of its name: ", with 38 changes"."""
     _, dna, residues = change_tokens(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
     told = [x for x in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", x)]
@@ -242,7 +237,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"{name} without its {_join(lost)} bases",
-                            "text": f"Positions {a:,}\u2013{b:,} of the {c['bp']:,} are here{_with_changes(f, c)}."})
+                            "text": f"Positions {a:,}\u2013{b:,} of the {c['bp']:,} are here{_with_changes(f)}."})
                 if moved := _moved_end(rec, f, a, b, c, seqs.get(slug)):
                     out[-1] |= {"minor": False, "title": f"{name} with {moved[0]}", "text": moved[1]}
                 # a start codon stands right where the match begins: complete, from a later start
@@ -265,7 +260,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
                                         "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                    out[-1]["text"] += f" It carries {_carried(changed, c)}"
+                    out[-1]["text"] += f" It carries {changed}."
                 # a cloning site between the start codon and the rest: the gene is read all the same
                 if slug.startswith("lacZalpha") and "interrupted" not in out[-1]["title"] and a > 1 and (a - 1) % 3 == 0:
                     ring = str(rec.seq + rec.seq).upper()
@@ -298,7 +293,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             whole, in_bases = (seqs.get(slug) or ("", ""))[1].rstrip("*"), text
             in_frame = whole and a % 3 == 1 and _size(f) % 3 == 0 and str(f.extract(rec.seq).translate()).rstrip("*") == whole[a // 3:b // 3]
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                text += f" It is not the same all along: it carries {_carried(changed, c)}"
+                text += f" It is not the same all along: it carries {changed}."
                 forms = c.get("forms") or {}
                 text += "".join(f" {forms[t]['text']}" for t in re.findall(r"[A-Z]\d+[A-Z*]", changed) if t in forms)
                 m = re.match(r"(\d+) ", changed)
@@ -321,7 +316,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
             else:
-                more = beyond_piece(f, a, b, rec, seqs.get(slug), cards)
+                more = beyond_piece(f, a, b, rec, seqs.get(slug))
                 rest = None if more else rest_nearby(f, a, b, rec, seqs.get(slug), cards)
                 if rest:
                     x, y, u, v = rest
@@ -339,7 +334,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         title = f"A circularly permuted relative of {name}"
                         text = (f"Its second part comes first: positions {max((a, b), (x, y))[0]:,}\u2013{max((a, b), (x, y))[1]:,} of {name} are read before positions {min((a, b), (x, y))[0]:,}\u2013{min((a, b), (x, y))[1]:,}, "
                                 "in one reading frame. Many fluorescent sensors are built this way.")
-                    elif c.get("coding") and _open_between(rec, f, a, b, rest):
+                    elif c.get("coding") and _open_between(rec, f, a, rest):
                         title = f"Like {name}, with a stretch that differs"
                         text = (f"One reading frame runs through both stretches that match {name}: positions {a:,}\u2013{b:,} of it are at {s:,}\u2013{e:,}, and {x:,}\u2013{y:,} at {u:,}\u2013{v:,}. "
                                 "Nothing interrupts it, but what stands between them is not the same as in the catalog's part.")
@@ -378,7 +373,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "one protein, with other residues put into it.")
                     cite = {}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
-                    text += f" This part carries {_carried(changed, c)}"
+                    text += f" This part carries {changed}."
             ring = str(rec.seq + rec.seq).upper()
             behind = ring[e - 6:e + 40] if f.location.strand != -1 else str((rec.seq + rec.seq)[(s - 41) % n:(s - 41) % n + 46].reverse_complement()).upper()
             intron = c.get("coding") and b < c["bp"] - 30 and re.search("GTAAGTTTAAA|GTAAGTTTGAT", behind)
@@ -695,7 +690,7 @@ def rest_nearby(f, a: int, b: int, rec, part, cards: dict):
     return best[:4]
 
 
-def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
+def beyond_piece(f, a: int, b: int, rec, part) -> str:
     """What the match of a piece leaves out: the same protein written with other codons, the rest of the
     protein read in the other order, or the same bases behind a small insertion."""
     n, st, size = len(rec.seq), f.location.strand, _size(f)

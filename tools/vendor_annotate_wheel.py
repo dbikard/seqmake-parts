@@ -40,7 +40,6 @@ def main() -> None:
     repo = a.seqmake.expanduser().resolve()
     commit = _git(repo, "rev-parse", "--verify", a.commit + "^{commit}")
     version = _git(repo, "describe", "--tags", "--always", commit)
-    source = _git(repo, "remote", "get-url", "origin")
 
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "src"
@@ -62,7 +61,7 @@ def main() -> None:
         shutil.copyfile(src / PACKAGE / "RULES.md", DEST / "RULES.md")
 
     meta = {
-        "source": source,
+        "source": "seqmake",
         "path": PACKAGE,
         "wheel": wheel.name,
         "version": version,

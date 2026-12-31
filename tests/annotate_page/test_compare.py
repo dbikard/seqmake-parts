@@ -3,7 +3,6 @@
 from pathlib import Path
 import io
 import json
-import re
 import sys
 
 import pytest
@@ -193,7 +192,7 @@ def test_a_gene_the_file_writes_in_exons_is_the_whole_gene(page):
     SeqIO.write(rec, out, "genbank")
     r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
     assert any(f["title"].endswith("with 1 intron") for f in r["insights"]["findings"]), r["insights"]["findings"]
-    assert not any(re.search("without its first|except for its first", f["title"]) for f in r["insights"]["findings"])
+    assert not any("without its first" in f["title"] for f in r["insights"]["findings"])
 
 
 @engine

@@ -46,16 +46,15 @@ is one contiguous sequence deployed as a single unit; a **collection**
 (`collections.json`) is a browse-together family that is never itself one sequence — same
 function ≠ a part unless it ships as one sequence.
 
-A part is a **candidate** (a bare sequence + minimal info) until it becomes a
-**curated record** — sourced provenance, SO-typed main feature, located sub-features,
-references and functional_claims — *and* gains a curated `.md`; then it moves to
-`parts/validated/` and is **validated**. `tools/validate_parts.py` enforces the
+**Candidate** and **validated** say only whether a part has a curated documentation page.
+Most candidates are complete records: sourced, annotated, with references and claims. A part
+that also gains a curated `.md` moves to `parts/validated/` and is **validated**. `tools/validate_parts.py` enforces the
 *machine-checkable* part of that bar: sourced provenance, an SO-typed main
 feature, ≥1 cited reference, ≥1 functional_claim with a cited source (or a
 page that cites one: never write a claim to fill the slot), and a
 non-empty `.md`. Located sub-features are an authoring expectation, not gated.
 The authoring agent writes that `.md`, so a full `/add-part` run yields a validated
-part directly; a part dropped in with only a sequence stays a candidate. Independently,
+part directly; a part without that page stays a candidate. Independently,
 every `functional_claim` carries a verification lifecycle — `analysis_status`
 (`pending` → `verified`, or `sources-pending` / `flagged`) plus a `cross_checked`
 flag — alongside its orthogonal `confidence` and `usefulness` scores: a part can be
@@ -213,7 +212,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **A variant annotates its changes, and no sub-feature reads like a mutation.** A part that declares
   `variant_of` carries one `misc_feature` per change from that part. Its name says what is there, then what the
   original has: `V184 (A in blaTEM-1)` in a protein, `base T148 (C in ColE1)` in DNA, `extra GCC (not in X)`,
-  `lacks TATA (present in X)`. Never `A184V` or `c148t` (owner's rule, 2026-12-30): on a plasmid that is how a
+  `lacks TATA (present in X)`. Never `A184V` or `c148t`: on a plasmid that is how a
   difference between the copy and the part is written, and a reader could not tell the two apart. `tools/variant_features.py
   --write` computes them from the two sequences, and `tools/check_library.py`
   proves them: undoing the annotated changes must give the original back. The
@@ -229,7 +228,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   (a repeat, not a footprint: `phO` is Abbas et al.'s 24 bp inverted repeat, not
   their 30 bp footprint). An operator sub-feature inside a promoter takes the
   operator part's name, feature type and bases on its strand, and the promoter
-  declares it with `component` (owner's rule, 2026-12-02). A copy with changes is
+  declares it with `component`. A copy with changes is
   named after the part it is in (`tetO2 (Pmyc1tetO form)`), and its note says which bases differ. Never draw an
   operator's extent by hand. The feature type matters to seqmake: an engine keeps
   the promoter's child and drops a standalone operator match only when the two
@@ -275,7 +274,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   then cites it — or `evidence="predicted"` when it is the curator's reading of the
   sequence with no positional source. A predicted box is allowed only when these
   criteria pick exactly one reading, applied mechanically by
-  `tools/promoter_boxes.py` (owner's rule, 2026-11-17; spacing and start distance
+  `tools/promoter_boxes.py` (spacing and start distance
   after Harley & Reynolds 1987, where 92% of 263 *E. coli* promoters had a
   17 ± 1 bp spacer and 75% of starts lay 7 ± 1 bases after the -10):
   1. a -35 and a -10 hexamer with a 16-18 bp spacer;
@@ -402,8 +401,7 @@ gives the papers' number (E166K) and the scheme.
    other form is not a part: the main part's `sequence_source` or
    description names how it differs. Source each form to the earliest public deposit
    that carries it exactly. These thresholds are applied as written: a count just
-   under one is under it. (Owner's rules, 2026-12-10, for this paragraph and the
-   three below.)
+   under one is under it.
 
    **Minimal sites.** A site whose minimal functional sequence was confirmed
    experimentally (by deletion, truncation or mutation: a recombination, integration,
@@ -432,14 +430,13 @@ gives the papers' number (E166K) and the scheme.
    recommend or distribute, not all of them. An element under 20 bp can match by chance:
    it needs an exact match or its proper context to be drawn on a plasmid, and if the
    engine cannot ensure that, it waits. An element that no route admits is one
-   group's lineage, not a part. (Owner's decision, 2026-12-22; it also replaces the
-   2026-12-10 definition of a common form above.)
+   group's lineage, not a part.
 
    *Completes a set.* A part that others in the catalog need in order to work, or a missing
    member of a short published series, is added even when it meets neither route above: a
    reader who finds the piggyBac ends needs the transposase. It still needs a public
    sequence and a source for what it does. A set is what works together, not everything of
-   a similar type. (Owner's decision, 2026-12-26.)
+   a similar type.
 
    **A part no plasmid carries.** An existing part whose exact form has no public
    deposit and no carrier in the sample is re-sourced to the most common carried form,
@@ -551,9 +548,8 @@ gives the papers' number (E166K) and the scheme.
    internal structure, ≥1 cited reference, ≥1 functional_claim with a cited
    source or a page that cites one), move the `.json` to `parts/validated/` and write the curated
    `parts/validated/<slug>.md` (sections: Origin, Properties, Use, References) — the
-   agent writes this, so a fully-researched part is validated, not left a candidate.
-   Re-run step 7 (`validate_parts.py` enforces the bar). Leave a part in
-   `candidate/` only when it is genuinely bare (sequence + minimal info).
+   agent writes this. Re-run step 7 (`validate_parts.py` enforces the bar). Without such a
+   page the part stays in `candidate/`: that says nothing against its record.
 9. **Commit + open a PR** with the `<slug>.json`, the generated `.gb`,
    `catalog.json`, and `catalog.ttl`/`.jsonld`. The independent `cross-check` pass
    later promotes claims to `analysis_status: verified` (earned by reading the
@@ -565,7 +561,7 @@ Automate every change that can be **mechanically verified**; ask a human only wh
 decision is genuinely hard. The engine already emits the signals that separate the two —
 classify each proposed change after the merge dry-run + gates.
 
-**Auto-apply** (write → gates → commit, no human gate) when ALL hold — the change is
+**Auto-apply** (write → gates → pull request, no question first) when ALL hold — the change is
 *additive, verified, and reversible*:
 - **Sourced**: the sequence is source-verified (independent re-fetch + compare), or
   unchanged for an existing part.
@@ -582,9 +578,9 @@ classify each proposed change after the merge dry-run + gates.
 - **Gates pass**: `validate_parts` · `build_gb` · `build_catalog` · `build_rdf` ·
   `check_content` · `pyshacl` · `pytest` all green.
 
-Because every change is git-reversible and fully verified, an auto-apply change may be
-**committed without asking** — to `main` where direct commits are permitted, otherwise via
-an auto-merged PR per the repo's push policy.
+Because every change is git-reversible and fully verified, an auto-apply change goes into a
+pull request without asking. `main` is protected: nothing is committed to it directly, and a
+pull request is merged by a maintainer once its checks pass.
 
 **Escalate to a human** when ANY holds — the decision is *hard* or *not cleanly
 reversible*:
@@ -600,7 +596,7 @@ reversible*:
 - a **gate fails** that re-synthesis cannot fix.
 
 In short: the mechanically-verifiable additive layer (sourcing, annotation, claims,
-synonyms, notes) **auto-lands**; only part-identity / boundary judgments and verification
+synonyms, notes) **needs no question first**; only part-identity / boundary judgments and verification
 failures need a human.
 
 ## Minimal record shape

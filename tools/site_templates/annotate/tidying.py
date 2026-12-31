@@ -7,7 +7,7 @@ from Bio.Seq import Seq
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, _label, _overlap, _rename_in_fusion, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import PART_IRI, _label, _overlap, _rename_in_fusion, _size, bounds, is_piece_of_part, set_label, slug_of, top_parts
 from naming import _free_children, known_form
 
 
@@ -148,11 +148,7 @@ def other_origins(rec, cards: dict) -> None:
             continue
         if f.type == "rep_origin" and count and int(count[1]) > 0.05 * _size(f):
             f.qualifiers["related"] = ["yes"]
-            new = f"related to {raw}"
-            for g in rec.features:
-                if raw in map(str, g.qualifiers.get("parent", [])):
-                    g.qualifiers["parent"] = [new]
-            f.qualifiers["label"] = [new]
+            set_label(rec, f, f"related to {raw}")
 
 
 def _starts_a_gene(f, rec) -> bool:
@@ -231,10 +227,7 @@ def tidy(rec, cards: dict) -> None:
                 and any(g is not f and slug_of(g) == slug_of(f) and is_piece_of_part(g, cards) for g in parts):
             continue                    # another piece of it stands elsewhere: the range tells them apart
         used[name] = k
-        for g in rec.features:
-            if raw in map(str, g.qualifiers.get("parent", [])):
-                g.qualifiers["parent"] = [new]
-        f.qualifiers["label"] = [new]
+        set_label(rec, f, new)
         f.qualifiers["note"] = ["A few bases shorter than the catalog's sequence.", *f.qualifiers.get("note", []),
                                 *([f"original_label: {name}"] if new != name else [])]
 

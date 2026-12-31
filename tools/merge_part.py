@@ -1,14 +1,12 @@
 """Additive, review-status-aware merge of a proposed part record into an existing one.
 
-The ``/add-part`` capability (live spec: ``AUTHORING.md``; design rationale:
-``proposals/archive/unified-add-part.md``) runs a
-proposal-only research workflow and then MERGES its output into the canonical
+The ``/add-part`` capability (see ``AUTHORING.md``) runs a proposal-only research workflow and then MERGES its output into the canonical
 ``parts/<status>/<slug>.json``. Re-running on a candidate/validated part is where a
 machine pass can silently destroy human-reviewed knowledge, so the merge policy is
 specified once -- here -- and this is the only thing that writes claims into an
 existing record.
 
-Policy (full text in the proposal; trust model: proposals/cross-check/CLAIM-MODEL.md):
+Policy (trust model: proposals/cross-check/CLAIM-MODEL.md):
 
 * Protection axis: a claim is **protected** once it has been independently verified
   (``cross_checked == true``). Verified knowledge is what a machine merge must never

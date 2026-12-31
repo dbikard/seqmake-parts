@@ -489,7 +489,7 @@ def _at_2a(rec, o) -> list:
     return out
 
 
-def short_gaps(rec, own=(), known=()) -> list[dict]:
+def short_gaps(rec, known=()) -> list[dict]:
     """The stretches too short for a line of their own, longest first: a page that shows
     none would read as if everything had been explained."""
     n = len(rec.seq)

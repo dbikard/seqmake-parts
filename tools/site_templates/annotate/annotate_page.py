@@ -98,7 +98,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
         except Exception as e:  # noqa: BLE001 - reported to the visitor
             raise InputError("This does not look like a complete SnapGene file. In SnapGene, "
                              "File > Export as GenBank gives one this page can read.") from e
-        return _fresh(rec, name, notes), notes, True
+        return _fresh(rec, name), notes, True
     if data[:4] in (b"PK\x03\x04", b"%PDF") or data[:3] == b"ABI" or b"\x00" in data[:4000]:
         raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
                          "SnapGene (.dna) and plain text.")
@@ -115,7 +115,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
             raise InputError("No GenBank record found.")
         if len(recs) > 1:
             notes.append(f"The file holds {len(recs)} records; the first one is annotated.")
-        return _fresh(recs[0], stem or recs[0].name or name, notes), notes, True
+        return _fresh(recs[0], stem or recs[0].name or name), notes, True
     if stripped.startswith(">"):
         recs = []
         for entry in re.split(r"(?m)^>", stripped)[1:]:
@@ -124,13 +124,13 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
             recs.append(SeqRecord(Seq(re.sub(r"\s", "", body)), id=(title.split() or [""])[0], description=title))
         if len(recs) > 1:
             notes.append(f"The file holds {len(recs)} sequences; the first one is annotated.")
-        return _fresh(recs[0], stem or recs[0].id or name, notes), notes, False
+        return _fresh(recs[0], stem or recs[0].id or name), notes, False
     bases = re.sub(r"[\s\d/]", "", text).upper()
     rec = SeqRecord(Seq(bases), id=name, name=name)
-    return _fresh(rec, name, notes), notes, False
+    return _fresh(rec, name), notes, False
 
 
-def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
+def _fresh(rec: SeqRecord, name: str) -> SeqRecord:
     try:
         seq = str(rec.seq).upper().replace("U", "T")
     except UndefinedSequenceError as e:
@@ -569,7 +569,6 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
         m = re.search(r" with (\d+ (?:difference|base change)s?(?:, without .*)?)$", told.get((row["slug"], row["start"], row["end"]), ""))
         if m and re.search(r"\d differences$", row["unlike"]):
             row["unlike"] = m[1]
-    n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
     theirs = fill_gaps(rec, found.pop("unmatched"))
     rec.features += theirs
@@ -582,5 +581,5 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,
         **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
-        "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features), "n_primers": n_primers,
+        "n_primers": n_primers,
     })

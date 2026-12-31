@@ -32,7 +32,6 @@ self.fetch = async (...a) => {              // Pyodide's own downloads are count
 };
 
 async function boot() {
-  const t0 = performance.now();
   cfg = await (await get("config.json")).json();
   self.postMessage({ type: "status", text: "Loading the annotation engine…" });
   // the catalog and the page's Python come down while Python starts
@@ -54,7 +53,6 @@ async function boot() {
   step(.9);
   info.release = bundle.release || null;
   info.parts = bundle.parts || {};
-  info.load_s = +((performance.now() - t0) / 1000).toFixed(1);
   info.files = performance.getEntriesByType("resource").map((e) => e.name);
   self.postMessage({ type: "ready", info });
   // Fill the engine's indexes while the visitor looks for their file, unless they were faster.

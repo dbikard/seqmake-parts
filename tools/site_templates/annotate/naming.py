@@ -8,7 +8,7 @@ import re
 from seqmake.annotate.label_format import MAX_INLINE_CHANGES, WORN, canonical_library_name, change_tokens, piece_range
 
 from record import (
-    _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, slug_of,
+    _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, set_label, slug_of,
     count_changes, open_intron, top_parts)
 
 
@@ -76,10 +76,7 @@ def full_names(rec, cards: dict) -> None:
                 new = re.sub(rf"(?<![\w]){re.escape(m[1])}(?![\w(])", m[0], new)
         new = _front(rec, f, cards) + new
         if new != raw:
-            for g in rec.features:
-                if raw in map(str, g.qualifiers.get("parent", [])):
-                    g.qualifiers["parent"] = [new]
-            f.qualifiers["label"] = [new]
+            set_label(rec, f, new)
 
 
 def counted_changes(rec, seqs: dict) -> None:
@@ -133,10 +130,7 @@ def changes_in_fusions(rec) -> None:
             put = f"{base} {change if change.startswith('[') else '[' + ', '.join(change.replace(',', '').split()) + ']'}" if change else base
             told, at = told[:hit.start()] + put + told[hit.end():], hit.start() + len(put)
         if told != raw:
-            for g in rec.features:
-                if raw in map(str, g.qualifiers.get("parent", [])):
-                    g.qualifiers["parent"] = [told]
-            f.qualifiers["label"] = [told]
+            set_label(rec, f, told)
 
 
 def name_by_what_fills_it(rec, cards: dict) -> None:
@@ -192,10 +186,7 @@ def name_stretches(rec, own: list, cards: dict) -> None:
             if len(fills) == 1:
                 new = new.replace(token, fills.pop())
         if new != raw:
-            for g in rec.features:
-                if raw in map(str, g.qualifiers.get("parent", [])):
-                    g.qualifiers["parent"] = [new]
-            f.qualifiers["label"] = [new]
+            set_label(rec, f, new)
 
 
 def _free_children(rec, raw: str) -> None:

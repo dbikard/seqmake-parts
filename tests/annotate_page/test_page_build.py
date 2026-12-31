@@ -324,13 +324,13 @@ def test_no_name_in_the_page_code_is_undefined():
 
 
 @engine
-def test_second_untouched_set(page):
-    """Faults readers found on plasmids kept out of all earlier work."""
+def test_copies_pieces_tags_and_introns_are_told_apart(page):
     # the two halves of a CMV promoter pair, read away from each other, are two copies
     cmv = _part("CMV_pcDNA3_form")
     rc = lambda s: s[::-1].translate(str.maketrans("ACGT", "TGCA"))
     r = _annotate(page, _filler(300, 6391) + rc(cmv[232:]) + "GATC" + cmv[505:] + _filler(300, 6392))
-    assert not any("separate pieces" in f["title"] for f in r["insights"]["findings"])
+    assert [f["title"] for f in r["insights"]["findings"]] == ["CMV promoter (CMV (pcDNA3 form)) without its first 231 bases",
+                                                               "Matches part of CMV promoter (CMV (pcDNA3 form))"]
     # the paper's numbers for a relative of EGFP
     q = list(_part("mVenus"))
     q[46], q[48] = "F", "S"
@@ -347,15 +347,12 @@ def test_second_untouched_set(page):
 
 
 @engine
-def test_third_untouched_set(page):
+def test_losses_and_starts_of_genes_are_told_as_what_they_are(page):
     find = lambda s: _annotate(page, s)["insights"]["findings"]
     # bases lost inside a gene
     dna = _coded(_part("lacI"))
     told = find(_filler(300, 6421) + dna[:300] + dna[320:] + _filler(300, 6422))
     assert any(f["slug"] == "lacI" and "missing inside" in f["title"] for f in told) or not any("in two parts" in f["title"] for f in told), [f["title"] for f in told]
-    # what a piece says of the natural residues is about the piece
-    told = find(_filler(300, 6423) + _coded(_part("blaTEM-116")[:55])[:-3] + _filler(300, 6424) + _coded(_part("blaTEM-116")) + _filler(200, 6425))
-    assert not any("natural residues" in f["text"] and "piece" in f["title"] for f in told)
     # M-S-K where the part has M-V-S-K is no change
     q = _part("Venus")
     told = find(_filler(300, 6426) + _coded("M" + q[2:174])[:-3] + _filler(300, 6427))

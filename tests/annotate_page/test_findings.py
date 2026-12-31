@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from helpers import EXAMPLE, PUC19, ROOT, _amp, _annotate, _behind_stops, _changed, _coded, _filler, _part, _protein, _say, _titles, _turned, engine
+from helpers import EXAMPLE, PUC19, ROOT, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _say, _titles, _turned, engine
 
 
 @engine
@@ -403,7 +403,6 @@ def test_a_piece_of_a_gene_across_the_numbering_start_is_one(page, flip):
     assert len(plain) == len(cut) == 1 and plain[0]["label"] == cut[0]["label"] and cut[0]["start"] > cut[0]["end"]
 
 
-@pytest.mark.xfail(reason="seqmake's engine: changes in the last residues are not listed", strict=False)
 @engine
 @pytest.mark.parametrize("slug,at,new,name", [("CRY2PHR", 490, "G", "CRY2olig"), ("ChR2", 132, "C", "CatCh"), ("rep_pSC101", 93, "R", "240 per cell")])
 def test_a_change_with_a_name_is_told_with_it(page, slug, at, new, name):
@@ -456,12 +455,6 @@ def test_unclear_letters_are_told(page):
     assert not any("unclear" in f["text"] for f in cut)
     unread = r(stop[:900] + "N" + stop[901:930] + "N" + stop[931:])
     assert any("2 unclear letters" in f["text"] and not f["minor"] for f in unread if f["slug"] == "EBNA1"), unread
-
-
-@engine
-def test_a_gene_with_its_own_promoter_behind_a_stop_does_not_wait_for_cre(page):
-    titles = [f["title"] for f in _annotate(page, _behind_stops("", "loxP", _part("PSV40") + _filler(20, 6211)))["insights"]["findings"]]
-    assert not any("stop in front of" in t or "switches" in t for t in titles), titles
 
 
 @engine

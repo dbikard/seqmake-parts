@@ -23,9 +23,9 @@ schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
   schema-valid `<slug>.json` skeleton (main feature + SO `db_xref`) to start from;
   edit the JSON, never the generated `.gb`.
 
-Parts are split by **curation tier**: a **candidate** (`parts/candidate/`) is a
-bare sourced sequence; a **validated** part (`parts/validated/`) clears the
-completeness bar *and* carries a curated `<slug>.md`. The exact bar, the tiers, and
+Parts are split by whether they have a curated documentation page: a **validated** part
+(`parts/validated/`) clears the completeness bar *and* carries a curated `<slug>.md`; a
+**candidate** (`parts/candidate/`) has no such page, however complete its record. The exact bar, the tiers, and
 the separate per-claim **verification lifecycle** (`analysis_status`:
 `pending → verified`, or `sources-pending` / `flagged`; plus `cross_checked`,
 `confidence`, `usefulness`) are defined in [`AUTHORING.md`](AUTHORING.md) and

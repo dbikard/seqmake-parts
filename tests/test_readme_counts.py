@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from readme_counts import rewrite  # noqa: E402
+from readme_counts import README, counts, rewrite  # noqa: E402
 
 N = {"parts": 10, "sourced": 9, "deposit": 7, "claims": 5, "quoted": 4, "verified": 2, "flagged": 1, "retired": 3}
 
@@ -24,3 +24,9 @@ def test_rewrite_updates_every_count():
 def test_rewrite_is_idempotent():
     once = rewrite("**8 parts** for molecular", N)
     assert rewrite(once, N) == once
+
+
+def test_the_readme_counts_are_current():
+    text, n = README.read_text(encoding="utf-8"), counts()
+    assert rewrite(text, n) == text, "run python tools/readme_counts.py"
+    assert f"**{n['parts']} parts**" in text and f"**{n['claims']} functional claims**" in text      # the sentences are there to be kept current
