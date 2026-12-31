@@ -3,7 +3,7 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.4.0.
+the files, so it always matches them. This is version 1.5.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
@@ -31,6 +31,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 | `provenance` | group |  | Where the sequence comes from: 'sequence_source' names the public record and the positions in it, 'closest_deposit' the nearest record when none is identical. |
 | `functional_claims` | list |  | Statements about what the part does, each with its source and how it was checked. |
 | `part_type` | text |  | The one plain word the part is filed under (see the list below). Every part has one. |
+| `subtypes` | list of texts |  | The narrower kinds the part belongs to, for the types that have them (see the list below), such as 'purification' for a tag. |
 | `hosts` | list of texts |  | The organisms the part is meant to work in (see the list below). |
 | `marker` | text |  | For a resistance gene, the short name of the resistance it gives, such as 'AmpR'. |
 | `variant_rationale` | text |  | For a protein part that differs from its UniProt entry on purpose: why. |
@@ -250,6 +251,26 @@ Each entry of `pairs` in `replicons.json`.
 | `switch` | Light- or drug-controlled protein | Changes activity, binding or location when light shines or a small molecule is added: channelrhodopsins, light-sensitive domains, dimerizers, designer receptors. |
 | `protein` | Protein | Any other protein or domain: degrons, dimerization domains, antibody regions, light-gated channels, enzymes. |
 
+Some types have narrower kinds, for `subtypes`:
+
+| Type | Value | Name | Meaning |
+| --- | --- | --- | --- |
+| `recombination_site` | `recombinase_site` | Site for Cre, FLP and similar | Short site of a recombinase that removes, flips or exchanges the DNA between two copies. |
+| `recombination_site` | `att` | Attachment site (att) | Site where a phage or a mobile element inserts itself into a chromosome, used to insert plasmids. |
+| `recombination_site` | `gateway` | Gateway site | Site of the Gateway cloning system. |
+| `recombination_site` | `homology_arm` | Homology arm | Copy of a chromosome or virus region, for insertion by homologous recombination. |
+| `tag` | `epitope` | Detection with an antibody | Short piece that an antibody or nanobody recognizes, to see or pull down the protein it is fused to. |
+| `tag` | `purification` | Purification | Holds the protein on a column or resin, from which it is then released. |
+| `tag` | `solubility` | Solubility | Helps the protein it is fused to fold and stay soluble. |
+| `tag` | `labeling` | Labeling with a dye or biotin | Takes up a dye, biotin or another small molecule, by itself or with an enzyme. |
+| `tag` | `covalent` | Covalent joining to a partner | Forms a covalent bond with a partner protein, peptide or DNA. |
+| `tag` | `proximity` | Finding nearby proteins | Enzyme that marks the proteins near the one it is fused to. |
+| `linker_cleavage` | `linker` | Linker | Keeps two fused proteins or domains apart. |
+| `linker_cleavage` | `protease_site` | Protease site | Is cut by a protease, to remove a tag or separate two proteins. |
+| `linker_cleavage` | `2a` | 2A peptide | Gives separate proteins from one mRNA. |
+| `linker_cleavage` | `intein` | Self-cleaving intein | Cuts itself off the protein it is fused to. |
+| `linker_cleavage` | `split_intein` | Split intein | One half of a pair that joins two protein pieces into one. |
+
 ## Organisms
 
 With their numbers in the NCBI Taxonomy.
@@ -415,6 +436,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.5.0 | 2027-01-01 | Tags, linkers and recombination sites say their kind in subtypes. Seven collections of parts by use are gone: subtypes replaces them. |
 | 1.4.0 | 2026-12-30 | Compatibility is written in replicons.json only, never on a part. The papers cited there and for copy numbers are described once, in papers.json. |
 | 1.3.1 | 2026-12-30 | Origins are called compatible or incompatible throughout; nothing in a file changes. |
 | 1.3.0 | 2026-12-30 | Two facts have a fixed form: constitutive (promoters) and temperature_sensitivity (origins and their proteins). |

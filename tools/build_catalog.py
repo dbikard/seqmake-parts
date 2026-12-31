@@ -160,6 +160,7 @@ def parse_part(gb_path: Path) -> dict | None:
         "so_name": main_so_name,
         # What a bench biologist calls it (schema/part_types.json).
         "part_type": canon.get("part_type"),
+        "subtypes": canon.get("subtypes") or [],
         "hosts": list(hosts),
         "synonyms": list(q.get("synonym", [])),
         # Collection membership is self-declared on the part's main feature
@@ -301,7 +302,9 @@ def retired_entries(retired: dict) -> list[dict]:
 def part_types_summary(parts: list[dict]) -> list[dict]:
     """The part types (schema/part_types.json) in display order, with counts."""
     return [{"id": tid, "label": t["label"], "definition": t["definition"],
-             "n_parts": sum(p.get("part_type") == tid for p in parts)} for tid, t in PART_TYPES.items()]
+             "n_parts": sum(p.get("part_type") == tid for p in parts)}
+            | ({"subtypes": [{**s, "n_parts": sum(p.get("part_type") == tid and s["id"] in p.get("subtypes", []) for p in parts)}
+                             for s in t["subtypes"]]} if "subtypes" in t else {}) for tid, t in PART_TYPES.items()]
 
 
 def load_hosts() -> dict[str, dict]:
@@ -339,6 +342,8 @@ def build_agent_index(manifest: dict) -> dict:
             "sourced": p["sourced"],
             "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
         }
+        if p.get("subtypes"):
+            entry["subtypes"] = p["subtypes"]
         if p.get("hosts"):
             entry["hosts"] = p["hosts"]
         if p.get("synonyms"):
@@ -459,7 +464,8 @@ Prefer verified claims. When you use one, give its source and its status, and VE
 ## Part types and hosts
 
 `part_type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
-tag, ...). `hosts` lists where the part is meant to work. The index defines the values of both in
+tag, ...); `subtypes` says more for tags, linkers and recombination sites (`purification`, `2a`,
+`gateway`). `hosts` lists where the part is meant to work. The index defines the values of both in
 `part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 

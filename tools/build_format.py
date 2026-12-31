@@ -120,6 +120,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]
     out += ["\n## Compatibility of plasmid origins\n\nEach entry of `pairs` in `replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
             "\n## Types of parts\n", _table(("Type", "Name", "Meaning"), [(f"`{t['id']}`", t["one"], t["definition"]) for t in types]),
+            "\nSome types have narrower kinds, for `subtypes`:\n", _table(("Type", "Value", "Name", "Meaning"), [(f"`{t['id']}`", f"`{s['id']}`", s["label"], s["definition"]) for t in types for s in t.get("subtypes", ())]),
             "\n## Organisms\n\nWith their numbers in the NCBI Taxonomy.\n",
             _table(("Value", "Name", "NCBI Taxonomy"), [(f"`{k}`", h["label"], ", ".join(obo("NCBITaxon", n) for n in h["taxon"])) for k, h in hosts.items()]),
             "\n## Substances\n\nInducers and antibiotics, with their numbers in ChEBI.\n",

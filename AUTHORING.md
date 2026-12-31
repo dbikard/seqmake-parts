@@ -43,7 +43,7 @@ step 1. Evidence that a span is "used as a unit": a registry/standard identifier
 conventional name, primary literature or common constructs deploying *just* that span, or
 a recognized minimal/standard form — in **≥2 independent contexts**. A **composite part**
 is one contiguous sequence deployed as a single unit; a **collection**
-(`collections.json`) is a browse-together family that is never itself one sequence — same
+(`collections.json`) is a published series, never itself one sequence — same
 function ≠ a part unless it ships as one sequence.
 
 **Candidate** and **validated** say only whether a part has a curated documentation page.
@@ -317,18 +317,18 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   store part names and bases on plasmids sync from it. Run
   `python tools/changes.py record` before opening the PR; CI fails a PR whose
   changes are not recorded.
-- **Declare collection membership on the part.** A part joins a family (a vector
-  series, a promoter set, an inducible-sensor kit) with a repeatable
-  `collection="<id>"` qualifier on its main feature — membership always lives on
-  the parts, never in a central file. Give the collection its display prose in the
-  top-level `collections.json` keyed by the same `<id>` (`name`, `description`,
-  `source`, optional `references` and `resources`); the build groups members into a
-  collection page and a "Browse by collection" hub.
+- **A published set is a collection.** Parts made and measured as one series, such as the
+  Anderson promoters, name it with a `collection="<id>"` qualifier on the main feature;
+  `collections.json` holds its name, description, `source` and references. What a part is
+  used for is not a collection: that is its `subtypes`, below.
 - **File the part under one type.** The top-level `part_type` is the plain word a
   bench scientist would use (`promoter`, `resistance`, `tag`...), from
   `schema/part_types.json`, which defines each. A part has one type: the use it is
   best known for. `validate_parts.py` requires it and refuses a type that contradicts
   the main feature's Sequence Ontology term. `new_part.py --part-type` stamps it.
+- **Name the kind of a tag, a linker or a recombination site.** `subtypes` lists the narrower
+  kinds of these types (`schema/part_types.json`), and a part can have several: MBP is a
+  tag for `purification` and `solubility`. Leave it out when none fits.
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
   lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, the bacterial
   groups people choose as a chassis (`pseudomonas`, `agrobacterium`, `bacteroides`,

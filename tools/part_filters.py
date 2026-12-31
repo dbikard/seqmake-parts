@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import key_facts
+from part_types import PART_TYPES
 
 ROOT = Path(__file__).resolve().parent.parent
 COPIES = (("1 to 10", 0, 10), ("10 to 50", 10, 50), ("50 to 200", 50, 200), ("Over 200", 200, float("inf")))
@@ -55,6 +56,10 @@ def sensitive_form(part: dict, by_slug: dict) -> list[str]:
             if s in by_slug and _claims(by_slug[s], "temperature_sensitivity")]
 
 
+def subtype(part: dict, _) -> list[str]:
+    return [s["label"] for s in PART_TYPES[part["part_type"]].get("subtypes", ()) if s["id"] in part.get("subtypes", ())]
+
+
 def drug(part: dict, _) -> list[str]:
     return [x for m in key_facts.as_list(part.get("marker")) for x in key_facts.selected_with(m)]
 
@@ -89,7 +94,9 @@ FILTERS = {
     "promoter": (("regulation", "Regulation", regulation), ("inducer", "Induced by", inducer), ("regulator", "Controlled by", partner("regulator", "switch"))),
     "operator": (("regulator", "Bound by", partner("regulator", "switch")),),
     "fluorescent": (("color", "Color", color),),
-    "recombination_site": (("enzyme", "Recombinase", partner("recombinase")),),
+    "tag": (("for", "Used for", subtype),),
+    "linker_cleavage": (("kind", "Kind", subtype),),
+    "recombination_site": (("kind", "Kind", subtype), ("enzyme", "Recombinase", partner("recombinase")),),
     "recombinase": (("site", "Its sites", partner("recombination_site")),),
     "rna": (("protein", "Works with", partner("editing", "regulator")),),
 }

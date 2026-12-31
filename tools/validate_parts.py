@@ -209,6 +209,12 @@ def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     return out
 
 
+def _subtype_problems(name: str, data: dict) -> list[str]:
+    """``subtypes`` is optional; each one belongs to the part's own type (schema/part_types.json)."""
+    known = {s["id"] for s in part_types().get(data.get("part_type"), {}).get("subtypes", ())}
+    return [f"{name}: subtype {s!r} is not one of the type {data.get('part_type')!r}" for s in data.get("subtypes") or [] if s not in known]
+
+
 def _names_organism(text: str, names: list[str]) -> bool:
     """One of ``names`` starts a word of ``text`` (Bacillus, not Lactobacillus)."""
     return any(re.search(r"(?<!\w)" + re.escape(n), text, re.I) for n in names)
@@ -285,6 +291,7 @@ def problems() -> list[str]:
             out.extend(key_facts.problems(jf.name, data))
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
+            out.extend(_subtype_problems(jf.name, data))
             out.extend(_part_type_problems(jf.name, data, types))
             out.extend(replicons.misplaced(jf.name, data))
             md = jf.with_suffix(".md")
