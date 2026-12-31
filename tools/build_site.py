@@ -944,15 +944,6 @@ def part_file(slug: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path else {}
 
 
-def own_marks(slug: str) -> list | None:
-    """The single residues that make an engineered protein what it is, as [position, natural residue, residue here]."""
-    d = part_file(slug)
-    if d.get("molecule_type") != "protein":
-        return None
-    return [[f["start"] + 1, m[1], m[2]] for f in d["features"][1:] if f["end"] - f["start"] == 1
-            and (m := re.fullmatch(r"([A-Z])\d+([A-Z])", f["qualifiers"]["label"][0])) and d["sequence"][f["start"]] == m[2]] or None
-
-
 def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
     """What each part says of its sub-features, for the annotate page: part -> name -> note. A name that
     stands for several copies with different notes is left out: the page could not tell them apart."""
@@ -989,7 +980,6 @@ def page_notes(slug: str) -> dict:
     found["relatives"] = _NAMED.get(slug)
     if counted := residue_numbering.ranges(part_file(slug)):
         found["numbering"], found["scheme"] = [[a, b, -o] for a, b, o in counted], residue_numbering.scheme(part_file(slug))
-    found["marks"] = own_marks(slug)
     found["met"] = part_file(slug).get("molecule_type") == "protein" and part_file(slug)["sequence"][0] == "M"
     return {k: v for k, v in found.items() if v}
 
@@ -1003,16 +993,14 @@ def part_card(p: dict) -> dict:
     names and the facts that say what it is."""
     syn = [s for s in (p.get("synonyms") or []) if s != p["name"]]
     length = p.get("length")
-    unit = "aa" if p.get("kind") == "protein" else "bp"
     coding = p.get("feature_type") in ("CDS", "protein_domain")
     return {"name": p["name"], "synonyms": syn[:6], "all_names": syn, "type": tlabel(p),
-            "length": f"{length} {unit}" if length is not None else "",
             "bp": (length or 0) * (3 if p.get("kind") == "protein" else 1),
             "feature_type": p.get("feature_type"), "coding": coding,
             "part_type": p.get("part_type") or "", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
             "marker": p.get("marker") or "", **page_notes(p["slug"]),
             "common": common_name(p), "hosts": annotate_hosts(p.get("hosts") or []),
-            "copies": copy_numbers(p), "status": p.get("status"), "sourced": bool(p.get("sourced")),
+            "copies": copy_numbers(p),
             "about": _first_sentence(p.get("description", ""))}
 
 

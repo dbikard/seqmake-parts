@@ -12,7 +12,7 @@ from seqmake.annotate.qualifiers import is_minor
 from record import (
     open_intron,
     glows, _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _join, _names, _overlap, _overlap_span, _pct,
-    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
+    _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, set_label, slug_of, top_parts)
 from naming import colour
 
 
@@ -290,10 +290,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                         **({"source": known["source"], "url": known["url"]} if known else {}),
                         "text": "Bases added or lost inside the gene split it over more than one reading frame."
                                 + (f" {known['text']}" if known else "")})
-        f.qualifiers["label"] = [label]
-        for g in rec.features:
-            if raw in map(str, g.qualifiers.get("parent", [])):
-                g.qualifiers["parent"] = [label]
+        set_label(rec, f, label)
     return out
 
 

@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    _called, _covered, _key, _label, _names, _overlap, _size, bounds, coverage_mask, own_label, slug_of, top_parts)
+    _covered, _key, _label, _names, _overlap, _size, bounds, coverage_mask, own_label, slug_of, top_parts)
 
 
 _SKIP_OWN = {"source", "primer_bind", "primer", "gene", "misc_difference", "variation", "conflict",
@@ -127,7 +127,7 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                      and _overlap(f, g) >= 0.9 * _size(g) and same_name(own_label(f), [_label(g), *cards.get(slug_of(g), {}).get("all_names", []), cards.get(slug_of(g), {}).get("name", "")], True)), None)
         if exon is not None:
             ours_hit.add(id(exon))
-            matched.append({**row, "ours": _label(exon), "common": _names(cards.get(slug_of(exon), {}), "") or _label(exon), "slug": slug_of(exon), "same_name": True})
+            matched.append({**row, "ours": _label(exon), "slug": slug_of(exon), "same_name": True})
             continue
         if best is None:
             inside = next((g for g in ours if _overlap(f, g) >= 0.8 * _size(f)), None)
@@ -138,8 +138,7 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             if c and mine in names | {k + _key(f.type) for k in names}:
                 # The same element, drawn shorter in the file ("CMV promoter" without its enhancer).
                 ours_hit.add(id(inside))
-                matched.append({**row, "ours": _label(inside), "common": _names(c, "") or _label(inside),
-                                "slug": slug_of(inside), "same_name": True})
+                matched.append({**row, "ours": _label(inside), "slug": slug_of(inside), "same_name": True})
                 continue
             row["inside"] = _label(inside) if inside is not None else ""
             if not any(all(r[k] == row[k] for k in ("yours", "start", "end")) for r in only_yours):      # a gene written as gene and as CDS
@@ -157,7 +156,7 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         # their "Cas9" is a nickase or a dead one here: that is worth a line
         if re.match("[dn]Cas9", slug_of(best)) and not re.search("dead|nick|[dn]-?(Sp)?Cas|D10|H840", row["yours"], re.I):
             same = False
-        matched.append({**row, "ours": _label(best), "common": theirs, "slug": slug_of(best), "same_name": same})
+        matched.append({**row, "ours": _label(best), "slug": slug_of(best), "same_name": same})
     own_mask = coverage_mask(own, n)
 
     def drawn_shorter(g) -> bool:
@@ -174,6 +173,5 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                 f.type in ("gene", "exon") and f.location is not None and _overlap(f, g) > 0.5 * max(_size(f), _size(g)) for f in everything):
             continue
         s, e = bounds(g, n)
-        new.append({"label": _label(g), "slug": slug_of(g), "start": s, "end": e,
-                    "common": _called(g, cards)})
+        new.append({"label": _label(g), "slug": slug_of(g), "start": s, "end": e})
     return {"n_own": len(own), "matched": matched, "only_yours": only_yours, "new": new}, keep

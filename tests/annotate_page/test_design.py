@@ -1,7 +1,6 @@
 """Guides, cloning sites, operators, ITRs, att sites, and structural designs."""
 
 import json
-import re
 
 import pytest
 
@@ -96,7 +95,7 @@ def test_the_last_third_of_a_fluorescent_protein_behind_a_linker_is_bifc(page):
     assert len(told) == 1 and told[0]["title"].startswith("The last part of") and "carries" not in told[0]["text"], told
 
 
-@pytest.mark.xfail(strict=False, reason="the engine takes trc with a base missing for a tac promoter cut before its operator; reported to seqmake")
+@pytest.mark.xfail(strict=True, reason="the engine takes trc with a base missing for a tac promoter cut before its operator; reported to seqmake")
 @engine
 def test_tac_without_its_operator_is_not_trc(page):
     r = _annotate(page, _filler(300, 911) + "GAGCTGTTGACAATTAATCATCGGCTCGTATAATGTGTGG" + _filler(300, 912))
@@ -159,7 +158,7 @@ def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
     z = _coded(_part("lacZalpha"))
     s = _part("pUC_ori") + _filler(300, 2271) + "TAAGCACACATGACCATGGCTGAATTCGAGCTCGGTACCCGGGGATCC" + z[27:] + _filler(300, 2272)
     texts = [f for f in _annotate(page, s)["insights"]["findings"] if "lacZ" in f["title"]]
-    assert not any(re.search("without its first|except for its first", f["title"]) for f in texts)
+    assert not any("without its first" in f["title"] for f in texts)
 
 
 @engine
@@ -347,7 +346,7 @@ def test_the_two_parts_of_a_sensor_are_no_split_protein(page):
     assert not [f for f in r["insights"]["findings"] if "BiFC" in f["text"]]
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
+@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
 @engine
 def test_attl5_is_not_attl4_with_a_change(page):
     site = _part("Gateway_attL5")

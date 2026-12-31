@@ -27,7 +27,9 @@ collections.json, schema/*.json           │
 | `tools/site_templates/annotate/` | the annotation page |
 | `docs/assets/` | built elsewhere and copied here: the map viewer, the annotation engine, fonts |
 | `tests/` | the tests |
-| `proposals/`, `LANDSCAPE.md` | design notes, some of them old |
+| `proposals/cross-check/CLAIM-MODEL.md` | how statements are scored, typed and corrected |
+| `proposals/part-review/` | the findings of text reviews, as a record |
+| `LANDSCAPE.md` | how this project relates to other parts resources |
 
 The other files in `tools/` help to write parts: each one says what it does in its first lines and with `--help`.
 

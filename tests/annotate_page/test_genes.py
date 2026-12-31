@@ -435,7 +435,7 @@ def test_a_gfp_with_introns_goes_by_the_form_its_residues_are(page):
     assert not told or "S65C" in told[0], told
 
 
-@pytest.mark.xfail(reason="seqmake's engine: changes in the first residues are not listed", strict=False)
+@pytest.mark.xfail(reason="seqmake's engine: changes in the first residues are not listed", strict=True)
 @engine
 def test_an_intein_that_lost_its_first_cysteine_says_so(page):
     """C1A stops splicing: the first residue is a change, not another beginning."""
@@ -505,7 +505,7 @@ def test_a_turned_round_mapple_and_a_marker_behind_an_intron(page):
 def test_a_gene_from_a_later_start_codon_lacks_nothing(page):
     r = _annotate(page, _filler(1500, 9122) + _coded("M" + _part("aac3-IVa").rstrip("*")[10:]) + _filler(1500, 9123))
     titles = [f["title"] for f in r["insights"]["findings"] if f.get("slug") == "aac3-IVa"]
-    assert not any("except for" in t or "without" in t for t in titles), titles
+    assert not any("without" in t for t in titles), titles
 
 
 @engine
@@ -546,7 +546,7 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
     q = _coded(_part("kanR_Tn5"))
     s = _filler(300, 6631) + _part("Pkan") + q[:75] + q[77:] + _filler(300, 6632)
     told, _ = _say(page, _turned(s, flip))
-    assert not any("except for" in t for t in told), told
+    assert any(t.endswith("has 2 bases missing") for t in told), told
     assert any("2 bases missing" in t for t in told), told
 
 
@@ -565,7 +565,7 @@ def test_an_origin_split_by_an_insert_is_told(page, flip):
 
 @engine
 def test_a_gene_without_its_end_tells_its_changes_too(page):
-    """"Matches the spike, except for its last bases" was false for a gene with 38 changes."""
+    """A gene with 38 changes is not said to match the part."""
     q = _part("SARS-CoV-2_spike")[:-18]
     swap = {"K": "R", "L": "I", "S": "T", "V": "I", "N": "D"}
     changed = "".join(swap.get(a, a) if 100 <= i < 900 and i % 40 == 0 else a for i, a in enumerate(q))

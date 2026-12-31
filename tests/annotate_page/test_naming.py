@@ -9,7 +9,7 @@ import build_site
 from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
+@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
 @engine
 def test_a_known_form_is_named_and_not_called_a_finding(page):
     puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
@@ -219,7 +219,7 @@ def test_a_difference_is_counted_from_the_start(page):
     assert told.startswith("Your copy carries E164K.") and "Ambler" not in told
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
+@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
 @engine
 def test_trc_is_not_a_changed_tac(page):
     from Bio.Seq import Seq
@@ -397,7 +397,6 @@ def test_a_markers_promoter_is_not_called_the_marker():
     assert build_site.common_name({"slug": "URA3", "feature_type": "CDS", "marker": "URA3"}) == "URA3"
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=False)
 @engine
 def test_a_lac_promoter_is_not_called_lacuv5(page):
     lac = _part("Plac")[:30]
@@ -492,12 +491,12 @@ def test_repc_starts_where_the_plasmid_s_record_says(page):
 
 
 @engine
-def test_a_gene_with_a_residue_after_its_start_is_no_fusion(page):
-    """MSVFTL...: NanoLuc with a serine after the first Met starts there, whatever is open before it."""
+def test_a_frame_open_before_a_gene_with_its_own_start_is_told(page):
+    """MSVFTL...: NanoLuc with a serine after the first Met has its own start, and the frame is open before it."""
     q = _part("Nluc")
     gene = "ATG" + _coded("S" + q[1:]) + "TAA"
     r = _annotate(page, _part("pUC_ori") + "TAATTAATTAA" + "ATG" + _coded("IWGNFRCFDVQPPPTPTTTSSKQQRAHPPSFFCRHHLHPLPTFTHAHTHETDK" * 2)[:-3] + gene + _filler(300, 6212))
-    assert not any("read as one protein" in (g.get("frame") or "") for g in r["insights"]["unexplained"])
+    assert "The reading frame is open before NanoLuc (Nluc)" in [f["title"] for f in r["insights"]["findings"]]
 
 
 @engine

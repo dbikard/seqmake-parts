@@ -10,7 +10,7 @@ evidence level (``AUTHORING.md``, "Evidence for a sub-feature"):
   same sequence get the same answer, and ``check_library.py`` re-runs it on
   every declared predicted box.
 
-The criteria (owner's rule, 2026-11-17; spacing and start distance after Harley
+The criteria (spacing and start distance after Harley
 & Reynolds 1987, PMID 3550697, who found 92% of 263 E. coli promoters with a
 17 +/- 1 bp spacer and 75% of start points 7 +/- 1 bases after the -10):
 

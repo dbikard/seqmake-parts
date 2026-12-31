@@ -160,7 +160,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             near = [(sp[1] - sp[0], sp) for p in promoters if p.location.strand == g.location.strand
                     and (sp := fr.between(p, g)) and 17 <= sp[1] - sp[0] <= 3000]
             size, (lo, hi) = min(near, default=(0, (0, 0)))
-            if own := _processed_guide(fr, g, whole):       # before any promoter: the tRNA right in front says more
+            if own := _processed_guide(fr, g):       # before any promoter: the tRNA right in front says more
                 out.append(own)
                 continue
             if not near:
@@ -311,7 +311,7 @@ def _trna_starts(s: str) -> bool:
                if 50 <= m.start() <= 78 and len(s) >= m.start() + 19)
 
 
-def _processed_guide(fr, g, whole: list):
+def _processed_guide(fr, g):
     """The guide in front of a scaffold where the RNA is cut free by a tRNA or a hammerhead ribozyme."""
     minus = g.location.strand == -1
     s0, e0 = fr.ends(g)

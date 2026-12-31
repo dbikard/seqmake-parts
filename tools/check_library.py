@@ -148,17 +148,6 @@ ALLOW_ORF = {
     "AOX1 3' fragment": "homology downstream of AOX1 that targets the cassette; its minus strand holds the end "
                        "of the neighbouring gene, which the vector does not express",
 }
-# Validated parts awaiting a deposit. Each was validated before a sourced record
-# was required: it cites the literature for its element but names no deposit that
-# contains its bases. Each entry says what it needs; source it and delete the line.
-GRANDFATHERED_UNSOURCED = {
-    "PLtetO-1": "a deposit containing its 74 bp (a pZ vector record from Lutz & Bujard 1997)",
-    "PT5/lacO": "a deposit containing its 81 bp (a pQE / T5 promoter vector record)",
-    "PchnB": "a deposit containing its 396 bp (the Acinetobacter chn cluster record of Iwaki et al.)",
-    "PlacUV5": "a deposit containing its 30 bp lacUV5 core (a lacUV5 vector or strain record)",
-    "Ptrc": "a deposit containing its 30 bp (a pTrc99A vector record)",
-    "SNAP tag": "a record of the M-start 179 aa form: UniProt E5BBQ0 / PDB 3KZY hold residues 2-179 only",
-}
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
@@ -540,7 +529,7 @@ def _label_base(label: str) -> str:
 
 def check_operators(parts: list[dict]) -> list[str]:
     """A sub-feature named after a catalog part is derived from that part
-    (operators first, David 2026-12-02; every named child since): it has the
+    (an operator, or any other named child): it has the
     part's feature type and bases (either strand), or, when its name carries
     change tokens, its length. A child under the part's name is itself a
     declaration (as for [contains]); a component link is welcome but optional."""
@@ -658,8 +647,7 @@ def check_evidence(parts: list[dict]) -> list[str]:
 
 def check_status(parts: list[dict]) -> list[str]:
     return [f"[status] {p['name']} is validated but unsourced"
-            for p in parts if p["status"] == "validated" and not p["sourced"]
-            and p["name"] not in GRANDFATHERED_UNSOURCED]
+            for p in parts if p["status"] == "validated" and not p["sourced"]]
 
 
 # A sequence_source must name a public record anyone can re-fetch. A vendor or

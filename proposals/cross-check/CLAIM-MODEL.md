@@ -1,13 +1,10 @@
 # Claim model — confidence, usefulness, type, and autonomous correction
 
-Decided direction for how `functional_claims` are scored, typed, and self-corrected. Supersedes the
-three-tier `review_status` ladder. Companion to [`FINDINGS.md`](FINDINGS.md) (the prototype evidence).
+Decided direction for how `functional_claims` are scored, typed, and self-corrected.
 
-## Why the old model was wrong
+## The axes
 
-The single `review_status` enum (`ai-generated → ai-cross-checked → expert-reviewed`) conflated two
-orthogonal things and depended on a human tier nobody would fill. We're dropping the human tier entirely
-(no human in the loop) and splitting the rest into **independent axes the cross-check agent scores**:
+The cross-check agent scores three independent things:
 
 | Axis | Question | Values |
 |---|---|---|
@@ -15,9 +12,7 @@ orthogonal things and depended on a human tier nobody would fill. We're dropping
 | **usefulness** | How much does it help a designer choose/operate this part? | low / medium / high |
 | **claim_type** | What *kind* of assertion is it? | controlled vocabulary (`schema/claim_types.json`) |
 
-`review_status` is **retired** (removed from `schema/part.schema.json`, all 273 records, the RDF
-projection, SHACL, the site, and the merge ladder). A claim instead
-carries `cross_checked` + `confidence` + `usefulness` + an optional `comment`, plus the verification
+A claim carries `cross_checked` + `confidence` + `usefulness` + an optional `comment`, plus the verification
 **lifecycle** below. There is no expert stamp.
 
 These axes are genuinely orthogonal: a claim can be **true-but-useless** (`"MBP is a maltose-binding
@@ -66,19 +61,14 @@ Routing: low-usefulness **and** low-confidence → deprecate-with-comment; high-
 
 ## Claim ontology — a controlled, decision-oriented vocabulary
 
-The old `type` field was uncontrolled free text and had already drifted: `affinity` / `binding_affinity` /
-`affinity_binding`; `strength` / `strength_class`; one-off `induction_dynamic_range` + `repression_dynamic_range`;
-plus mis-types (`S-tag/detection_sensitivity` was typed `strength`). 27 strings, much redundancy.
-
-`schema/claim_types.json` replaces it with a **flat controlled vocabulary**, organized by the **datasheet
+`schema/claim_types.json` is a **flat controlled vocabulary**, organized by the **datasheet
 section** a designer consults and tagged with the **part classes** each type applies to. Sections:
 Regulation & control · Performance · Interaction & affinity · Processing & modification · Composition &
 structure · Context & deployment · Selection & replication · Caveats & limitations · Identity & origin.
 `datasheet_slot: true` marks types that fill an operational parameter — a structural prior for usefulness.
 
-- **Enforced now:** `validate_parts.py` rejects any claim `type` not in the vocabulary. Every historical
-  string is registered as a canonical type or an `alias`, so existing data passes (261 files clean) while
-  **new drift is impossible**.
+- **Enforced now:** `validate_parts.py` rejects any claim `type` not in the vocabulary. Older names of a type are
+  registered as its `alias`.
 - **Re-typing:** the cross-check agent assigns the correct canonical `claim_type` per claim (fixing
   mis-types); aliases are the bulk grandfather, the agent does the intelligent per-claim correction.
 - **Later:** promote to a published SKOS scheme at `w3id.org/seqmake/claim-types` once stable — consistent
@@ -122,12 +112,3 @@ python tools/check_all.py                 # validate · build_* · pyshacl · py
 ```
 
 The only human action is fetching paywalled PDFs; everything else is mechanical and gated.
-
-## Status
-
-- **Built:** controlled vocabulary + validator enforcement; cross-check engine scores all three axes and
-  proposes corrections; local paper store (`tools/papers.py`); `review_status` fully retired and migrated
-  to the `analysis_status` lifecycle; **`tools/apply_cross_check.py`** (the autonomous applier) + tests;
-  the loop above wired into the cross-check workflow. First real pass applied over AviTag / birA /
-  LPETG_tag / SnoopTag.
-- **Next:** a full-corpus cross-check + apply pass; promote `claim_types` to a published SKOS scheme.

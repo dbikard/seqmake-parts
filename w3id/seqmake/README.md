@@ -15,7 +15,7 @@ breaking any IRI. The `seqmake/` prefix is reserved for SeqMake datasets;
 | `https://w3id.org/seqmake/parts/` | catalog home |
 | `https://w3id.org/seqmake/parts/part/<slug>` | that part's page |
 | `https://w3id.org/seqmake/parts/collection/<id>` | that collection's page |
-| `https://w3id.org/seqmake/parts/ns#<term>` | `catalog.ttl` (the `cat:` vocabulary) |
+| `https://w3id.org/seqmake/parts/ns#<term>` | the definition of the term (`/vocabulary/`) |
 | `https://w3id.org/seqmake/parts/catalog.ttl` (`.jsonld` / `.json`) | the published artifact |
 
 All redirects are `302` — the target host may change while the IRIs stay fixed.

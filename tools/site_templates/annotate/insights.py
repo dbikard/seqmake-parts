@@ -16,7 +16,7 @@ import re
 
 from record import _join
 from findings import _changes_of_piece
-from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
+from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, set_label, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
 from naming import changes_in_fusions, counted_changes, full_names, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
@@ -164,11 +164,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         old = str(f.qualifiers["label"][0])
         if re.search(r"\([0-9]+ changes\)", old):       # the name says how much differs: it stays
             continue
-        new = f"{old.replace(' [another form]', '')} [a relative]"
-        for g in rec.features:
-            if old in map(str, g.qualifiers.get("parent", [])):
-                g.qualifiers["parent"] = [new]
-        f.qualifiers["label"] = [new]
+        set_label(rec, f, f"{old.replace(' [another form]', '')} [a relative]")
     name_by_what_fills_it(rec, cards)
     name_stretches(rec, own, cards)
     counted_changes(rec, seqs or {})
@@ -200,12 +196,12 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     facts["copies"] = [m for m in facts["copies"] if m["origin"] not in far]
     finds.sort(key=lambda f: -f["score"])
     # main: warnings, then at most two of one kind, so the list stays varied.
-    # Everything else is kept as minor, behind the page's "Show minor" switch.
+    # Everything else is minor: told on the card of its part only.
     main, minor, counts = [], [], {}
     for f in finds:
         counts[f["kind"]] = counts.get(f["kind"], 0) + (not f["minor"])
         room = f["tone"] == "check" or (len(main) < MAX_FINDINGS and counts[f["kind"]] <= 2)
         (main if room and not f["minor"] else minor).append({**f, "minor": not (room and not f["minor"])})
-    return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, own, guides) if g["start"] not in {x["start"] for x in left[:6]}],
+    return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, guides) if g["start"] not in {x["start"] for x in left[:6]}],
             "profile": facts, "guides": guides, "map_check": check, "unmatched": unmatched,
             "stories": stories_for(rec, stories, cards)}

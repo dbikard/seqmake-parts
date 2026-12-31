@@ -1,4 +1,4 @@
-# Strategic landscape review
+# How Plasmidpedia relates to other parts resources
 
 > Where this project sits among the existing biological-parts software ecosystem,
 > what gap it fills, and how it should relate to the incumbents.
@@ -9,16 +9,15 @@ Search Portal and Updates to the ICE Parts Registry Software Platform"**
 [doi:10.1021/acssynbio.1c00263](https://doi.org/10.1021/acssynbio.1c00263)) and
 extends the comparison to the wider ecosystem it situates itself in —
 **SynBioHub**, the **iGEM Registry**, **Addgene**, and the commercial tools
-(**Benchling**, **TeselaGen**). The goal is strategic, not a feature audit: to
-state plainly what kind of artifact this project is, what it is *not*, and how it
-should interoperate with the systems below rather than compete with them.
+(**Benchling**, **TeselaGen**). It says what kind of artifact this
+project is, what it is *not*, and how it fits beside the systems below.
 
 ## TL;DR
 
 The incumbents are **platforms** — multi-user servers that *store, share, and
 search* parts contributed by many labs, optimized for breadth, deposition
 workflow, and physical-sample logistics. This project is not a platform; it is a
-small, deeply **curated, machine-readable knowledge base** optimized for the one
+**curated, machine-readable knowledge base** optimized for the one
 thing the platforms treat as a free-text afterthought: the **functional
 knowledge** about a part (what induces it, its dynamic range, host range,
 mechanism) carried as typed, individually **provenance-tracked, confidence-rated,
@@ -128,106 +127,11 @@ In one sentence: **the platforms answer "where can I find/get this part?"; this
 project answers "what does this part do, how confident are we, and what's the
 evidence?" — as data, not prose.**
 
-### The positioning axis
+It has no accounts, deposits, samples or access control: for a lab inventory or for DNA in a tube, use the
+platforms above.
 
-```
-            broad / shallow / many depositors                deep / curated / few parts
-            (storage, search, logistics)                     (verified functional knowledge)
-  ICE ── iGEM ── Addgene ── NCBI ───── BioParts (search over all of them) ───────┐
-                                                                                  │
-                          SynBioHub (SBOL designs, RDF) ──────────── THIS PROJECT │ (claims + provenance)
-                                                                                  ┘
-        server / multi-tenant / login                          static files / git / no server
-```
-
-We compete with nobody on the left axis and shouldn't try. Our defensible ground
-is the bottom-right: small, deeply annotated, every functional fact sourced and
-trust-rated, shipped as standards-based FAIR files.
-
-### Naming & identity
-
-The site is named **Plasmidpedia**. The project mints its permanent IRIs under
-`https://w3id.org/seqmake/parts/` — the parts dataset within the **SeqMake**
-house brand (the same brand as the embedded part-view widget). This is a
-deliberate move *away* from the working name "bioparts": JBEI's portal already
-owns **BioParts / bioparts.org** in this exact field, so a near-identical name
-would have read as "that portal's data" and blurred precisely the
-knowledge-base-vs-registry distinction this review draws. Namespacing under
-SeqMake instead inherits an existing identity, signals that the parts catalog is
-one dataset in a wider tooling family, and keeps the IRI base free of the clash.
-The base was changed *before* the w3id redirect was registered or any IRI was
-externally cited, so no "cool URI" was broken — the cheap window to rename was
-taken while it was still open.
-
-## Strategic implications
-
-### Opportunities
-
-- **Be the source the portals index, not a portal.** BioParts indexes >10
-  sources and links back to the record of origin without copying it. A clean,
-  static, standards-based catalog with stable IRIs is an *ideal* such source.
-  The strategic move is to make this catalog trivially indexable/harvestable
-  (sitemap, stable per-part URLs, SBOL/GenBank download, an RDF dump) so it shows
-  up *inside* the searches researchers already run.
-- **Interoperate via SBOL3, federate via SynBioHub.** RDF.md already names a
-  SynBioHub deposit as future work. Because our RDF is SBOL3-native, we can
-  *publish into* SynBioHub (gaining discoverability + federation) while keeping
-  git as the editable source of truth — getting reach without becoming a server.
-- **Own the characterization/provenance layer the field under-serves.** The
-  BioParts authors list "provenance tracking" as roadmap; SBOL models structure
-  better than characterization. A well-modeled, queryable, nanopub-shaped claims
-  layer with confidence and check status is a genuinely differentiated
-  contribution the ecosystem lacks.
-- **AI-agent-native consumption.** A SPARQL-queryable graph where every
-  functional fact carries source + confidence is exactly what an LLM/agent needs
-  to *cite* rather than hallucinate. As agent-driven design grows, "parts
-  knowledge an agent can quote with evidence" is a sharpening advantage.
-
-### Risks and honest weaknesses
-
-- **Scale vs. the registries.** ~35 validated + ~200 candidate parts against
-  registries with tens of thousands. We will never win on breadth, and shouldn't
-  frame ourselves as trying to — the value is depth and trust per part. The risk
-  is being dismissed on count by anyone who misreads the category.
-- **Curation throughput is the bottleneck.** The whole value proposition rests
-  on the claims layer, which RDF.md candidly notes is "plumbing + exemplars" with
-  bulk extraction still to do, and a check status that must be *earned*. While
-  most claims are unchecked, we're a nicely-modeled but largely
-  unverified AI-written dataset — credible only as far as the transparency carries it.
-- **No deposition / collaboration / sample logistics.** Deliberate, but it means
-  we're useless for the lab-inventory and physical-DNA jobs ICE/Addgene own. We
-  must be explicit that we are an *upstream knowledge source*, not a LIMS.
-- **Discoverability without a server.** Static files don't market themselves.
-  Without active indexing (BioParts), federation (SynBioHub), and w3id
-  resolution working end-to-end, even excellent data stays invisible.
-- **Standards drift / single-maintainer continuity.** SBOL3, SO, and SBO evolve;
-  pinning IRIs from pySBOL3 mitigates this, but a small/AI-driven project carries
-  bus-factor and upkeep risk the institution-backed platforms don't.
-
-## Recommendations
-
-1. **Frame, everywhere, as a *knowledge base / data source*, not a registry or
-   portal.** Keep the README's category-defining language; explicitly say what we
-   are *not* (no deposition, no samples, no multi-user server) so we're judged on
-   depth and provenance, not part count.
-2. **Make the catalog first-class harvestable** so portals like bioparts.org can
-   index it: stable per-part pages/IRIs (done via w3id), a discoverable RDF/SBOL3
-   dump and GenBank/FASTA downloads (done), plus a sitemap and a documented
-   "how to index this catalog" note.
-3. **Prioritize the SynBioHub bridge** (already future work in RDF.md): a
-   one-way SBOL3 publish from the generated graph buys federation and reach while
-   git stays the editable source.
-4. **Invest the marginal effort in the claims layer and in checking it, not in
-   part count.** Depth of verified functional knowledge is the
-   moat; breadth is a race we lose by design. Drive bulk claim extraction and
-   check each claim against its source.
-5. **Lean into agent-citable knowledge** as a distinct use case the platforms
-   don't serve: "functional facts an AI can quote with a source, a confidence,
-   and a review status."
-6. **Track the incumbents' roadmaps as convergence, not threat.** If BioParts
-   adds SBOL + provenance, that *validates* the direction and gives us a richer
-   target to feed into; our edge stays the granularity and curation of the claims
-   themselves, not the format.
+The name differs from JBEI's **BioParts** on purpose. The permanent addresses of the data are under
+`https://w3id.org/seqmake/parts/` (see [`w3id/README.md`](w3id/README.md)).
 
 ## Sources
 
@@ -250,5 +154,3 @@ taken while it was still open.
 - This repository: [`README.md`](README.md), [`RDF.md`](RDF.md),
   [`MAINTAINING.md`](MAINTAINING.md), [`AUTHORING.md`](AUTHORING.md),
   [`schema/part.schema.json`](schema/part.schema.json).
-</content>
-</invoke>
