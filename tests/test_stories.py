@@ -36,3 +36,13 @@ def test_a_story_shows_on_its_part_page():
     h = build_site.story_html(s["applies_to"][0])
     assert build_site.E(s["hook"]) in h and s["sources"][0]["url"] in h
     assert build_site.story_html("no_such_part") == ""
+
+
+def test_programs_get_every_story_once_and_the_index_points_to_them():
+    import build_site
+    told = build_site.stories_file()["stories"]
+    assert len(told) == len({s["key"] for s in told}) == len(list((ROOT / "stories").glob("*.json")))
+    assert all(s["hook"] and s["text"] and s["sources"] and s["applies_to"] for s in told)
+    index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
+    assert {p["slug"] for p in index["parts"] if p.get("has_story")} == {a for s in told for a in s["applies_to"]}
+    assert index["stories"].endswith("/stories.json")

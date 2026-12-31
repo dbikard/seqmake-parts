@@ -3,12 +3,13 @@
 <!-- Written by tools/build_format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.5.0.
+the files, so it always matches them. This is version 1.6.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
 - As RDF: [catalog.ttl](https://plasmidpedia.github.io/catalog.ttl)
 - Compatibility of plasmid origins: [replicons.json](https://plasmidpedia.github.io/replicons.json), and the papers it cites: [papers.json](https://plasmidpedia.github.io/papers.json)
+- Where parts came from: [stories.json](https://plasmidpedia.github.io/stories.json), each story once with the parts it is about (`applies_to`)
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
@@ -436,6 +437,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.6.0 | 2027-01-01 | stories.json holds the stories of parts; in index.json a part with one has has_story. |
 | 1.5.0 | 2027-01-01 | Tags, linkers and recombination sites say their kind in subtypes. Seven collections of parts by use are gone: subtypes replaces them. |
 | 1.4.0 | 2026-12-30 | Compatibility is written in replicons.json only, never on a part. The papers cited there and for copy numbers are described once, in papers.json. |
 | 1.3.1 | 2026-12-30 | Origins are called compatible or incompatible throughout; nothing in a file changes. |

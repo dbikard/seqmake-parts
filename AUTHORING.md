@@ -733,7 +733,7 @@ and stricter in one way: **every sentence, the hook included, quotes the passage
 a source its author opened, and a second agent or person checks each sentence against that source
 before it is merged. Never write one from memory. `common_name` is what a bench biologist calls the
 part, and `names` lists the slugs it is a name of. Shape: `schema/story.schema.json`; checked by
-`tests/test_stories.py`.
+`tests/test_stories.py`. The site publishes them together, without the quotes, as `stories.json`.
 
 **True or gone.** A story must survive a specialist reading it. In doubt, delete the sentence; a
 short story, or none, costs nothing. Before a story is merged, someone who did not write it:

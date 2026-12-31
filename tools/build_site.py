@@ -937,6 +937,13 @@ def public_story(s: dict) -> dict:
             "original": s.get("original_reference")}
 
 
+def stories_file() -> dict:
+    """stories.json, for programs: every story once, with the parts it is about. The catalog does not
+    repeat them, so that who wants sequences only does not load them."""
+    return {"about": "Where parts of Plasmidpedia came from. applies_to: slugs of the parts a story is about.", "license": "CC-BY-4.0",
+            "stories": [{k: s[k] for k in ("key", "applies_to", "hook", "text", "sources")} for s in map(public_story, load_stories())]}
+
+
 _COMMON: dict[str, str] = {}
 
 
@@ -1206,6 +1213,7 @@ def main() -> int:
     (out / "parts" / "index.html").write_text(browse_page(manifest), encoding="utf-8")
     (out / "origins").mkdir()
     shutil.copyfile(ROOT / "papers.json", out / "papers.json")
+    (out / "stories.json").write_text(json.dumps(stories_file(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "origins" / "index.html").write_text(page(
         "Compatibility of plasmid origins", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
         origin_table.body(origin_table.load(), by_slug, load_hosts(), copy_numbers), "../", band="origin", here="browse"), encoding="utf-8")

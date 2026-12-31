@@ -105,6 +105,7 @@ the files, so it always matches them. This is version {fmt['version']}.
 - All parts: [catalog.json]({SITE}/catalog.json), or the short list [index.json]({SITE}/index.json)
 - As RDF: [catalog.ttl]({SITE}/catalog.ttl)
 - Compatibility of plasmid origins: [replicons.json]({SITE}/replicons.json), and the papers it cites: [papers.json]({SITE}/papers.json)
+- Where parts came from: [stories.json]({SITE}/stories.json), each story once with the parts it is about (`applies_to`)
 - The schema: [part.schema.json]({SITE}/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in

@@ -320,6 +320,11 @@ def hosts_summary(parts: list[dict]) -> list[dict]:
             for hid, h in load_hosts().items()]
 
 
+def parts_with_a_story() -> set[str]:
+    """Slugs of the parts that a story (stories/*.json) tells about."""
+    return {s for f in (ROOT / "stories").glob("*.json") for s in json.loads(f.read_text(encoding="utf-8"))["applies_to"]}
+
+
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
     and filter (slug, name, synonyms, type, SO role, part type, hosts, status, claim count,
@@ -327,7 +332,7 @@ def build_agent_index(manifest: dict) -> dict:
     part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
     functional claims, and references. Projected from the manifest, so it can
     never disagree with catalog.json."""
-    parts = []
+    parts, told = [], parts_with_a_story()
     for p in manifest["parts"]:
         entry = {
             "slug": p["slug"],
@@ -346,6 +351,8 @@ def build_agent_index(manifest: dict) -> dict:
             entry["subtypes"] = p["subtypes"]
         if p.get("hosts"):
             entry["hosts"] = p["hosts"]
+        if p["slug"] in told:
+            entry["has_story"] = True                       # its text is in stories.json
         if p.get("synonyms"):
             entry["synonyms"] = p["synonyms"]
         if p.get("regulated_by"):
@@ -379,6 +386,7 @@ def build_agent_index(manifest: dict) -> dict:
         "format": f"{SITE_URL}/format/",
         "format_version": manifest["format_version"],
         "origin_compatibility": f"{SITE_URL}/replicons.json",
+        "stories": f"{SITE_URL}/stories.json",
         "queries": f"{REPO_URL}/blob/main/guides/QUERIES.md",
         "url_templates": {
             "iri": f"{BASE_IRI}/part/{{slug}}",
@@ -476,6 +484,12 @@ of one origin (ColE1, pUC and pBR322 are one replicon) and gives its incompatibi
 for two replicons, `compatible` (true or false), the host, whether it was `tested`, and the sources.
 A pair that is missing is unknown: do not read it as compatible. In the index, an origin has
 `compatible_with`. Two plasmids kept together also need different resistance genes.
+
+## Where a part came from
+
+{SITE_URL}/stories.json tells the origin of some parts in a few sentences, with sources: who found it, in what, and
+what the name means. One story can serve several parts (`applies_to`, by slug). In the index, such a part has
+`has_story`. Fetch the file only when you need it.
 
 ## The whole catalog
 
