@@ -85,7 +85,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   emits a first-class `rdfs:seeAlso` to the UniProt entry. Where a paper gives one
   consistent set of domain limits and the entry has none, or a mixture (Cas9), put the
   limits with their source and quote in `schema/protein_domains.json`: every part linked to
-  that accession gets them (`--refresh` reads the marks again). A domain made of separate stretches
+  that accession gets them (`--refresh` reads the marks again). A protein without an entry is listed there as `part:<slug>`. A domain made of separate stretches
   (RuvC of Cas9) is named once under `groups` there, and a map draws its pieces in one color. Where the entry only says "substrate", name it in
   `schema/protein_substrates.json`, or the mark is left out. Author only the
   engineering layer — role, functional_claims, cognate partners, collections.

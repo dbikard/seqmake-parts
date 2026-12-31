@@ -1,5 +1,5 @@
 {
-  "_about": "Domain limits from the paper that describes them, by UniProt accession. With \"domains\", they take the place of the entry's domains, regions, active sites and binding sites, which come from several sources and overlap. \"rename\" only corrects a name the entry gives. \"groups\" says which domains are pieces of one domain, apart in the sequence and together in the structure: a map gives them one color. Repeats of a domain are not pieces of one. Positions are residues, first and last included.",
+  "_about": "Domain limits from the paper that describes them, by UniProt accession. With \"domains\", they take the place of the entry's domains, regions, active sites and binding sites, which come from several sources and overlap. \"rename\" only corrects a name the entry gives. \"groups\" says which domains are pieces of one domain, apart in the sequence and together in the structure: a map gives them one color. Repeats of a domain are not pieces of one. Positions are residues, first and last included. A protein that has no UniProt entry (any more) is listed as \"part:<slug>\".",
   "Q99ZW2": {
     "groups": {"RuvC": ["RuvC-I", "RuvC-II", "RuvC-III"], "REC1": ["REC1 (first part)", "REC1 (second part)"]},
     "source": "PMID:24529477",
@@ -62,5 +62,32 @@
   "A0Q7Q2": {
     "groups": {"RuvC": ["RuvC-I", "RuvC-II", "RuvC-III"], "WED": ["Wedge region 1", "Wedge region 2", "Wedge region 3"]}
   },
-  "P43261": {"source": "UniProt:P43261", "quote": "Has a signal sequence, a periplasmic Lys M domain, an inverse autotransporter domain (residues 210-411) predicted to form an outer membrane-embedded 12-stranded beta-barrel, followed by a linker domain (residues 412-449) also embedded in the outer membrane, and an extracellular passenger domain (residues 450-934) with a tightly-folded proteinase K (PK)-resistant, non-Big domain (residues 450-550), 3 Big domains and a C-type lectin domain.", "keep": [], "domains": [["LysM domain", 63, 112], ["Outer membrane beta-barrel", 210, 411], ["Linker inside the barrel", 412, 449], ["D00 domain", 450, 550], ["D0 Ig-like domain", 560, 653]], "sites": []}
+  "P43261": {"source": "UniProt:P43261", "quote": "Has a signal sequence, a periplasmic Lys M domain, an inverse autotransporter domain (residues 210-411) predicted to form an outer membrane-embedded 12-stranded beta-barrel, followed by a linker domain (residues 412-449) also embedded in the outer membrane, and an extracellular passenger domain (residues 450-934) with a tightly-folded proteinase K (PK)-resistant, non-Big domain (residues 450-550), 3 Big domains and a C-type lectin domain.", "keep": [], "domains": [["LysM domain", 63, 112], ["Outer membrane beta-barrel", 210, 411], ["Linker inside the barrel", 412, 449], ["D00 domain", 450, 550], ["D0 Ig-like domain", 560, 653]], "sites": []},
+  "A0A5S8WF58": {
+    "rename": {"Cas12a REC1": "REC1", "Cas12a REC2": "REC2", "Cas12a PI": "PAM-interacting domain", "Cas12a RuvC nuclease": "RuvC", "Cas12a nuclease": "Nuclease domain"}
+  },
+  "part:Cas13X_1": {
+    "groups": {"Helical-1": ["Helical-1 (first part)", "Helical-1 (second part)", "Helical-1 (third part)"]},
+    "source": "PMID:36027912",
+    "quote": "The HEPN1 domain (residues 1–184) comprises nine α helices and two β strands, while the HEPN2 domain (residues 616–775) contains seven α helices and four β strands. The Helical-1 domain (residues 198–259, 325–385, and 517–607) of Cas13bt3 consists of three separate segments. The Lid domain (residues 260–324). The Helical-2 domain of Cas13bt3 (residues 386–516)",
+    "domains": [["HEPN1", 1, 184], ["Helical-1 (first part)", 198, 259], ["Lid", 260, 324], ["Helical-1 (second part)", 325, 385], ["Helical-2", 386, 516], ["Helical-1 (third part)", 517, 607], ["HEPN2", 616, 775]],
+    "sites": [],
+    "keep": []
+  },
+  "part:RfxCas13d": {
+    "groups": {"HEPN1": ["HEPN1 (first part)", "HEPN1 (second part)"]},
+    "source": "PMID:41036620",
+    "quote": "Figure 4A (drawing with the limits 1, 93, 286, 457, 541, 693 and 967); the catalytic residues Arg239, His244, Arg858, and His863 of CasRx were simultaneously mutated to alanines",
+    "domains": [["N-terminal domain", 1, 92], ["HEPN1 (first part)", 93, 285], ["Helical-1", 286, 456], ["HEPN1 (second part)", 457, 540], ["Helical-2", 541, 692], ["HEPN2", 693, 967]],
+    "sites": [["HEPN1 catalytic residue", 239], ["HEPN1 catalytic residue", 244], ["HEPN2 catalytic residue", 858], ["HEPN2 catalytic residue", 863]],
+    "keep": []
+  },
+  "part:ThermoCas9": {
+    "groups": {"RuvC": ["RuvC-I", "RuvC-II", "RuvC-III"]},
+    "source": "PMID:41986708",
+    "quote": "Figure 2a (drawing with the limits 45, 78, 226, 459, 510, 664, 812 and 1082); the conserved catalytic residues Asp581 and Asn605 coordinate with the catalytic magnesium ion; the side chains of Asp8, Glu500 and His720",
+    "domains": [["RuvC-I", 1, 44], ["Bridge helix", 45, 77], ["REC1", 78, 225], ["REC2", 226, 458], ["RuvC-II", 459, 509], ["HNH", 510, 663], ["RuvC-III", 664, 811], ["PAM-interacting domain", 812, 1082]],
+    "sites": [["RuvC catalytic residue", 8], ["RuvC catalytic residue", 500], ["HNH catalytic residue", 581], ["HNH catalytic residue", 605], ["RuvC catalytic residue", 720]],
+    "keep": []
+  }
 }
