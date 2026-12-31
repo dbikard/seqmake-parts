@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Guard: ``sourcing/REQUESTS.md`` lists ACTIVE source requests only.
+"""Guard: your list of wanted papers (``sourcing/REQUESTS.md``, kept on your computer)
+lists open requests only. A request is removed once it is fulfilled. Without a list there is
+nothing to check, as in CI.
 
-A source request tracks a *blocked* part — the agent couldn't access a sequence /
-boundary-evidence source and stopped (see ``sourcing/README.md``). The moment a
-request is fulfilled it is **removed**: the permanent record is the part's
-``provenance.sequence_source`` citation plus git history, not a growing pile of
-closed tickets. This guard fails if a resolved/closed marker is left behind in
-REQUESTS.md, so stale closed requests can't accumulate.
-
-Runs in CI and as part of the ``pre-push`` hook. Usage:
+Usage:
     python tools/check_requests.py
 """
 from __future__ import annotations
@@ -17,8 +12,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from store_location import store_dir  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-REQUESTS = ROOT / "sourcing" / "REQUESTS.md"
+REQUESTS = store_dir("REQUESTS.md")
 
 # A request is closed (and should have been removed) when its heading / list line
 # carries one of these markers. Checked boxes (``[x]``) flag closed; unchecked

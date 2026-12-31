@@ -40,7 +40,7 @@ Commit the `<slug>.json`, its generated `.gb`, the curated `<slug>.md` (for a
 validated part), and the regenerated `catalog.json` + `catalog.ttl` / `.jsonld`
 together. CI validates the JSON against the schema, regenerates the `.gb` / catalog
 / RDF and fails if any committed artifact is stale, checks the SHACL shapes, and
-runs the content + requests guards. The independent `cross-check` pass later
+runs the content guard. The independent `cross-check` pass later
 promotes claims to `analysis_status: verified` once their primary source is read.
 
 ## Regenerate locally
@@ -87,12 +87,10 @@ as a `pre-push` hook). A part record must not:
   *is*. (Legitimate scientific negation — "RNA-based control, no protein
   operator" — is fine.)
 
-A second guard, `tools/check_requests.py`, keeps `sourcing/REQUESTS.md` to active
-requests only (see [`sourcing/README.md`](../sourcing/README.md)). Enable both as a
-local push guard once per clone:
+Run it before every push by enabling the hook, once per clone:
 
 ```bash
-git config core.hooksPath scripts/hooks   # runs the content + requests guards on push
+git config core.hooksPath scripts/hooks   # runs the content guard on push
 ```
 
 ## The website, the format and the code

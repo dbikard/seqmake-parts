@@ -1,7 +1,7 @@
 export const meta = {
   name: 'cross-check',
   description: 'Independently re-verify each functional_claim against its cited source; emit a fresh, skeptical verdict (confidence + status + uncertainty note). Earns the "verified" analysis_status (cross_checked) instead of asserting it.',
-  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') functional_claims to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python tools/apply_cross_check.py --verdicts <file> --write` — then regenerate + gate (`python tools/check_all.py`). Any unreachable source becomes analysis_status=sources-pending with a sourcing/REQUESTS.md entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching paywalled PDFs.',
+  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') functional_claims to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python tools/apply_cross_check.py --verdicts <file> --write` — then regenerate + gate (`python tools/check_all.py`). Any unreachable source becomes analysis_status=sources-pending with a list of wanted papers entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching no-accessed PDFs.',
   phases: [
     { title: 'Extract', detail: 'read each part, emit its claims blind to original confidence/status' },
     { title: 'Cross-check', detail: 'one independent verifier per claim' },
@@ -106,7 +106,7 @@ CLAIM (as asserted — treat every field as a hypothesis, including the quote):
 ${JSON.stringify(c, null, 2)}
 
 PROCEDURE:
-1. Load the source. FIRST check the LOCAL full-text paper store (it holds paywalled PDFs a human deposited):
+1. Load the source. FIRST check the LOCAL full-text paper store (papers the user has access to):
      python tools/papers.py resolve --json --pmid <pmid> --doi <doi>
    If found, Read the returned txt path for full text (source_accessed=full_text). It also lists the paper's
    supplements: read their txt when the claim cites a supplementary table, figure or method. If NOT found, use ToolSearch
@@ -172,7 +172,7 @@ const verdicts = results.flat().filter(Boolean)
 const tally = (key) => verdicts.reduce((m, v) => ((m[v[key]] = (m[v[key]] || 0) + 1), m), {})
 log(`Next: save these verdicts to a file and apply them autonomously — ` +
     `python tools/apply_cross_check.py --verdicts <file> --write — then python tools/check_all.py. ` +
-    `Unreachable sources become sources-pending + a REQUESTS.md entry (fetch via /open-requests).`)
+    `Unreachable sources become sources-pending + a list of wanted papers entry (fetch via /open-requests).`)
 return {
   parts: slugs,
   n_verdicts: verdicts.length,

@@ -1,14 +1,14 @@
 ---
-description: Process files the human dropped into sourcing/incoming/ — deposit paper PDFs into the local paper store (clearing their REQUESTS.md entries), and route sequence files by ROLE (a carrier map → byte-verify an existing part; a bare standalone sequence → /add-part). Then offer to re-verify the now-unblocked claims.
+description: Process files the human dropped into sourcing/incoming/ — file papers in the local library (clearing their requests), and route sequence files by ROLE (a carrier map → byte-verify an existing part; a bare standalone sequence → /add-part). Then offer to re-verify the now-unblocked claims.
 argument-hint: (none — acts on whatever is in sourcing/incoming/)
 allowed-tools: Bash, Read, WebFetch, WebSearch, Workflow
 ---
 
 The human has added one or more files to `sourcing/incoming/` (gitignored) — typically
-**paywalled paper PDFs** they fetched to unblock a cited claim, sometimes **sequence
+**papers** they have access to and a claim cites, sometimes **sequence
 records** for a part. Your job: file each one correctly, clear what it satisfies, and
-report what is now verifiable. See @sourcing/README.md for the handoff contract and
-`tools/papers.py` for the paper store.
+report what is now verifiable. See
+`tools/papers.py` for the paper library.
 
 ## Procedure
 
@@ -31,7 +31,7 @@ report what is now verifiable. See @sourcing/README.md for the handoff contract 
      for the PMID/DOI) so you attach the identifier the claims actually use — not a variant.
    - **Deposit:** `python tools/papers.py add "sourcing/incoming/<file>.pdf" --pmid <pmid> --doi <doi> --title "<title>" --move`.
      This copies + checksums + text-extracts + indexes the PDF, **auto-clears the matching
-     `sourcing/REQUESTS.md` entry** (store-aware), and — with `--move` — **deletes the now-redundant
+     request** (store-aware), and — with `--move` — **deletes the now-redundant
      source from `incoming/`** once it's safely stored. For a figure-bearing claim, the verifier can
      later `python tools/papers.py render --pmid <pmid> --pages <n>` to inspect the figure.
    - **Supplements** (`*.sm.pdf`, `*MOESM*`, `*_si_*`, spreadsheets, zips) go with their paper, whether or

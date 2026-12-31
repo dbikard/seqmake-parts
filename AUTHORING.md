@@ -66,10 +66,11 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **Sequence from a cited source — never from memory.** Take the sequence from a
   primary paper or a registry (Addgene, iGEM, SEVA, UniProt/NCBI) and record
   where, in `provenance.sequence_source`. A part without a sourced sequence is not
-  acceptable. **If a needed source is access-blocked** (paywall/login/403), don't
-  guess — record it in `sourcing/REQUESTS.md` and stop; resume once the human has
-  dropped the document in `sourcing/incoming/`, byte-verifying against it and citing
-  it in `provenance.sequence_source` (see `sourcing/README.md`).
+  acceptable. **If you cannot open a needed source**, don't guess: note it with
+  `python tools/papers.py request` and stop. Resume once you can read it through your
+  own access, compare the bases with it and cite it in `provenance.sequence_source`.
+- **A paper is read, cited and quoted briefly, never copied.** Read it where you have
+  lawful access. No PDF, full text or figure is committed or passed on.
 - **One functional class per part** (atomic). A promoter and an RBS are two
   parts, not one (a span bundling >1 SO functional class always splits — see the
   atomicity note in step 4).
@@ -483,8 +484,8 @@ gives the papers' number (E166K) and the scheme.
    **cite that paper**; (b) if you only have consensus / alignment / deposit-annotation
    support, set a **lower `confidence`** and note the boundary is provisional; (c)
    actively look for a paper carrying truncation / mutagenesis / genetics data — **use
-   it if accessible, otherwise add it to `sourcing/REQUESTS.md`** (with what it would
-   resolve) for a human to provide. Do not silently tighten or extend a boundary on
+   it if accessible, otherwise note it with `python tools/papers.py request`** (with
+   what it would resolve) for someone who has access. Do not silently tighten or extend a boundary on
    sequence evidence alone.
 
    **Part granularity — split *and* merge, both additive (from *What a part is*).**
@@ -584,7 +585,7 @@ pull request is merged by a maintainer once its checks pass.
 
 **Escalate to a human** when ANY holds — the decision is *hard* or *not cleanly
 reversible*:
-- source **unverified / access-blocked** (→ `sourcing/REQUESTS.md`);
+- source **unverified / access-blocked** (→ `python tools/papers.py request`);
 - any **verification failure** (a coordinate / subsequence / citation check failed);
 - the merge would **overwrite or supersede reviewed knowledge** (`flagged_superseding`) or
   hits a **sequence / provenance conflict** (`flags`);

@@ -33,7 +33,7 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
   **[`guides/REVIEW.md`](guides/REVIEW.md)** (`schema/review_criteria.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
   `analysis_status` (`pending` / `verified` / `sources-pending` / `flagged`); a primary full text you
-  can't reach → `sources-pending` + a `sourcing/REQUESTS.md` entry (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
+  can't reach → `sources-pending` + `python tools/papers.py request` (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
 
 ## The gates (agent-agnostic CLIs — run these before opening a PR)
 
@@ -65,8 +65,8 @@ Those that use a browser also need `playwright` and the built site; CI has both.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/source_text.py` — what a part page says first about its sequence source, read from
   `sequence_source`; `--slug` shows one part, no slug lists the texts it cannot shorten.
-- `tools/papers.py` — local library of papers and their supplements (`add`/`resolve`/`list`/`search`/`render`/`verify`/`coverage`/`request`) for
-  verifying claims against paywalled PDFs and figures.
+- `tools/papers.py` — your own library of the papers you have access to (`add`/`resolve`/`list`/`search`/`render`/`verify`/`coverage`/`request`) for
+  checking claims against the text, figures and tables. It stays on your computer.
 - `tools/retire_part.py` — retire a part per the SOP (retired.json entry, names folded into the
   replacement, files removed, changelog entry, leftover links listed).
 - `tools/changes.py` — `changes.json`, the machine-readable log of renames, slug changes, sequence

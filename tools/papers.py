@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Local full-text library — the papers and supplements the catalog's claims rest on.
 
-A human fetches a paper or a supplement once; it is kept here, keyed by PMID/DOI, so that any
-later check reads the full text, the figures and the supplementary tables instead of an abstract,
-and nobody has to fetch it again. The library is **gitignored**: copyrighted files stay on this
-machine and only citations go into the repo. All git worktrees share the main checkout's library
+Papers you have access to, kept on your own computer and keyed by PMID/DOI, so that a later check
+reads the text, the figures and the supplementary tables instead of an abstract. Nothing of it is
+ever committed or passed on; only citations and short quotes go into the repo. All git worktrees share the main checkout's library
 (see ``store_location.py``).
 
 One folder per paper, under ``sourcing/papers/``:
@@ -45,7 +44,7 @@ from store_location import store_dir  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 STORE = store_dir("papers")
 COVERAGE = STORE / "coverage.json"
-REQUESTS = ROOT / "sourcing" / "REQUESTS.md"
+REQUESTS = store_dir("REQUESTS.md")
 SENTINEL = "_No active requests._"
 PARTS_DIRS = {"validated": ROOT / "parts" / "validated",
               "candidate": ROOT / "parts" / "candidate"}
@@ -500,7 +499,7 @@ def _satisfied(e: dict) -> bool:
 
 
 def cmd_request(args) -> int:
-    """Record a needed (paywalled) paper in REQUESTS.md — store-aware & self-pruning.
+    """Note a paper that is needed and not held — store-aware & self-pruning.
 
     Skips if we already hold the paper; drops any existing request now satisfied by
     the store; idempotent on (pmid/doi). This is the claim-evidence sibling of the
@@ -534,12 +533,13 @@ def cmd_request(args) -> int:
                   + (f" --doi {doi}" if doi else "") + "`"
         body_lines += [
             f"- [ ] **{ident}**{title} — unblocks: {args.unblocks or 'a functional_claim'} "
-            f"— barrier: {args.barrier or 'paywall'}",
+            f"— barrier: {args.barrier or 'no-access'}",
             f"      full-text not machine-accessible; deposit it: {deposit}",
         ]
         added = True
 
     body = "\n".join(body_lines) if body_lines else SENTINEL
+    REQUESTS.parent.mkdir(parents=True, exist_ok=True)
     REQUESTS.write_text(head + "\n\n" + body + "\n", encoding="utf-8")
     print("requested" if added else "already requested")
     return 0
@@ -558,7 +558,8 @@ def _prune_satisfied_requests() -> int:
         for e in kept:
             body_lines += e["lines"]
         body = "\n".join(body_lines) if body_lines else SENTINEL
-        REQUESTS.write_text(head + "\n\n" + body + "\n", encoding="utf-8")
+        REQUESTS.parent.mkdir(parents=True, exist_ok=True)
+    REQUESTS.write_text(head + "\n\n" + body + "\n", encoding="utf-8")
     return pruned
 
 
@@ -674,13 +675,13 @@ def main() -> int:
     c.add_argument("--limit", type=int, default=40)
     c.set_defaults(func=cmd_coverage)
 
-    q = sub.add_parser("request", help="record a blocked (paywalled) paper in sourcing/REQUESTS.md")
+    q = sub.add_parser("request", help="note a paper that is needed and not held")
     q.add_argument("--pmid")
     q.add_argument("--doi")
     q.add_argument("--title")
     q.add_argument("--supplement", help="the supplement needed, e.g. 'Table S2'")
     q.add_argument("--unblocks", help="what this paper would unblock, e.g. 'MBP/claim:ligand'")
-    q.add_argument("--barrier", help="paywall | not-in-pmc | login | 403 | other")
+    q.add_argument("--barrier", help="no-access | not-in-pmc | login | 403 | other")
     q.set_defaults(func=cmd_request)
 
     ls = sub.add_parser("requests", help="list requested papers (not yet in the store) + resolvable URLs")

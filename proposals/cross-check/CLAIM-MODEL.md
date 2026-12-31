@@ -30,14 +30,14 @@ Every claim carries `analysis_status` (with `cross_checked` = `analysis_status =
 |---|---|---|
 | `pending` | authored, source was reachable, **not yet independently cross-checked** | annotate-part (fresh claim) |
 | `verified` | cross-checked against the **primary** source and supported (earns the trust marker) | cross-check |
-| `sources-pending` | a pass needed the primary source but **couldn't access it** → a `sourcing/REQUESTS.md` entry is filed | annotate-part **or** cross-check |
+| `sources-pending` | a pass needed the primary source but **couldn't open it** → noted with `tools/papers.py request` | annotate-part **or** cross-check |
 | `flagged` | source was read but the claim is partially-supported, downgraded, or superseded (see `comment` / `supersedes`) | cross-check |
 
-`sources-pending` is **shared by both engines** — a freshly authored claim whose paywalled primary
+`sources-pending` is **shared by both engines** — a freshly authored claim whose primary paper
 annotate-part couldn't read, and a claim cross-check couldn't reach, are the same state and unblock by
 the same `/open-requests` → `/incoming` → re-run loop. The request is filed through `tools/papers.py
-request` (store-aware + self-pruning), so the **only** human step in the whole pipeline is fetching a
-paywalled PDF.
+request` (store-aware + self-pruning), so the **only** human step in the whole pipeline is reading a
+paper that is not freely available.
 
 ## Usefulness — anchored in the part datasheet
 
@@ -108,7 +108,7 @@ parsed cleanly **falls back to `downgrade_comment`** rather than write a guess. 
 /cross-check <slugs>                      # workflow → verdicts (read-only, blind to prior scores)
 python tools/apply_cross_check.py --verdicts <file> --write   # verdicts → claims (verified / supersede / flagged / sources-pending)
 python tools/check_all.py                 # validate · build_* · pyshacl · pytest
-# any sources-pending → /open-requests → human fetches the PDF → /incoming → re-run /cross-check
+# any sources-pending → /open-requests → a person with access gets the paper → /incoming → re-run /cross-check
 ```
 
-The only human action is fetching paywalled PDFs; everything else is mechanical and gated.
+The only human action is getting papers through their own access; everything else is mechanical and gated.

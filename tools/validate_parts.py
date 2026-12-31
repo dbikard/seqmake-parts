@@ -119,8 +119,7 @@ def _claim_verification_problems(name: str, data: dict) -> list[str]:
       primary source (``source.quote_source == 'primary'`` with a verbatim quote) and it
       cites that source -- so the site's trust marker means a real verification happened.
     * ``sources-pending`` (the source could not be reached) must cite a source to fetch,
-      and a sourcing/REQUESTS.md entry should exist for it (warned, not failed -- the
-      handoff is checked by tools/check_requests.py).
+      and waits for somebody who has access to the paper.
     * once a claim has been analysed (status != pending) it carries a ``usefulness``
       score (low/medium/high) -- the cross-check pass always scores it.
 

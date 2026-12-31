@@ -158,7 +158,7 @@ const SOURCE_SCHEMA = {
     location: { type: 'string', description: 'divergence class vs the canonical refs: exact | edge | internal | mixed | partial | n/a' },
     boundary_question: { type: 'boolean', description: 'true if divergence sits at the part edge -> a boundary question needing experimental grounding, not a sequence call' },
     variant_suggestion: { type: 'string', description: 'if an INTERNAL diff vs the canonical ref makes this a real variant, the labelled-sibling suggestion (pUC_ori-style); else empty' },
-    blocked: { type: 'boolean', description: 'true if a needed source was access-blocked (paywall/login/403/405) and was written to sourcing/REQUESTS.md' },
+    blocked: { type: 'boolean', description: 'true if a needed source was access-blocked (no-access/login/403/405) and was noted with tools/papers.py request' },
     full_length_match: { type: 'boolean', description: 'true ONLY if the ENTIRE stored sequence maps to the cited deposit; false if only a sub-span aligns and the remainder is foreign (a chimera / mis-trim). A part whose sequence is only partly genuine is NOT verified.' },
     quality_flags: {
       type: 'array',
@@ -187,7 +187,7 @@ const SOURCE_SCHEMA = {
         type: 'object',
         properties: {
           url_or_id: { type: 'string' }, would_unblock: { type: 'string' },
-          barrier: { type: 'string', description: '403 | login | paywall | not-in-pmc | 405 | other' },
+          barrier: { type: 'string', description: '403 | login | no-access | not-in-pmc | 405 | other' },
         },
         required: ['would_unblock', 'barrier'],
       },
@@ -374,13 +374,13 @@ const FINAL_SCHEMA = {
     warnings: { type: 'array', items: { type: 'string' } },
     requested_papers: {
       type: 'array',
-      description: 'papers whose PRIMARY full text was needed to support a claim but was inaccessible (paywall / not-in-PMC) AND not in the local store. The affected claims were emitted with honest (non-primary) sourcing + capped confidence; these get appended to sourcing/REQUESTS.md so a human can deposit them.',
+      description: 'papers whose PRIMARY full text was needed to support a claim but was inaccessible (no access / not in PMC) AND not in the local store. The affected claims were emitted with honest (non-primary) sourcing + capped confidence; these get noted with tools/papers.py request so a human can deposit them.',
       items: {
         type: 'object',
         properties: {
           pmid: { type: 'string' }, doi: { type: 'string' }, title: { type: 'string' },
           unblocks: { type: 'string', description: 'claim id(s) this paper would verify' },
-          barrier: { type: 'string', description: 'paywall | not-in-pmc | login | 403 | other' },
+          barrier: { type: 'string', description: 'no-access | not-in-pmc | login | 403 | other' },
         },
         required: ['unblocks'],
       },
@@ -605,7 +605,7 @@ for (const p of parts) {
 // UniProt accession from the uniprot_import block; DNA -> date-bracketed BLAST for
 // the oldest reputable 100% deposit + a divergence report vs any canonical refs.
 // The agent runs it, reads its JSON, and reports a verdict; if a needed source is
-// access-blocked it appends to sourcing/REQUESTS.md and sets blocked=true.
+// access-blocked it notes it with tools/papers.py request and sets blocked=true.
 phase('Source')
 async function sourceOne(part) {
   const refsArg = part.refs.length ? ` --refs ${part.refs.join(',')}` : ''
@@ -619,7 +619,7 @@ async function sourceOne(part) {
     `Interpret the JSON it prints:\n` +
     `- PROTEIN: the "protein" block gives the UniProt/NCBI accession + match status. verified=true if the status is exact/canonical (or identity 100). sequence_source = its "sequence_source" string. location="n/a".\n` +
     `- DNA: "dna_sources.recommended" is the oldest reputable 100% deposit (accession + date + title). verified=true ONLY if there is a full-length 100% perfect hit (n_perfect>0 and the recommended deposit covers the whole part). Build sequence_source like "pBR322 (J01749), <what region>, 100% over ${part.sequence.length} bp". If "divergence_vs_refs" is present, read each ref's "location": exact -> cite it; "edge" -> set boundary_question=true (a boundary needs experimental grounding, not a sequence call); "internal" -> set variant_suggestion (a labelled sibling, pUC_ori-style); honor any top-level "flag" (likely-non-canonical).\n` +
-    `- If source_finder finds NO 100% deposit, or a needed record is access-blocked (paywall/login/403/405): do NOT invent a source. Append the need to sourcing/REQUESTS.md (link · what it unblocks · barrier · suggested filename) per sourcing/README.md, set blocked=true and verified=false, and list it under "unresolved".\n` +
+    `- If source_finder finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with `python tools/papers.py request` (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
     `\nCANDIDATE RECORDS MAY BE LOW QUALITY — do NOT trust the stored sequence as a clean, correctly-delimited instance of the part. Migrated/auto-collected records are frequently CHIMERIC or VECTOR fragments (carrying backbone, a multiple-cloning site, restriction sites, or a foreign terminator/origin), MIS-TRIMMED (extra flanking sequence, wrong length), on the WRONG STRAND, or MISLABELED (a different element entirely). Confirm the ENTIRE stored sequence maps to the cited deposit, not just a sub-span: set full_length_match accordingly, and if any internal segment fails to align — or you find embedded cloning/restriction sites or a foreign element — record it in quality_flags and set verified=false (a sequence only partly genuine is NOT verified).\n` +
     `\nUNEXPECTED HOMOLOGY — INVESTIGATE, NEVER DISMISS. The Resolve step localized this part's sequence overlaps with other catalog parts (below). An EXACT match of ~16 bp or more does NOT occur by chance (4^16 ≈ 4e9), so every overlap is real homology that must be EXPLAINED — never written off as coincidental or "benign". For each, load the other part (parts/<status>/<slug>.json) and decide which it is: a legitimately RECURRING biological element (a common terminator/origin/promoter/RBS motif that appears in several parts → implicates="shared_biological_element"); evidence THIS record is mis-trimmed / chimeric / mislabeled (→ "this_part" + a quality_flag); or evidence the OTHER part is the bad record, e.g. it embeds a copy of an element it should not contain (→ "other_part" — a curation note; do NOT edit the other part here). Emit one homology_finding per overlap. Localize with EXACT matching on BOTH strands and trust the best_match span the Resolve step already computed; do NOT re-derive with difflib/fuzzy diff on DNA (its autojunk heuristic silently fails on a 4-letter alphabet).\n` +
     `\nResolve-computed overlaps for ${part.name} (each with a localized best_match: bp, strand, positions):\n${JSON.stringify(part.overlaps || [], null, 2)}\n` +
@@ -630,7 +630,7 @@ async function sourceOne(part) {
   part.source = verdict
   const qf = (verdict.quality_flags || [])
   const otherBad = (verdict.homology_findings || []).filter((h) => h.implicates === 'other_part')
-  log(`[${part.name}] source: ${verdict.verified ? 'VERIFIED' : (verdict.blocked ? 'BLOCKED -> REQUESTS.md' : 'UNVERIFIED')}` +
+  log(`[${part.name}] source: ${verdict.verified ? 'VERIFIED' : (verdict.blocked ? 'BLOCKED -> list of wanted papers' : 'UNVERIFIED')}` +
     `${verdict.accession ? ` (${verdict.accession}${verdict.identity_pct != null ? `, ${verdict.identity_pct}%` : ''})` : ''}` +
     `${verdict.full_length_match === false ? ' [NOT full-length: chimera/mis-trim]' : ''}` +
     `${qf.length ? ` [quality: ${qf.join('; ')}]` : ''}` +
@@ -641,7 +641,7 @@ async function sourceOne(part) {
 await parallel(parts.map((p) => () => sourceOne(p)))
 const blockedParts = parts.filter((p) => p.source && p.source.blocked)
 if (blockedParts.length) {
-  log(`Source BLOCKED for ${blockedParts.length} part(s) -> sourcing/REQUESTS.md: ${blockedParts.map((p) => p.name).join(', ')}. They are carried forward but their proposals will flag the unverified sequence.`)
+  log(`Source BLOCKED for ${blockedParts.length} part(s) -> list of wanted papers: ${blockedParts.map((p) => p.name).join(', ')}. They are carried forward but their proposals will flag the unverified sequence.`)
 }
 
 // ---- 3. Research: ONE shared pass over the cluster -------------------------
@@ -738,7 +738,7 @@ async function annotateOne(part) {
     .filter((c) => c.start === 0 || c.end === seq.length)
     .map((c) => c.label)
   const boundaryNote = boundaryHits.length
-    ? `\nBoundary-flush sub-features (${boundaryHits.join(', ')}) abut the part edge: a boundary question. Per policy, do NOT extend/trim on consensus alone — keep the boundary as recorded and, if no experimental (truncation/mapping) evidence supports a change, mark such elements provisional with a lower confidence and (if a defining paper exists but is inaccessible) note it for sourcing/REQUESTS.md.\n`
+    ? `\nBoundary-flush sub-features (${boundaryHits.join(', ')}) abut the part edge: a boundary question. Per policy, do NOT extend/trim on consensus alone — keep the boundary as recorded and, if no experimental (truncation/mapping) evidence supports a change, mark such elements provisional with a lower confidence and (if a defining paper exists but is inaccessible) note it for list of wanted papers.\n`
     : ''
 
   // ---- Verify: coordinates/subsequences in JS (deterministic); citations by agent ----
@@ -809,7 +809,7 @@ async function annotateOne(part) {
     `- provenance.sequence_source: the verified string from the SOURCE verdict. If the SOURCE verdict was unverified/blocked, leave it as the verdict gave it and add a warning — never fabricate a source.\n` +
     `- record quality + cross-part homology: the SOURCE verdict carries full_length_match, quality_flags, and homology_findings. If full_length_match is false or quality_flags is non-empty (chimera / mis-trim / embedded vector or restriction sites / wrong strand / mislabeled), add each to warnings and set confidence=low and ready_to_apply=false — this candidate sequence is not a clean instance of the part and likely needs re-sourcing or re-delimiting (a human call). For each homology_finding: implicates="this_part" → handle as above; implicates="other_part" → emit a 'note' recommendation naming that other part and the defect (a curation flag for the catalog), do NOT propose editing it here; implicates="shared_biological_element" → no action.\n` +
     `- functional_claims: emit nanopub-shaped claims (regulation / inducer / strength / host_range / sequence_variant ...) ONLY where supported, each with a stable type-derived id, a source {pmid/doi, quote, quote_source: primary|catalog-doc, figure/table/page}, an honest confidence, and value. A constitutive promoter gets at least a {id:"regulation", type:"regulation", value:{regulation:"constitutive"}} claim. Use a canonical claim TYPE from schema/claim_types.json (no new free-text types).\n` +
-    `- CLAIM-EVIDENCE HONESTY GATE (symmetric with the sequence SOURCE gate — do NOT fabricate support from an abstract or memory): a claim may carry quote_source="primary" + confidence high ONLY if you actually READ the primary full text (or the specific figure/table/passage) the claim rests on. First check the local paper store: \`python tools/papers.py resolve --json --pmid <pmid> --doi <doi>\` and read it if present. If the primary full text is NOT accessible (paywall / not-in-PMC / only the abstract is reachable) and the claim's evidence needs more than the abstract (a quantitative value, a figure/table, a mechanism detail): do NOT set quote_source="primary"; cap confidence at medium (low if it rests on a figure/number you could not see); and ADD that paper to "requested_papers" {pmid/doi, title, unblocks:<claim id>, barrier}. A claim fully supported by the abstract alone is fine at its honest confidence and needs no request.\n` +
+    `- CLAIM-EVIDENCE HONESTY GATE (symmetric with the sequence SOURCE gate — do NOT fabricate support from an abstract or memory): a claim may carry quote_source="primary" + confidence high ONLY if you actually READ the primary full text (or the specific figure/table/passage) the claim rests on. First check the local paper store: \`python tools/papers.py resolve --json --pmid <pmid> --doi <doi>\` and read it if present. If the primary full text is NOT accessible (no access / not in PMC / only the abstract is reachable) and the claim's evidence needs more than the abstract (a quantitative value, a figure/table, a mechanism detail): do NOT set quote_source="primary"; cap confidence at medium (low if it rests on a figure/number you could not see); and ADD that paper to "requested_papers" {pmid/doi, title, unblocks:<claim id>, barrier}. A claim fully supported by the abstract alone is fine at its honest confidence and needs no request.\n` +
     `- DATASHEET COMPLETENESS: consult schema/claim_types.json. For this part's CLASS (promoter / terminator / operator / replicon / resistance / protein tag / fusion domain / cleavage site / recombination site), the claim_types with datasheet_slot=true and this class in applies_to are the operational parameters a user selects/operates the part by. Make sure each HIGH-VALUE slot is EITHER backed by a sourced claim OR genuinely not applicable — actively draft the MISSING ones from the research pool (e.g. a promoter's inducer/dynamic_range/leakiness/host_range; a tag's binding_affinity/antibody_recognition/tag_removal/host_range; a replicon's copy_number/incompatibility_group/host_range; a terminator's termination_efficiency/host_range), under the SAME sourcing + honesty gate as every other claim. Do NOT pad: add a slot's claim ONLY where the literature supports it — never invent a tautological or generic-to-class claim just to fill a slot.\n` +
     `- references: dedupe; full bib (pmid, doi, authors, title, journal, year) for every cited PMID.\n` +
     `- confidence: high ONLY if the sequence is source-verified AND coordinates+citations verified. ready_to_apply=true only when every kept child verified cleanly and the sequence is verified.\n` +
@@ -831,7 +831,7 @@ async function annotateOne(part) {
   if (src.sequence_source && !proposal.provenance.sequence_source) proposal.provenance.sequence_source = src.sequence_source
   proposal._source_verdict = src
   if (!src.verified) {
-    proposal.warnings = [...(proposal.warnings || []), `sequence NOT source-verified (${src.blocked ? 'access-blocked -> sourcing/REQUESTS.md' : 'no 100% deposit found'}); do not promote until resolved`]
+    proposal.warnings = [...(proposal.warnings || []), `sequence NOT source-verified (${src.blocked ? 'access-blocked -> list of wanted papers' : 'no 100% deposit found'}); do not promote until resolved`]
     proposal.ready_to_apply = false
   }
 
@@ -894,7 +894,7 @@ for (const pr of proposals) {
 const requestedPapers = [...reqMap.values()]
 if (requestedPapers.length) {
   phase('Requests')
-  log(`${requestedPapers.length} blocked paper(s) needed for claim evidence -> sourcing/REQUESTS.md`)
+  log(`${requestedPapers.length} blocked paper(s) needed for claim evidence -> list of wanted papers`)
   await agent(
     `Some functional claims need a primary paper whose full text was inaccessible. For EACH entry below, run:\n` +
     `  python tools/papers.py request [--pmid <pmid>] [--doi <doi>] [--title "<title>"] --unblocks "<unblocks>" --barrier <barrier>\n` +

@@ -1,17 +1,17 @@
 ---
-description: Open every requested (paywalled) paper in the browser so the human can manually download the PDFs, then drop them in sourcing/incoming/ and run /incoming.
-argument-hint: [--all] (include every claim-cited paper not yet in the store, not just REQUESTS.md)
+description: Open the papers that claims still need to be checked against, so that a person can read them through their own access.
+argument-hint: [--all] (include every claim-cited paper not yet in the store, not just those requested)
 allowed-tools: Bash
 ---
 
 The human wants to fetch the papers the catalog still needs — claims whose primary full text
-isn't in the local store (see `tools/papers.py` and @sourcing/README.md). Open each one in their
+isn't in the local store (see `tools/papers.py`). Open each one in their
 browser so they can download the PDF.
 
 ## Procedure
 
 1. **Get the list of fetch URLs.**
-   - Default (the curated requests in `sourcing/REQUESTS.md`):
+   - Default (the requested ones):
      `python tools/papers.py requests --urls`
    - If the human passed `--all`, broaden to **every paper a functional_claim cites that we don't
      yet hold**: `python tools/papers.py requests --urls --all`
