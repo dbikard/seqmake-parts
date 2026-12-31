@@ -27,8 +27,6 @@ collections.json, schema/*.json           │
 | `tools/site_templates/annotate/` | the annotation page |
 | `docs/assets/` | built elsewhere and copied here: the map viewer, the annotation engine, fonts |
 | `tests/` | the tests |
-| `proposals/cross-check/CLAIM-MODEL.md` | how statements are scored, typed and corrected |
-| `proposals/part-review/` | the findings of text reviews, as a record |
 | `guides/` | longer guides on one subject each: see the [README](README.md#contributing) |
 
 [All scripts, one line each](#the-scripts-in-tools), are at the end of this page.
@@ -140,8 +138,7 @@ Each one says more in its first lines.
 | `check_requests.py` | the list of wanted papers |
 | `check_story_quotes.py` | the quotes in the stories, looked up in their sources |
 | `verify_sources.py` | the cited deposit contains the part's sequence |
-| `verify_references.py` | title, authors and year of each reference; `--write` corrects them |
-| `verify_refs.py` | the DOI of each reference, and that the papers claims cite are among the part's references |
+| `verify_references.py` | title, authors, year and DOI of each reference; `--write` corrects them |
 
 **Write or change a part.**
 

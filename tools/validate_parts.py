@@ -111,7 +111,7 @@ _LEVELS = ("low", "medium", "high")
 
 def _claim_verification_problems(name: str, data: dict) -> list[str]:
     """The verification lifecycle must be *coherent and earned* (replaces the old
-    review-tier gate; see proposals/cross-check/CLAIM-MODEL.md):
+    review-tier gate; see guides/CLAIM-MODEL.md):
 
     * ``analysis_status`` is one of pending/verified/sources-pending/flagged and
       ``cross_checked`` is a bool; the two agree (``cross_checked`` iff verified).

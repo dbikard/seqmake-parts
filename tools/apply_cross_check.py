@@ -5,7 +5,7 @@ The cross-check engine (``.claude/workflows/cross-check.js``) re-verifies each
 (see its ``VERDICT_SCHEMA``). This tool executes those verdicts against the canonical
 part JSONs, turning ``analysis_status`` / ``cross_checked`` / ``confidence`` /
 ``usefulness`` into *earned* state instead of asserted labels. See the trust model in
-``proposals/cross-check/CLAIM-MODEL.md``.
+``guides/CLAIM-MODEL.md``.
 
 Guardrails (git is the only undo; *never destroy, always supersede*):
 

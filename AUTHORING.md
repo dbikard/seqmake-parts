@@ -59,7 +59,7 @@ every `functional_claim` carries a verification lifecycle — `analysis_status`
 (`pending` → `verified`, or `sources-pending` / `flagged`) plus a `cross_checked`
 flag — alongside its orthogonal `confidence` and `usefulness` scores: a part can be
 validated yet have every claim still `pending` (authored, not yet independently
-cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md).
+cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
 
 ## Hard rules
 

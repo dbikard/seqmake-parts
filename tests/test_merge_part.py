@@ -4,7 +4,7 @@ The contract that protects independently-verified knowledge from machine re-runs
 a claim that is not yet ``cross_checked`` may be overwritten in place; a
 ``cross_checked`` (verified) claim is immutable and a contesting proposal is
 appended as a flagged, superseding claim instead. See AUTHORING.md and the trust
-model in proposals/cross-check/CLAIM-MODEL.md."""
+model in guides/CLAIM-MODEL.md."""
 import json
 import sys
 from pathlib import Path

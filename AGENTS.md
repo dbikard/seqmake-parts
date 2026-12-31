@@ -33,7 +33,7 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
   **[`guides/REVIEW.md`](guides/REVIEW.md)** (`schema/review_criteria.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
   `analysis_status` (`pending` / `verified` / `sources-pending` / `flagged`); a primary full text you
-  can't reach → `sources-pending` + `python tools/papers.py request` (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
+  can't reach → `sources-pending` + `python tools/papers.py request` (see [`CLAIM-MODEL.md`](guides/CLAIM-MODEL.md)).
 
 ## The gates (agent-agnostic CLIs — run these before opening a PR)
 
@@ -60,7 +60,7 @@ Those that use a browser also need `playwright` and the built site; CI has both.
 
 - `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
-- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year); `--write` corrects.
+- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year, DOI); `--write` corrects.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/source_text.py` — what a part page says first about its sequence source, read from

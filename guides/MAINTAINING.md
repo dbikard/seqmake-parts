@@ -29,7 +29,7 @@ Parts are split by whether they have a curated documentation page: a **validated
 the separate per-claim **verification lifecycle** (`analysis_status`:
 `pending → verified`, or `sources-pending` / `flagged`; plus `cross_checked`,
 `confidence`, `usefulness`) are defined in [`AUTHORING.md`](../AUTHORING.md) and
-[`proposals/cross-check/CLAIM-MODEL.md`](../proposals/cross-check/CLAIM-MODEL.md);
+[`CLAIM-MODEL.md`](CLAIM-MODEL.md);
 `tools/validate_parts.py` enforces the machine-checkable part of it. A `.gb` in
 `parts/validated/` **must** have a `.md`; one in `parts/candidate/` **must not** —
 the build flags misplaced files.

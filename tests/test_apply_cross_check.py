@@ -2,7 +2,7 @@
 
 Each correction_action drives a specific, safe edit to a claim's verification
 lifecycle; verified is earned (primary quote), supersede never destroys, and an
-unreachable source routes to sources-pending. See proposals/cross-check/CLAIM-MODEL.md."""
+unreachable source routes to sources-pending. See guides/CLAIM-MODEL.md."""
 import json
 import sys
 from pathlib import Path

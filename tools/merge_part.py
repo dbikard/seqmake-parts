@@ -6,7 +6,7 @@ machine pass can silently destroy human-reviewed knowledge, so the merge policy 
 specified once -- here -- and this is the only thing that writes claims into an
 existing record.
 
-Policy (trust model: proposals/cross-check/CLAIM-MODEL.md):
+Policy (trust model: guides/CLAIM-MODEL.md):
 
 * Protection axis: a claim is **protected** once it has been independently verified
   (``cross_checked == true``). Verified knowledge is what a machine merge must never
