@@ -431,6 +431,10 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     if data["molecule_type"] != "protein":
         return "skip (not protein)"
     acc = _accession(data)
+    if not acc and (key := f"part:{data['slug']}") in _CURATED:     # no entry (any more): the limits of the paper alone
+        data["uniprot_features"] = _marks(data, {"primaryAccession": key}, {})
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return f"imported {len(data['uniprot_features'])} features [from the paper alone]"
     if not acc:
         return "skip (no UniProt accession)"
     entry = _fetch(acc)

@@ -241,8 +241,8 @@ def test_the_pieces_of_one_domain_say_they_belong_together():
     seen = set()
     for path in sorted((Path(__file__).resolve().parents[1] / "parts").glob("*/*.json")):
         part = json.loads(path.read_text(encoding="utf-8"))
-        accession = ((part.get("uniprot_import") or {}).get("accession") or "").split(":")[-1]
-        groups = _CURATED.get(accession, {}).get("groups", {}) if accession else {}
+        accession = ((part.get("uniprot_import") or {}).get("accession") or "").split(":")[-1] or f"part:{part['slug']}"
+        groups = _CURATED.get(accession, {}).get("groups", {})
         want = {name: g for g, names in groups.items() for name in names}
         got = {f["label"]: f["domain_group"] for f in part.get("uniprot_features") or [] if f.get("domain_group")}
         assert got == want, part["slug"]
