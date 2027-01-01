@@ -77,7 +77,7 @@ def reference_html(r: dict) -> str:
     return f'<li>{link(url, title) if url else title} <span class="src">{by}</span></li>'
 
 
-# Accessions and identifiers inside a free-text sequence_source, linked to their
+# Accessions and identifiers inside a text, linked to their
 # record. Order matters: a "UniProt <acc>" prefix wins over the GenBank pattern a
 # one-letter-five-digit UniProt accession (P16455) would also match.
 _ACC_RE = re.compile(

@@ -3,7 +3,7 @@
 <!-- Written by plasmidpedia/build/format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 2.0.0.
+the files, so it always matches them. This is version 3.0.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`, such as [PphlF.json](https://plasmidpedia.github.io/parts/files/PphlF.json)
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
@@ -50,7 +50,9 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 | `strand` | one of `1`, `-1` |  | -1 for the other strand; left out otherwise. |
 | `topology` | one of `circular` |  | 'circular' for a circular molecule; left out otherwise. |
 | `sequence` | text | always | The bases, or the amino acids of a protein part. |
-| `sequence_source` | text |  | The public record the sequence was taken from, and the positions in it. |
+| `source` | group |  | The public record the sequence was taken from, and where in it. The record holds exactly this sequence there, unless 'differs' says what was changed. |
+| `other_records` | list |  | Two or three other records that hold the same sequence, or nearly. |
+| `source_note` | text |  | Anything else there is to say of the source, such as why the part begins and ends there. |
 | `closest_deposit` | text |  | The nearest public record when none is identical, and how it differs. |
 | `derived_from` | text |  | For a sequence changed on purpose: what it was made from. |
 | `annotation_note` | text |  | How the features were placed, when that needs saying. |
@@ -83,6 +85,21 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 | `records` | list of texts |  | Its numbers in other databases, such as 'GenBank:J01641'. |
 | `codon_start` | text |  | GenBank's own field, for a coding sequence. |
 | `transl_table` | text |  | GenBank's own field: the genetic code. |
+
+## Where its sequence comes from
+
+The fields of `source`. Each of `other_records` has the same.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `record` | text | always | The record: 'GenBank:J01749', 'NCBI:NC_000913.3' (genomes and proteins), 'UniProt:P42212', 'PDB:6I2G_B' (entry and chain), 'FPbase:mCherry', 'Addgene:46107', or the paper that prints the sequence, 'pmid:23727987'. |
+| `title` | text |  | What the record is, and whose: 'pBR322; Sutcliffe 1979'. |
+| `place` | text |  | Where in a paper or patent the sequence is printed: 'Supplementary Table 3, L3S2P21'. |
+| `start` | whole number |  | The first base or residue in the record, counted from 1. |
+| `end` | whole number |  | The last one, included. Smaller than 'start' when the part runs over base 1 of a circular record. |
+| `strand` | one of `-1` |  | -1 when the part reads the other strand of the record. |
+| `protein` | text |  | For a protein from a DNA record: the accession of the protein the record encodes. |
+| `differs` | text |  | For a sequence changed on purpose: how the part differs from this record. |
 
 ## Its links to other parts
 
@@ -266,10 +283,12 @@ In `parts`. These files are built, and nobody edits them.
 | `molecule` | text | always | As in the part's file. |
 | `length` | whole number | always | Number of bases, or of residues of a protein. |
 | `mass_kda` | number |  | Of a protein: its average mass in kDa, calculated from the sequence without modifications. |
-| `sequence_source` | text |  | As in the part's file. |
+| `source` | group |  | As in the part's file. |
+| `other_records` | list of texts |  | As in the part's file. |
+| `source_note` | text |  | As in the part's file. |
 | `closest_deposit` | text |  | As in the part's file. |
 | `uniprot_import` | group |  | As in the part's file. |
-| `sourced` | true or false | always | Whether 'sequence_source' names the record the bases were taken from. |
+| `sourced` | true or false | always | Whether 'source' names the record the sequence was taken from. |
 | `documented` | true or false | always | Whether the part has a longer text, parts/<slug>.md. |
 | `regulated_by` | list | always | What controls it, by name, and by slug when it is a part. |
 | `regulates` | list | always | The parts it controls: the same links, seen from the other side. |
@@ -524,6 +543,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 3.0.0 | 2027-01-01 | where a sequence comes from is in fields of its own, source, other_records and source_note, instead of the text sequence_source |
 | 2.0.0 | 2027-01-01 | a part file has a new, shorter form: name, links, statements and papers are fields of their own, and links go by slug. data/papers.json describes each paper once. Statements have no usefulness score any more. catalog.json, index.json and the RDF use the same words, so their fields have new names too |
 | 1.7.0 | 2027-01-01 | the value of a regulation statement names the repressor or the activator |
 | 1.6.0 | 2027-01-01 | stories.json holds the stories of parts; in index.json a part with one has has_story. |

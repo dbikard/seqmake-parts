@@ -14,7 +14,7 @@ def _part(slug, seq, ftype="promoter", documented=False, synonyms=(), children=(
               **({"inside": c[3]} if c[3] else {})} for c in children]
     return documented, {"slug": slug, "name": slug, "synonyms": list(synonyms), "links": links, "genbank_type": ftype,
                         "molecule": "protein" if protein else "DNA", "sequence": seq, "features": feats,
-                        "sequence_source": "J01830" if sourced else ""}
+                        **({"source": {"record": "GenBank:J01830"}} if sourced else {})}
 
 
 def _catalog(tmp_path, *parts, manifest=True):
@@ -24,7 +24,7 @@ def _catalog(tmp_path, *parts, manifest=True):
             (tmp_path / "parts" / f"{d['slug']}.md").write_text("A page.")
     rows = [{"slug": d["slug"], "name": d["slug"],
              "synonyms": d["synonyms"],
-             "sourced": bool(d["sequence_source"])} for _, d in parts]
+             "sourced": "source" in d} for _, d in parts]
     for f in ("catalog.json", "index.json"):
         (tmp_path / "built").mkdir(exist_ok=True)
         (tmp_path / "built" / f).write_text(json.dumps({"parts": rows if manifest else rows[1:]}))
@@ -187,11 +187,11 @@ def test_retired_entry_needs_a_reason_and_an_iso_date(tmp_path):
     assert len(out) == 2 and _kinds(out) == ["[retired]"]
 
 
-def test_a_vendor_map_is_not_a_sequence_source(tmp_path):
+def test_a_vendor_map_is_not_a_source(tmp_path):
     documented, d = _part("Pa", PROMOTER, sourced=True)
-    d["sequence_source"] = "pDONR221 (SnapGene map), positions 1-46"
+    d["source"] = {"record": "GenBank:J01830", "title": "pDONR221 (SnapGene map)"}
     assert _kinds(_catalog(tmp_path, (documented, d))) == ["[source]"]
-    d["sequence_source"] = "J01830 1546..1591"
+    d["source"] = {"record": "GenBank:J01830", "start": 1546, "end": 1591}
     assert _catalog(tmp_path, (documented, d)) == []
 
 

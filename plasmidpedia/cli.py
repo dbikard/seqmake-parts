@@ -22,7 +22,6 @@ GROUPS: dict[str, dict[str, tuple[str, str]]] = {
         "uniprot": ("author.uniprot", "domains and active sites of a protein, from UniProt"),
         "promoter-boxes": ("author.promoter_boxes", "the -35 and -10 boxes of a promoter, by fixed criteria"),
         "variants": ("author.variants", "the changes that make a part a variant of another"),
-        "source-text": ("website.source_text", "what a part's page says first about its source"),
         "gaps": ("author.completeness", "facts a part lacks and similar parts have"),
         "tidy": ("author.tidy", "write part files in the usual layout, after an edit by a program"),
         "retire": ("author.retire", "withdraw a part, keeping its address"),

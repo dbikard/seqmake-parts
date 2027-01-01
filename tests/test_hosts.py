@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator
 
 from plasmidpedia.build.catalog import build_agent_index
 from plasmidpedia.check.schema import _host_problems, host_vocab
+from plasmidpedia.model.part_format import VERSION
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import BUILT
 from plasmidpedia.website.annotate import annotate_hosts
@@ -34,7 +35,7 @@ def test_broader_groups_exist_and_do_not_loop():
 
 
 def _record(**extra):
-    return {"format": "2.0", "slug": "x", "name": "x", "description": "An x.", "type": "promoter", "genbank_type": "promoter",
+    return {"format": VERSION, "slug": "x", "name": "x", "description": "An x.", "type": "promoter", "genbank_type": "promoter",
             "molecule": "DNA", "sequence": "ACGT", **extra}
 
 

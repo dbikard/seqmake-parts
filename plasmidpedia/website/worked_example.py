@@ -7,7 +7,6 @@ the example is always a part as the catalog holds it today. The words around it 
 from __future__ import annotations
 
 import html
-import re
 
 from plasmidpedia.model.part_format import as_text
 from plasmidpedia.parts import read_part
@@ -23,7 +22,8 @@ def part(slug: str = SLUG) -> dict:
 
 def command(p: dict) -> str:
     """The command that takes the part's bases from its deposit."""
-    acc, start, end = re.match(r"(\w+) .*?(\d+)\.\.(\d+), identical", p["sequence_source"]).groups()
+    r = p["source"]
+    acc, start, end = r["record"].removeprefix("GenBank:"), r["start"], r["end"]
     words = [f"--name {p['slug']} --type {p['type']} --genbank-type {p['genbank_type']}",
              f"--from {acc}:{start}..{end} --host {p['hosts'][0]}", f"--pmid {p['references'][0].removeprefix('pmid:')}"]
     return "plasmidpedia new " + " \\\n  ".join(words)

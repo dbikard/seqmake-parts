@@ -4,7 +4,7 @@ import json
 import pytest
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.author.new_part import filed_like, main, parse_from, skeleton, slice_record, slugify, source_text
+from plasmidpedia.author.new_part import filed_like, main, parse_from, skeleton, slugify
 from plasmidpedia.check.schema import _unfinished
 from plasmidpedia.model import genbank
 from plasmidpedia.model.part_format import tidy
@@ -18,7 +18,7 @@ VALIDATOR = Draft202012Validator(json.loads((SCHEMA / "part.schema.json").read_t
 def test_the_file_is_valid_and_says_what_is_left_to_fill_in():
     part = skeleton("Pxyz", "TTGACAGGGGGGGGGGGGTATAAT", type="promoter", genbank_type="promoter", synonyms=["Pxyz alt"], note="a test promoter",
                     links={"regulated_by": ["SomeTF"]})
-    assert not list(VALIDATOR.iter_errors(part)) and part["molecule"] == "DNA"
+    assert [e.json_path for e in VALIDATOR.iter_errors(part)] == ["$.source.record"] and part["molecule"] == "DNA"
     assert len(_unfinished("x", part)) == 2                     # its description and its source
     assert genbank.text(part).startswith("LOCUS")
 
@@ -39,27 +39,15 @@ def test_a_part_is_filed_like_a_similar_one():
 
 
 def test_what_from_understands():
-    assert parse_from("J01749:2352..2447:-") == ("nuccore", "J01749", 2352, 2447, -1)
-    assert parse_from("L09137.2:10..20") == ("nuccore", "L09137.2", 10, 20, 1)
-    assert parse_from("UniProt:P0A9F3") == ("uniprot", "P0A9F3", None, None, 1)
-    assert parse_from("NCBI:AIQ82691.1") == ("protein", "AIQ82691.1", None, None, 1)
-    with pytest.raises(ValueError):
-        parse_from("J01749 2352-2447")
-
-
-def test_bases_of_a_record_on_either_strand_and_around_a_circle():
-    record = "AACCGGTTAC"
-    assert slice_record(record, 3, 6, 1) == "CCGG"
-    assert slice_record(record, 1, 3, -1) == "GTT"
-    assert slice_record(record, 9, 2, 1) == "ACAA"
-    with pytest.raises(ValueError):
-        slice_record(record, 5, 11, 1)
-
-
-def test_the_source_gives_the_span_and_leaves_the_why_to_the_author():
-    said = source_text("U00096.3", 1590750, 1590777, -1, 28)
-    assert "U00096.3 (" in said and "complement(1590750..1590777), identical over 28 bp." in said
-    assert len(_unfinished("x", {"sequence_source": said})) == 2
+    told = {"title": "FILL IN: what the record is"}
+    assert parse_from("J01749:2352..2447:-") == {"record": "GenBank:J01749", **told, "start": 2352, "end": 2447, "strand": -1}
+    assert parse_from("NC_000913.3:10..20") == {"record": "NCBI:NC_000913.3", **told, "start": 10, "end": 20}
+    assert parse_from("UniProt:P0A9F3") == {"record": "UniProt:P0A9F3", **told}
+    assert parse_from("NCBI:AIQ82691.1") == {"record": "NCBI:AIQ82691.1", **told}
+    assert parse_from("PDB:6I2G_B:2..14") == {"record": "PDB:6I2G_B", **told, "start": 2, "end": 14}
+    for bad in ("J01749 2352-2447", "J01749"):              # a DNA record without its positions
+        with pytest.raises(ValueError):
+            parse_from(bad)
 
 
 def test_slugs():

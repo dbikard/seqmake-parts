@@ -22,7 +22,7 @@ GitHub runs the same `plasmidpedia check` on a pull request, and also the tests 
 
 ## What may not be broken
 
-- **A sequence comes from a public record that you opened**, never from memory. `sequence_source` names it, with
+- **A sequence comes from a public record that you opened**, never from memory. `source` names it, with
   the positions; `plasmidpedia check sources` fetches it again and compares. If the closest record differs, say so in
   `closest_deposit`: the part is then not sourced.
 - **A statement says no more than its source.** It carries the source's own words. If you could not read the paper, its

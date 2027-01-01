@@ -93,8 +93,8 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 
    `--like` files the part as the similar one is filed. `--from` takes the bases from the deposit and records the source:
    `ACCESSION:start..end` for DNA (`:-` at the end for the other strand), `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein
-   (a coding part is stored as its protein). Replace each `FILL IN` it leaves. A sequence that is only in FPbase, the PDB or a paper goes in with `--sequence`, and
-   `sequence_source` says which entry or figure (`FPbase 'mCherry' (fpbase.org/protein/mcherry), identical over 236 aa.`); look for a GenBank record that holds it too. Leave out what
+   (a coding part is stored as its protein). Replace each `FILL IN` it leaves. `PDB:6I2G_B:2..14` takes a stretch of a chain. A sequence that is only in FPbase or a paper goes in with `--sequence`, and
+   `source` says which entry or table (`{"record": "FPbase:mCherry"}`); look for a GenBank record that holds it too. Leave out what
    belongs to one construct: a tag, a linker, residues of the vector. If it is nearly identical to a part we have, add `--variant-of <that part>`: the differences are then marked.
 3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
    for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
@@ -104,8 +104,8 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
    papers disagree on an end, follow a deposit and name the others in the feature's note.
 4. A statement on what it does (`statements`) needs a paper and its own words: see
    [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/` and needs no `.md` page.
-5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit (not in FPbase, the PDB or a paper: compare those yourself), and `plasmidpedia source-text --slug <slug>`
-   shows what the page will say of the source. Then steps 5 to 7 above.
+5. `plasmidpedia check sources --slug <slug>` compares your part with the record, at the positions you gave (not with FPbase or a paper:
+   compare those yourself). Then steps 5 to 7 above.
 
 ## For AI agents
 

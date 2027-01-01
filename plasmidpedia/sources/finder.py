@@ -112,7 +112,7 @@ def divergence(query: str, subject: str, edge_margin: int = 12) -> dict:
 def locate_in_carrier(part_seq: str, carrier_seq: str, carrier_name: str,
                       circular: bool = False) -> dict:
     """Find where a part sits **inside a local carrier** (a plasmid/map that contains it),
-    and produce the ``sequence_source`` string the add-part Source phase needs.
+    and give the ``source`` of the part (name the public record of the carrier in it).
 
     This is the local-file counterpart of the NCBI ``_fetch`` + ``divergence`` path: the part
     is the query, the carrier is the subject. Local-aligns on both strands (doubling a circular
@@ -162,12 +162,11 @@ def locate_in_carrier(part_seq: str, carrier_seq: str, carrier_name: str,
     start1, end1 = start0 + 1, start0 + span       # 1-based inclusive (may exceed clen if wraps)
     exact = best["coverage_bp"] == qlen and best["n_mismatch"] == 0
     identity_pct = round(100 * (best["coverage_bp"] - best["n_mismatch"]) / qlen, 2)
-    src = (f"{carrier_name} positions {start1}-{end1} ({best['strand']} strand"
-           + (", origin-spanning" if wraps else "") + ")")
+    src = {"record": carrier_name, "start": start1, "end": end1 - clen if wraps else end1} | ({"strand": -1} if best["strand"] == "-" else {})
     return {"found": True, "carrier": carrier_name, "strand": best["strand"],
             "start": start1, "end": end1, "coverage_bp": best["coverage_bp"],
             "qlen": qlen, "n_mismatch": best["n_mismatch"], "identity_pct": identity_pct,
-            "exact": exact, "wraps": wraps, "sequence_source": src}
+            "exact": exact, "wraps": wraps, "source": src if exact else None}
 
 
 _NAMED = re.compile(r"\bp[A-Z][A-Za-z0-9._-]{1,}\b")
@@ -197,13 +196,10 @@ def protein_source(part: dict) -> dict | None:
          if str(x).startswith(("UniProt:", "NCBI:"))), None)
     if not acc:
         return None
-    n, same = len(part.get("sequence") or ""), imp.get("identity")
-    # what the visitor reads: the record, and how the part compares with it
-    source = (f"{acc}, identical over {n} aa." if same == 1 and n else
-              f"{acc}, {same:.2%} identical: name the differences." if same is not None else f"{acc}.")
+    same = imp.get("identity")
     return {"kind": "protein", "accession": acc,
             "match": imp.get("status"), "identity": imp.get("identity"),
-            "sequence_source": source}
+            "source": {"record": acc} if same == 1 else None}
 
 
 # ---- BLAST orchestration (reuses sources/blast.py) ---------------------------------

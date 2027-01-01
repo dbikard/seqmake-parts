@@ -6,7 +6,7 @@ from plasmidpedia.check.schema import _page_problems, _place_problems, _role_pro
 
 
 def _part(**changed):
-    return {"slug": "X", "name": "X", "genbank_type": "promoter", "sequence": "ACGTACGTAC", "sequence_source": "J01830 1..10", "references": ["pmid:1"],
+    return {"slug": "X", "name": "X", "genbank_type": "promoter", "sequence": "ACGTACGTAC", "source": {"record": "GenBank:J01830", "start": 1, "end": 10}, "references": ["pmid:1"],
             "statements": [_said()]} | changed
 
 
@@ -39,7 +39,7 @@ def test_a_part_with_a_page_names_its_source_a_reference_and_a_paper(tmp_path):
     assert not _with_page(tmp_path, statements=[])                         # the page does
     assert "cites no paper" in _with_page(tmp_path, page="What it is.", statements=[_said(paper=None)])
     assert "a reference" in _with_page(tmp_path, references=[])
-    assert "sequence_source" in _with_page(tmp_path, sequence_source="")
+    assert "needs a source" in _with_page(tmp_path, source=None)
     assert "empty" in _with_page(tmp_path, page=" \n")
 
 

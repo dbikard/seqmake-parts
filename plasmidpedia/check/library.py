@@ -32,7 +32,7 @@ name on many plasmids. This gate checks, over the canonical ``parts/*.json``:
   variant     a part that is a variant of another annotates every change, and
               undoing the annotated changes gives the original back;
   status      a part with a written page is sourced: its record names the deposit the
-              sequence came from (``sequence_source``). Whether that
+              sequence came from (``source``). Whether that
               deposit really contains the sequence is checked by
               ``plasmidpedia/check/sources.py``, which re-fetches it (network, so not
               part of this gate).
@@ -53,6 +53,7 @@ from pathlib import Path
 
 from Bio.Seq import Seq
 
+from plasmidpedia.model import source
 from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.model.part_format import is_protein, links, pubmed_number
 from plasmidpedia.model.promoter_boxes import predict
@@ -88,7 +89,7 @@ def load_parts(root: Path = ROOT) -> list[dict]:
             "links": {x for kind in LINK_KEYS for x in linked(p, kind)},
             "names": {n.strip().lower() for n in names}, "names_raw": names, "synonyms": p.get("synonyms", []),
             "type": p["genbank_type"], "protein": is_protein(p), "data": p, "seq": p["sequence"].upper(),
-            "features": p.get("features", []), "sourced": is_sourced(p), "source": p.get("sequence_source", ""),
+            "features": p.get("features", []), "sourced": is_sourced(p), "source": " ".join(t for _, t in source.texts(p)),
         })
     return out
 
@@ -441,7 +442,7 @@ def check_status(parts: list[dict]) -> list[str]:
             for p in parts if p["documented"] and not p["sourced"]]
 
 
-# A sequence_source must name a public record anyone can re-fetch. A vendor or
+# A source must name a public record anyone can re-fetch. A vendor or
 # lab map (a SnapGene or Benchling file, a local store) has no accession or
 # version, is often redrawn rather than sequenced, and verify_sources cannot check it.
 UNACCEPTABLE_SOURCE = re.compile(
@@ -450,7 +451,7 @@ UNACCEPTABLE_SOURCE = re.compile(
 
 
 def check_sources(parts: list[dict]) -> list[str]:
-    return [f"[source] {p['name']}: sequence_source cites a vendor or local map "
+    return [f"[source] {p['name']}: its source cites a vendor or local map "
             f"({m.group(0)!r}), not a public record; source it to a deposit or leave it "
             "unsourced with a closest_deposit"
             for p in parts if (m := UNACCEPTABLE_SOURCE.search(p["source"]))]

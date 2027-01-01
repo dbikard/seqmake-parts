@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 from plasmidpedia.author.new_part import skeleton
 from plasmidpedia.model import genbank
 from plasmidpedia.model.ontology import INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG, SO_BY_RPT, SO_NAMES, role
+from plasmidpedia.model.part_format import VERSION
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import SCHEMA
 
@@ -19,7 +20,7 @@ TYPING = PART_SCHEMA["properties"]["features"]["items"]["properties"]
 
 
 def _part(*features):
-    return {"format": "2.0", "slug": "Tx", "name": "Tx", "description": "t", "type": "promoter", "genbank_type": "misc_feature", "molecule": "DNA",
+    return {"format": VERSION, "slug": "Tx", "name": "Tx", "description": "t", "type": "promoter", "genbank_type": "misc_feature", "molecule": "DNA",
             "sequence": "ACGT" * 30, **({"features": list(features)} if features else {})}
 
 
@@ -161,7 +162,7 @@ def test_the_genbank_file_has_the_derived_term():
     ({"type": "enhancer_insulator", "genbank_type": "regulatory", "regulatory_class": "enhancer"}, "SO:0000165"),
 ])
 def test_a_new_part_can_be_typed(filed, term):
-    part = skeleton("A new one", "ACGT" * 10, **filed)
+    part = skeleton("A new one", "ACGT" * 10, source={"record": "GenBank:J01749"}, **filed)
     assert VALIDATOR.is_valid(part) and role(part["genbank_type"], part)[0] == term
 
 

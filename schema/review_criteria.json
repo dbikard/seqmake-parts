@@ -6,7 +6,7 @@
     "description": "the record's one-line 'description'",
     "note": "the part's own note, shown on a map",
     "features[i].note": "the note of feature i of the file, counted from 0",
-    "sequence_source": "where the part's bases come from",
+    "source_note": "what there is to say of the record the bases come from",
     "closest_deposit": "the nearest deposit of an unsourced part, with its differences",
     "md": "the curated parts/<slug>.md; 'md#<Heading>' narrows to one section"
   },
@@ -29,7 +29,7 @@
         "description",
         "note",
         "features[i].note",
-        "sequence_source",
+        "source_note",
         "closest_deposit",
         "md"
       ],
@@ -65,19 +65,19 @@
         "features[i].note",
         "md"
       ],
-      "rule": "Where the bases were taken from ('extracted from', 'taken from', 'excised from' a plasmid or record) is stated in sequence_source, and only when it is true. The description and the notes do not say it. If the part is sourced from another deposit, the phrase is dropped; a plasmid worth naming as context is an example carrier, which the .md Use section may name without implying the bases came from it. An .md Origin section may restate the deposit that sequence_source names, never another one. Public Addgene and GenBank plasmids may be named; a lab, a person or a lab-internal plasmid never.",
+      "rule": "Where the bases were taken from ('extracted from', 'taken from', 'excised from' a plasmid or record) is stated in source, and only when it is true. The description and the notes do not say it. If the part is sourced from another deposit, the phrase is dropped; a plasmid worth naming as context is an example carrier, which the .md Use section may name without implying the bases came from it. An .md Origin section may restate the deposit that sequence_source names, never another one. Public Addgene and GenBank plasmids may be named; a lab, a person or a lab-internal plasmid never.",
       "fail_examples": [
-        "note: 'Extracted from pYES2 (Addgene 244550), GAL1 promoter feature (442 bp).' while sequence_source cites K02115",
+        "note: 'Extracted from pYES2 (Addgene 244550), GAL1 promoter feature (442 bp).' while source names K02115",
         "note: 'Extracted from pcDNA3.1(+) (Addgene 255272): CMV enhancer (1-380) + CMV core promoter (381-584).'"
       ],
       "pass_examples": [
-        "md Origin restating the sequence_source deposit: 'The 90-bp sequence here is taken from that work (... GenBank MH101728 ...)'",
-        "sequence_source: 'K02115 (... Johnston et al. 1984) 368..809, identical over 442 bp'",
+        "md Origin restating the deposit of the source: 'The 90-bp sequence here is taken from that work (... GenBank MH101728 ...)'",
+        "source: GenBank:K02115, 368 to 809",
         "md Use: 'Carried by yeast expression vectors such as pYES2 (Addgene 244550).'"
       ],
       "severity": "major",
       "fix": "auto",
-      "fix_note": "Deleting the phrase is 'auto'. Moving a carrier into sequence_source is allowed only after plasmidpedia/check/sources.py confirms the carrier holds the part's exact sequence; reviewers propose that as a separate finding.",
+      "fix_note": "Deleting the phrase is 'auto'. Moving a carrier into source is allowed only after plasmidpedia/check/sources.py confirms the carrier holds the part's exact sequence; reviewers propose that as a separate finding.",
       "detect": "plasmidpedia check text"
     },
     {
@@ -129,11 +129,11 @@
         "description",
         "note",
         "features[i].note",
-        "sequence_source",
+        "source_note",
         "closest_deposit",
         "md"
       ],
-      "rule": "Every length, coordinate, base, name and accession the text states agrees with the record: the sequence length, the features' spans and labels, the synonyms and the deposit cited in sequence_source. Where they disagree, the reviewer says which is wrong; only a wrong text is fixed here.",
+      "rule": "Every length, coordinate, base, name and accession the text states agrees with the record: the sequence length, the features' spans and labels, the synonyms and the deposit named in source. Where they disagree, the reviewer says which is wrong; only a wrong text is fixed here.",
       "basis": "AUTHORING.md, 'Where things begin and end'; seen in CMV, whose note splits the part 1-380 / 381-584 while its enhancer sub-feature spans 75..481 and says no source gives that split.",
       "fail_examples": [
         "note: 'GAP promoter feature (668 bp)' on a 667 bp part",
@@ -151,16 +151,16 @@
       "status": "proposed",
       "since": "1.0.0",
       "fields": [
-        "sequence_source"
+        "source_note"
       ],
-      "rule": "sequence_source names the deposit the bases come from (accession, or paper with figure/table/supplement), the span in its coordinates, the strand when it is the reverse one, and how well the part matches it ('identical over N bp'). An engineered part its record cannot contain says so and names where its sequence is defined.",
+      "rule": "The source is complete without the note: record, title, and where in the record. The note says only what the fields cannot, such as how the ends were chosen.",
       "basis": "AUTHORING.md, 'Where does the sequence come from?'.",
       "fail_examples": [
-        "'pBR322'",
-        "'from Addgene'"
+        "'Identical over 878 bp.'",
+        "'Also in pUC19, bases 2 to 880.' (a record belongs in other_records)"
       ],
       "pass_examples": [
-        "'J01347 (... Hartley & Donelson 1980) 2967..3844, reverse strand, identical over 878 bp'"
+        "'It ends 78 bp before the start codon of tk.'"
       ],
       "severity": "major",
       "fix": "report",
@@ -174,7 +174,7 @@
         "description",
         "note",
         "features[i].note",
-        "sequence_source",
+        "source_note",
         "closest_deposit",
         "md"
       ],
@@ -200,7 +200,7 @@
         "description",
         "note",
         "features[i].note",
-        "sequence_source",
+        "source_note",
         "closest_deposit",
         "md"
       ],

@@ -40,7 +40,7 @@ def main() -> int:
     bad = violations(REQUESTS.read_text(encoding="utf-8"))
     if bad:
         print("sourcing/REQUESTS.md must list ACTIVE requests only — remove resolved entries.")
-        print("(The permanent record is the part's provenance.sequence_source + git history.)")
+        print("(The permanent record is the part's source + git history.)")
         for ln, line in bad:
             print(f"  sourcing/REQUESTS.md:{ln}: {line}")
         return 1

@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+from plasmidpedia.sources import web
 from plasmidpedia.sources.web import client_name, http_headers, load_env, ncbi_params
 
 
@@ -16,7 +17,8 @@ def test_load_env_sets_missing_keys_only(tmp_path, monkeypatch):
     assert done == {"A_TOKEN": "abc", "C": "1"}
 
 
-def test_ncbi_params_adds_tool_and_key(monkeypatch):
+def test_ncbi_params_adds_tool_and_key(monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "ROOT", tmp_path)               # not the .env of whoever runs the tests
     monkeypatch.delenv("CATALOG_CLIENT", raising=False)
     monkeypatch.setenv("NCBI_API_KEY", "k")
     assert ncbi_params({"db": "nuccore"}) == {"db": "nuccore", "tool": "sequence-record-client", "api_key": "k"}
