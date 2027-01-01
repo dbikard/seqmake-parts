@@ -272,7 +272,9 @@ converted. A value that depends on another part says so with `"with_parts": ["ro
 The description is the first thing, and often the only thing, a person reads. They have just found this part on a plasmid and ask: what is it,
 what does it do for me, is there something I should know?
 
-1. First what it is and what it is for, in everyday lab words. Not the name again.
+1. First what it is and what it does by itself, in everyday lab words. Not the name again. The text is shown on every plasmid that carries the part, or
+   a piece of it, so it must be true wherever the part stands: a common use is given as a use ("used to ...", "fused to X, it ..."), never as a
+   fact about what stands around it ("fused to X", "placed behind a gene").
 2. Then what matters in use: the host, the inducer or partner it needs, what goes wrong.
 3. A form of another part says what the difference means in use, or that none is known.
 4. One to three sentences, 60 to 360 characters in all, no sentence over 32 words, one idea in each.
