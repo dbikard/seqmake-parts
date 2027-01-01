@@ -4,32 +4,26 @@ from __future__ import annotations
 import datetime
 import functools
 import json
-import os
 import re
-import subprocess
-import sys
-import tempfile
-import zipfile
-from pathlib import Path
 from urllib.parse import urlencode
 
 import markdown
 
 from plasmidpedia.build import rdf
-from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import releases, source
-from plasmidpedia.model.part_format import current, is_protein, links
-from plasmidpedia.model.part_types import PART_TYPES
-from plasmidpedia.parts import part_file, read_part, read_parts
-from plasmidpedia.paths import BUILT, DATA
-from plasmidpedia.website.annotate import ENGINE
+from plasmidpedia.model.addresses import BASE_IRI
+from plasmidpedia.model.part_format import current, is_protein
+from plasmidpedia.model.part_types import HOSTS, PART_TYPES
+from plasmidpedia.parts import part_file
+from plasmidpedia.paths import DATA
 from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, suggest_button, tlabel
+from plasmidpedia.website.part_sequence import length_text, viewer
 from plasmidpedia.website.people import credit_html
+from plasmidpedia.website.related import related_html
 from plasmidpedia.website.statements import copy_numbers, corrected, linkify_source, reference_html, statement_html
 from plasmidpedia.website.stories import common_name, story_html
 
 COLLECTIONS = json.loads((DATA / "collections.json").read_text(encoding="utf-8"))
-LONGEST_CLONING_SITE = 300     # bp; a longer one is a stuffer, and what matters is outside it
 
 
 def _copy_html(p: dict) -> str:
@@ -40,7 +34,7 @@ def _copy_html(p: dict) -> str:
             'with this origin can differ.</p>') if lines else ""
 
 
-def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
+def _compatibility_html(p: dict, names: dict[str, str]) -> str:
     """Which other origins this one is compatible with, and which not. Each pair has its own source."""
     c = p.get("compatibility")
     if not c or not (c["compatible_with"] or c["incompatible_with"] or c.get("group")):
@@ -52,7 +46,7 @@ def _compatibility_html(p: dict, names: dict[str, str], hosts: dict) -> str:
         name = E(r["name"]) if not first or p["slug"] in r["parts"] else f'<a href="../{E(first)}/">{E(r["name"])}</a>'
         if same:
             name = f"another plasmid with the {name} origin"
-        where = "" if r["host"] in ("e_coli", "bacteria") else f', in {E(hosts.get(r["host"], {}).get("label", r["host"]))}'
+        where = "" if r["host"] in ("e_coli", "bacteria") else f', in {E(HOSTS.get(r["host"], {}).get("label", r["host"]))}'
         said = "; ".join(f'{how}{where}{":" if did else ""} ' + ", ".join(link(s["url"], E(s["name"])) for s in r["sources"] if s["tested"] is did)
                          for how, did in (("shown by experiment", True), ("according to", False)) if any(s["tested"] is did for s in r["sources"]))
         return f'<li>{name}<br><span class="src">{said}{". " + E(r["note"]) if r.get("note") else ""}</span></li>'
@@ -123,48 +117,6 @@ def _source_html(part: dict) -> str:
             f'{near}<p>Know where it comes from? <a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p>')
 
 
-@functools.lru_cache(maxsize=1)
-def cut_sites_of_parts() -> dict[str, list[dict]]:
-    """The restriction sites of each short cloning site (plasmidpedia/website/cut_sites.py), found by the vendored engine."""
-    parts = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
-    seqs = {}
-    for p in parts:
-        if p["type"] == "cloning_site" and p.get("length", 0) <= LONGEST_CLONING_SITE:
-            seqs[p["slug"]] = read_part(p["slug"])["sequence"]
-    with tempfile.TemporaryDirectory() as tmp:
-        zipfile.ZipFile(next(ENGINE.glob("*.whl"))).extractall(tmp)
-        done = subprocess.run([sys.executable, "-W", "ignore", str(Path(__file__).with_name("cut_sites.py"))], input=json.dumps(seqs),
-                              check=True, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": tmp})
-    return json.loads(done.stdout)
-
-
-def cut_table(seq: str, cuts: list[dict]) -> str:
-    """Each enzyme, where it cuts its site and the ends it leaves: EcoRI, G^AATTC, 5' AATT."""
-    rows = []
-    for c in cuts:
-        a, b, top, low = c["recognition_start"], c["recognition_end"], c["cut_watson"], c["cut_crick"]
-        cut = E(seq[a:top]) + '<span class="cutmark">^</span>' + E(seq[top:b]) if a <= top <= b else E(seq[a:b])
-        end = "blunt" if top == low else f"{'5′' if top < low else '3′'} {seq[min(top, low):max(top, low)]}"
-        rows.append(f"<tr><td>{E(c['enzyme'])}</td><td>{a + 1}–{b}</td><td><code>{cut}</code></td><td>{end}</td></tr>")
-    return ('<table class="recs cuts"><thead><tr><th>Enzyme</th><th>Position</th><th>Cut on the top strand</th><th>Overhang</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table>')
-
-
-def _viewer(part: dict, mol: dict | None) -> str:
-    if not mol:
-        return ""
-    cuts = cut_sites_of_parts().get(part["slug"]) if part["type"] == "cloning_site" else None
-    j = json.dumps({**mol, "sites": cuts} if cuts else mol, separators=(",", ":")).replace("<", "\\u003c")
-    told = '<p>Marked: the enzymes that cut this site once and recognize six bases or more. They may also cut elsewhere in your plasmid.</p>' if cuts else ""
-    return (f'<h2>Sequence ({length_text(part)})</h2>{told}<div id="viewer" data-t="{part["type"]}"><div class="pmap"></div><div class="pseq"></div>'
-            f'<p class="pnote" aria-live="polite"></p><script type="application/json">{j}</script></div>' + (cut_table(mol["watson"], cuts) if cuts else ""))
-
-
-def length_text(part: dict) -> str:
-    n = part.get("length")
-    return "" if n is None else f"{n:,} {'aa' if is_protein(part) else 'bp'}"
-
-
 def doc_html(slug: str, desc: str = "") -> str:
     """The part's written page (<slug>.md): origin, properties, use.
     Its title and reference list are left out, as the page already shows both, and so
@@ -181,44 +133,6 @@ def doc_html(slug: str, desc: str = "") -> str:
     text = re.sub(r"\]\(([A-Za-z0-9_.-]+)\.md\)", r"](../\1/)", text)
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     return f'<h2>In detail</h2><div class="prose">{re.sub(r"<(/?)h2>", r"<\1h3>", body)}</div>'
-
-
-_KIND = {"parent": "The original form", "variant": "A variant of this part", "sibling": "Another variant of the same part",
-         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it",
-         "relative": "A close natural relative"}
-
-
-@functools.lru_cache(maxsize=1)
-def relations() -> dict[str, dict[str, str]]:
-    """slug -> {related slug: how}, both ways round, from what each record declares."""
-    recs = {d["slug"]: d for d in read_parts()}
-    rel: dict[str, dict[str, str]] = {s: {} for s in recs}
-
-    def add(a, b, how):
-        if a != b and a in rel and b in rel:
-            rel[a].setdefault(b, how)
-    for slug, part in sorted(recs.items()):
-        for kind, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole"), ("related", "relative", "relative")):
-            for o in links(part, kind):
-                # a region inside something of another kind is a piece of it, not a shorter form
-                other = kind == "sub_region_of" and o in recs and recs[o]["type"] != part["type"]
-                add(slug, o, "whole" if other else there)
-                add(o, slug, "piece" if other else here)
-    for slug in rel:
-        for parent in [o for o, how in rel[slug].items() if how == "parent"]:
-            for o in [o for o, how in rel[parent].items() if how == "variant"]:
-                add(slug, o, "sibling")
-    return rel
-
-
-def _related_html(slug: str, names: dict[str, str]) -> str:
-    order = list(_KIND)
-    rows = sorted(((order.index(how), names[o].lower(), o) for o, how in relations().get(slug, {}).items() if o in names))
-    li = [f'<li><a href="../{E(o)}/">{E(names[o])}</a><br><span class="src">{_KIND[order[k]]}</span></li>' for k, _, o in rows]
-    if not li:
-        return ""
-    more = f'<details><summary>{len(li) - 8} more</summary><ul class="tlist">{"".join(li[8:])}</ul></details>' if len(li) > 9 else "".join(li[8:])
-    return f'<h2>Variants and related parts</h2><ul class="tlist">{"".join(li[:8])}{"" if len(li) > 9 else more}</ul>{more if len(li) > 9 else ""}'
 
 
 @functools.lru_cache(maxsize=1)
@@ -261,34 +175,47 @@ def part_json_ld(part: dict, desc: str) -> str:
             + "".join(f'<link rel="alternate" type="{m}" href="{files}.{x}">\n' for x, m in (("json", "application/json"), ("ttl", "text/turtle"))))
 
 
+def _facts_html(part: dict, names: dict[str, str]) -> str:
+    """The table beside the sequence. A row without a value is left out."""
+    def plain(x):
+        return x.replace("_", " ").lower()
+
+    def linked(others):
+        return ", ".join(f'<a href="../{E(o["slug"])}/">{E(o["name"])}</a>' if o["slug"] in names else E(o["name"]) for o in others)
+
+    t, known = part["type"], (plain(part["name"]), plain(part.get("marker") or ""))
+    also = dict.fromkeys(x for x in (common_name(part), *part.get("synonyms", [])) if x and plain(x) not in known)
+    kinds = [s["label"] for s in PART_TYPES.get(t, {}).get("subtypes", ()) if s["id"] in part.get("subtypes", [])]
+    rows = {
+        "Length": length_text(part),
+        "Molecular weight": f'{part["mass_kda"]} kDa, calculated' if "mass_kda" in part else "",
+        "Used for" if t == "tag" else "Kind": E(", ".join(kinds)),
+        "Also called": E(", ".join(also)),
+        "Works in": E(", ".join(HOSTS[h]["label"] for h in part.get("hosts", []))),
+        "Regulated by": linked(part.get("regulated_by", [])),
+        "Regulates": linked(part.get("regulates", [])),
+        "Works with": linked(part.get("works_with", [])),
+        "Family": ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS[c]["name"])}</a>' for c in part.get("collections", [])),
+    }
+    return '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows.items() if v) + "</dl>"
+
+
+def _known_html(part: dict) -> str:
+    """What was measured or shown of the part, each with its source. Copy numbers have a place of their own."""
+    said = [s for s in current(part) if s["type"] != "copy_number"]
+    replaced, correct = [s for s in part["statements"] if s.get("replaced_by")], corrected(part)
+    old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
+           + "".join(statement_html(s, s["id"] in correct) for s in replaced) + "</details>") if replaced else ""
+    return f'<h2>Characterization</h2>{"".join(statement_html(s, s["id"] in correct) for s in said)}{old}' if said or old else ""
+
+
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
     """A part, given as its entry in catalog.json: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
     slug, name, t, root = part["slug"], part["name"], part["type"], "../../"
     names = names or {}
     file = f"parts/{slug}.json"
     marker = f' <small title="The resistance it gives">({E(part["marker"])})</small>' if part.get("marker") else ""
-    desc, common, hosts = lede(part), common_name(part), load_hosts()
-    also = [x for x in [common, *(part.get("synonyms") or [])] if x and x.replace("_", " ").lower() != name.replace("_", " ").lower() and x != part.get("marker")]
-
-    def linked(key):
-        out = []
-        for r in part.get(key) or []:
-            n, o = (r.get("name"), r.get("slug")) if isinstance(r, dict) else (r, None)
-            if n:
-                out.append(f'<a href="../{E(o)}/">{E(n)}</a>' if o in names else E(n))
-        return ", ".join(out)
-    kinds = ", ".join(s["label"] for s in PART_TYPES.get(t, {}).get("subtypes", ()) if s["id"] in (part.get("subtypes") or ()))
-    family = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>' for c in part.get("collections") or [])
-    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
-        ("Length", length_text(part)), ("Molecular weight", f'{part["mass_kda"]} kDa, calculated' if "mass_kda" in part else ""),
-        ("Used for" if t == "tag" else "Kind", E(kinds)), ("Also called", E(", ".join(dict.fromkeys(also)))),
-        ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
-        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Family", family)) if v)
-    said = [s for s in current(part) if s["type"] != "copy_number"]
-    replaced, correct = [s for s in part["statements"] if s.get("replaced_by")], corrected(part)
-    old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
-           + "".join(statement_html(s, s["id"] in correct) for s in replaced) + "</details>") if replaced else ""
-    known = f'<h2>Characterization</h2>{"".join(statement_html(s, s["id"] in correct) for s in said)}{old}' if said or old else ""
+    desc = lede(part)
     refs = part.get("references") or []
     uni = part.get("uniprot_import", {}).get("accession")
     files = ", ".join(f'<a href="../files/{slug}.{x}">{label}</a>' for x, label in (("gb", "GenBank"), ("fasta", "FASTA"), ("json", "JSON"), ("ttl", "RDF")))
@@ -301,15 +228,15 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 {suggest_button("Suggest an edit", cls="btn", suggest="text", part=slug, name=name, field="description", file=file, now=desc)}</p>
 </div></div>
 <div class="w pbody">
-<div>{story_html(slug)}{_viewer(part, mol)}</div>
-<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_compatibility_html(part, names, hosts)}{_related_html(slug, names)}
+<div>{story_html(slug)}{viewer(part, mol)}</div>
+<div class="side">{_facts_html(part, names)}{_copy_html(part)}{_compatibility_html(part, names)}{related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + link(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
 {_cite_html(part)}
 <h2>Something wrong, or missing?</h2>
 <p>One sentence is enough. Every suggestion is checked against its source before it is merged. If yours is used, your name goes on this page if you wish.</p>
 <p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
 <noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p>{credit_html(slug)}</div>
-<div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
+<div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{_known_html(part)}
 {f'<h2>References</h2><ul class="tlist">{"".join(reference_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
     return page(part.get("display_name") or name, desc, body, root, band=t, head=part_json_ld(part, desc), card=f"parts/{part['slug']}/card.png",

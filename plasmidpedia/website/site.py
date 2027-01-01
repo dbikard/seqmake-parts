@@ -22,9 +22,8 @@ from urllib.parse import urlencode
 
 import markdown
 
-from plasmidpedia.build.catalog import load_hosts, molecule
 from plasmidpedia.model.part_format import is_protein
-from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.model.part_types import HOSTS, PART_TYPES
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import ASSETS, BUILT, DATA, PAGES, ROOT, SCHEMA, SITE
 from plasmidpedia.website import downloads, exports, fetch_proteins, fetch_pyodide, origin_table, worked_example
@@ -41,6 +40,7 @@ from plasmidpedia.website.browse import (
 )
 from plasmidpedia.website.layout import SITE_URL, E, moved_page, page, signs_svg, site_css
 from plasmidpedia.website.part_page import COLLECTIONS, part_page
+from plasmidpedia.website.part_sequence import molecule
 from plasmidpedia.website.people import contributor_pages
 from plasmidpedia.website.statements import copy_numbers
 from plasmidpedia.website.stories import stories_file
@@ -92,7 +92,7 @@ def build(out: Path) -> None:
     put("parts/", browse_page(manifest))
     put("origins/", page(
         "Compatibility of plasmid origins", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
-        origin_table.body(origin_table.load(), parts, load_hosts(), copy_numbers), "../", band="origin", here="browse"))
+        origin_table.body(origin_table.load(), parts, HOSTS, copy_numbers), "../", band="origin", here="browse"))
     addresses += contributor_pages(out, names)
     for slug, p in parts.items():
         put(f"parts/{slug}/", part_page(p, molecule(records[slug]), names))

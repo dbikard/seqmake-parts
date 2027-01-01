@@ -10,10 +10,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 from plasmidpedia import paths
-from plasmidpedia.build.catalog import molecule
 from plasmidpedia.parts import read_part
 from plasmidpedia.paths import BUILT
 from plasmidpedia.website import layout, part_page
+from plasmidpedia.website.part_sequence import molecule
 
 SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a", "MCS_pUC18_19"]  # a short part, a protein, a map and many sub-features, a long protein, a cloning site
 WIDTHS = [390, 1024, 1300, 1440, 1920]

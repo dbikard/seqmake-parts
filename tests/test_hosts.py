@@ -5,7 +5,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.build.catalog import build_agent_index
+from plasmidpedia.build import for_agents
 from plasmidpedia.check.schema import _host_problems, host_vocab
 from plasmidpedia.model.part_format import VERSION
 from plasmidpedia.parts import read_parts
@@ -77,7 +77,7 @@ def test_manifest_and_index_carry_hosts():
     for d in read_parts():
         assert parts[d["slug"]]["hosts"] == d.get("hosts", []), d["slug"]
     assert [h["id"] for h in MANIFEST["hosts"]] == list(VOCAB)
-    index = build_agent_index(MANIFEST)
+    index = for_agents.index(MANIFEST)
     for e in index["parts"]:
         assert e.get("hosts", []) == parts[e["slug"]]["hosts"], e["slug"]
     assert index["hosts"] == MANIFEST["hosts"]
