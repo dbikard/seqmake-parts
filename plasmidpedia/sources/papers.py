@@ -536,8 +536,7 @@ def _prune_satisfied_requests() -> int:
         for e in kept:
             body_lines += e["lines"]
         body = "\n".join(body_lines) if body_lines else SENTINEL
-        REQUESTS.parent.mkdir(parents=True, exist_ok=True)
-    REQUESTS.write_text(head + "\n\n" + body + "\n", encoding="utf-8")
+        REQUESTS.write_text(head + "\n\n" + body + "\n", encoding="utf-8")
     return pruned
 
 

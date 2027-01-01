@@ -115,3 +115,11 @@ def test_spreadsheet_text(tmp_path):
 def test_the_store_can_be_kept_elsewhere(tmp_path, monkeypatch):
     monkeypatch.setenv("DNA_PARTS_SOURCES", str(tmp_path))
     assert local_store.store_dir("papers") == tmp_path / "papers"
+
+
+def test_filing_a_file_nobody_asked_for_leaves_the_requests_alone(lib):
+    tmp, run = lib
+    run("request", "--pmid", "2")
+    before = papers.REQUESTS.read_text()
+    assert run("add", write(tmp / "a.pdf"), "--pmid", "1") == 0
+    assert papers.REQUESTS.read_text() == before
