@@ -5,7 +5,6 @@ lifecycle; verified is earned (primary quote), supersede never destroys, and an
 unreachable source routes to sources-pending. See guides/CLAIM-MODEL.md."""
 import json
 
-
 from plasmidpedia.author.apply_cross_check import apply_verdict, load_verdicts
 from plasmidpedia.check.schema import _claim_verification_problems
 

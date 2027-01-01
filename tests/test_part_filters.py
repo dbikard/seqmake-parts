@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from plasmidpedia.website import filters as part_filters
 from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.website import filters as part_filters
 
 PARTS = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
 HAVE = part_filters.facts(PARTS)

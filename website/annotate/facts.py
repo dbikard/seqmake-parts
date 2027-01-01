@@ -6,8 +6,7 @@ import re
 from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
-from record import _NOT_A_REPLICON, bounds, is_piece_of_part, _label, _names, _overlap, _size, slug_of, spans, top_parts
-
+from record import _NOT_A_REPLICON, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, spans, top_parts
 
 # origins that work only with their own replication protein
 _HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA", "pSa_ori": "pSa_RepA"}

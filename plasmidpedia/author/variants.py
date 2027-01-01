@@ -8,8 +8,8 @@ from __future__ import annotations
 import argparse
 import re
 
-from plasmidpedia.parts import write_part
 from plasmidpedia.model.variants import changes, is_change, load, originals, problem
+from plasmidpedia.parts import write_part
 
 _AA = dict(zip("ACDEFGHIKLMNPQRSTVWY", "Ala Cys Asp Glu Phe Gly His Ile Lys Leu Met Asn Pro Gln Arg Ser Thr Val Trp Tyr".split()))
 

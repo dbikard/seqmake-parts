@@ -2,9 +2,7 @@
 and what a part with a written page has to have."""
 import json
 
-from plasmidpedia.check.schema import (
-    _claim_verification_problems, _coordinate_problems,
-    _page_problems, _so_coverage_problems)
+from plasmidpedia.check.schema import _claim_verification_problems, _coordinate_problems, _page_problems, _so_coverage_problems
 
 
 def test_out_of_range_coordinates_are_flagged():

@@ -4,15 +4,15 @@ accession (and from an isoform), using sequence identity."""
 
 import pytest  # noqa: E402
 
-from plasmidpedia.parts import read_parts
 from plasmidpedia.author.uniprot import (
+    _next_link,
     classify_sequences,
     features_from_uniprot,
-    _next_link,
     parse_uniparc,
     parse_uniparc_databases,
     variant_disposition,
 )
+from plasmidpedia.parts import read_parts
 
 
 def test_parse_uniparc_returns_the_exact_uniparc_ids():

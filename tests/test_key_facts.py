@@ -7,8 +7,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
-from plasmidpedia.parts import read_parts
 from plasmidpedia.model import key_facts
+from plasmidpedia.parts import read_parts
 
 LIST = json.loads((ROOT / "schema" / "substances.json").read_text(encoding="utf-8"))
 HOSTS = json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]

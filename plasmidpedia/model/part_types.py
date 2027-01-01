@@ -50,11 +50,6 @@ TYPE_CHIP: dict[tuple[str, str], str] = {
 }
 
 
-def type_label(part_type: str | None) -> str:
-    """The plural label: a heading or a filter."""
-    return PART_TYPES[part_type]["label"] if part_type in PART_TYPES else "Other parts"
-
-
 def chip_label(so_term: str | None, part_type: str | None) -> str:
     """The short label shown on one part: its SO term where that says more than the type
     (IRES, polyA signal), else the type's singular."""

@@ -15,7 +15,6 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-
 from plasmidpedia.sources.web import download, http_headers
 
 VERSION = "2026_04"          # the UniProt release

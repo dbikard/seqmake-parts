@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-from plasmidpedia.parts import part_files
 from plasmidpedia.model import replicons
+from plasmidpedia.parts import part_files
 
 DATA = replicons.load()
 SCHEMA = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))

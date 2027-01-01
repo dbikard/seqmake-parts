@@ -37,11 +37,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from plasmidpedia.author.merge_part import _fresh_id  # the one __vN claim-id convention
 from plasmidpedia.parts import part_file, write_part
 from plasmidpedia.paths import ROOT
-
-from plasmidpedia.author.merge_part import _fresh_id  # the one __vN claim-id convention
-
 
 UNREACHABLE = {"abstract_only", "metadata_only", "inaccessible"}
 SOURCE_FIELDS = {"pmid", "doi", "url", "section", "figure", "table", "page"}

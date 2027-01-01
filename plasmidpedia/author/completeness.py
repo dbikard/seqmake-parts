@@ -28,7 +28,6 @@ from collections import Counter, defaultdict
 
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import SCHEMA
-
 from plasmidpedia.sources.local_store import store_dir
 
 CLAIM_TYPES = SCHEMA / "claim_types.json"

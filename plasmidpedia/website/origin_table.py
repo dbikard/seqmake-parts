@@ -9,10 +9,8 @@ import html
 import json
 import re
 
+from plasmidpedia.model import cited_papers, replicons
 from plasmidpedia.paths import DATA
-
-from plasmidpedia.model import cited_papers
-from plasmidpedia.model import replicons
 
 HOST = "e_coli"
 E = lambda x: html.escape(str(x), quote=True)  # noqa: E731

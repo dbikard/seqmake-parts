@@ -6,7 +6,6 @@ import re
 import pytest
 
 from helpers import EXAMPLE, PUC19, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _say, _titles, _turned, engine
-
 from plasmidpedia.parts import read_part
 
 
@@ -63,9 +62,10 @@ def test_an_exact_dna_part_is_not_named_as_a_piece_of_a_longer_form(page, flip):
 
 
 def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(monkeypatch):
+    from types import SimpleNamespace as NS
+
     import facts
     from facts import profile
-    from types import SimpleNamespace as NS
     m = {"copies": "15-20", "unit": "per cell", "plasmid": "pA", "host": "E. coli", "condition": "", "without": [], "url": "u"}
     cards = {"o": {"name": "o", "feature_type": "rep_origin", "hosts": ["e_coli"],
                    "copies": [{**m, "with": ["rop"]}, {**m, "copies": "60", "with": [], "without": ["rop"]}]},
@@ -233,6 +233,7 @@ def test_changes_packed_at_the_end_of_a_match_are_no_changes():
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
+
     from pieces import _changes_of_piece
     q = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
     here = q[:40] + "WWWWWW"

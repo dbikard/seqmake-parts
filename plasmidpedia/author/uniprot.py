@@ -29,15 +29,13 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, write_part
-from plasmidpedia.paths import SCHEMA
-
 from Bio.Align import PairwiseAligner
 from Bio.SeqUtils.CheckSum import crc64
 
-from plasmidpedia.sources.web import http_headers
 from plasmidpedia.model.residue_numbering import published
-
+from plasmidpedia.parts import part_files, write_part
+from plasmidpedia.paths import SCHEMA
+from plasmidpedia.sources.web import http_headers
 
 # UniProt feature type -> (GenBank feature type, SO accession or None). Only the
 # types useful for annotation are imported; the rest (e.g. Chain, Region) are
@@ -427,6 +425,7 @@ def variant_disposition(data: dict, allow_normalize: bool = False) -> str:
 
 
 def import_part(path: Path, allow_normalize: bool = False) -> str:
+    """Link a protein part to its UniProt entry and take over the marks that hold for it. Returns a line on what was done."""
     data = json.loads(path.read_text(encoding="utf-8"))
     if data["molecule_type"] != "protein":
         return "skip (not protein)"
@@ -438,94 +437,77 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     if not acc:
         return "skip (no UniProt accession)"
     entry = _fetch(acc)
-    up_seq = (entry.get("sequence") or {}).get("value", "")
-    seq = data["sequence"]
-    cmp = classify_sequences(seq, up_seq)
-    today = _dt.date.today().isoformat()
-
-    def do_import(entry2: dict, prov: dict, result: str) -> str:
-        feats = data["uniprot_features"] = _marks(data, entry2, prov)
-        data["uniprot_import"] = {"fetched": today, **prov}
-        write_part(data, path)
-        return f"imported {len(feats)} features [{result}]"
-
-    # 1) Exact match to the assigned accession.
-    if cmp["status"] == "match":
-        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "match",
-                                 "identity": 1.0, "sequence_match": True,
-                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
-                         "match")
-
-    # 1b) An exact piece of the assigned protein: its marks, moved to where the piece starts.
-    offset = fragment_offset(seq, up_seq)
-    if offset is not None:
-        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "fragment", "identity": 1.0,
-                                 "sequence_match": False, "offset": offset, "part_len": len(seq),
-                                 "uniprot_len": len(up_seq),
-                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
-                         f"residues {offset + 1}-{offset + len(seq)} of {len(up_seq)}")
-
-    # 2) Intentional variant (declared) -> keep, import the reference's features.
-    rationale = (data.get("variant_rationale") or "").strip()
-    if cmp["status"] == "variant" and rationale:
-        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "variant",
-                                 "identity": cmp["identity"], "sequence_match": False,
-                                 "variants": cmp["variants"], "variant_rationale": rationale,
-                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
-                         f"variant KEPT ({len(cmp['variants'])} SNP(s), "
-                         f"{cmp['identity']*100:.1f}% id) -- {rationale[:50]}")
-
-    # 3) Not exact & not intentional: is the sequence an EXACT match to a DIFFERENT
-    #    UniProt accession? If so the part is a real protein under that ID -> re-point
-    #    to it (don't overwrite the sequence).
-    hits = [h for h in uniparc_exact_accessions(seq) if h[0] != acc]
-    if hits:
-        new_acc, reviewed = hits[0]
-        entry2 = _fetch(new_acc)
-        _set_accession(data, new_acc)
-        tag = "" if reviewed else ", TrEMBL"
-        return do_import(entry2, {"accession": f"UniProt:{new_acc}", "status": "reaccessioned",
-                                  "identity": 1.0, "sequence_match": True,
-                                  "previous_accession": f"UniProt:{acc}", "reviewed": reviewed,
-                                  "uniprot_entry_version": entry2.get("entryAudit", {}).get("entryVersion")},
-                         f"RE-ACCESSIONED {acc} -> {new_acc} (exact UniProt match{tag})")
-
-    # 4a) No exact match anywhere, but a close same-length variant: keep the
-    #     sequence and flag it, unless the caller asked to normalize.
-    if cmp["status"] == "variant" and variant_disposition(data, allow_normalize) == "report":
-        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "variant_unreviewed",
-                                 "identity": cmp["identity"], "sequence_match": False,
-                                 "variants": cmp["variants"],
-                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
-                         f"VARIANT (not normalized) vs {acc}: {len(cmp['variants'])} "
-                         f"substitution(s), {cmp['identity']*100:.1f}% id, sequence kept; "
-                         "set variant_rationale to keep it as intentional, or rerun with "
-                         "--allow-normalize to replace it")
-    if cmp["status"] == "variant":
-        data["sequence"] = up_seq
-        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "normalized_to_canonical",
-                                 "identity": cmp["identity"], "sequence_match": True,
-                                 "normalized_substitutions": cmp["variants"],
-                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
-                         f"normalized to canonical (no exact match; replaced "
-                         f"{len(cmp['variants'])} residue(s))")
-
-    # 4b) No exact match and not a close variant -> record the finding, don't import.
-    data.pop("uniprot_features", None)
-    prov = {"accession": f"UniProt:{acc}", "fetched": today,
-            "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion"), **cmp}
-    data["uniprot_import"] = prov
+    compared = classify_sequences(data["sequence"], (entry.get("sequence") or {}).get("value", ""))
+    found = _link_to(acc, entry, data, compared) or _link_elsewhere(acc, data) or _link_to_variant(acc, entry, data, compared, allow_normalize)
+    entry, link, told = found or (entry, {"accession": f"UniProt:{acc}", **compared}, _not_imported(acc, compared))
+    version = {"uniprot_entry_version": (entry.get("entryAudit") or {}).get("entryVersion")}
+    if found:
+        feats = data["uniprot_features"] = _marks(data, entry, link)
+        told = f"imported {len(feats)} features [{told}]"
+    else:
+        data.pop("uniprot_features", None)
+    data["uniprot_import"] = {"fetched": _dt.date.today().isoformat(), **link, **version}
     write_part(data, path)
-    idpct = f"{cmp['identity']*100:.1f}% id"
-    if cmp["status"] == "wrong_accession":
-        return (f"WRONG-ACCESSION {acc}: only {idpct}, no exact match anywhere in "
+    return told
+
+
+# Each of the next three returns (the entry, what the part records of it, what to say), or None when it does not apply.
+Link = tuple[dict, dict, str] | None
+
+
+def _link_to(acc: str, entry: dict, data: dict, compared: dict) -> Link:
+    """The entry the part names, when the part is that protein, an exact piece of it, or a variant made on purpose."""
+    seq, up = data["sequence"], (entry.get("sequence") or {}).get("value", "")
+    link = {"accession": f"UniProt:{acc}"}
+    if compared["status"] == "match":
+        return entry, {**link, "status": "match", "identity": 1.0, "sequence_match": True}, "match"
+    if (offset := fragment_offset(seq, up)) is not None:
+        return entry, {**link, "status": "fragment", "identity": 1.0, "sequence_match": False, "offset": offset,
+                       "part_len": len(seq), "uniprot_len": len(up)}, f"residues {offset + 1}-{offset + len(seq)} of {len(up)}"
+    why = (data.get("variant_rationale") or "").strip()
+    if compared["status"] == "variant" and why:
+        return entry, {**link, "status": "variant", "identity": compared["identity"], "sequence_match": False,
+                       "variants": compared["variants"], "variant_rationale": why}, \
+            f"variant KEPT ({len(compared['variants'])} SNP(s), {compared['identity'] * 100:.1f}% id) -- {why[:50]}"
+    return None
+
+
+def _link_elsewhere(acc: str, data: dict) -> Link:
+    """Another entry with exactly the part's sequence: the part is a real protein under that accession."""
+    hit = next((h for h in uniparc_exact_accessions(data["sequence"]) if h[0] != acc), None)
+    if not hit:
+        return None
+    new, reviewed = hit
+    _set_accession(data, new)
+    return _fetch(new), {"accession": f"UniProt:{new}", "status": "reaccessioned", "identity": 1.0, "sequence_match": True,
+                         "previous_accession": f"UniProt:{acc}", "reviewed": reviewed}, \
+        f"RE-ACCESSIONED {acc} -> {new} (exact UniProt match{'' if reviewed else ', TrEMBL'})"
+
+
+def _link_to_variant(acc: str, entry: dict, data: dict, compared: dict, allow_normalize: bool) -> Link:
+    """A close variant of the same length that no entry holds: kept and reported, unless the caller asked to replace it."""
+    if compared["status"] != "variant":
+        return None
+    link, changes = {"accession": f"UniProt:{acc}", "identity": compared["identity"]}, compared["variants"]
+    if variant_disposition(data, allow_normalize) == "report":
+        return entry, {**link, "status": "variant_unreviewed", "sequence_match": False, "variants": changes}, \
+            (f"VARIANT (not normalized) vs {acc}: {len(changes)} substitution(s), {compared['identity'] * 100:.1f}% id, sequence kept; "
+             "set variant_rationale to keep it as intentional, or rerun with --allow-normalize to replace it")
+    data["sequence"] = entry["sequence"]["value"]
+    return entry, {**link, "status": "normalized_to_canonical", "sequence_match": True, "normalized_substitutions": changes}, \
+        f"normalized to canonical (no exact match; replaced {len(changes)} residue(s))"
+
+
+def _not_imported(acc: str, compared: dict) -> str:
+    alike = f"{compared['identity'] * 100:.1f}% id"
+    if compared["status"] == "wrong_accession":
+        return (f"WRONG-ACCESSION {acc}: only {alike}, no exact match anywhere in "
                 "UniProt -- likely the wrong ID; recorded, not imported")
-    if cmp["status"] == "length_variant":
+    if compared["status"] == "length_variant":
         return (f"LENGTH-VARIANT vs {acc}: same protein, different length "
-                f"({cmp['part_len']} vs {cmp['uniprot_len']} aa, {idpct}) "
+                f"({compared['part_len']} vs {compared['uniprot_len']} aa, {alike}) "
                 "-- recorded, not imported")
-    return (f"DIVERGENT from {acc}: {idpct}, no exact match "
-            "-- review; recorded, not imported")
+    return f"DIVERGENT from {acc}: {alike}, no exact match -- review; recorded, not imported"
 
 
 def main() -> None:

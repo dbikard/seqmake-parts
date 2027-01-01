@@ -29,7 +29,6 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-
 from plasmidpedia.sources.web import download, http_headers
 
 VERSION = "0.27.7"

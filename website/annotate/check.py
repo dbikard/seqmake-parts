@@ -12,7 +12,7 @@ import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, bounds, count_changes, _drop_changes, finding, _is_whole, _overlap, rename, _set_span, _size, slug_of, top_parts
+from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, count_changes, finding, rename, slug_of, top_parts
 
 
 def _protein(seqs: dict, slug: str) -> str:

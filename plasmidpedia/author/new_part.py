@@ -32,11 +32,10 @@ import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_file, read_part, write_part
-
 from plasmidpedia.model.genbank import SCHEMA_VERSION
 from plasmidpedia.model.ontology import TYPING_QUALIFIERS, so_for
 from plasmidpedia.model.sequence import reverse_complement
+from plasmidpedia.parts import part_file, read_part, write_part
 from plasmidpedia.sources.pubmed import fetch_references
 from plasmidpedia.sources.records import fetch
 from plasmidpedia.sources.web import load_env

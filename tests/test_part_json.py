@@ -6,10 +6,9 @@ from pathlib import Path
 
 from Bio import SeqIO
 
-
-from plasmidpedia.parts import as_written, part_files, read_part
-from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
 from plasmidpedia.check.schema import problems
+from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
+from plasmidpedia.parts import as_written, part_files, read_part
 
 ROOT = Path(__file__).resolve().parent.parent
 GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "**" / "*.gb"), recursive=True))

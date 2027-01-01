@@ -28,9 +28,18 @@ from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import ASSETS, DATA, PAGES, ROOT, SCHEMA, SITE
 from plasmidpedia.website import downloads, exports, fetch_proteins, fetch_pyodide, origin_table, worked_example
 from plasmidpedia.website.annotate import build_annotate, subfeature_notes
-from plasmidpedia.website.browse import NOW_A_FILTER, browse_page, collection_page, home_page, renamed_slugs, retired_page, search_index, vocabulary_page
+from plasmidpedia.website.browse import (
+    NOW_A_FILTER,
+    browse_page,
+    collection_page,
+    home_page,
+    renamed_slugs,
+    retired_page,
+    search_index,
+    vocabulary_page,
+)
 from plasmidpedia.website.claims import copy_numbers
-from plasmidpedia.website.layout import E, SITE_URL, moved_page, page, signs_svg, site_css
+from plasmidpedia.website.layout import SITE_URL, E, moved_page, page, signs_svg, site_css
 from plasmidpedia.website.part_page import COLLECTIONS, part_page
 from plasmidpedia.website.people import contributor_pages
 from plasmidpedia.website.stories import stories_file
@@ -159,7 +168,7 @@ def main() -> int:
         fetch_pyodide.fetch(SITE)
         fetch_proteins.fetch(SITE)
     if args.cards:
-        from plasmidpedia.website import cards      # needs playwright
+        from plasmidpedia.website import cards  # needs playwright
         cards.draw(SITE)
     if args.serve:
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SITE))

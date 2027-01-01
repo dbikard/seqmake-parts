@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from plasmidpedia.parts import read_part
 from helpers import PUC19, _annotate, _changed, _coded, _filler, _part, _protein, _say, _turned, engine
+from plasmidpedia.parts import read_part
 
 
 @engine

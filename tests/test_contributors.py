@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from plasmidpedia.parts import part_files
 from plasmidpedia.model import contributors as C
+from plasmidpedia.parts import part_files
 
 JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825-0097",
         "work": [{"parts": ["ColE1"], "said": "Corrected the copy number.", "role": "did", "date": "2026-12-26", "link": "https://example.org/1"},

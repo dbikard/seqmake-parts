@@ -8,7 +8,20 @@ from seqmake.annotate.label_format import piece_range
 from design import is_read
 from pieces import _moved_end
 from record import (
-    bounds, coverage_mask, _covered, finding, is_piece_of_part, _names, _overlap, own_label, _pct, _size, slug_of, top_parts, _translate)
+    _covered,
+    _names,
+    _overlap,
+    _pct,
+    _size,
+    _translate,
+    bounds,
+    coverage_mask,
+    finding,
+    is_piece_of_part,
+    own_label,
+    slug_of,
+    top_parts,
+)
 
 
 def another_code(rec, f) -> bool:

@@ -34,6 +34,7 @@ import sys
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, reverse_complement
 from plasmidpedia.parts import part_files, read_part, read_parts
 
+
 def canon_kmers(seq: str, k: int = 16) -> set[str]:
     """Strand-independent k-mer set (each k-mer canonicalized to min(self, revcomp))."""
     s = seq.upper()

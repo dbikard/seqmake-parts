@@ -30,6 +30,7 @@ from plasmidpedia.parts import read_parts
 from plasmidpedia.sources.records import accessions, fetch, stated_strand
 from plasmidpedia.sources.web import load_env
 
+
 def _frames(dna: str):
     from Bio.Seq import Seq
     for s in (dna, reverse_complement(dna)):

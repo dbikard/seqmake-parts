@@ -30,14 +30,13 @@ Commands:
 from __future__ import annotations
 
 import argparse
-import datetime as _dt
-import hashlib
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
 
+from plasmidpedia.sources.files import now, sha256
 from plasmidpedia.sources.local_store import store_dir
 
 STORE = store_dir("sequences")
@@ -107,18 +106,6 @@ def key_for(name: str | None, accession: str | None) -> str:
     raise ValueError("need --name or --accession to key the carrier")
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 16), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def _now() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def load_index() -> dict:
     if INDEX.exists():
         return json.loads(INDEX.read_text())
@@ -176,7 +163,7 @@ def cmd_add(args) -> int:
         "key": key, "name": name, "accession": accession,
         "file": dest.name, "fmt": parsed["fmt"], "length": parsed["length"],
         "topology": parsed["topology"], "n_features": parsed["n_features"],
-        "role": classify_role(parsed), "sha256": sha256(dest), "added_utc": _now(),
+        "role": classify_role(parsed), "sha256": sha256(dest), "added_utc": now(),
     })
     save_index(idx)
 
@@ -252,7 +239,7 @@ def cmd_reindex(args) -> int:
                         "fmt": parsed["fmt"], "length": parsed["length"],
                         "topology": parsed["topology"], "n_features": parsed["n_features"],
                         "role": classify_role(parsed), "sha256": sha256(f),
-                        "added_utc": prev.get("added_utc", _now())})
+                        "added_utc": prev.get("added_utc", now())})
     save_index({"sequences": rebuilt})
     print(f"reindexed {len(rebuilt)} carrier(s)")
     return 0

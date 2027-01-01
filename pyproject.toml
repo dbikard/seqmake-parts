@@ -33,7 +33,13 @@ pythonpath = [".", "website/annotate"]
 [tool.ruff]
 target-version = "py312"
 extend-exclude = ["website/assets"]
+line-length = 150
+src = [".", "website/annotate", "tests/annotate_page", "tests/browser"]
 
 [tool.ruff.lint]
-# real faults only (unused or undefined names, syntax), no opinion on style
-select = ["E9", "F"]
+# real faults (unused or undefined names, syntax) and the order of imports; no other opinion on style.
+# `ruff check --fix` puts the imports in order
+select = ["E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false

@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-
 from plasmidpedia.author.merge_part import MergeError, merge_records
 
 ROOT = Path(__file__).resolve().parent.parent

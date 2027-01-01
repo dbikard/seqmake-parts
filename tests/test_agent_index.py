@@ -12,7 +12,6 @@ import json
 import re
 from pathlib import Path
 
-
 from plasmidpedia.build.catalog import build_agent_index, render_llms_txt
 
 ROOT = Path(__file__).resolve().parent.parent

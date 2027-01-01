@@ -11,10 +11,9 @@ from plasmidpedia.paths import DATA, PAGES, ROOT
 from plasmidpedia.website import filters
 from plasmidpedia.website.annotate import first_sentence
 from plasmidpedia.website.claims import current_claims, is_confirmed, reference_html
-from plasmidpedia.website.layout import E, NAME, REPO, SITE_URL, link, page, sign, tlabel
+from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, tlabel
 from plasmidpedia.website.part_page import json_ld, lede, length_text, relations
 from plasmidpedia.website.stories import common_name, load_stories
-
 
 
 def dataset_json_ld() -> str:

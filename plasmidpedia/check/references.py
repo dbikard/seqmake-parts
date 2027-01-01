@@ -17,12 +17,11 @@ import re
 import time
 import unicodedata
 
-from plasmidpedia.parts import part_files, write_part
-
 import requests
 
-from plasmidpedia.sources.pubmed import fetch_references
 from plasmidpedia.check.library import cited_only
+from plasmidpedia.parts import part_files, write_part
+from plasmidpedia.sources.pubmed import fetch_references
 
 
 def plain(s: str) -> str:

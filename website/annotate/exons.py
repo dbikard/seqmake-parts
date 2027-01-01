@@ -7,10 +7,27 @@ from Bio.Seq import Seq
 from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
-from record import (
-    MAX_INTRON_BP, PART_IRI, PHAGE_GENE, bounds, _called, _cells, finding, glows, is_piece_of_part, _join, _names, _overlap, rename,
-    _set_span, _size, slug_of, top_parts, _translate)
 from naming import colour
+from record import (
+    MAX_INTRON_BP,
+    PART_IRI,
+    PHAGE_GENE,
+    _called,
+    _cells,
+    _join,
+    _names,
+    _overlap,
+    _set_span,
+    _size,
+    _translate,
+    bounds,
+    finding,
+    glows,
+    is_piece_of_part,
+    rename,
+    slug_of,
+    top_parts,
+)
 
 
 def split_gene(f, prot: str, rec) -> tuple[int, int] | None:

@@ -20,7 +20,8 @@ from plasmidpedia.paths import ANNOTATE, ASSETS, DATA
 from plasmidpedia.website import fetch_pyodide
 from plasmidpedia.website.claims import copy_numbers
 from plasmidpedia.website.fetch_proteins import VERSION as PROTEINS_VERSION
-from plasmidpedia.website.fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
+from plasmidpedia.website.fetch_pyodide import VERSION as PYODIDE_VERSION
+from plasmidpedia.website.fetch_pyodide import compile_archive
 from plasmidpedia.website.layout import E, page, tlabel
 from plasmidpedia.website.stories import common_name, load_stories, public_story
 

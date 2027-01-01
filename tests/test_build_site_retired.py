@@ -22,6 +22,7 @@ def test_retired_page_without_a_successor_has_no_link():
 
 def test_every_former_slug_leads_to_a_part():
     import json
+
     from plasmidpedia.paths import ROOT
     from plasmidpedia.website.browse import renamed_slugs
     parts = {f.stem for f in part_files()}

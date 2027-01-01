@@ -6,8 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-from plasmidpedia.website import layout, part_page
-from plasmidpedia.website import cards
+from plasmidpedia.website import cards, layout, part_page
 
 
 @pytest.mark.parametrize("text, shown", [

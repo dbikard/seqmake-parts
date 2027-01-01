@@ -8,7 +8,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from naming import known_form
-from record import bounds, edits, finding, followed, is_piece_of_part, _join, _names, _overlap, rename, _size, slug_of, top_parts, _translate
+from record import _join, _names, _overlap, _size, _translate, bounds, edits, finding, followed, is_piece_of_part, rename, slug_of, top_parts
 
 
 def _inside_unchanged(f, rec, cards: dict) -> bool:

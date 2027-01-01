@@ -4,7 +4,6 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-
 from plasmidpedia.author.new_part import build_skeleton
 from plasmidpedia.model.genbank import gb_text_from_json, json_to_record
 

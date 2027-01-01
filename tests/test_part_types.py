@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-from plasmidpedia.parts import read_parts
-from plasmidpedia.model.part_types import chip_label
 from plasmidpedia.check.schema import _part_type_problems, part_types
+from plasmidpedia.model.part_types import chip_label
+from plasmidpedia.parts import read_parts
 
 VOCAB = part_types()
 PARTS = list(read_parts())

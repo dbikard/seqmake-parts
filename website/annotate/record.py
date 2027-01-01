@@ -6,7 +6,6 @@ import re
 
 from seqmake.annotate.label_format import piece_range
 
-
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 MAX_INTRON_BP = 6000
 MIN_PIECE_BP = 40           # shorter pieces are listed in the table, never a finding

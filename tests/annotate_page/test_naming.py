@@ -5,9 +5,9 @@ import re
 
 import pytest
 
+from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
 from plasmidpedia.parts import read_part
 from plasmidpedia.website import annotate, stories
-from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
@@ -353,6 +353,7 @@ def test_the_core_of_a_centromere_under_its_own_name_is_matched(page):
 @pytest.mark.parametrize("kind,want", [("misc_feature", "SV40 NLS"), ("CDS", "dCas9")])
 def test_a_part_of_a_gene_keeps_its_own_name(page, kind, want):
     from Bio.SeqFeature import SeqFeature, SimpleLocation
+
     from record import own_label
     f = SeqFeature(SimpleLocation(0, 21, 1), type=kind, qualifiers={"gene": ["dCas9"], "note": ["SV40 NLS"]})
     assert own_label(f) == want

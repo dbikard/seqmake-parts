@@ -34,7 +34,7 @@ website/                    ─────────────────�
 
 | `plasmidpedia/` | What it does |
 |---|---|
-| `parts.py`, `paths.py` | where the parts and the folders are; nothing else looks for files by itself |
+| `parts.py`, `paths.py` | where the parts and the folders are, how a part is read and written; nothing else looks for files by itself |
 | `cli.py` | the list of commands |
 | `model/` | what a part is: types and ontologies, variants, key facts, how residues are numbered, compatibility of origins |
 | `sources/` | looking things up: GenBank, UniProt, PubMed, Addgene, your own library of papers |

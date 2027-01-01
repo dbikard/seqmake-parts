@@ -69,6 +69,7 @@ def _open(aa, seed):
 def _file(whole, *features):
     """A GenBank file with a sequence and the features of its owner: (type, start, end, strand, qualifiers)."""
     import io
+
     from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation

@@ -34,7 +34,6 @@ from pathlib import Path
 from plasmidpedia.parts import read_part
 
 
-
 # ---- part loading ----------------------------------------------------------
 def load_part(slug: str) -> dict:
     return read_part(slug) or sys.exit(f"part {slug!r} not found")
@@ -225,9 +224,11 @@ def find_dna_sources(seq: str, window: str, rid: str | None, max_wait: int) -> d
 
 
 def _fetch(acc: str) -> str:
-    from plasmidpedia.sources import blast  # reuse the NCBI client (etiquette params + retry/backoff)
     from io import StringIO
+
     from Bio import SeqIO
+
+    from plasmidpedia.sources import blast  # reuse the NCBI client (etiquette params + retry/backoff)
     r = blast._request("GET", f"{blast.EUTILS}/efetch.fcgi", timeout=60,
                        params=blast._ncbi({"db": "nuccore", "id": acc,
                                            "rettype": "gb", "retmode": "text"}))

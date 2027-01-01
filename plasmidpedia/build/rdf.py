@@ -10,21 +10,14 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_part
-from plasmidpedia.paths import DATA, ROOT, SCHEMA
-
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, VOID, XSD
 
-from plasmidpedia.model import key_facts
+from plasmidpedia.build.catalog import _crosslink_parts, entry, load_retired
+from plasmidpedia.model import key_facts, replicons, vocabulary
 from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
-from plasmidpedia.model import replicons
-from plasmidpedia.model import vocabulary
-from plasmidpedia.build.catalog import (
-    _crosslink_parts,
-    load_retired,
-    entry,
-)
+from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.paths import DATA, ROOT, SCHEMA
 
 HOSTS = json.loads((SCHEMA / "hosts.json").read_text(encoding="utf-8"))["hosts"]
 

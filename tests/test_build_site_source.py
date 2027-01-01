@@ -1,7 +1,6 @@
 """part pages show where the sequence came from, and how to report a problem."""
 from urllib.parse import parse_qs, urlparse
 
-
 from plasmidpedia.website.claims import linkify_source
 from plasmidpedia.website.part_page import part_page, report_url
 

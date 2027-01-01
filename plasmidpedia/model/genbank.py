@@ -12,12 +12,13 @@ from pathlib import Path
 
 from Bio import SeqIO
 from Bio.Seq import Seq
-from Bio.SeqFeature import FeatureLocation, Reference as BioReference, SeqFeature
+from Bio.SeqFeature import FeatureLocation, SeqFeature
+from Bio.SeqFeature import Reference as BioReference
 from Bio.SeqRecord import SeqRecord
 
 from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.model.residue_numbering import explained, missing
 from plasmidpedia.model.ontology import so_for
+from plasmidpedia.model.residue_numbering import explained, missing
 
 SCHEMA_VERSION = "1.0"
 

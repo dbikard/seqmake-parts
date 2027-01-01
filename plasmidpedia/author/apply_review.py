@@ -40,10 +40,9 @@ import json
 import re
 from pathlib import Path
 
+from plasmidpedia.check import text as rt
 from plasmidpedia.parts import as_written, part_file
 from plasmidpedia.paths import ROOT
-
-from plasmidpedia.check import text as rt
 
 FIELD_RX = re.compile(r"^(description|provenance\.(sequence_source|closest_deposit)|"
                       r"features\[(\d+)\]\.note|md(?:#(.+))?)$")

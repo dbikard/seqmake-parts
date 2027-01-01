@@ -6,7 +6,6 @@ import re
 import pytest
 
 from helpers import _annotate, _changed, _coded, _filler, _open, _orfs, _part, _protein, _turned, engine
-
 from plasmidpedia.parts import read_part
 
 
@@ -118,6 +117,7 @@ def test_what_is_said_of_a_reading_frame_is_where_it_starts_and_stops(page):
 @engine
 def test_six_histidines_in_another_frame_of_a_gene_are_no_tag(page):
     import io
+
     from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
@@ -186,6 +186,7 @@ def test_a_frame_over_the_origin_starts_behind_the_promoter(page):
 def test_every_long_frame_of_a_stretch_is_told(page):
     # codons drawn at random, as in real genes: the other frames are closed
     import random
+
     from Bio.Data.CodonTable import standard_dna_table
     codons = sorted(standard_dna_table.forward_table)
     gene = lambda size, seed: "ATG" + "".join(random.Random(seed).choices(codons, k=size)) + "TAA"
@@ -197,6 +198,7 @@ def test_every_long_frame_of_a_stretch_is_told(page):
 @engine
 def test_a_frame_that_starts_in_the_last_base_of_a_site_is_whole(page):
     import random
+
     from Bio.Data.CodonTable import standard_dna_table
     gene = "TG" + "".join(random.Random(3421).choices(sorted(standard_dna_table.forward_table), k=300)) + "TAA"
     s = _part("Gateway_attL1").rstrip("A") + "A" + gene + _filler(500, 3422) + _part("pUC_ori") + _filler(200, 3423)
@@ -255,6 +257,7 @@ def test_an_intron_that_is_open_in_the_frame_is_no_other_form(page):
 def test_an_open_reading_frame_without_a_part_is_a_feature(page, flip, by):
     """On both strands, and over the first base of a circle: on the map, in the list and in the GenBank file."""
     import io
+
     from Bio import SeqIO
     from Bio.Seq import Seq
     gene = _open(300, 7001)

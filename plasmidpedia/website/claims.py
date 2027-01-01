@@ -6,7 +6,6 @@ import re
 from plasmidpedia.website.layout import E, link
 
 
-
 def source_link(s: dict) -> str:
     if not s:
         return ""

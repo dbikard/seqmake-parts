@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from plasmidpedia.parts import read_parts
 from plasmidpedia.model.residue_numbering import explained, published, ranges, scheme
+from plasmidpedia.parts import read_parts
 
 PARTS = list(read_parts())
 NUMBERED = {p["slug"]: p for p in PARTS if p["features"][0]["qualifiers"].get("residue_numbering")}
@@ -64,9 +64,9 @@ def test_no_mark_counts_otherwise_than_its_part():
 
 def test_every_numbered_mark_says_whose_number_it_has():
     """In the page's notes and in the .gb, from which seqmake shows them."""
-    from plasmidpedia.website.annotate import subfeature_notes
     from plasmidpedia.model.genbank import json_to_record
     from plasmidpedia.model.residue_numbering import scheme
+    from plasmidpedia.website.annotate import subfeature_notes
     bare = []
     for slug, p in NUMBERED.items():
         notes = subfeature_notes([p]).get(slug, {})

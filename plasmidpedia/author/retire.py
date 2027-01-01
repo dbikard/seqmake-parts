@@ -27,10 +27,9 @@ import re
 import sys
 from pathlib import Path
 
+from plasmidpedia.author import changes
 from plasmidpedia.parts import part_file, part_files, write_part
 from plasmidpedia.paths import ROOT
-
-from plasmidpedia.author import changes
 
 LINKS = ("variant_of", "component", "sub_region_of", "cognate", "related", "regulated_by", "parent")
 

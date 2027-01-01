@@ -9,8 +9,27 @@ from seqmake.annotate.label_format import piece_range
 
 from guides import TYPE_IIS, reverse_complement
 from record import (
-    PHAGE_GENE, bounds, _cells, _covered_by, finding, glows, is_piece_of_part, _is_whole, _names, open_intron, _overlap_span, _pct,
-    same_share, set_label, _set_span, _size, slug_of, _stops_after, top_parts, _translate)
+    PHAGE_GENE,
+    _cells,
+    _covered_by,
+    _is_whole,
+    _names,
+    _overlap_span,
+    _pct,
+    _set_span,
+    _size,
+    _stops_after,
+    _translate,
+    bounds,
+    finding,
+    glows,
+    is_piece_of_part,
+    open_intron,
+    same_share,
+    set_label,
+    slug_of,
+    top_parts,
+)
 
 
 @dataclass

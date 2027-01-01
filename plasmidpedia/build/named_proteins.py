@@ -14,7 +14,6 @@ from pathlib import Path
 from plasmidpedia.parts import part_files, read_parts
 from plasmidpedia.paths import DATA
 
-
 API = "https://www.fpbase.org/api/proteins/?format=json"
 MOST_CHANGES = 14
 # a name that is only a mutation of another name, or no name at all, says nothing to a reader

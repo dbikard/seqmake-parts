@@ -22,7 +22,6 @@ import re
 from Bio.Seq import Seq, UndefinedSequenceError
 from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
-
 from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.label_format import piece_range
@@ -31,7 +30,7 @@ from seqmake.annotate.resolve import one_kind, same_element
 
 import insights as I
 import stretches
-from record import bounds, edits, is_piece_of_part, own_label, _set_span, spans, whole_circle
+from record import _set_span, bounds, edits, is_piece_of_part, own_label, spans, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -92,7 +91,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     stem = re.sub(r"\.[A-Za-z0-9]+$", "", filename.rsplit("/", 1)[-1])
     name = stem or "sequence"
     if filename.lower().endswith(".dna") or data[:1] == b"\x09":
-        from Bio import SeqIO           # only now: it brings every format with it, and most visitors paste bases
+        from Bio import SeqIO  # only now: it brings every format with it, and most visitors paste bases
         try:
             rec = SeqIO.read(io.BytesIO(data), "snapgene")
         except Exception as e:  # noqa: BLE001 - reported to the visitor
@@ -394,6 +393,7 @@ def restriction_sites(rec: SeqRecord) -> list[dict]:
     restrictionSites option: 0-based recognition spans, the cuts, and n_cuts,
     the enzyme's number of sites (the widget opens on the enzymes with one)."""
     from dataclasses import asdict
+
     from seqmake.annotate.restriction_scan import get_neb_enzymes, scan_restriction_sites
     topology = "circular" if rec.annotations.get("topology") == "circular" else "linear"
     hits = scan_restriction_sites(str(rec.seq).upper(), get_neb_enzymes(), topology)

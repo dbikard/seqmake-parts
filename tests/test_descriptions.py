@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from plasmidpedia.parts import read_parts
 from plasmidpedia.check import descriptions as c
+from plasmidpedia.parts import read_parts
 
 GOOD = json.loads((Path(__file__).resolve().parent.parent / "schema" / "review_criteria.json").read_text(encoding="utf-8"))
 

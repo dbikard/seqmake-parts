@@ -17,10 +17,9 @@ import json
 import re
 from pathlib import Path
 
+from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.parts import part_files
 from plasmidpedia.paths import ROOT
-
-from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.sources.records import accessions
 
 README = ROOT / "README.md"

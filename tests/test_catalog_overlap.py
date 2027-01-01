@@ -1,9 +1,8 @@
 """plasmidpedia/author/overlap.py — k-mer/containment overlap detection (no network)."""
 from pathlib import Path
 
-
-from plasmidpedia.parts import read_part
 from plasmidpedia.author.overlap import canon_kmers, containment, localize, relation, scan
+from plasmidpedia.parts import read_part
 
 ROOT = Path(__file__).resolve().parent.parent
 Q = "ATGCAGTTCGGATCCGAATTCAAAGGTCTAGACCATGGCTTTACGCATGCAAGCTTGGCA"  # 60 bp

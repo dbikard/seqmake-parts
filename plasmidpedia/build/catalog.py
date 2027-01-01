@@ -6,16 +6,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_part
-from plasmidpedia.paths import DATA, ROOT, SCHEMA, STORIES
-
-
 from plasmidpedia.model import replicons
-from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.model.addresses import BASE_IRI, REPO_URL, SITE_URL
 from plasmidpedia.model.genbank import is_sourced, json_to_record
-from plasmidpedia.model.sequence import reverse_complement
 from plasmidpedia.model.ontology import SO_NAMES, so_for
+from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.model.sequence import reverse_complement
+from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.paths import DATA, ROOT, SCHEMA, STORIES
 
 SCHEMA_VERSION = "1.0"
 

@@ -15,16 +15,16 @@ import shutil
 import struct
 import zipfile
 from pathlib import Path
-
-from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.parts import part_files, read_parts
-from plasmidpedia.paths import ASSETS, PAGES
 from xml.sax.saxutils import escape, quoteattr
 
 from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
+
+from plasmidpedia.model.addresses import PART_IRI
+from plasmidpedia.parts import part_files, read_parts
+from plasmidpedia.paths import ASSETS, PAGES
 
 MIN_DNA, MIN_PROTEIN = 12, 6
 LICENSE = "Plasmidpedia parts, https://w3id.org/seqmake/parts, CC BY 4.0"

@@ -4,10 +4,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from jsonschema import Draft202012Validator  # noqa: E402
+
 from plasmidpedia.author import new_part
 from plasmidpedia.check import schema as validate_parts
 from plasmidpedia.website import worked_example
-from jsonschema import Draft202012Validator  # noqa: E402
 
 
 def test_the_pieces_shown_make_a_valid_part():
