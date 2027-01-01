@@ -34,7 +34,7 @@ def test_every_part_gets_its_genbank_file_and_no_other_stays(tmp_path, capsys):
 
 
 def test_the_ontology_term_comes_from_the_type_unless_the_part_names_one():
-    """seqmake reads the term from the file."""
+    """The engine reads the term from the file."""
     text = genbank.text(_sample())
     assert '/db_xref="SO:0000167"' in text and '/db_xref="SO:0000176"' in text
     text = genbank.text(_sample(genbank_type="misc_feature", role="SO:0000313"))
@@ -49,7 +49,7 @@ def test_the_marks_of_uniprot_name_their_entry():
 
 
 def test_a_resistance_is_told_in_the_file():
-    """seqmake bundles the GenBank files only, and reads a plasmid's resistances from them."""
+    """The engine is given the GenBank files only, and reads a plasmid's resistances from them."""
     for f in part_files():
         part = read_file(f)
         assert (f'/marker="{part["marker"]}"' if part.get("marker") else "") in genbank_file(f.stem).read_text(encoding="utf-8"), f.stem

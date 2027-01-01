@@ -1,6 +1,6 @@
 """The catalog's machine-readable changelog: ``changes.json``.
 
-Annotation tools (seqmake first) store part names and sequences on plasmids. A
+Annotation tools store part names and sequences on plasmids. A
 rename, a sequence change or a retirement makes those stored copies stale, and
 a consumer that last synced months ago needs to know what changed since. This
 lists every such change, oldest first, one entry each:

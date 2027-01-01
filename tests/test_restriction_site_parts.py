@@ -1,8 +1,8 @@
 """Parts made of restriction sites have the role SO:0001954 (restriction_enzyme_region).
 
-The seqmake annotation engine reads this term and never reads such a part across an
+The annotation engine reads this term and never reads such a part across an
 indel: polylinkers built from the same sites by chance would otherwise be named as the
-part (seqmake !320, issue #278). Losing the term would bring those false hits back.
+part (issue #278). Losing the term would bring those false hits back.
 """
 import re
 

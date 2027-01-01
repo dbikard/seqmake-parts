@@ -5,7 +5,7 @@ content describes what a part *is*. The lint scans the canonical record
 (``parts/*.json`` — the authored source of truth, including the
 statements) and the curated docs (``parts/*.md``); everything else is built from them. It must never:
 
-  - name the consuming tool (``seqmake``) — the catalog stands on its own;
+  - name a tool that uses the catalog — the catalog stands on its own;
   - reference a specific lab, person, or internal/unpublished plasmid lineage
     (``our lab``, ``<name>-lab``, ``lab lineage/variant/strain``) — the catalog
     is lab-agnostic;
@@ -34,12 +34,12 @@ PART_GLOBS = ("parts/*.json", "parts/*.md")
 
 # (compiled pattern, reason) — matched case-insensitively over each part file.
 _RULES: tuple[tuple[str, str], ...] = (
-    # 'seqmake' names the consuming tool (forbidden) — except where it is the
+    # the prefix of the engine's package names a tool (forbidden) — except where it is the
     # catalog's own permanent IRI namespace (https://w3id.org/seqmake/parts/...),
     # which is the data's stable identity, not a tool dependency. Allow it only
     # when it immediately follows 'w3id.org/'.
     (r"(?<!w3id\.org/)seqmake",
-     "names the consuming tool 'seqmake' (the catalog is tool-agnostic)"),
+     "names a tool that uses the catalog (the catalog is tool-agnostic)"),
     # Internal-lab phrasing (possessive / lineage), NOT scientific attribution of
     # an originating lab (e.g. "the Bujard-lab pZ system" is legitimate provenance).
     (r"\bin our (?:lab|hands)\b|\bour lab\b|\bin-house\b|\blab (?:lineage|variant|strain|stock)\b",

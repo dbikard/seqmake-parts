@@ -5,7 +5,7 @@ A release is a calendar version (``2026.12.03``; a second one the same day is ``
 ``plasmidpedia build`` makes, and each part's JSON with its papers written in. So main holds only what people write,
 and the difference between two releases is the difference between two commits. (Until 2026.12.31 a tag is a commit of main.)
 
-Tools that annotate with the catalog (seqmake) read ``releases.json`` and fetch
+Tools that annotate with the catalog read ``releases.json`` and fetch
 ``https://github.com/plasmidpedia/plasmidpedia.github.io/archive/refs/tags/v2026.12.03.tar.gz``. What changed between two
 releases is in ``changes.json``, where every entry names the release it first shipped in.
 

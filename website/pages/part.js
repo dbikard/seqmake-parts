@@ -1,4 +1,4 @@
-// A part's sequence, with its sub-features on it, in the viewer the site shares with seqmake.
+// A part's sequence, with its sub-features on it, in the map viewer.
 "use strict";
 (() => {
   const { $, esc, num } = Site, box = $("#viewer");

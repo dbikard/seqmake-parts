@@ -110,7 +110,7 @@ mark the features that later ones read.
 guess what a plasmid is for or what will happen in a cell. A new rule has to help many plasmids and harm none; one
 that serves a single plasmid is better solved by adding the missing part.
 
-**The engine and the map viewer are shared with seqmake** and are not edited here. The engine is under Apache-2.0 and
+**The engine and the map viewer are made elsewhere** and are not edited here. The engine is under Apache-2.0 and
 its Python source is inside the wheel in `website/assets/annotate/` (a wheel is a zip file). The viewer comes as one built file.
 If you find a fault in either, open an issue with a public sequence that shows it.
 

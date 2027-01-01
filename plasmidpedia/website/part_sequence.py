@@ -1,4 +1,4 @@
-"""The sequence on the page of a part: its map and letters, drawn by the viewer shared with seqmake, and where enzymes cut a cloning site."""
+"""The sequence on the page of a part: its map and letters, drawn by the map viewer, and where enzymes cut a cloning site."""
 from __future__ import annotations
 
 import functools

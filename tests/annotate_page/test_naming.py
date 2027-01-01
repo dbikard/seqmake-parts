@@ -10,7 +10,7 @@ from plasmidpedia.parts import read_part
 from plasmidpedia.website import annotate, stories
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
+@pytest.mark.xfail(reason="the engine: a changed whole part must not beat an exact one", strict=True)
 @engine
 def test_a_known_form_is_named_and_not_called_a_finding(page):
     puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
@@ -220,7 +220,7 @@ def test_a_difference_is_counted_from_the_start(page):
     assert told.startswith("Your copy carries E164K.") and "Ambler" not in told
 
 
-@pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
+@pytest.mark.xfail(reason="the engine: a changed whole part must not beat an exact one", strict=True)
 @engine
 def test_trc_is_not_a_changed_tac(page):
     from Bio.Seq import Seq

@@ -1,12 +1,11 @@
-# `/seqmake/` — SeqMake permanent identifiers
+# `/seqmake/` — permanent identifiers of Plasmidpedia
 
-`https://w3id.org/seqmake/parts/` is the permanent base IRI of the **SeqMake
-Parts** catalog — a knowledge base of biological DNA parts projected to RDF
+`https://w3id.org/seqmake/parts/` is the permanent base IRI of **Plasmidpedia**,
+a knowledge base of biological DNA parts projected to RDF
 (SBOL3 + Sequence Ontology + SBO). These host-independent IRIs are what the data
 publishes and cites; the [`.htaccess`](.htaccess) here forwards them to the live
 site (currently GitHub Pages), so the host or repo name can change without
-breaking any IRI. The `seqmake/` prefix is reserved for SeqMake datasets;
-`parts/…` is the first.
+breaking any IRI. `parts/…` is the first dataset under the prefix.
 
 ## Resolution
 

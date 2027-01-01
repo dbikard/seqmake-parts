@@ -46,7 +46,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     d = tmp_path / "annotate"
     cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
     assert (d / cfg["wheel"]).exists() and cfg["pyodide_dir"] == "../pyodide/"
-    # cache-safe URLs: the wheel's names its seqmake commit, the bundle's its content
+    # cache-safe URLs: the wheel's names its commit, the bundle's its content
     meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
     assert cfg["wheel"] == f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
     assert re.fullmatch(r"catalog-[0-9a-f]{12}\.json", cfg["catalog"])
@@ -146,7 +146,7 @@ def test_the_prepared_catalog_is_the_catalog(page):
 
 @engine
 def test_puc19_restriction_sites(page):
-    """The page passes seqmake's scan (the app's sites) to the widget, less
+    """The page passes the engine's scan to the widget, less
     enzymes with too many sites; each recognition span real, cuts as Biopython
     places them."""
     from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch

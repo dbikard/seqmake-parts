@@ -457,8 +457,8 @@ def check_sources(parts: list[dict]) -> list[str]:
             for p in parts if (m := UNACCEPTABLE_SOURCE.search(p["source"]))]
 
 
-# seqmake reads a trailing bracketed group in a feature label as a change to the
-# part (seqmake analysis/label_format.py: label_name). A part's name is written
+# The annotation engine reads a trailing bracketed group in a feature label as a change to the
+# part. A part's name is written
 # as a label, so a name ending in such a group would claim, on every plasmid
 # carrying the part, a change the bases do not have: "(t24c)" a substitution,
 # "(1-280)" a range, "(modified)", "(Δ...)", any "[...]".
@@ -468,7 +468,7 @@ _CHANGE_ANYWHERE = re.compile(r"%\s*len|\+\d+aa\b")
 
 
 def change_token(name: str) -> str | None:
-    """The part of ``name`` seqmake would read as a change token, if any."""
+    """The part of ``name`` the engine would read as a change token, if any."""
     if m := _CHANGE_ANYWHERE.search(name):
         return m.group(0)
     while m := _TRAILING_GROUP.search(name):
