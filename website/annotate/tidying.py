@@ -196,9 +196,6 @@ def tidy(rec, cards: dict) -> None:
             f.qualifiers["tier"] = ["minor"]
     for f in parts:
         c = cards.get(slug_of(f), {})
-        if is_piece_of_part(f, cards) and not c.get("coding") and not c.get("marker") \
-                and (_size(f) < 100 or _size(f) < 0.5 * (c.get("bp") or 1)):
-            f.qualifiers["tier"] = ["minor"]
         # a dozen bases like a ribosome binding site, in the middle of a gene and with no start codon behind
         if c.get("genbank_type") == "RBS" and _size(f) <= 20 and not _starts_a_gene(f, rec) and _inside_a_gene(f, rec):
             f.qualifiers["tier"] = ["minor"]
