@@ -552,9 +552,10 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
 
 @engine
 @pytest.mark.parametrize("flip", [False, True])
-def test_an_origin_split_by_an_insert_is_told(page, flip):
+@pytest.mark.parametrize("twice", [0, 5])      # bases at the cut that stand on both pieces
+def test_an_origin_split_by_an_insert_is_told(page, flip, twice):
     q = _part("f1_ori")
-    s = _part("pUC_ori") + _filler(300, 2301) + q[:200] + _filler(314, 2302) + q[200:] + _filler(300, 2303)
+    s = _part("pUC_ori") + _filler(300, 2301) + q[:200 + twice] + _filler(314, 2302) + q[200:] + _filler(300, 2303)
     if flip:
         from Bio.Seq import Seq
         s = str(Seq(s).reverse_complement())

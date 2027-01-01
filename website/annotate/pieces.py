@@ -306,7 +306,7 @@ def _in_two_pieces(p: Piece) -> list[dict]:
     (a, b), (u, v), (x, y), (w, z) = _at(one), _at(two), bounds(one, p.n), bounds(two, p.n)
     gap = ((w - y) if p.forward else (x - z)) - 1
     gap %= p.n
-    if u <= b or not 0 < gap <= 3000:
+    if v <= b or not 0 < gap <= 3000:          # the two may share a few bases where they were cut
         return []
     return [p.told(f"{p.name} is in two pieces, {gap:,} bp apart",
                    f"Positions {a:,}\u2013{b:,} of it are at {x:,}\u2013{y:,} and positions {u:,}\u2013{v:,} at {w:,}\u2013{z:,}.", 50)]

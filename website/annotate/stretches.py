@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs, unexplained_orfs
@@ -9,7 +10,7 @@ from seqmake.annotate.orf_detect import detect_orfs, unexplained_orfs
 from record import (
     MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, bounds, _called, _cells, coverage_mask, finding, glows, is_piece_of_part, _join, _label, _names,
     _overlap, _overlap_span, own_label, _size, slug_of, spans, top_parts, _translate)
-from compare import _SKIP_OWN
+from compare import SKIPPED
 
 
 def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
@@ -260,115 +261,202 @@ def _cut_by_intron(rec, o, cards: dict) -> bool:
     return False
 
 
+@dataclass
+class Fit:
+    """A reading frame that fills a stretch, alone or together with a part it runs into."""
+    orf: object
+    inside: int             # its bases in the stretch
+    into: str = ""          # the part read in the same frame
+    opens: int = 0          # where it starts, when that part has a start codon of its own
+    weight: float = 1       # what speaks for it beside its length
+
+
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     """The stretches the catalog does not explain, each with the longest open reading
     frame that fills it, so the visitor can look it up. A frame may run on into a known
     part (a gene fused to a fluorescent protein): then it says which, and a stretch
     shorter than MIN_GAP_BP counts too when such a frame spans it."""
+    cards = cards or {}
+    orfs = _frames(rec, cards)
+    big = coverage_mask([f for f in top_parts(rec) if _size(f) >= 90], len(rec.seq))
+    found = (_stretch(rec, a, b, orfs, big, own, cards) for a, b in gaps(rec, known, least=MIN_FUSED_BP))
+    return sorted((g for g in found if g), key=lambda g: (-g["orf_aa"], -g["length"]))
+
+
+def _frames(rec, cards: dict) -> list:
+    """The open reading frames of the plasmid, without those that an intron cuts and what overlaps them."""
+    orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, _past_promoters(rec, o, cards))]
+    exons = [o for o in orfs if _cut_by_intron(rec, o, cards)]
+    return [o for o in orfs if o not in exons and not any(_shared(o, x) > 0.4 * o.length_bp for x in exons)]
+
+
+def _stretch(rec, a: int, b: int, orfs: list, big: bytearray, own, cards: dict) -> dict | None:
+    """What is said of the stretch from ``a`` to ``b`` (0-based, half-open); None when it is too short for a line of its own."""
     n = len(rec.seq)
-    seq = str(rec.seq).upper()
-    orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, _past_promoters(rec, o, cards or {}))]
-    exons = [o for o in orfs if _cut_by_intron(rec, o, cards or {})]
-    orfs = [o for o in orfs if o not in exons and not any(_shared(o, x) > 0.4 * o.length_bp for x in exons)]
-    big = coverage_mask([f for f in top_parts(rec) if _size(f) >= 90], n)
-    coding = [f for f in top_parts(rec) if (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 90]
-    out = []
-    for a, b in gaps(rec, known, least=MIN_FUSED_BP):
-        best, most, partner, rival, opens = None, 0, "", 0, 0
-        way = _from_site_1(rec, a, b)
-        fits = []                   # of two frames of about one length, the one behind a promoter is the gene
-        for o in orfs:
-            segs = o.segments or [(o.start, o.end)]
-            inside = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in segs for d in (0, n))
-            fused, before = "", 0
-            # a frame through several stretches with only short sites and tags between them is one protein
-            through = inside >= 0.5 * (b - a) and sum(big[i % n] for s, e in segs for i in range(s, e, 3)) < 0.03 * o.length_bp
-            if inside < 0.8 * o.length_bp and not through:      # it leaves the stretch: only into a part read in the same frame
-                if inside < max(MIN_FUSED_BP, 0.5 * (b - a)):
-                    continue
-                # of several parts in the frame, the one next to the stretch
-                mate = min((f for f in coding if f.location.strand == o.strand and _in_orf(f, segs)
-                            and str(f.extract(rec.seq).translate())[1:21] in o.protein_seq),
-                           key=lambda f: min((bounds(f, n)[0] - b) % n, (a - bounds(f, n)[1]) % n), default=None)
-                if mate is None:
-                    continue
-                fused = _called(mate, cards)
-                scrap = is_piece_of_part(mate, cards) and _size(mate) < 0.5 * (cards[slug_of(mate)].get("bp") or 0)
-                if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if re.match(re.escape(r[0]) + r"(?![A-Za-z0-9.])", _label(mate))), None)):
-                    fused = other
-                fused = f"a piece of {fused}" if scrap else fused
-                # it has a start codon of its own: an open frame before it does not make a fusion
-                ms, me = bounds(mate, n)
-                # (GTG and TTG start genes of bacteria; in EGFP and its kin GTG is the second codon)
-                ahead3 = str(rec.seq[ms - 10:ms - 1] if o.strand == 1 else rec.seq[me:me + 9].reverse_complement()).upper() if 10 <= ms <= me <= n - 9 else ""
-                # or a residue or two behind one: a gene with a residue added after its first
-                if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or "ATG" in (ahead3[:3], ahead3[3:6], ahead3[6:]) and cards[slug_of(mate)].get("met") or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
-                        and _cells(cards[slug_of(mate)]) == ["bacteria"] and not glows(cards[slug_of(mate)])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
-                        and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
-                    before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
-                    # unless a tag, another known protein or a gene of the visitor's file is read in that frame
-                    ahead = lambda f: f is not mate and f.location is not None and f.location.strand == o.strand and _in_orf(f, segs) \
-                        and ((ms - bounds(f, n)[1]) if o.strand == 1 else (bounds(f, n)[0] - me)) % n < o.length_bp
-                    if not ((mc := (cards or {}).get(slug_of(mate), {})).get("marker") and "bacteria" in _cells(mc)) and (any(ahead(f) and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
-                           and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()) in o.protein_seq for f in top_parts(rec)) \
-                            or any(f.type == "CDS" and f.location is not None and f.location.strand == o.strand and _overlap(f, mate) >= 0.9 * _size(mate)
-                                   and _overlap_span(f, a, b, n) >= 90 for f in own) \
-                            or any(ahead(f) and (f.type in ("CDS", "gene", "sig_peptide", "transit_peptide") or f.type == "misc_feature" and own_label(f) != f.type) and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
-                                   and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq for f in own)):
-                        before = 0
-            # a tag or a cleavage site in the same frame speaks for it as well
-            tagged = any(f.location.strand == o.strand and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
-                         and _in_orf(f, segs) and str(f.extract(rec.seq).translate()) in o.protein_seq for f in top_parts(rec))
-            # the frame of a gene that the file draws here
-            named = any(f.type in ("CDS", "gene") and f.location is not None and f.location.strand == o.strand and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
-                        and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*")[-60:] in o.protein_seq for f in own)
-            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (2 if way == o.strand else _expressed(rec, o.strand, segs, cards or {}) if not way else 1), inside, o, fused, before))
-        if fits:
-            top, most, best, partner, opens = max(fits, key=lambda x: x[0])
-            # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
-            rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top and _shared(o, best) > 0.5 * o.length_bp), 0)
-        size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
-        on = False
-        worm = len(_WORM_INTRON.findall((seq + seq)[a:b])) or len(_WORM_INTRON.findall((seq + seq)[a:b][::-1].translate(str.maketrans("ACGT", "TGCA"))))
-        # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
-        if run := _runs_on(rec, a, b, cards or {}):
-            if 3 * len(run[0]) > 0.7 * most:
-                protein, partner, size, on = run[0], run[1], len(run[0]), True
-                opens = 0
-        if b - a < MIN_GAP_BP and not (best and partner and most >= 0.8 * (b - a)):
+    dna = (str(rec.seq).upper() * 2)[a:b]
+    way = _from_site_1(rec, a, b)
+    fits = [x for o in orfs if (x := _fit(rec, o, a, b, big, own, cards, way))]
+    best = max(fits, key=lambda x: x.inside * x.weight, default=None)
+    size, protein, into, opens, rival, on = 0, "", "", 0, 0, False
+    if best:
+        size, protein, into, opens = best.orf.length_aa, best.orf.protein_seq, best.into, best.opens
+        rival = _rival(best, fits)
+    # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
+    if (run := _runs_on(rec, a, b, cards)) and 3 * len(run[0]) > 0.7 * (best.inside if best else 0):
+        protein, into, size, opens, rival, on = *run, len(run[0]), 0, 0, True
+    if b - a < MIN_GAP_BP and not (best and into and best.inside >= 0.8 * (b - a)):
+        return None
+    unit = repeat_unit(dna)
+    worm = len(_WORM_INTRON.findall(dna)) or len(_WORM_INTRON.findall(dna[::-1].translate(str.maketrans("ACGT", "TGCA"))))
+    if unit or worm:                    # a repeat is no gene, and read through introns, a frame says nothing of the protein
+        size, protein, into, opens, rival, on = 0, "", "", 0, 0, False
+    frame = best.orf if best and size and not on else None
+    held = _bases_in(_segments(frame), a, b, n) if frame else 0
+    yours, all_yours = _what_the_file_says(own, a, b, n)
+    also = [] if on or unit or not best else ["{:,} to {:,} ({:,} amino acids)".format(*_ends(o, n), o.length_aa) for o in _other_long_frames(best, fits)]
+    marker = opens and any(_names(c, k) == into and c.get("marker") and "bacteria" in _cells(c) for k, c in cards.items())
+    g = {"also": also, "start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": yours, "all_yours": all_yours,
+         "seq": dna, "into": into, "runs_on": on, "opens": opens, "beyond": bool(frame) and held < frame.length_bp - 3, "whole": held >= b - a,
+         "orf": _ends(frame, n) if frame else None, "split": getattr(frame, "split", ""), "marker": marker,
+         "orf_aa": size, "protein": protein, "rival_aa": rival,
+         **({"repeat": unit[0], "times": unit[1]} if unit else {}), **({"worm": worm} if worm else {})}
+    g["frame"] = frame_text(g)
+    if g["frame"] and also:
+        g["frame"] += f" {'Another long frame lies' if len(also) == 1 else 'Other long frames lie'} in it too, from {_join(also)}."
+    return g
+
+
+def _segments(o) -> list:
+    return o.segments or [(o.start, o.end)]
+
+
+def _ends(o, n: int) -> list[int]:
+    """Its first and its last base, from 1, in its reading direction."""
+    return [o.start % n + 1, (o.end - 1) % n + 1][::o.strand]
+
+
+def _bases_in(segs, a: int, b: int, n: int) -> int:
+    """How many bases lie between ``a`` and ``b``, which may run over the origin."""
+    return sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in segs for d in (0, n))
+
+
+def _codes(f, rec, start: int = 0) -> str:
+    """The residues a feature would encode, read from its base ``start``."""
+    return str(f.extract(rec.seq)[start:_size(f) // 3 * 3].translate())
+
+
+def _fit(rec, o, a: int, b: int, big: bytearray, own, cards: dict, way: int) -> Fit | None:
+    """The reading frame ``o`` as an account of the stretch, or None when it has little to do with it."""
+    n, segs = len(rec.seq), _segments(o)
+    fit = Fit(o, _bases_in(segs, a, b, n))
+    # a frame through several stretches with only short sites and tags between them is one protein
+    through = fit.inside >= 0.5 * (b - a) and sum(big[i % n] for s, e in segs for i in range(s, e, 3)) < 0.03 * o.length_bp
+    if fit.inside < 0.8 * o.length_bp and not through:      # it leaves the stretch: only into a part read in the same frame
+        mate = _next_in_frame(rec, o, a, b, cards) if fit.inside >= max(MIN_FUSED_BP, 0.5 * (b - a)) else None
+        if mate is None:
+            return None
+        fit.into = _mate_name(mate, cards)
+        if _has_own_start(rec, mate, o.strand, a, b, cards) and not _fused_before(rec, mate, o, a, b, own, cards):
+            fit.opens = _ends(o, n)[0]
+    here = [f for f in top_parts(rec) if f.location.strand == o.strand and _in_orf(f, segs)]
+    # a tag or a cleavage site in the same frame speaks for it
+    if any(cards.get(slug_of(f), {}).get("coding") and _size(f) >= 18 and str(f.extract(rec.seq).translate()) in o.protein_seq for f in here):
+        fit.weight *= 1.4
+    # and so does the gene that the file draws here
+    if any(f.type in ("CDS", "gene") and _drawn_in(f, o, a, b, n) and _codes(f, rec, 3).rstrip("*")[-60:] in o.protein_seq for f in own):
+        fit.weight *= 3
+    # of two frames of about one length, the one behind a promoter is the gene
+    fit.weight *= (2 if way == o.strand else 1) if way else _expressed(rec, o.strand, segs, cards)
+    return fit
+
+
+def _drawn_in(f, o, a: int, b: int, n: int) -> bool:
+    """A feature of the file on the strand of the frame ``o``, at least half of it in the stretch."""
+    return f.location is not None and f.location.strand == o.strand and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
+
+
+def _next_in_frame(rec, o, a: int, b: int, cards: dict):
+    """The part read in the frame ``o``; of several, the one next to the stretch."""
+    n = len(rec.seq)
+    return min((f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("coding") and _size(f) >= 90
+                and f.location.strand == o.strand and _in_orf(f, _segments(o)) and str(f.extract(rec.seq).translate())[1:21] in o.protein_seq),
+               key=lambda f: min((bounds(f, n)[0] - b) % n, (a - bounds(f, n)[1]) % n), default=None)
+
+
+def _mate_name(mate, cards: dict) -> str:
+    card = cards[slug_of(mate)]
+    name = next((r[0] for r in card.get("relatives") or [] if re.match(re.escape(r[0]) + r"(?![A-Za-z0-9.])", _label(mate))), None) or _called(mate, cards)
+    return f"a piece of {name}" if is_piece_of_part(mate, cards) and _size(mate) < 0.5 * (card.get("bp") or 0) else name
+
+
+def _has_own_start(rec, mate, strand: int, a: int, b: int, cards: dict) -> bool:
+    """The part next to the stretch begins with a start codon of its own: an open frame before it does not make a fusion."""
+    n, card = len(rec.seq), cards[slug_of(mate)]
+    s, e = bounds(mate, n)
+    if (piece_range(_label(mate)) or (1, 0))[0] > 7 or ((s - b) % n if strand == 1 else (a - e) % n) >= 100:
+        return False
+    first = str(mate.extract(rec.seq)[:3]).upper()
+    if first == "ATG":
+        return True
+    # GTG and TTG start genes of bacteria; in EGFP and its kin GTG is the second codon
+    if first in ("GTG", "TTG") and _cells(card) == ["bacteria"] and not glows(card):
+        return True
+    # or a residue or two behind one: a gene with a residue added after its first
+    before = str(rec.seq[s - 10:s - 1] if strand == 1 else rec.seq[e:e + 9].reverse_complement()).upper() if 10 <= s <= e <= n - 9 else ""
+    return "ATG" in (before[:3], before[3:6], before[6:]) and bool(card.get("met"))
+
+
+def _fused_before(rec, mate, o, a: int, b: int, own, cards: dict) -> bool:
+    """A tag, another known protein or a gene of the visitor's file is read in the frame ``o`` in front of the part."""
+    n, card = len(rec.seq), cards[slug_of(mate)]
+    if card.get("marker") and "bacteria" in _cells(card):
+        return False
+    s, e = bounds(mate, n)
+
+    def ahead(f) -> bool:
+        return f is not mate and f.location is not None and f.location.strand == o.strand and _in_orf(f, _segments(o)) \
+            and ((s - bounds(f, n)[1]) if o.strand == 1 else (bounds(f, n)[0] - e)) % n < o.length_bp
+
+    if any(ahead(f) and cards.get(slug_of(f), {}).get("coding") and _size(f) >= 18 and _codes(f, rec) in o.protein_seq for f in top_parts(rec)):
+        return True
+    for f in own:
+        if f.type == "CDS" and f.location is not None and f.location.strand == o.strand and _overlap(f, mate) >= 0.9 * _size(mate) and _overlap_span(f, a, b, n) >= 90:
+            return True                 # the file draws one gene over both
+        named = f.type in ("CDS", "gene", "sig_peptide", "transit_peptide") or f.type == "misc_feature" and own_label(f) != f.type
+        if named and ahead(f) and _drawn_in(f, o, a, b, n) and _codes(f, rec, 3).rstrip("*") in o.protein_seq:
+            return True
+    return False
+
+
+def _rival(best: Fit, fits: list[Fit]) -> int:
+    """A gene and its mirror image can both be open: neither the length nor the codons tell which is read.
+    The residues of the frame on the other strand, or 0."""
+    top = best.inside * best.weight
+    return next((x.orf.length_aa for x in fits if x.orf.strand != best.orf.strand and not x.into and not best.into
+                 and x.inside * x.weight > 0.8 * top and _shared(x.orf, best.orf) > 0.5 * x.orf.length_bp), 0)
+
+
+def _other_long_frames(best: Fit, fits: list[Fit]) -> list:
+    """Up to three long frames beside the first one, in the same stretch, that no longer one faces on the other strand."""
+    more: list = []
+    for x in sorted(fits, key=lambda x: -x.inside):
+        o = x.orf
+        if o is best.orf or x.into or o.length_aa < 200 or x.inside < 0.98 * o.length_bp or any(_shared(o, p) > 0.1 * o.length_bp for p in [best.orf, *more]):
             continue
-        unit = repeat_unit((seq + seq)[a:b])
-        if unit:
-            size, protein, partner, on, rival, opens = 0, "", "", False, 0, 0
-        if worm:                        # read through introns, a frame says nothing of the protein
-            size, protein, partner, on, rival, opens = 0, "", "", False, 0, 0
-        here = None if best is None or on or not size else best
-        held = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in (here.segments or [(here.start, here.end)]) for d in (0, n)) if here else 0
-        orf = [here.start % n + 1, (here.end - 1) % n + 1][::here.strand] if here else None
-        said, told = [], 0          # what the visitor's file calls it, if anything, and how much of it that is
-        for f in sorted(own, key=_size, reverse=True):
-            inside = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in spans(f) for d in (0, n))
-            name = own_label(f)
-            if f.type not in _SKIP_OWN - {"gene"} and _size(f) >= 60 and inside >= 0.5 * _size(f) \
-                    and name != f.type and name not in said:
-                said.append(name)
-                told = max(told, inside if _size(f) <= 1.3 * (b - a) else 0)
-        # long frames beside the first one, in the same stretch
-        more = []
-        for _, inside, o, fused, _ in sorted(fits, key=lambda x: -x[1]):
-            if best and o is not best and not fused and o.length_aa >= 200 and inside >= 0.98 * o.length_bp and not any(_shared(o, p) > 0.1 * o.length_bp for p in [best, *more]) \
-                    and not any(p.strand != o.strand and p.length_bp > 0.8 * o.length_bp and _shared(o, p) > 0.5 * o.length_bp for _, _, p, _, _ in fits):
-                more.append(o)
-        also = [f"{(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][0]:,} to {(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][1]:,} ({o.length_aa:,} amino acids)" for o in more[:3]]
-        out.append({"also": [] if on or unit else also, "start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
-                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= b - a, "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
-                    "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
-                    **({"repeat": unit[0], "times": unit[1]} if unit else {}), **({"worm": worm} if worm else {})})
-    for g in out:
-        g["frame"] = frame_text(g)
-        if g["frame"] and g["also"]:
-            g["frame"] += f" {'Another long frame lies' if len(g['also']) == 1 else 'Other long frames lie'} in it too, from {_join(g['also'])}."
-    return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
+        if not any(y.orf.strand != o.strand and y.orf.length_bp > 0.8 * o.length_bp and _shared(o, y.orf) > 0.5 * o.length_bp for y in fits):
+            more.append(o)
+    return more[:3]
+
+
+def _what_the_file_says(own, a: int, b: int, n: int) -> tuple[list[str], bool]:
+    """What the visitor's file calls the stretch, and whether one name covers all of it."""
+    names, covered = [], 0
+    for f in sorted(own, key=_size, reverse=True):
+        inside, name = _bases_in(spans(f), a, b, n), own_label(f)
+        if f.type not in SKIPPED - {"gene"} and _size(f) >= 60 and inside >= 0.5 * _size(f) and name != f.type and name not in names:
+            names.append(name)
+            covered = max(covered, inside if _size(f) <= 1.3 * (b - a) else 0)
+    return names[:4], len(names) == 1 and covered >= 0.95 * (b - a)
 
 
 def protein_of(rec, f) -> str:
