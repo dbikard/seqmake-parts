@@ -13,9 +13,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from plasmidpedia.build.catalog import load_hosts
 from plasmidpedia.model import residue_numbering
 from plasmidpedia.model.part_format import as_list, is_protein
+from plasmidpedia.model.part_types import HOSTS
 from plasmidpedia.parts import genbank_file, read_part
 from plasmidpedia.paths import ANNOTATE, ASSETS, DATA
 from plasmidpedia.website import fetch_pyodide
@@ -124,7 +124,7 @@ def part_card(p: dict) -> dict:
 def annotate_hosts(hosts: list[str]) -> list[str]:
     """``hosts`` as the annotation page reasons with them: E. coli and the top groups.
     A narrower bacterial group (Pseudomonas, Bacillus...) counts as its broader one."""
-    vocab = load_hosts()
+    vocab = HOSTS
     return list(dict.fromkeys(
         "bacteria" if h != "e_coli" and (vocab.get(h) or {}).get("broader") == "bacteria" else h
         for h in hosts))

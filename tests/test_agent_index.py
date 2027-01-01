@@ -5,13 +5,13 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.build.catalog import build_agent_index, render_llms_txt
+from plasmidpedia.build import for_agents
 from plasmidpedia.paths import BUILT, SCHEMA
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((BUILT / "catalog.json").read_text())
-INDEX = build_agent_index(MANIFEST)
-LLMS = render_llms_txt(MANIFEST)
+INDEX = for_agents.index(MANIFEST)
+LLMS = for_agents.llms_txt(MANIFEST)
 
 
 def test_index_counts_match_manifest():

@@ -1,4 +1,4 @@
-"""The type of a part, in words a bench biologist uses (Promoter, Resistance gene...).
+"""The type of a part and the hosts it works in, in words a bench biologist uses (Promoter, Resistance gene...).
 
 A part names its type in its own record (``type``); ``schema/part_types.json``
 defines the types, their labels and the Sequence Ontology terms each may carry, and
@@ -14,6 +14,9 @@ from plasmidpedia.paths import SCHEMA
 # id -> {label (plural), one (singular), level, definition, so}, in display order
 PART_TYPES: dict[str, dict] = {t["id"]: t for t in json.loads(
     (SCHEMA / "part_types.json").read_text(encoding="utf-8"))["types"]}
+
+# id -> {label, broader, definition, taxon}: the organisms a part is meant to work in (its ``hosts``), in display order
+HOSTS: dict[str, dict] = json.loads((SCHEMA / "hosts.json").read_text(encoding="utf-8"))["hosts"]
 
 # A chip more specific than the type's own label, by SO term.
 SO_CHIP: dict[str, str] = {

@@ -17,10 +17,9 @@ from plasmidpedia.build.catalog import all_parts, load_retired
 from plasmidpedia.model import key_facts, replicons, source, vocabulary
 from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
 from plasmidpedia.model.part_format import as_list, current, is_protein
+from plasmidpedia.model.part_types import HOSTS
 from plasmidpedia.parts import read_part
-from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA
-
-HOSTS = json.loads((SCHEMA / "hosts.json").read_text(encoding="utf-8"))["hosts"]
+from plasmidpedia.paths import BUILT, DATA, ROOT
 
 # --------------------------------------------------------------------------
 # Namespaces

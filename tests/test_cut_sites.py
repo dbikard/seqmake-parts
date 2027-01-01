@@ -6,13 +6,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.parts import read_part
-from plasmidpedia.website import part_page
+from plasmidpedia.website import part_sequence
 
 
 @pytest.fixture(scope="module")
 def rows():
     seq = read_part("MCS_pUC18_19")["sequence"]
-    html = part_page.cut_table(seq, part_page.cut_sites_of_parts()["MCS_pUC18_19"])
+    html = part_sequence.cut_table(seq, part_sequence.cut_sites_of_parts()["MCS_pUC18_19"])
     return {r[0]: r[1:] for r in (re.sub(r"</?(code|span)[^>]*>", "", x).replace("</td><td>", "|").strip("|").split("|")
                                   for x in re.findall(r"<tr><td>(.*?)</td></tr>", html))}
 
@@ -29,5 +29,5 @@ def test_only_enzymes_one_clones_with_are_listed(rows):
 
 
 def test_a_long_stuffer_and_other_types_get_none():
-    sites = part_page.cut_sites_of_parts()
+    sites = part_sequence.cut_sites_of_parts()
     assert "stuffer_1_9_kb_pLKO" not in sites and "PT7" not in sites

@@ -5,14 +5,14 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from plasmidpedia.build import catalog
+from plasmidpedia.model.part_types import HOSTS
 from plasmidpedia.paths import BUILT
 from plasmidpedia.website import origin_table
 from plasmidpedia.website.statements import copy_numbers
 
 DATA = origin_table.load()
 PARTS = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
-PAGE = origin_table.body(DATA, PARTS, catalog.load_hosts(), copy_numbers)
+PAGE = origin_table.body(DATA, PARTS, HOSTS, copy_numbers)
 FIRST, REST = origin_table.split(DATA)
 
 
@@ -58,7 +58,7 @@ def test_a_new_pair_shows_by_itself():
     """The page is written from the data: nothing else has to be edited."""
     new = {"a": "CloDF13", "b": "pSC101", "compatible": True, "host": "e_coli", "tested": True,
            "sources": [{**DATA["pairs"][0]["sources"][0], "quote": "a passage of a new paper", "tested": True}]}
-    page = origin_table.body({**DATA, "pairs": [*DATA["pairs"], new]}, PARTS, catalog.load_hosts(), copy_numbers)
+    page = origin_table.body({**DATA, "pairs": [*DATA["pairs"], new]}, PARTS, HOSTS, copy_numbers)
     assert page.count('popovertarget="CloDF13--pSC101" title="') == 2 and "a passage of a new paper" in page
 
 

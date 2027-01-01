@@ -6,8 +6,8 @@ import functools
 import os
 from pathlib import Path
 
-from plasmidpedia.build.catalog import BASE_IRI
 from plasmidpedia.model import contributors
+from plasmidpedia.model.addresses import BASE_IRI
 from plasmidpedia.website.layout import NAME, E, page, suggest_button
 
 

@@ -4,15 +4,17 @@ from __future__ import annotations
 import json
 
 from plasmidpedia.build import rdf
-from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import vocabulary
+from plasmidpedia.model.addresses import BASE_IRI
 from plasmidpedia.model.part_format import current, is_protein
-from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.model.part_types import HOSTS, PART_TYPES
 from plasmidpedia.paths import DATA, PAGES, ROOT
 from plasmidpedia.website import filters
 from plasmidpedia.website.annotate import first_sentence
 from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, tlabel
-from plasmidpedia.website.part_page import json_ld, lede, length_text, relations
+from plasmidpedia.website.part_page import json_ld, lede
+from plasmidpedia.website.part_sequence import length_text
+from plasmidpedia.website.related import relations
 from plasmidpedia.website.statements import reference_html
 from plasmidpedia.website.stories import common_name, load_stories
 
@@ -29,14 +31,14 @@ def dataset_json_ld() -> str:
 
 def search_index(parts: list[dict]) -> dict:
     """What the box looks parts up in (assets/search.json), see ``index`` in site.js."""
-    hosts, rows = load_hosts(), []
+    rows = []
     told = {slug for s in load_stories() for slug in s["applies_to"]}
     for p in sorted(parts, key=lambda p: p["name"].lower()):
         common = common_name(p) or (p.get("marker") or "")
         rows.append({"s": p["slug"], "n": p["name"], "c": "" if common.lower() == p["name"].lower() or "/" in common else common,
                      "y": [x for x in p.get("synonyms") or [] if x != p["name"]], "t": p["type"], "l": p.get("length"),
                      "u": "aa" if is_protein(p) else "bp", "o": int(p["slug"] in told), "a": first_sentence(lede(p)),
-                     "x": " ".join([tlabel(p), PART_TYPES[p["type"]]["label"], p.get("marker") or "", *(hosts[h]["label"] for h in p.get("hosts") or []),
+                     "x": " ".join([tlabel(p), PART_TYPES[p["type"]]["label"], p.get("marker") or "", *(HOSTS[h]["label"] for h in p.get("hosts") or []),
                                     *(r["name"] if isinstance(r, dict) else r for k in ("regulated_by", "regulates", "works_with") for r in p.get(k) or []),
                                     *p["records"]])})
     # forms that share an everyday name are told apart by their own: "CMV promoter (pEGFP form)"
@@ -107,7 +109,7 @@ def hosts_list(manifest: dict) -> list[dict]:
     """The Organism facet: the host vocabulary (schema/hosts.json) in its order,
     each with its broader group and the number of parts it returns (its own and
     its narrower values'), values no part uses left out."""
-    vocab = load_hosts()
+    vocab = HOSTS
 
     def within(h: str, top: str) -> bool:   # h is top or narrower than top
         while h:
