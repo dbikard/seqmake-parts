@@ -5,17 +5,17 @@ allowed-tools: Bash
 ---
 
 The human wants to fetch the papers the catalog still needs — claims whose primary full text
-isn't in the local store (see `tools/papers.py`). Open each one in their
+isn't in the local store (see `python -m plasmidpedia papers`). Open each one in their
 browser so they can download the PDF.
 
 ## Procedure
 
 1. **Get the list of fetch URLs.**
    - Default (the requested ones):
-     `python tools/papers.py requests --urls`
+     `python -m plasmidpedia papers requests --urls`
    - If the human passed `--all`, broaden to **every paper a functional_claim cites that we don't
-     yet hold**: `python tools/papers.py requests --urls --all`
-   - For a human-readable view of what each unblocks, run `python tools/papers.py requests` (no `--urls`).
+     yet hold**: `python -m plasmidpedia papers requests --urls --all`
+   - For a human-readable view of what each unblocks, run `python -m plasmidpedia papers requests` (no `--urls`).
    - Each URL is a DOI link (`https://doi.org/…`, resolves to the publisher's article/PDF page) or,
      for a PMID-only paper, a PubMed link.
 
@@ -33,7 +33,7 @@ browser so they can download the PDF.
    ```bash
    open_url() { wslview "$1" 2>/dev/null || cmd.exe /c start "" "$1" 2>/dev/null \
      || powershell.exe -NoProfile -Command "Start-Process '$1'" 2>/dev/null || xdg-open "$1" 2>/dev/null; }
-   python tools/papers.py requests --urls | while read -r u; do open_url "$u"; done
+   python -m plasmidpedia papers requests --urls | while read -r u; do open_url "$u"; done
    ```
 
 4. **If no opener works** (headless / no Windows shell), just print the URLs as a clean clickable list

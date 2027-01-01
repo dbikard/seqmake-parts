@@ -1,14 +1,12 @@
 """The authoring scaffold: a new part skeleton is schema-valid and buildable."""
 import json
-import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from new_part import build_skeleton  # noqa: E402
-from part_json import gb_text_from_json, json_to_record  # noqa: E402
+from plasmidpedia.author.new_part import build_skeleton
+from plasmidpedia.model.genbank import gb_text_from_json, json_to_record
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())

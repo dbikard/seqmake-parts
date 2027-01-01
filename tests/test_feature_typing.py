@@ -5,17 +5,15 @@ The schema accepts the INSDC vocabularies (/regulatory_class, /rpt_type,
 derives the matching SO accession from the qualifier.
 """
 import json
-import sys
 from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from new_part import build_skeleton  # noqa: E402
-from part_json import gb_text_from_json  # noqa: E402
-from so_terms import (INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG,  # noqa: E402
+from plasmidpedia.author.new_part import build_skeleton
+from plasmidpedia.model.genbank import gb_text_from_json
+from plasmidpedia.model.ontology import (INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG,
                       SO_BY_RPT, SO_NAMES, so_for)
 
 ROOT = Path(__file__).resolve().parent.parent

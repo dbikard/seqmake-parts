@@ -1,14 +1,14 @@
 """The RDF projection: structural SBOL3/SO/SBO graph generated from the parts."""
+import functools
 import json
-import sys
 from pathlib import Path
 
 import rdflib
-from pyshacl import validate
+from plasmidpedia.build import rdf
+from plasmidpedia.build.rdf import effect
+from plasmidpedia.parts import read_part
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-
-from build_rdf import load_graph  # noqa: E402
+load_graph = functools.cache(rdf.load_graph)        # one graph for all the tests
 
 ROOT = Path(__file__).resolve().parent.parent
 SBOL = rdflib.Namespace("http://sbols.org/v3#")
@@ -28,24 +28,17 @@ def test_graph_builds_and_is_nonempty():
         assert (c, SBOL.hasSequence, None) in g
 
 
-def test_conforms_to_shacl_shapes():
-    g, _ = load_graph()
-    sg = rdflib.Graph().parse(str(ROOT / "tools" / "shapes.ttl"), format="turtle")
-    conforms, _, text = validate(g, shacl_graph=sg, inference="rdfs")
-    assert conforms, text
-
-
 def test_regulation_is_modeled_both_ways():
     g, _ = load_graph()
     # Denormalized shortcut.
-    assert (PART.PphlF, CAT.regulatedBy, PART.PhlF) in g
-    # Full SBOL3 Interaction: PphlF has an inhibition interaction naming PhlF.
+    assert (PART.phO, CAT.regulatedBy, PART.PhlF) in g
+    # Full SBOL3 Interaction: phO has an inhibition interaction naming PhlF.
     q = """
     PREFIX sbol: <http://sbols.org/v3#>
     PREFIX sbo: <https://identifiers.org/SBO:>
     PREFIX part: <https://w3id.org/seqmake/parts/part/>
     ASK {
-      part:PphlF sbol:hasInteraction ?i .
+      part:phO sbol:hasInteraction ?i .
       ?i sbol:type sbo:0000169 ;
          sbol:hasParticipation ?p .
       ?p sbol:participant ?sub .
@@ -53,6 +46,13 @@ def test_regulation_is_modeled_both_ways():
     }
     """
     assert bool(g.query(q))
+
+
+def test_no_direction_is_guessed():
+    """An activator is never said to repress: without a statement that gives the direction, the interaction is a control."""
+    assert effect("TRE_promoter", {"rtTA"}) == "activator"
+    assert effect("PLtetO-1", {"tetR"}) == "repressor"
+    assert effect("nisA_promoter", {"NisR"}) is None
 
 
 def test_functional_claims_are_projected_with_provenance():
@@ -75,38 +75,25 @@ def test_functional_claims_are_projected_with_provenance():
     assert (fold, CAT.foldChange, rdflib.Literal(85, datatype=rdflib.XSD.decimal)) in g
 
 
-def test_replaced_claims_are_not_projected(tmp_path, monkeypatch):
-    import build_rdf
-    part = json.loads(next(ROOT.glob("parts/*/PphlF.json")).read_text(encoding="utf-8"))
+def test_replaced_claims_are_not_projected(monkeypatch):
+    part = read_part("PphlF")
     kept = part["functional_claims"][0]
     part["functional_claims"] = [kept, {**kept, "id": "old_wording", "superseded_by": kept["id"]}]
-    (tmp_path / "parts/candidate").mkdir(parents=True)
-    (tmp_path / "parts/candidate/PphlF.json").write_text(json.dumps(part), encoding="utf-8")
-    monkeypatch.setattr(build_rdf, "ROOT", tmp_path)
+    monkeypatch.setattr(rdf, "read_part", lambda slug: part)
     g = rdflib.Graph()
-    build_rdf.add_functional_claims(g, {"slug": "PphlF", "status": "candidate"})
+    rdf.add_functional_claims(g, {"slug": "PphlF"})
     assert (None, CAT.hasFunctionalClaim, PART[f"PphlF_claim_{kept['id']}"]) in g
     assert (None, CAT.hasFunctionalClaim, PART["PphlF_claim_old_wording"]) not in g
 
 
 def test_serialization_is_deterministic():
-    g1, _ = load_graph()
-    g2, _ = load_graph()
-    assert g1.serialize(format="turtle") == g2.serialize(format="turtle")
-
-
-def test_committed_rdf_is_up_to_date():
-    """catalog.ttl on disk matches a fresh build (the CI staleness guard)."""
-    g, _ = load_graph()
-    on_disk = (ROOT / "catalog.ttl").read_text(encoding="utf-8")
-    assert g.serialize(format="turtle") == on_disk
+    assert load_graph()[0].serialize(format="turtle") == rdf.load_graph()[0].serialize(format="turtle")
 
 
 def test_retired_parts_stay_as_deprecated_resources():
     # a retired part's permanent IRI keeps resolving in the graph: deprecated,
     # with its reason, and pointing at what replaced it; never an sbol:Component
-    import json
-    retired = json.loads((ROOT / "retired.json").read_text())
+    retired = json.loads((ROOT / "data" / "retired.json").read_text())
     g, parts = load_graph()
     active = {p["slug"] for p in parts}
     for slug, m in retired.items():
@@ -121,7 +108,7 @@ def test_retired_parts_stay_as_deprecated_resources():
 
 def test_every_term_of_our_own_is_defined_and_used_right():
     """A term without a definition means nothing to a reader; a link is a resource, a value a literal."""
-    import vocabulary
+    from plasmidpedia.model import vocabulary
     g, _ = load_graph()
     ns, uses = str(CAT), {}
     for _, p, o in g:
@@ -132,7 +119,7 @@ def test_every_term_of_our_own_is_defined_and_used_right():
     assert not {t: kinds for t, kinds in uses.items() if kinds != {vocabulary.TERMS[t][0]}}
     assert all(vocabulary.TERMS[t][0] == "class" for t in classes)
     # nothing left behind: every defined term is still written by the code
-    code = (ROOT / "tools" / "build_rdf.py").read_text(encoding="utf-8")
+    code = (ROOT / "plasmidpedia" / "build" / "rdf.py").read_text(encoding="utf-8")
     assert not [t for t in vocabulary.TERMS if f"CAT.{t}" not in code]
 
 

@@ -1,16 +1,13 @@
-"""The autonomous cross-check applier (tools/apply_cross_check.py).
+"""The autonomous cross-check applier (plasmidpedia/author/apply_cross_check.py).
 
 Each correction_action drives a specific, safe edit to a claim's verification
 lifecycle; verified is earned (primary quote), supersede never destroys, and an
 unreachable source routes to sources-pending. See guides/CLAIM-MODEL.md."""
 import json
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from apply_cross_check import apply_verdict, load_verdicts  # noqa: E402
-from validate_parts import _claim_verification_problems  # noqa: E402
+from plasmidpedia.author.apply_cross_check import apply_verdict, load_verdicts
+from plasmidpedia.check.schema import _claim_verification_problems
 
 DATE = "2026-06-22"
 

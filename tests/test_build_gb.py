@@ -1,20 +1,13 @@
-"""build_gb.py: the .gb writer + the regenerate-all entrypoint.
-
-The pure JSON->.gb text transform is covered by test_part_json.py; this guards
-the bits build_gb.py adds on top — writing the file and walking both part
-directories — plus that a freshly written .gb is parseable and a fixed point.
-"""
-import importlib
+"""Each part's GenBank file, written from its JSON."""
 import json
-import sys
 from pathlib import Path
 
 from Bio import SeqIO
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-from part_json import gb_text_from_json, record_to_json, write_gb_from_json  # noqa: E402
+from plasmidpedia.build import genbank_files
+from plasmidpedia.model.genbank import gb_text_from_json, record_to_json, write_gb_from_json
 
 
 def _sample(slug="Ptest"):
@@ -65,19 +58,12 @@ def test_json_gb_json_is_a_fixed_point(tmp_path):
     assert gb_text_from_json(reparsed) == gb_text_from_json(data)
 
 
-def test_main_regenerates_both_part_dirs(tmp_path, monkeypatch, capsys):
-    """build_gb.main() walks parts/validated + parts/candidate and writes a .gb
-    next to every .json, without touching the real repo."""
-    import build_gb
-    importlib.reload(build_gb)
-    for status, slug in [("validated", "Pone"), ("candidate", "Ptwo")]:
-        d = tmp_path / "parts" / status
-        d.mkdir(parents=True)
-        (d / f"{slug}.json").write_text(json.dumps(_sample(slug)), encoding="utf-8")
-    monkeypatch.setattr(build_gb, "ROOT", tmp_path)
-    build_gb.main()
-    assert (tmp_path / "parts" / "validated" / "Pone.gb").exists()
-    assert (tmp_path / "parts" / "candidate" / "Ptwo.gb").exists()
-    assert "regenerated 2" in capsys.readouterr().out
-    assert str(SeqIO.read(tmp_path / "parts" / "validated" / "Pone.gb", "genbank").seq).lower() \
-        == _sample()["sequence"].lower()
+def test_every_json_gets_its_genbank_file(tmp_path, monkeypatch, capsys):
+    files = [tmp_path / f"{slug}.json" for slug in ("Pone", "Ptwo")]
+    for f in files:
+        f.write_text(json.dumps(_sample(f.stem)), encoding="utf-8")
+    monkeypatch.setattr(genbank_files, "part_files", lambda: files)
+    genbank_files.main()
+    assert "2 GenBank files" in capsys.readouterr().out
+    for f in files:
+        assert str(SeqIO.read(f.with_suffix(".gb"), "genbank").seq).lower() == _sample(f.stem)["sequence"].lower()

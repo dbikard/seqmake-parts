@@ -1,80 +1,25 @@
-# Adding or maintaining many parts
+# Maintaining the catalog
 
-**One correction, or one missing part?** Start with [`CONTRIBUTING.md`](../CONTRIBUTING.md): one page, by hand or
-with your AI agent. This page is for people who add or maintain many parts.
+For people who add many parts, merge the work of others, or make a release. For one correction or one part,
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) is enough. What a part is, and how it is sourced, described and checked, is in
+[`AUTHORING.md`](../AUTHORING.md), and only there.
 
-The canonical record of each part is a
-schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
-(`tools/build_gb.py`) and prose lives in a sibling `<slug>.md`.
+## Where a part goes
 
-> **The rules for what a part is — how it is sourced, typed, annotated, validated,
-> and promoted — live in one place: [`AUTHORING.md`](../AUTHORING.md)**, the single
-> source of truth, written for the `/add-part` agent and human authors alike. This
-> page covers only the *mechanics* of contributing; when in doubt, AUTHORING.md
-> wins.
+A new part goes in `parts/candidate/`. When it also gets a longer text, `<slug>.md` (Origin, Properties, Use, References), all its
+files move to `parts/validated/`. The folder says only that: it does not say how far the part was checked. Each statement says that
+for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
 
-## Two ways to add a part
+## Merging a change
 
-- **With an agent** — run the **`/add-part`** command (Claude Code). It executes
-  the [`AUTHORING.md`](../AUTHORING.md) procedure end to end: source a cited sequence,
-  annotate sub-features, write functional claims with provenance, then validate and
-  build.
-- **By hand** — follow that same procedure. `tools/new_part.py` scaffolds a
-  schema-valid `<slug>.json` skeleton (main feature + SO `db_xref`) to start from;
-  edit the JSON, never the generated `.gb`.
+Commit the part's JSON together with what `plasmidpedia check` rebuilt. GitHub runs the same command on the pull request,
+and fails when a rebuilt file was left out. After merging `main` into a branch, run `plasmidpedia check` again: git keeps one side
+of a generated file, and the check rebuilds it from both.
 
-Parts are split by whether they have a curated documentation page: a **validated** part
-(`parts/validated/`) clears the completeness bar *and* carries a curated `<slug>.md`; a
-**candidate** (`parts/candidate/`) has no such page, however complete its record. The exact bar, the tiers, and
-the separate per-claim **verification lifecycle** (`analysis_status`:
-`pending → verified`, or `sources-pending` / `flagged`; plus `cross_checked`,
-`confidence`, `usefulness`) are defined in [`AUTHORING.md`](../AUTHORING.md) and
-[`CLAIM-MODEL.md`](CLAIM-MODEL.md);
-`tools/validate_parts.py` enforces the machine-checkable part of it. A `.gb` in
-`parts/validated/` **must** have a `.md`; one in `parts/candidate/` **must not** —
-the build flags misplaced files.
-
-## Open a pull request
-
-Commit the `<slug>.json`, its generated `.gb`, the curated `<slug>.md` (for a
-validated part), and the regenerated `catalog.json` + `catalog.ttl` / `.jsonld`
-together. CI validates the JSON against the schema, regenerates the `.gb` / catalog
-/ RDF and fails if any committed artifact is stale, checks the SHACL shapes, and
-runs the content guard. The independent `cross-check` pass later
-promotes claims to `analysis_status: verified` once their primary source is read.
-
-## Regenerate locally
-
-```bash
-pip install -r requirements.txt
-python tools/build_gb.py          # regenerate every .gb from its canonical JSON
-python tools/build_catalog.py     # rebuild catalog.json, index.json, llms.txt + the downloads
-python tools/build_rdf.py         # rebuild catalog.ttl + catalog.jsonld
-python tools/build_site.py        # build the website into site/
-python tools/fetch_pyodide.py     # only to try the annotate page: Pyodide into site/pyodide/
-python -m http.server -d site     # preview the site at http://127.0.0.1:8000
-```
-
-Before committing, run the full gate suite in one command — it mirrors CI, so
-"passes here" means "passes CI":
-
-```bash
-python tools/check_all.py
-```
-
-**The canonical record of each part is `parts/<status>/<slug>.json`** (validated
-against [`schema/part.schema.json`](../schema/part.schema.json)); the `.gb`,
-`catalog.json`, `catalog.ttl`, and `catalog.jsonld` are *generated* projections of
-it. Never hand-edit a generated file — edit the JSON and regenerate. Prose stays in
-the sibling `<slug>.md`. Commit the JSON and the regenerated artifacts together —
-CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The
-website (`site/`) and the per-part downloads it serves (`docs/parts/files/`) are
-generated too, but git-ignored: CI rebuilds them on deploy.
-
-## Content guard
+## What a part may not mention
 
 Part content is **lab-agnostic and tool-agnostic** — it describes what a part
-*is*. `tools/check_content.py` enforces this over the canonical `parts/**/*.json`
+*is*. `plasmidpedia check content` enforces this over the canonical `parts/**/*.json`
 (including the `functional_claims` prose that lives only there), the generated
 `*.gb`, and the curated `*.md`, and it must pass before a push (it runs in CI and
 as a `pre-push` hook). A part record must not:
@@ -87,29 +32,31 @@ as a `pre-push` hook). A part record must not:
   *is*. (Legitimate scientific negation — "RNA-based control, no protein
   operator" — is fine.)
 
-Run it before every push by enabling the hook, once per clone:
+`plasmidpedia setup-git` makes git run this check, and two other quick ones, before every push.
+
+## Releases
+
+A release is a date (`2026.12.31`) listed in `releases.json` and tagged `v2026.12.31` on `main`. Whoever needs the same result
+later uses the tag. `data/changes.json` says what was renamed, re-sequenced or retired since the one before.
 
 ```bash
-git config core.hooksPath scripts/hooks   # runs the content guard on push
+plasmidpedia release prepare      # on a branch, then a pull request
+plasmidpedia release tag          # on main, once it is merged
 ```
 
-## The website, the format and the code
+Tags only: a GitHub Release would also make a Zenodo deposit. A tag is never moved. `releases.json` stays at the top of
+the repository, where the annotation engine reads it.
 
-[`DEVELOPING.md`](../DEVELOPING.md) says how the pieces fit together, how to run the site and how to test it.
-[`FORMAT.md`](../FORMAT.md) says what every field of the files means.
+## License
 
-## Scope & licensing
-
-Keep parts **lab-agnostic** and generally useful. By contributing you agree to
-release your contribution under **CC BY 4.0** (the catalog's license). Only
-contribute sequences/annotations you have the right to share.
+Parts and texts are under **CC BY 4.0**. Only contribute sequences and annotations you have the right to share.
 
 ## Crediting a contributor
 
 When a suggestion or pull request is merged and its author left a name, record it in the same change:
 
 ```bash
-python tools/contributors.py add --id jdoe --name "Jane Doe" --orcid 0000-0002-1825-0097 \
+plasmidpedia credit add --id jdoe --name "Jane Doe" --orcid 0000-0002-1825-0097 \
   --part ColE1 --said "Corrected the copy number, from the 1988 paper." --role did --link <the issue or pull request>
 ```
 
@@ -129,4 +76,4 @@ the one word to be strict about: use it only when the contributor names the sour
 | `responsible` | let an agent work on its own | "Work done by Claude, under Jane Doe's responsibility." |
 
 The name then shows on the part's page and on a page of its own, and the next release
-(`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it. If somebody left no name, do not ask for one: merge the change, thank them, and leave it there.
+(`plasmidpedia release prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it. If somebody left no name, do not ask for one: merge the change, thank them, and leave it there.

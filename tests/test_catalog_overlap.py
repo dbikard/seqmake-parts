@@ -1,11 +1,9 @@
-"""tools/catalog_overlap.py — k-mer/containment overlap detection (no network)."""
+"""plasmidpedia/author/overlap.py — k-mer/containment overlap detection (no network)."""
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from catalog_overlap import canon_kmers, containment, localize, relation, scan  # noqa: E402
+from plasmidpedia.author.overlap import canon_kmers, containment, localize, relation, scan
 
 ROOT = Path(__file__).resolve().parent.parent
 Q = "ATGCAGTTCGGATCCGAATTCAAAGGTCTAGACCATGGCTTTACGCATGCAAGCTTGGCA"  # 60 bp
@@ -79,6 +77,6 @@ def test_scan_surfaces_sibling_in_real_catalog():
 
 
 def test_a_protein_is_compared_with_the_protein_parts():
-    from catalog_overlap import scan_protein
+    from plasmidpedia.author.overlap import scan_protein
     seq = json.loads((ROOT / "parts" / "candidate" / "mTagBFP2.json").read_text(encoding="utf-8"))["sequence"]
     assert "TagBFP" in {h["slug"] for h in scan_protein(seq, "mTagBFP2")}

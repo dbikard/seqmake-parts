@@ -1,6 +1,6 @@
 """The agent-facing self-describing layer: index.json + llms.txt.
 
-The staleness gate (validate.yml / check_all.py) only proves committed ==
+The staleness gate (validate.yml / check/everything.py) only proves committed ==
 regenerated; since both run the same code, it can't catch a bug in the
 GENERATOR. These tests run the generator in-process over the committed manifest
 and pin its invariants, so a future manifest/schema change that breaks the
@@ -10,12 +10,10 @@ pages.yml, and CI runs pytest before the build step.)
 """
 import json
 import re
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from build_catalog import build_agent_index, render_llms_txt  # noqa: E402
+from plasmidpedia.build.catalog import build_agent_index, render_llms_txt
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "catalog.json").read_text())
@@ -70,6 +68,6 @@ def test_index_retired_mirrors_manifest():
 
 def test_our_own_files_are_linked_at_our_own_address():
     """w3id.org names parts and leads to them. A file linked through it breaks when its redirect is late."""
-    templates = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "tools" / "site_templates").glob("*.html")))
+    templates = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "website" / "pages").glob("*.html")))
     for text in (LLMS, templates, (ROOT / "README.md").read_text(encoding="utf-8"), json.dumps({k: v for k, v in INDEX.items() if k != "parts"})):
         assert not re.search(r"w3id\.org/seqmake/parts/[\w./-]+\.(txt|json|jsonld|ttl)\b", text)

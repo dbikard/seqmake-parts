@@ -1,7 +1,7 @@
 export const meta = {
   name: 'cross-check',
   description: 'Independently re-verify each functional_claim against its cited source; emit a fresh, skeptical verdict (confidence + status + uncertainty note). Earns the "verified" analysis_status (cross_checked) instead of asserting it.',
-  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') functional_claims to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python tools/apply_cross_check.py --verdicts <file> --write` — then regenerate + gate (`python tools/check_all.py`). Any unreachable source becomes analysis_status=sources-pending with a list of wanted papers entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching no-accessed PDFs.',
+  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') functional_claims to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python -m plasmidpedia apply-cross-check --verdicts <file> --write` — then regenerate + gate (`python -m plasmidpedia check`). Any unreachable source becomes analysis_status=sources-pending with a list of wanted papers entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching no-accessed PDFs.',
   phases: [
     { title: 'Extract', detail: 'read each part, emit its claims blind to original confidence/status' },
     { title: 'Cross-check', detail: 'one independent verifier per claim' },
@@ -107,7 +107,7 @@ ${JSON.stringify(c, null, 2)}
 
 PROCEDURE:
 1. Load the source. FIRST check the LOCAL full-text paper store (papers the user has access to):
-     python tools/papers.py resolve --json --pmid <pmid> --doi <doi>
+     python -m plasmidpedia papers resolve --json --pmid <pmid> --doi <doi>
    If found, Read the returned txt path for full text (source_accessed=full_text). It also lists the paper's
    supplements: read their txt when the claim cites a supplementary table, figure or method. If NOT found, use ToolSearch
    to pull PubMed + web tools, e.g.
@@ -120,7 +120,7 @@ PROCEDURE:
 3. Judge the claim on the source you read — not on background knowledge. If the asserted_source names a
    FIGURE or TABLE (or the claim is quantitative/structural), do not trust the caption text alone — when the
    paper is in the local store, INSPECT the figure: find its page in the .txt, then
-     python tools/papers.py render --pmid <pmid> --doi <doi> --pages <page>
+     python -m plasmidpedia papers render --pmid <pmid> --doi <doi> --pages <page>
    and Read the resulting PNG (or Read the PDF path from \`resolve --pdf\` at that page range). For a
    structural/sequence claim you may also re-derive from the part's sequence (read parts/*/${slug}.json
    for the sequence only).
@@ -171,7 +171,7 @@ const results = await pipeline(
 const verdicts = results.flat().filter(Boolean)
 const tally = (key) => verdicts.reduce((m, v) => ((m[v[key]] = (m[v[key]] || 0) + 1), m), {})
 log(`Next: save these verdicts to a file and apply them autonomously — ` +
-    `python tools/apply_cross_check.py --verdicts <file> --write — then python tools/check_all.py. ` +
+    `python -m plasmidpedia apply-cross-check --verdicts <file> --write — then python -m plasmidpedia check. ` +
     `Unreachable sources become sources-pending + a list of wanted papers entry (fetch via /open-requests).`)
 return {
   parts: slugs,
@@ -185,6 +185,6 @@ return {
   retyped: verdicts.filter((v) => v.claim_type_changed).length,
   low_usefulness: verdicts.filter((v) => v.usefulness === 'low').length,
   corrections_proposed: verdicts.filter((v) => v.correction_action !== 'none').length,
-  next_step: 'python tools/apply_cross_check.py --verdicts <verdicts.json> --write ; python tools/check_all.py',
+  next_step: 'python -m plasmidpedia apply-cross-check --verdicts <verdicts.json> --write ; python -m plasmidpedia check',
   verdicts,
 }

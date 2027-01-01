@@ -1,10 +1,7 @@
-"""tools/readme_counts.py -- README counts regenerated from the parts."""
-import sys
-from pathlib import Path
+"""plasmidpedia/build/readme.py -- README counts regenerated from the parts."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from readme_counts import README, counts, rewrite  # noqa: E402
+from plasmidpedia.build.readme import README, counts, rewrite
 
 N = {"parts": 10, "sourced": 9, "deposit": 7, "claims": 5, "quoted": 4, "verified": 2, "flagged": 1, "retired": 3}
 
@@ -28,5 +25,5 @@ def test_rewrite_is_idempotent():
 
 def test_the_readme_counts_are_current():
     text, n = README.read_text(encoding="utf-8"), counts()
-    assert rewrite(text, n) == text, "run python tools/readme_counts.py"
+    assert rewrite(text, n) == text, "run plasmidpedia build readme"
     assert f"**{n['parts']} parts**" in text and f"**{n['claims']} functional claims**" in text      # the sentences are there to be kept current

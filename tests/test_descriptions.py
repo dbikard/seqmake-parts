@@ -1,12 +1,10 @@
-"""tools/check_descriptions.py: what a machine can see of a readable description."""
+"""plasmidpedia/check/descriptions.py: what a machine can see of a readable description."""
 import json
-import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import check_descriptions as c
+from plasmidpedia.check import descriptions as c
 
 GOOD = json.loads((Path(__file__).resolve().parent.parent / "schema" / "review_criteria.json").read_text(encoding="utf-8"))
 
@@ -35,7 +33,7 @@ def test_ordinary_names_are_not_taken_for_accessions():
 
 
 @pytest.mark.parametrize("text", [
-    "UniProt:P0C2P0 (canonical sequence; match, identity 1.0), verified by tools/import_uniprot_features.py",
+    "UniProt:P0C2P0 (canonical sequence; match, identity 1.0), verified by plasmidpedia/author/uniprot.py",
     "UniProt:P13249 (canonical sequence; normalized_to_canonical, identity 0.9)",
     "AAK73773.1 residues 22-36, independently fetched and confirmed by Python string search",
     "The -35 box (seq[18:24]=TTGCTT)",

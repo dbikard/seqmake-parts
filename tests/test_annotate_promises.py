@@ -9,14 +9,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "tools" / "site_templates" / "annotate"
+PAGE = ROOT / "website" / "annotate"
 SITE = ROOT / "site"
 
 
 def test_the_only_way_out_is_the_ncbi_button():
     """The page's own code posts nothing: no fetch of anything but its own files, and
     one form, submitted by the visitor, that names what it sends."""
-    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ["../site.js", *sorted(p.name for p in PAGE.iterdir() if p.suffix in (".js", ".py"))])
+    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ["../pages/site.js", *sorted(p.name for p in PAGE.iterdir() if p.suffix in (".js", ".py"))])
     assert not re.search(r"XMLHttpRequest|sendBeacon|WebSocket|EventSource|pyfetch|import (urllib|requests)", code)
     hosts = set(re.findall(r"https?://([a-z0-9.-]+)", code))
     # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow, as is uniprot
@@ -26,14 +26,14 @@ def test_the_only_way_out_is_the_ncbi_button():
 
 def test_the_counter_reads_nothing_a_visitor_gives():
     """count.js is the one file that sends on its own: it sees no input, no title, no message of a page."""
-    code = re.sub(r"^\s*//.*$|\s// .*$", "", (PAGE / "../count.js").read_text(encoding="utf-8"), flags=re.M)
+    code = re.sub(r"^\s*//.*$|\s// .*$", "", (PAGE / "../pages/count.js").read_text(encoding="utf-8"), flags=re.M)
     assert set(re.findall(r"https?://([a-z0-9.-]+)", code)) == {"plasmidpedia.goatcounter.com"}
     assert not re.search(r"title|\.value|textContent|innerText|innerHTML|detail|indexedDB|localStorage|querySelector|getElementById|location\.(search|hash)|\bSite\b", code)
     assert "new Event(what)" in (PAGE / "page.js").read_text(encoding="utf-8")      # an event that carries nothing
 
 
 @pytest.mark.skipif(not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-                    reason="site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+                    reason="site not built (plasmidpedia site)")
 @pytest.mark.parametrize("asks_not_to_be_tracked", [False, True])
 def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(asks_not_to_be_tracked):
     import mimetypes
@@ -83,15 +83,15 @@ def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(a
 
 
 def test_nothing_shipped_refers_to_a_lab_registry():
-    shipped = [*PAGE.iterdir(), *(f for f in (ROOT / "tools" / "site_templates").iterdir() if f.is_file()), *(ROOT / "stories").glob("*.json"),
-               ROOT / "tools" / "build_site.py", ROOT / "tools" / "build_catalog.py"]
+    shipped = [*PAGE.iterdir(), *(f for f in (ROOT / "website" / "pages").iterdir() if f.is_file()), *(ROOT / "stories").glob("*.json"),
+               *(ROOT / "plasmidpedia" / "website").glob("*.py"), ROOT / "plasmidpedia" / "build" / "catalog.py"]
     for f in shipped:
         text = f.read_text(encoding="utf-8") if f.is_file() else ""
         assert not re.search(r"seqmake-registry|seqmake\.toml|SEQMAKE_CONFIG|/mnt/|/home/(?!pyodide)", text), f.name
 
 
 @pytest.mark.skipif(not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-                    reason="site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+                    reason="site not built (plasmidpedia site)")
 def test_offline_and_no_request_carries_the_sequence():
     sync_api = pytest.importorskip("playwright.sync_api")
 
@@ -138,7 +138,7 @@ def test_offline_and_no_request_carries_the_sequence():
 def site_copy(tmp_path_factory):
     """The built site served from a copy, so that a test can publish a new version of it."""
     if not (SITE / "pyodide").exists() or not (SITE / "annotate").exists():
-        pytest.skip("site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+        pytest.skip("site not built (plasmidpedia site)")
     sync_api = pytest.importorskip("playwright.sync_api")
     import shutil
     root = tmp_path_factory.mktemp("site")
@@ -284,7 +284,7 @@ def test_a_reading_frame_is_named_only_when_asked(site_copy):
     import proteins
     files = SITE / "proteins"
     if not files.exists():
-        pytest.skip("site not built (tools/fetch_proteins.py)")
+        pytest.skip("site not built (plasmidpedia/website/fetch_proteins.py)")
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
@@ -321,7 +321,7 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     import proteins
     files = SITE / "proteins"
     if not files.exists():
-        pytest.skip("site not built (tools/fetch_proteins.py)")
+        pytest.skip("site not built (plasmidpedia/website/fetch_proteins.py)")
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)

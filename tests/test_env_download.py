@@ -1,14 +1,11 @@
 """A busy server is asked again; a page that is not there is not."""
 import http.server
-import sys
 import threading
 import urllib.error
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from env import download  # noqa: E402
+from plasmidpedia.sources.web import download
 
 
 @pytest.fixture

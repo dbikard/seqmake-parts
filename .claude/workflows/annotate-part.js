@@ -1,21 +1,21 @@
 export const meta = {
   name: 'annotate-part',
-  description: "Catalog-native research/verify engine for one or more RELATED DNA/protein parts. SOURCES the sequence (independent re-fetch + byte/alignment compare via tools/source_finder.py — never trusts memory), researches the literature ONCE over a related cluster, LOCATES sub-features (-35/-10/operator/RBS/domains) on the real sequence, adversarially VERIFIES coordinates (in JS) and citations, and SYNTHESIZES a part.schema.json-shaped proposal (features + references + provenance.sequence_source + nanopub-shaped functional_claims + a curated .md). PROPOSAL-ONLY: it never writes a part file — the /add-part command merges the proposal via tools/merge_part.py (which protects reviewed claims). For a cluster it also returns a collections.json-ready block.",
+  description: "Catalog-native research/verify engine for one or more RELATED DNA/protein parts. SOURCES the sequence (independent re-fetch + byte/alignment compare via python -m plasmidpedia find-source — never trusts memory), researches the literature ONCE over a related cluster, LOCATES sub-features (-35/-10/operator/RBS/domains) on the real sequence, adversarially VERIFIES coordinates (in JS) and citations, and SYNTHESIZES a part.schema.json-shaped proposal (features + references + provenance.sequence_source + nanopub-shaped functional_claims + a curated .md). PROPOSAL-ONLY: it never writes a part file — the /add-part command merges the proposal via python -m plasmidpedia merge-part (which protects reviewed claims). For a cluster it also returns a data/collections.json-ready block.",
   whenToUse: "When adding or improving a catalog part's sourcing + annotation + claims. Pass a single part (a slug string, or { name, sequence?, feature_type?, refs? }) OR a related cluster (an array of those, or { source, parts: [...] }) — clustering shares the Research phase so a common paper is researched once. Returns verified proposals; the caller merges + runs the gates.",
   phases: [
     { title: 'Resolve', detail: 'Load each part record (parts/<status>/<slug>.json) + catalog name inventory + localized cross-part sequence overlaps (one mechanical agent)', model: 'haiku' },
-    { title: 'Source', detail: 'Per part: independent re-fetch + compare via source_finder.py -> provenance.sequence_source (never from memory); verify FULL-LENGTH (candidate records may be chimeric/mis-trimmed) and EXPLAIN every cross-part homology (never dismiss)', model: 'sonnet' },
+    { title: 'Source', detail: 'Per part: independent re-fetch + compare via python -m plasmidpedia find-source -> provenance.sequence_source (never from memory); verify FULL-LENGTH (candidate records may be chimeric/mis-trimmed) and EXPLAIN every cross-part homology (never dismiss)', model: 'sonnet' },
     { title: 'Research', detail: 'ONE shared literature pass over the cluster (scout, early-stop)', model: 'sonnet' },
     { title: 'Locate', detail: 'Per part: map elements onto the real sequence (verify subsequences)', model: 'sonnet' },
     { title: 'Verify', detail: 'Per part: coordinates checked in JS; one agent adversarially checks citations', model: 'sonnet' },
     { title: 'Synthesize', detail: 'Per part: a part.schema.json-shaped proposal (features + claims + provenance + .md) — Opus for parts needing judgment, Sonnet for clean+confident ones', model: 'opus' },
     { title: 'Verify recs', detail: 'Per part: one agent vets the curation recommendations; drop the refuted', model: 'sonnet' },
-    { title: 'Collection', detail: 'Cluster only: curate family references + resource links for collections.json', model: 'sonnet' },
+    { title: 'Collection', detail: 'Cluster only: curate family references + resource links for data/collections.json', model: 'sonnet' },
   ],
 }
 
 // Runs from the catalog repo root; `python` must resolve to the env with the
-// requirements.txt deps (biopython/requests) so tools/source_finder.py works.
+// the installed project (pip install -e .) so python -m plasmidpedia find-source works.
 const REPO = '"$(git rev-parse --show-toplevel)"'
 
 // ---- args ------------------------------------------------------------------
@@ -69,7 +69,7 @@ const SYNTH_MODEL = 'opus'
 const CHEAP_MODEL = 'haiku' // mechanical agents only (Resolve = run a command + echo its JSON)
 
 // SO terms for the common cis-elements, so the synthesizer tags db_xref
-// consistently (the command also normalizes via tools/so_terms.py on write).
+// consistently (the command also normalizes via plasmidpedia/model/ontology.py on write).
 const SO_HINTS = [
   'promoter -> SO:0000167', '-35 box (minus_35_signal) -> SO:0000176',
   '-10 box (minus_10_signal) -> SO:0000175', '+1 / TSS -> SO:0000315',
@@ -114,7 +114,7 @@ const RESOLVE_SCHEMA = {
           },
           overlaps: {
             type: 'array',
-            description: 'sequence overlaps vs the rest of the catalog (tools/catalog_overlap.py), each LOCALIZED to a concrete span — a data-quality + dedup signal, NOT noise to ignore',
+            description: 'sequence overlaps vs the rest of the catalog (python -m plasmidpedia overlap), each LOCALIZED to a concrete span — a data-quality + dedup signal, NOT noise to ignore',
             items: {
               type: 'object',
               properties: {
@@ -145,7 +145,7 @@ const RESOLVE_SCHEMA = {
 
 // The Source phase records an INDEPENDENT re-fetch + compare verdict. This is the
 // one inviolable gate: a sequence must trace to a fetchable, byte/alignment-verified
-// source, never to memory. The agent runs tools/source_finder.py and reports its
+// source, never to memory. The agent runs python -m plasmidpedia find-source and reports its
 // verdict; it must not assert a source it could not fetch + compare.
 const SOURCE_SCHEMA = {
   type: 'object',
@@ -158,7 +158,7 @@ const SOURCE_SCHEMA = {
     location: { type: 'string', description: 'divergence class vs the canonical refs: exact | edge | internal | mixed | partial | n/a' },
     boundary_question: { type: 'boolean', description: 'true if divergence sits at the part edge -> a boundary question needing experimental grounding, not a sequence call' },
     variant_suggestion: { type: 'string', description: 'if an INTERNAL diff vs the canonical ref makes this a real variant, the labelled-sibling suggestion (pUC_ori-style); else empty' },
-    blocked: { type: 'boolean', description: 'true if a needed source was access-blocked (no-access/login/403/405) and was noted with tools/papers.py request' },
+    blocked: { type: 'boolean', description: 'true if a needed source was access-blocked (no-access/login/403/405) and was noted with python -m plasmidpedia papers request' },
     full_length_match: { type: 'boolean', description: 'true ONLY if the ENTIRE stored sequence maps to the cited deposit; false if only a sub-span aligns and the remainder is foreign (a chimera / mis-trim). A part whose sequence is only partly genuine is NOT verified.' },
     quality_flags: {
       type: 'array',
@@ -298,7 +298,7 @@ const VERIFY_SCHEMA = {
   required: ['results'],
 }
 
-// part.schema.json-shaped proposal. The command merges this via merge_part.py;
+// part.schema.json-shaped proposal. The command merges this via python -m plasmidpedia merge-part;
 // features carry catalog qualifiers (label, db_xref SO term, parent, citation,
 // regulatory_class), and functional_claims carry the nanopub shape.
 const FINAL_SCHEMA = {
@@ -374,7 +374,7 @@ const FINAL_SCHEMA = {
     warnings: { type: 'array', items: { type: 'string' } },
     requested_papers: {
       type: 'array',
-      description: 'papers whose PRIMARY full text was needed to support a claim but was inaccessible (no access / not in PMC) AND not in the local store. The affected claims were emitted with honest (non-primary) sourcing + capped confidence; these get noted with tools/papers.py request so a human can deposit them.',
+      description: 'papers whose PRIMARY full text was needed to support a claim but was inaccessible (no access / not in PMC) AND not in the local store. The affected claims were emitted with honest (non-primary) sourcing + capped confidence; these get noted with python -m plasmidpedia papers request so a human can deposit them.',
       items: {
         type: 'object',
         properties: {
@@ -386,7 +386,7 @@ const FINAL_SCHEMA = {
       },
     },
     ready_to_apply: { type: 'boolean' },
-    report_markdown: { type: 'string', description: 'curated .md for a validated part: a one-line summary then ## Origin, ## Properties, ## Use, ## References (PMID/DOI links). Lab- and tool-AGNOSTIC (tools/check_content.py enforces this): never name a specific lab, kit, vendor, or software; describe the biology.' },
+    report_markdown: { type: 'string', description: 'curated .md for a validated part: a one-line summary then ## Origin, ## Properties, ## Use, ## References (PMID/DOI links). Lab- and tool-AGNOSTIC (python -m plasmidpedia check content enforces this): never name a specific lab, kit, vendor, or software; describe the biology.' },
     recommendations: {
       type: 'array',
       description: 'curation recommendations about the PART ITSELF (not its sub-features). Empty when well-curated.',
@@ -408,7 +408,7 @@ const COLLECTION_SCHEMA = {
   type: 'object',
   properties: {
     name: { type: 'string' },
-    suggested_id: { type: 'string', description: 'kebab-case id for collections.json' },
+    suggested_id: { type: 'string', description: 'kebab-case id for data/collections.json' },
     description: { type: 'string' },
     references: {
       type: 'array',
@@ -601,11 +601,11 @@ for (const p of parts) {
 }
 
 // ---- 2. Source: independent re-fetch + compare (per part) ------------------
-// The inviolable gate. tools/source_finder.py does the heavy lifting: protein ->
+// The inviolable gate. python -m plasmidpedia find-source does the heavy lifting: protein ->
 // UniProt accession from the uniprot_import block; DNA -> date-bracketed BLAST for
 // the oldest reputable 100% deposit + a divergence report vs any canonical refs.
 // The agent runs it, reads its JSON, and reports a verdict; if a needed source is
-// access-blocked it notes it with tools/papers.py request and sets blocked=true.
+// access-blocked it notes it with python -m plasmidpedia papers request and sets blocked=true.
 phase('Source')
 async function sourceOne(part) {
   const refsArg = part.refs.length ? ` --refs ${part.refs.join(',')}` : ''
@@ -613,13 +613,13 @@ async function sourceOne(part) {
     `Establish and VERIFY the source of the catalog part "${part.name}" (${part.isProteinPart ? 'protein' : 'DNA'}, ${part.sequence.length} ${part.unit}). The sequence must trace to a fetchable, independently-compared source — NEVER to memory.\n\n` +
     `Run this from the repo root (the NCBI BLAST is queued, so allow time):\n\n` +
     '```\n' +
-    `cd ${REPO} && python tools/source_finder.py --slug ${part.name}${refsArg} --max-wait 600\n` +
+    `cd ${REPO} && python -m plasmidpedia find-source --slug ${part.name}${refsArg} --max-wait 600\n` +
     '```\n\n' +
-    `RESILIENCE: NCBI BLAST can drop the connection mid-poll. If the command fails with a connection/timeout error, the search was still SUBMITTED — it printed "submitted RID=XXXX" to stderr. Do NOT re-submit (that wastes the queue and may drop again); instead re-fetch the finished job: \`python tools/source_finder.py --slug ${part.name}${refsArg} --rid XXXX --max-wait 300\`. ${part.refs.length ? 'Because canonical reference accession(s) were supplied, the divergence-vs-refs result is the most reliable confirmation even if discovery is thin.' : 'If discovery keeps failing but you know a canonical carrier accession for this part, re-run with --refs <accession> — the divergence path (independent efetch + alignment) is more robust than blind discovery.'}\n\n` +
+    `RESILIENCE: NCBI BLAST can drop the connection mid-poll. If the command fails with a connection/timeout error, the search was still SUBMITTED — it printed "submitted RID=XXXX" to stderr. Do NOT re-submit (that wastes the queue and may drop again); instead re-fetch the finished job: \`python -m plasmidpedia find-source --slug ${part.name}${refsArg} --rid XXXX --max-wait 300\`. ${part.refs.length ? 'Because canonical reference accession(s) were supplied, the divergence-vs-refs result is the most reliable confirmation even if discovery is thin.' : 'If discovery keeps failing but you know a canonical carrier accession for this part, re-run with --refs <accession> — the divergence path (independent efetch + alignment) is more robust than blind discovery.'}\n\n` +
     `Interpret the JSON it prints:\n` +
     `- PROTEIN: the "protein" block gives the UniProt/NCBI accession + match status. verified=true if the status is exact/canonical (or identity 100). sequence_source = its "sequence_source" string. location="n/a".\n` +
     `- DNA: "dna_sources.recommended" is the oldest reputable 100% deposit (accession + date + title). verified=true ONLY if there is a full-length 100% perfect hit (n_perfect>0 and the recommended deposit covers the whole part). Build sequence_source like "pBR322 (J01749), <what region>, 100% over ${part.sequence.length} bp". If "divergence_vs_refs" is present, read each ref's "location": exact -> cite it; "edge" -> set boundary_question=true (a boundary needs experimental grounding, not a sequence call); "internal" -> set variant_suggestion (a labelled sibling, pUC_ori-style); honor any top-level "flag" (likely-non-canonical).\n` +
-    `- If source_finder finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with python tools/papers.py request (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
+    `- If source_finder finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with python -m plasmidpedia papers request (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
     `\nCANDIDATE RECORDS MAY BE LOW QUALITY — do NOT trust the stored sequence as a clean, correctly-delimited instance of the part. Migrated/auto-collected records are frequently CHIMERIC or VECTOR fragments (carrying backbone, a multiple-cloning site, restriction sites, or a foreign terminator/origin), MIS-TRIMMED (extra flanking sequence, wrong length), on the WRONG STRAND, or MISLABELED (a different element entirely). Confirm the ENTIRE stored sequence maps to the cited deposit, not just a sub-span: set full_length_match accordingly, and if any internal segment fails to align — or you find embedded cloning/restriction sites or a foreign element — record it in quality_flags and set verified=false (a sequence only partly genuine is NOT verified).\n` +
     `\nUNEXPECTED HOMOLOGY — INVESTIGATE, NEVER DISMISS. The Resolve step localized this part's sequence overlaps with other catalog parts (below). An EXACT match of ~16 bp or more does NOT occur by chance (4^16 ≈ 4e9), so every overlap is real homology that must be EXPLAINED — never written off as coincidental or "benign". For each, load the other part (parts/<status>/<slug>.json) and decide which it is: a legitimately RECURRING biological element (a common terminator/origin/promoter/RBS motif that appears in several parts → implicates="shared_biological_element"); evidence THIS record is mis-trimmed / chimeric / mislabeled (→ "this_part" + a quality_flag); or evidence the OTHER part is the bad record, e.g. it embeds a copy of an element it should not contain (→ "other_part" — a curation note; do NOT edit the other part here). Emit one homology_finding per overlap. Localize with EXACT matching on BOTH strands and trust the best_match span the Resolve step already computed; do NOT re-derive with difflib/fuzzy diff on DNA (its autojunk heuristic silently fails on a 4-letter alphabet).\n` +
     `\nResolve-computed overlaps for ${part.name} (each with a localized best_match: bp, strand, positions):\n${JSON.stringify(part.overlaps || [], null, 2)}\n` +
@@ -809,11 +809,11 @@ async function annotateOne(part) {
     `- provenance.sequence_source: the verified string from the SOURCE verdict. If the SOURCE verdict was unverified/blocked, leave it as the verdict gave it and add a warning — never fabricate a source.\n` +
     `- record quality + cross-part homology: the SOURCE verdict carries full_length_match, quality_flags, and homology_findings. If full_length_match is false or quality_flags is non-empty (chimera / mis-trim / embedded vector or restriction sites / wrong strand / mislabeled), add each to warnings and set confidence=low and ready_to_apply=false — this candidate sequence is not a clean instance of the part and likely needs re-sourcing or re-delimiting (a human call). For each homology_finding: implicates="this_part" → handle as above; implicates="other_part" → emit a 'note' recommendation naming that other part and the defect (a curation flag for the catalog), do NOT propose editing it here; implicates="shared_biological_element" → no action.\n` +
     `- functional_claims: emit nanopub-shaped claims (regulation / inducer / strength / host_range / sequence_variant ...) ONLY where supported, each with a stable type-derived id, a source {pmid/doi, quote, quote_source: primary|catalog-doc, figure/table/page}, an honest confidence, and value. A constitutive promoter gets at least a {id:"regulation", type:"regulation", value:{regulation:"constitutive"}} claim. Use a canonical claim TYPE from schema/claim_types.json (no new free-text types).\n` +
-    `- CLAIM-EVIDENCE HONESTY GATE (symmetric with the sequence SOURCE gate — do NOT fabricate support from an abstract or memory): a claim may carry quote_source="primary" + confidence high ONLY if you actually READ the primary full text (or the specific figure/table/passage) the claim rests on. First check the local paper store: \`python tools/papers.py resolve --json --pmid <pmid> --doi <doi>\` and read it if present. If the primary full text is NOT accessible (no access / not in PMC / only the abstract is reachable) and the claim's evidence needs more than the abstract (a quantitative value, a figure/table, a mechanism detail): do NOT set quote_source="primary"; cap confidence at medium (low if it rests on a figure/number you could not see); and ADD that paper to "requested_papers" {pmid/doi, title, unblocks:<claim id>, barrier}. A claim fully supported by the abstract alone is fine at its honest confidence and needs no request.\n` +
+    `- CLAIM-EVIDENCE HONESTY GATE (symmetric with the sequence SOURCE gate — do NOT fabricate support from an abstract or memory): a claim may carry quote_source="primary" + confidence high ONLY if you actually READ the primary full text (or the specific figure/table/passage) the claim rests on. First check the local paper store: \`python -m plasmidpedia papers resolve --json --pmid <pmid> --doi <doi>\` and read it if present. If the primary full text is NOT accessible (no access / not in PMC / only the abstract is reachable) and the claim's evidence needs more than the abstract (a quantitative value, a figure/table, a mechanism detail): do NOT set quote_source="primary"; cap confidence at medium (low if it rests on a figure/number you could not see); and ADD that paper to "requested_papers" {pmid/doi, title, unblocks:<claim id>, barrier}. A claim fully supported by the abstract alone is fine at its honest confidence and needs no request.\n` +
     `- DATASHEET COMPLETENESS: consult schema/claim_types.json. For this part's CLASS (promoter / terminator / operator / replicon / resistance / protein tag / fusion domain / cleavage site / recombination site), the claim_types with datasheet_slot=true and this class in applies_to are the operational parameters a user selects/operates the part by. Make sure each HIGH-VALUE slot is EITHER backed by a sourced claim OR genuinely not applicable — actively draft the MISSING ones from the research pool (e.g. a promoter's inducer/dynamic_range/leakiness/host_range; a tag's binding_affinity/antibody_recognition/tag_removal/host_range; a replicon's copy_number/incompatibility_group/host_range; a terminator's termination_efficiency/host_range), under the SAME sourcing + honesty gate as every other claim. Do NOT pad: add a slot's claim ONLY where the literature supports it — never invent a tautological or generic-to-class claim just to fill a slot.\n` +
     `- references: dedupe; full bib (pmid, doi, authors, title, journal, year) for every cited PMID.\n` +
     `- confidence: high ONLY if the sequence is source-verified AND coordinates+citations verified. ready_to_apply=true only when every kept child verified cleanly and the sequence is verified.\n` +
-    `- report_markdown: a tight, factual .md — one-line summary then ## Origin, ## Properties, ## Use, ## References (PMID/DOI links). It MUST be lab- and tool-AGNOSTIC: never name a specific lab, kit, vendor, plasmid-prep brand, or software; describe the biology and cite papers. (tools/check_content.py enforces this and will reject violations.)\n` +
+    `- report_markdown: a tight, factual .md — one-line summary then ## Origin, ## Properties, ## Use, ## References (PMID/DOI links). It MUST be lab- and tool-AGNOSTIC: never name a specific lab, kit, vendor, plasmid-prep brand, or software; describe the biology and cite papers. (python -m plasmidpedia check content enforces this and will reject violations.)\n` +
     `- recommendations: critically assess the PART ITSELF — rename (non-standard name); redelimit (boundaries; only on experimental grounding — else a 'note' that it is provisional); split (ATOMICITY: the part bundles >1 SO functional class, e.g. a promoter AND an RBS — divide into atomic parts); compose (kind:"compose"); new_part; metadata/note. The governing principle (AUTHORING "What a part is"): a part is functionally COHERENT ∧ USED AS A UNIT, and the catalog holds every granularity that independently passes both, ADDITIVELY and cross-linked — so granularity runs in BOTH directions:\n` +
     `    • GRANULARITY DOWN (split/extract via new_part): if a functional sub-region is COMMONLY USED ALONE (its own registry/standard ID, or literature/constructs deploying just it, or a recognized minimal/standard form — ideally ≥2 independent contexts), recommend minting it as "<slug>_<element>" while KEEPING this composite; both coexist and are cross-linked (composite lists its component, the sub-part is sub_region_of the composite). For new_part: a missing related part — a canonical variant, a cognate partner, OR such a standalone-used sub-region.\n` +
     `    • GRANULARITY UP (compose/merge): if this part plus an ADJACENT SAME-FUNCTIONAL-CLASS part are commonly deployed together AS ONE UNIT (e.g. a tandem T1+T2 double terminator used as one terminator, ≥2 independent contexts), recommend kind:"compose" to mint the composite "<wholeName>" while KEEPING the atoms, cross-linked the same way. The composite's sequence MUST be sourced FRESH from the native/canonical deposit (state the accession + the span) — NEVER assembled by concatenating member parts (that inherits member errors and drops the native junction). Only same-class ensembles compose; mixing SO classes never composes.\n` +
@@ -883,7 +883,7 @@ log(`Done: ${proposals.length}/${parts.length} proposal(s) synthesized`)
 
 // ---- Claim-evidence requests: surface papers whose full text was needed but blocked ----
 // (the literature sibling of the sequence-SOURCE request path). Dedup by pmid/doi and
-// route each through tools/papers.py request, which is store-aware + self-pruning.
+// route each through python -m plasmidpedia papers request, which is store-aware + self-pruning.
 const reqMap = new Map()
 for (const pr of proposals) {
   for (const rp of pr.requested_papers || []) {
@@ -897,7 +897,7 @@ if (requestedPapers.length) {
   log(`${requestedPapers.length} blocked paper(s) needed for claim evidence -> list of wanted papers`)
   await agent(
     `Some functional claims need a primary paper whose full text was inaccessible. For EACH entry below, run:\n` +
-    `  python tools/papers.py request [--pmid <pmid>] [--doi <doi>] [--title "<title>"] --unblocks "<unblocks>" --barrier <barrier>\n` +
+    `  python -m plasmidpedia papers request [--pmid <pmid>] [--doi <doi>] [--title "<title>"] --unblocks "<unblocks>" --barrier <barrier>\n` +
     `(the command is store-aware and idempotent — it skips papers already deposited and de-dups). Report how many you recorded.\n\n` +
     `Entries:\n${JSON.stringify(requestedPapers, null, 2)}`,
     { schema: { type: 'object', properties: { recorded: { type: 'integer' }, note: { type: 'string' } }, required: ['recorded'] },
@@ -911,7 +911,7 @@ if (!single && proposals.length) {
   phase('Collection')
   collection = await agent(
     `These ${parts.length} parts form a related family (a catalog collection): ${parts.map((p) => p.name).join(', ')}${clusterSource ? ` — shared source: ${clusterSource}` : ''}.\n\n` +
-    `Produce a collections.json-ready block:\n` +
+    `Produce a data/collections.json-ready block:\n` +
     `- references: the KEY primary papers (not every per-element citation) — dedupe, each with title/authors/journal/year/pmid/doi.\n` +
     `- resources: useful EXTERNAL links (registry/kit/database/tool/protocol) — deduped, real working URLs with a clear title.\n` +
     `- name, a kebab-case suggested_id, and a one-paragraph description.\n` +
@@ -922,7 +922,7 @@ if (!single && proposals.length) {
   log(`Collection block: ${(collection.references || []).length} reference(s), ${(collection.resources || []).length} resource(s)`)
 }
 
-// PROPOSAL-ONLY: the /add-part command merges each proposal via tools/merge_part.py
+// PROPOSAL-ONLY: the /add-part command merges each proposal via python -m plasmidpedia merge-part
 // (which protects verified (cross_checked) claims and the curated .md) and
 // runs the gates. This engine never writes a part file.
 return single

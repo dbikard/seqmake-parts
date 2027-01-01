@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 FLIP = str.maketrans("ACGT", "TGCA")
 
-pytestmark = pytest.mark.skipif(not (SITE / "assets" / "sequences.json").exists(), reason="site not built (tools/build_site.py)")
+pytestmark = pytest.mark.skipif(not (SITE / "assets" / "sequences.json").exists(), reason="site not built (plasmidpedia/website/build.py)")
 
 
 def seq(slug):

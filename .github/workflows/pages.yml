@@ -29,19 +29,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt docs/assets/annotate/seqmake_annotate-*.whl   # the engine prepares the parts for the browser
-      - run: python tools/build_catalog.py   # manifest, agent layer (catalog/index.json/llms.txt), per-part downloads
-      - run: python tools/build_rdf.py       # catalog.ttl / catalog.jsonld
-      - run: python tools/build_site.py      # static site: home, browse, part and annotate pages
-      - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python tools/make_cards.py      # the picture a shared link to a part shows
-      - run: python tools/fetch_pyodide.py   # pinned Pyodide + the engine's packages into site/pyodide/ (hash-checked)
-      - run: python tools/fetch_proteins.py  # reviewed proteins, to name open reading frames (hash-checked)
-      - name: Publish machine artifacts + schema next to the site
-        run: |
-          cp catalog.ttl catalog.jsonld vocabulary.ttl catalog.json index.json llms.txt replicons.json changes.json site/
-          mkdir -p site/schema
-          cp schema/*.json site/schema/
+      - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl   # the engine prepares the parts for the browser
+      - run: python -m playwright install --with-deps chromium                         # draws the picture a shared link shows
+      - run: plasmidpedia build catalog
+      - run: plasmidpedia build rdf
+      - run: plasmidpedia site --cards
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

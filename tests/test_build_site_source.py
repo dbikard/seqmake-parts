@@ -1,11 +1,9 @@
-"""tools/build_site.py: part pages show where the sequence came from, and how to report a problem."""
-import sys
-from pathlib import Path
+"""part pages show where the sequence came from, and how to report a problem."""
 from urllib.parse import parse_qs, urlparse
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from build_site import linkify_source, part_page, report_url  # noqa: E402
+from plasmidpedia.website.claims import linkify_source
+from plasmidpedia.website.part_page import part_page, report_url
 
 
 def test_linkify_routes_each_identifier_to_its_record():

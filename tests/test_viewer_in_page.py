@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 pytestmark = pytest.mark.skipif(
     not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-    reason="site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+    reason="site not built (plasmidpedia site)")
 
 SEQUENCE = """() => {
   const e = [...document.querySelectorAll('.overflow-y-auto')].filter(
@@ -194,7 +194,7 @@ def test_a_part_goes_by_its_own_name_on_the_map_and_in_the_list(viewer):
     code = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
     prot = list(json.loads(next((ROOT / "parts").glob("*/mCherry.json")).read_text())["sequence"].rstrip("*"))
     name = "Fast-FT"
-    changes = json.loads((ROOT / "named_proteins.json").read_text(encoding="utf-8"))["proteins"][name]["changes"]
+    changes = json.loads((ROOT / "data" / "named_proteins.json").read_text(encoding="utf-8"))["proteins"][name]["changes"]
     for c in changes:
         assert prot[int(c[1:-1]) - 1] == c[0]
         prot[int(c[1:-1]) - 1] = c[-1]

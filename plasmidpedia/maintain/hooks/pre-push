@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# The quick checks, before a push. `plasmidpedia check` runs them all.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+for what in content wanted-papers links; do
+  python3 -m plasmidpedia check "$what" || { echo "pre-push: fix the above before pushing." >&2; exit 1; }
+done

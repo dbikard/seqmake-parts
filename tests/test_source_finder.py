@@ -1,13 +1,10 @@
-"""The pure analysis in tools/source_finder.py — divergence, location class, source
+"""The pure analysis in plasmidpedia/sources/finder.py — divergence, location class, source
 selection, protein sourcing. (The NCBI BLAST orchestration is not unit-tested.)"""
-import sys
-from pathlib import Path
 
 from Bio.Seq import Seq
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from source_finder import (  # noqa: E402
+from plasmidpedia.sources.finder import (
     classify_location, divergence, locate_in_carrier, looks_named, pick_best,
     protein_source)
 

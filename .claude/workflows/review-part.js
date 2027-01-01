@@ -1,9 +1,9 @@
 export const meta = {
   name: 'review-part',
-  description: 'Review part pages (description, notes, sequence_source, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by tools/apply_review.py.',
-  whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, date, parts_reviewed, findings} in a file outside the repository, run `python tools/apply_review.py --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python tools/check_all.py`. Findings on proposed criteria are reported, not applied.',
+  description: 'Review part pages (description, notes, sequence_source, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by python -m plasmidpedia apply-review.',
+  whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, date, parts_reviewed, findings} in a file outside the repository, run `python -m plasmidpedia apply-review --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python -m plasmidpedia check`. Findings on proposed criteria are reported, not applied.',
   phases: [
-    { title: 'Precheck', detail: 'tools/review_text.py for the mechanical findings' },
+    { title: 'Precheck', detail: 'python -m plasmidpedia check text for the mechanical findings' },
     { title: 'Review', detail: 'one read-only reviewer per part against every criterion' },
   ],
 }
@@ -40,7 +40,7 @@ schema/review_criteria.json: every criterion, agreed and proposed, with its fiel
 PART: ${slug}
 1. Read parts/validated/${slug}.json or parts/candidate/${slug}.json (skip the "sequence" value; use
    python -c to get its length if a criterion needs it) and parts/validated/${slug}.md if it exists.
-2. Run: python tools/review_text.py --part ${slug}   (the mechanical findings; confirm or discard each).
+2. Run: python -m plasmidpedia check text --part ${slug}   (the mechanical findings; confirm or discard each).
 3. Judge every criterion from the page itself and, where a criterion needs it, the records it cites
    (the sequence_source accession, cited PMIDs). Check lengths and coordinates the text states against the
    record (sequence length, feature start/end are 0-based end-exclusive; text usually uses 1-based).
@@ -67,7 +67,7 @@ const results = await parallel(
 const findings = results.filter(Boolean).flatMap((r) => r.findings || [])
 const tally = findings.reduce((m, f) => ((m[f.criterion] = (m[f.criterion] || 0) + 1), m), {})
 log('Next: save this result in a file outside the repository, then ' +
-    'python tools/apply_review.py --findings <file> (dry run) and --write, then python tools/check_all.py.')
+    'python -m plasmidpedia apply-review --findings <file> (dry run) and --write, then python -m plasmidpedia check.')
 return {
   criteria_version: '1.0.0',
   reviewer: 'review-part workflow (Claude Code)',

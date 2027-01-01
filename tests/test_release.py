@@ -1,8 +1,5 @@
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from release import next_version, stamp  # noqa: E402
+from plasmidpedia.maintain.release import next_version, stamp
 
 
 def test_next_version_is_calendar_with_same_day_suffix():
@@ -18,7 +15,7 @@ def test_stamp_only_unreleased_changes():
 
 
 def test_vkey_orders_calendar_versions():
-    from release import _vkey
+    from plasmidpedia.maintain.release import _vkey
     vs = ["2026.12.03.1", "2026.12.02", "2026.12.03"]
     assert sorted(vs, key=_vkey) == ["2026.12.02", "2026.12.03", "2026.12.03.1"]
 
@@ -28,7 +25,7 @@ def test_a_release_carries_a_checksum_of_its_part_files(tmp_path):
     import hashlib
     import subprocess
 
-    from release import digest_at, digest_here
+    from plasmidpedia.maintain.release import digest_at, digest_here
     files = {"validated/b.gb": b"LOCUS b\n", "candidate/z.gb": b"LOCUS z\n", "candidate/B.gb": "LOCUS é\n".encode()}
     for name, data in {**files, "candidate/z.json": b"{}", "retired/old.gb": b"x"}.items():
         (tmp_path / "parts" / name).parent.mkdir(parents=True, exist_ok=True)
@@ -46,5 +43,5 @@ def test_a_release_carries_a_checksum_of_its_part_files(tmp_path):
 def test_every_listed_release_has_its_checksum():
     import re
 
-    from release import load
+    from plasmidpedia.maintain.release import load
     assert all(re.fullmatch(r"[0-9a-f]{64}", r.get("parts_sha256", "")) for r in load())

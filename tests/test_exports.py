@@ -2,7 +2,6 @@
 import csv
 import io
 import json
-import sys
 import zipfile
 from pathlib import Path
 
@@ -10,14 +9,13 @@ import pytest
 from Bio import SeqIO
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-import build_exports  # noqa: E402
+from plasmidpedia.website import exports
 
 
 @pytest.fixture(scope="module")
 def out(tmp_path_factory):
     d = tmp_path_factory.mktemp("downloads")
-    build_exports.build(d)
+    exports.build(d)
     return d
 
 
@@ -28,7 +26,7 @@ def ours():
     for f in (ROOT / "parts").glob("*/*.json"):
         p = json.loads(f.read_text(encoding="utf-8"))
         protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
-        if len(seq) >= (build_exports.MIN_PROTEIN if protein else build_exports.MIN_DNA):
+        if len(seq) >= (exports.MIN_PROTEIN if protein else exports.MIN_DNA):
             found[p["features"][0]["qualifiers"]["label"][0]] = (seq, protein)
     return found
 
@@ -70,7 +68,7 @@ def test_snapgene_looks_for_genes_by_their_protein(out, ours):
 
 def test_the_page_offers_files_that_exist(out):
     import re
-    page = (ROOT / "tools" / "site_templates" / "downloads.html").read_text(encoding="utf-8")
+    page = (ROOT / "website" / "pages" / "downloads.html").read_text(encoding="utf-8")
     linked = set(re.findall(r'href="(plasmidpedia-[^"]+)"', page))
     assert len(linked) == 6 and all((out / name).exists() for name in linked)
     assert len(list(out.glob("*.whl"))) == 1

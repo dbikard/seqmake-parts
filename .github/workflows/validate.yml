@@ -1,4 +1,4 @@
-name: Validate catalog
+name: Check
 
 on:
   pull_request:
@@ -6,23 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  # what the pages promise a visitor, tried in a real browser: the sequence stays there,
-  # the annotation works offline, the viewer and the suggestion form do what they say
-  browser:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt pytest playwright docs/assets/annotate/seqmake_annotate-*.whl
-      - run: python -m playwright install --with-deps chromium
-      - run: python tools/build_site.py && python tools/fetch_pyodide.py && python tools/fetch_proteins.py
-      - name: Browser tests (a skipped one fails the job)
-        run: |
-          pytest -q -rs tests/test_annotate_promises.py tests/test_suggest_form.py tests/test_viewer_in_page.py tests/test_readable.py tests/test_part_page_in_browser.py | tee out.txt
-          ! grep -q "skipped" out.txt
-
+  # the command everybody runs before proposing a change; here the rebuilt files must be committed too
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -32,51 +16,22 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Content guard (lab-agnostic, tool-agnostic part content)
-        run: python tools/check_content.py
-      - name: Requests guard (sourcing/REQUESTS.md lists active requests only)
-        run: python tools/check_requests.py
-      - name: Link guard (relative Markdown links resolve)
-        run: python tools/check_links.py
-      # the vendored seqmake-annotate wheel: tests/annotate_page/ runs the
-      # annotation page's Python side natively with it
-      - run: pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl
-      - name: Lint (unused or undefined names, syntax; pyproject.toml)
-        run: pip install ruff==0.17.8 && ruff check
-      - name: Validate canonical part JSON against the schema
-        run: python tools/validate_parts.py
-      - name: .gb must be regenerable from the canonical JSON
+      - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
+      - run: plasmidpedia check --committed --base HEAD^1 -j 4
+
+  # what the pages promise a visitor, tried in a real browser: the sequence stays there,
+  # the annotation works offline, the viewer and the suggestion form do what they say
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
+      - run: python -m playwright install --with-deps chromium
+      - run: plasmidpedia site
+      - name: Browser tests (a skipped one fails the job)
         run: |
-          python tools/build_gb.py
-          if ! git diff --exit-code -- parts; then
-            echo "::error::.gb out of sync with canonical JSON. Run 'python tools/build_gb.py' and commit."
-            exit 1
-          fi
-      - name: Test the build + publish tooling
-        run: pytest tests/ -q
-      - name: Rebuild manifest (parses every .gb)
-        run: python tools/build_catalog.py
-      - name: catalog.json + agent index must be up to date
-        run: |
-          if ! git diff --exit-code catalog.json index.json llms.txt; then
-            echo "::error::catalog.json / index.json / llms.txt are stale. Run 'python tools/build_catalog.py' and commit them."
-            exit 1
-          fi
-      - name: Library quality gate (unique names, no undeclared duplicates or containment, types, sub-features, manifest)
-        run: python tools/check_library.py
-      - name: Descriptions a person can read
-        run: python tools/check_descriptions.py
-      - name: Rebuild RDF (catalog.ttl + catalog.jsonld)
-        run: python tools/build_rdf.py
-      - name: catalog RDF must be up to date
-        run: |
-          if ! git diff --exit-code catalog.ttl catalog.jsonld vocabulary.ttl tools/catalog_context.jsonld; then
-            echo "::error::catalog RDF is stale. Run 'python tools/build_rdf.py' and commit catalog.ttl, catalog.jsonld and vocabulary.ttl."
-            exit 1
-          fi
-      - name: changes.json records every rename, sequence change and retirement in the PR
-        if: github.event_name == 'pull_request'
-        # against the main it was merged with: a part added to main since then is not "removed" by it
-        run: python tools/changes.py check HEAD^1
-      - name: Validate RDF against SHACL shapes
-        run: pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
+          pytest -q -rs tests/test_annotate_promises.py tests/test_suggest_form.py tests/test_viewer_in_page.py tests/test_readable.py tests/test_part_page_in_browser.py | tee out.txt
+          ! grep -q "skipped" out.txt

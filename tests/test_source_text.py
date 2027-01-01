@@ -1,17 +1,15 @@
-"""tools/source_text.py: what a part page says first about where its sequence comes from."""
+"""plasmidpedia/website/source_text.py: what a part page says first about where its sequence comes from."""
 import html
 import json
 import re
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import source_text  # noqa: E402
-from build_site import _sourced_html  # noqa: E402
+from plasmidpedia.website import source_text
+from plasmidpedia.website.part_page import sourced_html
 
 TEF = ("S78175 (kanMX module of Wach et al. 1994, deposited 1995, the oldest exact record) 43..386, identical over 344 bp: "
        "the TEF upstream region; pFA6a-kanMX4 AJ002680 115..458, pUG6 AF298793 141..484 and the other MX template vectors "
@@ -82,7 +80,7 @@ def test_every_page_says_only_what_its_text_says_and_keeps_the_text():
     token = re.compile(r"\w*\d\w*(?:\.\w+)*")          # accessions, positions, lengths, years
     wrong = []
     for d, text in _parts():
-        page = _sourced_html({"sequence_source": text, "kind": d["molecule_type"], "length": len(d["sequence"])})
+        page = sourced_html({"sequence_source": text, "kind": d["molecule_type"], "length": len(d["sequence"])})
         shown, _, full = page.partition("<details")
         plain = html.unescape(re.sub(r"<[^>]+>", " ", shown))
         written = set(token.findall(text))

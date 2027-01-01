@@ -1,6 +1,6 @@
 """The vendored part-view widget bundle must carry provenance and match its hash.
 
-``docs/assets/seqmake-part-view.js`` is an opaque, minified bundle auto-copied
+``website/assets/seqmake-part-view.js`` is an opaque, minified bundle auto-copied
 from its source repo — we don't review it by hand. Instead the copy step records
 a provenance sidecar (source / version / commit / built / sha256) so each update
 is auditable from the diff, and CI verifies the committed bundle is exactly what
@@ -12,8 +12,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUNDLE = ROOT / "docs" / "assets" / "seqmake-part-view.js"
-SIDECAR = ROOT / "docs" / "assets" / "seqmake-part-view.version.json"
+BUNDLE = ROOT / "website" / "assets" / "seqmake-part-view.js"
+SIDECAR = ROOT / "website" / "assets" / "seqmake-part-view.version.json"
 
 
 def test_sidecar_present_with_required_fields():
@@ -52,7 +52,7 @@ def test_the_viewer_colors_the_types_as_the_site_does():
     def rgb(color):
         return [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
 
-    signs = json.loads((ROOT / "tools/site_templates/type_signs.json").read_text(encoding="utf-8"))
+    signs = json.loads((ROOT / "website/pages/type_signs.json").read_text(encoding="utf-8"))
     types = {t: x["color"] for t, x in signs.items() if isinstance(x, dict)}
     assert set(types) == set(colors)
     for t, color in types.items():

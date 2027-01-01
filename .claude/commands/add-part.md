@@ -25,9 +25,9 @@ feed it to the Source phase. Never make the contributor write JSON.
 ## Hard rules (the engine enforces these; you uphold them on merge)
 
 - **Sequence from a cited source, never memory.** The engine's Source phase independently
-  re-fetches + compares via `tools/source_finder.py`. If it could **not** verify
+  re-fetches + compares via `python -m plasmidpedia find-source`. If it could **not** verify
   (access-blocked, or no 100% deposit), the proposal is flagged unverified — do **not**
-  promote it. Note it with `tools/papers.py request`: a person who has access
+  promote it. Note it with `python -m plasmidpedia papers request`: a person who has access
   puts the document in `sourcing/incoming/`, then re-run so the engine byte-verifies and
   cites it. **When you're driving a contributor's run, nudge them directly**: if sourcing is
   blocked, ask them for a canonical **accession** or, if they have access to the paper, to put
@@ -38,11 +38,11 @@ feed it to the Source phase. Never make the contributor write JSON.
   Synthesize phase applies a claim-evidence honesty gate (symmetric with the Source gate): a
   claim is only `quote_source: primary` + high confidence if the primary full text (or the
   cited figure/table) was actually read — checking the local paper store
-  (`tools/papers.py resolve`) first. When the full text is not freely available, the claim
+  (`python -m plasmidpedia papers resolve`) first. When the full text is not freely available, the claim
   is emitted at capped confidence (non-primary) and the paper is noted
-  with `tools/papers.py request` (skips papers already held). **So
+  with `python -m plasmidpedia papers request` (skips papers already held). **So
   paper requests now come from claims, not just sequences** — when they appear, nudge the
-  contributor to file their copy (`tools/papers.py add <file> --pmid …`); a re-run then verifies
+  contributor to file their copy (`python -m plasmidpedia papers add <file> --pmid …`); a re-run then verifies
   the claim and the request auto-clears.
 - **Boundaries need experimental grounding** (truncation / mutational scanning / mapping /
   genetics), not consensus — else they stay provisional with a lower `confidence`. If the
@@ -51,20 +51,20 @@ feed it to the Source phase. Never make the contributor write JSON.
 - **Granularity follows usage** (AUTHORING step 4): a functional sub-region becomes its
   own part only when it is **used standalone**; splitting is **additive** (keep the
   composite), the sub-part is named `<base>_<element>` and cross-linked. See step 4 below.
-- Keep prose **lab- and tool-agnostic** (`tools/check_content.py` enforces this); type
+- Keep prose **lab- and tool-agnostic** (`python -m plasmidpedia check content` enforces this); type
   features with **Sequence Ontology** terms; **carry all synonyms**; **protein/CDS parts
-  defer biology to UniProt** (`tools/import_uniprot_features.py`, no hand-authored
+  defer biology to UniProt** (`python -m plasmidpedia uniprot`, no hand-authored
   residue features).
 - **Never clobber verified knowledge.** Merges are additive: a not-yet-`cross_checked`
   claim may be overwritten, but a verified (`cross_checked`) claim is immutable (a
   differing proposal is appended as a flagged `<id>__v2` that supersedes it) and a
-  validated `.md` is never touched. `tools/merge_part.py` enforces this.
+  validated `.md` is never touched. `python -m plasmidpedia merge-part` enforces this.
 
 ## Procedure
 
 1. **Classify (dedup → axis 1; structure → axis 2; coherence+granularity → axis 3).**
    Search `catalog.json` / `parts/` for the slug + synonyms and run
-   `python tools/catalog_overlap.py --slug <slug>` (or `--seq`) to catch sequence overlap.
+   `python -m plasmidpedia overlap --slug <slug>` (or `--seq`) to catch sequence overlap.
    Result → **new | candidate | validated** (drives the write/merge policy). Note
    structure — DNA-with-geometry / a related cluster / protein-CDS — which only selects
    *which engine machinery fires*, never whether verification runs. Apply AUTHORING's
@@ -85,7 +85,7 @@ feed it to the Source phase. Never make the contributor write JSON.
      seed `refs` with a known canonical carrier (e.g. a plasmid GenBank accession); it
      makes the Source phase robust to NCBI BLAST flakiness.
    - cluster (a related family that shares a source): `{ "source": "<hint>", "parts":
-     [ <specs> ] }` — the literature is researched once and a `collections.json`-ready
+     [ <specs> ] }` — the literature is researched once and a `data/collections.json`-ready
      block falls out.
 
    The engine returns a `part.schema.json`-shaped **proposal** per part (sourced sequence
@@ -94,8 +94,8 @@ feed it to the Source phase. Never make the contributor write JSON.
    It writes nothing.
 
 3. **Merge / write per axis 1.**
-   - **new** → scaffold with `tools/new_part.py` (which stamps the SO `db_xref` via
-     `tools/so_terms.py`), then apply the proposal's `features` / `references` /
+   - **new** → scaffold with `python -m plasmidpedia new` (which stamps the SO `db_xref` via
+     `plasmidpedia/model/ontology.py`), then apply the proposal's `features` / `references` /
      `provenance.sequence_source` / `functional_claims`. Write the curated
      `parts/validated/<slug>.md` and place the `.json` in `validated/` when the record
      clears the completeness bar (sourced provenance, SO-typed main feature, ≥1
@@ -105,12 +105,12 @@ feed it to the Source phase. Never make the contributor write JSON.
      `functional_claims` with stable type-derived ids, new `references`, `provenance`;
      `features` only if deliberately re-annotating). **Dry-run** then persist:
      ```bash
-     python tools/merge_part.py --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json   # report
-     python tools/merge_part.py --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json --write
+     python -m plasmidpedia merge-part --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json   # report
+     python -m plasmidpedia merge-part --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json --write
      ```
      Read the report; surface every `flagged_superseding`. A **sequence mismatch is a
      hard error** — fix the sourcing, don't force it. Never touch a validated `.md`.
-   - **coding parts:** run `python tools/import_uniprot_features.py <slug>` after writing.
+   - **coding parts:** run `python -m plasmidpedia uniprot <slug>` after writing.
 
 4. **Act on curation recommendations.** The engine's *verified* recommendations
    (rename / redelimit / split / merge / compose / new_part / metadata) are for the
@@ -128,11 +128,8 @@ feed it to the Source phase. Never make the contributor write JSON.
    If the standalone-use evidence is weak, **list it for the user** rather than minting.
    Never silently redelimit / extract / compose on consensus.
 
-5. **Run every gate and make them pass:** `tools/validate_parts.py`, `tools/build_gb.py`,
-   `tools/build_catalog.py`, `tools/build_rdf.py`, `tools/check_content.py`,
-   `pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl`, `pytest tests/ -q`. A
-   `check_content` failure goes **back to the engine** (re-synthesis), not into
-   hand-edited prose.
+5. **Run every check and make it pass:** `python -m plasmidpedia check`. A failure of the content check goes
+   **back to the engine** (re-synthesis), not into hand-edited prose.
 
 6. **Auto-apply or escalate** (see @AUTHORING.md → *Autonomy — auto-apply vs human
    review*). Once the gates pass, classify each part:
@@ -151,8 +148,8 @@ feed it to the Source phase. Never make the contributor write JSON.
    surface a one-line per-part summary either way.
 
 7. **Finalize — commit and open the pull request.** Stage the canonical `<slug>.json`(s),
-   the curated `.md`, and the regenerated artifacts (`catalog.json`, `catalog.ttl`,
-   `catalog.jsonld`, the `.gb`s), and commit with a clear message. Then open the PR with
+   the curated `.md`, and the regenerated artifacts (`catalog.json`, `index.json`,
+   `llms.txt`, the `.gb`s), and commit with a clear message. Then open the PR with
    `gh`, **detecting the contributor's situation** — don't assume push access to the
    upstream `plasmidpedia/plasmidpedia.github.io`:
    - **No upstream write access (the common case — an outside contributor):** they cloned

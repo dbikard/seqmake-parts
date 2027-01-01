@@ -1,15 +1,13 @@
 """What a shared link to a part shows: its own card, and text that does not stop in the middle."""
 import json
 import re
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import build_site  # noqa: E402
-import make_cards  # noqa: E402
+from plasmidpedia.website import layout, part_page
+from plasmidpedia.website import cards
 
 
 @pytest.mark.parametrize("text, shown", [
@@ -18,23 +16,23 @@ import make_cards  # noqa: E402
     ("No end", "No end"),
 ])
 def test_whole_sentences(text, shown):
-    assert build_site.whole_sentences(text) == shown
+    assert layout.whole_sentences(text) == shown
 
 
 def test_every_part_has_a_type_the_card_can_draw():
-    signs = json.loads((ROOT / "tools" / "site_templates" / "type_signs.json").read_text())
+    signs = json.loads((ROOT / "website" / "pages" / "type_signs.json").read_text())
     for p in json.loads((ROOT / "catalog.json").read_text())["parts"]:
-        assert p["part_type"] in signs and p["part_type"] in make_cards.LABELS, p["slug"]
+        assert p["part_type"] in signs and p["part_type"] in cards.LABELS, p["slug"]
 
 
 def test_a_part_page_names_its_own_card():
     parts = json.loads((ROOT / "catalog.json").read_text())["parts"]
     part = next(p for p in parts if p["slug"] == "pUC_ori")
-    html = build_site.part_page(part, None)
-    assert f'og:image" content="{build_site.SITE_URL}parts/pUC_ori/card.png"' in html
+    html = part_page.part_page(part, None)
+    assert f'og:image" content="{layout.SITE_URL}parts/pUC_ori/card.png"' in html
     assert re.search(r'og:description" content="[^"]+[.!?]"', html)
 
 
 def test_the_cards_are_drawn_when_the_site_is_deployed():
     steps = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
-    assert steps.index("build_site.py") < steps.index("make_cards.py") < steps.index("upload-pages-artifact")
+    assert steps.index("plasmidpedia site --cards") < steps.index("upload-pages-artifact")

@@ -8,7 +8,7 @@ The human has added one or more files to `sourcing/incoming/` (gitignored) — t
 **papers** they have access to and a claim cites, sometimes **sequence
 records** for a part. Your job: file each one correctly, clear what it satisfies, and
 report what is now verifiable. See
-`tools/papers.py` for the paper library.
+`python -m plasmidpedia papers` for the paper library.
 
 ## Procedure
 
@@ -18,7 +18,7 @@ report what is now verifiable. See
      `*.txt` / `*.seq`. These are routed by **role** (step 3), not by extension.
 
 2. **For each PDF — identify its PMID/DOI, then deposit it.**
-   - First check what's wanted: `python tools/papers.py requests` lists the active requested
+   - First check what's wanted: `python -m plasmidpedia papers requests` lists the active requested
      papers with their PMIDs/DOIs and what each unblocks. The PDF the human fetched almost
      always matches one of these.
    - Identify the paper, in this order of effort:
@@ -29,22 +29,22 @@ report what is now verifiable. See
        DOI / PMID, and confirm via PubMed (ToolSearch the PubMed tools) or by `WebFetch`-ing the DOI.
    - **Cross-check the identifier against a cited reference in the catalog** (grep `parts/*/*.json`
      for the PMID/DOI) so you attach the identifier the claims actually use — not a variant.
-   - **Deposit:** `python tools/papers.py add "sourcing/incoming/<file>.pdf" --pmid <pmid> --doi <doi> --title "<title>" --move`.
+   - **Deposit:** `python -m plasmidpedia papers add "sourcing/incoming/<file>.pdf" --pmid <pmid> --doi <doi> --title "<title>" --move`.
      This copies + checksums + text-extracts + indexes the PDF, **auto-clears the matching
      request** (store-aware), and — with `--move` — **deletes the now-redundant
      source from `incoming/`** once it's safely stored. For a figure-bearing claim, the verifier can
-     later `python tools/papers.py render --pmid <pmid> --pages <n>` to inspect the figure.
+     later `python -m plasmidpedia papers render --pmid <pmid> --pages <n>` to inspect the figure.
    - **Supplements** (`*.sm.pdf`, `*MOESM*`, `*_si_*`, spreadsheets, zips) go with their paper, whether or
-     not the article is held: `python tools/papers.py add <files> --supplement --pmid <pmid> --note "<what
+     not the article is held: `python -m plasmidpedia papers add <files> --supplement --pmid <pmid> --note "<what
      it holds>" --move`. A spreadsheet is a supplement unless it is clearly a sequence for a part.
-     Afterwards `python tools/papers.py verify` must report no fault.
+     Afterwards `python -m plasmidpedia papers verify` must report no fault.
    - **Never guess** a PMID/DOI. If you cannot confidently identify a PDF, leave it, list it,
      and ask the human which paper it is.
 
 3. **For each sequence record — classify by ROLE first, then route.** A dropped sequence plays one
    of two roles; do NOT guess from the extension. Run:
    ```bash
-   python tools/sequences.py classify "sourcing/incoming/<file>"
+   python -m plasmidpedia sequences classify "sourcing/incoming/<file>"
    ```
    which reads `.dna`/`.gb`/`.gbk`/`.fasta`/`.txt` and reports `role: carrier | standalone`.
 
@@ -53,13 +53,13 @@ report what is now verifiable. See
      EXISTING part** — **never `/add-part` the carrier itself**.
      1. **Deposit it** so the Source phase can read it (it is gitignored, stays local):
         ```bash
-        python tools/sequences.py add "sourcing/incoming/<file>" --name <carrierName> [--accession <acc>] --move
+        python -m plasmidpedia sequences add "sourcing/incoming/<file>" --name <carrierName> [--accession <acc>] --move
         ```
         (If the carrier IS a public NCBI accession, you don't need to store it — it is re-fetchable;
         cite the accession instead. The store is for **non-refetchable** commercial/unpublished maps.)
      2. **Locate + byte-verify** each target part within it:
         ```bash
-        python tools/source_finder.py --slug <part> --carrier-name <carrierName>   # or --carrier <path>
+        python -m plasmidpedia find-source --slug <part> --carrier-name <carrierName>   # or --carrier <path>
         ```
         This prints `carrier_source` with the match span and a ready `sequence_source` string (e.g.
         `"pDONR221 positions 1-232 (+ strand)"`) and `verified: true` on a full-length exact match. If
@@ -74,7 +74,7 @@ report what is now verifiable. See
      it. Leave the file in `incoming/`.
 
 4. **Report + offer to re-verify.** Summarise: which papers were deposited, which claims/parts they
-   unblock (`python tools/papers.py coverage`), and which requests cleared. Then **offer** (don't
+   unblock (`python -m plasmidpedia papers coverage`), and which requests cleared. Then **offer** (don't
    auto-run — it spends tokens) to re-verify the now-unblocked claims now that their full text is
    local: run the **`cross-check`** workflow on the affected parts (the verifier reads the store
    first), or re-run `/add-part <part>` so the claim-evidence honesty gate re-sources them at proper
@@ -84,7 +84,7 @@ report what is now verifiable. See
 - Both stores are **gitignored**: `sourcing/papers/` (full-text PDFs, keyed by PMID/DOI) and
   `sourcing/sequences/` (non-refetchable carrier maps, keyed by name/accession). Only the citation /
   `provenance.sequence_source` string + the part record are ever committed — never the source files.
-- `--move` (on both `papers.py add` and `sequences.py add`) removes the source from `incoming/` once it's
+- `--move` (on both `python -m plasmidpedia papers add` and `python -m plasmidpedia sequences add`) removes the source from `incoming/` once it's
   safely stored, so the drop folder always reflects what's still unprocessed. A carrier the human may
   still need for an add-part re-run is preserved in the store, not deleted outright.
 - `papers/` = **claim evidence** (does the paper support this claim?); `sequences/` = **sequence

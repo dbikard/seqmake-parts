@@ -1,13 +1,11 @@
 """replicons.json: the compatibility of origins. Written once per pair, told the same way everywhere."""
 import copy
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import replicons  # noqa: E402
+from plasmidpedia.model import replicons
 
 DATA = replicons.load()
 SCHEMA = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))

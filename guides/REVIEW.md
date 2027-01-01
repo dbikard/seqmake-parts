@@ -14,8 +14,8 @@ contract is two files, and nothing here needs Claude.
   current text, the proposed replacement and the rationale.
 
 Review covers the text only. Whether a functional claim holds is the
-cross-check's job (`/cross-check`, `tools/apply_cross_check.py`); whether the
-bases are in the cited deposit is `tools/verify_sources.py`'s.
+cross-check's job (`/cross-check`, `plasmidpedia apply-cross-check`); whether the
+bases are in the cited deposit is the job of `plasmidpedia check sources`.
 
 ## The criteria
 
@@ -28,7 +28,7 @@ Agreed (2026-12-03):
 - **`no-change-history`**: the text says what the part is and where its bases
   come from, as of now. It never says how the part or its record changed
   (earlier lengths, bases, names, boundaries, parts split off or retired, or
-  when): that history is in git and in [`changes.json`](../changes.json). A
+  when): that history is in git and in [`data/changes.json`](../data/changes.json). A
   still-true fact inside a history sentence is kept in the present tense ("the
   SpeI form is the part J23119 (SpeI)").
 - **`provenance-in-sequence-source`**: where the bases were taken from is stated
@@ -40,7 +40,7 @@ Agreed (2026-12-03):
 - **`description-for-a-reader`** (2026-12-22): the description tells a biologist what the
   part is, what it is for and what is worth knowing in use, in one to three short
   sentences without database talk (AUTHORING.md, "Writing a description").
-  `tools/check_descriptions.py` is the gate for what a machine can see of it.
+  `plasmidpedia check descriptions` is the gate for what a machine can see of it.
 
 Proposed (for the owner to accept or reject):
 `page-does-not-mislead`, `text-matches-record`, `sequence-source-complete`, `no-lab-or-person`,
@@ -62,9 +62,9 @@ it too. To reject one, delete it and bump the version.
 1. **Pre-check (deterministic, free).**
 
    ```bash
-   python tools/review_text.py                      # every criterion, every part
-   python tools/review_text.py --agreed             # only the agreed criteria
-   python tools/review_text.py --part CMV --json /tmp/CMV.precheck.json
+   plasmidpedia check text                      # every criterion, every part
+   plasmidpedia check text --agreed             # only the agreed criteria
+   plasmidpedia check text --part CMV --json /tmp/CMV.precheck.json
    ```
 
    It flags what a pattern can find (history phrases, "extracted from" outside
@@ -80,9 +80,9 @@ it too. To reject one, delete it and bump the version.
 3. **Apply (guarded).**
 
    ```bash
-   python tools/apply_review.py --findings review.json          # dry run: a diff per file
-   python tools/apply_review.py --findings review.json --write  # agreed, auto-fix criteria only
-   python tools/check_all.py
+   plasmidpedia apply-review --findings review.json          # dry run: a diff per file
+   plasmidpedia apply-review --findings review.json --write  # agreed, auto-fix criteria only
+   plasmidpedia check
    ```
 
    It replaces each finding's `current` with its `proposed` text, and only in
@@ -112,7 +112,7 @@ it too. To reject one, delete it and bump the version.
   changes nothing.
 - Before keeping a carrier in `sequence_source` under
   `provenance-in-sequence-source`, check it holds the exact sequence
-  (`python tools/verify_sources.py --slug <slug>`).
+  (`plasmidpedia check sources --slug <slug>`).
 - Report findings for proposed criteria too; they are how the owner decides.
 
 ## Reviewer prompt (any agent)
@@ -120,7 +120,7 @@ it too. To reject one, delete it and bump the version.
 > You review one part page of the DNA parts catalog against
 > `schema/review_criteria.json` (read every criterion, agreed and proposed).
 > Read `parts/<status>/<slug>.json` (not the sequence) and, if it exists,
-> `parts/validated/<slug>.md`, and run `python tools/review_text.py --part <slug>`
+> `parts/validated/<slug>.md`, and run `plasmidpedia check text --part <slug>`
 > for the mechanical findings. Judge each criterion from the page and, where a
 > criterion needs it, the records it cites (the `sequence_source` accession, the
 > PMIDs). For each failure emit a finding as in

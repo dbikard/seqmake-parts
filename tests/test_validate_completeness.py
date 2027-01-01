@@ -1,18 +1,10 @@
-"""The validated-tier completeness gate (tools/validate_parts._completeness_problems).
+"""What `plasmidpedia check schema` asks of a part beyond the schema: positions, ontology terms, the state of a statement,
+and what a part with a written page has to have."""
+import json
 
-A *validated* part must be a curated record — sourced provenance, >=1 reference and
->=1 functional_claim — not just a sequence. Legacy GenBank-migrated parts are
-grandfathered on the sourcing criterion only. Candidates (bare parts) are exempt.
-SO typing of every feature is a separate, all-parts gate (_so_coverage_problems),
-also exercised here. See guides/MAINTAINING.md (curation tiers) + AUTHORING.md."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-
-from validate_parts import (  # noqa: E402
-    _claim_verification_problems, _completeness_problems, _coordinate_problems,
-    _so_coverage_problems)
+from plasmidpedia.check.schema import (
+    _claim_verification_problems, _coordinate_problems,
+    _page_problems, _so_coverage_problems)
 
 
 def test_out_of_range_coordinates_are_flagged():
@@ -43,15 +35,29 @@ def _complete():
     }
 
 
-def test_complete_validated_part_passes():
-    assert _completeness_problems("X.json", _complete()) == []
+def _said(tmp_path, page="What it is (PMID 1).", **changed):
+    """The problems of a complete part with a page, after these changes."""
+    f = tmp_path / "X.json"
+    f.write_text(json.dumps(_complete() | changed))
+    f.with_suffix(".md").write_text(page)
+    return _page_problems(f, _complete() | changed)
 
 
-def test_missing_claim_or_reference_each_flagged():
-    d = _complete(); d["functional_claims"] = []
-    assert any("functional_claim" in p for p in _completeness_problems("X.json", d))
-    d = _complete(); d["references"] = []
-    assert any("reference" in p for p in _completeness_problems("X.json", d))
+def test_a_part_with_a_page_names_its_source_a_reference_and_a_paper(tmp_path):
+    assert _said(tmp_path) == []
+    assert _said(tmp_path, page="What it is.") == []                       # a statement cites the paper
+    assert _said(tmp_path, functional_claims=[]) == []                     # the page does
+    cites_none = {**_complete()["functional_claims"][0], "source": {}}
+    assert any("cites no paper" in p for p in _said(tmp_path, page="What it is.", functional_claims=[cites_none]))
+    assert any("a reference" in p for p in _said(tmp_path, references=[{}]))
+    assert any("sequence_source" in p for p in _said(tmp_path, provenance={}))
+    assert any("sequence_source" in p for p in _said(tmp_path, provenance={"sequence_source": "FILL IN: ..."}))
+    assert any("empty" in p for p in _said(tmp_path, page=" \n"))
+
+
+def test_a_part_without_a_page_may_be_bare(tmp_path):
+    (tmp_path / "Y.json").write_text("{}")
+    assert _page_problems(tmp_path / "Y.json", {}) == []
 
 
 def test_so_coverage_gate():
@@ -75,32 +81,6 @@ def test_so_coverage_gate():
     d["uniprot_features"] = [{"type": "made_up", "start": 0, "end": 3,
                              "label": "site"}]
     assert any("uniprot_feature" in p for p in _so_coverage_problems("X.json", d))
-
-
-def test_missing_or_placeholder_source_is_flagged():
-    d = _complete(); d["provenance"] = {"sequence_source": "FILL IN: ..."}
-    assert any("sequence_source" in p for p in _completeness_problems("X.json", d))
-    d = _complete(); d["provenance"] = {}
-    assert any("sequence_source" in p for p in _completeness_problems("X.json", d))
-
-
-def test_legacy_migrated_part_is_grandfathered_on_sourcing():
-    d = _complete(); d["provenance"] = {"migrated_from": "genbank"}  # no sequence_source
-    probs = _completeness_problems("X.json", d)
-    assert not any("sequence_source" in p for p in probs), probs
-    # but a migrated part still needs refs/claims/SO
-    d2 = dict(d); d2["functional_claims"] = []
-    assert any("functional_claim" in p for p in _completeness_problems("X.json", d2))
-
-
-def test_content_free_reference_or_claim_does_not_pass():
-    # Non-empty lists with empty objects must not clear the bar.
-    d = _complete(); d["references"] = [{}]
-    assert any("reference" in p for p in _completeness_problems("X.json", d))
-    d = _complete(); d["functional_claims"] = [{"id": "x", "type": "t", "label": "L",
-        "source": {}, "provenance": {}, "confidence": "low",
-        "analysis_status": "pending", "cross_checked": False}]
-    assert any("functional_claim" in p for p in _completeness_problems("X.json", d))
 
 
 def test_verified_status_must_be_earned():

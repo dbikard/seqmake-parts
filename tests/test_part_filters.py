@@ -1,12 +1,10 @@
 """The filters of the parts list read stored facts only, and say how many parts have none."""
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-import part_filters  # noqa: E402
-from part_types import PART_TYPES  # noqa: E402
+from plasmidpedia.website import filters as part_filters
+from plasmidpedia.model.part_types import PART_TYPES
 
 PARTS = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
 HAVE = part_filters.facts(PARTS)
@@ -45,7 +43,7 @@ def test_the_kind_of_a_tag_a_linker_or_a_site():
 
 
 def test_a_kind_belongs_to_the_type_of_the_part():
-    import validate_parts
+    from plasmidpedia.check import schema as validate_parts
     assert not validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["purification"]})
     assert validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["gateway"]})
     assert validate_parts._subtype_problems("x", {"part_type": "promoter", "subtypes": ["linker"]})
@@ -55,9 +53,9 @@ def test_a_kind_belongs_to_the_type_of_the_part():
 
 
 def test_the_address_of_an_old_collection_leads_to_a_filter_that_exists():
-    import build_site
+    from plasmidpedia.website import browse, part_page
     shown = part_filters.for_page(PARTS)["types"]
-    for t, filter_id, kind in build_site.NOW_A_FILTER.values():
+    for t, filter_id, kind in browse.NOW_A_FILTER.values():
         label = next(s["label"] for s in PART_TYPES[t]["subtypes"] if s["id"] == kind)
         assert label in next(f["values"] for f in shown[t] if f["id"] == filter_id)
-    assert not set(build_site.NOW_A_FILTER) & set(build_site.COLLECTIONS)
+    assert not set(browse.NOW_A_FILTER) & set(part_page.COLLECTIONS)

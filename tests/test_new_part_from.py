@@ -1,10 +1,7 @@
-import sys
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from new_part import parse_from, reference_from_summary, slice_record  # noqa: E402
+from plasmidpedia.author.new_part import parse_from, reference_from_summary, slice_record
 
 
 def test_parse_from():

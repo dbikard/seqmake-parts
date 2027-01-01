@@ -12,8 +12,9 @@ import zipfile
 
 import pytest
 
-import build_site
-from fetch_pyodide import closure
+from plasmidpedia import paths
+from plasmidpedia.website import annotate, layout
+from plasmidpedia.website.fetch_pyodide import closure
 from helpers import EXAMPLE, PUC19, ROOT, SIDECAR, WHEEL_DIR, _IUPAC_RE, _annotate, _coded, _filler, _part, engine
 
 
@@ -23,13 +24,13 @@ def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
         assert meta.get(k), f"sidecar is missing '{k}'"
     wheel = WHEEL_DIR / meta["wheel"]
     assert hashlib.sha256(wheel.read_bytes()).hexdigest() == meta["sha256"], (
-        "the vendored wheel does not match its sidecar: re-run tools/vendor_annotate_wheel.py")
+        "the vendored wheel does not match its sidecar: re-run plasmidpedia/maintain/vendor_engine.py")
     assert sorted(p.name for p in WHEEL_DIR.glob("*.whl")) == [meta["wheel"]]
 
 
 @engine
 def test_the_installed_engine_is_the_one_the_page_ships():
-    """These tests mean nothing on another engine: pip install --force-reinstall --no-deps docs/assets/annotate/*.whl"""
+    """These tests mean nothing on another engine: pip install --force-reinstall --no-deps website/assets/annotate/*.whl"""
     import seqmake.annotate as installed
     root = Path(installed.__file__).parents[2]
     with zipfile.ZipFile(next(WHEEL_DIR.glob("*.whl"))) as z:
@@ -39,7 +40,7 @@ def test_the_installed_engine_is_the_one_the_page_ships():
 
 def test_build_annotate_writes_a_complete_page(tmp_path):
     manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    n = build_site.build_annotate(tmp_path, manifest)
+    n = annotate.build_annotate(tmp_path, manifest)
     d = tmp_path / "annotate"
     cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
     assert (d / cfg["wheel"]).exists() and cfg["pyodide_dir"] == "../pyodide/"
@@ -52,7 +53,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     # the parts, ready to use, and the page's compiled Python: also named by their content
     assert re.fullmatch(r"parts-[0-9a-f]{12}\.gz", cfg["parts"]) and re.fullmatch(r"page-[0-9a-f]{12}\.zip", cfg["code"])
     code = set(zipfile.ZipFile(d / cfg["code"]).namelist())
-    assert code == {f.name + "c" for f in build_site.ANNOTATE_SRC.glob("*.py")} and "annotate_page.pyc" in code
+    assert code == {f.name + "c" for f in paths.ANNOTATE.glob("*.py")} and "annotate_page.pyc" in code
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
     for f in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
@@ -65,8 +66,8 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
 
 
 def test_index_and_part_pages_link_the_annotate_page():
-    assert 'href="annotate/">Annotate</a>' in build_site._header("", home=True)
-    assert 'href="../../annotate/">Annotate</a>' in build_site._header("../../")
+    assert 'href="annotate/">Annotate</a>' in layout.header("", home=True)
+    assert 'href="../../annotate/">Annotate</a>' in layout.header("../../")
 
 
 def test_pyodide_closure_follows_dependencies():
@@ -130,9 +131,9 @@ def test_a_feature_across_the_origin_wraps(page):
 @engine
 def test_the_prepared_catalog_is_the_catalog(page):
     """What the browser reads back is what the engine reads from the part files, to the last field."""
-    files = build_site.catalog_bundle(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")))["files"]
+    files = annotate.catalog_bundle(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")))["files"]
     meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
-    parts = pickle.loads(gzip.decompress(build_site.prepared(files, SIDECAR.parent / meta["wheel"])))
+    parts = pickle.loads(gzip.decompress(annotate.prepared(files, SIDECAR.parent / meta["wheel"])))
     assert parts == page._catalog and len(parts) == len(files)
 
 
@@ -181,7 +182,7 @@ def test_fasta_is_read_without_biopythons_file_formats(page):
     assert str(rec.seq) == "ACGTACGTNN" and rec.name == "one" and "2 sequences" in notes[0]
     with pytest.raises(page.InputError, match="empty"):
         r(">nothing here\n")
-    assert not re.search(r"(?m)^(from Bio import SeqIO|import Bio.SeqIO)", (ROOT / "tools/site_templates/annotate/annotate_page.py").read_text(encoding="utf-8"))
+    assert not re.search(r"(?m)^(from Bio import SeqIO|import Bio.SeqIO)", (ROOT / "website/annotate/annotate_page.py").read_text(encoding="utf-8"))
 
 
 @engine
@@ -248,7 +249,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
     """The packages left out of the browser's Python (fetch_pyodide.UNUSED) are not
     needed by an annotation."""
     import subprocess
-    from fetch_pyodide import UNUSED
+    from plasmidpedia.website.fetch_pyodide import UNUSED
     code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import annotate_page as A; "
             "A.init(sys.argv[2]); A.annotate(open(sys.argv[3], 'rb').read(), 'a.fasta'); "
             "A.annotate(b'\\x09bad', 'a.dna'); print(json.dumps(sorted(sys.modules)))")
@@ -259,7 +260,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
         src = ROOT / "parts" / "candidate" / "PT7.gb"
         (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
-                          str(ROOT / "tools" / "site_templates" / "annotate"), str(d), str(EXAMPLE)],
+                          str(ROOT / "website" / "annotate"), str(d), str(EXAMPLE)],
                          capture_output=True, text=True, check=True).stdout
     loaded = {m.replace(".", "/") + "/" for m in json.loads(out.splitlines()[-1])}
     third_party = tuple(u for u in UNUSED if u.startswith(("Bio", "numpy", "pydantic")) and u.endswith("/"))
@@ -269,7 +270,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
 def test_compiled_archives_are_deterministic_and_keep_the_modules():
     import io
     import zipfile
-    from fetch_pyodide import compile_archive
+    from plasmidpedia.website.fetch_pyodide import compile_archive
     if sys.version_info[:2] != (3, 12):
         pytest.skip("the browser's Python is 3.12")
     buf = io.BytesIO()
@@ -296,7 +297,7 @@ def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
 
 
 def test_page_notes_name_parts_and_sources_that_exist():
-    notes = json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8"))
+    notes = json.loads((ROOT / "data" / "page_notes.json").read_text(encoding="utf-8"))
     slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
     assert set(notes["forms"]) <= slugs
 
@@ -305,7 +306,7 @@ def test_no_name_in_the_page_code_is_undefined():
     """A name that is used and never imported only fails on the rare plasmid that reaches the line."""
     import ast
     import builtins
-    for f in sorted((ROOT / "tools" / "site_templates" / "annotate").glob("*.py")):
+    for f in sorted((ROOT / "website" / "annotate").glob("*.py")):
         tree = ast.parse(f.read_text(encoding="utf-8"))
         known = set(dir(builtins)) | {"__file__", "__name__"}
         for x in ast.walk(tree):

@@ -1,16 +1,15 @@
 """The optional part-level 'hosts' field: vocabulary (schema/hosts.json), schema,
 validation, and its projection into the manifest, the agent index and the site."""
 import json
-import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from build_catalog import build_agent_index  # noqa: E402
-from build_site import _hosts_list, annotate_hosts  # noqa: E402
-from validate_parts import _host_problems, host_vocab  # noqa: E402
+from plasmidpedia.build.catalog import build_agent_index
+from plasmidpedia.website.browse import hosts_list
+from plasmidpedia.website.annotate import annotate_hosts
+from plasmidpedia.check.schema import _host_problems, host_vocab
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
@@ -103,7 +102,7 @@ def test_key_assignments():
 
 
 def test_site_facet_counts_include_narrower_values():
-    facet = {h["id"]: h["total"] for h in _hosts_list(MANIFEST)}
+    facet = {h["id"]: h["total"] for h in hosts_list(MANIFEST)}
     bacterial = {h for h, v in VOCAB.items() if h == "bacteria" or v["broader"] == "bacteria"}
     in_bacteria = sum(bool(bacterial & set(p["hosts"])) for p in MANIFEST["parts"])
     assert facet["bacteria"] == in_bacteria

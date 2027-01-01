@@ -1,11 +1,8 @@
-"""The local sequence-provenance store (tools/sequences.py): reading the formats a
+"""The local sequence-provenance store (plasmidpedia/sources/sequences.py): reading the formats a
 human drops, classifying carrier-vs-standalone by role, and store keying."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from sequences import (  # noqa: E402
+from plasmidpedia.sources.sequences import (
     classify_role, key_for, read_sequence_file)
 
 
