@@ -30,7 +30,8 @@ from seqmake.annotate.resolve import one_kind, same_element
 
 import insights as I
 import stretches
-from record import _set_span, bounds, edits, is_piece_of_part, own_label, spans, whole_circle
+from frames import known_in, open_frames, protein_of
+from record import _set_span, bounds, edits, is_piece_of_part, own_label, spans, top_parts, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -204,9 +205,9 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
     ``asked`` is what the visitor chose: ``shown``, ``least`` (codons), ``alt`` (GTG and TTG start one too).
     A frame the engine drew itself, as a fusion, is listed whatever was chosen: it stays on the map."""
     theirs = [f for f in rec.features if _is_own(f) and f.type in ("CDS", "gene")]
-    rows = stretches.open_frames(rec, _cards, asked["least"], ("ATG", "GTG", "TTG") if asked["alt"] else ("ATG",), theirs) if asked["shown"] else []
+    rows = open_frames(rec, _cards, asked["least"], ("ATG", "GTG", "TTG") if asked["alt"] else ("ATG",), theirs) if asked["shown"] else []
     listed = {(r["start"], r["end"], r["strand"]) for r in rows if r["location"] is None}
-    rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
+    rows += [r for r in open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
         row["hit"] = hit = _named.get(row["protein"])
         where, within, held = row.pop("location"), None, row.pop("yours")
@@ -469,12 +470,12 @@ def file_genes(rec: SeqRecord) -> list[dict]:
     """The proteins of the genes drawn from the visitor's file, to look for in Swiss-Prot when asked, and what was found."""
     out = []
     for f in filter(_is_own, rec.features):
-        if protein := stretches.protein_of(rec, f):
-            inside = [g for g in stretches.top_parts(rec) if _cards.get(_part_slug(g), {}).get("coding") and g.location.strand == f.location.strand
+        if protein := protein_of(rec, f):
+            inside = [g for g in top_parts(rec) if _cards.get(_part_slug(g), {}).get("coding") and g.location.strand == f.location.strand
                       and all(any(a <= s and e <= b for a, b in spans(f)) for s, e in spans(g))]
             a, b = bounds(f, len(rec.seq))
             out.append({"label": f.qualifiers["label"][0], "start": a, "end": b, "protein": protein,
-                        "known": [k for k in stretches.known_in(rec, protein, inside) if k[0] >= 0], "hit": _named.get(protein)})
+                        "known": [k for k in known_in(rec, protein, inside) if k[0] >= 0], "hit": _named.get(protein)})
     return out
 
 

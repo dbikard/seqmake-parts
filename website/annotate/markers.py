@@ -6,7 +6,6 @@ import re
 from seqmake.annotate.label_format import piece_range
 
 from design import is_read
-from pieces import _moved_end
 from record import (
     _covered,
     _names,
@@ -22,6 +21,7 @@ from record import (
     slug_of,
     top_parts,
 )
+from rest_of_piece import moved_end
 
 
 def another_code(rec, f) -> bool:
@@ -135,6 +135,6 @@ def broken_markers(rec, cards: dict, own=(), seqs: dict | None = None) -> list[d
             continue
         out.append(finding("marker", slug_of(f), s, e, f"The only resistance gene found, {c['marker']}, is incomplete",
                            f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)}).", 95, tone="check"))
-        if moved := _moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
+        if moved := moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
             out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1]}
     return out

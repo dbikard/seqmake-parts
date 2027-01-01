@@ -136,8 +136,14 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ENGINE / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
+    for name in ("worker.js", "sw.js", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE / name, d / name)
+    # the modules of the page name each other, so they are served together, in a folder named by what they hold
+    modules = sorted((ANNOTATE / "page").glob("*.js"))
+    page_dir = f"page/{hashlib.sha256(b''.join(f.read_bytes() for f in modules)).hexdigest()[:12]}"
+    (d / page_dir).mkdir(parents=True)
+    for f in modules:
+        shutil.copyfile(f, d / page_dir / f.name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
     # never reaches a visitor as a stale cached copy under the same URL.
@@ -165,16 +171,18 @@ def build_annotate(out: Path, manifest: dict) -> int:
         "pyodide_dir": "../pyodide/", "wheel": wheel_rel, "bytes": 22_000_000,
         "proteins": f"../proteins/{PROTEINS_VERSION}/", "catalog": bundle_rel, "parts": parts_rel, "code": code_rel}, indent=1) + "\n", encoding="utf-8")
     # the offline cache is per build: anything that changes what it holds renames it
-    own = [d / "page.js", d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
+    own = [*modules, d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
     build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + Path(fetch_pyodide.__file__).read_bytes()
                            + PYODIDE_VERSION.encode()).hexdigest()[:12]
     sw = (d / "sw.js").read_text(encoding="utf-8")
-    (d / "sw.js").write_text(sw.replace("{{BUILD}}", build).replace("{{PYODIDE}}", PYODIDE_VERSION), encoding="utf-8")
+    sw = sw.replace("{{BUILD}}", build).replace("{{PYODIDE}}", PYODIDE_VERSION)
+    (d / "sw.js").write_text(sw.replace("{{PAGE_FILES}}", " ".join(f"{page_dir}/{f.name}" for f in modules)), encoding="utf-8")
     rel = bundle["release"]
     engine_version = meta["wheel"].split("-")[1]
     body = (ANNOTATE / "index.html").read_text(encoding="utf-8")
     for k, v in {
         "{{N_PARTS}}": str(len(files)),
+        "{{PAGE_SCRIPT}}": f"{page_dir}/main.js",
         "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),
         "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
