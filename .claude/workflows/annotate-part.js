@@ -33,7 +33,7 @@ const form = (properties, required) => ({ type: 'object', properties, required }
 const PAPER = { type: 'string', pattern: '^(pmid:[0-9]+|doi:10\\..+)$', description: 'pmid:123, or doi:10... when PubMed does not have it' }
 
 const RESOLVED = form({
-  parts: list({ name: text, slug: text, exists: { type: 'boolean' }, part: { type: 'object', additionalProperties: true }, resembles: text }, ['name', 'slug', 'exists']),
+  parts: list({ asked: { ...text, description: 'the name as it was asked' }, name: text, slug: text, exists: { type: 'boolean' }, part: { type: 'object', additionalProperties: true }, resembles: text }, ['asked', 'name', 'slug', 'exists']),
 }, ['parts'])
 
 const SOURCE = form({
@@ -88,7 +88,7 @@ const { parts: known } = await agent(
   'If it does not, set exists to false and give it a slug in the style of the other files. Invent nothing.',
   { schema: RESOLVED, label: 'resolve', phase: 'Resolve', model: 'haiku' },
 )
-const parts = wanted.map((x) => ({ ...x, ...(known.find((k) => k.name === x.name) || { slug: x.name, exists: false }) }))
+const parts = wanted.map((x, i) => ({ ...x, ...(known.find((k) => k.asked === x.name) || known[i] || { slug: x.name, exists: false }) }))
 log(parts.map((p) => `${p.slug}: ${p.exists ? 'in the catalog' : 'new'}`).join(', '))
 
 // ---- 2. the record each sequence comes from ---------------------------------
