@@ -1,4 +1,4 @@
-"""FORMAT.md: what our files hold, written from the schema itself, and the version of that format.
+"""FORMAT.md: what our files hold, written from the schemas themselves, and the version of that format.
 
 The page cannot go out of date: every table comes from ``schema/``. The version is in
 ``schema/format.json`` with one line per change. A fingerprint of the files that set the
@@ -36,7 +36,7 @@ def _shape(x):
 
 def fingerprint() -> str:
     forms = {t: d["value"] for t, d in _load("statement_types.json")["types"].items() if d.get("value")}
-    data = [_shape(_load("part.schema.json")), _shape(_load("replicons.schema.json")), _shape(forms)]
+    data = [_shape(_load("part.schema.json")), _shape(_load("catalog.schema.json")), _shape(_load("replicons.schema.json")), _shape(forms)]
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -86,6 +86,7 @@ def _fields(o: dict, skip: tuple = ()) -> str:
 def render() -> str:
     part, types, kinds = _load("part.schema.json"), _load("part_types.json")["types"], _load("statement_types.json")
     hosts, substances, pairs = _load("hosts.json")["hosts"], _load("substances.json"), _load("replicons.schema.json")
+    built = _load("catalog.schema.json")["$defs"]
     props, fmt = part["properties"], _load("format.json")
     feature, statement = props["features"]["items"], props["statements"]["items"]
     obo = lambda kind, n: f"[{n}]({key_facts.OBO}{kind}_{n})"  # noqa: E731
@@ -104,7 +105,7 @@ the files, so it always matches them. This is version {fmt['version']}.
 - The schema: [part.schema.json]({SITE_URL}/schema/part.schema.json)
 
 A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
-fields for every part, without the sequence and with its terms, links and papers written out.
+facts for every part, without the sequence and with its terms, links and papers written out ([its fields](#the-entries-of-catalogjson-and-indexjson)).
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
@@ -123,6 +124,8 @@ file of a part that the website offers, `bibliography` holds them too. What has 
         if d.get("value"):
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]
     out += ["\n## Compatibility of plasmid origins\n\nEach entry of `pairs` in `data/replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
+            "\n## The entries of catalog.json and index.json\n\nIn `parts`. These files are built, and nobody edits them.\n\n### `catalog.json`\n", _fields(built["entry"]),
+            "\n### `index.json`\n\nA short entry for each part, to find it.\n", _fields(built["index"]),
             "\n## Types of parts\n", _table(("Type", "Name", "Meaning"), [(f"`{t['id']}`", t["one"], t["definition"]) for t in types]),
             "\nSome types have narrower kinds, for `subtypes`:\n", _table(("Type", "Value", "Name", "Meaning"), [(f"`{t['id']}`", f"`{s['id']}`", s["label"], s["definition"]) for t in types for s in t.get("subtypes", ())]),
             "\n## Organisms\n\nWith their numbers in the NCBI Taxonomy.\n",

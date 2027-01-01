@@ -73,7 +73,7 @@ def read_sequence_file(path: Path) -> dict:
 
 
 def classify_role(parsed: dict) -> str:
-    """Classify a dropped sequence by ROLE, not extension (the /incoming distinction):
+    """Classify a dropped sequence by ROLE, not extension:
 
     * **carrier** — an annotated multi-feature map or a circular plasmid that *contains* a
       part as a sub-region. It is dropped to byte-verify an EXISTING part; never /add-part it.

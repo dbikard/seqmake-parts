@@ -41,7 +41,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
 5. **Run the checks.** `plasmidpedia check` builds the catalog, then checks everything (a few
-   minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
+   minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed the name or the sequence of a part we had, run `plasmidpedia changes record` first.
    Commit your change. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
@@ -70,7 +70,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
      "quote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
      "confidence": "high",
      "status": "pending",
-     "by": "<you, or your AI agent>"
+     "by": "<the AI agent that wrote it, if one did>"
    }
    ```
 
@@ -93,18 +93,18 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 
    `--like` files the part as the similar one is filed. `--from` takes the bases from the deposit and records the source:
    `ACCESSION:start..end` for DNA (`:-` at the end for the other strand), `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein
-   (a coding part is stored as its protein). Replace each `FILL IN` it leaves. A sequence that is only in the PDB or a paper goes in with `--sequence`, and
-   `sequence_source` says which record or figure; look for a GenBank record that holds it too. Leave out what
-   belongs to one construct: a tag, a linker, residues of the vector. If it is nearly identical to a part we have, add `--variant-of <that part>`.
+   (a coding part is stored as its protein). Replace each `FILL IN` it leaves. A sequence that is only in FPbase, the PDB or a paper goes in with `--sequence`, and
+   `sequence_source` says which entry or figure (`FPbase 'mCherry' (fpbase.org/protein/mcherry), identical over 236 aa.`); look for a GenBank record that holds it too. Leave out what
+   belongs to one construct: a tag, a linker, residues of the vector. If it is nearly identical to a part we have, add `--variant-of <that part>`: the differences are then marked.
 3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
    for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
    they show where the part begins and ends and which form is common. Neither is required. If several forms
-   circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
+   circulate, take the one most deposited plasmids carry and say so in the pull request, or say that you could not count them. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read [Is it a part?](AUTHORING.md#1-is-it-a-part) before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
 4. A statement on what it does (`statements`) needs a paper and its own words: see
    [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/` and needs no `.md` page.
-5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit, and `plasmidpedia source-text --slug <slug>`
+5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit (not in FPbase, the PDB or a paper: compare those yourself), and `plasmidpedia source-text --slug <slug>`
    shows what the page will say of the source. Then steps 5 to 7 above.
 
 ## For AI agents

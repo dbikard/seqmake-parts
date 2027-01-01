@@ -97,6 +97,8 @@ def _capital(s: str) -> str:
 
 
 def _record_link(r: source_text.Record) -> str:
+    if r.db == "FPbase":
+        return link("https://www.fpbase.org/protein/" + re.sub(r"[^a-z0-9]+", "-", r.acc.lower()).strip("-") + "/", E(source_text.name(r)))
     url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
            "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
            "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")
@@ -277,7 +279,7 @@ def part_json_ld(part: dict, desc: str) -> str:
 
 
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
-    """A part: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
+    """A part, given as its entry in catalog.json: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
     slug, name, t, root = part["slug"], part["name"], part["type"], "../../"
     names = names or {}
     file = f"parts/{slug}.json"
@@ -295,7 +297,8 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
     kinds = ", ".join(s["label"] for s in PART_TYPES.get(t, {}).get("subtypes", ()) if s["id"] in (part.get("subtypes") or ()))
     family = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>' for c in part.get("collections") or [])
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
-        ("Length", length_text(part)), ("Used for" if t == "tag" else "Kind", E(kinds)), ("Also called", E(", ".join(dict.fromkeys(also)))),
+        ("Length", length_text(part)), ("Molecular weight", f'{part["mass_kda"]} kDa, calculated' if "mass_kda" in part else ""),
+        ("Used for" if t == "tag" else "Kind", E(kinds)), ("Also called", E(", ".join(dict.fromkeys(also)))),
         ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
         ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Family", family)) if v)
     said = [s for s in current(part) if s["type"] != "copy_number"]

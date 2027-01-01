@@ -48,5 +48,5 @@ def main() -> int:
         return 0
     seq = _part(a.slug)["sequence"] if a.slug else (a.seq or "")
     r, why = predict(seq, tss)
-    print(("PREDICTED " if r else "NONE ") + why)
+    print(("boxes may be drawn, as predicted: " if r else "draw no boxes (AUTHORING.md, \"Evidence for a sub-feature\"): ") + why)
     return 0

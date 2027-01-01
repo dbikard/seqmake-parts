@@ -4,9 +4,10 @@ import json
 import pytest
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.author.new_part import filed_like, parse_from, skeleton, slice_record, slugify, source_text
+from plasmidpedia.author.new_part import filed_like, main, parse_from, skeleton, slice_record, slugify, source_text
 from plasmidpedia.check.schema import _unfinished
 from plasmidpedia.model import genbank
+from plasmidpedia.model.part_format import tidy
 from plasmidpedia.parts import read_part
 from plasmidpedia.paths import SCHEMA
 from plasmidpedia.sources import pubmed
@@ -71,3 +72,15 @@ def test_a_paper_as_pubmed_describes_it():
                "articleids": [{"idtype": "doi", "value": "10.1016/S0021-9258(19)83828-0"}]}
     assert pubmed.describe(summary) == {"authors": "Marians KJ, Soeller W", "title": "Maximal limits.", "journal": "J Biol Chem. 1982;257(10):5656-62",
                                         "doi": "10.1016/S0021-9258(19)83828-0"}
+
+
+def test_a_variant_starts_with_its_differences_marked(monkeypatch):
+    """One parent is written as a text, which is what the format asks for."""
+    written = {}
+    monkeypatch.setattr("plasmidpedia.author.new_part.write_part", lambda part: written.update(tidy(part)))
+    parent = read_part("mScarlet-I")
+    monkeypatch.setattr("sys.argv", ["new", "--name", "mTest", "--like", "mScarlet-I", "--variant-of", "mScarlet-I", "--sequence",
+                                     parent["sequence"][:11] + "Y" + parent["sequence"][12:]])
+    main()
+    assert written["links"] == {"variant_of": ["mScarlet-I"]} and written["hosts"] == ["FILL IN: where it is used, from schema/hosts.json (mScarlet-I has any)"]
+    assert [f["name"] for f in written["features"]] == ["Y12 (F in mScarlet-I)"]

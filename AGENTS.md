@@ -36,5 +36,5 @@ GitHub runs the same `plasmidpedia check` on a pull request, and also the tests 
   and not committed. A renamed, changed or retired part is also recorded: `plasmidpedia changes record`.
 - **A person answers for your work.** Nothing is pushed or posted in their name before they have seen it.
 
-With Claude Code, `/add-part` does the whole procedure for a new part, and `/cross-check`, `/review-part`, `/incoming` and
-`/open-requests` do parts of it. They are in `.claude/`, and give ordinary pull requests like everyone else's.
+With Claude Code, `/add-part` does the whole procedure for a new part, and `/cross-check` and `/review-part`
+do parts of it. They are in `.claude/`, and give ordinary pull requests like everyone else's.

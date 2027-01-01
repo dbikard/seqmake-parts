@@ -27,7 +27,7 @@ find out what is meant. Never ask for JSON. @AUTHORING.md holds every rule, and 
      Verified statements are kept, and another sequence is refused.
    - A protein: `plasmidpedia uniprot <slug>` brings its domains and active sites.
 
-4. **Check.** `plasmidpedia changes record` after a new name, sequence or part, then `plasmidpedia check`. Correct the cause
+4. **Check.** `plasmidpedia changes record` if a part that was there has a new name or sequence, then `plasmidpedia check`. Correct the cause
    of a failure, never the check.
 
 5. **Stop for a person** when AUTHORING.md section 10 says so: the source is not confirmed, a fault is left, or the name, the
@@ -38,5 +38,4 @@ find out what is meant. Never ask for JSON. @AUTHORING.md holds every rule, and 
    (`gh repo fork --remote`). Say what the part is, where its sequence comes from and what each statement rests on. Give the
    address of the pull request.
 
-Papers that could not be opened are in `wanted_papers`. Put each on the list (`plasmidpedia papers request --pmid <number>
---unblocks <slug>/<statement>`) and say that somebody with access can file a copy with `/incoming`; it stays on their computer.
+Papers that could not be opened are in `wanted_papers`: name them, with the statement each would settle.

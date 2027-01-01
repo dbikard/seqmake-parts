@@ -108,13 +108,18 @@ def wait(rid: str, max_wait: int) -> None:
             sys.exit("BLAST finished with no hits.")
         if st == "UNKNOWN":
             sys.exit(f"BLAST RID {rid} expired/unknown.")
-    sys.exit(f"not ready after {max_wait}s; re-fetch later with --rid {rid}")
+    sys.exit(f"NCBI has not finished after {max_wait} s. Take the search up again later with --rid {rid}")
 
 
 def results_json(rid: str) -> dict:
+    """The result of a finished search. An unfinished or forgotten one comes back as a web page."""
     r = _request("GET", BLAST, timeout=180,
                  params={"CMD": "Get", "RID": rid, "FORMAT_TYPE": "JSON2_S"})
-    return json.loads(r.text)
+    try:
+        return json.loads(r.text)
+    except json.JSONDecodeError:
+        sys.exit(f"NCBI has no result for search {rid}: it is still running, or older than a day. Try --rid {rid} again in some "
+                 "minutes. Without a search, name the records to compare with: plasmidpedia find-source --help")
 
 
 def _meta(accs: list[str]) -> dict:

@@ -1,7 +1,7 @@
 export const meta = {
   name: 'cross-check',
   description: 'Independently re-verify each statement of a part against its cited source; emit a fresh, skeptical verdict (confidence + status + uncertainty note). Earns the "verified" status instead of asserting it.',
-  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') statements to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python -m plasmidpedia apply-cross-check --verdicts <file> --write` — then regenerate + gate (`python -m plasmidpedia check`). Any unreachable source becomes status sources-pending and an entry in the list of wanted papers; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except to fetch PDFs.',
+  whenToUse: 'To earn the status "verified": each statement of a part is read again against the source it cites. args: a list of part slugs. Afterwards save the verdicts in a file outside the repository, then plasmidpedia apply-cross-check --verdicts <file> --write, and plasmidpedia check. A statement whose source could not be opened becomes sources-pending.',
   phases: [
     { title: 'Extract', detail: 'read each part, pass on its statements without their confidence and status' },
     { title: 'Cross-check', detail: 'one independent reader per statement' },
@@ -85,7 +85,7 @@ STATEMENT (treat every field as a hypothesis, including the quote):
 ${JSON.stringify(c, null, 2)}
 
 PROCEDURE:
-1. Load the source. FIRST check the LOCAL full-text paper store (papers the user has access to):
+1. Load the source. It may be on this computer already:
      python -m plasmidpedia papers resolve --json --pmid <number>      (or --doi <doi>)
    If found, Read the returned txt path for full text (read=full_text). It also lists the paper's
    supplements: read their txt when the statement cites a supplementary table, figure or method. If NOT found, use ToolSearch
@@ -136,7 +136,7 @@ const verdicts = results.flat().filter(Boolean)
 const tally = (key) => verdicts.reduce((m, v) => ((m[v[key]] = (m[v[key]] || 0) + 1), m), {})
 log(`Next: save these verdicts to a file and apply them autonomously — ` +
     `python -m plasmidpedia apply-cross-check --verdicts <file> --write — then python -m plasmidpedia check. ` +
-    `Unreachable sources become sources-pending + an entry in the list of wanted papers (fetch via /open-requests).`)
+    `Unreachable sources become sources-pending + an entry in the list of wanted papers.`)
 return {
   parts: slugs,
   n_verdicts: verdicts.length,

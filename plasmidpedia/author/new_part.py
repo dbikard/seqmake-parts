@@ -25,6 +25,7 @@ import re
 import sys
 from pathlib import Path
 
+from plasmidpedia.author.variants import features_for
 from plasmidpedia.model.ontology import TYPING_QUALIFIERS, role
 from plasmidpedia.model.part_format import VERSION, is_protein, tidy
 from plasmidpedia.model.sequence import reverse_complement
@@ -183,15 +184,20 @@ def main() -> None:
     part = skeleton(args.name, seq, **{**like, **filed, **typing, **source}, synonyms=args.synonym, hosts=args.host, note=args.note,
                     collection=args.collection, records=[record] if record else [], links={k: v for k, v in links.items() if v},
                     references=[f"pmid:{n}" for n in args.pmid])
+    if not args.host:
+        part = tidy({**part, "hosts": ["FILL IN: where it is used, from schema/hosts.json" + (f" ({args.like} has {', '.join(said)})" if args.like and (said := read_part(args.like).get("hosts")) else "")]})
     if is_protein(part) and not record:
-        print("WARNING: name the protein's entry in UniProt (--record UniProt:P12345, or NCBI:...): its domains and active "
-              "sites come from there.", file=sys.stderr)
+        print("No UniProt entry given. If the protein has one, add it (--record UniProt:P12345): its domains and active sites "
+              "come from there. Designed proteins often have none.", file=sys.stderr)
     if there := part_file(part["slug"]):
         sys.exit(f"{there} exists already")
+    if len(args.variant_of) == 1 and (marks := features_for(part, read_part(part["links"]["variant_of"][0]))):
+        part["features"] = marks
+        print(f"marked how it differs from {args.variant_of[0]}: {'; '.join(f['name'] for f in marks)}")
     if args.pmid:
         write_papers(read_papers() | pubmed.papers(args.pmid))
     print(f"wrote {write_part(part)}")
-    print("Next: replace each FILL IN, write the description, and add what you have a source for\n"
+    print("Next: replace each FILL IN, and add what you have a source for\n"
           "(references, features inside it, statements). Then:\n"
           f"    plasmidpedia check sources --slug {part['slug']}    # the deposit holds these bases\n"
           f"    plasmidpedia source-text --slug {part['slug']}      # what the page will say of the source\n"

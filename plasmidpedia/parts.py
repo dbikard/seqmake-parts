@@ -6,7 +6,7 @@ part as the file has it: the fields of FORMAT.md, and no other form in between.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from functools import lru_cache
 from pathlib import Path
 
@@ -51,6 +51,11 @@ def write_part(part: dict, file: Path | None = None, root: Path = ROOT) -> Path:
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(as_text(tidy(part)), encoding="utf-8")
     return file
+
+
+def untidy(files: Iterable[Path]) -> list[Path]:
+    """Those of the files that are not written that way."""
+    return [f for f in files if f.read_text(encoding="utf-8") != as_text(tidy(read_file(f)))]
 
 
 @lru_cache

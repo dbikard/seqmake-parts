@@ -614,7 +614,7 @@ def main() -> int:
     a.add_argument("--doi")
     a.add_argument("--title")
     a.add_argument("--move", action="store_true",
-                   help="delete the source file after it's safely stored (use for sourcing/incoming/)")
+                   help="delete the source file after it's safely stored")
     a.set_defaults(func=cmd_add)
 
     r = sub.add_parser("resolve", help="print local path for a cited PMID/DOI (exit 1 if absent)")

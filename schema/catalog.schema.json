@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/seqmake/parts/schema/catalog.schema.json",
+  "title": "The entries of catalog.json and index.json",
+  "description": "What plasmidpedia build writes for each part. Nobody writes these files by hand.",
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "name",
+        "display_name",
+        "synonyms",
+        "description",
+        "type",
+        "subtypes",
+        "hosts",
+        "marker",
+        "genbank_type",
+        "role",
+        "role_name",
+        "records",
+        "collections",
+        "molecule",
+        "length",
+        "sourced",
+        "documented",
+        "regulated_by",
+        "regulates",
+        "works_with",
+        "features",
+        "statements",
+        "papers",
+        "references"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "name": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "The name with the resistance it gives in brackets: blaTEM-116 (AmpR)."
+        },
+        "synonyms": {
+          "type": "array",
+          "description": "As in the part's file.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "type": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "subtypes": {
+          "type": "array",
+          "description": "As in the part's file.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hosts": {
+          "type": "array",
+          "description": "As in the part's file.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "marker": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "description": "As in the part's file."
+        },
+        "genbank_type": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The Sequence Ontology term, also when the file leaves it to the GenBank type."
+        },
+        "role_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The name of that term."
+        },
+        "records": {
+          "type": "array",
+          "description": "As in the part's file.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collections": {
+          "type": "array",
+          "description": "The families it belongs to: 'collection' in the file.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "molecule": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "length": {
+          "type": "integer",
+          "description": "Number of bases, or of residues of a protein."
+        },
+        "mass_kda": {
+          "type": "number",
+          "description": "Of a protein: its average mass in kDa, calculated from the sequence without modifications."
+        },
+        "sequence_source": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "closest_deposit": {
+          "type": "string",
+          "description": "As in the part's file."
+        },
+        "uniprot_import": {
+          "type": "object",
+          "description": "As in the part's file."
+        },
+        "sourced": {
+          "type": "boolean",
+          "description": "Whether 'sequence_source' names the record the bases were taken from."
+        },
+        "documented": {
+          "type": "boolean",
+          "description": "Whether the part has a longer text, parts/<slug>.md."
+        },
+        "regulated_by": {
+          "type": "array",
+          "description": "What controls it, by name, and by slug when it is a part.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "regulates": {
+          "type": "array",
+          "description": "The parts it controls: the same links, seen from the other side.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "works_with": {
+          "type": "array",
+          "description": "Its partners, whichever of the two names the other ('cognate' in the file).",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "features": {
+          "type": "array",
+          "description": "As in the file, with those imported from UniProt. 'role' and 'role_name' are always given, and 'inside' names the part itself for a feature that lies in no other."
+        },
+        "statements": {
+          "type": "array",
+          "description": "As in the part's file."
+        },
+        "papers": {
+          "type": "array",
+          "description": "The papers the whole part rests on, by their place in 'references' or by number."
+        },
+        "references": {
+          "type": "array",
+          "description": "As in the file, each with its authors, title, journal and address."
+        },
+        "compatibility": {
+          "type": "object",
+          "description": "Of an origin: its replicon, and the origins it is or is not compatible with."
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "name",
+        "display_name",
+        "type",
+        "genbank_type",
+        "role",
+        "role_name",
+        "molecule",
+        "sourced",
+        "n_statements"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "name": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "type": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "genbank_type": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "As in catalog.json."
+        },
+        "role_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "As in catalog.json."
+        },
+        "molecule": {
+          "type": "string",
+          "description": "As in catalog.json."
+        },
+        "sourced": {
+          "type": "boolean",
+          "description": "As in catalog.json."
+        },
+        "n_statements": {
+          "type": "integer",
+          "description": "How many statements it has, without those that were replaced."
+        },
+        "subtypes": {
+          "type": "array",
+          "description": "As in catalog.json.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hosts": {
+          "type": "array",
+          "description": "As in catalog.json.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "has_story": {
+          "type": "boolean",
+          "description": "True when stories.json tells where it came from."
+        },
+        "synonyms": {
+          "type": "array",
+          "description": "As in catalog.json.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regulated_by": {
+          "type": "array",
+          "description": "As in catalog.json.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "works_with": {
+          "type": "array",
+          "description": "As in catalog.json.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "replicon": {
+          "type": "string",
+          "description": "Of an origin: its replicon in replicons.json."
+        },
+        "compatible_with": {
+          "type": "array",
+          "description": "Of an origin: the origins it is compatible with.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
