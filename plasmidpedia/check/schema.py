@@ -13,16 +13,12 @@ import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
-from plasmidpedia.paths import SCHEMA
-
-
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.model import key_facts
-from plasmidpedia.model import cited_papers
-from plasmidpedia.model import replicons
+from plasmidpedia.model import cited_papers, key_facts, replicons
 from plasmidpedia.model.ontology import so_for
+from plasmidpedia.parts import part_files
+from plasmidpedia.paths import SCHEMA
 
 PART_SCHEMA = SCHEMA / "part.schema.json"
 CLAIM_TYPES = SCHEMA / "claim_types.json"

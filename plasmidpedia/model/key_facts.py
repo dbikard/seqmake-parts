@@ -12,9 +12,9 @@ import functools
 import json
 import re
 
-from plasmidpedia.paths import SCHEMA
-
 from jsonschema import Draft202012Validator
+
+from plasmidpedia.paths import SCHEMA
 
 TYPES = SCHEMA / "claim_types.json"
 SUBSTANCES = SCHEMA / "substances.json"

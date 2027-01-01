@@ -14,10 +14,9 @@ import datetime
 import hashlib
 import json
 
-from plasmidpedia.paths import ROOT, SCHEMA
-
 from plasmidpedia.model import key_facts
 from plasmidpedia.model.addresses import SITE_URL
+from plasmidpedia.paths import ROOT, SCHEMA
 
 FORMAT = SCHEMA / "format.json"
 OUT = ROOT / "FORMAT.md"

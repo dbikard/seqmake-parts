@@ -29,8 +29,6 @@ Commands:
 from __future__ import annotations
 
 import argparse
-import datetime as _dt
-import hashlib
 import json
 import re
 import shutil
@@ -39,7 +37,7 @@ from pathlib import Path
 
 from plasmidpedia.parts import part_files
 from plasmidpedia.paths import ROOT
-
+from plasmidpedia.sources.files import now, sha256
 from plasmidpedia.sources.local_store import store_dir
 
 STORE = store_dir("papers")
@@ -117,19 +115,7 @@ def text_of(path: Path) -> tuple[str | None, int]:
     return None, 0
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 16), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 # ---------- the cards ----------
-
-def _now() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
 
 def cards() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(STORE.glob("*/paper.json"))]
@@ -174,7 +160,7 @@ def _deposit(src: Path, dest: Path) -> dict:
         raise OSError(f"the copy of {src} differs from the original")
     text, pages = text_of(dest)
     entry = {"file": str(dest.relative_to(dest.parents[1] if dest.parent.name == "supplements" else dest.parent)),
-             "sha256": digest, "added_utc": _now()}
+             "sha256": digest, "added_utc": now()}
     if text and text.strip():
         txt = dest.with_suffix(".txt") if dest.name == "main.pdf" else dest.with_name(dest.name + ".txt")
         txt.write_text(text, encoding="utf-8")
@@ -429,7 +415,7 @@ def cmd_coverage(args) -> int:
 
     # a paper "needed" by a claim (not just a reference) is the priority fetch list
     missing_for_claims = [m for m in missing if m["claims"]]
-    report = {"generated_utc": _now(),
+    report = {"generated_utc": now(),
               "cited_total": len(cited), "have": len(have), "missing": len(missing),
               "missing_blocking_claims": len(missing_for_claims),
               "have_papers": have, "missing_papers": missing}

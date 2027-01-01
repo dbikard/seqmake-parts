@@ -5,8 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from plasmidpedia.sources import papers
-from plasmidpedia.sources import local_store
+from plasmidpedia.sources import local_store, papers
 
 
 @pytest.fixture

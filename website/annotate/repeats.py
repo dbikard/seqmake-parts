@@ -5,7 +5,7 @@ import re
 
 from Bio.Seq import Seq
 
-from record import K, MIN_REPEAT_BP, bounds, _called, coverage_mask, finding, is_piece_of_part, _join, _overlap_span, _size, slug_of, top_parts
+from record import MIN_REPEAT_BP, K, _called, _join, _overlap_span, _size, bounds, coverage_mask, finding, is_piece_of_part, slug_of, top_parts
 from stretches import gaps
 
 

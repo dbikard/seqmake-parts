@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 from guides import Frame, reverse_complement
-from record import bounds, finding, is_piece_of_part, _size, slug_of, top_parts
+from record import _size, bounds, finding, is_piece_of_part, slug_of, top_parts
 
 _ITR = re.compile(r"^AAV2_(vector_)?ITR")
 

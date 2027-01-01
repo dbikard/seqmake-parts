@@ -10,11 +10,10 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-
 from plasmidpedia.author.new_part import build_skeleton
 from plasmidpedia.model.genbank import gb_text_from_json
-from plasmidpedia.model.ontology import (INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG,
-                      SO_BY_RPT, SO_NAMES, so_for)
+from plasmidpedia.model.ontology import INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG, SO_BY_RPT, SO_NAMES, so_for
+from plasmidpedia.parts import read_parts
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
@@ -192,8 +191,7 @@ def test_new_part_stamps_typing_qualifier():
 def test_catalog_regulatory_db_xref_agrees_with_class():
     """An explicit SO db_xref on a regulatory feature names its class's term."""
     bad = []
-    for p in sorted(ROOT.glob("parts/*/*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
+    for d in read_parts():
         for f in d["features"]:
             q = f["qualifiers"]
             cls = (q.get("regulatory_class") or [None])[0]

@@ -9,7 +9,6 @@ from plasmidpedia.website.claims import record_name
 from plasmidpedia.website.layout import E, link, suggest_button
 
 
-
 def story_html(slug: str) -> str:
     """The part's history, for a part that has one (stories/*.json)."""
     out = []

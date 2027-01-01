@@ -8,8 +8,7 @@ from pathlib import Path
 
 from plasmidpedia.build.catalog import BASE_IRI
 from plasmidpedia.model import contributors
-from plasmidpedia.website.layout import E, NAME, page, suggest_button
-
+from plasmidpedia.website.layout import NAME, E, page, suggest_button
 
 
 @functools.lru_cache(maxsize=1)

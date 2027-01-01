@@ -38,12 +38,11 @@ import sys
 import tarfile
 from pathlib import Path
 
+from plasmidpedia.author import changes
+from plasmidpedia.model import contributors
+from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
 from plasmidpedia.parts import part_files
 from plasmidpedia.paths import ROOT
-
-from plasmidpedia.author import changes
-from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
-from plasmidpedia.model import contributors
 
 CITATION = ROOT / "CITATION.cff"
 

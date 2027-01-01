@@ -15,16 +15,16 @@ import shutil
 import struct
 import zipfile
 from pathlib import Path
-
-from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.parts import part_files
-from plasmidpedia.paths import ASSETS, PAGES, PARTS
 from xml.sax.saxutils import escape, quoteattr
 
 from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
+
+from plasmidpedia.model.addresses import PART_IRI
+from plasmidpedia.parts import part_files, read_parts
+from plasmidpedia.paths import ASSETS, PAGES
 
 MIN_DNA, MIN_PROTEIN = 12, 6
 LICENSE = "Plasmidpedia parts, https://w3id.org/seqmake/parts, CC BY 4.0"
@@ -37,8 +37,7 @@ def parts() -> list[dict]:
     """Every part long enough to be looked for: slug, name, type, color, description, sequence."""
     signs = json.loads((PAGES / "type_signs.json").read_text(encoding="utf-8"))
     out = []
-    for f in part_files():
-        p = json.loads(f.read_text(encoding="utf-8"))
+    for p in read_parts():
         protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
         if len(seq) >= (MIN_PROTEIN if protein else MIN_DNA):
             main = p["features"][0]
@@ -143,7 +142,7 @@ def build(out: Path) -> dict[str, int]:
     (out / "plasmidpedia-ape.txt").write_text(ape(ps), encoding="utf-8")
     _zip(out / "plasmidpedia-geneious.zip", {"plasmidpedia-dna.gb": genbank(ps, False), "plasmidpedia-protein.gb": genbank(ps, True)})
     _zip(out / "plasmidpedia-plannotate.zip", plannotate(ps))
-    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (PARTS).glob("*/*.gb")}})
+    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (x.with_suffix(".gb") for x in part_files())}})
     wheel, = (ASSETS / "annotate").glob("*.whl")
     shutil.copyfile(wheel, out / wheel.name)
     return {f.name: f.stat().st_size for f in sorted(out.iterdir())}

@@ -40,10 +40,9 @@ import json
 import re
 from pathlib import Path
 
-from plasmidpedia.parts import part_file
-from plasmidpedia.paths import ROOT
-
 from plasmidpedia.check import text as rt
+from plasmidpedia.parts import as_written, part_file
+from plasmidpedia.paths import ROOT
 
 FIELD_RX = re.compile(r"^(description|provenance\.(sequence_source|closest_deposit)|"
                       r"features\[(\d+)\]\.note|md(?:#(.+))?)$")
@@ -66,20 +65,6 @@ def load_findings(path: Path) -> tuple[dict, list[dict]]:
         if isinstance(res, dict) and isinstance(res.get("findings"), list):
             return res, res["findings"]
     raise SystemExit(f"no findings array in {path}")
-
-
-def json_style(text: str) -> tuple[bool, str]:
-    """(ensure_ascii, trailer) that reproduce the file as written."""
-    d = json.loads(text)
-    for ea in (False, True):
-        body = json.dumps(d, indent=2, ensure_ascii=ea)
-        if text in (body + "\n", body):
-            return ea, ("\n" if text.endswith("\n") else "")
-    return False, "\n"
-
-
-def dump_json(rec: dict, style: tuple[bool, str]) -> str:
-    return json.dumps(rec, indent=2, ensure_ascii=style[0]) + style[1]
 
 
 # --------------------------------------------------------------------- protection
@@ -132,94 +117,133 @@ def _replace_once(text: str, current: str, proposed: str, where: str) -> str:
     return left + proposed + right
 
 
+def _guard(field: str, old: str, new: str, patterns) -> None:
+    """Refuse a new text that brings in what an agreed criterion forbids, or that loses what the field must say."""
+    for cid, rx, exempt in patterns:
+        before = {x.group(0).lower() for x in rx.finditer(old)}
+        for x in () if field in exempt else rx.finditer(new):
+            if x.group(0).lower() not in before:
+                raise Refused(f"the new text introduces '{x.group(0)}' ({cid})")
+    if field.startswith("provenance."):
+        if lost := accessions(old) - accessions(new):
+            raise Refused(f"would drop accession(s) {sorted(lost)} from {field}")
+        if len(IDENTITY_RX.findall(new)) < len(IDENTITY_RX.findall(old)):
+            raise Refused(f"would drop an identity statement from {field}")
+    if field in ("description", "provenance.sequence_source") and not new.strip():
+        raise Refused(f"would leave {field} empty")
+
+
 def apply_one(rec: dict, md: str | None, f: dict, patterns) -> tuple[dict, str | None, str]:
     """Return (rec, md, description-of-edit) after one finding, or raise Refused."""
-    field, cur, new = f["field"], f["current"], f["proposed"]
-    m = FIELD_RX.match(field or "")
+    field = f["field"] or ""
+    m = FIELD_RX.match(field)
     if not m:
         raise Refused(f"field '{field}' is not an editable text field")
 
-    def guard_text(fld: str, old: str, newtxt: str):
-        for cid, rx, exempt in patterns:
-            if fld in exempt:
-                continue
-            before = {x.group(0).lower() for x in rx.finditer(old)}
-            for x in rx.finditer(newtxt):
-                if x.group(0).lower() not in before:
-                    raise Refused(f"the new text introduces '{x.group(0)}' ({cid})")
-        if fld.startswith("provenance."):
-            lost = accessions(old) - accessions(newtxt)
-            if lost:
-                raise Refused(f"would drop accession(s) {sorted(lost)} from {fld}")
-            if len(IDENTITY_RX.findall(newtxt)) < len(IDENTITY_RX.findall(old)):
-                raise Refused(f"would drop an identity statement from {fld}")
-        if fld in ("description", "provenance.sequence_source") and not newtxt.strip():
-            raise Refused(f"would leave {fld} empty")
+    def edited(old: str) -> str:
+        new = _replace_once(old, f["current"], f["proposed"], field)
+        new = new if field.startswith("md") else new.strip()
+        _guard(field, old, new, patterns)
+        return new
 
     if field == "description":
-        old = rec.get("description") or ""
-        out = _replace_once(old, cur, new, field).strip()
-        guard_text(field, old, out)
-        rec["description"] = out
-        return rec, md, field
-
-    if field.startswith("provenance."):
-        key = m.group(2)
-        old = (rec.get("provenance") or {}).get(key)
+        rec["description"] = edited(rec.get("description") or "")
+    elif field.startswith("provenance."):
+        old = (rec.get("provenance") or {}).get(m[2])
         if not isinstance(old, str):
             raise Refused(f"{field} is absent")
-        out = _replace_once(old, cur, new, field).strip()
-        guard_text(field, old, out)
-        rec["provenance"][key] = out
-        return rec, md, field
+        rec["provenance"][m[2]] = edited(old)
+    elif field.startswith("features["):
+        field = f"{field}[{_edit_note(rec, int(m[3]), f['current'], field, edited)}]"
+    else:
+        md = _edit_page(md, m[4], edited)
+    return rec, md, field
 
-    if field.startswith("features["):
-        i = int(m.group(3))
-        feats = rec.get("features") or []
-        if i >= len(feats):
-            raise Refused(f"no feature {i}")
-        notes = (feats[i].get("qualifiers") or {}).get("note") or []
-        hits = [j for j, n in enumerate(notes) if cur in n]
-        total = sum(n.count(cur) for n in notes)
-        if total != 1:
-            raise Refused(f"'current' occurs {total} times in {field} (must be exactly once)")
-        j = hits[0]
-        out = _replace_once(notes[j], cur, new, field).strip()
-        guard_text(field, notes[j], out)
-        if out:
-            notes[j] = out
-        else:
-            del notes[j]
-            if not notes:
-                del feats[i]["qualifiers"]["note"]
-        return rec, md, f"{field}[{j}]"
 
-    # .md
+def _edit_note(rec: dict, i: int, current: str, field: str, edited) -> int:
+    """Edit the one note of feature ``i`` that holds ``current``; a note left empty goes. Returns which note it was."""
+    feats = rec.get("features") or []
+    if i >= len(feats):
+        raise Refused(f"no feature {i}")
+    notes = (feats[i].get("qualifiers") or {}).get("note") or []
+    total = sum(n.count(current) for n in notes)
+    if total != 1:
+        raise Refused(f"'current' occurs {total} times in {field} (must be exactly once)")
+    j = next(j for j, n in enumerate(notes) if current in n)
+    if text := edited(notes[j]):
+        notes[j] = text
+    else:
+        del notes[j]
+        if not notes:
+            del feats[i]["qualifiers"]["note"]
+    return j
+
+
+def _edit_page(md: str | None, heading: str | None, edited) -> str:
+    """Edit the part's ``.md``, or the one section named ``heading``; no required section may go."""
     if md is None:
         raise Refused("the part has no .md")
-    heading = m.group(4)
-    if heading is None:
-        s, e = 0, len(md)
-    else:
-        spans = [(h, s, e) for h, s, e in rt.md_sections(md)
-                 if h == heading or rt.section_key(h) == rt.section_key(heading)]
+    s, e = 0, len(md)
+    if heading is not None:
+        spans = [(s, e) for h, s, e in rt.md_sections(md) if h == heading or rt.section_key(h) == rt.section_key(heading)]
         if len(spans) != 1:
             raise Refused(f"no single .md section '{heading}'")
-        _, s, e = spans[0]
-    section = md[s:e]
-    out_sec = _replace_once(section, cur, new, field)
-    guard_text(field, section, out_sec)
-    new_md = md[:s] + out_sec + md[e:]
-    before = {rt.section_key(h) for h, _, _ in rt.md_sections(md) if h}
-    after = {rt.section_key(h) for h, _, _ in rt.md_sections(new_md) if h}
-    gone = [x for x in (r.lower() for r in rt.MD_REQUIRED) if x in before and x not in after]
+        s, e = spans[0]
+    new = md[:s] + edited(md[s:e]) + md[e:]
+    before, after = ({rt.section_key(h) for h, _, _ in rt.md_sections(x) if h} for x in (md, new))
+    gone = [x for x in map(str.lower, rt.MD_REQUIRED) if x in before - after]
     if gone:
         raise Refused(f"would remove required .md section(s) {gone}")
-    return rec, new_md, field
+    return new
 
 
 # ----------------------------------------------------------------------- driver
-def main(argv: list[str] | None = None) -> int:
+def _set_aside(f: dict, criteria: dict, args) -> tuple[str, str, str] | None:
+    """Why a finding is not applied: (what to count it as, how the line begins, the reason). None when it is to be applied."""
+    c = criteria["by_id"].get(f.get("criterion"))
+    if f.get("apply") is False:
+        return "skipped", "skipped", "apply=false"
+    if f.get("proposed") is None:
+        return "report_only", "report ", f.get("rationale", "")
+    if c is None:
+        return "refused", "REFUSED", "unknown criterion"
+    if c["status"] != "agreed" and not args.include_proposed:
+        return "skipped", "skipped", f"criterion is {c['status']}, not agreed"
+    if c["fix"] == "report":
+        return "skipped", "skipped", "criterion is report-only"
+    if c["fix"] == "review" and not args.accept_review:
+        return "skipped", "held   ", "needs human review (--accept-review)"
+    return None
+
+
+def _review_part(path: Path, findings: list[dict], criteria: dict, patterns, args, tally: dict, lines: list[str]) -> dict[Path, tuple[str, str]]:
+    """Apply the findings on one part. Returns the files that change: path -> (text before, text after)."""
+    page = path.with_suffix(".md")
+    before = {f: f.read_text(encoding="utf-8") for f in (path, page) if f.exists()}
+    rec, md = json.loads(before[path]), before.get(page)
+    keep = protected(rec)
+    for f in findings:
+        tag = f"{path.stem} {f.get('criterion')} {f.get('field')}"
+        if aside := _set_aside(f, criteria, args):
+            tally[aside[0]] += 1
+            lines.append(f"{aside[1]} {tag}: {aside[2]}")
+            continue
+        try:
+            new, new_md, where = apply_one(copy.deepcopy(rec), md, f, patterns)
+            if protected(new) != keep:
+                raise Refused("the edit would change something other than text")
+        except Refused as exc:
+            tally["refused"] += 1
+            lines.append(f"REFUSED {tag}: {exc}")
+            continue
+        rec, md = new, new_md
+        tally["applied"] += 1
+        lines.append(f"applied {path.stem} {f.get('criterion')} {where}")
+    after = {path: as_written(rec), page: md}
+    return {f: (old, after[f]) for f, old in before.items() if after[f] != old}
+
+
+def _arguments(argv: list[str] | None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--findings", required=True, help="findings JSON file")
@@ -233,96 +257,40 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--part", action="append", help="only this part (repeatable)")
     ap.add_argument("--no-diff", action="store_true", help="summary only")
     ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
-    args = ap.parse_args(argv)
+    return ap.parse_args(argv)
 
+
+def main(argv: list[str] | None = None) -> int:
+    args = _arguments(argv)
     criteria = rt.load_criteria()
     meta, findings = load_findings(Path(args.findings))
     if meta.get("criteria_version") and meta["criteria_version"] != criteria["version"]:
         print(f"note: findings use criteria v{meta['criteria_version']}, "
               f"current is v{criteria['version']}")
     patterns = agreed_patterns(criteria)
-
     by_part: dict[str, list[dict]] = {}
     for f in findings:
-        if args.part and f.get("part") not in args.part:
-            continue
-        if args.criterion and f.get("criterion") not in args.criterion:
-            continue
-        by_part.setdefault(f.get("part"), []).append(f)
+        if (not args.part or f.get("part") in args.part) and (not args.criterion or f.get("criterion") in args.criterion):
+            by_part.setdefault(f.get("part"), []).append(f)
 
     tally = {"applied": 0, "refused": 0, "skipped": 0, "report_only": 0}
     lines: list[str] = []
-    diffs: list[str] = []
+    changed: dict[Path, tuple[str, str]] = {}
     for slug in sorted(by_part, key=str):
         path = part_file(slug, args.root) if slug else None
         if path is None:
-            for f in by_part[slug]:
-                tally["refused"] += 1
-                lines.append(f"REFUSED {slug} {f.get('criterion')}: part not found")
-            continue
-        text = path.read_text(encoding="utf-8")
-        style = json_style(text)
-        rec = json.loads(text)
-        keep = protected(rec)
-        md_path = path.with_suffix(".md")
-        md0 = md_path.read_text(encoding="utf-8") if md_path.exists() else None
-        md = md0
-        for f in by_part[slug]:
-            cid = f.get("criterion")
-            tag = f"{slug} {cid} {f.get('field')}"
-            c = criteria["by_id"].get(cid)
-            if f.get("apply") is False:
-                tally["skipped"] += 1
-                lines.append(f"skipped {tag}: apply=false")
-                continue
-            if f.get("proposed") is None:
-                tally["report_only"] += 1
-                lines.append(f"report  {tag}: {f.get('rationale', '')}")
-                continue
-            if c is None:
-                tally["refused"] += 1
-                lines.append(f"REFUSED {tag}: unknown criterion")
-                continue
-            if c["status"] != "agreed" and not args.include_proposed:
-                tally["skipped"] += 1
-                lines.append(f"skipped {tag}: criterion is {c['status']}, not agreed")
-                continue
-            if c["fix"] == "report":
-                tally["skipped"] += 1
-                lines.append(f"skipped {tag}: criterion is report-only")
-                continue
-            if c["fix"] == "review" and not args.accept_review:
-                tally["skipped"] += 1
-                lines.append(f"held    {tag}: needs human review (--accept-review)")
-                continue
-            try:
-                rec2, md2, where = apply_one(copy.deepcopy(rec), md, f, patterns)
-                if protected(rec2) != keep:
-                    raise Refused("the edit would change something other than text")
-            except Refused as exc:
-                tally["refused"] += 1
-                lines.append(f"REFUSED {tag}: {exc}")
-                continue
-            rec, md = rec2, md2
-            tally["applied"] += 1
-            lines.append(f"applied {slug} {cid} {where}")
+            tally["refused"] += len(by_part[slug])
+            lines += [f"REFUSED {slug} {f.get('criterion')}: part not found" for f in by_part[slug]]
+        else:
+            changed |= _review_part(path, by_part[slug], criteria, patterns, args, tally, lines)
 
-        new_text = dump_json(rec, style)
+    for path, (old, new) in changed.items():
         rel = path.relative_to(args.root)
-        if new_text != text:
-            diffs += difflib.unified_diff(text.splitlines(True), new_text.splitlines(True),
-                                          f"a/{rel}", f"b/{rel}")
-            if args.write:
-                path.write_text(new_text, encoding="utf-8")
-        if md is not None and md != md0:
-            mrel = md_path.relative_to(args.root)
-            diffs += difflib.unified_diff(md0.splitlines(True), md.splitlines(True),
-                                          f"a/{mrel}", f"b/{mrel}")
-            if args.write:
-                md_path.write_text(md, encoding="utf-8")
-
-    if diffs and not args.no_diff:
-        print("".join(d if d.endswith("\n") else d + "\n" for d in diffs))
+        if not args.no_diff:
+            print("".join(d if d.endswith("\n") else d + "\n" for d in difflib.unified_diff(
+                old.splitlines(True), new.splitlines(True), f"a/{rel}", f"b/{rel}")))
+        if args.write:
+            path.write_text(new, encoding="utf-8")
     print("\n".join(lines))
     print(("\nAPPLIED" if args.write else "\nDRY RUN") + " - "
           + ", ".join(f"{k}={v}" for k, v in tally.items()))

@@ -5,8 +5,9 @@ import re
 
 import pytest
 
-from plasmidpedia.website import annotate, stories
 from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
+from plasmidpedia.parts import read_part
+from plasmidpedia.website import annotate, stories
 
 
 @pytest.mark.xfail(reason="seqmake's engine: a changed whole part must not beat an exact one", strict=True)
@@ -276,7 +277,7 @@ def test_names_are_compared_word_by_word(page):
 
 def test_the_protein_of_the_worm_gfp_has_its_name():
     named = json.loads((ROOT / "data" / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
-    part = json.loads(next(ROOT.glob("parts/*/GFP_Fire_introns.json")).read_text())
+    part = read_part("GFP_Fire_introns")
     exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
     from Bio.Seq import Seq
     assert str(Seq(exons).translate()).rstrip("*") == _changed(named["part"], *named["changes"]).rstrip("*")
@@ -352,6 +353,7 @@ def test_the_core_of_a_centromere_under_its_own_name_is_matched(page):
 @pytest.mark.parametrize("kind,want", [("misc_feature", "SV40 NLS"), ("CDS", "dCas9")])
 def test_a_part_of_a_gene_keeps_its_own_name(page, kind, want):
     from Bio.SeqFeature import SeqFeature, SimpleLocation
+
     from record import own_label
     f = SeqFeature(SimpleLocation(0, 21, 1), type=kind, qualifiers={"gene": ["dCas9"], "note": ["SV40 NLS"]})
     assert own_label(f) == want

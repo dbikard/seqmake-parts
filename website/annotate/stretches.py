@@ -7,10 +7,30 @@ from dataclasses import dataclass
 from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs, unexplained_orfs
 
-from record import (
-    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, bounds, _called, _cells, coverage_mask, finding, glows, is_piece_of_part, _join, _label, _names,
-    _overlap, _overlap_span, own_label, _size, slug_of, spans, top_parts, _translate)
 from compare import SKIPPED
+from record import (
+    MIN_FUSED_BP,
+    MIN_GAP_BP,
+    MIN_ORF_AA,
+    _called,
+    _cells,
+    _join,
+    _label,
+    _names,
+    _overlap,
+    _overlap_span,
+    _size,
+    _translate,
+    bounds,
+    coverage_mask,
+    finding,
+    glows,
+    is_piece_of_part,
+    own_label,
+    slug_of,
+    spans,
+    top_parts,
+)
 
 
 def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:

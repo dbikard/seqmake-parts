@@ -1,6 +1,5 @@
 """plasmidpedia/website/source_text.py: what a part page says first about where its sequence comes from."""
 import html
-import json
 import re
 from pathlib import Path
 
@@ -8,6 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
+from plasmidpedia.parts import read_parts
 from plasmidpedia.website import source_text
 from plasmidpedia.website.part_page import sourced_html
 
@@ -70,8 +70,7 @@ def test_a_record_is_listed_only_when_the_text_is_plain(clause):
 
 
 def _parts():
-    for f in sorted(ROOT.glob("parts/*/*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    for d in read_parts():
         if text := (d.get("provenance") or {}).get("sequence_source"):
             yield d, text
 

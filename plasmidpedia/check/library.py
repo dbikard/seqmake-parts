@@ -52,14 +52,13 @@ import re
 from itertools import combinations
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
-from plasmidpedia.paths import DATA, ROOT
-
 from Bio.Seq import Seq
 
 from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.model.promoter_boxes import predict
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, local_aligner, reverse_complement
+from plasmidpedia.parts import part_files
+from plasmidpedia.paths import DATA, ROOT
 
 LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate", "related")
 CODING = {"CDS", "gene", "protein_domain", "sig_peptide", "mat_peptide"}

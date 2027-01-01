@@ -4,11 +4,10 @@ from __future__ import annotations
 import re
 
 from Bio.Seq import Seq
-
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, bounds, is_piece_of_part, _label, _overlap, _rename_in_fusion, set_label, _size, slug_of, top_parts
 from naming import _free_children, known_form
+from record import PART_IRI, _label, _overlap, _rename_in_fusion, _size, bounds, is_piece_of_part, set_label, slug_of, top_parts
 
 
 def starts_a_protein(rec, own: list, cards: dict) -> None:

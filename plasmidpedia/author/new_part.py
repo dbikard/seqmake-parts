@@ -28,17 +28,14 @@ adds a reference built from PubMed's own record.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import read_part
-from plasmidpedia.paths import PARTS
-
 from plasmidpedia.model.genbank import SCHEMA_VERSION
 from plasmidpedia.model.ontology import TYPING_QUALIFIERS, so_for
 from plasmidpedia.model.sequence import reverse_complement
+from plasmidpedia.parts import part_file, read_part, write_part
 from plasmidpedia.sources.pubmed import fetch_references
 from plasmidpedia.sources.records import fetch
 from plasmidpedia.sources.web import load_env
@@ -163,7 +160,7 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
     return data
 
 
-def main() -> None:
+def _parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Scaffold a new canonical part JSON.")
     ap.add_argument("--name", required=True)
     ap.add_argument("--like", metavar="SLUG",
@@ -198,67 +195,70 @@ def main() -> None:
                     help="a typing qualifier of the main feature, repeatable: "
                          f"{', '.join(TYPING_QUALIFIERS)} (e.g. regulatory_class=enhancer, "
                          "rpt_type=inverted, mobile_element_type=transposon:Tn7)")
+    return ap
+
+
+def _typing(qualifiers: list[str]) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for kv in qualifiers:
+        key, _, val = kv.partition("=")
+        if key not in TYPING_QUALIFIERS or not val:
+            sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of "
+                     f"{', '.join(TYPING_QUALIFIERS)}")
+        out.setdefault(key, []).append(val)
+    return out
+
+
+def _from_record(spec: str) -> tuple[str, str, str]:
+    """(the sequence, what the page says of its source, the accession to link) for ``--from``."""
+    kind, acc, start, end, strand = parse_from(spec)
+    record = fetch(kind, acc)
+    if not record:
+        sys.exit(f"could not fetch {acc}")
+    seq = record if start is None else slice_record(record, start, end, strand)
+    source = source_text(("NCBI protein " if kind == "protein" else "") + acc, start, end, strand, len(seq))
+    return seq, source, {"uniprot": "UniProt", "protein": "NCBI", "nuccore": "GenBank"}[kind] + f":{acc}"
+
+
+def main() -> None:
+    ap = _parser()
     args = ap.parse_args()
     like: dict = {}
     if args.like:
         like = filed_like(read_part(args.like) or sys.exit(f"--like: no part {args.like}"))
-    args.part_type, args.type = args.part_type or like.get("part_type"), args.type or like.get("type")
-    if not (args.part_type and args.type):
+    part_type, feature_type = args.part_type or like.get("part_type"), args.type or like.get("type")
+    if not (part_type and feature_type):
         ap.error("give --like <a similar part>, or both --part-type and --type")
-    same = like.get("type") == args.type and like.get("part_type") == args.part_type      # unless the author chose another
-    typing: dict[str, list[str]] = {}
-    for kv in args.qualifier:
-        key, sep, val = kv.partition("=")
-        if not sep or key not in TYPING_QUALIFIERS or not val:
-            sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of "
-                     f"{', '.join(TYPING_QUALIFIERS)}")
-        typing.setdefault(key, []).append(val)
-    if same and not typing:
-        typing = like["typing"]
+    if (part_type, feature_type) != (like.get("part_type"), like.get("type")):
+        like = {}                       # the author files it elsewhere
+    typing = _typing(args.qualifier)
 
     load_env()
-    source = None
+    source, accession = "", args.source_accession
     if args.from_:
-        kind, acc, start, end, strand = parse_from(args.from_)
-        record = fetch(kind, acc)
-        if not record:
-            sys.exit(f"could not fetch {acc}")
-        seq = record if start is None else slice_record(record, start, end, strand)
-        source = source_text(("NCBI protein " if kind == "protein" else "") + acc, start, end, strand, len(seq))
-        if kind == "uniprot" and not args.source_accession:
-            args.source_accession = f"UniProt:{acc}"
-        if kind == "protein" and not args.source_accession:
-            args.source_accession = f"NCBI:{acc}"
-        if kind == "nuccore" and not args.source_accession:
-            args.source_accession = f"GenBank:{acc}"
+        seq, source, found = _from_record(args.from_)
+        accession = accession or found
     else:
-        seq = (Path(args.sequence_file).read_text(encoding="utf-8")
-               if args.sequence_file else args.sequence)
-    seq = "".join(seq.split())  # tolerate wrapped/whitespaced input
+        seq = Path(args.sequence_file).read_text(encoding="utf-8") if args.sequence_file else args.sequence
     data = build_skeleton(
-        args.name, args.type, seq, synonyms=args.synonym, note=args.note,
-        source_accession=args.source_accession, regulated_by=args.regulated_by,
-        collections=args.collection, typing=typing, hosts=args.host,
-        part_type=args.part_type, subtypes=like["subtypes"] if same else None,
-        so_term=like["so"] if same and not args.qualifier else None)
+        args.name, feature_type, "".join(seq.split()), synonyms=args.synonym, note=args.note,
+        source_accession=accession, regulated_by=args.regulated_by,
+        collections=args.collection, typing=typing or like.get("typing"), hosts=args.host,
+        part_type=part_type, subtypes=like.get("subtypes"), so_term=None if typing else like.get("so"))
     if source:
         data["provenance"]["sequence_source"] = source
     if args.variant_of:
         data["features"][0]["qualifiers"]["variant_of"] = args.variant_of
     if args.pmid:
         data["references"] = fetch_references(args.pmid)
-    if data["molecule_type"] == "protein" and not args.source_accession:
+    if data["molecule_type"] == "protein" and not accession:
         print("WARNING: protein parts must defer biology to UniProt — re-run with "
               "--source-accession UniProt:Pxxxxx (or NCBI:...). Do NOT annotate "
               "residue-level features; link to UniProt/InterPro/AlphaFold instead.",
               file=sys.stderr)
-    out = PARTS / "candidate" / f"{data['slug']}.json"
-    if out.exists():
-        sys.exit(f"refusing to overwrite existing {out}")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    print(f"wrote {out}")
+    if there := part_file(data["slug"]):
+        sys.exit(f"refusing to overwrite existing {there}")
+    print(f"wrote {write_part(data)}")
     print("Next: replace each FILL IN, write the description, and add what you have a source for\n"
           "(references, features inside it, functional_claims). Then:\n"
           f"    plasmidpedia check sources --slug {data['slug']}    # the deposit holds these bases\n"

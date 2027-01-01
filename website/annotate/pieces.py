@@ -5,14 +5,32 @@ import re
 from dataclasses import dataclass
 
 from Bio.Seq import Seq
-
 from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from exons import first_exon, split_gene
 from record import (
-    MIN_PIECE_BP, bounds, coverage_mask, _covered, _covered_by, finding, _frame_before, glows, is_piece_of_part, _join, _names, _overlap,
-    _overlap_span, _pct, _runs_in, _size, slug_of, _stops_after, top_parts, _translate)
+    MIN_PIECE_BP,
+    _covered,
+    _covered_by,
+    _frame_before,
+    _join,
+    _names,
+    _overlap,
+    _overlap_span,
+    _pct,
+    _runs_in,
+    _size,
+    _stops_after,
+    _translate,
+    bounds,
+    coverage_mask,
+    finding,
+    glows,
+    is_piece_of_part,
+    slug_of,
+    top_parts,
+)
 
 PERMUTED = ("cpEGFP", "cpsfGFP")       # parts that are circularly permuted already
 

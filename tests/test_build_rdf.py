@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import rdflib
+
 from plasmidpedia.build import rdf
 from plasmidpedia.build.rdf import effect
 from plasmidpedia.parts import read_part

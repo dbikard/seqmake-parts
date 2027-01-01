@@ -5,17 +5,18 @@ import json
 
 import pytest
 
-
 from helpers import EXAMPLE, PUC19, ROOT, _amp, _annotate, _changed, _coded, _file, _filler, _open, _part, _protein, engine
+from plasmidpedia.parts import read_part
 
 
 @engine
 def test_the_files_own_features_are_compared_and_kept(page):
+    import io
+
     from Bio import SeqIO
+    from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    from Bio.Seq import Seq
-    import io
     a, b = _amp(page)
     rec = SeqRecord(Seq(PUC19), id="mine", name="mine",
                     annotations={"molecule_type": "DNA", "topology": "circular"})
@@ -96,12 +97,12 @@ def test_the_files_own_start_codon_is_trusted_unless_a_tag_stands_before_it(page
 def test_a_gene_of_the_file_is_not_a_domain_on_the_other_strand(page):
     """A frame the file marks across REC2 of Cas9, read the other way, is no other name for REC2."""
     from Bio import SeqIO
+    from Bio.Data.CodonTable import standard_dna_table
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    from Bio.Data.CodonTable import standard_dna_table
     codon = {aa: c for c, aa in sorted(standard_dna_table.forward_table.items())}
-    protein = json.loads(next(ROOT.glob("parts/*/cas9.json")).read_text(encoding="utf-8"))["sequence"]
+    protein = read_part("cas9")["sequence"]
     a = 200 + 3 * 179
     rec = SeqRecord(Seq(PUC19[:200] + "".join(codon[x] for x in protein) + "TAA" + PUC19[200:]), id="mine", name="mine",
                     annotations={"molecule_type": "DNA", "topology": "circular"})
@@ -176,11 +177,12 @@ def test_a_tag_or_a_gene_of_the_file_before_the_protein_makes_a_fusion(page):
 
 @engine
 def test_a_gene_the_file_writes_in_exons_is_the_whole_gene(page):
+    import io
+
+    from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    import io
-    from Bio import SeqIO
     gene, intron = _coded(_changed("SAT1")), "GTATGT" + _filler(500, 985) + "TTTTTTAG"
     seq = _filler(300, 986) + gene[:10] + intron + gene[10:] + _filler(900, 987)
     rec = SeqRecord(Seq(seq), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
@@ -201,11 +203,12 @@ def test_six_histidines_in_a_promoter_of_the_file_are_no_tag(page):
 
 @engine
 def test_a_gene_of_the_file_in_the_frame_makes_a_fusion(page):
+    import io
+
+    from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    import io
-    from Bio import SeqIO
     ahead = "M" + _protein(500, 994)
     seq = _filler(300, 995) + _coded(ahead + _changed("EGFP")) + _filler(900, 996)
     for marked, title in ((True, False), (False, True)):
@@ -221,6 +224,7 @@ def test_a_gene_of_the_file_in_the_frame_makes_a_fusion(page):
 def test_a_gene_of_the_file_names_its_stretch_of_a_fusion(page):
     """EGFP-[678 aa], in a file that draws ATF6 there."""
     import io
+
     from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
@@ -262,6 +266,7 @@ def test_a_variant_that_the_file_names_and_the_copy_is_not(page):
 
 def test_a_feature_named_by_its_gene_says_what_it_is():
     from Bio.SeqFeature import SeqFeature, SimpleLocation
+
     from record import own_label
     f = SeqFeature(SimpleLocation(0, 9, 1), type="regulatory", qualifiers={"gene": ["EF1a"], "regulatory_class": ["terminator"]})
     assert own_label(f) == "EF1a terminator"

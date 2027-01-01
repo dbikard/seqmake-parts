@@ -3,10 +3,7 @@ selection, protein sourcing. (The NCBI BLAST orchestration is not unit-tested.)"
 
 from Bio.Seq import Seq
 
-
-from plasmidpedia.sources.finder import (
-    classify_location, divergence, locate_in_carrier, looks_named, pick_best,
-    protein_source)
+from plasmidpedia.sources.finder import classify_location, divergence, locate_in_carrier, looks_named, pick_best, protein_source
 
 Q = "ATGCAGTTCGGATCCGAATTCAAAGGTCTAGACCATGGCT"  # 40 bp, low internal repeat
 

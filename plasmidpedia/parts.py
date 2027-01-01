@@ -1,4 +1,4 @@
-"""The parts: where their files are and how to read them. Everything else asks here.
+"""The parts: where their files are, how to read them and how to write them. Everything else asks here.
 
 Each part is one JSON file that somebody wrote. Beside it are its GenBank file, built from the JSON, and for some a
 longer text (``.md``).
@@ -31,3 +31,15 @@ def read_part(slug: str, root: Path = ROOT) -> dict:
 def read_parts(root: Path = ROOT) -> Iterator[dict]:
     """Every part, one after the other."""
     return (json.loads(f.read_text(encoding="utf-8")) for f in part_files(root))
+
+
+def write_part(part: dict, file: Path | None = None, root: Path = ROOT) -> Path:
+    """Write a part the way every part file is written: to ``file``, else where its slug already is, else as a new part."""
+    file = file or part_file(part["slug"], root) or root / "parts" / "candidate" / f"{part['slug']}.json"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(as_written(part), encoding="utf-8")
+    return file
+
+
+def as_written(part: dict) -> str:
+    return json.dumps(part, indent=2, ensure_ascii=False) + "\n"

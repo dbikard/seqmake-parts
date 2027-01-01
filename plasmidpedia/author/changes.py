@@ -33,7 +33,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import DATA, ROOT
 
 CHANGES = DATA / "changes.json"
@@ -62,8 +62,7 @@ def parts_at(ref: str | None) -> tuple[dict[str, dict], dict]:
     that tree's retired.json."""
     if ref is None:
         parts = {}
-        for f in part_files():
-            d = json.loads(f.read_text(encoding="utf-8"))
+        for d in read_parts():
             parts[d["slug"]] = _summary(d)
         rf = DATA / "retired.json"
         return parts, (json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {})

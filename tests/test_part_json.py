@@ -6,17 +6,21 @@ from pathlib import Path
 
 from Bio import SeqIO
 
-
-from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
 from plasmidpedia.check.schema import problems
+from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
+from plasmidpedia.parts import as_written, part_files, read_part
 
 ROOT = Path(__file__).resolve().parent.parent
-GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "*" / "*.gb")))
+GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "**" / "*.gb"), recursive=True))
 
 
 def test_every_part_has_canonical_json():
-    jsons = sorted(glob.glob(str(ROOT / "parts" / "*" / "*.json")))
-    assert len(jsons) == len(GB_FILES) > 0
+    assert len(part_files()) == len(GB_FILES) > 0
+
+
+def test_every_part_file_is_written_alike():
+    """So that a change to a part shows as that change only."""
+    assert [f.name for f in part_files() if f.read_text(encoding="utf-8") != as_written(read_part(f.stem))] == []
 
 
 def test_json_round_trips_to_committed_gb():
@@ -109,14 +113,14 @@ def test_all_json_valid_against_schema():
 def test_camv_polya_parts_read_towards_the_polyadenylation_signal():
     """pCAMBIA carries the element on the bottom strand, beside a leftward hygromycin gene."""
     for slug in ("CaMV_polyA_signal", "CaMV_polyA_signal_177"):
-        seq = json.loads((ROOT / "parts" / "candidate" / f"{slug}.json").read_text(encoding="utf-8"))["sequence"].upper()
+        seq = read_part(slug)["sequence"].upper()
         assert "AATAAA" in seq
 
 
 def test_a_resistance_is_told_in_the_gb():
     """seqmake bundles the .gb files only, and reads a plasmid's resistances from them."""
     import json
-    for f in sorted((ROOT / "parts").glob("*/*.json")):
+    for f in part_files():
         d = json.loads(f.read_text(encoding="utf-8"))
         assert (f'/marker="{d["marker"]}"' if d.get("marker") else "") in f.with_suffix(".gb").read_text(encoding="utf-8"), f.stem
         if d.get("part_type") == "resistance" and not d.get("marker"):

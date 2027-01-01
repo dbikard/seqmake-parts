@@ -7,11 +7,12 @@ import pytest
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.parts import part_files
 from plasmidpedia.website import layout, stories
 
 FILES = sorted((ROOT / "stories").glob("*.json"))
 SCHEMA = Draft202012Validator(json.loads((ROOT / "schema" / "story.schema.json").read_text(encoding="utf-8")))
-SLUGS = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+SLUGS = {f.stem for f in part_files()}
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)

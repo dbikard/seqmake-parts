@@ -1,6 +1,5 @@
 """Vendored engine wheel, site build, Pyodide closure, I/O formats, and downloads."""
 
-from pathlib import Path
 import gzip
 import hashlib
 import io
@@ -9,13 +8,15 @@ import pickle
 import re
 import sys
 import zipfile
+from pathlib import Path
 
 import pytest
 
+from helpers import _IUPAC_RE, EXAMPLE, PUC19, ROOT, SIDECAR, WHEEL_DIR, _annotate, _coded, _filler, _part, engine
 from plasmidpedia import paths
+from plasmidpedia.parts import part_file, part_files
 from plasmidpedia.website import annotate, layout
 from plasmidpedia.website.fetch_pyodide import closure
-from helpers import EXAMPLE, PUC19, ROOT, SIDECAR, WHEEL_DIR, _IUPAC_RE, _annotate, _coded, _filler, _part, engine
 
 
 def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
@@ -188,8 +189,9 @@ def test_fasta_is_read_without_biopythons_file_formats(page):
 @engine
 def test_download_carries_common_names(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
-    from Bio import SeqIO
     import io
+
+    from Bio import SeqIO
     rec = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     pbla = next(f for f in rec.features if f.qualifiers.get("label") == ["Pbla"])
     assert "AmpR promoter" in pbla.qualifiers.get("synonym", [])
@@ -201,8 +203,9 @@ def test_the_download_says_that_a_piece_of_a_gene_is_a_piece(page):
     end = ("GATCTTCCTTCAGGTTATGACCATCTGTGCCAGTTCGTAATGTCTGGTCAACTTTCCGACTCTGAGAAACTTCTGGAATCG"
            "CTAGAGAATTTCTGGAATGGGATTCAGGAGTGGACAGAACGACACGGATATATAGTGGATGTGTCAAAACGCATACCATTT")      # the last 162 bases of aadD1
     r = _annotate(page, (">x\n" + "ACGGTTCATG" * 20 + end + "GGATTCACCA" * 20).encode(), "x.fasta")
-    from Bio import SeqIO
     import io
+
+    from Bio import SeqIO
     f = next(f for f in SeqIO.read(io.StringIO(r["genbank"]), "genbank").features if f.qualifiers["label"][0].startswith("aadD1"))
     assert f.qualifiers["note"] == ["Fragment of aadD1: positions 598-759 of 759. Not the whole part."]
     assert "synonym" not in f.qualifiers
@@ -211,8 +214,9 @@ def test_the_download_says_that_a_piece_of_a_gene_is_a_piece(page):
 @engine
 def test_the_download_says_what_a_whole_part_is(page):
     """In one sentence, for a person or an agent with the file alone; never on a changed part."""
-    from Bio import SeqIO
     import io
+
+    from Bio import SeqIO
     fs = list(SeqIO.read(io.StringIO(_annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)["genbank"]), "genbank").features)
     pbla = next(f for f in fs if f.qualifiers["label"][0] == "Pbla")
     assert " ".join(pbla.qualifiers["note"][0].split()) == page._cards["Pbla"]["about"]
@@ -249,6 +253,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
     """The packages left out of the browser's Python (fetch_pyodide.UNUSED) are not
     needed by an annotation."""
     import subprocess
+
     from plasmidpedia.website.fetch_pyodide import UNUSED
     code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import annotate_page as A; "
             "A.init(sys.argv[2]); A.annotate(open(sys.argv[3], 'rb').read(), 'a.fasta'); "
@@ -257,7 +262,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
     if d is None:
         import tempfile
         d = Path(tempfile.mkdtemp())
-        src = ROOT / "parts" / "candidate" / "PT7.gb"
+        src = part_file("PT7").with_suffix(".gb")
         (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
                           str(ROOT / "website" / "annotate"), str(d), str(EXAMPLE)],
@@ -270,6 +275,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
 def test_compiled_archives_are_deterministic_and_keep_the_modules():
     import io
     import zipfile
+
     from plasmidpedia.website.fetch_pyodide import compile_archive
     if sys.version_info[:2] != (3, 12):
         pytest.skip("the browser's Python is 3.12")
@@ -298,7 +304,7 @@ def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
 
 def test_page_notes_name_parts_and_sources_that_exist():
     notes = json.loads((ROOT / "data" / "page_notes.json").read_text(encoding="utf-8"))
-    slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    slugs = {f.stem for f in part_files()}
     assert set(notes["forms"]) <= slugs
 
 

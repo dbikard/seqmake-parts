@@ -9,16 +9,15 @@ Run after plasmidpedia/website/site.py; needs playwright and its chromium. Write
 from __future__ import annotations
 
 import base64
-import html
 import functools
+import html
 import json
 import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from plasmidpedia.paths import ASSETS, PAGES, ROOT
-
 from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.paths import ASSETS, PAGES, ROOT
 
 SIZE = {"width": 1200, "height": 630}
 WORKERS = 4

@@ -24,7 +24,7 @@ from plasmidpedia.paths import DATA, ROOT
 from plasmidpedia.website import source_text
 from plasmidpedia.website.annotate import ENGINE
 from plasmidpedia.website.claims import claim_html, copy_numbers, current_claims, linkify_source, reference_html
-from plasmidpedia.website.layout import E, NAME, REPO, SITE_URL, link, page, sign, suggest_button, tlabel
+from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, suggest_button, tlabel
 from plasmidpedia.website.people import credit_html
 from plasmidpedia.website.stories import common_name, story_html
 
@@ -112,7 +112,7 @@ def sourced_html(part: dict) -> str:
         say, link = E(source_text.sentence(s, n, protein)), E(source_text.name(s.main))
         out, whole = f'<p>{say.replace(link, _record_link(s.main), 1)}</p>', s.complete
     else:
-        first = source_text.first_sentence(text)
+        first = source_text.lead(text)
         out, whole = f"<p>{linkify_source(first)}</p>", first == text
     if s and s.others:
         same = f"Same {'residues' if protein else 'bases'}"

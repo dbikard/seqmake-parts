@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 
-
 from plasmidpedia.sources.web import client_name, http_headers, load_env, ncbi_params
 
 

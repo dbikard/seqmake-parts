@@ -1,7 +1,6 @@
 """plasmidpedia/check/library.py -- each check of the library quality gate can fail."""
 import json
 
-
 from plasmidpedia.check.library import change_token, findings, longest_orf
 
 PROMOTER = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"  # 46 bp, no long ORF

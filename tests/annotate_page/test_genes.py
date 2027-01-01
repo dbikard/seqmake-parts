@@ -18,10 +18,11 @@ def test_a_protein_with_another_end_is_told(page, flip):
     lost = said(dna[:3 * 352 + 1] + dna[3 * 352 + 2:])
     assert any("the reading frame shifts near its end" in t and not m for t, m, _ in lost), lost
     assert not said(dna)
-    from differences import differences
+    from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    from Bio.Seq import Seq
+
+    from differences import differences
     copy = _coded(q[:-3]) + _coded("PHK") + "TGA"
     f = SeqFeature(SimpleLocation(300, 300 + 3 * len(q), 1), type="CDS", qualifiers={"label": ["lacI"], "db_xref": ["https://w3id.org/seqmake/parts/part/lacI"],
                    "note": ["auto-annotated by seqmake", "not the part's own: the last 3 residues of 360"]})
@@ -55,10 +56,11 @@ def test_a_broken_resistance_gene_is_flagged_and_not_reported_as_carried(page):
 @pytest.mark.parametrize("flip", [False, True])
 @pytest.mark.parametrize("turn", [0, 500, 1300])
 def test_the_second_exon_of_a_gene_is_found(flip, turn):
-    from exons import split_gene
     from Bio.Seq import Seq
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
+
+    from exons import split_gene
     prot = "MEPVDPRLEPWKHPGSQPKTACTNCYCKKCCFHCQVCFMTKALGISYGRKKRRQRRR"
     code = {"M": "ATG", "E": "GAA", "P": "CCG", "V": "GTG", "D": "GAT", "R": "CGT", "L": "CTG", "W": "TGG", "K": "AAA", "H": "CAT",
             "G": "GGC", "S": "AGC", "Q": "CAG", "T": "ACC", "A": "GCG", "C": "TGC", "N": "AAC", "Y": "TAT", "F": "TTT", "I": "ATT"}
@@ -467,6 +469,7 @@ def test_a_quadruplet_codon_near_the_end_is_told(page):
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
+
     from differences import differences
     q = _part("LuxA").rstrip("*")
     s = _filler(300, 6251) + _coded(q[:356])[:1068] + "AGGG" + "CTATTATATTATGGCGGTGGCGGTAGCGGCGGTGGCGGTAGC" + _filler(300, 6252)

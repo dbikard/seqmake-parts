@@ -1,17 +1,17 @@
 """The page of a cloning site shows the enzymes that cut it, where, and the ends they leave."""
-import json
 import re
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.parts import read_part
 from plasmidpedia.website import part_page
 
 
 @pytest.fixture(scope="module")
 def rows():
-    seq = json.loads((next((ROOT / "parts").glob("*/MCS_pUC18_19.json"))).read_text(encoding="utf-8"))["sequence"]
+    seq = read_part("MCS_pUC18_19")["sequence"]
     html = part_page.cut_table(seq, part_page.cut_sites_of_parts()["MCS_pUC18_19"])
     return {r[0]: r[1:] for r in (re.sub(r"</?(code|span)[^>]*>", "", x).replace("</td><td>", "|").strip("|").split("|")
                                   for x in re.findall(r"<tr><td>(.*?)</td></tr>", html))}

@@ -6,10 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.model import replicons
+from plasmidpedia.parts import part_files
 
 DATA = replicons.load()
 SCHEMA = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))
-SLUGS = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+SLUGS = {f.stem for f in part_files()}
 HOSTS = {h["id"] if isinstance(h, dict) else h for h in json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]}
 
 

@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from plasmidpedia.parts import read_part
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 WHEEL_DIR = ROOT / "website" / "assets" / "annotate"
 
@@ -34,8 +36,7 @@ def _amp(page):
     return g["start"] - 1, g["end"]
 
 def _part(slug):
-    f = next((ROOT / "parts").glob(f"*/{slug}.json"))
-    return json.loads(f.read_text(encoding="utf-8"))["sequence"]
+    return read_part(slug)["sequence"]
 
 def _filler(n, seed):
     import random
@@ -68,6 +69,7 @@ def _open(aa, seed):
 def _file(whole, *features):
     """A GenBank file with a sequence and the features of its owner: (type, start, end, strand, qualifiers)."""
     import io
+
     from Bio import SeqIO
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation

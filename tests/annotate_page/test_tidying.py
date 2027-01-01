@@ -115,6 +115,7 @@ def test_a_run_of_tatata_is_no_piece_of_a_terminator(page):
 @engine
 def test_a_kozak_sequence_against_a_long_gene_is_chance(page):
     import random
+
     from Bio.Data.CodonTable import standard_dna_table
     from Bio.Seq import Seq
     codons = sorted(c for c in standard_dna_table.forward_table)

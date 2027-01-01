@@ -7,8 +7,27 @@ import re
 from seqmake.annotate.label_format import MAX_INLINE_CHANGES, WORN, canonical_library_name, change_tokens, piece_range
 
 from record import (
-    bounds, count_changes, _drop_changes, finding, is_piece_of_part, _is_whole, _join, _label, _names, open_intron, _overlap, own_label,
-    paper_numbers, rename, _rename_in_fusion, set_label, _size, slug_of, top_parts, _translate)
+    _drop_changes,
+    _is_whole,
+    _join,
+    _label,
+    _names,
+    _overlap,
+    _rename_in_fusion,
+    _size,
+    _translate,
+    bounds,
+    count_changes,
+    finding,
+    is_piece_of_part,
+    open_intron,
+    own_label,
+    paper_numbers,
+    rename,
+    set_label,
+    slug_of,
+    top_parts,
+)
 
 
 def known_form(f, rec, c: dict) -> dict | None:

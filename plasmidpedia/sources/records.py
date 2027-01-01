@@ -49,6 +49,7 @@ def _addgene_seq(pid: str) -> str:
     from io import StringIO
 
     from Bio import SeqIO
+
     from plasmidpedia.sources import addgene
     token = os.environ.get("ADDGENE_TOKEN", "").strip()
     if not token:

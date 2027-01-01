@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from plasmidpedia.check import descriptions as c
+from plasmidpedia.parts import read_parts
 
 GOOD = json.loads((Path(__file__).resolve().parent.parent / "schema" / "review_criteria.json").read_text(encoding="utf-8"))
 
@@ -55,5 +56,4 @@ def test_a_plain_source_passes(text):
 
 
 def test_no_part_talks_of_our_scripts():
-    parts = Path(__file__).resolve().parent.parent / "parts"
-    assert [x for f in parts.glob("*/*.json") for x in c.workshop_talk(json.loads(f.read_text(encoding="utf-8")))] == []
+    assert [x for d in read_parts() for x in c.workshop_talk(d)] == []

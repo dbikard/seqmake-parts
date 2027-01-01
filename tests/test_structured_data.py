@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-from plasmidpedia.website import browse, part_page
 from plasmidpedia.model import vocabulary
+from plasmidpedia.website import browse, part_page
 
 
 def _data(html: str) -> dict:

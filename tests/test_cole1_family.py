@@ -5,10 +5,11 @@ minimal origin). Every part carries its length's biological sub-features with
 the same coordinates, labels, types, strands, SO terms, notes and cited papers,
 plus one feature marking its family's difference from ColE1.
 """
-import json
 from pathlib import Path
 
 import pytest
+
+from plasmidpedia.parts import read_part
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -24,7 +25,7 @@ LENGTH_ONLY = {"replication start", "DnaA box", "pas (L strand)"}
 
 
 def load(slug):
-    return json.loads((ROOT / "parts" / FAMILY[slug][0] / f"{slug}.json").read_text(encoding="utf-8"))
+    return read_part(slug)
 
 
 def subfeatures(d):

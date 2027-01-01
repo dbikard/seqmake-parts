@@ -8,8 +8,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "website" / "annotate")]
-from plasmidpedia.website import swissprot
 import proteins  # noqa: E402
+from plasmidpedia.website import swissprot
 
 AA = "ACDEFGHIKLMNPQRSTVWY"
 

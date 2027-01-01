@@ -11,7 +11,6 @@ from pathlib import Path
 from plasmidpedia.paths import ROOT
 
 
-
 def store_dir(name: str) -> Path:
     override = os.environ.get("DNA_PARTS_SOURCES")
     if override:

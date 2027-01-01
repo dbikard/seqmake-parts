@@ -28,7 +28,6 @@ import sys
 import time
 
 from plasmidpedia.parts import read_part
-
 from plasmidpedia.sources.web import client_name, http_headers
 
 BLAST = "https://blast.ncbi.nlm.nih.gov/Blast.cgi"

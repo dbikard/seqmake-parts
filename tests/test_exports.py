@@ -1,7 +1,6 @@
 """The feature libraries for other programs hold the parts as the catalog has them."""
 import csv
 import io
-import json
 import zipfile
 from pathlib import Path
 
@@ -9,6 +8,7 @@ import pytest
 from Bio import SeqIO
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.parts import read_parts
 from plasmidpedia.website import exports
 
 
@@ -23,8 +23,7 @@ def out(tmp_path_factory):
 def ours():
     """name -> (sequence, protein?) of every part that is long enough."""
     found = {}
-    for f in (ROOT / "parts").glob("*/*.json"):
-        p = json.loads(f.read_text(encoding="utf-8"))
+    for p in read_parts():
         protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
         if len(seq) >= (exports.MIN_PROTEIN if protein else exports.MIN_DNA):
             found[p["features"][0]["qualifiers"]["label"][0]] = (seq, protein)

@@ -23,11 +23,9 @@ import json
 import re
 from dataclasses import dataclass
 
-from plasmidpedia.parts import part_files
-
 from plasmidpedia.check.descriptions import sentences
+from plasmidpedia.parts import part_files
 from plasmidpedia.sources.records import IGEM, NUC, PROT, UNIPARC, UNIPROT, stated_strand
-
 
 _DB = re.compile(r"(?:GenBank|NCBI(?: RefSeq)?(?: protein)?|UniProt(?:KB)?|UniParc|Addgene(?: plasmid)?|"
                  r"iGEM Registry(?: of Standard Biological Parts)?|protein)(?:[ :]|, )#?")
@@ -139,7 +137,7 @@ def _clauses(text: str) -> list[str]:
     return [c.strip().rstrip(".") for s in _sentences(text) for c in _split(s, ";")]
 
 
-def first_sentence(text: str) -> str:
+def lead(text: str) -> str:
     """The first sentence of a long text as written, or all of a short one."""
     return text if len(text) <= 200 else _sentences(text)[0]
 

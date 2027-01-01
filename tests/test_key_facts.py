@@ -8,10 +8,11 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.model import key_facts
+from plasmidpedia.parts import read_parts
 
 LIST = json.loads((ROOT / "schema" / "substances.json").read_text(encoding="utf-8"))
 HOSTS = json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]
-PARTS = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "parts").glob("*/*.json"))]
+PARTS = list(read_parts())
 CLAIMS = {f"{p['slug']}/{c['id']}": c for p in PARTS for c in p.get("functional_claims") or []}
 
 

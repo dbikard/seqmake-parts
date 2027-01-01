@@ -11,9 +11,8 @@ import re
 import urllib.request
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_parts
 from plasmidpedia.paths import DATA
-
 
 API = "https://www.fpbase.org/api/proteins/?format=json"
 MOST_CHANGES = 14
@@ -71,8 +70,7 @@ def proteins() -> dict[str, str]:
     """slug -> residues of every coding part of about the size of a fluorescent protein."""
     from Bio.Seq import Seq
     out = {}
-    for f in part_files():
-        part = json.loads(f.read_text(encoding="utf-8"))
+    for part in read_parts():
         q = "".join(part["sequence"].split()).upper()
         if part["molecule_type"] != "protein":
             if part["features"][0]["type"] != "CDS" or len(q) % 3:

@@ -30,17 +30,16 @@ Dry-run by default (mirrors ``author/merge_part.py``); ``--write`` applies. Stdl
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_file
-from plasmidpedia.paths import ROOT
-
 from plasmidpedia.author.merge_part import _fresh_id  # the one __vN claim-id convention
-
+from plasmidpedia.parts import part_file, write_part
+from plasmidpedia.paths import ROOT
 
 UNREACHABLE = {"abstract_only", "metadata_only", "inaccessible"}
 SOURCE_FIELDS = {"pmid", "doi", "url", "section", "figure", "table", "page"}
@@ -217,105 +216,78 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
     """Apply one verdict to its part record (mutated in place). Returns the outcome
     tag ('verified' / 'sources-pending' / 'flagged' / 'superseded') or ``False`` if
     the claim was not found. Appends human-readable lines to ``report``."""
-    claims = rec.get("functional_claims") or []
-    by_id = {c.get("id"): c for c in claims}
-    cid = verdict.get("claim_id")
-    claim = by_id.get(cid)
+    cid, action = verdict.get("claim_id"), verdict.get("correction_action") or "none"
+    claim = next((c for c in rec.get("functional_claims") or [] if c.get("id") == cid), None)
     head = f"  {verdict['part']}/{cid} [{verdict.get('correction_action')}]"
     if claim is None:
         report.append(f"{head}: SKIP (claim id not found)")
         return False
 
-    action = verdict.get("correction_action") or "none"
-    _annotate_axes(claim, verdict, date)
-    quote = verdict.get("evidence_quote") or ""
-    verified = _verified_ok(verdict)
+    def status(of: dict) -> str:
+        return _non_verified_status(verdict, of, write=write, report=report, file_requests=file_requests)
 
-    # ---- supersede: corrected NEW claim, old retained + flagged ----
+    _annotate_axes(claim, verdict, date)
     if action == "supersede":
         corrected = _corrected_label_value(claim, verdict.get("proposed_change") or {})
-        if corrected is None:
-            action = "downgrade_comment"  # nothing clean to write -> annotate instead
-            report.append(f"{head}: supersede had no parseable correction "
-                          f"-> downgrade_comment")
-        else:
-            taken = set(by_id)
-            new_id = _fresh_id(f"{cid}__v2", taken)
-            new = json.loads(json.dumps(claim))  # deep copy as the base
-            new["id"] = new_id
-            new["label"], new["value"] = corrected
-            if verdict.get("claim_type"):
-                new["type"] = verdict["claim_type"]
-            if quote:
-                _set_verified_quote(new, quote)
-            elif new.get("source", {}).get("quote_source") == "catalog-doc":
-                new["source"].pop("quote", None)      # our old wording says what was wrong
-                new["source"].pop("quote_source")
-            fixnote = _apply_source_fix(new, verdict.get("proposed_change") or {}, quote)
-            if fixnote:
-                report.append(f"{head}: {fixnote}")
-            new["supersedes"] = cid
-            new["superseded_by"] = None
-            new["analysis_status"] = ("verified" if verified
-                                      else _non_verified_status(verdict, new,
-                                           write=write, report=report,
-                                           file_requests=file_requests))
-            new["cross_checked"] = verified
-            new["last_checked"] = date
-            # the old claim is retained, deprecated and back-linked
-            claim["analysis_status"] = "flagged"
-            claim["cross_checked"] = False
-            claim["superseded_by"] = new_id
-            note = verdict.get("uncertainty_note") or "corrected"
-            claim["comment"] = f"superseded by {new_id}: {note}"
-            rec["functional_claims"].append(new)
-            report.append(f"{head}: superseded -> {new_id} "
-                          f"({new['analysis_status']}); old flagged")
+        if corrected:
+            new, fixed = _supersede(rec, claim, verdict, corrected, status)
+            report += [f"{head}: {fixed}"] * bool(fixed)
+            report.append(f"{head}: superseded -> {new['id']} ({new['analysis_status']}); old flagged")
             return "superseded"
+        action = "downgrade_comment"                # nothing clean to write: say so on the claim instead
+        report.append(f"{head}: supersede had no parseable correction -> downgrade_comment")
 
-    # ---- fix_metadata: in-place, reversible ----
+    told, note = "", {"comment": verdict["uncertainty_note"]} if verdict.get("uncertainty_note") else {}
     if action == "fix_metadata":
-        fixnote = _apply_source_fix(claim, verdict.get("proposed_change") or {}, quote)
-        if verified and quote:
-            _set_verified_quote(claim, quote)
-            claim["analysis_status"] = "verified"
-            claim["cross_checked"] = True
-        else:
-            claim["analysis_status"] = _non_verified_status(
-                verdict, claim, write=write, report=report,
-                file_requests=file_requests)
-            claim["cross_checked"] = False
-            if not fixnote:
+        fixed = _apply_source_fix(claim, verdict.get("proposed_change") or {}, verdict.get("evidence_quote") or "")
+        told = f"; {fixed}" if fixed else ""
+        if not _verify(claim, verdict, status):
+            if not fixed:
                 _settle_quote(claim, verdict)
-            if verdict.get("uncertainty_note"):
-                claim["comment"] = verdict["uncertainty_note"]
-        report.append(f"{head}: {claim['analysis_status']}"
-                      + (f"; {fixnote}" if fixnote else ""))
-        return claim["analysis_status"]
-
-    # ---- downgrade_comment: keep, lower confidence, attach note ----
-    if action == "downgrade_comment":
+            claim |= note
+    elif action == "downgrade_comment":
         _settle_quote(claim, verdict)
-        claim["comment"] = verdict.get("uncertainty_note") or claim.get("comment")
-        claim["analysis_status"] = _non_verified_status(
-            verdict, claim, write=write, report=report, file_requests=file_requests)
-        claim["cross_checked"] = False
-        report.append(f"{head}: {claim['analysis_status']} (comment attached)")
-        return claim["analysis_status"]
-
-    # ---- none: confirmed & clean -> verified, else status by reachability ----
-    if verified and quote:
-        _set_verified_quote(claim, quote)
-        claim["analysis_status"] = "verified"
-        claim["cross_checked"] = True
-    else:
-        claim["analysis_status"] = _non_verified_status(
-            verdict, claim, write=write, report=report, file_requests=file_requests)
-        claim["cross_checked"] = False
-        if verdict.get("uncertainty_note") and claim["analysis_status"] == "flagged":
-            claim["comment"] = verdict["uncertainty_note"]
-    report.append(f"{head}: {claim['analysis_status']}")
+        claim |= note
+        claim |= {"analysis_status": status(claim), "cross_checked": False}
+        told = " (comment attached)"
+    elif not _verify(claim, verdict, status) and claim["analysis_status"] == "flagged":
+        claim |= note
+    report.append(f"{head}: {claim['analysis_status']}{told}")
     return claim["analysis_status"]
+
+
+def _verify(claim: dict, verdict: dict, status) -> bool:
+    """Mark the claim verified, with the passage the verifier copied, when the verdict earns it; else give it the
+    status it deserves."""
+    if not _verified_ok(verdict):
+        claim |= {"analysis_status": status(claim), "cross_checked": False}
+        return False
+    _set_verified_quote(claim, verdict["evidence_quote"])
+    claim |= {"analysis_status": "verified", "cross_checked": True}
+    return True
+
+
+def _supersede(rec: dict, claim: dict, verdict: dict, corrected: tuple[str, dict], status) -> tuple[dict, str | None]:
+    """Add the corrected claim, and keep the old one, flagged and linked to it. Returns the new claim and what
+    changed in its source."""
+    quote, verified = verdict.get("evidence_quote") or "", _verified_ok(verdict)
+    new = copy.deepcopy(claim)
+    new["id"] = _fresh_id(f"{claim['id']}__v2", {c.get("id") for c in rec["functional_claims"]})
+    new["label"], new["value"] = corrected
+    if verdict.get("claim_type"):
+        new["type"] = verdict["claim_type"]
+    if quote:
+        _set_verified_quote(new, quote)
+    elif new.get("source", {}).get("quote_source") == "catalog-doc":      # our old wording says what was wrong
+        new["source"].pop("quote", None)
+        new["source"].pop("quote_source")
+    fixed = _apply_source_fix(new, verdict.get("proposed_change") or {}, quote)
+    new |= {"supersedes": claim["id"], "superseded_by": None}
+    new |= {"analysis_status": "verified" if verified else status(new), "cross_checked": verified}
+    claim |= {"analysis_status": "flagged", "cross_checked": False, "superseded_by": new["id"],
+              "comment": f"superseded by {new['id']}: {verdict.get('uncertainty_note') or 'corrected'}"}
+    rec["functional_claims"].append(new)
+    return new, fixed
 
 
 # ------------------------------------------------------------------------- driver
@@ -364,8 +336,7 @@ def main() -> None:
         if changed_any:
             summary["parts"] += 1
             if args.write:
-                path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n",
-                                encoding="utf-8")
+                write_part(rec, path)
 
     print("\n".join(report))
     print("\n" + ("APPLIED" if args.write else "DRY RUN") + " — "

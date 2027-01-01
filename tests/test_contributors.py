@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.model import contributors as C
+from plasmidpedia.parts import part_files
 
 JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825-0097",
         "work": [{"parts": ["ColE1"], "said": "Corrected the copy number.", "role": "did", "date": "2026-12-26", "link": "https://example.org/1"},
@@ -15,7 +16,7 @@ JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825
 
 
 def test_the_records_are_sound():
-    assert C.problems(C.load(), {f.stem for f in (ROOT / "parts").glob("*/*.json")}) == []
+    assert C.problems(C.load(), {f.stem for f in part_files()}) == []
 
 
 def test_what_is_wrong_is_told():

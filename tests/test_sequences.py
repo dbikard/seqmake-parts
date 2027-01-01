@@ -2,8 +2,7 @@
 human drops, classifying carrier-vs-standalone by role, and store keying."""
 
 
-from plasmidpedia.sources.sequences import (
-    classify_role, key_for, read_sequence_file)
+from plasmidpedia.sources.sequences import classify_role, key_for, read_sequence_file
 
 
 def test_read_raw_txt_strips_whitespace(tmp_path):

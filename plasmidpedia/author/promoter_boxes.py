@@ -9,11 +9,10 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 
 from plasmidpedia.model.promoter_boxes import predict
-from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.parts import read_part, read_parts
 
 
 def _part(slug: str) -> dict:
@@ -42,8 +41,7 @@ def main() -> int:
     tss = a.tss - 1 if a.tss else None
     if a.scan:
         n = 0
-        for jf in part_files():
-            d = json.loads(jf.read_text(encoding="utf-8"))
+        for d in read_parts():
             if d["features"][0]["type"] != "promoter" or d["molecule_type"] != "DNA" or _has_boxes(d):
                 continue
             r, why = predict(d["sequence"])

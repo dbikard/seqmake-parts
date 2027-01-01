@@ -1,10 +1,11 @@
 """The suggestion form, used as a visitor does: what it sends, and what it keeps back."""
-import json
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+
+from plasmidpedia.parts import read_part
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -103,7 +104,7 @@ def test_a_new_part_is_compared_with_the_catalog_before_it_is_sent(page):
     page.goto(page.base + "contribute/")
     page.click("main [data-suggest=missing]")
     assert page.evaluate("document.activeElement.id") == "sg-seq"
-    origin = json.loads((ROOT / "parts/candidate/pUC_ori.json").read_text(encoding="utf-8"))["sequence"]
+    origin = read_part("pUC_ori")["sequence"]
     other = origin[:300] + ("A" if origin[300] != "A" else "C") + origin[301:]
     for text, said in ((origin, "We have this one already: pUC ori."), (other, "Nearly the same as pUC ori: 1 base differs."),
                        ("GATTACACCTGAGTCA" * 10, "We found no part with this sequence.")):
@@ -136,7 +137,7 @@ def test_a_picked_sub_feature_says_what_it_is(page):
 
 def test_a_difference_of_the_copy_is_marked_as_one(site, page):
     """Not "EMCV IRES (32insA)", which may be the name of the part: the title gives the part, a tag the difference."""
-    ires = json.loads(next((ROOT / "parts").glob("*/EMCV_IRES.json")).read_text(encoding="utf-8"))["sequence"]
+    ires = read_part("EMCV_IRES")["sequence"]
     puc = "".join((site / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
     other = {"A": "C", "C": "A", "G": "T", "T": "G"}[ires[300]]
     seq = f"{puc}{ires[:32]}A{ires[32:]}{puc[600:680]}{ires[:300]}{other}{ires[301:]}"
@@ -161,7 +162,7 @@ def test_a_difference_of_the_copy_is_marked_as_one(site, page):
 
 def test_a_shortened_part_says_how_much_of_it_is_left(site, page):
     """"bom (1-100)" says nothing to who does not know that bom has 141 bases."""
-    seq = lambda slug: json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"]
+    seq = lambda slug: read_part(slug)["sequence"]
     puc = "".join((site / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
     ires = seq("EMCV_IRES")
     text = f"{puc[:2400]}{ires[:32]}A{ires[32:400]}{puc[2400:]}"               # it cuts the resistance gene in two

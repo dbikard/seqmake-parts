@@ -25,7 +25,6 @@ import os
 import sys
 from urllib.parse import urlsplit
 
-
 from plasmidpedia.sources.web import http_headers
 
 API_BASE = "https://api.developers.addgene.org"
