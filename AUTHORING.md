@@ -205,7 +205,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   no gene (no >= 300 bp ORF over 80% of it), a DNA part is >= 20 bp unless it is
   a real short element (an RBS, an operator), and a part holds only its element.
   `plasmidpedia check library` checks all of this; a part kept on purpose despite a
-  finding goes in its allow-list with the reason. Declare a contained part by a
+  finding goes in `data/exceptions.json` with the reason. Declare a contained part by a
   link on the main feature (`component="<name>"`, or `variant_of` / `sub_region_of`)
   or by a sub-feature labelled with that part's name over the copy — use the link
   when the sub-feature's label carries position information worth keeping

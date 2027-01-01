@@ -1,7 +1,7 @@
 PLtetO-1 is the synthetic TetR-repressible, anhydrotetracycline-inducible promoter of Lutz and Bujard (1997): the phage lambda PL promoter with two tetO2 operators.
 
 ## Origin
-Lutz and Bujard described PLtetO-1 in 1997 ([PMID 9092630](https://pubmed.ncbi.nlm.nih.gov/9092630/)). It is the phage lambda PL promoter with *tetO* sequences in place of the binding sites of the lambda cI repressor ([PMID 21261817](https://pubmed.ncbi.nlm.nih.gov/21261817/)). The sequence here is from their plasmid pZA3PLtetO-1 luc (GenBank U66309).
+Lutz and Bujard described PLtetO-1 in 1997 ([PMID 9092630](https://pubmed.ncbi.nlm.nih.gov/9092630/)). It is the phage lambda PL promoter with *tetO* sequences in place of the binding sites of the lambda cI repressor ([PMID 21261817](https://pubmed.ncbi.nlm.nih.gov/21261817/)).
 
 ## Properties
 - **-35** `TTGACA` (bases 20-25), the sigma-70 consensus, and **-10** `GATACT` (bases 43-48), 17 bp apart.

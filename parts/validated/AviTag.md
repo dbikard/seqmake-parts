@@ -16,7 +16,7 @@ In 1993 Schatz screened peptide libraries of over 10^9 clones for BirA substrate
 
 ## Use
 
-- One-step purification under native conditions of proteins biotinylated in insect Sf9 cells ([PMID 9750126](https://pubmed.ncbi.nlm.nih.gov/9750126/)).
+- One-step purification under native conditions of proteins that BirA biotinylated on a biotin acceptor peptide in insect Sf9 cells ([PMID 9750126](https://pubmed.ncbi.nlm.nih.gov/9750126/)).
 - Labelling of cell-surface proteins on living cells, with BirA added to the medium ([PMID 15897449](https://pubmed.ncbi.nlm.nih.gov/15897449/)). Monovalent streptavidin avoids cross-linking them ([PMID 16554831](https://pubmed.ncbi.nlm.nih.gov/16554831/)).
 - Chromatin immunoprecipitation of proteins biotinylated in mammalian cells by a similar short acceptor and co-expressed BirA ([PMID 14715286](https://pubmed.ncbi.nlm.nih.gov/14715286/)).
 

@@ -1,8 +1,7 @@
-"""Compare every reference with the paper it points at: title, authors, year and DOI. Says also
-which papers a claim cites that are not among the references of its part.
+"""Compare every reference with the paper it points at: title, authors, year and DOI.
 
     plasmidpedia check references              # report the references that differ
-    plasmidpedia check references --write      # correct those with a PubMed number
+    plasmidpedia check references --write      # correct those with a PubMed number, and add the cited papers that are missing
 
 A reference with a PubMed number is compared with PubMed, one with only a DOI with
 Crossref. A wrong author list on a right paper is easy to write and hard to see.
@@ -23,6 +22,7 @@ from plasmidpedia.parts import part_files
 import requests
 
 from plasmidpedia.author.new_part import fetch_references
+from plasmidpedia.check.library import cited_only
 
 
 
@@ -63,15 +63,8 @@ def pubmed(ids: list[str]) -> dict[str, dict]:
 
 
 def doi_of(ref: dict) -> str:
-    found = re.search(r"10\.\d{4,9}/[^\s;,]+", ref.get("comment") or "")
-    return found[0].rstrip(".)").lower() if found else ""
-
-
-def uncited(part: dict) -> list[str]:
-    """The papers its claims cite that are not among its references."""
-    known = {str(r.get("pubmed_id") or "") for r in part.get("references") or []}
-    return [f"claim {c['id']!r} cites PMID {p}, not among the references" for c in part.get("functional_claims") or []
-            if (p := str((c.get("source") or {}).get("pmid") or "")) and p not in known]
+    found = re.search(r"10\.\d{4,9}/[^\s,]+", ref.get("comment") or "")      # an old Wiley DOI has a ";" in it
+    return found[0].rstrip(".;").lower() if found else ""
 
 
 def crossref(doi: str) -> dict | None:
@@ -134,9 +127,12 @@ def main(argv: list[str] | None = None) -> int:
             parts[f]["references"][i] = {**r, **{k: new[k] for k in ("authors", "title", "journal") if new.get(k)},
                                          **({"comment": new["comment"]} if new.get("comment") else {})}
             fixed.add(f)
-    for f, p in parts.items():
-        for note in uncited(p):
-            print(f"note  {f.stem}: {note}")
+    if args.write and (wanted := {f: cited_only(p) for f, p in parts.items() if cited_only(p)}):
+        ids = sorted({i for missing in wanted.values() for i in missing})
+        new = {str(r["pubmed_id"]): r for i in range(0, len(ids), 100) for r in fetch_references(ids[i:i + 100])}
+        for f, missing in wanted.items():
+            parts[f]["references"] += [new[i] for i in missing if i in new]
+            fixed.add(f)
     for f in fixed:
         f.write_text(json.dumps(parts[f], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(refs)} references, {bad} differ" + (f", {len(fixed)} parts corrected" if args.write else "")

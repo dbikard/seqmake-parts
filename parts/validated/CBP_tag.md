@@ -7,7 +7,7 @@ The sequence is residues 578-603 of rabbit myosin light-chain kinase 2 (UniProt 
 
 ## Properties
 - Binds calmodulin with nanomolar affinity; the binding needs calcium ([PMID 9047344](https://pubmed.ncbi.nlm.nih.gov/9047344/)).
-- An N5A mutant of the 19-residue form (RWKKAFIAVSAANRFKKIS, residues 3-21 of this part with Asn7 changed to Ala) is reported to bind calmodulin about 1000-fold more tightly, with a KD of about 2 pM in the presence of calcium, reversible with EDTA ([PMID 26159704](https://pubmed.ncbi.nlm.nih.gov/26159704/)).
+- An N5A mutant of the 19-residue form (RWKKAFIAVSAANRFKKIS, residues 3-21 of this part with Asn7 changed to Ala) is reported to bind calmodulin about 1000-fold more tightly than the unmutated peptide, with a KD of about 2 pM in the presence of calcium, reversible with EDTA ([PMID 26159704](https://pubmed.ncbi.nlm.nih.gov/26159704/)).
 - cAMP-dependent protein kinase phosphorylates the tag, so purified fusions can be labelled directly with [gamma-32P]ATP ([PMID 9047344](https://pubmed.ncbi.nlm.nih.gov/9047344/)).
 
 ## Use

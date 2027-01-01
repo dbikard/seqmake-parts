@@ -9,7 +9,7 @@ T1 and T2 lie downstream of the 5S rRNA gene of rrnB, an operon sequenced by Bro
 - **Each works alone** in vivo ([PMID 6202587](https://pubmed.ncbi.nlm.nih.gov/6202587/); [PMID 1718749](https://pubmed.ncbi.nlm.nih.gov/1718749/)). When inverted, T1 is practically inactive and T2 is weaker; translation through the terminators radically lowers their efficiency ([PMID 1718749](https://pubmed.ncbi.nlm.nih.gov/1718749/)).
 - **NusA** raises termination at T1 in vitro to about the efficiency estimated in vivo ([PMID 2821282](https://pubmed.ncbi.nlm.nih.gov/2821282/)).
 - **Not absolute:** RNA polymerase modified by the phage lambda antiterminators N or Q reads through T1-T2 quite efficiently ([PMID 1719220](https://pubmed.ncbi.nlm.nih.gov/1719220/)).
-- **Phage polymerases:** T1 also stops T7 and SP6 RNA polymerases, through its hairpin and through a separate signal that begins with TATCTGTT (bases 45-52) ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
+- **Phage polymerases:** T1 also stops T7 RNA polymerase, through its hairpin and through a separate signal that begins with TATCTGTT (bases 45-52) ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
 
 ## Use
 Place it after the transcript to be ended, on the same strand. The pTrc expression vectors, for example, carry the rrnB terminators ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)).

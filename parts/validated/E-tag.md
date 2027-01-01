@@ -4,7 +4,7 @@ The E-tag is a 13-residue epitope tag (GAPVPYPDPLEPR), known from the phage-disp
 
 ## Origin
 
-The vector pCANTAB 5E carries the 13-residue E-tag sequence [PMID:20060473]. The part's sequence is the translation of the 39 bp annotated "E-tag" in the phagemid vector pG8SAET (GenBank AF130864, bases 316-354). The same 13 residues occur in human osteocalcin, at residues 58-70 of the precursor (UniProt P02818), which are residues 7-19 of the mature protein.
+The vector pCANTAB 5E carries the 13-residue E-tag sequence [PMID:20060473]. The phagemid vector pG8SAET also carries it (GenBank AF130864, bases 316-354). The same 13 residues occur in human osteocalcin, at residues 58-70 of the precursor (UniProt P02818), which are residues 7-19 of the mature protein.
 
 ## Properties
 

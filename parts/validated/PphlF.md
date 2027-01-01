@@ -4,12 +4,12 @@ A synthetic promoter that the TetR-family repressor **PhlF** switches off. The i
 
 ## Origin
 
-Stanton et al. (2014) built a library of 73 TetR-family repressors and synthetic promoters for a subset of them. For each promoter they placed an operator in the strong constitutive promoter J23119, at various positions around the −35 and −10; the PhlF operator was one already known from earlier work ([PMID 24316737](https://pubmed.ncbi.nlm.nih.gov/24316737/)). That operator, *phO*, comes from the *phlA* promoter of *Pseudomonas fluorescens* F113 ([PMID 12003942](https://pubmed.ncbi.nlm.nih.gov/12003942/)). The sequence here is from the synthetic plasmid ptevF-PhlF (GenBank KX353595).
+Stanton et al. (2014) built a library of 73 TetR-family repressors and synthetic promoters for a subset of them. For each promoter they placed an operator in the strong constitutive promoter J23119, at various positions around the −35 and −10; the PhlF operator was one already known from earlier work ([PMID 24316737](https://pubmed.ncbi.nlm.nih.gov/24316737/)). That operator, *phO*, comes from the *phlA* promoter of *Pseudomonas fluorescens* F113 ([PMID 12003942](https://pubmed.ncbi.nlm.nih.gov/12003942/)).
 
 ## Properties
 
 - **−35** `TTGACA` (bases 1-6) and **−10** `TATCGT` (bases 24-29), 17 bp apart.
-- **phO** (bases 6-29): 24 bp, two 8-base inverted repeats (`ATGATACG`, `CGTATCGT`) around 8 bases. It covers the last base of the −35, the whole spacer and the whole −10.
+- **phO** (bases 6-29): 24 bp, two 8-base imperfect inverted repeats (`ATGATACG`, `CGTATCGT`) around 8 bases. It covers the last base of the −35, the whole spacer and the whole −10.
 - **Repression:** a circuit in which Ptac drives PhlF gave an 85-fold range at PphlF in *E. coli* ([PMID 27298256](https://pubmed.ncbi.nlm.nih.gov/27298256/)).
 - **Induction:** DAPG destabilises the complex of PhlF with phO, while salicylate stabilises it ([PMID 12003942](https://pubmed.ncbi.nlm.nih.gov/12003942/)).
 

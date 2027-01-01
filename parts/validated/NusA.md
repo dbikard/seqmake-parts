@@ -11,11 +11,11 @@ The sequence is that of *E. coli* K-12 NusA (UniProt P0AFF6). NusA binds the RNA
 NusA is built from the following domains (PMID 21922055):
 
 - **NTD (1-137):** binds near the RNA exit channel of RNA polymerase. It is necessary and sufficient to enhance pausing (PMID 20600118).
-- **S1 (138-201), KH1 (202-276) and KH2 (277-344):** bind the nascent transcript.
+- **S1, KH1 and KH2:** bind the nascent transcript.
 - **AR1 (345-426):** binds the N protein of phage lambda.
 - **AR2 (427-495):** blocks RNA binding by the S1-KH1-KH2 region until it binds the C-terminal domain of the RNA polymerase alpha subunit (PMID 21742261).
 
-As a fusion partner, NusA acts like MBP: both are "holdases" that prevent aggregation of the attached protein, which then folds spontaneously or with chaperones (PMID 24942647). Heated to 45 °C or more, purified NusA forms soluble oligomers and gains chaperone activity (PMID 23907089).
+As a fusion partner, NusA acts like MBP: both are "holdases" that prevent aggregation of the attached protein. If that protein then folds, it does so spontaneously or with chaperones (PMID 24942647). Heated to 45-55 °C, purified NusA forms soluble oligomers and gains chaperone activity, which is lost after heating to 70 °C (PMID 23907089).
 
 ## Use
 
