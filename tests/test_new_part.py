@@ -74,7 +74,7 @@ def test_a_paper_as_pubmed_describes_it():
                                         "doi": "10.1016/S0021-9258(19)83828-0"}
 
 
-def test_a_variant_starts_with_its_differences_marked(tmp_path, monkeypatch, capsys):
+def test_a_variant_starts_with_its_differences_marked(monkeypatch):
     """One parent is written as a text, which is what the format asks for."""
     written = {}
     monkeypatch.setattr("plasmidpedia.author.new_part.write_part", lambda part: written.update(tidy(part)))
@@ -82,6 +82,5 @@ def test_a_variant_starts_with_its_differences_marked(tmp_path, monkeypatch, cap
     monkeypatch.setattr("sys.argv", ["new", "--name", "mTest", "--like", "mScarlet-I", "--variant-of", "mScarlet-I", "--sequence",
                                      parent["sequence"][:11] + "Y" + parent["sequence"][12:]])
     main()
-    assert written["links"] == {"variant_of": ["mScarlet-I"]} and not list(VALIDATOR.iter_errors(written))
+    assert written["links"] == {"variant_of": ["mScarlet-I"]} and written["hosts"] == ["FILL IN: where it is used, from schema/hosts.json (mScarlet-I has any)"]
     assert [f["name"] for f in written["features"]] == ["Y12 (F in mScarlet-I)"]
-    assert "where it is used (hosts, in mScarlet-I: any)" in capsys.readouterr().out

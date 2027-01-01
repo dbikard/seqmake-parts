@@ -184,6 +184,8 @@ def main() -> None:
     part = skeleton(args.name, seq, **{**like, **filed, **typing, **source}, synonyms=args.synonym, hosts=args.host, note=args.note,
                     collection=args.collection, records=[record] if record else [], links={k: v for k, v in links.items() if v},
                     references=[f"pmid:{n}" for n in args.pmid])
+    if not args.host:
+        part = tidy({**part, "hosts": ["FILL IN: where it is used, from schema/hosts.json" + (f" ({args.like} has {', '.join(said)})" if args.like and (said := read_part(args.like).get("hosts")) else "")]})
     if is_protein(part) and not record:
         print("No UniProt entry given. If the protein has one, add it (--record UniProt:P12345): its domains and active sites "
               "come from there. Designed proteins often have none.", file=sys.stderr)
@@ -195,8 +197,7 @@ def main() -> None:
     if args.pmid:
         write_papers(read_papers() | pubmed.papers(args.pmid))
     print(f"wrote {write_part(part)}")
-    hosts = "" if args.host else f" and where it is used (hosts{', in ' + args.like + ': ' + ', '.join(read_part(args.like).get('hosts', [])) if args.like else ''})"
-    print(f"Next: replace each FILL IN, say what it is{hosts}, and add what you have a source for\n"
+    print("Next: replace each FILL IN, and add what you have a source for\n"
           "(references, features inside it, statements). Then:\n"
           f"    plasmidpedia check sources --slug {part['slug']}    # the deposit holds these bases\n"
           f"    plasmidpedia source-text --slug {part['slug']}      # what the page will say of the source\n"

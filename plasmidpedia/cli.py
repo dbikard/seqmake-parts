@@ -24,6 +24,7 @@ GROUPS: dict[str, dict[str, tuple[str, str]]] = {
         "variants": ("author.variants", "the changes that make a part a variant of another"),
         "source-text": ("website.source_text", "what a part's page says first about its source"),
         "gaps": ("author.completeness", "facts a part lacks and similar parts have"),
+        "tidy": ("author.tidy", "write part files in the usual layout, after an edit by a program"),
         "retire": ("author.retire", "withdraw a part, keeping its address"),
         "changes": ("author.changes", "record renamed, changed and retired parts in data/changes.json"),
         "credit": ("author.credit", "add a contribution to contributors/, and list them"),
@@ -88,4 +89,8 @@ def main() -> int:
         print(f"no command {' '.join(words[:2])!r}; `plasmidpedia help` lists them", file=sys.stderr)
         return 2
     sys.argv = [f"plasmidpedia {name}", *words[len(name.split()):]]
-    return importlib.import_module("plasmidpedia." + COMMANDS[name][0]).main() or 0
+    module = importlib.import_module("plasmidpedia." + COMMANDS[name][0])
+    if {"-h", "--help"} & set(sys.argv) and not hasattr(module, "argparse"):     # it takes no options, and would just run
+        print(module.__doc__.strip())
+        return 0
+    return module.main() or 0

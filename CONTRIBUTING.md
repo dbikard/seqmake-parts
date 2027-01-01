@@ -41,7 +41,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
 5. **Run the checks.** `plasmidpedia check` builds the catalog, then checks everything (a few
-   minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
+   minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed the name or the sequence of a part we had, run `plasmidpedia changes record` first.
    Commit your change. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
@@ -70,7 +70,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
      "quote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
      "confidence": "high",
      "status": "pending",
-     "by": "<you, or your AI agent>"
+     "by": "<the AI agent that wrote it, if one did>"
    }
    ```
 
@@ -99,7 +99,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
    for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
    they show where the part begins and ends and which form is common. Neither is required. If several forms
-   circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
+   circulate, take the one most deposited plasmids carry and say so in the pull request, or say that you could not count them. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read [Is it a part?](AUTHORING.md#1-is-it-a-part) before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
 4. A statement on what it does (`statements`) needs a paper and its own words: see

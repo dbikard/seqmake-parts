@@ -1,12 +1,11 @@
 """The part files as they are in the catalog."""
 from plasmidpedia.check.schema import problems
-from plasmidpedia.model.part_format import as_text, tidy
-from plasmidpedia.parts import part_files, read_file, read_part
+from plasmidpedia.parts import part_files, read_part, untidy
 
 
 def test_every_part_file_is_written_alike():
     """So that a change to a part shows as that change only."""
-    assert [f.name for f in part_files() if f.read_text(encoding="utf-8") != as_text(tidy(read_file(f)))] == []
+    assert [f.stem for f in untidy(part_files())] == [], "the layout of these files is not the usual one: run plasmidpedia tidy"
 
 
 def test_every_part_is_sound():

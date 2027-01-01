@@ -350,6 +350,8 @@ def main() -> int:
         elif not s:
             print(f"{d['slug']}: shown as written: {text[:140]}" + ("\n    That is fine for a short text. AUTHORING.md, section 2, has the form that "
                   "the page can read and shorten." if a.slug else ""))
+    if a.slug:
+        return 0
     print(f"\n{n} source text(s): {short} with a short sentence ({complete} of them say all the text says, "
           f"{rows} list other records), {n - short} shown as written")
     return 0

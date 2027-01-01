@@ -51,7 +51,7 @@ It enters in one of three ways. The numbers are applied as written: just under i
 | **Shown to work** | a paper or preprint measured what it does, its exact sequence is in a public record, and others can reuse it on its own. One group is enough. |
 | **Completes a set** | other parts need it to work (the transposase of the piggyBac ends), or it is the missing member of a short published series. It still needs a public sequence and a source for what it does. |
 
-A part that enters because it was shown to work says so in its description until others use it: "Described by one lab so far", and "in a
+A part that enters because it was shown to work, by one lab, says so in its description until others use it: "Described by one lab so far", and "in a
 preprint" when that is the only source. From a library, take the members its authors recommend, not all.
 An element under 20 bases can match by chance: it waits if the annotation engine cannot ask for its exact sequence or its context.
 
@@ -159,9 +159,15 @@ Sequence alone rarely tells. The ends come from experiments: deletions, truncati
 alignment, a consensus or a depositor's annotation, say in the note that the end is provisional, and compare your positions with the
 annotation of an independent deposit. Do not shorten or lengthen a part on sequence evidence alone.
 
+**A bacterial promoter taken from its gene** begins at the outermost site of its regulator or at base -60, whichever is further, and ends at the
+start of transcription. The leader of the mRNA and its ribosome binding site are not in it. If most plasmids carry another span, that span is the
+main part ([above](#which-form-is-the-main-part)) and the note says where it begins and ends. What a vector adds, such as a lac operator behind the
+promoter, is a part of its own; the whole unit is one too only if it is used as such elsewhere.
+
 ### Evidence for a sub-feature
 
-A -35, a -10, a start or an operator has `"evidence": "experimental"` and cites the source of its position, or `"evidence": "predicted"`. A
+A -35, a -10, a start or an operator has `"evidence": "experimental"` and cites the paper that located it (a box drawn in a
+deposit, without such a paper, does not count), or `"evidence": "predicted"`. A
 predicted box is allowed only if `plasmidpedia promoter-boxes` finds exactly one reading (spacing and start after Harley and Reynolds 1987):
 
 1. a -35 and a -10 hexamer, 16 to 18 bases apart;
@@ -300,7 +306,7 @@ together, without the quotes, as `stories.json`.
 ## 9. Change or retire a part
 
 - **Record it.** Other programs copy names and sequences from here. After a new name, a new sequence or a retirement, run
-  `plasmidpedia changes record`; a pull request without it fails.
+  `plasmidpedia changes record`; a pull request without it fails. A part that is only new needs no record.
 - **Never just delete a part.** Its address is permanent. `plasmidpedia retire` writes `data/retired.json` (the date, the reason, what replaces it),
   moves its names to the replacement and lists what still points to it. The old address then explains what happened. A retired slug is never used again.
 - **A change to the format** of the files gets a number: `plasmidpedia build format --bump minor "what changed"`.
@@ -314,7 +320,8 @@ all checks pass: a source, a feature, a statement, a synonym, a clearer text.
 
 A person decides when
 
-- it changes **what the part is**: its name, its ends, splitting or joining parts;
+- it changes what a part we have **is**: its name, its ends, splitting or joining parts. In a new part, choose, and give the reason in the
+  pull request;
 - it replaces a statement that a second reader has confirmed, or the sequence disagrees with its source;
 - the source could not be opened, or a check fails and the reason is not clear.
 
