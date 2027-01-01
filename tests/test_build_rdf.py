@@ -52,7 +52,7 @@ def test_no_direction_is_guessed():
     """An activator is never said to repress: without a statement that gives the direction, the interaction is a control."""
     assert effect("TRE_promoter", {"rtTA"}) == "activator"
     assert effect("PLtetO-1", {"tetR"}) == "repressor"
-    assert effect("nisA_promoter", {"NisR"}) is None
+    assert effect("PtetR_pIMAY", {"TetR"}) is None
 
 
 def test_functional_claims_are_projected_with_provenance():
