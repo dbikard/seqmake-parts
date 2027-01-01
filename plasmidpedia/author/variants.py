@@ -1,7 +1,7 @@
 """Write the features that show how a variant differs from its original (see ``plasmidpedia/model/variants.py``).
 
-    plasmidpedia variants            # report
-    plasmidpedia variants --write    # add the missing features
+    plasmidpedia variants                   # the variants whose changes are not marked
+    plasmidpedia variants <slug> --write    # mark them, in one part or (without a slug) in all
 """
 from __future__ import annotations
 
@@ -49,15 +49,16 @@ def features_for(part: dict, original: dict) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug", nargs="*")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
     parts = load()
-    for p in parts.values():
+    for p in [parts[s] for s in a.slug] or parts.values():
         olds = originals(p, parts)
         if not olds:
             continue
         if not problem(p, parts):
-            if all(changes(o["sequence"].upper(), p["sequence"].upper()) is None for o in olds):
+            if a.slug and all(changes(o["sequence"].upper(), p["sequence"].upper()) is None for o in olds):
                 print(f"{p['slug']}: too different from {olds[-1]['slug']} to annotate")
             continue
         new = features_for(p, olds[-1])

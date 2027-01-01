@@ -40,7 +40,7 @@ def verify(data: dict) -> tuple[str, str]:
     protein = is_protein(data)
     accs = accessions(data)
     if not accs:
-        return "skipped", "no accession in sequence_source"
+        return "skipped", "NOT COMPARED: this program cannot fetch its source (it reads GenBank, NCBI, UniProt, UniParc, Addgene and iGEM). Compare it yourself"
     tried = []
     for kind, acc in accs:
         rec = fetch(kind, acc)
@@ -79,7 +79,7 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="print only failures")
     a = ap.parse_args()
     load_env()   # ADDGENE_TOKEN / NCBI_API_KEY from .env, so Addgene sources are checked
-    n = fails = warns = 0
+    n = fails = warns = skipped = 0
     for data in read_parts():
         if a.slug and data["slug"] not in a.slug:
             continue
@@ -89,7 +89,8 @@ def main() -> int:
         verdict, detail = verify(data)
         fails += verdict == "FAIL"
         warns += verdict == "warn"
+        skipped += verdict == "skipped"
         if verdict != "ok" or not a.quiet:
             print(f"{verdict:8} {data['slug']}: {detail}")
-    print(f"\n{n} sourced part(s) checked, {fails} failure(s), {warns} warning(s)")
+    print(f"\n{n - skipped} part(s) compared with their source, {fails} failure(s), {warns} warning(s); {skipped} not compared")
     return 1 if fails else 0

@@ -17,7 +17,9 @@ def paper(doi: str) -> dict:
         raise ValueError(f"DOI {doi} not found in Crossref")
     authors = ", ".join(f"{a['family']} {''.join(x[0] for x in a.get('given', '').replace('-', ' ').split())}".strip()
                         for a in m.get("author") or [] if a.get("family"))
-    journal = f"{(m.get('container-title') or [m.get('publisher', '')])[0]}. {m['issued']['date-parts'][0][0]}"
+    server = (m.get("institution") or [{}])[0].get("name") if m.get("type") == "posted-content" else None      # bioRxiv
+    journal = f"{server or (m.get('container-title') or [m.get('publisher', '')])[0]}. {m['issued']['date-parts'][0][0]}"
+    journal += " (preprint)" if server else ""
     journal += f";{m['volume']}" if m.get("volume") else ""
     journal += f"({m['issue']})" if m.get("issue") and m.get("volume") else ""
     journal += f":{m['page']}" if m.get("page") else ""

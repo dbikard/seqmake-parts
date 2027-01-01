@@ -29,6 +29,7 @@ from plasmidpedia.sources.records import IGEM, NUC, PROT, UNIPARC, UNIPROT, stat
 
 _DB = re.compile(r"(?:GenBank|NCBI(?: RefSeq)?(?: protein)?|UniProt(?:KB)?|UniParc|Addgene(?: plasmid)?|"
                  r"iGEM Registry(?: of Standard Biological Parts)?|protein)(?:[ :]|, )#?")
+_FPBASE = re.compile(r"FPbase '(?P<name>[^']+)'")
 _SPAN = re.compile(r",? ?(?:(?:bases|positions?|residues|nt|CDS) )?(?P<p>\()?(?P<c>complement\(|reverse complement of )?"
                    r"(?P<a>\d+)(?:\.\.|-|–)(?P<b>\d+)(?(p)\))(?!\.?\d)")
 _REVERSE = re.compile(r",? (?:\((?:reverse|complement|minus) strand\)|(?:on the )?(?:reverse|complement|minus) strand)"
@@ -59,13 +60,13 @@ _SEPARATOR = re.compile(r"(?:, and |, | and )(?:also )?(?:in )?(?:the (?:[a-z-]+
 # Parts of a record's description that date or grade the deposit rather than say what it is.
 _ABOUT_THE_DEPOSIT = re.compile(
     r"deposit|submitted|\b(?:oldest|earliest)\b|^complete |^partial |^(?:19|20)\d\d$|^[\d.]+ (?:aa|bp)$|reviewed|Swiss-Prot|"
-    r"sequence version|determined by|^created|^annotated|authors'|\.\.|\bUPI|\bPMID|\bdoi|\bresidues \d|\bcds$|^parts\.igem\.org", re.I)
+    r"sequence version|determined by|^fpbase\.org/|^created|^annotated|authors'|\.\.|\bUPI|\bPMID|\bdoi|\bresidues \d|\bcds$|^parts\.igem\.org", re.I)
 _CITATION = re.compile(r"^[A-Z][\w'’. -]+(?: et al\.| & [A-Z][\w'’-]+)? (?:19|20)\d\d[a-z]?$")
 
 
 @dataclass
 class Record:
-    db: str                    # GenBank, NCBI, NCBI protein, UniProt, UniParc, Addgene, iGEM
+    db: str                    # GenBank, NCBI, NCBI protein, UniProt, UniParc, Addgene, iGEM, FPbase
     acc: str
     about: str = ""            # what the record is, in the text's own words
     start: int | None = None
@@ -155,7 +156,9 @@ def _about(inside: str) -> tuple[str, bool]:
 
 
 def _accession(text: str, i: int, addgene: bool = False) -> tuple[str, str, int] | None:
-    """(database, accession, end) of the accession at ``i``."""
+    """(database, accession, end) of the accession at ``i``. FPbase has no accessions: the name of the protein stands for it."""
+    if m := _FPBASE.match(text, i):
+        return "FPbase", m["name"], m.end()
     m = _DB.match(text, i)
     named = m[0].strip(" :#,") if m else ""
     j = m.end() if m else i
@@ -345,7 +348,8 @@ def main() -> int:
             for r in s.others:
                 print(f"    {name(r)} | {r.about} | {where(r, length, protein)} | {r.differs or 'the same'}")
         elif not s:
-            print(f"no short sentence: {d['slug']}: {text[:140]}")
+            print(f"{d['slug']}: shown as written: {text[:140]}" + ("\n    That is fine for a short text. AUTHORING.md, section 2, has the form that "
+                  "the page can read and shorten." if a.slug else ""))
     print(f"\n{n} source text(s): {short} with a short sentence ({complete} of them say all the text says, "
           f"{rows} list other records), {n - short} shown as written")
     return 0

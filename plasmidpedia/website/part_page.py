@@ -97,6 +97,8 @@ def _capital(s: str) -> str:
 
 
 def _record_link(r: source_text.Record) -> str:
+    if r.db == "FPbase":
+        return link("https://www.fpbase.org/protein/" + re.sub(r"[^a-z0-9]+", "-", r.acc.lower()).strip("-") + "/", E(source_text.name(r)))
     url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
            "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
            "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")

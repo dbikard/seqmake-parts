@@ -76,8 +76,8 @@ dismiss an unexpected match of 16 bases or more: it often shows that one of the 
 
 ## 2. Where does the sequence come from?
 
-**A source is a public record that anyone can fetch again**: a database deposit, a paper (text, figure, supplement), a patent, or a UniParc
-entry. A map from a vendor or a lab (SnapGene, Benchling) is not one.
+**A source is a public record that anyone can fetch again**: a database deposit, an entry of UniParc, FPbase or the PDB, a paper (text, figure, supplement), or
+a patent. A map from a vendor or a lab (SnapGene, Benchling) is not one.
 
 - `sequence_source` names the record **the bases were taken from**. References about the element do not make a part sourced.
 - Take each form from the earliest public deposit that carries it exactly, and add it to `records` as `GenBank:<accession>`. `plasmidpedia find-source --slug <slug>` searches for it and
@@ -128,7 +128,8 @@ that of the entry, `plasmidpedia uniprot <slug>` decides in this order, and neve
 **Type and kind.** `type` is the word a bench scientist would use, one for each part, from `schema/part_types.json`. Tags, linkers and
 recombination sites also have `subtypes`, as many as fit.
 
-**Hosts.** `hosts` lists every group of organisms the part is **used in**, from `schema/hosts.json`; `any` stands alone. Where the gene comes
+**Hosts.** `hosts` lists every group of organisms the part is **used in**, from `schema/hosts.json`; `any` stands alone, for what works wherever it is
+expressed, such as a fluorescent protein or a tag. Where the gene comes
 from is no evidence of where it is used. A bacterial group other than `e_coli` needs a statement in the part whose source shows it working there.
 `bacteria` is added for a part with a broad range, or shown in a bacterium that has no entry of its own. A new group needs four parts with evidence.
 
@@ -188,7 +189,7 @@ carry the papers' numbers. Differences in a visitor's copy are always counted fr
 
 ### Variants
 
-A `variant_of` another part carries one `misc_feature` for each change, written by `plasmidpedia variants --write` and proved by the
+A `variant_of` another part carries one `misc_feature` for each change, written by `plasmidpedia new --variant-of`, or later by `plasmidpedia variants <slug> --write`, and proved by the
 library check: undoing them gives the original back.
 
 - The name says what is there, then what the original has: `V184 (A in blaTEM-1)`, `base T148 (C in ColE1)`, `extra GCC (not in X)`,

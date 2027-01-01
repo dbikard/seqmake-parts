@@ -146,18 +146,11 @@
       "description": "Other parts it has to do with (see below).",
       "properties": {
         "variant_of": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "minItems": 2
-            }
-          ],
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
           "description": "The part this one was made from."
         },
         "sub_region_of": {
@@ -696,7 +689,7 @@
           },
           "paper": {
             "type": "string",
-            "description": "The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. Also in 'references'.",
+            "description": "The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. If the passage you quote is in a preprint, name the preprint. Also in 'references'.",
             "pattern": "^(pmid:[1-9][0-9]*|doi:10\\.[0-9]{4,9}/\\S+)$"
           },
           "url": {

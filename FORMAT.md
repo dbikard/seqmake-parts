@@ -90,7 +90,7 @@ In `links`, each by the slug of the other part.
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
-| `variant_of` | text or list of texts |  | The part this one was made from. |
+| `variant_of` | list of texts |  | The part this one was made from. |
 | `sub_region_of` | list of texts |  | The longer part it is a piece of. |
 | `component` | list of texts |  | Parts it is made of. |
 | `cognate` | list of texts |  | Parts it works with, such as an origin and its replication protein. |
@@ -105,7 +105,7 @@ In `links`, each by the slug of the other part.
 | `type` | text | always | What kind of statement it is, from schema/statement_types.json. |
 | `says` | text | always | The statement, as a sentence. |
 | `value` | group |  | The same as data. Some kinds of statements have a fixed form (below); in the others it is free. |
-| `paper` | text |  | The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. Also in 'references'. |
+| `paper` | text |  | The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. If the passage you quote is in a preprint, name the preprint. Also in 'references'. |
 | `url` | text |  | Address of the source, when it has no PubMed number or DOI. |
 | `quote` | text |  | The passage, word for word. |
 | `quote_source` | one of `review`, `catalog-doc` |  | Left out when the quote was read in the paper itself. 'review': in a review that cites it. 'catalog-doc': it is our own wording. |

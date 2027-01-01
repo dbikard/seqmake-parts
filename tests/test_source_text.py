@@ -94,3 +94,8 @@ def test_every_page_says_only_what_its_text_says_and_keeps_the_text():
 def test_most_texts_have_a_short_sentence():
     read = [source_text.read(t, len(d["sequence"]), d["molecule"] == "protein") is not None for d, t in _parts()]
     assert sum(read) > 0.9 * len(read)
+
+
+def test_an_entry_of_fpbase_is_read_by_its_name():
+    s = read("FPbase 'ECFP' (fpbase.org/protein/ecfp; Heim et al. 1996), identical over 239 aa: an engineered fluorescent protein.", 239, True)
+    assert sentence(s, 239, True) == "From FPbase ECFP (Heim et al. 1996). All 239 residues match."
