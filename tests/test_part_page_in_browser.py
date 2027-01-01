@@ -5,16 +5,17 @@ import functools
 import http.server
 import json
 import shutil
-import sys
 import threading
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import build_site as b  # noqa: E402
+from plasmidpedia import paths
+from plasmidpedia.build.catalog import molecule
+from plasmidpedia.parts import read_part
+from plasmidpedia.website import layout, part_page
 
 SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a", "MCS_pUC18_19"]  # a short part, a protein, a map and many sub-features, a long protein, a cloning site
 WIDTHS = [390, 1024, 1300, 1440, 1920]
@@ -46,17 +47,17 @@ ROWS = """() => {
 def site(tmp_path_factory):
     out = tmp_path_factory.mktemp("site")
     assets = out / "assets"
-    shutil.copytree(b.FONTS, assets / "fonts")
-    shutil.copyfile(b.WIDGET, assets / "seqmake-part-view.js")
+    shutil.copytree(paths.ASSETS / "fonts", assets / "fonts")
+    shutil.copyfile(paths.ASSETS / "seqmake-part-view.js", assets / "seqmake-part-view.js")
     for name in ("site.js", "part.js", "suggest.js"):
-        shutil.copyfile(b.TEMPLATES / name, assets / name)
-    (assets / "site.css").write_text(b.site_css(), encoding="utf-8")
+        shutil.copyfile(paths.PAGES / name, assets / name)
+    (assets / "site.css").write_text(layout.site_css(), encoding="utf-8")
     parts = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
     for slug in SLUGS:
         d = out / "parts" / slug
         d.mkdir(parents=True)
-        mol = b.build_molecule_json(ROOT / "parts" / parts[slug]["status"] / f"{slug}.gb")
-        (d / "index.html").write_text(b.part_page(parts[slug], mol), encoding="utf-8")
+        mol = molecule(read_part(slug))
+        (d / "index.html").write_text(part_page.part_page(parts[slug], mol), encoding="utf-8")
     return out
 
 

@@ -31,22 +31,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
 
       - name: Import UniProt features (fails if the fetch fails)
-        run: python tools/import_uniprot_features.py
+        run: plasmidpedia uniprot
 
-      - name: Rebuild generated artifacts
-        run: |
-          python tools/build_gb.py
-          python tools/build_catalog.py
-          python tools/build_rdf.py
-
-      - name: Validate (schema + SHACL + tests) before proposing changes
-        run: |
-          python tools/validate_parts.py
-          pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
-          pytest tests/ -q
+      - name: Rebuild what is generated, then run every check
+        run: plasmidpedia check
 
       - name: Push the refreshed cache to a branch and ask for a review
         env:

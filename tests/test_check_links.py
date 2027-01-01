@@ -1,11 +1,9 @@
-"""The Markdown relative-link guard (tools/check_links.py)."""
-import sys
+"""The Markdown relative-link guard (plasmidpedia/check/links.py)."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-from check_links import broken_links, tracked_md  # noqa: E402
+from plasmidpedia.check.links import broken_links, tracked_md
 
 
 def test_valid_relative_link_passes(tmp_path):

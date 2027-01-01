@@ -1,10 +1,7 @@
 """The content guard: catalog part text is lab-agnostic and tool-agnostic."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from check_content import FORBIDDEN, scan  # noqa: E402
+from plasmidpedia.check.content import FORBIDDEN, scan
 
 
 def test_catalog_part_content_is_clean():

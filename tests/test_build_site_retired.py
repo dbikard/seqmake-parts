@@ -1,10 +1,7 @@
-"""tools/build_site.py: a retired part's permanent IRI still resolves to a page."""
-import sys
-from pathlib import Path
+"""a retired part's permanent IRI still resolves to a page."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from build_site import retired_page  # noqa: E402
+from plasmidpedia.website.browse import retired_page
 
 ENTRY = {"slug": "Pold", "name": "Pold", "retired": "2026-11-30", "replaced_by": "Pa",
          "reason": "Merged into Pa.", "iri": "https://w3id.org/seqmake/parts/part/Pold"}
@@ -24,9 +21,10 @@ def test_retired_page_without_a_successor_has_no_link():
 
 def test_every_former_slug_leads_to_a_part():
     import json
-    from build_site import ROOT, renamed_slugs
+    from plasmidpedia.paths import ROOT
+    from plasmidpedia.website.browse import renamed_slugs
     parts = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
-    retired = set(json.loads((ROOT / "retired.json").read_text(encoding="utf-8")))
+    retired = set(json.loads((ROOT / "data" / "retired.json").read_text(encoding="utf-8")))
     gone = {old: new for old, new in renamed_slugs().items() if new not in parts | retired}
     assert gone == {}
     assert renamed_slugs()["acrII4A"] == "AcrIIA4"

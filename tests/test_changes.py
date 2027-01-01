@@ -1,9 +1,6 @@
 import hashlib
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from changes import diff  # noqa: E402
+from plasmidpedia.author.changes import diff
 
 
 def _s(name, seq, syn=()):

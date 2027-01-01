@@ -5,9 +5,8 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import papers  # noqa: E402
-import store_location  # noqa: E402
+from plasmidpedia.sources import papers
+from plasmidpedia.sources import local_store
 
 
 @pytest.fixture
@@ -17,7 +16,7 @@ def lib(tmp_path, monkeypatch):
     monkeypatch.setattr(papers, "REQUESTS", tmp_path / "REQUESTS.md")
 
     def run(*argv):
-        monkeypatch.setattr(sys, "argv", ["papers.py", *map(str, argv)])
+        monkeypatch.setattr(sys, "argv", ["sources/papers.py", *map(str, argv)])
         return papers.main()
     return tmp_path, run
 
@@ -116,4 +115,4 @@ def test_spreadsheet_text(tmp_path):
 
 def test_the_store_can_be_kept_elsewhere(tmp_path, monkeypatch):
     monkeypatch.setenv("DNA_PARTS_SOURCES", str(tmp_path))
-    assert store_location.store_dir("papers") == tmp_path / "papers"
+    assert local_store.store_dir("papers") == tmp_path / "papers"

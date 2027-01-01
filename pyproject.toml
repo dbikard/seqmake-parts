@@ -1,7 +1,38 @@
-# Settings for ruff, which CI runs: `ruff check`. This repository is not a Python package.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plasmidpedia"
+version = "0"                   # the catalog has releases (releases.json), the code has none
+description = "The catalog of DNA parts behind plasmidpedia.github.io, and the code that checks and publishes it"
+requires-python = ">=3.12"
+# Pinned: another version of rdflib or Biopython would write the same facts differently, and every generated file would change.
+dependencies = [
+    "biopython==1.87",
+    "jsonschema==4.26.0",
+    "Markdown==3.10.2",
+    "pyshacl==0.28.1",
+    "rdflib==6.3.2",
+    "requests==2.33.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff==0.17.8", "playwright"]
+
+[project.scripts]
+plasmidpedia = "plasmidpedia.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["plasmidpedia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "website/annotate"]
+
 [tool.ruff]
 target-version = "py312"
-extend-exclude = ["docs/assets", "proposals"]
+extend-exclude = ["website/assets"]
 
 [tool.ruff.lint]
 # real faults only (unused or undefined names, syntax), no opinion on style

@@ -6,8 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-import contributors as C  # noqa: E402
+from plasmidpedia.model import contributors as C
 
 JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825-0097",
         "work": [{"parts": ["ColE1"], "said": "Corrected the copy number.", "role": "did", "date": "2026-12-26", "link": "https://example.org/1"},
@@ -39,7 +38,7 @@ def test_authors_for_the_citation():
 
 
 def test_a_release_names_the_contributors_after_the_first_author():
-    from release import with_authors
+    from plasmidpedia.maintain.release import with_authors
     cff = (ROOT / "CITATION.cff").read_text()
     david = {"id": "d", "name": "David Bikard", "work": [{}]}
     once = with_authors(cff, [JANE, david])
@@ -51,7 +50,7 @@ def _pages(tmp_path, people):
     (tmp_path / "people").mkdir()
     for p in people:
         (tmp_path / "people" / f"{p['id']}.json").write_text(json.dumps(p))
-    code = ("import sys; sys.path.insert(0, 'tools'); import build_site as B; from pathlib import Path; o = Path(sys.argv[1]); o.mkdir();"
+    code = ("import sys; from plasmidpedia.website import people as B; from pathlib import Path; o = Path(sys.argv[1]); o.mkdir();"
             "print(B.contributor_pages(o, {'PT7': 'T7 promoter'})); print(B.credit_html('ColE1'))")
     return subprocess.run([sys.executable, "-c", code, str(tmp_path / "out")], cwd=ROOT, text=True, capture_output=True, check=True,
                           env={**os.environ, "CONTRIBUTORS": str(tmp_path / "people")}).stdout
@@ -89,24 +88,25 @@ def test_with_nobody_listed_the_page_invites(tmp_path):
 
 
 def test_a_citation_names_a_release_only_if_it_holds_this_sequence(monkeypatch):
-    import build_site as B
+    from plasmidpedia.maintain import release
+    from plasmidpedia.website import part_page
     part = {"slug": "x", "name": "X", "sequence": "acgt"}
-    monkeypatch.setattr(B, "_released", lambda: ("2026.12.26", {"x": B.release.fingerprint({"sequence": "ACGT"})}))
-    assert B.citation(part) == "X. Plasmidpedia, release 2026.12.26. https://w3id.org/seqmake/parts/part/x"
+    monkeypatch.setattr(part_page, "_released", lambda: ("2026.12.26", {"x": release.fingerprint({"sequence": "ACGT"})}))
+    assert part_page.citation(part) == "X. Plasmidpedia, release 2026.12.26. https://w3id.org/seqmake/parts/part/x"
     for other in ({**part, "sequence": "ACGA"}, {**part, "slug": "new"}):
-        assert "release" not in B.citation(other) and "Plasmidpedia, " in B.citation(other)
+        assert "release" not in part_page.citation(other) and "Plasmidpedia, " in part_page.citation(other)
 
 
 def test_the_contributors_are_one_click_from_every_page():
-    import build_site as B
-    assert 'href="../../contributors/">Contributors</a>' in B.page("x", "A page.", "", "../../")
-    home = (ROOT / "tools" / "site_templates" / "index.html").read_text()
+    from plasmidpedia.website import layout
+    assert 'href="../../contributors/">Contributors</a>' in layout.page("x", "A page.", "", "../../")
+    home = (ROOT / "website" / "pages" / "index.html").read_text()
     assert 'href="contributors/"' in home and "without giving your name" in home
 
 
 def test_what_is_counted_is_on_the_privacy_page_linked_from_every_page():
-    import build_site as B
-    T = ROOT / "tools" / "site_templates"
-    assert 'href="../privacy/">Privacy</a>' in B.page("x", "A page.", "", "../")
-    assert 'id="counted"' in (T / "privacy.html").read_text() and "../privacy/#counted" in (T / "annotate" / "index.html").read_text()
+    from plasmidpedia.website import layout
+    T = ROOT / "website" / "pages"
+    assert 'href="../privacy/">Privacy</a>' in layout.page("x", "A page.", "", "../")
+    assert 'id="counted"' in (T / "privacy.html").read_text() and "../privacy/#counted" in (ROOT / "website" / "annotate" / "index.html").read_text()
     assert "GoatCounter" not in (T / "about.html").read_text()

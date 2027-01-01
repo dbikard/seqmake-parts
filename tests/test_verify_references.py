@@ -1,10 +1,7 @@
-"""tools/verify_references.py: a reference is compared with the paper it points at."""
-import sys
-from pathlib import Path
+"""plasmidpedia/check/references.py: a reference is compared with the paper it points at."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from verify_references import differences, uncited  # noqa: E402
+from plasmidpedia.check.references import differences, uncited
 
 REAL = {"title": "Complete sequence of pSC101.", "year": "1984", "authors": ["Bernardi", "Müller"], "doi": "10.1093/nar/12.24.9415"}
 REF = {"title": "Complete sequence of pSC101", "authors": "Bernardi A, Mueller B", "journal": "Nucleic Acids Res. (1984)", "comment": "doi:10.1093/nar/12.24.9415"}

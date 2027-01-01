@@ -1,10 +1,7 @@
-"""tools/verify_sources.py: which records a part's sequence_source names."""
-import sys
-from pathlib import Path
+"""plasmidpedia/check/sources.py: which records a part's sequence_source names."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from verify_sources import accessions  # noqa: E402
+from plasmidpedia.check.sources import accessions
 
 
 def _part(src, xrefs=()):
@@ -24,7 +21,7 @@ def test_genbank_uniprot_and_igem_are_read():
 
 
 def test_stated_strand_reads_each_accessions_own_text():
-    from verify_sources import stated_strand
+    from plasmidpedia.check.sources import stated_strand
     assert stated_strand("J02459 (lambda) complement(38588..38682), identical", "J02459") == "reverse"
     assert stated_strand("U00096 (E. coli) 2090099..2090150, forward strand", "U00096") == "forward"
     src = "JN635500 complement(4010..4059); also KX353595 2805..2839"
@@ -33,7 +30,7 @@ def test_stated_strand_reads_each_accessions_own_text():
 
 
 def test_stated_strand_reads_complement_wording_and_each_mention():
-    from verify_sources import stated_strand
+    from plasmidpedia.check.sources import stated_strand
     assert stated_strand("X51962 (HK022), complement strand positions 229..486", "X51962") == "reverse"
     assert stated_strand("identical to LT827129 (complement of 26034-26422)", "LT827129") == "reverse"
     src = "NC_001139.9 (chr VII, identical to BK006941) 883811..884477, reverse strand"

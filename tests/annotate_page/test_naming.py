@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-import build_site
+from plasmidpedia.website import annotate, stories
 from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
 
 
@@ -50,7 +50,7 @@ def test_a_published_relative_gets_its_own_name(page, prot, name):
 
 
 def test_named_proteins_fit_the_parts_they_are_written_against():
-    for name, p in json.loads((ROOT / "named_proteins.json").read_text())["proteins"].items():
+    for name, p in json.loads((ROOT / "data" / "named_proteins.json").read_text())["proteins"].items():
         _changed(p["part"], *p["changes"])
         assert p["url"].startswith("https://www.fpbase.org/protein/"), name
 
@@ -275,7 +275,7 @@ def test_names_are_compared_word_by_word(page):
 
 
 def test_the_protein_of_the_worm_gfp_has_its_name():
-    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
+    named = json.loads((ROOT / "data" / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
     part = json.loads(next(ROOT.glob("parts/*/GFP_Fire_introns.json")).read_text())
     exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
     from Bio.Seq import Seq
@@ -317,7 +317,7 @@ def test_a_gene_of_the_same_family_is_a_relative(page):
 
 @engine
 def test_a_natural_histone_is_not_a_changed_one(page):
-    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
+    named = json.loads((ROOT / "data" / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
     s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
     f = next(f for f in _annotate(page, s)["insights"]["findings"] if "H2B" in f["title"])
     assert f["kind"] == "named" and f["source"].startswith("UniProt")
@@ -392,9 +392,8 @@ def test_a_shortened_rtta_is_no_changed_tta(page):
 
 
 def test_a_markers_promoter_is_not_called_the_marker():
-    import build_site
-    assert build_site.common_name({"slug": "PURA3", "feature_type": "promoter", "marker": "URA3"}) == ""
-    assert build_site.common_name({"slug": "URA3", "feature_type": "CDS", "marker": "URA3"}) == "URA3"
+    assert stories.common_name({"slug": "PURA3", "feature_type": "promoter", "marker": "URA3"}) == ""
+    assert stories.common_name({"slug": "URA3", "feature_type": "CDS", "marker": "URA3"}) == "URA3"
 
 
 @engine
@@ -547,7 +546,7 @@ def test_a_relative_of_clover_without_its_chromophore_is_told(page):
 def test_a_fusion_of_two_forms_names_each_at_its_place(page, clip_first):
     """CLIPf and SNAPf take different substrates: the fusion's name must not swap or repeat them."""
     snap = _changed("SNAPf")
-    kin = {r[0]: r[1].split() for r in build_site._NAMED["SNAPf"]}
+    kin = {r[0]: r[1].split() for r in annotate._NAMED["SNAPf"]}
     clip = _changed("SNAPf", *kin["CLIPf"])
     a, b = (clip, snap) if clip_first else (snap, clip)
     prot = _changed("T7_tag") + _protein(33, 2333) + a + _protein(85, 2334) + b + _changed("Twin_Strep_tag")

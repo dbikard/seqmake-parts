@@ -1,4 +1,4 @@
-<img src="docs/assets/logo/logo.svg" alt="" width="96">
+<img src="website/assets/logo/logo.svg" alt="" width="96">
 
 # Plasmidpedia
 
@@ -53,7 +53,7 @@ To make the change yourself, or have your AI agent make it: [`CONTRIBUTING.md`](
   [`catalog.json`](https://plasmidpedia.github.io/catalog.json) everything but the sequences, and
   `https://plasmidpedia.github.io/parts/files/<slug>.json` one whole part (also `.gb`, `.fasta`, `.ttl`).
   [`FORMAT.md`](FORMAT.md) says what each field means.
-- **As a graph:** [`catalog.ttl`](catalog.ttl), in SBOL3 and the Sequence Ontology
+- **As a graph:** [`catalog.ttl`](https://plasmidpedia.github.io/catalog.ttl), in SBOL3 and the Sequence Ontology
   ([example queries](guides/QUERIES.md), [how it is built](guides/RDF.md)).
 - **With an AI agent:** point it to [`llms.txt`](https://plasmidpedia.github.io/llms.txt). It says where to look and how
   far to trust what it finds.
@@ -70,14 +70,15 @@ Every correction and every part is welcome. Read only the guide for what you wan
 | You want to | Read |
 |---|---|
 | correct a statement, add a fact, or add one part | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| add many parts, or know every rule for a part | [`AUTHORING.md`](AUTHORING.md), then [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
+| add many parts, or know every rule for a part | [`AUTHORING.md`](AUTHORING.md) |
+| merge the work of others, or make a release | [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
 | work on the website, the annotation page or the checks | [`DEVELOPING.md`](DEVELOPING.md) |
 | send an AI agent | [`AGENTS.md`](AGENTS.md) |
 | know how statements are scored and checked | [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md) |
 | review the text of parts | [`guides/REVIEW.md`](guides/REVIEW.md) |
 
-A part's record is its `<slug>.json`, checked against [`schema/part.schema.json`](schema/part.schema.json). The other
-files are generated from it, and CI checks that they are up to date.
+The data and the programs are kept apart: `parts/`, `stories/` and `data/` are what people write, `plasmidpedia/` is the program that
+checks it and builds the rest, `website/` is what runs in the browser. `plasmidpedia help` lists the commands.
 
 ## License
 

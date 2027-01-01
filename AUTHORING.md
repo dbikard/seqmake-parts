@@ -2,7 +2,7 @@
 
 **This is the single source of truth for what a part is and how it is defined,
 added, and validated** — the standard operating procedure for the `/add-part`
-agent and for human contributors alike. [`guides/MAINTAINING.md`](guides/MAINTAINING.md) is
+agent and for human contributors alike. [`CONTRIBUTING.md`](CONTRIBUTING.md) is
 the practical on-ramp (how to submit a contribution) and
 [`schema/part.schema.json`](schema/part.schema.json) is the machine contract for a
 record; both defer to this document for the rules. When they disagree, this wins.
@@ -18,7 +18,7 @@ rest. Author content; never hand-edit generated files.
   `functional_claims`) and, for a validated part, `parts/validated/<slug>.md`
   (prose). Prose lives in Markdown, *not* in the JSON.
 - **Generated, never edited:** `<slug>.gb` (from the JSON), `catalog.json`,
-  `catalog.ttl`, `catalog.jsonld`, and the `docs/` site.
+  `index.json`, `llms.txt`, the RDF and the website.
 
 **What a part is (the principle the rest derives from).** A part is a sequence that is
 both **functionally coherent** — it performs *one* functional class, whether as a single
@@ -43,12 +43,12 @@ step 1. Evidence that a span is "used as a unit": a registry/standard identifier
 conventional name, primary literature or common constructs deploying *just* that span, or
 a recognized minimal/standard form — in **≥2 independent contexts**. A **composite part**
 is one contiguous sequence deployed as a single unit; a **collection**
-(`collections.json`) is a published series, never itself one sequence — same
+(`data/collections.json`) is a published series, never itself one sequence — same
 function ≠ a part unless it ships as one sequence.
 
 **Candidate** and **validated** say only whether a part has a curated documentation page.
 Most candidates are complete records: sourced, annotated, with references and claims. A part
-that also gains a curated `.md` moves to `parts/validated/` and is **validated**. `tools/validate_parts.py` enforces the
+that also gains a curated `.md` moves to `parts/validated/` and is **validated**. `plasmidpedia check schema` enforces the
 *machine-checkable* part of that bar: sourced provenance, an SO-typed main
 feature, ≥1 cited reference, ≥1 functional_claim with a cited source (or a
 page that cites one: never write a claim to fill the slot), and a
@@ -67,7 +67,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   primary paper or a registry (Addgene, iGEM, SEVA, UniProt/NCBI) and record
   where, in `provenance.sequence_source`. A part without a sourced sequence is not
   acceptable. **If you cannot open a needed source**, don't guess: note it with
-  `python tools/papers.py request` and stop. Resume once you can read it through your
+  `plasmidpedia papers request` and stop. Resume once you can read it through your
   own access, compare the bases with it and cite it in `provenance.sequence_source`.
 - **A paper is read, cited and quoted briefly, never copied.** Read it where you have
   lawful access. No PDF, full text or figure is committed or passed on.
@@ -79,7 +79,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   **required** `UniProt:…` (or `NCBI:…`) accession on the main feature. Do **not**
   *hand-author* residue-level features (domains, active sites, binding residues,
   PTMs). Instead **import** them from UniProt with
-  `python tools/import_uniprot_features.py <slug>` — that caches a provenance-
+  `plasmidpedia uniprot <slug>` — that caches a provenance-
   tagged `uniprot_features` projection that gets baked into the generated `.gb`
   (so GenBank consumers like seqmake get authoritative, attributed features) and
   emits a first-class `rdfs:seeAlso` to the UniProt entry. Where a paper gives one
@@ -105,15 +105,15 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   **wrong accession** / divergent / isoform and does not import. The importer
   never changes a part's sequence on its own.
 - **Lab- and tool-agnostic prose.** Describe what the part *is*; never name a
-  consuming tool, a using lab, or an internal plasmid. `tools/check_content.py`
+  consuming tool, a using lab, or an internal plasmid. `plasmidpedia check content`
   enforces this.
 - **Text describes the part as it is now.** A description, note, `sequence_source` or
   `.md` says what the part is and where its bases come from today; it never recounts how
   the part changed (earlier lengths, bases, names, boundaries, retired or split-off
-  parts): that history is in git and `changes.json`. Where the bases were taken from is
+  parts): that history is in git and `data/changes.json`. Where the bases were taken from is
   stated in `provenance.sequence_source` only, and only when true; a plasmid that merely
   carries the part is named, if at all, as an example carrier in the `.md` Use section.
-  These are the agreed criteria of [`guides/REVIEW.md`](guides/REVIEW.md); `tools/review_text.py` flags
+  These are the agreed criteria of [`guides/REVIEW.md`](guides/REVIEW.md); `plasmidpedia check text` flags
   them.
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site
@@ -122,8 +122,8 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   the class, not a more specific term (an RBS is `SO:0000139`, not
   `bacterial_RNApol_promoter`); a finer term like `Shine_Dalgarno_sequence`
   `SO:0000552` is used only as an explicit `db_xref` on a dedicated sub-feature,
-  never inferred from a label. `tools/new_part.py` stamps the main feature's
-  `db_xref`; otherwise `tools/build_catalog.py` derives `so_term` from the feature
+  never inferred from a label. `plasmidpedia new` stamps the main feature's
+  `db_xref`; otherwise `plasmidpedia build catalog` derives `so_term` from the feature
   type and its typing qualifier (an explicit `db_xref` wins), and the website index
   groups validated parts by the main feature's `so_term`.
   The feature `type` is a GenBank key and the schema checks its typing qualifier
@@ -140,8 +140,8 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
     `insertion sequence[:name]` `SO:0000973`, `integron` `SO:0000365`, `other:name`.
   - `intron` `SO:0000188` and `exon` `SO:0000147` are keys of their own.
 
-  `tools/so_terms.py` holds the mapping (every accession checked on EBI OLS) and
-  `new_part.py --qualifier regulatory_class=enhancer` stamps the qualifier.
+  `plasmidpedia/model/ontology.py` holds the mapping (every accession checked on EBI OLS) and
+  `plasmidpedia new --qualifier regulatory_class=enhancer` stamps the qualifier.
 
   No part rests on the bare `sequence_feature` (`SO:0000110`). Where no INSDC key
   fits better, the main feature stays `misc_feature` (or `regulatory` with
@@ -153,7 +153,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   would otherwise pass for it (`tests/test_restriction_site_parts.py`).
   Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The part's
   `part_type` must take the term: a term new to its type is added to that type's `so`
-  list in `schema/part_types.json` (`tools/validate_parts.py` fails until it is).
+  list in `schema/part_types.json` (`plasmidpedia check schema` fails until it is).
 - **Start a name with what the part is.** Lists and maps cut long names at the end,
   so the organism goes last, in parentheses, and only where it is needed:
   `tracrRNA (S. pyogenes)`, `beta-globin intron (rabbit)`, not `S. pyogenes
@@ -161,7 +161,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
 - **Carry all relevant synonyms.** Record every name the part is known by —
   literature names, registry IDs (iGEM / Addgene / SEVA), related-plasmid or gene
   names, and common abbreviations — in the main feature's `synonym` qualifier
-  (`tools/new_part.py --synonym`). Synonyms drive search and dedup; when an
+  (`plasmidpedia new --synonym`). Synonyms drive search and dedup; when an
   overlapping part is deduped, **fold its synonyms into the canonical one** (e.g.
   `pMB1` / `pBR322 ori` / `pUC ori` now live on `ColE1`).
 - **Name a resistance gene by its specific gene or allele, not by the
@@ -204,7 +204,7 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   (`pWV01_ori` and `pSH71_ori`), and then share the same ends. A non-coding part holds
   no gene (no >= 300 bp ORF over 80% of it), a DNA part is >= 20 bp unless it is
   a real short element (an RBS, an operator), and a part holds only its element.
-  `tools/check_library.py` checks all of this; a part kept on purpose despite a
+  `plasmidpedia check library` checks all of this; a part kept on purpose despite a
   finding goes in its allow-list with the reason. Declare a contained part by a
   link on the main feature (`component="<name>"`, or `variant_of` / `sub_region_of`)
   or by a sub-feature labelled with that part's name over the copy — use the link
@@ -214,8 +214,8 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   `variant_of` carries one `misc_feature` per change from that part. Its name says what is there, then what the
   original has: `V184 (A in blaTEM-1)` in a protein, `base T148 (C in ColE1)` in DNA, `extra GCC (not in X)`,
   `lacks TATA (present in X)`. Never `A184V` or `c148t`: on a plasmid that is how a
-  difference between the copy and the part is written, and a reader could not tell the two apart. `tools/variant_features.py
-  --write` computes them from the two sequences, and `tools/check_library.py`
+  difference between the copy and the part is written, and a reader could not tell the two apart. `plasmidpedia variants
+  --write` computes them from the two sequences, and `plasmidpedia check library`
   proves them: undoing the annotated changes must give the original back. The
   link runs from the derived form to its original (blaTEM-116 is a variant of
   blaTEM-1), whichever is more common. When the literature numbers residues
@@ -233,13 +233,13 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   named after the part it is in (`tetO2 (Pmyc1tetO form)`), and its note says which bases differ. Never draw an
   operator's extent by hand. The feature type matters to seqmake: an engine keeps
   the promoter's child and drops a standalone operator match only when the two
-  have the same type and the child covers the match. `check_library.py`
+  have the same type and the child covers the match. `plasmidpedia check library`
   (`[child]`, for every sub-feature named after a catalog part) checks the name, type,
   bases and component.
 - **Sourced means the record names where the bases came from.** A part is
   **sourced** when `provenance.sequence_source` names the deposit its sequence
   was taken from; references alone are not enough (three papers about the native
-  pSC101 origin sat under a cloning-vector variant of it). `tools/verify_sources.py`
+  pSC101 origin sat under a cloning-vector variant of it). `plasmidpedia check sources`
   re-fetches each cited accession and checks it really contains the part's
   sequence — run it when you source a part; it needs the network, so CI does not.
   An engineered part that its cited record cannot contain (a designed tag, a
@@ -249,12 +249,12 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   A source is a **public record anyone can re-fetch**: a database deposit, a
   paper (its text, figure or supplement) or a patent. A UniParc record (EBI's
   archive of protein sequences, cited as `UniParc UPI...`) counts too, so a patent
-  sequence that NCBI and ENA do not serve can be a source; `verify_sources.py` fetches it. A vendor or lab map (a
+  sequence that NCBI and ENA do not serve can be a source; `plasmidpedia check sources` fetches it. A vendor or lab map (a
   SnapGene or Benchling file, a local sequence store) is not one: it has no
   accession or version, is often redrawn rather than sequenced, and
-  `verify_sources.py` cannot check it. `check_library.py` rejects such sources.
+  `plasmidpedia check sources` cannot check it. `plasmidpedia check library` rejects such sources.
 - **Write the source so the page can read it.** The part page does not open with the
-  text of `sequence_source`: `tools/source_text.py` reads from it one short sentence and
+  text of `sequence_source`: `plasmidpedia check source-text` reads from it one short sentence and
   a table of the other records, and the text itself stays under "Details". It uses only
   clauses it understands whole, so write them in this shape:
   1. First the one record the bases come from, then its span and how well it matches:
@@ -268,14 +268,14 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
      complement(58674..59017)) differs at 4 positions: C at 215, ...`
   4. Anything else (why this record, how the ends were chosen) in sentences after that.
   Two or three records are enough; a list of every carrier helps nobody. Check the
-  result with `python tools/source_text.py --slug <slug>`; with no slug it lists the
+  result with `plasmidpedia check source-text --slug <slug>`; with no slug it lists the
   parts whose text gives no short sentence.
 - **Evidence for a sub-feature.** A sub-feature (a -35, a -10, a +1, an operator)
   carries `evidence="experimental"` when a primary source gives its position — and
   then cites it — or `evidence="predicted"` when it is the curator's reading of the
   sequence with no positional source. A predicted box is allowed only when these
   criteria pick exactly one reading, applied mechanically by
-  `tools/promoter_boxes.py` (spacing and start distance
+  `plasmidpedia promoter-boxes` (spacing and start distance
   after Harley & Reynolds 1987, where 92% of 263 *E. coli* promoters had a
   17 ± 1 bp spacer and 75% of starts lay 7 ± 1 bases after the -10):
   1. a -35 and a -10 hexamer with a 16-18 bp spacer;
@@ -288,8 +288,8 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   If any criterion fails, declare no box: the candidate readings go in the part's
   note as an open question. A predicted box ends its label in `(predicted)`
   (`-10 (predicted)`), because a sub-feature's qualifiers do not yet reach the
-  annotated feature; `check_library.py` re-derives every predicted box and fails
-  when it differs from what the criteria give. `python tools/promoter_boxes.py
+  annotated feature; `plasmidpedia check library` re-derives every predicted box and fails
+  when it differs from what the criteria give. `plasmidpedia promoter-boxes
   --scan` lists the promoter parts that would gain predicted boxes.
 - **The curation status travels with the `.gb`.** Every generated `.gb` carries,
   in its `COMMENT`, a line of exactly this shape, which consumers parse:
@@ -305,28 +305,28 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
 - **Retire a part; never just delete it.** A part's IRI
   (`w3id.org/seqmake/parts/part/<slug>`) is permanent, so a part taken out of the
   catalog (merged into another, superseded, or found to have no source) gets an
-  entry in the top-level `retired.json`, keyed by its slug: `name`, `retired`
+  entry in the `data/retired.json`, keyed by its slug: `name`, `retired`
   (ISO date), `replaced_by` (the active part that replaces it, or `null`) and
   `reason`. Delete its files in the same commit, and fold its names into the
   replacement as synonyms where they still apply. The build serves a page at its old
   address saying why it went and what replaced it, lists it under `retired` in
   `catalog.json` and `index.json`, and keeps its IRI in the RDF as an
   `owl:deprecated` resource with `dcterms:isReplacedBy`. A retired slug is never
-  reused; `tools/check_library.py` checks all of this. `tools/retire_part.py` does
+  reused; `plasmidpedia check library` checks all of this. `plasmidpedia retire` does
   the whole step and lists what still points at the part.
-- **Record renames, sequence changes and retirements in `changes.json`.** Tools that
+- **Record renames, sequence changes and retirements in `data/changes.json`.** Tools that
   store part names and bases on plasmids sync from it. Run
-  `python tools/changes.py record` before opening the PR; CI fails a PR whose
+  `plasmidpedia changes record` before opening the PR; CI fails a PR whose
   changes are not recorded.
 - **A published set is a collection.** Parts made and measured as one series, such as the
   Anderson promoters, name it with a `collection="<id>"` qualifier on the main feature;
-  `collections.json` holds its name, description, `source` and references. What a part is
+  `data/collections.json` holds its name, description, `source` and references. What a part is
   used for is not a collection: that is its `subtypes`, below.
 - **File the part under one type.** The top-level `part_type` is the plain word a
   bench scientist would use (`promoter`, `resistance`, `tag`...), from
   `schema/part_types.json`, which defines each. A part has one type: the use it is
-  best known for. `validate_parts.py` requires it and refuses a type that contradicts
-  the main feature's Sequence Ontology term. `new_part.py --part-type` stamps it.
+  best known for. `plasmidpedia check schema` requires it and refuses a type that contradicts
+  the main feature's Sequence Ontology term. `plasmidpedia new --part-type` stamps it.
 - **Name the kind of a tag, a linker or a recombination site.** `subtypes` lists the narrower
   kinds of these types (`schema/part_types.json`), and a part can have several: MBP is a
   tag for `purification` and `solubility`. Leave it out when none fits.
@@ -345,13 +345,13 @@ cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
   origin `pseudomonas`, `agrobacterium` and `bacteria` (it does not replicate in E. coli).
   **A bacterial group other than `e_coli` needs evidence in the record**: a functional
   claim whose source shows the part working there (expression, replication, selection,
-  recombination) and which names the organism; `validate_parts.py` fails without one.
+  recombination) and which names the organism; `plasmidpedia check schema` fails without one.
   The organism a gene comes from is not evidence of where it is used, and neither is a
   text match. `bacteria` stays beside the groups only for a broad-host-range part or one
   also shown in a bacterium without a value of its own; a part shown in one group only
   lists that group. Add a group when at least four parts have evidence for it.
-  `new_part.py --host`
-  stamps it; `validate_parts.py` checks the values and lists parts without it; the
+  `plasmidpedia new --host`
+  stamps it; `plasmidpedia check schema` checks the values and lists parts without it; the
   site offers it as the Organism filter.
 
 
@@ -368,7 +368,7 @@ gives the papers' number (E166K) and the scheme.
 
 1. **Check it isn't already there — and that it's a part at all.** Search `catalog.json`
    and `parts/` for the name and its synonyms, and run
-   `python tools/catalog_overlap.py --slug <slug>` (or `--seq …`) to detect **sequence**
+   `plasmidpedia overlap --slug <slug>` (or `--seq …`) to detect **sequence**
    overlap/containment with existing parts. If a part's sequence **overlaps** yours (a
    sub/superset, near-identical sibling, or a boundary variant of the same element),
    **refine that part** rather than adding a near-duplicate; only add a new part for a
@@ -383,7 +383,7 @@ gives the papers' number (E166K) and the scheme.
    **sub-feature** of a larger part (coherent but never used standalone), or a member of a
    **composite** (step 4).
 2. **Source the sequence + literature.** Run
-   `python tools/source_finder.py --slug <slug> [--refs <canonical accessions>]`:
+   `plasmidpedia find-source --slug <slug> [--refs <canonical accessions>]`:
    - a **protein** part gets its source from the verified `uniprot_import` (its
      UniProt accession) — no BLAST;
    - a **DNA** part is BLASTed (date-bracketed, so old deposits aren't hidden by the
@@ -441,9 +441,9 @@ gives the papers' number (E166K) and the scheme.
 
    **A part no plasmid carries.** An existing part whose exact form has no public
    deposit and no carrier in the sample is re-sourced to the most common carried form,
-   keeping its name, and the sequence change is recorded in `changes.json`. If that
+   keeping its name, and the sequence change is recorded in `data/changes.json`. If that
    form is already its own part, the old part is retired into it
-   (`tools/retire_part.py`).
+   (`plasmidpedia retire`).
 
    **Act on the divergence:** 100% to a reputable canonical deposit → cite it; an
    **internal** diff → either **refine** the sequence to the canonical reference, or —
@@ -455,13 +455,13 @@ gives the papers' number (E166K) and the scheme.
    grounding, not just alignment (see step 4). A sequence found in only a few odd or
    modern deposits is likely lab drift, not a common form: prefer the form most
    plasmids carry (see above). For Addgene plasmids,
-   `python tools/addgene.py search "<name>"` / `fetch <id> --out <file.gb>` (needs an
+   `plasmidpedia addgene search "<name>"` / `fetch <id> --out <file.gb>` (needs an
    `ADDGENE_TOKEN`, Catalog scope, https://www.addgene.org/developers/). Record the
    chosen deposit (a GenBank accession is best) in `provenance.sequence_source` and as a
    `GenBank:<acc>` db_xref (→ a nuccore cross-link in the docs/RDF).
 3. **Scaffold the record:**
    ```bash
-   python tools/new_part.py --name "<Name>" --part-type <promoter|resistance|...> --type <promoter|CDS|...> \
+   plasmidpedia new --name "<Name>" --part-type <promoter|resistance|...> --type <promoter|CDS|...> \
        --sequence <seq>  [--synonym X ...] [--note "<one-line>"] \
        [--source-accession UniProt:Pxxxxx] [--regulated-by <TF>] \
        [--collection <id>]
@@ -484,7 +484,7 @@ gives the papers' number (E166K) and the scheme.
    **cite that paper**; (b) if you only have consensus / alignment / deposit-annotation
    support, set a **lower `confidence`** and note the boundary is provisional; (c)
    actively look for a paper carrying truncation / mutagenesis / genetics data — **use
-   it if accessible, otherwise note it with `python tools/papers.py request`** (with
+   it if accessible, otherwise note it with `plasmidpedia papers request`** (with
    what it would resolve) for someone who has access. Do not silently tighten or extend a boundary on
    sequence evidence alone.
 
@@ -536,25 +536,22 @@ gives the papers' number (E166K) and the scheme.
 7. **Validate it (candidate).** Run the full gate suite in one command — this
    mirrors CI exactly, so passing locally means passing CI:
    ```bash
-   python tools/check_all.py
+   plasmidpedia check
    ```
-   It runs these, independent ones concurrently (`-j` sets how many at once): the
-   content / requests / link guards, JSON-schema validation (`validate_parts.py`), regeneration of every generated artifact
-   (`build_gb.py` → `build_catalog.py` → `build_rdf.py`) with a staleness check,
-   the library quality gate (`check_library.py`), the SHACL shapes (`pyshacl`),
-   and the tests (`pytest`). Run any one directly
-   while iterating; run `check_all.py` before you commit.
+   It checks the JSON against the schema, rebuilds every generated file, then checks the library as a whole (names,
+   overlaps, sources), the descriptions, the links and the shape of the RDF, and runs the tests. `plasmidpedia help` lists the
+   single checks, to run one while you work.
 8. **Promote to validated.** When the record clears the completeness bar (sourced
    provenance, SO-typed main feature, located sub-features where the part has
    internal structure, ≥1 cited reference, ≥1 functional_claim with a cited
    source or a page that cites one), move the `.json` to `parts/validated/` and write the curated
    `parts/validated/<slug>.md` (sections: Origin, Properties, Use, References) — the
-   agent writes this. Re-run step 7 (`validate_parts.py` enforces the bar). Without such a
+   agent writes this. Re-run step 7 (it enforces the bar). Without such a
    page the part stays in `candidate/`: that says nothing against its record.
 9. **Commit + open a PR** with the `<slug>.json`, the generated `.gb`,
-   `catalog.json`, and `catalog.ttl`/`.jsonld`. The independent `cross-check` pass
+   `catalog.json`, `index.json` and `llms.txt`. The independent `cross-check` pass
    later promotes claims to `analysis_status: verified` (earned by reading the
-   primary source) — see the cross-check skill / `tools/apply_cross_check.py`.
+   primary source) — see the cross-check skill / `plasmidpedia apply-cross-check`.
 
 ## Autonomy — auto-apply vs human review
 
@@ -568,7 +565,7 @@ classify each proposed change after the merge dry-run + gates.
   unchanged for an existing part.
 - **Verified**: `ready_to_apply` — every kept sub-feature passed the JS coordinate +
   adversarial citation checks.
-- **Non-destructive merge**: `tools/merge_part.py` reports **no `flagged_superseding`** and
+- **Non-destructive merge**: `plasmidpedia merge-part` reports **no `flagged_superseding`** and
   **no `flags`** — it only adds claims / references / provenance / synonyms or overwrites
   a not-yet-`cross_checked` claim; it never alters a verified (`cross_checked`) claim
   or a validated `.md`.
@@ -576,8 +573,7 @@ classify each proposed change after the merge dry-run + gates.
   `new_part`-extract / `rename` recommendation is being applied — only `metadata` / `note`
   / feature-annotation
   refinements.
-- **Gates pass**: `validate_parts` · `build_gb` · `build_catalog` · `build_rdf` ·
-  `check_content` · `pyshacl` · `pytest` all green.
+- **Gates pass**: `plasmidpedia check` ends with "Everything passes".
 
 Because every change is git-reversible and fully verified, an auto-apply change goes into a
 pull request without asking. `main` is protected: nothing is committed to it directly, and a
@@ -585,7 +581,7 @@ pull request is merged by a maintainer once its checks pass.
 
 **Escalate to a human** when ANY holds — the decision is *hard* or *not cleanly
 reversible*:
-- source **unverified / access-blocked** (→ `python tools/papers.py request`);
+- source **unverified / access-blocked** (→ `plasmidpedia papers request`);
 - any **verification failure** (a coordinate / subsequence / citation check failed);
 - the merge would **overwrite or supersede reviewed knowledge** (`flagged_superseding`) or
   hits a **sequence / provenance conflict** (`flags`);
@@ -667,7 +663,7 @@ for me, is there something I should know?
 | CBA promoter: the chicken beta-actin promoter (278 bp) as vectors carry it, the promoter of the CAG composite without its CMV enhancer or intron; its G tract at positions 107-122 has 16 G where the chicken gene record has 14. | Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. |
 | HIV-1 cPPT/CTS: the central polypurine tract and central termination sequence in pol, where plus-strand synthesis initiates centrally [...] (Charneau et al. 1994) [...] | HIV-1 element that raises gene transfer by lentiviral vectors. During reverse transcription it leaves a short overlap in the DNA, the central flap. The flap was reported to help the DNA enter the nucleus, though studies disagree about its role. |
 
-`tools/check_descriptions.py` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
+`plasmidpedia check descriptions` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
 
 It also reads `provenance.sequence_source`, `provenance.closest_deposit`, the notes and the claims, which stand on
 the part page too. They name the public record and how it compares ("UniProt:P0C2P0, identical over 130 aa."), never
@@ -676,7 +672,7 @@ the script, the fetch or the check behind it, and positions are written as bases
 ## Facts with a fixed form
 
 Some facts are what people choose a part by, and must be comparable between parts. Their claims have a fixed
-`value`, set in `schema/claim_types.json` and checked by `validate_parts.py`:
+`value`, set in `schema/claim_types.json` and checked by `plasmidpedia check schema`:
 
 - `copy_number`: see the next section.
 - `inducer`: `{"inducer": "IPTG"}`, or a list. The name is the one in `schema/substances.json`, which also holds
@@ -689,7 +685,7 @@ Some facts are what people choose a part by, and must be comparable between part
 - `strength`: `{"compared_with": [{"name": "proD", "times": "0.03"}], "host": "Escherichia coli"}`, or `"is": "stronger"` without
   a number; `{"level": "strong", "host": "Arabidopsis"}` when the source compares it with nothing in particular.
 
-A change of the format of the files gets a version: `python tools/build_format.py --bump minor "what changed"`
+A change of the format of the files gets a version: `plasmidpedia build format --bump minor "what changed"`
 writes it to `schema/format.json` and `FORMAT.md`, the page that explains every field.
 
 ## Copy number of an origin
@@ -708,7 +704,7 @@ the annotate page then shows it only on a plasmid that fits. Nothing measured: n
 
 ## Compatibility of origins
 
-Which origins are compatible is written in one file, `replicons.json`, and never on a part. The page
+Which origins are compatible is written in one file, `data/replicons.json`, and never on a part. The page
 [Compatibility of plasmid origins](https://plasmidpedia.github.io/origins/), the section on the page of each
 origin, the index, the RDF and the filters are all made from it, so a new pair appears everywhere at the next build.
 
@@ -721,8 +717,8 @@ origin, the index, the RDF and the filters are all made from it, so a new pair a
 ```
 
 `tested` is true when the source shows an experiment, such as two plasmids kept together or one lost, and false
-when it only says so. Then run `python tools/cited.py --write`: it adds the
-authors and the title of a new paper to `papers.json`. A pair nobody reported is left out: it shows as not known. `python tools/validate_parts.py` checks the file, and refuses a pair written on a part.
+when it only says so. Then run `plasmidpedia build cited-papers --write`: it adds the
+authors and the title of a new paper to `data/papers.json`. A pair nobody reported is left out: it shows as not known. `plasmidpedia check schema` checks the file, and refuses a pair written on a part.
 
 ## Part stories
 
@@ -745,5 +741,5 @@ short story, or none, costs nothing. Before a story is merged, someone who did n
    supports only what the abstract says;
 3. searches once for evidence against each doubtful point.
 
-`tools/check_story_quotes.py` looks up every quote in PubMed and PubMed Central (needs the network).
+`plasmidpedia check story-quotes` looks up every quote in PubMed and PubMed Central (needs the network).
 The same two readings apply to a part's description, notes and `.md` page.

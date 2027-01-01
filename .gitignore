@@ -1,23 +1,20 @@
-# Generated: the per-part downloads (tools/build_catalog.py -> docs/parts/files/)
-# and the website (tools/build_site.py -> site/). Only docs/assets/ is tracked.
-/docs/*
-!/docs/assets/
+# Built from the parts, and published with the website
 /site/
+/catalog.ttl
+/catalog.jsonld
+/vocabulary.ttl
 
+# Your own files. They stay on your computer: settings and keys, papers you have access to, plasmid maps that are
+# not public (plasmidpedia papers, plasmidpedia sequences).
 .env
-
-# Your own working files: papers you have access to, plasmid maps that are not public, the list of
-# papers to look up (tools/papers.py, tools/sequences.py). They stay on your computer.
 /sourcing/
+.claude/settings.local.json
+.claude/worktrees/
 
 # Python
 __pycache__/
 *.pyc
+*.egg-info/
+/build/
 .venv/
-
-# Claude Code local (personal) settings
-.claude/settings.local.json
-
-# tools/verify_sources.py record cache (re-fetched deposits)
 /.source-cache/
-.claude/worktrees/

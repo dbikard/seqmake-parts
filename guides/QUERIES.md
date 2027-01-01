@@ -1,8 +1,7 @@
 # Querying the catalog (SPARQL cookbook)
 
-The catalog ships an RDF graph — [`catalog.ttl`](../catalog.ttl) (Turtle) and
-[`catalog.jsonld`](../catalog.jsonld) (JSON-LD), also published next to the
-[website](https://plasmidpedia.github.io/). Load it into any triple
+The catalog is also an RDF graph: [`catalog.ttl`](https://plasmidpedia.github.io/catalog.ttl) (Turtle) and
+[`catalog.jsonld`](https://plasmidpedia.github.io/catalog.jsonld) (JSON-LD). Load it into any triple
 store, or locally:
 
 ```python
@@ -30,7 +29,7 @@ SELECT ?promoter ?tf WHERE { ?promoter cat:regulatedBy ?tf . }
 ```
 The full SBOL3 form (with inhibition/activation polarity) is via
 `sbol:hasInteraction` → `sbol:Interaction` (`sbol:type` SBO:0000169 inhibition /
-SBO:0000170 stimulation).
+SBO:0000170 stimulation, or SBO:0000168 control when no statement of the part gives the direction).
 
 ## Find every IPTG-inducible promoter
 ```sparql

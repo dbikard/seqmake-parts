@@ -1,4 +1,4 @@
-"""The additive, verification-aware merge (tools/merge_part.py).
+"""The additive, verification-aware merge (plasmidpedia/author/merge_part.py).
 
 The contract that protects independently-verified knowledge from machine re-runs:
 a claim that is not yet ``cross_checked`` may be overwritten in place; a
@@ -6,15 +6,13 @@ a claim that is not yet ``cross_checked`` may be overwritten in place; a
 appended as a flagged, superseding claim instead. See AUTHORING.md and the trust
 model in guides/CLAIM-MODEL.md."""
 import json
-import sys
 from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from merge_part import MergeError, merge_records  # noqa: E402
+from plasmidpedia.author.merge_part import MergeError, merge_records
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())

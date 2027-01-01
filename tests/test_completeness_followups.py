@@ -1,10 +1,7 @@
-"""tools/completeness.py -- the two follow-up worklists."""
-import sys
-from pathlib import Path
+"""The two worklists of `plasmidpedia gaps`."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-import completeness  # noqa: E402
+from plasmidpedia.author import completeness
 
 
 def test_requested_pmids_reads_open_entries():
@@ -21,7 +18,7 @@ def test_follow_ups_flags_no_claims_and_unrequested_provisional(monkeypatch):
         {"slug": "c", "functional_claims": [{"id": "y"}], "references": [],
          "features": [{"qualifiers": {"note": ["Fine."]}}]},
     ]
-    monkeypatch.setattr(completeness, "_load_parts", lambda include_candidate: parts)
+    monkeypatch.setattr(completeness, "read_parts", lambda: parts)
     fu = completeness.follow_ups(requested={"2"})
     assert fu["no_claims"] == ["a"]
     assert [x["part"] for x in fu["provisional_without_request"]] == ["a"]

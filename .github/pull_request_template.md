@@ -7,7 +7,7 @@ with the words that support it. -->
 
 - [ ] I changed the part's `parts/<status>/<slug>.json`, not the generated `.gb` or `catalog.json` by hand.
 - [ ] The sequence and every statement come from a source I or my agent opened, named in the record.
-- [ ] `python tools/check_all.py` passes, and the regenerated files are committed.
+- [ ] `python -m plasmidpedia check` passes, and the regenerated files are committed.
 - [ ] Nothing here is confidential, and I may release it under **CC BY 4.0**.
 
 [CONTRIBUTING.md](https://github.com/plasmidpedia/plasmidpedia.github.io/blob/main/CONTRIBUTING.md) has the steps for one correction or one part.

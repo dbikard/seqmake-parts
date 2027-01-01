@@ -11,7 +11,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 1. **Get your own copy.** `gh repo fork plasmidpedia/plasmidpedia.github.io --clone && cd plasmidpedia.github.io`, then
    `git switch -c fix-<part>`. Then a Python 3.12 environment (the version the checks use):
    `python3.12 -m venv .venv && source .venv/bin/activate`, and
-   `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
+   `pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl`.
 2. **Find the text.** `grep -rl "<some words of it>" parts stories`
 
    | What you read | Where it lives |
@@ -39,14 +39,13 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 4. **Change as little as possible.** In a story, each sentence keeps a quote in `facts` that supports
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
-5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything
-   (about ten minutes with `-j 3`, three at a time). If you changed a name or a sequence, run `python tools/changes.py record` first.
-   Commit your change with the rebuilt files. The first run ends with "generated artifacts up to date" failed, because
-   the rebuilt files were not committed yet: that is expected. Tests that need a browser are skipped here; they run on the pull request.
+5. **Run the checks.** `plasmidpedia check` rebuilds the generated files, then checks everything (a few
+   minutes; `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
+   Commit your change with the rebuilt files. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
 7. **Credit, only if you want it.** With the address of the pull request, run
-   `python tools/contributors.py add --id <a short name for you> --name "<your name>" --part <slug>
+   `plasmidpedia credit add --id <a short name for you> --name "<your name>" --part <slug>
    --said "<one sentence on what you did>" --role did --link <the pull request>`, then commit and push again.
    It writes `contributors/<id>.json`, a file of your own. If an agent worked with you, see `--help` for `--role`
    and `--agent`. If you skip this step, Plasmidpedia names nobody.
@@ -57,7 +56,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 `parts/<status>/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
 
 1. Find a part that lacks the fact. For the facts that the parts list can filter by,
-   `python tools/part_filters.py --missing` names them, and `--missing color` lists the parts without that one.
+   `plasmidpedia facts --missing` names them, and `--missing color` lists the parts without that one.
 2. Open the paper that measured it, and add the entry:
 
    ```json
@@ -90,7 +89,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
    parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
 2. Find the deposit its bases come from (GenBank, UniProt), then
-   `python tools/new_part.py --help`; `--from` takes the bases from the deposit and records the source:
+   `plasmidpedia new --help`; `--from` takes the bases from the deposit and records the source:
    `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
    is stored as its protein). A sequence that is only in the PDB or a paper goes in with `--sequence`, and
    `sequence_source` says which record or figure; look for a GenBank record that holds it too. Leave out what

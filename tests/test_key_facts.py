@@ -1,15 +1,13 @@
-"""The facts with one fixed form (tools/key_facts.py), the substance list and the organism numbers."""
+"""The facts with one fixed form (plasmidpedia/model/key_facts.py), the substance list and the organism numbers."""
 import json
 import re
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import key_facts  # noqa: E402
+from plasmidpedia.model import key_facts
 
 LIST = json.loads((ROOT / "schema" / "substances.json").read_text(encoding="utf-8"))
 HOSTS = json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]

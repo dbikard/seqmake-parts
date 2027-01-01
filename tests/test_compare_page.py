@@ -1,9 +1,6 @@
-"""tools/compare_page.py tells where two results of the annotation page differ."""
-import sys
-from pathlib import Path
+"""plasmidpedia/check/annotation_page.py tells where two results of the annotation page differ."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from compare_page import differences  # noqa: E402
+from plasmidpedia.check.annotation_page import differences
 
 
 def test_the_same_twice_is_no_difference():

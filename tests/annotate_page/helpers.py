@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-WHEEL_DIR = ROOT / "docs" / "assets" / "annotate"
+WHEEL_DIR = ROOT / "website" / "assets" / "annotate"
 
 SIDECAR = WHEEL_DIR / "seqmake-annotate.version.json"
 
-EXAMPLE = ROOT / "tools" / "site_templates" / "annotate" / "example-pUC19.fasta"
+EXAMPLE = ROOT / "website" / "annotate" / "example-pUC19.fasta"
 
 HAVE_ENGINE = importlib.util.find_spec("seqmake.annotate") is not None \
     if importlib.util.find_spec("seqmake") else False

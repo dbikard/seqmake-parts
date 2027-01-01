@@ -1,13 +1,11 @@
 """The UniProt sequence classifier: it must tell a few-SNP variant from a wrong
 accession (and from an isoform), using sequence identity."""
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import pytest  # noqa: E402
 
-from import_uniprot_features import (  # noqa: E402
+from plasmidpedia.author.uniprot import (
     classify_sequences,
     features_from_uniprot,
     _next_link,
@@ -100,7 +98,7 @@ def _variant_part(tmp_path):
 def test_import_part_keeps_a_variant_sequence_by_default(tmp_path, monkeypatch):
     import json
 
-    import import_uniprot_features as iuf
+    from plasmidpedia.author import uniprot as iuf
     path, canon, part, entry = _variant_part(tmp_path)
     monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
     monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
@@ -116,7 +114,7 @@ def test_import_part_keeps_a_variant_sequence_by_default(tmp_path, monkeypatch):
 def test_import_part_normalizes_only_with_the_flag(tmp_path, monkeypatch):
     import json
 
-    import import_uniprot_features as iuf
+    from plasmidpedia.author import uniprot as iuf
     path, canon, part, entry = _variant_part(tmp_path)
     monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
     monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
@@ -166,7 +164,7 @@ def test_wrong_accession_on_length_change_too():
 
 
 def test_residue_features_say_which_residue():
-    from import_uniprot_features import residue_label
+    from plasmidpedia.author.uniprot import residue_label
     seq = "MKCNDC"
     assert residue_label("Binding site", "Binding site", 3, 4, seq) == "Binding site (N4)"
     assert residue_label("Binding site", "Binding site", 1, 4, seq) == "Binding site (2-4)"
@@ -177,7 +175,7 @@ def test_residue_features_say_which_residue():
 
 
 def test_a_replaced_residue_is_not_an_active_site():
-    from import_uniprot_features import lost_residue
+    from plasmidpedia.author.uniprot import lost_residue
     site = {"uniprot_type": "Active site", "start": 9, "end": 10}
     assert lost_residue(site, [{"pos": 10, "part": "A", "uniprot": "D"}])
     assert not lost_residue(site, [{"pos": 11, "part": "A", "uniprot": "D"}])
@@ -218,13 +216,13 @@ def test_named_regions_are_domains_and_what_a_stretch_was_seen_to_do_is_not():
 
 
 def test_cas9_carries_the_domains_of_its_structure_paper():
-    from import_uniprot_features import curated
+    from plasmidpedia.author.uniprot import curated
     marks = curated("Q99ZW2", [{"uniprot_type": "Binding site", "description": "", "label": "Binds Mn2+", "start": 9, "end": 10}])
     limits = {f["label"]: (f["start"] + 1, f["end"]) for f in marks if f["uniprot_type"] == "Domain"}
     assert limits["HNH"] == (775, 908) and limits["REC2"] == (180, 307) and limits["PAM-interacting domain"] == (1099, 1368)
     assert "Binds Mn2+" not in {f["label"] for f in marks} and all(f["source"] == "PMID:24529477" for f in marks)
     dead = [{"pos": 10}, {"pos": 840}]
-    from import_uniprot_features import lost_residue
+    from plasmidpedia.author.uniprot import lost_residue
     left = {f["start"] + 1 for f in marks if f["uniprot_type"] == "Active site" and not lost_residue(f, dead)}
     assert left == {762, 839, 863, 983, 986}
 
@@ -233,8 +231,8 @@ def test_the_pieces_of_one_domain_say_they_belong_together():
     """RuvC is three stretches of Cas9: a map draws them in one color, from ``domain_group`` in the .gb."""
     import json
     from pathlib import Path
-    from import_uniprot_features import _CURATED, curated
-    from part_json import json_to_record
+    from plasmidpedia.author.uniprot import _CURATED, curated
+    from plasmidpedia.model.genbank import json_to_record
     marks = curated("Q99ZW2", [])
     assert [m["label"] for m in marks if m.get("domain_group") == "RuvC"] == ["RuvC-I", "RuvC-II", "RuvC-III"]
     assert "domain_group" not in next(m for m in marks if m["label"] == "HNH")
@@ -255,7 +253,7 @@ def test_the_pieces_of_one_domain_say_they_belong_together():
 
 
 def test_an_exact_piece_of_a_protein_takes_the_marks_that_lie_inside_it():
-    from import_uniprot_features import _marks, fragment_offset
+    from plasmidpedia.author.uniprot import _marks, fragment_offset
     whole = "MKTAYIAKQRQISFVKSHFSRQDEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
     piece = whole[10:40]
     assert fragment_offset(piece, whole) == 10
@@ -270,7 +268,7 @@ def test_an_exact_piece_of_a_protein_takes_the_marks_that_lie_inside_it():
 
 
 def test_a_piece_with_a_change_or_two_places_is_not_a_fragment():
-    from import_uniprot_features import fragment_offset
+    from plasmidpedia.author.uniprot import fragment_offset
     assert fragment_offset("MKTAYIA", "MKTAYIA") is None            # the whole protein
     assert fragment_offset("AYIW", "MKTAYIAKQR") is None            # one residue differs
     assert fragment_offset("GGS", "MGGSKKGGSQ") is None             # fits in two places

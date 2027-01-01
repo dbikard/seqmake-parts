@@ -1,11 +1,8 @@
-"""tools/check_library.py -- each check of the library quality gate can fail."""
+"""plasmidpedia/check/library.py -- each check of the library quality gate can fail."""
 import json
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from check_library import change_token, findings, longest_orf  # noqa: E402
+from plasmidpedia.check.library import change_token, findings, longest_orf
 
 PROMOTER = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"  # 46 bp, no long ORF
 OPERATOR = "AATTGTGAGCGGATAACAATT"                             # 21 bp
@@ -27,6 +24,8 @@ def _catalog(tmp_path, *parts, manifest=True):
     for status, d in parts:
         (tmp_path / "parts" / status).mkdir(parents=True, exist_ok=True)
         (tmp_path / "parts" / status / f"{d['slug']}.json").write_text(json.dumps(d))
+        if status == "validated":
+            (tmp_path / "parts" / status / f"{d['slug']}.md").write_text("A page.")
     rows = [{"slug": d["slug"], "name": d["slug"], "status": st,
              "synonyms": d["features"][0]["qualifiers"]["synonym"],
              "sourced": bool(d["references"])} for st, d in parts]
@@ -163,7 +162,8 @@ def test_predicted_boxes_must_be_what_the_criteria_give(tmp_path):
 
 
 def _retired(tmp_path, entries):
-    (tmp_path / "retired.json").write_text(json.dumps(entries))
+    (tmp_path / "data").mkdir(exist_ok=True)
+    (tmp_path / "data" / "retired.json").write_text(json.dumps(entries))
 
 
 def test_retired_entry_with_an_active_successor_passes(tmp_path):
@@ -216,7 +216,7 @@ _RC = str.maketrans("ACGT", "TGCA")
 
 
 def test_u_tract_terminator_reads_the_strand():
-    from check_library import u_tract_terminator
+    from plasmidpedia.check.library import u_tract_terminator
     for seq in (LAMBDA_T0, HIS_ATT):
         assert u_tract_terminator(seq)
         assert not u_tract_terminator(seq.translate(_RC)[::-1])

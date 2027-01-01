@@ -1,9 +1,6 @@
-"""tools/variant_features.py: the changes of a variant are computed, and proven by undoing them."""
-import sys
-from pathlib import Path
+"""plasmidpedia/author/variants.py: the changes of a variant are computed, and proven by undoing them."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import variant_features as vf  # noqa: E402
+from plasmidpedia.author import variants as vf
 
 PROTEIN = "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESF"
 DNA = "GATTACAGGCTTAACCGGATATCGCGTACGTTAGCCATGGCTAAGCTTGCATGCCTGCAGG"

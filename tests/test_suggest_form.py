@@ -14,17 +14,15 @@ SITE = ROOT / "site"
 
 
 def test_the_guide_the_agents_are_sent_to_exists():
-    js = (ROOT / "tools" / "site_templates" / "contribute.html").read_text(encoding="utf-8")
+    js = (ROOT / "website" / "pages" / "contribute.html").read_text(encoding="utf-8")
     guide = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     assert "CONTRIBUTING.md" in js and "## Add a missing part" in guide
-    for tool in re.findall(r"tools/\w+\.py", guide):
-        assert (ROOT / tool).exists(), tool
 
 
 @pytest.fixture(scope="module")
 def page():
     if not (SITE / "pyodide").exists() or not (SITE / "assets" / "suggest.js").exists():
-        pytest.skip("site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+        pytest.skip("site not built (plasmidpedia site)")
     sync_api = pytest.importorskip("playwright.sync_api")
 
     class Quiet(http.server.SimpleHTTPRequestHandler):

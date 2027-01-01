@@ -2,15 +2,13 @@
 import glob
 import io
 import json
-import sys
 from pathlib import Path
 
 from Bio import SeqIO
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from part_json import gb_text_from_json, record_to_json  # noqa: E402
-from validate_parts import problems  # noqa: E402
+from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
+from plasmidpedia.check.schema import problems
 
 ROOT = Path(__file__).resolve().parent.parent
 GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "*" / "*.gb")))

@@ -1,13 +1,11 @@
 """Comparing the visitor file annotation beside the catalog."""
 
-from pathlib import Path
 import io
 import json
-import sys
 
 import pytest
 
-import build_site
+
 from helpers import EXAMPLE, PUC19, ROOT, _amp, _annotate, _changed, _coded, _file, _filler, _open, _part, _protein, engine
 
 
@@ -243,7 +241,6 @@ def test_a_gene_of_the_file_names_its_stretch_of_a_fusion(page):
 
 
 def test_changes_are_counted_over_what_is_there():
-    sys.path.insert(0, str(Path(build_site.__file__).parent / "site_templates" / "annotate"))
     from record import count_changes
     q = "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTL"
     assert count_changes(q, q) == 0
@@ -291,7 +288,7 @@ def test_a_shorter_feature_of_the_file_is_not_missing_from_it(page):
 
 def test_the_t7_note_promises_no_protein():
     """Behind a T7 promoter may stand an aptamer, or a gene with a promoter of its own."""
-    assert "make the protein" not in (ROOT / "page_notes.json").read_text(encoding="utf-8")
+    assert "make the protein" not in (ROOT / "data" / "page_notes.json").read_text(encoding="utf-8")
 
 
 @engine

@@ -1,11 +1,9 @@
 """Parts that only work together name each other, and both pages say so."""
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from build_catalog import _crosslink_parts  # noqa: E402
+from plasmidpedia.build.catalog import _crosslink_parts
 
 
 def _part(slug, name, works_with=()):

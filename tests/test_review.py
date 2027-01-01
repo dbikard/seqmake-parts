@@ -1,14 +1,12 @@
-"""Part-page review: the criteria file, the pre-check (tools/review_text.py) and the
-guarded applier (tools/apply_review.py). See guides/REVIEW.md."""
+"""Part-page review: the criteria file, the pre-check (plasmidpedia/check/text.py) and the
+guarded applier (plasmidpedia/author/apply_review.py). See guides/REVIEW.md."""
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import apply_review  # noqa: E402
-import review_text as rt  # noqa: E402
+from plasmidpedia.author import apply_review
+from plasmidpedia.check import text as rt
 
 NOTE = ("Yeast GAL1 promoter. Extracted from pYES2 (Addgene 244550), GAL1 promoter "
         "feature (442 bp).")
@@ -80,7 +78,7 @@ def test_criteria_fail_examples_trip_the_precheck_patterns():
 
 # ----------------------------------------------------------------------- precheck
 def test_precheck_flags_history_extracted_and_bare_description():
-    out = rt.check_part(_rec(), MD, "validated")
+    out = rt.check_part(_rec(), MD)
     crit = {(f["criterion"], f["field"]) for f in out}
     assert ("no-change-history", "provenance.sequence_source") in crit
     assert ("no-change-history", "md#Origin") in crit
@@ -95,23 +93,23 @@ def test_precheck_flags_history_extracted_and_bare_description():
 
 def test_precheck_lets_md_restate_the_sequence_source_deposit():
     md = MD.replace("From yeast.", "The sequence is taken from K02115.")
-    out = rt.check_part(_rec(), md, "validated")
+    out = rt.check_part(_rec(), md)
     assert not [f for f in out if f["criterion"] == "provenance-in-sequence-source"
                 and f["field"].startswith("md")]
 
 
-def test_precheck_md_sections_for_validated_parts_only():
+def test_precheck_md_sections_when_there_is_a_page():
     md = "Summary.\n\n## Origin\nx\n\n## References\n- y\n"
-    missing = {f["rationale"] for f in rt.check_part(_rec(), md, "validated")
+    missing = {f["rationale"] for f in rt.check_part(_rec(), md)
                if f["criterion"] == "md-sections"}
     assert missing == {"no '## Properties' section", "no '## Use' section"}
-    assert not [f for f in rt.check_part(_rec(), None, "candidate")
+    assert not [f for f in rt.check_part(_rec(), None)
                 if f["criterion"] == "md-sections"]
 
 
 def test_precheck_flags_pmid_missing_from_references():
     md = MD.replace("Inducible.", "Inducible (PMID 2222222).")
-    out = [f for f in rt.check_part(_rec(), md, "validated")
+    out = [f for f in rt.check_part(_rec(), md)
            if f["criterion"] == "cited-in-references"]
     assert [f["current"] for f in out] == ["PMID 2222222"]
 

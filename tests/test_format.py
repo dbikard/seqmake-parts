@@ -1,23 +1,21 @@
 """FORMAT.md is written from the schema, and a change of the format gets a version."""
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-import build_format as F  # noqa: E402
+from plasmidpedia.build import format as F
 
 FMT = json.loads((ROOT / "schema" / "format.json").read_text(encoding="utf-8"))
 
 
 def test_the_page_is_up_to_date():
-    assert (ROOT / "FORMAT.md").read_text(encoding="utf-8") == F.render(), "run python tools/build_format.py"
+    assert (ROOT / "FORMAT.md").read_text(encoding="utf-8") == F.render(), "run plasmidpedia build format"
 
 
 def test_a_changed_format_has_a_new_version():
-    assert FMT["fingerprint"] == F.fingerprint(), 'run python tools/build_format.py --bump minor "what changed"'
+    assert FMT["fingerprint"] == F.fingerprint(), 'run plasmidpedia build format --bump minor "what changed"'
     assert FMT["changes"][0]["version"] == FMT["version"]
     order = [tuple(map(int, c["version"].split("."))) for c in FMT["changes"]]
     assert order == sorted(set(order), reverse=True)

@@ -1,4 +1,4 @@
-"""Naming the protein of an open reading frame from Swiss-Prot (tools/build_proteins.py, annotate/proteins.py)."""
+"""Naming the protein of an open reading frame from Swiss-Prot (plasmidpedia/website/swissprot.py, annotate/proteins.py)."""
 import random
 import sys
 from pathlib import Path
@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "site_templates" / "annotate")]
-import build_proteins  # noqa: E402
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "website" / "annotate")]
+from plasmidpedia.website import swissprot
 import proteins  # noqa: E402
 
 AA = "ACDEFGHIKLMNPQRSTVWY"
@@ -32,7 +32,7 @@ def made(tmp_path_factory):
     rows = [dict(accession=a, entry=a, code="HUMAN", name=f"protein {a}", organism="Homo sapiens", gene=f"G{a}", level=1, sequence=s) for a, s in seqs.items()]
     rows += [{**rows[7], "accession": "M007", "code": "MOUSE", "organism": "Mus musculus", "sequence": _changed(rng, base, len(base) // 25)},
              {**rows[7], "accession": "R007", "code": "RAT", "organism": "Rattus norvegicus"}]
-    build_proteins.write(rows, out, "test")
+    swissprot.write(rows, out, "test")
     return seqs, rows, proteins.Fingerprints((out / "fingerprints.gz").read_bytes()), out
 
 

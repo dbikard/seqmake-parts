@@ -1,11 +1,9 @@
-"""tools/env.py -- .env loading and NCBI parameters."""
+"""plasmidpedia/sources/web.py -- .env loading and NCBI parameters."""
 import os
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from env import client_name, http_headers, load_env, ncbi_params  # noqa: E402
+from plasmidpedia.sources.web import client_name, http_headers, load_env, ncbi_params
 
 
 def test_load_env_sets_missing_keys_only(tmp_path, monkeypatch):

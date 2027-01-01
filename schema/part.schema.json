@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://w3id.org/seqmake/parts/schema/part.schema.json",
   "title": "DNA parts catalog -- canonical part record",
-  "description": "The canonical, authored representation of one part. The .gb file is generated from this by tools/build_gb.py; prose lives in the sibling <slug>.md.",
+  "description": "The canonical, authored representation of one part. The .gb file is generated from this by plasmidpedia/build/genbank_files.py; prose lives in the sibling <slug>.md.",
   "type": "object",
   "required": [
     "schema_version",
@@ -113,7 +113,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'db_xref' (tools/so_terms.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'.",
+            "description": "The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'db_xref' (plasmidpedia/model/ontology.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'.",
             "enum": [
               "CDS",
               "gene",

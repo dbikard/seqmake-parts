@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "date": "2026-12-22",
-  "about": "Criteria for reviewing a part's page: its JSON text fields and its .md. A reviewer decides each one from the page and the sources it cites. 'agreed' criteria are settled rules: review_text.py flags them and apply_review.py applies fixes for them. 'proposed' criteria await the owner's decision: reviewers may report them, but apply_review.py refuses their fixes unless --include-proposed is passed. See guides/REVIEW.md.",
+  "about": "Criteria for reviewing a part's page: its JSON text fields and its .md. A reviewer decides each one from the page and the sources it cites. 'agreed' criteria are settled rules: plasmidpedia check text flags them and plasmidpedia apply-review applies fixes for them. 'proposed' criteria await the owner's decision: reviewers may report them, but plasmidpedia apply-review refuses their fixes unless --include-proposed is passed. See guides/REVIEW.md.",
   "fields": {
     "description": "the record's one-line 'description'",
     "features[i].note": "a 'note' qualifier of feature i (features[0] is the main feature)",
@@ -14,8 +14,8 @@
     "minor": "a quality or style problem; the page is still correct"
   },
   "fix_modes": {
-    "auto": "a text edit a reviewer proposes may be applied by apply_review.py without further human review",
-    "review": "a human approves each proposed edit before it is applied (apply_review.py --accept-review)",
+    "auto": "a text edit a reviewer proposes may be applied by plasmidpedia apply-review without further human review",
+    "review": "a human approves each proposed edit before it is applied (plasmidpedia apply-review --accept-review)",
     "report": "no text edit can fix it from the page (it needs a record change, new research or a sourcing decision): report only"
   },
   "criteria": [
@@ -50,7 +50,7 @@
       ],
       "severity": "major",
       "fix": "auto",
-      "detect": "review_text.py"
+      "detect": "plasmidpedia check text"
     },
     {
       "id": "provenance-in-sequence-source",
@@ -74,8 +74,8 @@
       ],
       "severity": "major",
       "fix": "auto",
-      "fix_note": "Deleting the phrase is 'auto'. Moving a carrier into sequence_source is allowed only after tools/verify_sources.py confirms the carrier holds the part's exact sequence; reviewers propose that as a separate finding.",
-      "detect": "review_text.py"
+      "fix_note": "Deleting the phrase is 'auto'. Moving a carrier into sequence_source is allowed only after plasmidpedia/check/sources.py confirms the carrier holds the part's exact sequence; reviewers propose that as a separate finding.",
+      "detect": "plasmidpedia check text"
     },
     {
       "id": "description-for-a-reader",
@@ -95,7 +95,7 @@
       ],
       "severity": "major",
       "fix": "auto",
-      "detect": "check_descriptions.py (a gate), also run by review_text.py"
+      "detect": "plasmidpedia check descriptions (a gate), also run by plasmidpedia check text"
     },
     {
       "id": "page-does-not-mislead",
@@ -160,7 +160,7 @@
       ],
       "severity": "major",
       "fix": "report",
-      "detect": "review_text.py (no accession-like token, no coordinates)"
+      "detect": "plasmidpedia check text (no accession-like token, no coordinates)"
     },
     {
       "id": "no-lab-or-person",
@@ -174,7 +174,7 @@
         "md"
       ],
       "rule": "The text never names or points to a lab, a person (other than as the authors of a cited work), a lab's plasmid collection or a lab-internal plasmid.",
-      "basis": "AUTHORING.md hard rule 'Lab- and tool-agnostic prose'; check_content.py catches 'our lab' and similar but not 'the lab's plasmids' or 'a lab collection'.",
+      "basis": "AUTHORING.md hard rule 'Lab- and tool-agnostic prose'; plasmidpedia check content catches 'our lab' and similar but not 'the lab's plasmids' or 'a lab collection'.",
       "fail_examples": [
         "'present in the lab's tL3-carrying plasmids'",
         "'most plasmids of a lab collection'"
@@ -185,7 +185,7 @@
       ],
       "severity": "major",
       "fix": "auto",
-      "detect": "review_text.py (partial) + check_content.py"
+      "detect": "plasmidpedia check text (partial) + plasmidpedia check content"
     },
     {
       "id": "no-curation-log",
@@ -202,14 +202,14 @@
       "basis": "Same reason as no-change-history: process belongs in git and in the claims' provenance, not in the description of the part.",
       "fail_examples": [
         "'independently fetched and compared 2026-06-22'",
-        "'BLAST vs NCBI nt (tools/blast.py): 142 perfect full-length carriers'"
+        "'BLAST vs NCBI nt (plasmidpedia/sources/blast.py): 142 perfect full-length carriers'"
       ],
       "pass_examples": [
         "'present in 140+ deposited vectors; the earliest is X03174 (1986)'"
       ],
       "severity": "minor",
       "fix": "auto",
-      "detect": "review_text.py"
+      "detect": "plasmidpedia check text"
     },
     {
       "id": "md-sections",
@@ -228,7 +228,7 @@
       ],
       "severity": "minor",
       "fix": "report",
-      "detect": "review_text.py"
+      "detect": "plasmidpedia check text"
     },
     {
       "id": "cited-in-references",
@@ -248,7 +248,7 @@
       ],
       "severity": "minor",
       "fix": "report",
-      "detect": "review_text.py"
+      "detect": "plasmidpedia check text"
     },
     {
       "id": "claims-sourced",
@@ -288,7 +288,7 @@
       ],
       "severity": "minor",
       "fix": "review",
-      "detect": "review_text.py (main-feature note over 600 characters)"
+      "detect": "plasmidpedia check text (main-feature note over 600 characters)"
     }
   ]
 }

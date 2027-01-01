@@ -30,12 +30,12 @@ Every claim carries `analysis_status` (with `cross_checked` = `analysis_status =
 |---|---|---|
 | `pending` | authored, source was reachable, **not yet independently cross-checked** | annotate-part (fresh claim) |
 | `verified` | cross-checked against the **primary** source and supported (earns the trust marker) | cross-check |
-| `sources-pending` | a pass needed the primary source but **couldn't open it** → noted with `tools/papers.py request` | annotate-part **or** cross-check |
+| `sources-pending` | a pass needed the primary source but **couldn't open it** → noted with `plasmidpedia papers request` | annotate-part **or** cross-check |
 | `flagged` | source was read but the claim is partially-supported, downgraded, or superseded (see `comment` / `supersedes`) | cross-check |
 
 `sources-pending` is **shared by both engines** — a freshly authored claim whose primary paper
 annotate-part couldn't read, and a claim cross-check couldn't reach, are the same state and unblock by
-the same `/open-requests` → `/incoming` → re-run loop. The request is filed through `tools/papers.py
+the same `/open-requests` → `/incoming` → re-run loop. The request is filed through `plasmidpedia papers
 request` (store-aware + self-pruning), so the **only** human step in the whole pipeline is reading a
 paper that is not freely available.
 
@@ -57,7 +57,7 @@ part's identity), **generic-to-class** ("is a fusion tag", "used in E. coli"), *
 
 Scored `{high, medium, low}` + a one-line `usefulness_rationale`, mirroring `confidence` + comment.
 Routing: low-usefulness **and** low-confidence → deprecate-with-comment; high-usefulness **but** unverified
-→ prioritise for the paper-store fetch (`tools/papers.py coverage`).
+→ prioritise for the paper-store fetch (`plasmidpedia papers coverage`).
 
 ## Claim ontology — a controlled, decision-oriented vocabulary
 
@@ -67,7 +67,7 @@ Regulation & control · Performance · Interaction & affinity · Processing & mo
 structure · Context & deployment · Selection & replication · Caveats & limitations · Identity & origin.
 `datasheet_slot: true` marks types that fill an operational parameter — a structural prior for usefulness.
 
-- **Enforced now:** `validate_parts.py` rejects any claim `type` not in the vocabulary. Older names of a type are
+- **Enforced now:** `plasmidpedia check schema` rejects any claim `type` not in the vocabulary. Older names of a type are
   registered as its `alias`.
 - **Re-typing:** the cross-check agent assigns the correct canonical `claim_type` per claim (fixing
   mis-types); aliases are the bulk grandfather, the agent does the intelligent per-claim correction.
@@ -94,20 +94,20 @@ Three properties keep it safe:
 | `downgrade_comment` | suspected problem, can't confidently rewrite | keep claim, lower `confidence`, attach the `uncertainty_note` as a comment |
 
 The cross-check engine (`.claude/workflows/cross-check.js`) emits `correction_action` + `proposed_change`
-per claim. The **applier** (`tools/apply_cross_check.py`) executes them against the part JSONs:
+per claim. The **applier** (`plasmidpedia apply-cross-check`) executes them against the part JSONs:
 `fix_metadata` upgrades a self-referential quote to the verbatim primary one and re-points wrong
 citations; `supersede` writes the corrected `<id>__v2` (carrying its own primary quote, `supersedes` the
 old) and flags the old as `superseded_by`; `downgrade_comment` lowers confidence + attaches the note; an
 unreachable source routes to `sources-pending` + a filed request. A supersede whose correction can't be
 parsed cleanly **falls back to `downgrade_comment`** rather than write a guess. Dry-run by default;
-`--write` applies, then the caller regenerates artifacts + runs the gates (`tools/check_all.py`).
+`--write` applies, then the caller regenerates artifacts + runs the gates (`plasmidpedia check`).
 
 ## The autonomous loop
 
 ```
 /cross-check <slugs>                      # workflow → verdicts (read-only, blind to prior scores)
-python tools/apply_cross_check.py --verdicts <file> --write   # verdicts → claims (verified / supersede / flagged / sources-pending)
-python tools/check_all.py                 # validate · build_* · pyshacl · pytest
+plasmidpedia apply-cross-check --verdicts <file> --write   # verdicts → claims (verified / supersede / flagged / sources-pending)
+plasmidpedia check                 # validate · build_* · pyshacl · pytest
 # any sources-pending → /open-requests → a person with access gets the paper → /incoming → re-run /cross-check
 ```
 

@@ -1,14 +1,12 @@
 """The part-level 'part_type' field: vocabulary (schema/part_types.json), schema and
 its agreement with the Sequence Ontology term of the main feature."""
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
 
-from part_types import chip_label  # noqa: E402
-from validate_parts import _part_type_problems, part_types  # noqa: E402
+from plasmidpedia.model.part_types import chip_label
+from plasmidpedia.check.schema import _part_type_problems, part_types
 
 VOCAB = part_types()
 PARTS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "parts").glob("*/*.json"))]
