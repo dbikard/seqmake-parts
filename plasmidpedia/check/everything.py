@@ -72,8 +72,9 @@ def run(tasks: list[Task], workers: int) -> list[str]:
 
 def rebuilt() -> list[str]:
     """Generated files that differ from the last commit."""
-    return subprocess.run(["git", "diff", "--name-only", "HEAD", "--", *GENERATED, ":!parts/**/*.json", ":!parts/**/*.md"],
-                          cwd=ROOT, text=True, capture_output=True, check=True).stdout.split()
+    lines = subprocess.run(["git", "status", "--porcelain", "-uall", "--", *GENERATED, ":!parts/**/*.json", ":!parts/**/*.md"],
+                           cwd=ROOT, text=True, capture_output=True, check=True).stdout.splitlines()
+    return [line[3:] for line in lines]
 
 
 def has(ref: str) -> bool:
@@ -82,7 +83,7 @@ def has(ref: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("-j", "--jobs", type=int, default=max(2, (os.cpu_count() or 4) // 2), help="how many things at a time")
+    ap.add_argument("-j", "--jobs", type=int, default=max(2, (os.cpu_count() or 4) // 2), help="how many things at a time (half of the processors)")
     ap.add_argument("--fast", action="store_true", help="leave out the tests")
     ap.add_argument("--committed", action="store_true", help="fail when a generated file was not committed")
     ap.add_argument("--base", help="the commit your change starts from (main)")

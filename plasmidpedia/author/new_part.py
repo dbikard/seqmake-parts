@@ -8,11 +8,15 @@ Ontology ``db_xref``). The author then adds sub-features, references, and
 functional_claims, and — to validate the part — a sibling ``<slug>.md``.
 
 Usage:
+    plasmidpedia new --name "dif (E. coli)" --like cer --from "U00096.3:1590750..1590777:-" --pmid 11114887
     plasmidpedia new --name PphlF --part-type promoter --type promoter --sequence tctga...
     plasmidpedia new --name bla --part-type resistance --type CDS --sequence-file bla.txt \
         --source-accession UniProt:P62593
     plasmidpedia new --name "pBR322 pas/DnaA" --part-type origin --type regulatory \
         --from J01749:2352..2447:- --pmid 6279609
+
+``--like <slug>`` files the part as a similar one in the catalog is filed: its type, kinds, feature type and
+Sequence Ontology term. Without it, give ``--part-type`` and ``--type``.
 
 ``--from ACC:start..end[:-]`` fetches the bases from the deposit itself
 (GenBank 1-based inclusive coordinates; ``:-`` for the reverse complement;
@@ -29,6 +33,7 @@ import re
 import sys
 from pathlib import Path
 
+from plasmidpedia.parts import read_part
 from plasmidpedia.paths import PARTS
 
 from plasmidpedia.model.genbank import SCHEMA_VERSION
@@ -40,7 +45,8 @@ from plasmidpedia.sources.web import load_env
 
 
 def slugify(name: str) -> str:
-    slug = re.sub(r"[^A-Za-z0-9.\-]+", "_", name).strip("_")
+    """``dif (E. coli)`` -> ``dif_E_coli``; a point stays only before a digit (``Cas13X.1``)."""
+    slug = re.sub(r"[^A-Za-z0-9.\-]+", "_", re.sub(r"\.(?!\d)", " ", name)).strip("_")
     return slug or "part"
 
 
@@ -72,11 +78,19 @@ def slice_record(record: str, start: int, end: int, strand: int) -> str:
 
 
 def source_text(acc: str, start: int | None, end: int | None, strand: int, n: int) -> str:
+    """The source as the part's page reads it (AUTHORING.md), with two things only the author knows left to fill in."""
     if start is None:
-        return f"{acc if acc.startswith('NCBI') else 'UniProt ' + acc}, the whole {n} aa sequence."
-    rc = ", reverse complement" if strand == -1 else ""
-    return (f"GenBank {acc}, bases {start}-{end}{rc}, {n} bp, fetched from the record by "
-            f"plasmidpedia new --from. FILL IN: what this span is and why these ends.")
+        return f"{acc if acc.startswith('NCBI') else 'UniProt ' + acc} (FILL IN: what the record is), the whole {n} aa."
+    span = f"complement({start}..{end})" if strand == -1 else f"{start}..{end}"
+    return f"{acc} (FILL IN: what the record is) {span}, identical over {n} bp. FILL IN: why the part begins and ends here."
+
+
+def filed_like(part: dict) -> dict:
+    """How a part of the catalog is filed: type, kinds, feature type, and the qualifiers that say what the feature is."""
+    main = part["features"][0]
+    return {"part_type": part["part_type"], "subtypes": part.get("subtypes", []), "type": main["type"],
+            "typing": {k: v for k, v in main["qualifiers"].items() if k in TYPING_QUALIFIERS},
+            "so": [x for x in main["qualifiers"].get("db_xref", []) if x.startswith("SO:")][:1]}
 
 
 def build_skeleton(name: str, feature_type: str, sequence: str, *,
@@ -86,7 +100,8 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
                    collections: list[str] | None = None,
                    typing: dict[str, list[str]] | None = None,
                    hosts: list[str] | None = None,
-                   part_type: str = "") -> dict:
+                   part_type: str = "", subtypes: list[str] | None = None,
+                   so_term: list[str] | None = None) -> dict:
     """A schema-valid canonical-record dict with only the main feature filled in.
 
     ``sequence`` must come from a cited source (never from memory); the
@@ -106,8 +121,8 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         q[key] = list(vals)
     xrefs: list[str] = []
     so = so_for(feature_type, qualifiers=q)
-    if so:
-        xrefs.append(so[0])
+    if so_term or so:
+        xrefs.append(so_term[0] if so_term else so[0])
     if source_accession:
         xrefs.append(source_accession)
     if xrefs:
@@ -124,6 +139,7 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         "description": note or name,
         "molecule_type": "protein" if is_protein else "DNA",
         **({"part_type": part_type} if part_type else {}),
+        **({"subtypes": list(subtypes)} if subtypes else {}),
         "locus_annotations": {"topology": "linear"},
         "sequence": seq,
         "references": [],
@@ -150,10 +166,12 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
 def main() -> None:
     ap = argparse.ArgumentParser(description="Scaffold a new canonical part JSON.")
     ap.add_argument("--name", required=True)
-    ap.add_argument("--part-type", required=True,
+    ap.add_argument("--like", metavar="SLUG",
+                    help="file it as this part of the catalog is filed; then --part-type and --type are not needed")
+    ap.add_argument("--part-type",
                     help="what the part is filed under, from schema/part_types.json "
                          "(promoter, resistance, tag, ...)")
-    ap.add_argument("--type", required=True,
+    ap.add_argument("--type",
                     help="GenBank feature type (promoter, CDS, terminator, RBS, ...)")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sequence", help="the part sequence (DNA, or protein aa)")
@@ -181,6 +199,13 @@ def main() -> None:
                          f"{', '.join(TYPING_QUALIFIERS)} (e.g. regulatory_class=enhancer, "
                          "rpt_type=inverted, mobile_element_type=transposon:Tn7)")
     args = ap.parse_args()
+    like: dict = {}
+    if args.like:
+        like = filed_like(read_part(args.like) or sys.exit(f"--like: no part {args.like}"))
+    args.part_type, args.type = args.part_type or like.get("part_type"), args.type or like.get("type")
+    if not (args.part_type and args.type):
+        ap.error("give --like <a similar part>, or both --part-type and --type")
+    same = like.get("type") == args.type and like.get("part_type") == args.part_type      # unless the author chose another
     typing: dict[str, list[str]] = {}
     for kv in args.qualifier:
         key, sep, val = kv.partition("=")
@@ -188,6 +213,8 @@ def main() -> None:
             sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of "
                      f"{', '.join(TYPING_QUALIFIERS)}")
         typing.setdefault(key, []).append(val)
+    if same and not typing:
+        typing = like["typing"]
 
     load_env()
     source = None
@@ -202,6 +229,8 @@ def main() -> None:
             args.source_accession = f"UniProt:{acc}"
         if kind == "protein" and not args.source_accession:
             args.source_accession = f"NCBI:{acc}"
+        if kind == "nuccore" and not args.source_accession:
+            args.source_accession = f"GenBank:{acc}"
     else:
         seq = (Path(args.sequence_file).read_text(encoding="utf-8")
                if args.sequence_file else args.sequence)
@@ -210,7 +239,8 @@ def main() -> None:
         args.name, args.type, seq, synonyms=args.synonym, note=args.note,
         source_accession=args.source_accession, regulated_by=args.regulated_by,
         collections=args.collection, typing=typing, hosts=args.host,
-        part_type=args.part_type)
+        part_type=args.part_type, subtypes=like["subtypes"] if same else None,
+        so_term=like["so"] if same and not args.qualifier else None)
     if source:
         data["provenance"]["sequence_source"] = source
     if args.variant_of:
@@ -229,5 +259,8 @@ def main() -> None:
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     print(f"wrote {out}")
-    print("next: add sub-features / references / functional_claims (with sources); "
-          "then run plasmidpedia check.")
+    print("Next: replace each FILL IN, write the description, and add what you have a source for\n"
+          "(references, features inside it, functional_claims). Then:\n"
+          f"    plasmidpedia check sources --slug {data['slug']}    # the deposit holds these bases\n"
+          f"    plasmidpedia source-text --slug {data['slug']}      # what the page will say of the source\n"
+          "    plasmidpedia check")

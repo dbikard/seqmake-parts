@@ -51,7 +51,7 @@ def test_a_part_with_a_page_names_its_source_a_reference_and_a_paper(tmp_path):
     assert any("cites no paper" in p for p in _said(tmp_path, page="What it is.", functional_claims=[cites_none]))
     assert any("a reference" in p for p in _said(tmp_path, references=[{}]))
     assert any("sequence_source" in p for p in _said(tmp_path, provenance={}))
-    assert any("sequence_source" in p for p in _said(tmp_path, provenance={"sequence_source": "FILL IN: ..."}))
+    assert any("sequence_source" in p for p in _said(tmp_path, provenance={"sequence_source": ""}))
     assert any("empty" in p for p in _said(tmp_path, page=" \n"))
 
 

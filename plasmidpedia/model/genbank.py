@@ -171,7 +171,7 @@ def is_sourced(data: dict) -> bool:
     step further and re-fetches each cited record to check it really contains the
     part's sequence."""
     src = str((data.get("provenance") or {}).get("sequence_source") or "")
-    return bool(src and not src.startswith("FILL IN"))
+    return bool(src and "FILL IN" not in src)
 
 
 def gb_text_from_json(data: dict, status: str | None = None) -> str:

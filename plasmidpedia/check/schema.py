@@ -47,10 +47,15 @@ def _page_problems(f: Path, data: dict) -> list[str]:
     cites = any((c.get("source") or {}).keys() & {"pmid", "doi", "url"} for c in data.get("functional_claims") or [])
     return [f"{f.name}: a part with a written page {why}" for wrong, why in (
         (not text.strip(), "has an empty one"),
-        ((not source or source.startswith("FILL IN")) and not prov.get("closest_deposit"), "needs a provenance.sequence_source"),
+        (not source and not prov.get("closest_deposit"), "needs a provenance.sequence_source"),
         (not any(r.get("title") or r.get("pubmed_id") for r in data.get("references") or []), "needs a reference"),
         (not cites and not re.search(r"PMID|doi", text), "cites no paper, neither there nor in a statement"),
     ) if wrong]
+
+
+def _unfinished(name: str, data: dict) -> list[str]:
+    """A place that ``plasmidpedia new`` left for the author to fill in."""
+    return [f"{name}: still says {m!r}" for m in re.findall(r"FILL IN[^.)\"]*", json.dumps(data, ensure_ascii=False))]
 
 
 def _so_coverage_problems(name: str, data: dict) -> list[str]:
@@ -260,6 +265,7 @@ def problems() -> list[str]:
         out += _claim_type_problems(f.name, data)
         out += key_facts.problems(f.name, data)
         out += _so_coverage_problems(f.name, data)
+        out += _unfinished(f.name, data)
         out += _host_problems(f.name, data, hosts)
         out += _subtype_problems(f.name, data)
         out += _part_type_problems(f.name, data, types)

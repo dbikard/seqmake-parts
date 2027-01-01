@@ -5,12 +5,12 @@
     "version": "2026.12.31",
     "date": "2026-12-31"
   },
-  "n_parts": 1825,
+  "n_parts": 1826,
   "n_validated": 77,
-  "n_candidate": 1748,
+  "n_candidate": 1749,
   "n_documented": 77,
-  "n_sourced": 1824,
-  "n_functional_claims": 3144,
+  "n_sourced": 1825,
+  "n_functional_claims": 3147,
   "parts": [
     {
       "name": "(G4S)3 linker",
@@ -39497,7 +39497,9 @@
       "so_term": "SO:0000342",
       "so_name": "site_specific_recombination_target_region",
       "part_type": "recombination_site",
-      "subtypes": [],
+      "subtypes": [
+        "recombinase_site"
+      ],
       "hosts": [
         "e_coli"
       ],
@@ -55344,6 +55346,124 @@
           "usefulness_rationale": "A trap, or a way to recycle the marker.",
           "source_read": "full_text",
           "last_checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "name": "dif (E. coli)",
+      "display_name": "dif (E. coli)",
+      "marker": null,
+      "slug": "dif_E_coli",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:U00096.3",
+      "so_term": "SO:0000342",
+      "so_name": "site_specific_recombination_target_region",
+      "part_type": "recombination_site",
+      "subtypes": [
+        "recombinase_site"
+      ],
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "dif",
+        "dif site"
+      ],
+      "collections": [],
+      "description": "Recombination site from the E. coli chromosome, acted on by the cell's own XerC and XerD recombinases. A resistance gene placed between two copies in the same direction is cut out after it has been inserted in a chromosome, and one copy of the site stays behind.",
+      "length": 28,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "works_with": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Blakely G, May G, McCulloch R, Arciszewska LK, Burke M, Lovett ST, Sherratt DJ",
+          "title": "Two related recombinases are required for site-specific recombination at dif and cer in E. coli K12.",
+          "journal": "Cell. 1993;75(2):351-61",
+          "pmid": "8402918",
+          "doi": "10.1016/0092-8674(93)80076-q",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8402918/"
+        },
+        {
+          "authors": "Bloor AE, Cranenburgh RM",
+          "title": "An efficient method of selectable marker gene excision by Xer recombination for gene replacement in bacterial chromosomes.",
+          "journal": "Appl Environ Microbiol. 2006;72(4):2520-5",
+          "pmid": "16597952",
+          "doi": "10.1128/AEM.72.4.2520-2525.2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16597952/"
+        },
+        {
+          "authors": "Barre FX, Aroyo M, Colloms SD, Helfrich A, Cornet F, Sherratt DJ",
+          "title": "FtsK functions in the processing of a Holliday junction intermediate during bacterial chromosome segregation.",
+          "journal": "Genes Dev. 2000;14(23):2976-88",
+          "pmid": "11114887",
+          "doi": "10.1101/gad.188700",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11114887/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "U00096.3 (Escherichia coli K-12 MG1655 genome) complement(1590750..1590777), identical over 28 bp. The ends are those of the 28 bp site described in the literature.",
+      "functional_claims": [
+        {
+          "id": "dimer_resolution",
+          "type": "mechanism",
+          "label": "Recombination at dif by XerC and XerD converts dimers of the chromosome to monomers.",
+          "value": {
+            "recombinases": [
+              "XerC",
+              "XerD"
+            ]
+          },
+          "source": {
+            "pmid": "11114887",
+            "doi": "10.1101/gad.188700",
+            "quote": "Xer site-specific recombination at dif, a 28-bp site located in the replication terminus region of the chromosome, converts dimers to monomers through the sequential action of the XerC and XerD recombinases.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2027-01-01"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false
+        },
+        {
+          "id": "marker_excision",
+          "type": "application",
+          "label": "An antibiotic resistance gene flanked by directly repeated dif sites is excised after insertion into the chromosome by the recombinases of the cell, without adding a recombinase.",
+          "value": {
+            "use": "marker excision"
+          },
+          "source": {
+            "pmid": "16597952",
+            "doi": "10.1128/AEM.72.4.2520-2525.2006",
+            "quote": "Following integration of the insertion cassette into the chromosomal target locus by homologous recombination, these recombinases act to resolve the two directly repeated dif sites to a single site, thus excising the antibiotic resistance gene.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2027-01-01"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false
         }
       ]
     },
@@ -254327,7 +254447,32 @@
       "main_citations": [],
       "sourced": true,
       "sequence_source": "AB731138 (Anguilla japonica GFP mRNA for green fluorescent protein, complete cds) protein BAN45708.1, identical over 139 aa. UniProt:A0A060N2E9 has the same sequence; AB731138 is the oldest deposit behind that entry.",
-      "functional_claims": [],
+      "functional_claims": [
+        {
+          "id": "bilirubin",
+          "type": "ligand",
+          "label": "The fluorescence of UnaG is triggered by bilirubin, a membrane-permeable heme metabolite.",
+          "value": {
+            "ligand": "bilirubin"
+          },
+          "source": {
+            "pmid": "23768684",
+            "doi": "10.1016/j.cell.2013.05.038",
+            "quote": "UnaG fluorescence is triggered by an endogenous ligand, bilirubin, a membrane-permeable heme metabolite and clinical health biomarker",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2027-01-01"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false
+        }
+      ],
       "uniprot_import": {
         "fetched": "2026-12-01",
         "accession": "UniProt:A0A060N2E9",
@@ -263288,13 +263433,13 @@
       "id": "recombination_site",
       "label": "Recombination sites",
       "definition": "Site recognised by a recombinase or integrase, or an arm for homologous recombination.",
-      "n_parts": 96,
+      "n_parts": 97,
       "subtypes": [
         {
           "id": "recombinase_site",
           "label": "Site for Cre, FLP and similar",
           "definition": "Short site of a recombinase that removes, flips or exchanges the DNA between two copies.",
-          "n_parts": 20
+          "n_parts": 22
         },
         {
           "id": "att",
@@ -263506,7 +263651,7 @@
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 475
+      "n_parts": 476
     },
     {
       "id": "pseudomonas",
