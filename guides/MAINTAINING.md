@@ -47,6 +47,23 @@ plasmidpedia release tag          # on main, once it is merged
 Tags only: a GitHub Release would also make a Zenodo deposit. A tag is never moved. `releases.json` stays at the top of
 the repository, where the annotation engine reads it.
 
+## From time to time
+
+These look things up on the network, so no automatic check runs them:
+
+| Command | When | What it does |
+|---|---|---|
+| `plasmidpedia check sources` | after many new parts | fetches each cited deposit and looks for the sequence in it |
+| `plasmidpedia check references` | after many new parts | compares each reference with PubMed and Crossref; `--write` corrects it |
+| `plasmidpedia check story-quotes` | after new stories | looks for each quote in its source |
+| `plasmidpedia gaps` | looking for work | facts that a part lacks and similar parts have |
+| `plasmidpedia build named-proteins` | after new fluorescent proteins | published relatives of ours, for the names on the annotation page |
+| `plasmidpedia build swissprot` | a new Swiss-Prot release | the files behind "Find this protein", kept on the branch `proteins` |
+| `plasmidpedia vendor-engine` | a new version of the annotation engine | copies it into `website/assets/annotate/` |
+
+GitHub imports the UniProt features again each month, puts what changed on the branch `data/uniprot-refresh` and opens an issue: read
+the changes, then open the pull request.
+
 ## License
 
 Parts and texts are under **CC BY 4.0**. Only contribute sequences and annotations you have the right to share.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 pytestmark = pytest.mark.skipif(
     not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),

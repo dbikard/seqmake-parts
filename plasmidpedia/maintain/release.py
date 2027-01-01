@@ -39,14 +39,13 @@ import tarfile
 from pathlib import Path
 
 from plasmidpedia.parts import part_files
-from plasmidpedia.paths import DATA, ROOT
+from plasmidpedia.paths import ROOT
 
 from plasmidpedia.author import changes
+from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
 from plasmidpedia.model import contributors
 
-RELEASES = ROOT / "releases.json"
 CITATION = ROOT / "CITATION.cff"
-PARTS = DATA / "release_parts.json"      # the parts of the last release and their sequences, for the citation on each part page
 
 
 def _git(*args: str) -> str:
@@ -54,18 +53,8 @@ def _git(*args: str) -> str:
                           text=True).stdout.strip()
 
 
-def load(root: Path = ROOT) -> list[dict]:
-    f = root / "releases.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
-
-
 def save(rel: list[dict]) -> None:
     RELEASES.write_text(json.dumps(rel, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-def latest(root: Path = ROOT) -> dict | None:
-    rel = load(root)
-    return rel[-1] if rel else None
 
 
 def next_version(today: str, existing: list[str]) -> str:
@@ -108,14 +97,6 @@ def digest_at(commit: str, root: Path = ROOT) -> str:
     tar = subprocess.run(["git", "archive", "--format=tar", commit, "parts"], cwd=root, check=True, capture_output=True).stdout
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
         return parts_digest({m.name.removeprefix("parts/"): t.extractfile(m).read() for m in t if m.isfile() and _is_part(m.name)})
-
-
-def fingerprint(part: dict) -> str:
-    return hashlib.sha256((part.get("sequence") or "").upper().encode()).hexdigest()[:12]
-
-
-def released_parts() -> dict[str, str]:
-    return json.loads(PARTS.read_text(encoding="utf-8")) if PARTS.exists() else {}
 
 
 def with_authors(cff: str, people: list[dict]) -> str:

@@ -21,9 +21,8 @@ from plasmidpedia.parts import part_files
 
 import requests
 
-from plasmidpedia.author.new_part import fetch_references
+from plasmidpedia.sources.pubmed import fetch_references
 from plasmidpedia.check.library import cited_only
-
 
 
 def plain(s: str) -> str:

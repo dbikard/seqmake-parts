@@ -22,7 +22,7 @@ Run::
     plasmidpedia check content      # exit 1 on any violation
 
 Wired into CI (``.github/workflows/validate.yml``) and the pre-push hook
-(``scripts/hooks/pre-push``) so violations block a push.
+(``plasmidpedia/maintain/hooks/pre-push``) so violations block a push.
 """
 from __future__ import annotations
 

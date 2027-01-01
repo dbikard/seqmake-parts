@@ -20,7 +20,7 @@ from plasmidpedia.paths import SCHEMA
 from jsonschema import Draft202012Validator
 
 from plasmidpedia.model import key_facts
-from plasmidpedia.build import cited_papers
+from plasmidpedia.model import cited_papers
 from plasmidpedia.model import replicons
 from plasmidpedia.model.ontology import so_for
 
@@ -57,10 +57,10 @@ def _so_coverage_problems(name: str, data: dict) -> list[str]:
     """Every feature the generated .gb will carry must resolve to a Sequence
     Ontology accession, so the .gb is uniformly SO-typed for downstream
     consumers (notably seqmake, which reads ``/db_xref="SO:..."`` from the .gb
-    instead of recomputing it -- see tools/part_json._with_so_dbxref).
+    instead of recomputing it -- see ``_with_so_dbxref`` in plasmidpedia/model/genbank.py).
 
     A feature passes if it already carries an explicit SO ``/db_xref`` (an
-    override) OR its type is mappable via ``tools/so_terms.so_for`` (which
+    override) OR its type is mappable via ``plasmidpedia.model.ontology.so_for`` (which
     ``part_json`` then injects at .gb-build time). Otherwise the type needs an
     entry in ``model/ontology.py`` (or the feature an explicit ``/db_xref="SO:..."``).
     Applies to every part -- this is the contract the catalog guarantees."""

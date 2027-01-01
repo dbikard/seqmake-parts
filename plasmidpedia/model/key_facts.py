@@ -4,8 +4,7 @@ Most claims are a sentence with its source. For the few facts people compare bet
 parts (copy number, inducer, excitation and emission), ``value`` has a fixed form,
 written as a small JSON Schema under ``value`` in ``schema/claim_types.json``.
 Inducers are named as in ``schema/substances.json``, which holds their ChEBI numbers.
-
-    plasmidpedia check key-facts        # claims whose value does not fit, if any
+``plasmidpedia check schema`` refuses a value that does not fit.
 """
 from __future__ import annotations
 
@@ -13,7 +12,6 @@ import functools
 import json
 import re
 
-from plasmidpedia.parts import part_files
 from plasmidpedia.paths import SCHEMA
 
 from jsonschema import Draft202012Validator
@@ -96,9 +94,3 @@ def misfits(claim: dict) -> list[str]:
 def problems(name: str, part: dict) -> list[str]:
     return [f"{name}: the value of claim {c.get('id')!r} does not have the form of {c['type']!r} (schema/claim_types.json): {'; '.join(wrong)}"
             for c in part.get("functional_claims") or [] if (wrong := misfits(c))]
-
-
-def main() -> int:
-    found = [p for f in part_files() for p in problems(f.name, json.loads(f.read_text(encoding="utf-8")))]
-    print("\n".join([*found, f"{len(found)} values do not fit"]))
-    return 1 if found else 0

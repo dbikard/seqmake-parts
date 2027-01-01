@@ -204,3 +204,11 @@ def test_a_claim_confirmed_by_a_review_is_not_called_partly_supported():
     _apply(rec, _v(verdict="confirmed", cross_checked=False, primary_support=False))
     c = rec["functional_claims"][0]
     assert c["analysis_status"] == "sources-pending" and "review" in c["comment"]
+
+
+def test_a_paper_nobody_could_open_is_put_on_the_list(tmp_path, monkeypatch):
+    monkeypatch.setenv("DNA_PARTS_SOURCES", str(tmp_path))      # not the reader's own list
+    report = []
+    apply_verdict(_rec(_claim()), _v(verdict="partially_supported", cross_checked=False, source_accessed="abstract_only"),
+                  date=DATE, write=True, file_requests=True, report=report)
+    assert "111" in (tmp_path / "REQUESTS.md").read_text(encoding="utf-8"), report

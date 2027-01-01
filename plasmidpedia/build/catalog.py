@@ -12,23 +12,22 @@ from plasmidpedia.paths import DATA, ROOT, SCHEMA, STORIES
 
 from plasmidpedia.model import replicons
 from plasmidpedia.model.part_types import PART_TYPES
+from plasmidpedia.model.addresses import BASE_IRI, REPO_URL, SITE_URL
 from plasmidpedia.model.genbank import is_sourced, json_to_record
+from plasmidpedia.model.sequence import reverse_complement
 from plasmidpedia.model.ontology import SO_NAMES, so_for
 
 SCHEMA_VERSION = "1.0"
 
 COLLECTIONS_FILE = DATA / "collections.json"
 # Retired parts: a part's IRI is permanent, so a part taken out of the catalog
-# is listed here, and plasmidpedia/website/build.py serves a page at its old address.
+# is listed here, and plasmidpedia/website/site.py serves a page at its old address.
 RETIRED_FILE = DATA / "retired.json"
 # The host vocabulary of a part's optional ``hosts`` field (schema/hosts.json).
 HOSTS_FILE = SCHEMA / "hosts.json"
-REPO_URL = "https://github.com/plasmidpedia/plasmidpedia.github.io"
-SITE_URL = "https://plasmidpedia.github.io"   # GitHub Pages: bytes served here
-BASE_IRI = "https://w3id.org/seqmake/parts"            # stable, host-independent IRIs
 
 # SO accession -> name, for reverse lookup when a feature carries an explicit
-# /db_xref="SO:...". The type/qualifier -> SO mapping itself lives in so_terms
+# /db_xref="SO:...". The type/qualifier -> SO mapping itself lives in model/ontology.py
 # (shared with new_part so the read and write sides can't drift), which
 # also names the explicit-only terms (TSS, Shine-Dalgarno, att/lox/FRT sites).
 _SO_NAMES = SO_NAMES
@@ -158,10 +157,6 @@ def entry(path: Path) -> dict:
 # Downloads and the viewer's molecule record
 # --------------------------------------------------------------------------
 
-def _revcomp(s: str) -> str:
-    return s.translate(str.maketrans("ACGTacgt", "TGCAtgca"))[::-1]
-
-
 def molecule(data: dict) -> dict:
     """Serialize a part's GenBank record into the viewer's ``MoleculeInfo``
     shape — the contract the embedded part-view widget renders (sequence +
@@ -194,7 +189,7 @@ def molecule(data: dict) -> dict:
         "kind": "protein" if is_protein else "dna",
         "topology": "linear",
         "watson": seq,
-        "crick": "" if is_protein else _revcomp(seq),
+        "crick": "" if is_protein else reverse_complement(seq),
         "length_bp": len(seq),
         "strand_state": "single" if is_protein else "double",
         "features": features,

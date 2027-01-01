@@ -54,7 +54,7 @@ def _bytes(s: str) -> np.ndarray:
 
 
 class Fingerprints:
-    """The stored words of every protein. ``data`` is the file website/swissprot.py wrote: a line of JSON, then the arrays."""
+    """The stored words of every protein. ``data`` is the file plasmidpedia/website/swissprot.py wrote: a line of JSON, then the arrays."""
 
     def __init__(self, data: bytes):
         if data[:2] == b"\x1f\x8b":

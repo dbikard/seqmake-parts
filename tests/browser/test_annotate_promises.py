@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "website" / "annotate"
 SITE = ROOT / "site"
 
@@ -284,7 +284,7 @@ def test_a_reading_frame_is_named_only_when_asked(site_copy):
     import proteins
     files = SITE / "proteins"
     if not files.exists():
-        pytest.skip("site not built (plasmidpedia/website/fetch_proteins.py)")
+        pytest.skip("site not built (plasmidpedia site)")
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
@@ -321,7 +321,7 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     import proteins
     files = SITE / "proteins"
     if not files.exists():
-        pytest.skip("site not built (plasmidpedia/website/fetch_proteins.py)")
+        pytest.skip("site not built (plasmidpedia site)")
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)

@@ -15,6 +15,7 @@ from Bio.Seq import Seq
 from Bio.SeqFeature import FeatureLocation, Reference as BioReference, SeqFeature
 from Bio.SeqRecord import SeqRecord
 
+from plasmidpedia.model.addresses import PART_IRI
 from plasmidpedia.model.residue_numbering import explained, missing
 from plasmidpedia.model.ontology import so_for
 
@@ -22,10 +23,9 @@ SCHEMA_VERSION = "1.0"
 
 # The catalog's permanent base IRI for a part (w3id.org -> the live site). Stamped
 # into the generated .gb so the downloadable bench file carries its own stable
-# catalog identifier. Mirrors ``build_rdf.PART``; keep them in sync. It goes in
+# catalog identifier. It goes in
 # COMMENT rather than the semantically-natural DBLINK because BioPython mangles
 # URLs in DBLINK (inserts a space after ``https:``); COMMENT round-trips intact.
-PART_IRI_BASE = "https://w3id.org/seqmake/parts/part/"
 
 # BioPython writes an empty SOURCE as ``SOURCE      `` (no trailing dot); the
 # catalog's established convention is ``SOURCE      .``. Normalise on write so a
@@ -87,7 +87,7 @@ def _with_so_dbxref(ftype: str, quals: dict) -> dict:
     """Ensure the feature's qualifiers carry a Sequence Ontology ``/db_xref``.
 
     The SO accession is a *derived projection* of the GenBank feature type
-    (via ``so_terms.so_for``), so the generated .gb is uniformly SO-typed for
+    (via ``so_for``), so the generated .gb is uniformly SO-typed for
     downstream consumers (e.g. seqmake reads ``/db_xref="SO:..."`` rather than
     recomputing it). An SO db_xref already present is treated as an explicit
     per-feature override and kept verbatim; otherwise the derived accession is
@@ -187,7 +187,7 @@ def gb_text_from_json(data: dict, status: str | None = None) -> str:
     rec = json_to_record(data)
     slug = data.get("slug") or rec.id or rec.name
     if slug:
-        lines = [f"Permanent catalog identifier: {PART_IRI_BASE}{slug}"]
+        lines = [f"Permanent catalog identifier: {PART_IRI}{slug}"]
         if status:
             lines.append(f"Catalog status: {status}, "
                          f"{'sourced' if is_sourced(data) else 'unsourced'}")

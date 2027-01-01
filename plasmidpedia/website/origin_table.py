@@ -11,7 +11,7 @@ import re
 
 from plasmidpedia.paths import DATA
 
-from plasmidpedia.build import cited_papers
+from plasmidpedia.model import cited_papers
 from plasmidpedia.model import replicons
 
 HOST = "e_coli"

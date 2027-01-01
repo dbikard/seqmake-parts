@@ -33,8 +33,10 @@ from plasmidpedia.paths import PARTS
 
 from plasmidpedia.model.genbank import SCHEMA_VERSION
 from plasmidpedia.model.ontology import TYPING_QUALIFIERS, so_for
-from plasmidpedia.sources.web import http_headers, load_env, ncbi_params
-
+from plasmidpedia.model.sequence import reverse_complement
+from plasmidpedia.sources.pubmed import fetch_references
+from plasmidpedia.sources.records import fetch
+from plasmidpedia.sources.web import load_env
 
 
 def slugify(name: str) -> str:
@@ -43,7 +45,6 @@ def slugify(name: str) -> str:
 
 
 _SPAN = re.compile(r"^(?P<acc>[A-Za-z0-9_.]+):(?P<s>\d+)\.\.(?P<e>\d+)(?::(?P<strand>[-+]))?$")
-_RC = str.maketrans("ACGTNacgtn", "TGCANtgcan")
 
 
 def parse_from(spec: str) -> tuple[str, str, int | None, int | None, int]:
@@ -67,7 +68,7 @@ def slice_record(record: str, start: int, end: int, strand: int) -> str:
     if not (1 <= start <= len(record) and 1 <= end <= len(record)):
         raise ValueError(f"span {start}..{end} lies outside the {len(record)} bp record")
     seq = record[start - 1:end] if start <= end else record[start - 1:] + record[:end]
-    return seq.translate(_RC)[::-1] if strand == -1 else seq
+    return reverse_complement(seq) if strand == -1 else seq
 
 
 def source_text(acc: str, start: int | None, end: int | None, strand: int, n: int) -> str:
@@ -75,40 +76,7 @@ def source_text(acc: str, start: int | None, end: int | None, strand: int, n: in
         return f"{acc if acc.startswith('NCBI') else 'UniProt ' + acc}, the whole {n} aa sequence."
     rc = ", reverse complement" if strand == -1 else ""
     return (f"GenBank {acc}, bases {start}-{end}{rc}, {n} bp, fetched from the record by "
-            f"plasmidpedia/author/new_part.py --from. FILL IN: what this span is and why these ends.")
-
-
-def reference_from_summary(pmid: str, rec: dict) -> dict:
-    """A catalog reference from a PubMed esummary record, in the house style
-    ("Marians KJ, Soeller W, Zipursky SL" / "J Biol Chem. 1982;257(10):5656-62")."""
-    authors = ", ".join(a["name"] for a in rec.get("authors", []) if a.get("authtype", "Author") == "Author")
-    year = (rec.get("pubdate") or "").split(" ")[0]
-    journal = f"{rec.get('source', '')}. {year}"
-    if rec.get("volume"):
-        journal += f";{rec['volume']}" + (f"({rec['issue']})" if rec.get("issue") else "")
-    if rec.get("pages"):
-        journal += f":{rec['pages']}"
-    ref = {"authors": authors, "title": rec.get("title", ""), "journal": journal, "pubmed_id": str(pmid)}
-    doi = [a["value"] for a in rec.get("articleids", []) if a.get("idtype") == "doi"]
-    if doi:
-        ref["comment"] = f"doi:{doi[0]}"
-    return ref
-
-
-def fetch_references(pmids: list[str]) -> list[dict]:
-    import requests
-    r = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
-                     params=ncbi_params({"db": "pubmed", "retmode": "json", "id": ",".join(pmids)}),
-                     headers=http_headers(), timeout=60)
-    r.raise_for_status()
-    res = r.json().get("result", {})
-    out = []
-    for p in pmids:
-        rec = res.get(p) or {}
-        if not rec.get("title") or rec.get("error"):
-            raise ValueError(f"PMID {p} not found in PubMed")
-        out.append(reference_from_summary(p, rec))
-    return out
+            f"plasmidpedia new --from. FILL IN: what this span is and why these ends.")
 
 
 def build_skeleton(name: str, feature_type: str, sequence: str, *,
@@ -224,7 +192,6 @@ def main() -> None:
     load_env()
     source = None
     if args.from_:
-        from plasmidpedia.check.sources import fetch
         kind, acc, start, end, strand = parse_from(args.from_)
         record = fetch(kind, acc)
         if not record:

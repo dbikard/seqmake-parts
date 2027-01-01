@@ -10,13 +10,14 @@ import html
 import json
 import re
 
+from plasmidpedia.model import addresses
 from plasmidpedia.model.part_types import PART_TYPES, chip_label
 from plasmidpedia.paths import ASSETS, PAGES
 
 E = html.escape
 NAME = "Plasmidpedia"
-REPO = "https://github.com/plasmidpedia/plasmidpedia.github.io"
-SITE_URL = "https://plasmidpedia.github.io/"
+REPO = addresses.REPO_URL
+SITE_URL = addresses.SITE_URL + "/"
 
 
 def tlabel(part: dict) -> str:

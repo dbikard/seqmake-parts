@@ -40,7 +40,7 @@ MAX_BP = 200_000
 _catalog = None
 _seqs: dict = {}
 _synonyms: dict[str, list[str]] = {}    # part slug -> its common names
-_cards: dict[str, dict] = {}            # part slug -> its facts (build_site.part_card)
+_cards: dict[str, dict] = {}            # part slug -> its facts (annotate.part_card, in plasmidpedia/website)
 _stories: dict[str, dict] = {}          # part slug -> its sourced story
 
 FROM_FILE = "from your file"            # the note on a visitor's own feature

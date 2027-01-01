@@ -12,7 +12,7 @@ the tarball's own ``pyodide-lock.json`` gives for it. Downloads are cached in
 ``~/.cache/plasmidpedia`` (or $PYODIDE_CACHE) so local rebuilds are
 offline.
 
-Usage:  plasmidpedia site [--site site]
+``plasmidpedia site`` runs it.
 """
 from __future__ import annotations
 

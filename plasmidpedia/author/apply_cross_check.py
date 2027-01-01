@@ -150,7 +150,7 @@ def _corrected_label_value(claim: dict, change: dict) -> tuple[str, dict] | None
 # ----------------------------------------------------------------------- requests
 def _file_request(claim: dict, verdict: dict, *, write: bool, report: list) -> bool:
     """Note a request for an unreachable claim source, reusing the
-    store-aware plasmidpedia/sources/papers.py. Returns True if a request was (or would be) filed."""
+    command ``papers request``. Returns True if a request was (or would be) filed."""
     src = claim.get("source") or {}
     pmid, doi = src.get("pmid"), src.get("doi")
     if not (pmid or doi):
@@ -162,15 +162,15 @@ def _file_request(claim: dict, verdict: dict, *, write: bool, report: list) -> b
                   f"({'pmid ' + pmid if pmid else 'doi ' + doi}, barrier {barrier})")
     if not write:
         return True
-    cmd = [sys.executable, str(ROOT / "tools" / "sources/papers.py"), "request",
+    cmd = [sys.executable, "-m", "plasmidpedia", "papers", "request",
            "--unblocks", unblocks, "--barrier", barrier]
     if pmid:
         cmd += ["--pmid", pmid]
     if doi:
         cmd += ["--doi", doi]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     if res.returncode != 0:
-        report.append(f"    ! sources/papers.py request failed: {res.stderr.strip()}")
+        report.append(f"    ! the request failed: {res.stderr.strip()}")
         return False
     return True
 

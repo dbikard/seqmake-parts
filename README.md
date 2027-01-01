@@ -25,8 +25,8 @@ annotated record with Sequence Ontology typing and located sub-features.
   and coordinates written on the part: for 1795 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent.
-- **3101 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 3101 of them with the supporting passage quoted. A second agent
+- **3144 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 3144 of them with the supporting passage quoted. A second agent
   re-reads the cited source to cross-check a claim; 3063 have been cross-checked so
   far (3063 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page

@@ -17,7 +17,7 @@ import markdown
 
 from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import BASE_IRI, load_hosts
-from plasmidpedia.maintain import release
+from plasmidpedia.model import releases
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.parts import part_file, part_files, read_part
 from plasmidpedia.paths import DATA, ROOT
@@ -240,16 +240,16 @@ def _related_html(slug: str, names: dict[str, str]) -> str:
 
 @functools.lru_cache(maxsize=1)
 def _released() -> tuple[str, dict[str, str]]:
-    """The last release, and the parts in it with a fingerprint of their sequences (plasmidpedia/maintain/release.py)."""
-    rel = release.latest()
-    return (rel or {}).get("version", ""), release.released_parts()
+    """The last release, and the parts in it with a fingerprint of their sequences (plasmidpedia/model/releases.py)."""
+    rel = releases.latest()
+    return (rel or {}).get("version", ""), releases.released_parts()
 
 
 def citation(part: dict) -> str:
     """How to cite a part: the release that holds this very sequence, or the day of this page if none does yet."""
     version, held = _released()
     today = datetime.date.today()
-    when = f"release {version}" if version and held.get(part["slug"]) == release.fingerprint(part) else f"{today.day} {today:%B %Y}"
+    when = f"release {version}" if version and held.get(part["slug"]) == releases.fingerprint(part) else f"{today.day} {today:%B %Y}"
     return f"{part['name']}. {NAME}, {when}. {BASE_IRI}/part/{part['slug']}"
 
 

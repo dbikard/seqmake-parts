@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 FLIP = str.maketrans("ACGT", "TGCA")
 
-pytestmark = pytest.mark.skipif(not (SITE / "assets" / "sequences.json").exists(), reason="site not built (plasmidpedia/website/build.py)")
+pytestmark = pytest.mark.skipif(not (SITE / "assets" / "sequences.json").exists(), reason="site not built (plasmidpedia site)")
 
 
 def seq(slug):

@@ -92,7 +92,7 @@ entry. A map from a vendor or a lab (SnapGene, Benchling) is not one.
 [above](#which-form-is-the-main-part)). A difference at an end is a question of [where the part ends](#where-things-begin-and-end).
 
 **Write the source so that the page can read it.** The page shows one short sentence and a table, read from `sequence_source` by
-`plasmidpedia check source-text --slug <slug>`. One sentence for each, in this order:
+`plasmidpedia source-text --slug <slug>`. One sentence for each, in this order:
 
 1. The record the bases come from, what it is in brackets, the span and how well it matches:
    `S78175 (kanMX module of Wach et al. 1994) 43..386, identical over 344 bp.` The other strand is `complement(43..386)`; a protein is

@@ -70,7 +70,7 @@ feed it to the Source phase. Never make the contributor write JSON.
    *which engine machinery fires*, never whether verification runs. Apply AUTHORING's
    *Is it a part?* (functional coherence ∧ standalone use): **(a) coherence** — is this
    span one coherent function, or a chimeric/mis-trimmed/mislabeled record? An unexpected
-   cross-part homology (`catalog_overlap` localizes it) or vector/restriction-site context
+   cross-part homology (`plasmidpedia overlap` shows where) or vector/restriction-site context
    is a **bad-record** signal — never dismiss it; flag for re-sourcing, don't annotate
    as-is. **(b) granularity** — is the span its own part, a **sub-feature** of a larger
    part, or a member of a **composite** that should be minted (e.g. a tandem
