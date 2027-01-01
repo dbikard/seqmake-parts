@@ -9,10 +9,10 @@ from Bio.Seq import Seq
 from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
-from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
+from genes import first_exon, split_gene
 from record import (
-    _covered, _covered_by, _join, _names, _overlap, _overlap_span, _pct, _size, _translate, bounds, coverage_mask, finding, glows,
-    is_piece_of_part, MIN_PIECE_BP, slug_of, top_parts)
+    _covered, _covered_by, _frame_before, _join, _names, _overlap, _overlap_span, _pct, _runs_in, _size, _stops_after, _translate, bounds, coverage_mask,
+    finding, glows, is_piece_of_part, MIN_PIECE_BP, slug_of, top_parts)
 
 PERMUTED = ("cpEGFP", "cpsfGFP")       # parts that are circularly permuted already
 

@@ -19,13 +19,16 @@ from record import _label, _names, piece_range, _overlap, _size, bounds, own_lab
 from compare import map_check
 from facts import profile, stories_for
 from naming import changes_in_fusions, counted_changes, full_names, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
-from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
+from genes import exon_chains, same_colour_in_exons, spliced_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from differences import differences
+from design import joined_att, tet_operators, unequal_itrs
+from guides import guides
 from loose_tags import unfused_tags
 from markers import another_code, broken_markers, broken_promises, unread_markers
 from pieces import _changes_of_piece, pieces, turned_glows
 from repeats import hairpin, repeats
+from whole_genes import whole_genes
 from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
 
 
@@ -73,7 +76,6 @@ def kozak_starts(rec, cards: dict) -> list[dict]:
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import check
-    import design as D
     seqs = dict(seqs or {})
     # a piece the engine names after the part it is, but links to a longer one that holds it
     named = {c.get("name"): s for s, c in cards.items()}
@@ -102,7 +104,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             if f.qualifiers.get(k):
                 f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
     marks_that_hold(rec)
-    guides = D.guides(rec, cards)
+    guide_sites = guides(rec, cards)
     for x in whole:                     # where the two parts of a gene are, as far as they reach now
         two = [(piece_range(_label(f)), bounds(f, len(rec.seq))) for f in top_parts(rec) if x["kind"] == "split" and slug_of(f) == x["slug"] and piece_range(_label(f))]
         if len(two) == 2 and all((r[0] - 1) % 3 == 0 for r, _ in two):
@@ -123,11 +125,11 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
                 g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 30 and _overlap(f, g) >= 0.95 * _size(f)
                 and ((s - bounds(g, len(rec.seq))[0]) if f.location.strand == 1 else (bounds(g, len(rec.seq))[1] - e)) % 3 == 0 for g in own):
             del rec.annotations["starts"][key]
-    left = unexplained(rec, own, cards, guides)
+    left = unexplained(rec, own, cards, guide_sites)
     broken = broken_markers(rec, cards, own, seqs)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.unequal_itrs(rec, cards) + D.tet_operators(rec, cards) + D.joined_att(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + unequal_itrs(rec, cards) + tet_operators(rec, cards) + joined_att(rec, cards) \
         + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     reverse_tet(rec, cards, finds)
@@ -203,6 +205,6 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         counts[f["kind"]] = counts.get(f["kind"], 0) + (not f["minor"])
         room = f["tone"] == "check" or (len(main) < MAX_FINDINGS and counts[f["kind"]] <= 2)
         (main if room and not f["minor"] else minor).append({**f, "minor": not (room and not f["minor"])})
-    return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, guides) if g["start"] not in {x["start"] for x in left[:6]}],
-            "profile": facts, "guides": guides, "map_check": check, "unmatched": unmatched,
+    return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, guide_sites) if g["start"] not in {x["start"] for x in left[:6]}],
+            "profile": facts, "guides": guide_sites, "map_check": check, "unmatched": unmatched,
             "stories": stories_for(rec, stories, cards)}

@@ -5,6 +5,7 @@ import re
 
 from seqmake.annotate.label_format import piece_range
 
+from design import is_read
 from pieces import _moved_end
 from record import (
     _covered, _names, _overlap, _pct, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, slug_of, top_parts)
@@ -52,7 +53,6 @@ def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 def unread_markers(rec, cards: dict) -> list[dict]:
     """A resistance gene without a start codon, with a stop codon before it in its frame, is told
     as such. Behind an FRT site that is the design (pcDNA5/FRT)."""
-    import design as D
     n, out = len(rec.seq), []
     parts = top_parts(rec)
     # a start codon may stand in an exon further up, unless a site for recombination is right before the gene
@@ -60,7 +60,7 @@ def unread_markers(rec, cards: dict) -> list[dict]:
     for f in parts:
         c = cards.get(slug_of(f), {})
         s, e = bounds(f, n)
-        if not c.get("marker") or not c.get("coding") or is_piece_of_part(f, cards) or s > e or "[" in str(f.qualifiers["label"][0]) or D._is_read(f, rec):
+        if not c.get("marker") or not c.get("coding") or is_piece_of_part(f, cards) or s > e or "[" in str(f.qualifiers["label"][0]) or is_read(f, rec):
             continue
         name, st = _names(c, slug_of(f)), f.location.strand
         # what stands right before it by design: a recombination site, a splice acceptor

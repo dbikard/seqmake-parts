@@ -334,3 +334,40 @@ def edits(a: str, b: str) -> int:
         return 0
     al = PairwiseAligner(mode="global", match_score=0, mismatch_score=-1, open_gap_score=-1, extend_gap_score=-1)
     return int(-al.score(a, b))
+
+
+def _stops_after(f, rec) -> bool:
+    """A stop codon within three codons behind a piece, in its frame."""
+    n, minus = len(rec.seq), f.location.strand == -1
+    s, e = bounds(f, n)
+    size = _size(f) - _size(f) % 3
+    ring = rec.seq + rec.seq
+    a = s - 1
+    dna = (ring[a:a + _size(f) + 12] if not minus else ring[(s - 13) % n:(s - 13) % n + _size(f) + 12].reverse_complement())
+    return "*" in str(dna[size:size + 12].translate())
+
+
+def _frame_before(f, rec) -> int:
+    """Codons from the first ATG of the frame that runs into this piece to the piece."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    text = str(rec.seq if f.location.strand != -1 else rec.seq.reverse_complement()).upper() * 2
+    at = n + (s - 1 if f.location.strand != -1 else n - e)
+    at -= n if at + 3 > len(text) else 0
+    first, i = 0, 1
+    while at - 3 * i >= max(0, at - n) and text[at - 3 * i:at - 3 * i + 3] not in ("TAA", "TAG", "TGA"):
+        first = i if text[at - 3 * i:at - 3 * i + 3] == "ATG" else first
+        i += 1
+    return first
+
+
+def _runs_in(f, rec) -> bool:
+    """The frame of a piece is open for 60 bases before it: a gene fused behind another one."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    ring = rec.seq + rec.seq
+    dna = ring[(s - 61) % n:(s - 61) % n + 60] if f.location.strand != -1 else ring[e:e + 60].reverse_complement()
+    return "*" not in str(dna.translate())
+
+
+PHAGE_GENE = r"f1_p|M13_|T7_lys|phiX"      # genes that no splicing reads
