@@ -15,16 +15,17 @@ import re
 
 
 from record import _join
-from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, set_label, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
 from naming import changes_in_fusions, counted_changes, full_names, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
 from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
-from findings import (
-    broken_markers, differences, hairpin, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
-    unread_markers)
+from differences import differences
+from loose_tags import unfused_tags
+from markers import another_code, broken_markers, broken_promises, unread_markers
+from pieces import _changes_of_piece, pieces, turned_glows
+from repeats import hairpin, repeats
 from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
 
 

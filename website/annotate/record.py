@@ -97,6 +97,12 @@ def is_piece_of_part(f, cards: dict) -> bool:
     return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
 
 
+def finding(kind: str, slug: str, start: int, end: int, title: str, text: str, score: float, *, minor: bool = False, tone: str = "found", **more) -> dict:
+    """One thing to tell about a plasmid. ``start`` and ``end`` count from 1, and start > end runs over the origin. The findings with
+    the highest ``score`` come first; a ``minor`` one is told on the card of its part only; ``tone`` is "check" for what may be a fault."""
+    return {"kind": kind, "tone": tone, "minor": minor, "slug": slug, "start": start, "end": end, "title": title, "text": text, "score": score, **more}
+
+
 def _pct(x: float) -> str:
     p = 100 * x
     return "less than 1%" if p < 1 else f"{p:.0f}%"

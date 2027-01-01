@@ -70,7 +70,11 @@ The modules beside it then prepare what the page says:
 | `proteins.py` | naming a reading frame from Swiss-Prot |
 | `compare.py` | the visitor's own annotation |
 | `insights.py` | runs the others in order and gathers what they return; start reading here |
-| `findings.py` | the statements about the parts: differences, pieces, repeats, broken genes |
+| `differences.py` | how a part differs from the catalog's sequence |
+| `pieces.py` | stretches of a part, and what became of the rest |
+| `markers.py` | resistance genes that are cut short or cannot be read |
+| `repeats.py` | the same bases twice, and hairpins |
+| `loose_tags.py` | tags outside the reading frame of any protein |
 | `facts.py` | the origins, markers and stories |
 | `check.py` | a last look: labels are read again from the sequence |
 
