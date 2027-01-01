@@ -420,6 +420,9 @@ def check_subfeatures(parts: list[dict]) -> list[str]:
         for f in p["features"]:
             par = (f["qualifiers"].get("parent") or [None])[0]
             if par is None:
+                if f is not p["main"]:
+                    out.append(f"[subfeature] {p['name']}: {(f['qualifiers'].get('label') or ['?'])[0]!r} names no parent, so it "
+                               f"counts as a second whole part: add \"parent\": [\"{p['name']}\"]")
                 continue
             label = (f["qualifiers"].get("label") or ["?"])[0]
             if par not in spans:

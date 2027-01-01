@@ -129,6 +129,13 @@ def test_orf_short_and_subfeature_fail(tmp_path):
     assert _catalog(tmp_path / "x", _part("cds", gene, ftype="CDS")) == []
 
 
+def test_every_piece_of_a_part_says_what_it_is_in(tmp_path):
+    status, d = _part("Pa", PROMOTER, children=[("-10", 40, 50, None)])
+    del d["features"][1]["qualifiers"]["parent"]
+    out = _catalog(tmp_path, (status, d))
+    assert len(out) == 1 and "names no parent" in out[0]
+
+
 def test_manifest_and_status_fail(tmp_path):
     out = _catalog(tmp_path, _part("Pa", PROMOTER, status="validated"),
                    _part("Pb", OPERATOR + "GGCC"), manifest=False)
