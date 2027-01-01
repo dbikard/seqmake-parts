@@ -1,11 +1,8 @@
 """A part page in a real browser: every base can be read, and the columns stand where they should.
 
 The pages are built here, so the site does not have to be."""
-import functools
-import http.server
 import json
 import shutil
-import threading
 from pathlib import Path
 
 import pytest
@@ -44,7 +41,7 @@ ROWS = """() => {
 
 
 @pytest.fixture(scope="module")
-def site(tmp_path_factory):
+def pages(tmp_path_factory):
     out = tmp_path_factory.mktemp("site")
     assets = out / "assets"
     shutil.copytree(paths.ASSETS / "fonts", assets / "fonts")
@@ -62,25 +59,12 @@ def site(tmp_path_factory):
 
 
 @pytest.fixture(scope="module")
-def page(site):
-    sync_api = pytest.importorskip("playwright.sync_api")
-
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(site)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        pg = browser.new_page()
-        pg.add_init_script(SLOW_FONT)
-        pg.base = f"http://127.0.0.1:{srv.server_port}/parts/"
-        yield pg
-        browser.close()
-    srv.shutdown()
+def page(pages, serve, browser):
+    pg = browser.new_page()
+    pg.add_init_script(SLOW_FONT)
+    pg.base = serve(pages) + "parts/"
+    yield pg
+    pg.close()
 
 
 @pytest.mark.parametrize("slug", SLUGS)

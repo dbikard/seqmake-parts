@@ -1,16 +1,13 @@
 """What the annotation page promises: the sequence stays in the browser, it works
 offline once loaded, and nothing on the site depends on a lab's own registry."""
-import functools
-import http.server
 import re
-import threading
+import shutil
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "website" / "annotate"
-SITE = ROOT / "site"
 
 
 def test_the_only_way_out_is_the_ncbi_button():
@@ -32,14 +29,11 @@ def test_the_counter_reads_nothing_a_visitor_gives():
     assert "new Event(what)" in (PAGE / "page.js").read_text(encoding="utf-8")      # an event that carries nothing
 
 
-@pytest.mark.skipif(not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-                    reason="site not built (plasmidpedia site)")
 @pytest.mark.parametrize("asks_not_to_be_tracked", [False, True])
-def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(asks_not_to_be_tracked):
+def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(site, browser, asks_not_to_be_tracked):
     import mimetypes
     from urllib.parse import parse_qs, urlsplit
-    sync_api = pytest.importorskip("playwright.sync_api")
-    seq = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
+    seq = "".join((site / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
     counted, elsewhere = [], []
 
     def answer(route):
@@ -50,27 +44,22 @@ def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(a
         if u.hostname != "plasmidpedia.github.io":
             elsewhere.append(r.url)
             return route.abort()
-        f = SITE / u.path.lstrip("/")
+        f = site / u.path.lstrip("/")
         f = f / "index.html" if f.is_dir() else f
         return route.fulfill(status=200, body=f.read_bytes(), content_type=mimetypes.guess_type(f.name)[0] or "application/octet-stream") if f.exists() else route.fulfill(status=404)
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        ctx = browser.new_context(service_workers="block")
-        ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'webdriver', {get: () => false});"
-                            f"Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', {{get: () => {str(asks_not_to_be_tracked).lower()}}});")
-        ctx.route("**/*", answer)
-        page = ctx.new_page()
-        page.goto("https://plasmidpedia.github.io/annotate/?example-of=a-secret")
-        page.set_input_files("#file", {"name": "secretfile.fasta", "mimeType": "text/plain", "buffer": f">secretplasmid\n{seq}\n".encode()})
-        page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
-        page.goto("https://plasmidpedia.github.io/downloads/")
-        with page.expect_download():
-            page.click("a[href='plasmidpedia-ape.txt']")
-        page.wait_for_timeout(300)
-        browser.close()
+    ctx = browser.new_context(service_workers="block")
+    ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'webdriver', {get: () => false});"
+                        f"Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', {{get: () => {str(asks_not_to_be_tracked).lower()}}});")
+    ctx.route("**/*", answer)
+    page = ctx.new_page()
+    page.goto("https://plasmidpedia.github.io/annotate/?example-of=a-secret")
+    page.set_input_files("#file", {"name": "secretfile.fasta", "mimeType": "text/plain", "buffer": f">secretplasmid\n{seq}\n".encode()})
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    page.goto("https://plasmidpedia.github.io/downloads/")
+    with page.expect_download():
+        page.click("a[href='plasmidpedia-ape.txt']")
+    page.wait_for_timeout(300)
+    ctx.close()
     assert not elsewhere
     if asks_not_to_be_tracked:
         assert not counted
@@ -90,75 +79,43 @@ def test_nothing_shipped_refers_to_a_lab_registry():
         assert not re.search(r"seqmake-registry|seqmake\.toml|SEQMAKE_CONFIG|/mnt/|/home/(?!pyodide)", text), f.name
 
 
-@pytest.mark.skipif(not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-                    reason="site not built (plasmidpedia site)")
-def test_offline_and_no_request_carries_the_sequence():
-    sync_api = pytest.importorskip("playwright.sync_api")
-
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    seq = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
+def test_offline_and_no_request_carries_the_sequence(site, address, browser):
+    seq = "".join((site / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
     sent, errors = [], []
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        ctx = browser.new_context()
-        ctx.on("request", lambda r: sent.append((r.method, r.url, r.post_data or "")))
-        page = ctx.new_page()
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(f"http://127.0.0.1:{srv.server_port}/annotate/")
-        page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
-        ctx.set_offline(True)
-        page.fill("#q", seq)
-        page.keyboard.press("Enter")
-        page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
-        page.wait_for_timeout(500)
-        assert "AmpR" in page.inner_text("#feats") and page.locator("#feats li > button > span").count()
-        # the viewer loads its own file a second time, inside its frame: offline too
-        page.wait_for_function("""() => /Cut sites/.test(
-            document.querySelector('.map iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
-        # an empty file gets an answer, and leaves what is shown
-        page.set_input_files("input[type=file]", {"name": "nothing.gb", "mimeType": "text/plain", "buffer": b""})
-        page.wait_for_function("/nothing.gb is empty/.test(document.querySelector('.toast.on')?.textContent)", timeout=5000)
-        assert page.locator("#result").is_visible()
-        browser.close()
-    srv.shutdown()
+    ctx = browser.new_context()
+    ctx.on("request", lambda r: sent.append((r.method, r.url, r.post_data or "")))
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(address + "annotate/")
+    page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
+    ctx.set_offline(True)
+    page.fill("#q", seq)
+    page.keyboard.press("Enter")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
+    page.wait_for_timeout(500)
+    assert "AmpR" in page.inner_text("#feats") and page.locator("#feats li > button > span").count()
+    # the viewer loads its own file a second time, inside its frame: offline too
+    page.wait_for_function("""() => /Cut sites/.test(
+        document.querySelector('.map iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
+    # an empty file gets an answer, and leaves what is shown
+    page.set_input_files("input[type=file]", {"name": "nothing.gb", "mimeType": "text/plain", "buffer": b""})
+    page.wait_for_function("/nothing.gb is empty/.test(document.querySelector('.toast.on')?.textContent)", timeout=5000)
+    assert page.locator("#result").is_visible()
+    ctx.close()
     assert not errors
-    outside = [r for r in sent if not r[1].startswith((f"http://127.0.0.1:{srv.server_port}/", "blob:", "data:", "about:"))]
+    outside = [r for r in sent if not r[1].startswith((address, "blob:", "data:", "about:"))]
     assert not outside
     assert all(m == "GET" and seq[:40] not in u and not body for m, u, body in sent)
 
 
 @pytest.fixture(scope="module")
-def site_copy(tmp_path_factory):
+def site_copy(tmp_path_factory, site, serve, browser):
     """The built site served from a copy, so that a test can publish a new version of it."""
-    if not (SITE / "pyodide").exists() or not (SITE / "annotate").exists():
-        pytest.skip("site not built (plasmidpedia site)")
-    sync_api = pytest.importorskip("playwright.sync_api")
-    import shutil
     root = tmp_path_factory.mktemp("site")
     for d in ("annotate", "assets", "pyodide", "contribute"):
-        shutil.copytree(SITE / d, root / d)
-    shutil.copy(SITE / "index.html", root / "index.html")
-
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        yield root, browser, f"http://127.0.0.1:{srv.server_port}/"
-        browser.close()
-    srv.shutdown()
+        shutil.copytree(site / d, root / d)
+    shutil.copy(site / "index.html", root / "index.html")
+    return root, browser, serve(root)
 
 
 READY = "/^Ready/.test(document.getElementById('status').textContent)"
@@ -276,15 +233,13 @@ def test_a_plasmid_given_on_the_homepage_is_annotated_there(site_copy):
     assert left == 0 and not errors
 
 
-def test_a_reading_frame_is_named_only_when_asked(site_copy):
+def test_a_reading_frame_is_named_only_when_asked(site, site_copy):
     """Nothing of the protein files is loaded before the click, and then no request holds the protein or says which it is."""
     root, browser, url = site_copy
     import sys
     sys.path.insert(0, str(PAGE))
     import proteins
-    files = SITE / "proteins"
-    if not files.exists():
-        pytest.skip("site not built (plasmidpedia site)")
+    files = site / "proteins"
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
@@ -312,16 +267,14 @@ def test_a_reading_frame_is_named_only_when_asked(site_copy):
     assert asked and all(re.search(r"/(fingerprints|p\d+)\.gz$", u) for u in asked) and not errors
 
 
-def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_here(site_copy):
+def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_here(site, site_copy):
     """Off, the map, the list and the download are those of the bases alone. A gene the file names can be compared with Swiss-Prot on
     the visitor's computer, as an open reading frame can, and keeps its name."""
     root, browser, url = site_copy
     import sys
     sys.path.insert(0, str(PAGE))
     import proteins
-    files = SITE / "proteins"
-    if not files.exists():
-        pytest.skip("site not built (plasmidpedia site)")
+    files = site / "proteins"
     if not (root / "proteins").exists():
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
