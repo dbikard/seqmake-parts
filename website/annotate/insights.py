@@ -27,8 +27,8 @@ from naming import (
     published_names, reverse_tet, short_fusion_names, without_its_change)
 from pieces import _changes_of_piece, pieces, turned_glows
 from record import bounds, finding, _join, _label, _names, _overlap, own_label, piece_range, rename, set_label, _size, slug_of, top_parts
-from repeats import hairpin, repeats
-from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
+from repeats import hairpin, repeats, rows_of_sites
+from stretches import coat_hairpins, short_gaps, silencing_hairpin, unexplained
 from tidying import eight_histidines, marks_that_hold, other_origins, starts_a_protein, tidy, waiting_tags
 from whole_genes import whole_genes
 

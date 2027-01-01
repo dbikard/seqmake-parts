@@ -91,68 +91,61 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
     """A gene split by an intron the catalog knows (HygR of plant vectors): the piece drawn
     is one exon. When the rest of the protein is read on the other side of the intron, the
     gene is whole and is drawn from its start to its end."""
-    from Bio.SeqFeature import SimpleLocation
     n, out = len(rec.seq), []
     introns = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "intron"]
-    for f in list(top_parts(rec)):
+    for f in list(top_parts(rec)) if introns else ():
         slug = slug_of(f)
         c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1]
-        if not introns or not q or c.get("feature_type") != "CDS" or not is_piece_of_part(f, cards) or f not in rec.features:
+        if not q or c.get("feature_type") != "CDS" or not is_piece_of_part(f, cards) or f not in rec.features:
             continue
-        q = q.rstrip("*")
-        st, (s, e) = f.location.strand, bounds(f, n)
+        s, e = bounds(f, n)
         for g in introns:
             a, b = bounds(g, n)
-            if g.location.strand != st or min(b, e) - max(a, s) > 30 or min(abs(a - e), abs(s - b)) > 60:
+            if g.location.strand != f.location.strand or min(b, e) - max(a, s) > 30 or min(abs(a - e), abs(s - b)) > 60:
                 continue
-            ahead = (a < s) == (st == 1)                    # the intron lies before this exon
-            lo, hi = (s, min(n, b + 3 * len(q) + 30)) if b > e else (max(1, a - 3 * len(q) - 30), e)
-            if b > e:
-                other = (b + 1 - 60, hi)
-            else:
-                other = (lo, a - 1 + 60)
-            piece = rec.seq[max(0, other[0] - 1):other[1]]
-            piece = piece if st == 1 else piece.reverse_complement()
-            mine = rec.seq[s - 1:e] if st == 1 else rec.seq[s - 1:e].reverse_complement()
-            here = max((str(mine[k:len(mine) - (len(mine) - k) % 3].translate()) for k in range(3)),
-                       key=lambda x: sum(x[i:i + 8] in q for i in range(0, len(x) - 8, 8)))
-            # the drawn piece may run a few residues into the intron
-            known = [i for i in range(len(here) - 7) if here[i:i + 8] in q]
-            core = here[known[0]:known[-1] + 8] if known else ""
-            at = q.find(core)
-            if len(core) < 20 or at < 0:
+            if not (rest := _rest_across(rec, f, a, b, q.rstrip("*"))):
                 continue
-            rest = q[:at] if ahead else q[at + len(core):]
-            # the last codons before the splice site may be split by it
-            want = rest[:-8] if ahead else rest[8:]
-            if len(want) < 12:
-                continue
-            for k in range(3):
-                read = str(piece[k:len(piece) - (len(piece) - k) % 3].translate())
-                j = read.find(want)
-                if j < 0:
-                    continue
-                x = k + 3 * j                                # where it starts in ``piece``, along the strand
-                y = x + 3 * len(want) + (0 if ahead else 3)
-                p0, p1 = max(0, other[0] - 1), min(n, other[1])
-                u, v = (p0 + x, p0 + y) if st == 1 else (p1 - y, p1 - x)
-                left, right = min(u, s - 1), max(v, e)
-                raw = str(f.qualifiers["label"][0])
-                f.location = SimpleLocation(left, right, st)
-                f.qualifiers["label"] = [f"{c.get('name', slug)} (split by an intron)"]
-                f.qualifiers.pop("truncated", None)
-                f.type = "gene"
-                names = {raw}
-                rec.features = [h for h in rec.features if h is f or not names & set(map(str, h.qualifiers.get("parent", [])))]
-                out.append(finding("spliced", slug, left + 1, right, f"{_names(c, slug)} is split by an intron",
-                                   f"The {_called(g, cards)} lies inside the gene. Joined, the two exons encode the whole protein."
-                                   + (" This copy of the intron is not the same as the catalog's, so check that it still splices."
-                                   if str(g.qualifiers["label"][0]) != cards[slug_of(g)].get("name", slug_of(g)) else ""), 50, minor=True))
-                break
-            else:
-                continue
+            left, right = min(rest[0], s - 1), max(rest[1], e)
+            raw, name = str(f.qualifiers["label"][0]), c.get("name", slug)
+            _set_span(f, left, right, n)
+            f.qualifiers["label"] = [f"{name} (split by an intron)"]
+            f.qualifiers.pop("truncated", None)
+            f.type = "gene"
+            rec.features = [h for h in rec.features if h is f or raw not in map(str, h.qualifiers.get("parent", []))]
+            changed = str(g.qualifiers["label"][0]) != cards[slug_of(g)].get("name", slug_of(g))
+            out.append(finding("spliced", slug, left + 1, right, f"{_names(c, slug)} is split by an intron",
+                               f"The {_called(g, cards)} lies inside the gene. Joined, the two exons encode the whole protein."
+                               + " This copy of the intron is not the same as the catalog's, so check that it still splices." * changed, 50, minor=True))
             break
     return out
+
+
+def _rest_across(rec, f, a: int, b: int, protein: str) -> tuple[int, int] | None:
+    """Where the rest of the protein is read on the other side of the intron at ``a`` to ``b``: (start from 0, end)."""
+    n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    far = 3 * len(protein) + 30
+    lo, hi = (max(0, b - 60), min(n, b + far)) if b > e else (max(0, a - far - 1), min(n, a + 59))
+    there, here = rec.seq[lo:hi], rec.seq[s - 1:e]
+    if st == -1:
+        there, here = there.reverse_complement(), here.reverse_complement()
+    mine = max((_read(here, k) for k in range(3)), key=lambda x: sum(x[i:i + 8] in protein for i in range(0, len(x) - 8, 8)))
+    # the drawn piece may run a few residues into the intron
+    known = [i for i in range(len(mine) - 7) if mine[i:i + 8] in protein]
+    core = mine[known[0]:known[-1] + 8] if known else ""
+    at = protein.find(core)
+    if len(core) < 20 or at < 0:
+        return None
+    # the last codons before the splice site may be split by it
+    intron_first = (a < s) == (st == 1)
+    want = protein[:at][:-8] if intron_first else protein[at + len(core):][8:]
+    if len(want) < 12:
+        return None
+    for k in range(3):
+        if (j := _read(there, k).find(want)) >= 0:
+            x = k + 3 * j
+            y = x + 3 * len(want) + (0 if intron_first else 3)      # with its stop codon
+            return (lo + x, lo + y) if st == 1 else (hi - y, hi - x)
+    return None
 
 
 def _joined(ring: str, exons: list, q: str) -> str:
@@ -250,8 +243,8 @@ def _start_of_chain(f, n: int, strand: str, protein: str, seqs: dict) -> int | N
     return from_ + max(hits) if hits else None
 
 
-def _read(dna: str, frame: int = 0) -> str:
-    return str(Seq(dna[frame:len(dna) - (len(dna) - frame) % 3]).translate())
+def _read(dna, frame: int = 0) -> str:
+    return str(Seq(str(dna)[frame:len(dna) - (len(dna) - frame) % 3]).translate())
 
 
 def _exons_of(ring: str, protein: str) -> tuple[int, list[tuple[int, int]], str] | None:
