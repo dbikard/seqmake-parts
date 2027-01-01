@@ -282,7 +282,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
     """A part: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
     slug, name, t, root = part["slug"], part["name"], part.get("part_type") or "", "../../"
     names = names or {}
-    file = f"parts/{part.get('status')}/{slug}.json"
+    file = f"parts/{slug}.json"
     marker = f' <small title="The resistance it gives">({E(part["marker"])})</small>' if part.get("marker") else ""
     desc, common, hosts = lede(part), common_name(part), load_hosts()
     also = [x for x in [common, *(part.get("synonyms") or [])] if x and x.replace("_", " ").lower() != name.replace("_", " ").lower() and x != part.get("marker")]

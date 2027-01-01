@@ -27,7 +27,7 @@ report what is now verifiable. See
      - **Match against the request list** above (PMID/DOI).
      - If still unsure, **Read the PDF's first page** (`Read` with `pages: "1"`) for the title /
        DOI / PMID, and confirm via PubMed (ToolSearch the PubMed tools) or by `WebFetch`-ing the DOI.
-   - **Cross-check the identifier against a cited reference in the catalog** (grep `parts/*/*.json`
+   - **Cross-check the identifier against a cited reference in the catalog** (grep `parts/*.json`
      for the PMID/DOI) so you attach the identifier the claims actually use — not a variant.
    - **Deposit:** `python -m plasmidpedia papers add "sourcing/incoming/<file>.pdf" --pmid <pmid> --doi <doi> --title "<title>" --move`.
      This copies + checksums + text-extracts + indexes the PDF, **auto-clears the matching

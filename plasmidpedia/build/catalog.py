@@ -143,7 +143,6 @@ def entry(path: Path) -> dict:
         # transposase, an att site and its integrase); resolved, both ways, in main().
         "works_with": list(q.get("cognate", [])),
         "documented": documented,
-        "status": "validated" if documented else "candidate",
         "children": children,
         "references": refs,
         "main_citations": _citation_indices(q),
@@ -282,7 +281,7 @@ def parts_with_a_story() -> set[str]:
 
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
-    and filter (slug, name, synonyms, type, SO role, part type, hosts, status, claim count,
+    and filter (slug, name, synonyms, type, SO role, part type, hosts, claim count,
     cognate TFs), not the full detail. An agent narrows here, then fetches each
     part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
     functional claims, and references. Projected from the manifest, so it can
@@ -298,7 +297,6 @@ def build_agent_index(manifest: dict) -> dict:
             "so_term": p["so_term"],
             "so_name": p["so_name"],
             "part_type": p.get("part_type"),
-            "status": p["status"],
             "sourced": p["sourced"],
             "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
         }
@@ -352,8 +350,7 @@ def build_agent_index(manifest: dict) -> dict:
             "rdf": f"{SITE_URL}/parts/files/{{slug}}.ttl",
         },
         "n_parts": manifest["n_parts"],
-        "n_validated": manifest["n_validated"],
-        "n_candidate": manifest["n_candidate"],
+        "n_documented": manifest["n_documented"],
         "n_functional_claims": manifest["n_functional_claims"],
         "parts": parts,
         "collections": [
@@ -506,7 +503,7 @@ def main() -> None:
         if data.get("uniprot_import"):
             p["uniprot_import"] = data["uniprot_import"]
 
-    # Manifest covers every part (validated + candidate), minus the internal ``_seq``.
+    # Manifest covers every part, minus the internal ``_seq``.
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "format_version": json.loads((SCHEMA / "format.json").read_text(encoding="utf-8"))["version"],
@@ -514,8 +511,6 @@ def main() -> None:
         # v<version> tag is a development build of the next release.
         "release": _latest_release(),
         "n_parts": len(parts),
-        "n_validated": sum(p["status"] == "validated" for p in parts),
-        "n_candidate": sum(p["status"] == "candidate" for p in parts),
         "n_documented": sum(p["documented"] for p in parts),
         "n_sourced": sum(p["sourced"] for p in parts),
         "n_functional_claims": sum(not c.get("superseded_by") for p in parts for c in p["functional_claims"]),
@@ -527,7 +522,6 @@ def main() -> None:
              "references": (coll_meta.get(cid) or {}).get("references", []),
              "resources": (coll_meta.get(cid) or {}).get("resources", []),
              "n_parts": len(ms),
-             "n_validated": sum(p["status"] == "validated" for p in ms),
              "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
             for cid, ms in sorted(collections.items())],
         "part_types": part_types_summary(parts),

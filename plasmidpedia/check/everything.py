@@ -72,7 +72,7 @@ def run(tasks: list[Task], workers: int) -> list[str]:
 
 def rebuilt() -> list[str]:
     """Generated files that differ from the last commit."""
-    lines = subprocess.run(["git", "status", "--porcelain", "-uall", "--", *GENERATED, ":!parts/**/*.json", ":!parts/**/*.md"],
+    lines = subprocess.run(["git", "status", "--porcelain", "-uall", "--", *GENERATED, ":!parts/*.json", ":!parts/*.md"],
                            cwd=ROOT, text=True, capture_output=True, check=True).stdout.splitlines()
     return [line[3:] for line in lines]
 

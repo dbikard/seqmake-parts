@@ -14,12 +14,18 @@ from plasmidpedia.paths import ROOT
 
 def part_files(root: Path = ROOT) -> list[Path]:
     """Every part's JSON file, by name."""
-    return sorted(root.glob("parts/*/*.json"), key=lambda f: f.name)
+    return sorted(root.glob("parts/*.json"), key=lambda f: f.name)
+
+
+def genbank_files(root: Path = ROOT) -> list[Path]:
+    """Every part's GenBank file, by name."""
+    return sorted(root.glob("parts/*.gb"), key=lambda f: f.name)
 
 
 def part_file(slug: str, root: Path = ROOT) -> Path | None:
     """One part's JSON file, or None when there is no such part."""
-    return next(root.glob(f"parts/*/{slug}.json"), None)
+    file = root / "parts" / f"{slug}.json"
+    return file if file.exists() else None
 
 
 def read_part(slug: str, root: Path = ROOT) -> dict:
@@ -34,8 +40,8 @@ def read_parts(root: Path = ROOT) -> Iterator[dict]:
 
 
 def write_part(part: dict, file: Path | None = None, root: Path = ROOT) -> Path:
-    """Write a part the way every part file is written: to ``file``, else where its slug already is, else as a new part."""
-    file = file or part_file(part["slug"], root) or root / "parts" / "candidate" / f"{part['slug']}.json"
+    """Write a part the way every part file is written: to ``file``, else to the place its slug gives it."""
+    file = file or root / "parts" / f"{part['slug']}.json"
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(as_written(part), encoding="utf-8")
     return file

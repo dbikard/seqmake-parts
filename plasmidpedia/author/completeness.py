@@ -77,8 +77,7 @@ def audit(threshold: float, min_peers: int,
         pslot[slug] = slots
         psec[slug] = {section[t] for t in slots if section.get(t)}
         by_ftype[ft].append(slug)
-        meta[slug] = {"feature_type": ft, "status": p["_status"],
-                      "n_claims": len(p.get("functional_claims", []))}
+        meta[slug] = {"feature_type": ft, "n_claims": len(p.get("functional_claims", []))}
 
     groups = []
     flagged: dict[str, list[dict]] = {}

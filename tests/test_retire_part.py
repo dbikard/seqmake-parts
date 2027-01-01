@@ -3,8 +3,8 @@ import json
 from plasmidpedia.author.retire import retire
 
 
-def _write(root, status, slug, label, syn=(), **links):
-    d = root / "parts" / status
+def _write(root, slug, label, syn=(), **links):
+    d = root / "parts"
     d.mkdir(parents=True, exist_ok=True)
     q = {"label": [label], "synonym": list(syn), **{k: [v] for k, v in links.items()}}
     (d / f"{slug}.json").write_text(json.dumps({"slug": slug, "sequence": "ACGT",
@@ -14,14 +14,14 @@ def _write(root, status, slug, label, syn=(), **links):
 
 
 def test_retire_folds_names_deletes_files_and_reports_links(tmp_path):
-    _write(tmp_path, "candidate", "A", "A old", syn=["A-alt", "taken"])
-    _write(tmp_path, "validated", "B", "B")
-    _write(tmp_path, "candidate", "C", "taken", variant_of="A old")
+    _write(tmp_path, "A", "A old", syn=["A-alt", "taken"])
+    _write(tmp_path, "B", "B")
+    _write(tmp_path, "C", "taken", variant_of="A old")
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "retired.json").write_text("{}")
     left = retire("A", "a second record of B", "B", root=tmp_path, today="2026-12-03")
-    assert not list(tmp_path.glob("parts/*/A.*"))
-    b = json.loads((tmp_path / "parts/validated/B.json").read_text())
+    assert not list(tmp_path.glob("parts/A.*"))
+    b = json.loads((tmp_path / "parts/B.json").read_text())
     assert b["features"][0]["qualifiers"]["synonym"] == ["A old", "A-alt"]   # "taken" is C's name
     r = json.loads((tmp_path / "data" / "retired.json").read_text())
     assert r["A"] == {"name": "A old", "retired": "2026-12-03", "replaced_by": "B",

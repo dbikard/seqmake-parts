@@ -121,7 +121,6 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
         g.add((p, SKOS.altLabel, Literal(syn)))
     # Curation + provenance: status is the trust signal; the WIP/AI caveat is a
     # property of the whole catalog (see README), surfaced per part here.
-    g.add((p, CAT.curationStatus, Literal(part["status"])))
     g.add((p, CAT.slug, Literal(part["slug"])))
     g.add((p, CAT.documented, Literal(part["documented"], datatype=XSD.boolean)))
     # Part type (schema/part_types.json) and the host groups the part is

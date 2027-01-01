@@ -17,8 +17,8 @@ Steps::
     plasmidpedia release record VERSION COMMIT   # list a release made before this tool existed
 
 Each entry carries ``parts_sha256``, so that a tool that downloads a release can check what it got: for
-every ``parts/validated/*.gb`` and ``parts/candidate/*.gb``, one line ``<sha256 of the file>  <tier>/<name>.gb``
-(two spaces), sorted by that path; ``parts_sha256`` is the sha256 of these lines, each ended by a line
+every ``parts/*.gb``, one line ``<sha256 of the file>  <name>.gb`` (two spaces), sorted by that name
+(until 2026.12.31 the parts stood in two folders, and the name began with ``candidate/`` or ``validated/``); ``parts_sha256`` is the sha256 of these lines, each ended by a line
 feed. It is over the files, not the archive, which GitHub makes on request. ``tag`` refuses a commit
 whose files give another value than the entry.
 
@@ -41,7 +41,7 @@ from pathlib import Path
 from plasmidpedia.author import changes
 from plasmidpedia.model import contributors
 from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import genbank_files, part_files
 from plasmidpedia.paths import ROOT
 
 CITATION = ROOT / "CITATION.cff"
@@ -77,18 +77,18 @@ def stamp(entries: list[dict], version: str) -> int:
 
 
 def parts_digest(files: dict[str, bytes]) -> str:
-    """``parts_sha256`` of {"<tier>/<name>.gb": bytes}, as the head of this file defines it."""
+    """``parts_sha256`` of {"<name>.gb": bytes}, as the head of this file defines it."""
     lines = "".join(f"{hashlib.sha256(files[p]).hexdigest()}  {p}\n" for p in sorted(files))
     return hashlib.sha256(lines.encode("utf-8")).hexdigest()
 
 
 def _is_part(path: str) -> bool:
-    return bool(re.fullmatch(r"parts/(?:validated|candidate)/[^/]+\.gb", path))
+    return bool(re.fullmatch(r"parts/(?:(?:validated|candidate)/)?[^/]+\.gb", path))
 
 
 def digest_here(root: Path = ROOT) -> str:
     return parts_digest({f.relative_to(root / "parts").as_posix(): f.read_bytes()
-                         for f in root.glob("parts/*/*.gb") if _is_part(f.relative_to(root).as_posix())})
+                         for f in genbank_files(root)})
 
 
 def digest_at(commit: str, root: Path = ROOT) -> str:
@@ -151,7 +151,7 @@ def record(version: str, commit: str, date: str | None = None) -> None:
     sha = _git("rev-parse", commit)
     day = date or _git("log", "-1", "--format=%as", sha)
     n_parts = len([p for p in _git("ls-tree", "-r", "--name-only", sha, "--", "parts").splitlines()
-                   if p.endswith(".json") and p.count("/") == 2])
+                   if p.endswith(".json")])
     log = changes.load()
     n = 0
     for e in log:   # changes merged at or before that commit shipped in it

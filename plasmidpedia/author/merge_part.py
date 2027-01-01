@@ -1,7 +1,7 @@
 """Additive, review-status-aware merge of a proposed part record into an existing one.
 
 The ``/add-part`` capability (see ``AUTHORING.md``) runs a proposal-only research workflow and then MERGES its output into the canonical
-``parts/<status>/<slug>.json``. Re-running on a candidate/validated part is where a
+``parts/<slug>.json``. Re-running on an existing part is where a
 machine pass can silently destroy human-reviewed knowledge, so the merge policy is
 specified once -- here -- and this is the only thing that writes claims into an
 existing record.
@@ -194,7 +194,7 @@ def main() -> None:
         description="Additively merge a proposed part record into an existing "
                     "canonical .json (review-status-safe, dry-run by default).")
     ap.add_argument("--into", required=True,
-                    help="the existing parts/<status>/<slug>.json to merge into")
+                    help="the existing parts/<slug>.json to merge into")
     ap.add_argument("--proposed", required=True,
                     help="the workflow's proposed record JSON")
     ap.add_argument("--replace-features", action="store_true",

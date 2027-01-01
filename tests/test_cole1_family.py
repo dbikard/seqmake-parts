@@ -14,11 +14,11 @@ from plasmidpedia.parts import read_part
 ROOT = Path(__file__).resolve().parent.parent
 
 FAMILY = {
-    # slug: (status dir, length, template slug, (variant label, start, end) or None)
-    "ColE1": ("validated", 771, None, None),
-    "pUC_ori": ("candidate", 771, "ColE1", ("pUC high-copy base T148 (C in pBR322)", 147, 148)),
-    "ColE1_589": ("validated", 589, None, None),
-    "pUC_ori_589": ("candidate", 589, "ColE1_589", ("pUC high-copy base T148 (C in pBR322)", 147, 148)),
+    # slug: (length, template slug, (variant label, start, end) or None)
+    "ColE1": (771, None, None),
+    "pUC_ori": (771, "ColE1", ("pUC high-copy base T148 (C in pBR322)", 147, 148)),
+    "ColE1_589": (589, None, None),
+    "pUC_ori_589": (589, "ColE1_589", ("pUC high-copy base T148 (C in pBR322)", 147, 148)),
 }
 VARIANT_LABELS = {"pUC high-copy base T148 (C in pBR322)"}
 LENGTH_ONLY = {"replication start", "DnaA box", "pas (L strand)"}
@@ -54,7 +54,7 @@ def variant(d):
 @pytest.mark.parametrize("slug", FAMILY)
 def test_length_and_template(slug):
     d = load(slug)
-    _, length, tmpl, _ = FAMILY[slug]
+    length, tmpl, _ = FAMILY[slug]
     assert len(d["sequence"]) == length
     if tmpl:
         assert biological(d) == biological(load(tmpl))
@@ -65,7 +65,7 @@ def test_length_and_template(slug):
 @pytest.mark.parametrize("slug", FAMILY)
 def test_variant_feature_marks_every_difference_from_cole1(slug):
     d = load(slug)
-    length, var = FAMILY[slug][1], FAMILY[slug][3]
+    length, _, var = FAMILY[slug]
     ref = load("ColE1")["sequence"].upper()[:length]
     seq = d["sequence"].upper()
     diffs = [i for i in range(length) if seq[i] != ref[i]]

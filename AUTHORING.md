@@ -280,8 +280,7 @@ what does it do for me, is there something I should know?
 - says what the part is now. How it changed is in git and in `data/changes.json`. Where the bases came from is in `sequence_source` only.
 - names no lab, no private plasmid, and no program that uses the catalog.
 
-**The longer page** (`<slug>.md`: Origin, Properties, Use, References) is optional. Today a part that has one stands in `parts/validated/` and the others in
-`parts/candidate/`. The folder says nothing else about a part: most candidates are complete. A part with a page is sourced and has a
+**The longer page** (`<slug>.md`: Origin, Properties, Use, References) is optional: most complete parts have none. A part with a page is sourced and has a
 reference and a statement that cites its source.
 
 ## 8. Tell where it came from: stories
@@ -304,7 +303,8 @@ together, without the quotes, as `stories.json`.
 - **Never just delete a part.** Its address is permanent. `plasmidpedia retire` writes `data/retired.json` (the date, the reason, what replaces it),
   moves its names to the replacement and lists what still points to it. The old address then explains what happened. A retired slug is never used again.
 - **A change to the format** of the files gets a number: `plasmidpedia build format --bump minor "what changed"`.
-- **One line of the `.gb` is read by other programs** and keeps its wording: `Catalog status: <validated|candidate>, <sourced|unsourced>`.
+- **One line of the `.gb` is read by other programs** and keeps its wording: `Catalog status: <validated|candidate>, <sourced|unsourced>`. There, "validated" only
+  means that the part has the longer page.
 
 ## 10. What needs a person's decision
 

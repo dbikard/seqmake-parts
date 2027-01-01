@@ -3,7 +3,7 @@ export const meta = {
   description: "Catalog-native research/verify engine for one or more RELATED DNA/protein parts. SOURCES the sequence (independent re-fetch + byte/alignment compare via python -m plasmidpedia find-source — never trusts memory), researches the literature ONCE over a related cluster, LOCATES sub-features (-35/-10/operator/RBS/domains) on the real sequence, adversarially VERIFIES coordinates (in JS) and citations, and SYNTHESIZES a part.schema.json-shaped proposal (features + references + provenance.sequence_source + nanopub-shaped functional_claims + a curated .md). PROPOSAL-ONLY: it never writes a part file — the /add-part command merges the proposal via python -m plasmidpedia merge-part (which protects reviewed claims). For a cluster it also returns a data/collections.json-ready block.",
   whenToUse: "When adding or improving a catalog part's sourcing + annotation + claims. Pass a single part (a slug string, or { name, sequence?, feature_type?, refs? }) OR a related cluster (an array of those, or { source, parts: [...] }) — clustering shares the Research phase so a common paper is researched once. Returns verified proposals; the caller merges + runs the gates.",
   phases: [
-    { title: 'Resolve', detail: 'Load each part record (parts/<status>/<slug>.json) + catalog name inventory + localized cross-part sequence overlaps (one mechanical agent)', model: 'haiku' },
+    { title: 'Resolve', detail: 'Load each part record (parts/<slug>.json) + catalog name inventory + localized cross-part sequence overlaps (one mechanical agent)', model: 'haiku' },
     { title: 'Source', detail: 'Per part: independent re-fetch + compare via python -m plasmidpedia find-source -> provenance.sequence_source (never from memory); verify FULL-LENGTH (candidate records may be chimeric/mis-trimmed) and EXPLAIN every cross-part homology (never dismiss)', model: 'sonnet' },
     { title: 'Research', detail: 'ONE shared literature pass over the cluster (scout, early-stop)', model: 'sonnet' },
     { title: 'Locate', detail: 'Per part: map elements onto the real sequence (verify subsequences)', model: 'sonnet' },
@@ -94,7 +94,7 @@ const RESOLVE_SCHEMA = {
         properties: {
           found: { type: 'boolean' },
           name: { type: 'string', description: 'the slug' },
-          status: { type: 'string', description: 'validated | candidate | new (not in repo)' },
+          status: { type: 'string', description: 'existing | new (not in repo)' },
           feature_type: { type: 'string' },
           molecule_type: { type: 'string', description: 'DNA | protein' },
           sequence: { type: 'string' },
@@ -118,7 +118,7 @@ const RESOLVE_SCHEMA = {
             items: {
               type: 'object',
               properties: {
-                slug: { type: 'string' }, status: { type: 'string' }, len: { type: 'integer' },
+                slug: { type: 'string' }, len: { type: 'integer' },
                 relation: { type: 'string' }, est_overlap_bp: { type: 'integer' },
                 shared_kmers: { type: 'integer' }, q_frac: { type: 'number' }, exact: { type: 'boolean' },
                 best_match: {
@@ -497,7 +497,7 @@ const ELEMENT_GUIDES = {
 }
 
 // ---- 1. Resolve ------------------------------------------------------------
-// ONE agent loads each requested part record from parts/<status>/<slug>.json and
+// ONE agent loads each requested part record from parts/<slug>.json and
 // the full catalog name+synonym inventory (used only in JS for dedup). A
 // caller-supplied sequence wins (so a brand-new part with no file still resolves).
 phase('Resolve')
@@ -510,11 +510,9 @@ const resolveResult = await agent(
   `NAMES = ${JSON.stringify(names)}\n` +
   `from plasmidpedia.author import overlap as _co\n` +
   `def load(slug):\n` +
-  `    for st in ('validated','candidate'):\n` +
-  `        p = f'parts/{st}/{slug}.json'\n` +
-  `        if os.path.exists(p):\n` +
-  `            d = json.load(open(p)); d['_status'] = st; d['_has_md'] = os.path.exists(f'parts/{st}/{slug}.md'); return d\n` +
-  `    return None\n` +
+  `    p = f'parts/{slug}.json'\n` +
+  `    if not os.path.exists(p): return None\n` +
+  `    d = json.load(open(p)); d['_has_md'] = os.path.exists(f'parts/{slug}.md'); return d\n` +
   `def overlaps_for(d, nm):\n` +
   `    if d.get('molecule_type','DNA') == 'protein' or not d.get('sequence'):\n` +
   `        return []\n` +
@@ -522,7 +520,7 @@ const resolveResult = await agent(
   `    for h in _co.scan(d['sequence'].upper(), exclude=d.get('slug', nm))[:6]:\n` +
   `        bm = dict(h.get('best_match') or {})\n` +
   `        if bm.get('subseq') and len(bm['subseq']) > 60: bm['subseq'] = bm['subseq'][:60] + '...'\n` +
-  `        row = {k2: h[k2] for k2 in ('slug','status','len','relation','est_overlap_bp','shared_kmers','q_frac','exact') if k2 in h}\n` +
+  `        row = {k2: h[k2] for k2 in ('slug','len','relation','est_overlap_bp','shared_kmers','q_frac','exact') if k2 in h}\n` +
   `        if bm: row['best_match'] = bm\n` +
   `        rows.append(row)\n` +
   `    return rows\n` +
@@ -533,7 +531,7 @@ const resolveResult = await agent(
   `        out.append({'found': False, 'name': nm, 'status': 'new'}); continue\n` +
   `    f0 = (d.get('features') or [{}])[0]; q = f0.get('qualifiers', {})\n` +
   `    out.append({\n` +
-  `      'found': True, 'name': d.get('slug', nm), 'status': d['_status'],\n` +
+  `      'found': True, 'name': d.get('slug', nm), 'status': 'existing',\n` +
   `      'feature_type': f0.get('type',''), 'molecule_type': d.get('molecule_type','DNA'),\n` +
   `      'sequence': d.get('sequence',''),\n` +
   `      'recorded_sequence_source': (d.get('provenance') or {}).get('sequence_source',''),\n` +
@@ -544,7 +542,7 @@ const resolveResult = await agent(
   `                   for c in (d.get('features') or [])[1:]],\n` +
   `    })\n` +
   `allnames = set()\n` +
-  `for f in glob.glob('parts/*/*.json'):\n` +
+  `for f in glob.glob('parts/*.json'):\n` +
   `    d = json.load(open(f)); allnames.add(d.get('slug',''))\n` +
   `    allnames.update((d.get('features') or [{}])[0].get('qualifiers',{}).get('synonym', []))\n` +
   `print(json.dumps({'parts': out, 'catalog_names': sorted(n for n in allnames if n)}))\n` +
@@ -614,7 +612,7 @@ async function sourceOne(part) {
     `- DNA: "dna_sources.recommended" is the oldest reputable 100% deposit (accession + date + title). verified=true ONLY if there is a full-length 100% perfect hit (n_perfect>0 and the recommended deposit covers the whole part). Build sequence_source like "pBR322 (J01749), <what region>, 100% over ${part.sequence.length} bp". If "divergence_vs_refs" is present, read each ref's "location": exact -> cite it; "edge" -> set boundary_question=true (a boundary needs experimental grounding, not a sequence call); "internal" -> set variant_suggestion (a labelled sibling, pUC_ori-style); honor any top-level "flag" (likely-non-canonical).\n` +
     `- If find-source finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with python -m plasmidpedia papers request (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
     `\nCANDIDATE RECORDS MAY BE LOW QUALITY — do NOT trust the stored sequence as a clean, correctly-delimited instance of the part. Migrated/auto-collected records are frequently CHIMERIC or VECTOR fragments (carrying backbone, a multiple-cloning site, restriction sites, or a foreign terminator/origin), MIS-TRIMMED (extra flanking sequence, wrong length), on the WRONG STRAND, or MISLABELED (a different element entirely). Confirm the ENTIRE stored sequence maps to the cited deposit, not just a sub-span: set full_length_match accordingly, and if any internal segment fails to align — or you find embedded cloning/restriction sites or a foreign element — record it in quality_flags and set verified=false (a sequence only partly genuine is NOT verified).\n` +
-    `\nUNEXPECTED HOMOLOGY — INVESTIGATE, NEVER DISMISS. The Resolve step localized this part's sequence overlaps with other catalog parts (below). An EXACT match of ~16 bp or more does NOT occur by chance (4^16 ≈ 4e9), so every overlap is real homology that must be EXPLAINED — never written off as coincidental or "benign". For each, load the other part (parts/<status>/<slug>.json) and decide which it is: a legitimately RECURRING biological element (a common terminator/origin/promoter/RBS motif that appears in several parts → implicates="shared_biological_element"); evidence THIS record is mis-trimmed / chimeric / mislabeled (→ "this_part" + a quality_flag); or evidence the OTHER part is the bad record, e.g. it embeds a copy of an element it should not contain (→ "other_part" — a curation note; do NOT edit the other part here). Emit one homology_finding per overlap. Localize with EXACT matching on BOTH strands and trust the best_match span the Resolve step already computed; do NOT re-derive with difflib/fuzzy diff on DNA (its autojunk heuristic silently fails on a 4-letter alphabet).\n` +
+    `\nUNEXPECTED HOMOLOGY — INVESTIGATE, NEVER DISMISS. The Resolve step localized this part's sequence overlaps with other catalog parts (below). An EXACT match of ~16 bp or more does NOT occur by chance (4^16 ≈ 4e9), so every overlap is real homology that must be EXPLAINED — never written off as coincidental or "benign". For each, load the other part (parts/<slug>.json) and decide which it is: a legitimately RECURRING biological element (a common terminator/origin/promoter/RBS motif that appears in several parts → implicates="shared_biological_element"); evidence THIS record is mis-trimmed / chimeric / mislabeled (→ "this_part" + a quality_flag); or evidence the OTHER part is the bad record, e.g. it embeds a copy of an element it should not contain (→ "other_part" — a curation note; do NOT edit the other part here). Emit one homology_finding per overlap. Localize with EXACT matching on BOTH strands and trust the best_match span the Resolve step already computed; do NOT re-derive with difflib/fuzzy diff on DNA (its autojunk heuristic silently fails on a 4-letter alphabet).\n` +
     `\nResolve-computed overlaps for ${part.name} (each with a localized best_match: bp, strand, positions):\n${JSON.stringify(part.overlaps || [], null, 2)}\n` +
     (part.recordedSource ? `\nThe part already records sequence_source = ${JSON.stringify(part.recordedSource)}; treat this run as RE-VERIFICATION — confirm that source still resolves and still matches, and report if it has rotted.\n` : `\nThe part has no recorded sequence_source; this is DISCOVERY — find and verify one.\n`) +
     `\nReport honestly. Never set verified=true without an actual fetched + compared match.`,
