@@ -8,16 +8,36 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from naming import known_form
-from record import _join, _names, _overlap, _size, _translate, bounds, edits, finding, followed, is_piece_of_part, rename, slug_of, top_parts
+from record import (
+    _join,
+    _names,
+    _overlap,
+    _size,
+    _translate,
+    as_read,
+    bounds,
+    complement,
+    edits,
+    finding,
+    followed,
+    is_piece_of_part,
+    place_in_part,
+    rename,
+    sequences_of,
+    slug_of,
+    top_parts,
+)
 
 
 def _inside_unchanged(f, rec, cards: dict) -> bool:
     """The feature lies in a larger catalog part that is here whole and unchanged: its
     differences belong to that part (the two dTomato halves of a tdTomato)."""
-    return any(g is not f and _size(g) > _size(f) and slug_of(g) and slug_of(g) != slug_of(f)
-               and (re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) == cards.get(slug_of(g), {}).get("name")
-                    or not cards.get(slug_of(f), {}).get("coding") and not is_piece_of_part(g, cards))
-               and _overlap(f, g) == _size(f) for g in rec.features)
+    coding = cards.get(slug_of(f), {}).get("coding")
+
+    def unchanged(g) -> bool:
+        return re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) == cards.get(slug_of(g), {}).get("name")
+    return any(slug_of(g) != slug_of(f) and _size(g) > _size(f) and _overlap(f, g) == _size(f)
+               and (unchanged(g) or not coding and not is_piece_of_part(g, cards)) for g in top_parts(rec))
 
 
 def _all_changes(f, rec, q: str, most: int = 12) -> list[str]:
@@ -26,10 +46,10 @@ def _all_changes(f, rec, q: str, most: int = 12) -> list[str]:
     if not q or len(dna) % 3:
         return []
     got = str(dna.translate()).rstrip("*")
-    d = next((d for d in range(0, 4) if len(got) == len(q) - d or d == 0 and len(got) == len(q)), None)
-    if d is None:
+    skipped = len(q) - len(got)             # a copy may lack its first residues, up to three
+    if not 0 <= skipped <= 3:
         return []
-    diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[d:], got), d + 1) if x != y and i > 1]
+    diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[skipped:], got), skipped + 1) if x != y and i > 1]
     return diff if 0 < len(diff) <= most else []
 
 
@@ -59,26 +79,26 @@ def count_label(tokens: list) -> bool:
 
 def _goes_on(f, rec) -> bool:
     """No stop codon at the end of a gene, nor right behind it."""
-    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
-    ring = rec.seq + rec.seq
-    behind = ring[e:e + 3] if f.location.strand != -1 else ring[(s - 4) % n:(s - 4) % n + 3].reverse_complement()
+    n, strand, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    at = e if strand != -1 else (s - 4) % n
+    behind = as_read((rec.seq * 2)[at:at + 3], strand)
     return "*" not in str((f.extract(rec.seq) + behind).translate())
 
 
 def _lost_head(f, rec, prot: str) -> int:
     """How many residues of a protein's beginning are not here, three or more, though it is drawn as the whole
     protein: the one in a fusion may start at its sixth. None when what stands in front is like them."""
-    q, n, (s, e) = prot.rstrip("*"), len(rec.seq), bounds(f, len(rec.seq))
-    if len(q) < 60 or _size(f) % 3 or f.location.strand not in (1, -1):
+    q, n, strand, (s, e) = prot.rstrip("*"), len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    if len(q) < 60 or _size(f) % 3 or strand not in (1, -1):
         return 0
     got = str(f.extract(rec.seq).translate())
     lost = next((k for k in range(3, 41) if got[:12] == q[k:k + 12]), 0)
     if not lost or got[:12] == q[:12]:
         return 0
-    ring, far = rec.seq + rec.seq + rec.seq, 3 * lost + 18
-    if rec.annotations.get("topology") != "circular" and (s - 1 if f.location.strand == 1 else n - e) < 3 * lost:
+    ring, far = rec.seq * 3, 3 * lost + 18
+    if rec.annotations.get("topology") != "circular" and (s - 1 if strand == 1 else n - e) < 3 * lost:
         return 0                        # the sequence starts here: what came before is not known
-    front = str((ring[n + s - 1 - far:n + s - 1] if f.location.strand == 1 else ring[n + e:n + e + far].reverse_complement()).translate())
+    front = str(as_read(ring[n + s - 1 - far:n + s - 1] if strand == 1 else ring[n + e:n + e + far], strand).translate())
     alike = sum(x == y for x, y in zip(front[-lost:], q[:lost]))
     return 0 if 2 * alike >= lost or any(q[i:i + 3] in front for i in range(lost - 2)) else lost
 
@@ -104,8 +124,8 @@ def _joined(changes: list, size: int, f, rec, cards: dict) -> list:
 
 def _shift_told(c: Copy, at: int) -> dict:
     return c.told(f"{c.name}: the reading frame shifts near its end",
-                  f"A base is missing or added near codon {at} of {len(c.protein)}. From there on, the bases are those of the catalog's part, "
-                  "but they are read in another frame, so the protein ends in other residues.", 48, minor=False)
+                  f"A base is missing or added near codon {at} of {len(c.protein)}. From there on, "
+                  "the bases are those of the catalog's part, but they are read in another frame, so the protein ends in other residues.", 48, minor=False)
 
 
 def _in_words(tokens: list[str], protein: bool) -> str:
@@ -124,7 +144,8 @@ def _in_words(tokens: list[str], protein: bool) -> str:
     if any(re.search("ins|Δ|fs@|dup", t) for t in subs):
         return f"Your copy carries {_join(tokens)}."
     one = len(lost) == 1 and "\u2013" not in lost[0]
-    said = [f"{verb} {_join(them)}" for verb, them in (("carries", subs), ("has", more), (f"lacks {unit}" + "s" * (not one), lost)) if them]
+    lacks = f"lacks {unit}" if one else f"lacks {unit}s"
+    said = [f"{verb} {_join(them)}" for verb, them in (("carries", subs), ("has", more), (lacks, lost)) if them]
     return f"Your copy {_join(said)}."
 
 
@@ -145,19 +166,23 @@ class Copy:
         f, self.n, self.slug = self.f, len(self.rec.seq), slug_of(self.f)
         self.card = self.cards.get(self.slug, {})
         self.coding, self.name = bool(self.card.get("coding")), _names(self.card, self.slug)
-        dna, protein = self.seqs.get(self.slug) or ("", "")
-        self.dna, self.protein = dna.partition("|")[0].upper(), (protein or "").rstrip("*")
+        self.dna, self.protein = sequences_of(self.seqs.get(self.slug))
         self.start, self.end, self.size, self.forward = *bounds(f, self.n), _size(f), f.location.strand != -1
         self.label = str(f.qualifiers["label"][0])
         _, self.bases, self.residues = change_tokens(re.sub(r"_\d+$", "", self.label))
-        # a residue read as X comes from an undetermined base: it is not known to differ
-        self.changes = [t for t in [*self.bases, *self.residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)
-                        and not (t in self.bases and re.fullmatch(r"\d+ins[A-Z]*[^ACGTa-z\d][A-Z]*", t))]
+        self.changes = list(filter(self._is_known_to_differ, [*self.bases, *self.residues]))
         self.counted = count_label(self.changes)                # the label gives their number, and not each of them
         self.lacks, self.beside = ([], False) if self.coding else _lacking_ends(self)
         self.lost_head, self.beginning = _beginning(self)
         # the engine notes when the residues at an end are not the part's own
-        self.foreign_ends = [m for x in f.qualifiers.get("note", []) if (m := re.match(r"not the part's own: the (first|last) (\d+) residues of (\d+)", str(x)))] if not self.lost_head else []
+        noted = (re.match(r"not the part's own: the (first|last) (\d+) residues of (\d+)", str(x)) for x in f.qualifiers.get("note", []))
+        self.foreign_ends = [] if self.lost_head else list(filter(None, noted))
+
+    def _is_known_to_differ(self, token: str) -> bool:
+        """Not the positions of a piece, and nothing that an undetermined base makes: a residue read as X, a base as N."""
+        if re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", token):
+            return False
+        return not (token in self.bases and re.fullmatch(r"\d+ins[A-Z]*[^ACGTa-z\d][A-Z]*", token))
 
     def told(self, title: str, text: str, score: float = 30, *, kind: str = "difference", minor: bool = True, **more) -> dict:
         return finding(kind, self.slug, self.start, self.end, title, text, score, minor=minor, **more)
@@ -177,15 +202,22 @@ def _lacking_ends(c: Copy) -> tuple[list[tuple[str, int]], bool]:
     short = missing_ends(str(c.f.extract(c.rec.seq)).upper(), q)
     if not short:
         return short, False
-    near = [r for g in c.rec.features if g is not c.f and slug_of(g) == c.slug and g.location.strand == c.f.location.strand and (r := piece_range(str(g.qualifiers["label"][0])))
-            and min((bounds(g, n)[0] - c.end) % n, (c.start - bounds(g, n)[1]) % n) <= 200]
-    ring = str(c.rec.seq).upper() * 3
-    back, on = (ring[max(n + c.start - 1 - 400, 0):n + c.start - 1], ring[n + c.end:n + c.end + 400]) if c.start <= c.end else ("", "")
-    if not c.forward:
-        back, on = (x[::-1].translate(str.maketrans("ACGT", "TGCA")) for x in (on, back))
+
+    def close_by(g) -> bool:
+        x, y = bounds(g, n)
+        return min((x - c.end) % n, (c.start - y) % n) <= 200
+    copies = [g for g in top_parts(c.rec) if g is not c.f and slug_of(g) == c.slug and g.location.strand == c.f.location.strand]
+    near = [r for g in copies if (r := place_in_part(g)) and close_by(g)]
+    back = on = ""                      # the 400 bases in front of it and behind it
+    if c.start <= c.end:
+        ring = str(c.rec.seq).upper() * 3
+        back, on = ring[max(n + c.start - 401, 0):n + c.start - 1], ring[n + c.end:n + c.end + 400]
+        if not c.forward:
+            back, on = complement(on), complement(back)
 
     def a_piece_beside(which: str, k: int) -> bool:
-        return any(r[0] <= (whole - k + 9 if which == "last" else 9) and r[1] >= (whole - 9 if which == "last" else k - 9) for r in near)
+        first, last = (whole - k, whole) if which == "last" else (0, k)
+        return any(a <= first + 9 and b >= last - 9 for a, b in near)
 
     def follows(which: str, k: int) -> bool:
         """It comes a little further on, behind bases the part does not have."""
@@ -197,11 +229,14 @@ def _lacking_ends(c: Copy) -> tuple[list[tuple[str, int]], bool]:
 
 
 def _beginning(c: Copy) -> tuple[int, str]:
-    """How many of its first residues are not here, as a fusion often leaves them out, and what to say when it begins otherwise."""
+    """How many of its first residues are not here, as a fusion often leaves them out, and what to say
+    when it begins otherwise."""
     if start := c.rec.annotations.get("starts", {}).get((c.slug, c.end if c.f.location.strand == 1 else c.start)):
         return 0, f"The copy here begins {'-'.join(start[0])}, where the catalog's part has {'-'.join(start[1])}."
-    head = _lost_head(c.f, c.rec, c.protein) if c.coding and not re.search("intron|interrupted|broken|codon", c.label) else 0
-    return head, f"The first {head} residues of the catalog's part{f', {c.protein[:head]},' if head <= 12 else ''} are not here." if head else ""
+    if not c.coding or re.search("intron|interrupted|broken|codon", c.label) or not (head := _lost_head(c.f, c.rec, c.protein)):
+        return 0, ""
+    which = f", {c.protein[:head]}," if head <= 12 else ""
+    return head, f"The first {head} residues of the catalog's part{which} are not here."
 
 
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
@@ -256,7 +291,8 @@ def _same_but_for_an_end(c: Copy) -> dict | None:
     if c.beginning:
         return c.told(f"{c.name} with another beginning", c.beginning + (" The rest is the same." if _same_end(c.f, c.rec, c.protein) else ""))
     if c.lacks and "intron" in c.slug:          # the part may be the shortened form of an intron that is whole here
-        return c.told(f"Matches part of {c.name}", f"These {c.size:,} bp are the same as in the catalog's part. The rest differs or is not here.", 28)
+        return c.told(f"Matches part of {c.name}",
+                      f"These {c.size:,} bp are the same as in the catalog's part. The rest differs or is not here.", 28)
     if c.lacks:
         return c.told(f"{c.name} without {_ends_text(c.lacks)}", f"The other {c.size:,} bases of the part are here.", 28)
     return None
@@ -273,14 +309,15 @@ def _stretch_more_or_less(c: Copy) -> dict | None:
     if c.counted or not (lost or more):
         return None
     stretch = _join([f"{a}\u2013{b}" for a, b in lost]) if lost else ""
-    said = [f"Residues {stretch} of the catalog's part are not here."] * bool(lost) + [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
+    said = [f"Residues {stretch} of the catalog's part are not here."] if lost else []
+    said += [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
     if other := [t for t in c.residues if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]:
         said.append(f"It also carries {_join(other)}.")
     text = " ".join([*said, "The reading frame stays open to the end."])
     if not lost:
         return c.told(f"{c.name} with {_join([str(k) for _, k in more])} residues put in", text, 55, minor=False)
-    check = bool(c.card.get("marker"))
-    return c.told(f"{c.name} without residues {stretch}", text, 88 if check else 55, kind="broken", minor=False, tone="check" if check else "found")
+    score, tone = (88, "check") if c.card.get("marker") else (55, "found")
+    return c.told(f"{c.name} without residues {stretch}", text, score, kind="broken", minor=False, tone=tone)
 
 
 def _is_broken(c: Copy) -> bool:
@@ -295,35 +332,42 @@ def _described(c: Copy) -> tuple[list[str], dict, bool]:
             forms |= dict.fromkeys(pair.split("+"), forms[pair])
     if form := known_form(c.f, c.rec, c.card):
         return [form["text"]], form, True
-    return ([forms[t]["text"] for t in c.changes if t in forms and forms[t]["text"]], next((forms[t] for t in c.changes if t in forms), {}),
-            all(forms.get(t, {}).get("usual") for t in c.changes))
+    described = [forms[t] for t in c.changes if t in forms]
+    usual = all(forms.get(t, {}).get("usual") for t in c.changes)
+    return [form["text"] for form in described if form["text"]], next(iter(described), {}), usual
 
 
 def _another_beginning(c: Copy) -> dict | None:
     """Changed residues side by side right behind the start: the gene got another beginning, not point mutations."""
     at = c.places()
-    if len(at) < 2 or c.bases or c.counted or c.beginning or max(at) > 10 or max(at) - min(at) >= 2 * len(at) or len(c.protein) < 100 or _is_broken(c) or _described(c)[0]:
+    if c.bases or c.counted or c.beginning or len(c.protein) < 100 or len(at) < 2:
+        return None
+    first, last = min(at), max(at)
+    if last > 10 or last - first >= 2 * len(at) or _is_broken(c) or _described(c)[0]:
         return None
     return c.told(f"{c.name} starts in another way",
-                  f"Its first {max(at)} residues are not those of the catalog's part, which begins {c.protein[:max(at)]}. The rest is the same.")
+                  f"Its first {last} residues are not those of the catalog's part, which begins {c.protein[:last]}. The rest is the same.")
 
 
 def _another_end(c: Copy) -> dict | None:
     """Only its last residues differ, and the reading frame goes on behind them."""
     size, at = len(c.protein), c.places()
-    if not at or c.bases or c.counted or size < 60 or min(at) < size - 5 or c.size != 3 * size or not _goes_on(c.f, c.rec) \
-            or len(at) == 1 and c.residues[0][1:-1] != str(size) and c.read()[-1] == c.protein[-1]:
+    if not at or c.bases or c.counted or size < 60 or min(at) < size - 5 or c.size != 3 * size or not _goes_on(c.f, c.rec):
         return None
-    first, ring = min(at), c.rec.seq + c.rec.seq
+    if len(at) == 1 and c.residues[0][1:-1] != str(size) and c.read()[-1] == c.protein[-1]:
+        return None                     # one residue close to the end: a change like any other
+    first = min(at)
     far = 3 * (first - 1)
-    tail = str(ring[c.start - 1 + far:c.start - 1 + far + 60] if c.forward else ring[c.end + c.n - far - 60:c.end + c.n - far].reverse_complement())
+    lo = c.start - 1 + far if c.forward else c.end + c.n - far - 60
+    tail = str(as_read((c.rec.seq * 2)[lo:lo + 60], c.f.location.strand))
     # with one or two bases left out, the last residues are the part's own again
     own_end = c.protein[first:]
     if len(own_end) >= 3 and (more := next((k for k in (1, 2) if _translate(c.rec, tail[3 + k:]).startswith(own_end)), 0)):
         return c.told(f"{c.name} has {'one base' if more == 1 else 'two bases'} more at codon {first}",
-                      f"The gene reads {tail[:3 + more]} at codon {first} of {size}, and its last residues follow in the frame behind it. "
-                      "Read three by three, the frame is lost there.", 60, minor=False)
-    return c.told(f"{c.name} ends in another way", f"Its last residues differ, from {c.residues[0]} on, and the reading frame goes on behind them.")
+                      f"The gene reads {tail[:3 + more]} at codon {first} of {size}, "
+                      "and its last residues follow in the frame behind it. Read three by three, the frame is lost there.", 60, minor=False)
+    return c.told(f"{c.name} ends in another way",
+                  f"Its last residues differ, from {c.residues[0]} on, and the reading frame goes on behind them.")
 
 
 def _changed(c: Copy) -> dict | None:
@@ -339,11 +383,13 @@ def _changed(c: Copy) -> dict | None:
             rename(c.rec, c.f, c.label.replace(f"[{given} ", f"[{k} "))
         if not known and not broken and (instead := _all_at_one_end(c, [int(t[1:-1]) for t in named])):
             return instead
-    text += f" {c.beginning}" * bool(c.beginning) + blanks(c.f, c.rec)
+    if c.beginning:
+        text += f" {c.beginning}"
+    text += blanks(c.f, c.rec)
     if known:
         text += " " + " ".join(dict.fromkeys(known))
     elif hit:
-        text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if 'crossover' in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
+        text += _where_they_fall(hit, k)
     if c.slug == "loxP" and any("spacer" in x for x in hit):
         text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
     text += _last_residues(c)
@@ -352,25 +398,50 @@ def _changed(c: Copy) -> dict | None:
         text += (" The two bases where the strands are exchanged decide which sites join, and in which direction (PMID 15009897). "
                  "Sites with other bases there are used in pairs, to join several fragments in order (PMID 24225316).")
     if broken:
-        if any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in c.residues):
-            return c.told(f"The reading frame of {c.name} is interrupted", text + " The frame stops or shifts at that point.", 98, kind="broken", minor=False, tone="check")
-        return c.told(f"The start codon of {c.name} is changed", text, 98, kind="broken", minor=False, tone="check")
+        return _broken(c, text)
     if _end_of_a_longer_promoter(c):
         return None
     # several changes nobody has described: it may be a natural relative and not our part, changed
     relative = not known and not usual and k >= 3 and (c.coding or c.size < 300 or k > 0.05 * c.size)
     what = "difference" if differs else "residue change" if c.residues else "base change"
-    title = (f"Closest to {c.name}, with " if relative else f"{c.name} with ") + f"{k} {what}{'s' * (k != 1)}" \
-        + (f", without {_ends_text(c.lacks)}" if c.lacks else f", without its first {c.lost_head} residues" if c.lost_head else ", and another beginning" if c.beginning else "")
-    minor = not crossover and (usual or _at_an_end_cloning_changes(c) or _part_of_a_whole(c) or c.slug.startswith("lacZalpha")
-                               or not (c.residues or {"-35", "-10"} & {h[-3:] for h in hit}))
-    score = 34 + 16 * bool(hit) + 14 * bool(c.residues) - 6 * (k > 5) + 14 * bool(known and not usual)      # what a change does comes first
-    return c.told(title, text, score, minor=bool(minor), **({"source": cite["source"], "url": cite["url"]} if cite.get("url") else {}))
+    title = (f"Closest to {c.name}, with " if relative else f"{c.name} with ") + f"{k} {what}{'s' * (k != 1)}" + _and_at_an_end(c)
+    matters = c.residues or any(h.endswith(("-35", "-10")) for h in hit)
+    minor = not crossover and (usual or not matters or _at_an_end_cloning_changes(c) or _part_of_a_whole(c) or c.slug.startswith("lacZalpha"))
+    # what a change does comes first
+    score = 34 + 16 * bool(hit) + 14 * bool(c.residues) - 6 * (k > 5) + 14 * bool(known and not usual)
+    source = {"source": cite["source"], "url": cite["url"]} if cite.get("url") else {}
+    return c.told(title, text, score, minor=bool(minor), **source)
+
+
+def _where_they_fall(hit: list[str], k: int) -> str:
+    """The elements that ``k`` changes fall in: of a recombination site, where the strands cross over."""
+    which = [h for h in hit if "crossover" in h] or hit[:3]
+    opening = "The change is in" if k == 1 else "At least one of them is in"
+    return f" {opening} its {_join(which)}.".replace(" / 7 bp overlap", "")
+
+
+def _broken(c: Copy, text: str) -> dict:
+    """A gene that is not read to its end, or not from its start."""
+    title = f"The start codon of {c.name} is changed"
+    if any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in c.residues):
+        title = f"The reading frame of {c.name} is interrupted"
+        text += " The frame stops or shifts at that point."
+    return c.told(title, text, 98, kind="broken", minor=False, tone="check")
+
+
+def _and_at_an_end(c: Copy) -> str:
+    """What the title adds on the ends of a changed copy."""
+    if c.lacks:
+        return f", without {_ends_text(c.lacks)}"
+    if c.lost_head:
+        return f", without its first {c.lost_head} residues"
+    return ", and another beginning" if c.beginning else ""
 
 
 def _number_given(c: Copy) -> int:
     """The number in a label that counts changes instead of naming them all: "7 changes", or "D10A, 6 other changes"; else 0."""
-    found = re.match(r"(\d+) (?:changes|mutations)", c.changes[0]) or next((m for t in c.changes if (m := re.fullmatch(r"(\d+) other changes?", t))), None)
+    others = (re.fullmatch(r"(\d+) other changes?", t) for t in c.changes)
+    found = re.match(r"(\d+) (?:changes|mutations)", c.changes[0]) or next(filter(None, others), None)
     return int(found[1]) if found else 0
 
 
@@ -378,10 +449,12 @@ def _how_many(c: Copy) -> tuple[int, str, bool]:
     """(the number of changes, the changes in words, whether they are of several kinds)"""
     given, size = _number_given(c), len(c.dna)
     k = given if c.counted else len(c.changes) + given - bool(given)        # "D10A, H840A, 6 other changes" are eight
-    text = (_in_words(c.changes, bool(c.residues)) if not given
-            else f"Your copy differs from the catalog's {c.name} at {k} positions." if c.coding
-            else f"Your copy differs from the catalog's {c.name} in at least {k} bases, missing and extra ones counted." if size <= 3000
-            else f"Your copy differs from the catalog's {c.name} at {k} places.")
+    if not given:
+        text = _in_words(c.changes, bool(c.residues))
+    else:
+        where = (f"at {k} positions" if c.coding else f"at {k} places" if size > 3000
+                 else f"in at least {k} bases, missing and extra ones counted")
+        text = f"Your copy differs from the catalog's {c.name} {where}."
     bp = int(c.card.get("bp") or 0)
     if c.lacks:
         text += f" It also lacks {_ends_text(c.lacks)}."
@@ -390,8 +463,9 @@ def _how_many(c: Copy) -> tuple[int, str, bool]:
             if lost >= 5:
                 text += f" The {side} {lost} residues of {c.name} are not here."
     elif given and not c.residues and not c.beside and abs(gap := c.size - (bp or c.size)) >= 5:
-        longer = "longer" if gap > 0 else "shorter"
-        text = text.rstrip(".") + (f", {abs(gap)} of them because it is {longer}." if k > abs(gap) and "at least" in text else f". It is {abs(gap)} bp {longer}.")
+        bases, longer = abs(gap), "longer" if gap > 0 else "shorter"
+        among_them = k > bases and "at least" in text
+        text = text.rstrip(".") + (f", {bases} of them because it is {longer}." if among_them else f". It is {bases} bp {longer}.")
     differs = not c.residues and (bool(given) or any(re.search("ins|del|Δ|dup", t) for t in c.changes))
     if c.coding or c.beside or c.card.get("mcs") or not 15 <= size <= 3000:
         return k, text, differs
@@ -399,8 +473,10 @@ def _how_many(c: Copy) -> tuple[int, str, bool]:
     here, gone = str(c.f.extract(c.rec.seq)).upper(), dict(c.lacks)
     open_bases = len(re.findall("[^ACGT]", here))
     true = edits(here, c.dna[gone.get("first", 0):size - gone.get("last", 0)]) - open_bases
+    if given and (true > k or open_bases):
+        return true, text.replace(f"at least {k} bases", f"at least {true} bases"), differs
     if given:
-        return (true, text.replace(f"at least {k} bases", f"at least {true} bases"), differs) if true > k or open_bases else (k, text, differs)
+        return k, text, differs
     more = true - sum(map(_bases_changed, c.changes))
     if more <= 0 or any("dup" in t for t in c.changes):
         return k, text, differs
@@ -408,8 +484,13 @@ def _how_many(c: Copy) -> tuple[int, str, bool]:
 
 
 def _bases_changed(token: str) -> int:
-    at, put_in = [int(x) for x in re.findall(r"\d+", token)], re.search(r"ins([ACGT]+)$", token)
-    return at[-1] - at[0] + 1 if token[0] == "Δ" else len(put_in[1]) if put_in else at[-1] if "ins" in token else 1
+    """How many bases one change of a label stands for: Δ8-10, 100insGA, 100ins12bp or A8G."""
+    numbers = [int(x) for x in re.findall(r"\d+", token)]
+    if token[0] == "Δ":
+        return numbers[-1] - numbers[0] + 1
+    if put_in := re.search(r"ins([ACGT]+)$", token):
+        return len(put_in[1])
+    return numbers[-1] if "ins" in token else 1
 
 
 def _all_at_one_end(c: Copy, at: list[int]) -> dict | None:
@@ -418,20 +499,23 @@ def _all_at_one_end(c: Copy, at: list[int]) -> dict | None:
     at_end = at[-1] >= size - 1 and at[0] > size - 15
     if not (at_end or at[0] <= 3 and at[-1] < 15) or len(at) < 0.7 * (at[-1] - at[0] + 1):
         return None
-    got, more = c.read().rstrip("*"), ""
-    shift, lo, hi = size - len(got), at[0] - 1 if at_end else 0, size if at_end else at[-1]
-    if at_end and "*" not in c.read():                # the frame may go on past the part's own end
-        ring = c.rec.seq * 3
-        behind = c.end + (c.n if c.end < c.start else 0)
-        on = ring[behind:behind + 300] if c.forward else (c.rec.seq * 2)[(c.start - 301) % c.n:(c.start - 301) % c.n + 300].reverse_complement()
-        more = str(on[:len(on) // 3 * 3].translate()).partition("*")[0]
+    read = c.read()
+    lo, hi = (at[0] - 1, size) if at_end else (0, at[-1])
+    got = read.rstrip("*")
+    shift = size - len(got)
+    here = got[max(0, lo - shift):hi - shift]
+    if at_end and "*" not in read:                # the frame may go on past the part's own end
+        start = c.end + (c.n if c.end < c.start else 0) if c.forward else (c.start - 301) % c.n
+        behind = str(as_read((c.rec.seq * 3)[start:start + 300], c.f.location.strand))
+        more = _translate(c.rec, behind).partition("*")[0]
+        here += more if len(more) <= 30 else ", and the frame goes on"
     return c.told(f"{c.name} {'ends' if at_end else 'starts'} in another way",
-                  f"Its {'last' if at_end else 'first'} residues read {got[max(0, lo - shift):hi - shift]}{more if len(more) <= 30 else ', and the frame goes on'}, "
-                  f"where the catalog's part has {c.protein[lo:hi]}. The rest is the same.")
+                  f"Its {'last' if at_end else 'first'} residues read {here}, where the catalog's part has {c.protein[lo:hi]}. The rest is the same.")
 
 
 def _elements_hit(c: Copy) -> list[str]:
-    """The sub-features the changes fall in. One may have changes in its own name (the operators of PA1lacO-1): that is the part as it is."""
+    """The sub-features the changes fall in. One may have changes in its own name (the operators of PA1lacO-1):
+    that is the part as it is."""
     inside = [g for g in c.rec.features if c.label in map(str, g.qualifiers.get("parent", [])) and not slug_of(g)]
     spots = [g for g in inside if str(g.qualifiers["label"][0]) in c.changes]
     hit = []
@@ -457,8 +541,10 @@ def _last_residues(c: Copy) -> str:
 
 def _end_of_a_longer_promoter(c: Copy) -> bool:
     """A longer promoter that holds it is here too: the changes are told of that one."""
-    return not c.coding and c.card.get("genbank_type") == "promoter" and any(
-        g is not c.f and c.cards.get(slug_of(g), {}).get("genbank_type") == "promoter" and g.location.strand == c.f.location.strand
+    def is_promoter(f) -> bool:
+        return c.cards.get(slug_of(f), {}).get("genbank_type") == "promoter"
+    return not c.coding and is_promoter(c.f) and any(
+        g is not c.f and is_promoter(g) and g.location.strand == c.f.location.strand
         and _size(g) > 2 * c.size and _overlap(c.f, g) >= 0.6 * c.size for g in top_parts(c.rec))
 
 
@@ -469,9 +555,13 @@ def _part_of_a_whole(c: Copy) -> bool:
 
 
 def _at_an_end_cloning_changes(c: Copy) -> bool:
-    """The residue behind the start codon is changed by many cloning sites and Kozak sequences, the very last one by what a gene was joined to."""
-    return bool(c.residues) and not c.bases and (all(re.fullmatch(r"[A-Z][23][A-Z]", t) for t in c.residues)
-                                                 or len(c.residues) == 1 and re.fullmatch(rf"[A-Z]{len(c.protein)}[A-Z]", c.residues[0]) is not None)
+    """The residue behind the start codon is changed by many cloning sites and Kozak sequences,
+    the very last one by what a gene was joined to."""
+    if not c.residues or c.bases:
+        return False
+    behind_the_start = all(re.fullmatch(r"[A-Z][23][A-Z]", t) for t in c.residues)
+    the_last = len(c.residues) == 1 and re.fullmatch(rf"[A-Z]{len(c.protein)}[A-Z]", c.residues[0]) is not None
+    return behind_the_start or the_last
 
 
 def _shifted_end(rec, f, prot: str) -> int:
@@ -480,12 +570,12 @@ def _shifted_end(rec, f, prot: str) -> int:
     prot, n = prot.rstrip("*"), len(rec.seq)
     if len(prot) < 60 or f.location.strand not in (1, -1):
         return 0
-    s, e = bounds(f, n)
-    ring, e = rec.seq + rec.seq + rec.seq, e + (n if e < s else 0)
-    text = ring[n + s - 1:n + e + 30] if f.location.strand == 1 else ring[n + s - 31:n + e].reverse_complement()
-    mine = _translate(rec, str(text))
+    strand, (s, e) = f.location.strand, bounds(f, n)
+    lo, hi = n + s - 1, n + e + (n if e < s else 0)
+    text = str(as_read((rec.seq * 3)[lo:hi + 30] if strand == 1 else (rec.seq * 3)[lo - 30:hi], strand))
+    mine = _translate(rec, text)
     off = [i for i, (x, y) in enumerate(zip(prot, mine), 1) if x != y and i > 1]
     if len(off) < 4 or len(off) > 0.25 * len(prot) or len(off) < 0.6 * (len(prot) - off[0] + 1):
         return 0
     tail = prot[max(off[0], len(prot) - 8):]
-    return off[0] if len(tail) >= 5 and any(tail in _translate(rec, str(text)[k:]) for k in (1, 2)) else 0
+    return off[0] if len(tail) >= 5 and any(tail in _translate(rec, text[k:]) for k in (1, 2)) else 0

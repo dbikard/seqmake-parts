@@ -13,7 +13,9 @@ PAGE = ROOT / "website" / "annotate"
 def test_the_only_way_out_is_the_ncbi_button():
     """The page's own code posts nothing: no fetch of anything but its own files, and
     one form, submitted by the visitor, that names what it sends."""
-    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ["../pages/site.js", *sorted(p.name for p in PAGE.iterdir() if p.suffix in (".js", ".py"))])
+    files = [PAGE / "../pages/site.js", *sorted(f for f in PAGE.rglob("*") if f.suffix in (".js", ".py"))]
+    assert PAGE / "page" / "main.js" in files
+    code = "".join(f.read_text(encoding="utf-8") for f in files)
     assert not re.search(r"XMLHttpRequest|sendBeacon|WebSocket|EventSource|pyfetch|import (urllib|requests)", code)
     hosts = set(re.findall(r"https?://([a-z0-9.-]+)", code))
     # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow, as is uniprot
@@ -26,7 +28,7 @@ def test_the_counter_reads_nothing_a_visitor_gives():
     code = re.sub(r"^\s*//.*$|\s// .*$", "", (PAGE / "../pages/count.js").read_text(encoding="utf-8"), flags=re.M)
     assert set(re.findall(r"https?://([a-z0-9.-]+)", code)) == {"plasmidpedia.goatcounter.com"}
     assert not re.search(r"title|\.value|textContent|innerText|innerHTML|detail|indexedDB|localStorage|querySelector|getElementById|location\.(search|hash)|\bSite\b", code)
-    assert "new Event(what)" in (PAGE / "page.js").read_text(encoding="utf-8")      # an event that carries nothing
+    assert "new Event(what)" in (PAGE / "page" / "main.js").read_text(encoding="utf-8")      # an event that carries nothing
 
 
 @pytest.mark.parametrize("asks_not_to_be_tracked", [False, True])

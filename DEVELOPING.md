@@ -57,9 +57,23 @@ The order matters: a package uses only those above it in this table (`tests/test
 ## The annotation page
 
 A visitor's sequence is annotated in their browser and is not sent anywhere.
-`page.js` starts a worker (`worker.js`), which runs Python in the browser with [Pyodide](https://pyodide.org/).
-There `annotate_page.py` calls the engine, `seqmake-annotate`, which places the parts on the sequence.
-The modules beside it then prepare what the page says:
+`page/engine.js` starts a worker (`worker.js`), which runs Python in the browser with [Pyodide](https://pyodide.org/).
+There `annotate_page.py` calls the engine, `seqmake-annotate`, which places the parts on the sequence, the Python modules
+beside it prepare what the page says, and the JavaScript modules in `page/` show it.
+
+| In `page/` | Its job |
+|---|---|
+| `main.js` | takes a plasmid, shows its result, and follows clicks and keys; start reading here |
+| `state.js` | what the page holds; `text.js` and `status.js` are small helpers |
+| `engine.js` | the worker: starting it, giving it a plasmid, hearing its answers |
+| `features.js` | the engine's result made into the features of the map and the items of the list |
+| `viewer.js` | the map above the sequence, and the choice of open reading frames |
+| `card.js` | a card of the list: its title, and what it says when open |
+| `copy.js`, `changes.js` | in a card: how this copy differs from the part |
+| `notes.js`, `protein.js` | in a card: what is known of a sub-feature, and of the protein of a reading frame |
+| `below.js` | below the list: what belongs to no feature, and the visitor's own file compared |
+
+The Python modules:
 
 | Module | Its job |
 |---|---|
@@ -74,18 +88,22 @@ The modules beside it then prepare what the page says:
 | `tidying.py` | what does not belong on the map |
 | **What it says** | |
 | `differences.py` | how a part differs from the catalog's sequence |
-| `pieces.py` | stretches of a part, and what became of the rest |
+| `pieces.py` | parts of which only a stretch is here |
+| `rest_of_piece.py` | ... and what became of the rest of them |
+| `fluorescent.py` | fluorescent proteins in pieces: cut in two, turned round, dark |
 | `markers.py` | resistance genes that are cut short or cannot be read |
 | `loose_tags.py` | tags outside the reading frame of any protein |
 | `repeats.py` | the same bases twice, short sites in a row, hairpins |
 | `design.py` | unequal ITRs, joined att sites, Tet operators |
-| `stretches.py` | what no part explains, and the reading frames there |
+| `stretches.py` | what no part explains, and the reading frame that fills it |
+| `frames.py` | the open reading frames: where each protein begins and ends, and which ones the map draws |
+| `hairpins.py` | hairpins known by their shape: silencing ones, and those that a coat protein binds |
 | `compare.py` | the visitor's own annotation beside the catalog's |
 | `facts.py` | the origins, markers and stories |
 | `proteins.py` | naming a reading frame from Swiss-Prot, when the visitor asks |
 
 These modules also run in ordinary Python, which is how `tests/annotate_page/` tries them. The build takes every `.py`
-file of the folder; a new one only needs its line in this table. The order of the calls in `insights()` matters: some
+file of the folder and every `.js` file of `page/`; a new one only needs its line in these tables. The order of the calls in `insights()` matters: some
 mark the features that later ones read.
 
 **The page reports what it finds on the sequence.** It names features and measures differences. It does not

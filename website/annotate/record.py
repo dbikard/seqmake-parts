@@ -36,6 +36,32 @@ def _label(f) -> str:
     return label
 
 
+def place_in_part(f) -> tuple[int, int] | None:
+    """Which positions of its part a feature holds, from 1, when its name says so: "bom (12-141)"."""
+    return piece_range(str(f.qualifiers["label"][0]))
+
+
+def sequences_of(held: tuple | None) -> tuple[str, str]:
+    """(bases, residues) of a part, from its entry in ``seqs``. A part kept as a protein has no bases of its own."""
+    dna, protein = held or ("", "")
+    return dna.partition("|")[0].upper(), (protein or "").rstrip("*")
+
+
+def as_read(seq, strand: int):
+    """Bases cut out of the plasmid, in the reading direction of a feature on ``strand``."""
+    return seq.reverse_complement() if strand == -1 else seq
+
+
+def complement(dna: str) -> str:
+    """The other strand, in its own reading direction."""
+    return dna[::-1].translate(str.maketrans("ACGT", "TGCA"))
+
+
+def common_run(a: str, b: str) -> int:
+    """How many letters two sequences have in common from their first one on."""
+    return next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+
+
 def spans(f) -> list[tuple[int, int]]:
     return [(int(p.start), int(p.end)) for p in f.location.parts]
 
@@ -112,6 +138,11 @@ def _names(card: dict, fallback: str) -> str:
     name = card.get("name") or fallback
     common = re.sub(r" \([^()]*\)$", "", card.get("common") or "")     # one bracket is enough
     return f"{common} ({name})" if common and not _key(name).startswith(_key(common)) else name
+
+
+def _run(first: int, last: int) -> str:
+    """A run of positions as a text shows it: 1,204\u20131,871."""
+    return f"{first:,}\u2013{last:,}"
 
 
 def _join(items: list[str]) -> str:

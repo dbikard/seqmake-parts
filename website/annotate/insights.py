@@ -19,7 +19,9 @@ from design import joined_att, tet_operators, unequal_itrs
 from differences import differences
 from exons import exon_chains, same_colour_in_exons, spliced_genes
 from facts import profile, stories_for
+from fluorescent import turned_glows
 from guides import guides
+from hairpins import coat_hairpins, silencing_hairpin
 from loose_tags import unfused_tags
 from markers import another_code, broken_markers, broken_promises, unread_markers
 from naming import (
@@ -36,10 +38,10 @@ from naming import (
     short_fusion_names,
     without_its_change,
 )
-from pieces import _changes_of_piece, pieces, turned_glows
+from pieces import _changes_of_piece, pieces
 from record import _join, _label, _names, _overlap, _size, bounds, finding, own_label, piece_range, rename, set_label, slug_of, top_parts
 from repeats import hairpin, repeats, rows_of_sites
-from stretches import coat_hairpins, short_gaps, silencing_hairpin, unexplained
+from stretches import short_gaps, unexplained
 from tidying import eight_histidines, marks_that_hold, other_origins, starts_a_protein, tidy, waiting_tags
 from whole_genes import whole_genes
 

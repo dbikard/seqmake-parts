@@ -58,9 +58,14 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert code == {f.name + "c" for f in paths.ANNOTATE.glob("*.py")} and "annotate_page.pyc" in code
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
+    for f in ("worker.js", "sw.js", "example-pUC19.fasta"):
         assert (d / f).exists()
-    assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
+    # every module of the page is served, and kept for a visit without a connection
+    worker = (d / "sw.js").read_text(encoding="utf-8")
+    script = re.search(r'<script type="module" src="(page/[0-9a-f]{12})/main\.js">', page)
+    assert "{{" not in worker and script
+    for f in (paths.ANNOTATE / "page").glob("*.js"):
+        assert (d / script[1] / f.name).exists() and f"{script[1]}/{f.name}" in worker
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
     # every request stays on the site: no http(s) script, stylesheet or font
     assert "googleapis" not in page and "cdn." not in page
