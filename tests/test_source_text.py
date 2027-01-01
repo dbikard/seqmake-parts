@@ -97,5 +97,5 @@ def test_most_texts_have_a_short_sentence():
 
 
 def test_an_entry_of_fpbase_is_read_by_its_name():
-    s = read("FPbase 'ECFP' (fpbase.org/protein/ecfp; Heim et al. 1996), identical over 239 aa: an engineered fluorescent protein.", 239, True)
-    assert sentence(s, 239, True) == "From FPbase ECFP (Heim et al. 1996). All 239 residues match."
+    s = source_text.read("FPbase 'ECFP' (fpbase.org/protein/ecfp; Heim et al. 1996), identical over 239 aa: an engineered fluorescent protein.", 239, True)
+    assert source_text.sentence(s, 239, True) == "From FPbase ECFP (Heim et al. 1996). All 239 residues match."
