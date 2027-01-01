@@ -1,4 +1,4 @@
-"""A part's JSON as a GenBank record, and back.
+"""A part's JSON as a GenBank record.
 
 The JSON file is what people write. It holds everything GenBank can say (each feature with its qualifiers, the references, the
 sequence) and what GenBank has no place for: the statements with their sources, and where the sequence comes from.
@@ -8,7 +8,6 @@ GenBank file, the catalog, the RDF and the pages all say the same.
 from __future__ import annotations
 
 import io
-from pathlib import Path
 
 from Bio import SeqIO
 from Bio.Seq import Seq
@@ -19,8 +18,6 @@ from Bio.SeqRecord import SeqRecord
 from plasmidpedia.model.addresses import PART_IRI
 from plasmidpedia.model.ontology import so_for
 from plasmidpedia.model.residue_numbering import explained, missing
-
-SCHEMA_VERSION = "1.0"
 
 # The catalog's permanent base IRI for a part (w3id.org -> the live site). Stamped
 # into the generated .gb so the downloadable bench file carries its own stable
@@ -33,55 +30,6 @@ SCHEMA_VERSION = "1.0"
 # regenerated .gb is byte-stable against the existing corpus.
 _BIO_SOURCE = "SOURCE      \n"
 _CANON_SOURCE = "SOURCE      .\n"
-
-# Reference attributes captured for a faithful round-trip (only non-empty ones
-# are stored, so the JSON stays clean).
-_REF_ATTRS = ("authors", "title", "journal", "pubmed_id", "medline_id",
-              "consrtm", "comment")
-
-# LOCUS-line annotations carried so the regenerated .gb is byte-faithful (e.g.
-# the ``linear`` topology); only non-default values are stored.
-_LOCUS_ANNOTS = ("topology", "data_file_division", "date")
-
-
-def record_to_json(rec: SeqRecord, slug: str) -> dict:
-    """Serialize a BioPython ``SeqRecord`` into the canonical part-JSON dict.
-
-    Captures the record faithfully (id/locus/description/molecule_type, the
-    sequence, every reference and feature with qualifiers verbatim) and seeds the
-    functional-knowledge layer empty. Prose lives in the sibling ``.md``."""
-    refs = []
-    for r in rec.annotations.get("references", []):
-        d = {a: getattr(r, a) for a in _REF_ATTRS if getattr(r, a, "")}
-        refs.append(d)
-    feats = []
-    for f in rec.features:
-        feats.append({
-            "type": f.type,
-            "start": int(f.location.start),
-            "end": int(f.location.end),
-            "strand": 1 if f.location.strand in (None, 1) else -1,
-            "qualifiers": {k: [str(x) for x in v]
-                           for k, v in f.qualifiers.items()},
-        })
-    data: dict = {
-        "schema_version": SCHEMA_VERSION,
-        "slug": slug,
-        "locus": rec.name,
-        "id": rec.id,
-        "description": rec.description,
-        "molecule_type": rec.annotations.get("molecule_type", "DNA"),
-        "locus_annotations": {a: rec.annotations[a] for a in _LOCUS_ANNOTS
-                              if rec.annotations.get(a)},
-        "sequence": str(rec.seq),
-        "references": refs,
-        "features": feats,
-        # Functional-knowledge layer (Phase 2) -- the home for prose-derived
-        # claims that do not fit GenBank. Empty at migration time.
-        "provenance": {"migrated_from": "genbank"},
-        "functional_claims": [],
-    }
-    return data
 
 
 def _with_so_dbxref(ftype: str, quals: dict) -> dict:
@@ -104,8 +52,7 @@ def _with_so_dbxref(ftype: str, quals: dict) -> dict:
 
 
 def json_to_record(data: dict) -> SeqRecord:
-    """Reconstruct a BioPython ``SeqRecord`` from a canonical part-JSON dict
-    (the inverse of ``record_to_json``)."""
+    """Reconstruct a BioPython ``SeqRecord`` from a canonical part-JSON dict."""
     rec = SeqRecord(
         Seq(data["sequence"]),
         id=data["id"], name=data["locus"], description=data["description"],
@@ -114,7 +61,7 @@ def json_to_record(data: dict) -> SeqRecord:
     refs = []
     for r in data.get("references", []):
         br = BioReference()
-        for a in _REF_ATTRS:
+        for a in ("authors", "title", "journal", "pubmed_id", "comment"):
             if r.get(a):
                 setattr(br, a, r[a])
         refs.append(br)
@@ -195,8 +142,3 @@ def gb_text_from_json(data: dict, documented: bool | None = None) -> str:
     buf = io.StringIO()
     SeqIO.write([rec], buf, "genbank")
     return buf.getvalue().replace(_BIO_SOURCE, _CANON_SOURCE)
-
-
-def write_gb_from_json(data: dict, path: Path) -> None:
-    """Write the .gb of a part; its longer page, if any, stands beside it."""
-    path.write_text(gb_text_from_json(data, path.with_suffix(".md").exists()), encoding="utf-8")

@@ -23,8 +23,7 @@ catalog in one run).
    <file> --write`. Findings on proposed criteria and `review`-mode criteria are
    left for the owner: list them in your report, do not pass `--include-proposed`
    or `--accept-review` unless the owner said so.
-6. **Gates.** `python -m plasmidpedia check`; commit the edited parts and the regenerated
-   artifacts.
+6. **Gates.** `python -m plasmidpedia check`; commit the edited parts.
 
 Report: findings per criterion, what was applied, what was refused (and why),
 and the proposed-criterion findings for the owner to decide on.

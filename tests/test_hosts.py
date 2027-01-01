@@ -8,13 +8,14 @@ from jsonschema import Draft202012Validator
 from plasmidpedia.build.catalog import build_agent_index
 from plasmidpedia.check.schema import _host_problems, host_vocab
 from plasmidpedia.parts import as_written, read_parts
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website.annotate import annotate_hosts
 from plasmidpedia.website.browse import hosts_list
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
 VOCAB = host_vocab()
-MANIFEST = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+MANIFEST = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
 
 
 def test_schema_enum_matches_the_vocabulary():

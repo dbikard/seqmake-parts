@@ -31,7 +31,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    `"start": 9, "end": 41`. Text counts bases from 1. Move an end only when a source, text or figure, puts
    it there; if sources differ, say in the note which one the feature follows.
 
-   Everything else (`.gb`, `catalog.json`, `index.json`, `llms.txt`, RDF) is generated: do not edit it.
+   Everything else (GenBank files, `catalog.json`, RDF, website) is built from these files.
 3. **Open the source** and read the passage. An abstract is enough when it states the fact itself, not when
    the sentence goes further than it.
    Never write from memory. Compare word by word: no dropped qualifier, no cause the authors do not
@@ -40,9 +40,9 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 4. **Change as little as possible.** In a story, each sentence keeps a quote in `facts` that supports
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
-5. **Run the checks.** `plasmidpedia check` rebuilds the generated files, then checks everything (a few
+5. **Run the checks.** `plasmidpedia check` builds the catalog, then checks everything (a few
    minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
-   Commit your change with the rebuilt files. Tests that need a browser are skipped here; they run on the pull request.
+   Commit your change. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
 7. **Credit, only if you want it.** With the address of the pull request, run

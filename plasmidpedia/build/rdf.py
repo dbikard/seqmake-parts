@@ -17,7 +17,7 @@ from plasmidpedia.build.catalog import _crosslink_parts, entry, load_retired
 from plasmidpedia.model import key_facts, replicons, vocabulary
 from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
 from plasmidpedia.parts import part_files, read_part
-from plasmidpedia.paths import DATA, ROOT, SCHEMA
+from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA
 
 HOSTS = json.loads((SCHEMA / "hosts.json").read_text(encoding="utf-8"))["hosts"]
 
@@ -571,14 +571,14 @@ def load_graph() -> tuple[Graph, list[dict]]:
 def main() -> None:
     g, parts = load_graph()
 
-    (ROOT / "catalog.ttl").write_text(
+    (BUILT / "catalog.ttl").write_text(
         g.serialize(format="turtle"), encoding="utf-8")
-    _write_jsonld(g, ROOT / "catalog.jsonld")
+    _write_jsonld(g, BUILT / "catalog.jsonld")
 
     v = Graph()
     _bind(v)
     add_vocabulary(v)
-    (ROOT / "vocabulary.ttl").write_text(v.serialize(format="turtle"), encoding="utf-8")
+    (BUILT / "vocabulary.ttl").write_text(v.serialize(format="turtle"), encoding="utf-8")
 
     print(f"rdf: {len(parts)} parts -> {len(g)} triples "
           f"(catalog.ttl + catalog.jsonld)")

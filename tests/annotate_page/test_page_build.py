@@ -14,7 +14,8 @@ import pytest
 
 from helpers import _IUPAC_RE, EXAMPLE, PUC19, ROOT, SIDECAR, WHEEL_DIR, _annotate, _coded, _filler, _part, engine
 from plasmidpedia import paths
-from plasmidpedia.parts import part_file, part_files
+from plasmidpedia.parts import genbank_file, part_files
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import annotate, layout
 from plasmidpedia.website.fetch_pyodide import closure
 
@@ -40,7 +41,7 @@ def test_the_installed_engine_is_the_one_the_page_ships():
 
 
 def test_build_annotate_writes_a_complete_page(tmp_path):
-    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
     n = annotate.build_annotate(tmp_path, manifest)
     d = tmp_path / "annotate"
     cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
@@ -132,7 +133,7 @@ def test_a_feature_across_the_origin_wraps(page):
 @engine
 def test_the_prepared_catalog_is_the_catalog(page):
     """What the browser reads back is what the engine reads from the part files, to the last field."""
-    files = annotate.catalog_bundle(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")))["files"]
+    files = annotate.catalog_bundle(json.loads((BUILT / "catalog.json").read_text(encoding="utf-8")))["files"]
     meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
     parts = pickle.loads(gzip.decompress(annotate.prepared(files, SIDECAR.parent / meta["wheel"])))
     assert parts == page._catalog and len(parts) == len(files)
@@ -262,7 +263,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
     if d is None:
         import tempfile
         d = Path(tempfile.mkdtemp())
-        src = part_file("PT7").with_suffix(".gb")
+        src = genbank_file("PT7")
         (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
                           str(ROOT / "website" / "annotate"), str(d), str(EXAMPLE)],

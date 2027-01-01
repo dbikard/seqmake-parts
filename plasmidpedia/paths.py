@@ -16,5 +16,6 @@ PAGES = WEBSITE / "pages"            # the pages, their style and scripts
 ANNOTATE = WEBSITE / "annotate"      # the annotation page
 ASSETS = WEBSITE / "assets"          # made elsewhere and copied here: map viewer, annotation engine, fonts
 
-# What is built and not kept in git
+# What the program makes, not kept in git
+BUILT = ROOT / "built"              # the catalog in its other forms: GenBank files, catalog.json, RDF. A release is a copy of it
 SITE = ROOT / "site"

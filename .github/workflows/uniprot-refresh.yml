@@ -1,7 +1,7 @@
 name: Refresh UniProt features
 
 # Imports protein features (domains / active+binding sites / signal peptides) from
-# UniProt into the canonical part JSON, rebuilds the generated artifacts, validates
+# UniProt into the part files, checks
 # them, and pushes the result to the branch data/uniprot-refresh for review. GitHub-hosted runners have the
 # network egress to rest.uniprot.org that the dev sandbox lacks. Scheduled monthly
 # (UniProt releases ~every 8 weeks) plus on-demand via "Run workflow".
@@ -36,7 +36,7 @@ jobs:
       - name: Import UniProt features (fails if the fetch fails)
         run: plasmidpedia uniprot
 
-      - name: Rebuild what is generated, then run every check
+      - name: Run every check
         run: plasmidpedia check
 
       - name: Push the refreshed cache to a branch and ask for a review

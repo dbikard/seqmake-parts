@@ -1,7 +1,6 @@
 """The parts: where their files are, how to read them and how to write them. Everything else asks here.
 
-Each part is one JSON file that somebody wrote (its form: FORMAT.md). Beside it are its GenBank file, built from
-the JSON, and for some a longer text (``.md``). Reading gives the record the program works with, and writing turns
+Each part is one JSON file that somebody wrote (its form: FORMAT.md), some with a longer text (``.md``) beside it. Reading gives the record the program works with, and writing turns
 it back into the file: see ``plasmidpedia/model/part_format.py``.
 """
 from __future__ import annotations
@@ -20,9 +19,9 @@ def part_files(root: Path = ROOT) -> list[Path]:
     return sorted(root.glob("parts/*.json"), key=lambda f: f.name)
 
 
-def genbank_files(root: Path = ROOT) -> list[Path]:
-    """Every part's GenBank file, by name."""
-    return sorted(root.glob("parts/*.gb"), key=lambda f: f.name)
+def genbank_file(slug: str, root: Path = ROOT) -> Path:
+    """Where ``plasmidpedia build`` puts the GenBank file of a part."""
+    return root / "built" / "parts" / f"{slug}.gb"
 
 
 def part_file(slug: str, root: Path = ROOT) -> Path | None:

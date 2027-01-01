@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.parts import part_files
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import layout, stories
 
 FILES = sorted((ROOT / "stories").glob("*.json"))
@@ -42,6 +43,6 @@ def test_programs_get_every_story_once_and_the_index_points_to_them():
     told = stories.stories_file()["stories"]
     assert len(told) == len({s["key"] for s in told}) == len(list((ROOT / "stories").glob("*.json")))
     assert all(s["hook"] and s["text"] and s["sources"] and s["applies_to"] for s in told)
-    index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((BUILT / "index.json").read_text(encoding="utf-8"))
     assert {p["slug"] for p in index["parts"] if p.get("has_story")} == {a for s in told for a in s["applies_to"]}
     assert index["stories"].endswith("/stories.json")

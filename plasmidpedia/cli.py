@@ -10,7 +10,8 @@ import sys
 
 GROUPS: dict[str, dict[str, tuple[str, str]]] = {
     "Every day": {
-        "check": ("check.everything", "rebuild what is generated, then run every check and test"),
+        "check": ("check.everything", "build everything, then run every check and test"),
+        "build": ("build.everything", "the catalog as GenBank files, catalog.json and RDF, in built/"),
         "site": ("website.site", "build the website in site/; --serve shows it in your browser"),
         "new": ("author.new_part", "a new part's file, ready to fill in"),
     },
@@ -47,11 +48,10 @@ GROUPS: dict[str, dict[str, tuple[str, str]]] = {
         "check story-quotes": ("check.story_quotes", "the quotes in the stories, looked up in their sources (network)"),
     },
     "Build one thing": {
-        "build genbank": ("build.genbank_files", "each part's GenBank file, from its JSON"),
+        "build genbank": ("build.genbank_files", "each part's GenBank file"),
         "build format": ("build.format", "FORMAT.md, from the schema"),
         "build catalog": ("build.catalog", "catalog.json, index.json, llms.txt"),
         "build rdf": ("build.rdf", "catalog.ttl, catalog.jsonld, vocabulary.ttl"),
-        "build readme": ("build.readme", "the numbers in the README"),
         "build cited-papers": ("build.cited_papers", "data/papers.json: every paper the catalog cites, from PubMed"),
         "build named-proteins": ("build.named_proteins", "data/named_proteins.json: published relatives of our fluorescent proteins"),
         "build logo": ("website.logo", "the logo"),
@@ -84,7 +84,7 @@ def main() -> int:
         print(overview(), end="")
         return 0
     name = next((n for n in (" ".join(words[:2]), words[0]) if n in COMMANDS), None)
-    if name is None or (name == "check" and words[1:2] and not words[1].startswith("-")):
+    if name is None or (name in ("check", "build") and words[1:2] and not words[1].startswith("-")):
         print(f"no command {' '.join(words[:2])!r}; `plasmidpedia help` lists them", file=sys.stderr)
         return 2
     sys.argv = [f"plasmidpedia {name}", *words[len(name.split()):]]

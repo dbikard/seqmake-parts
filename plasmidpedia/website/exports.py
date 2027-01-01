@@ -23,7 +23,7 @@ from Bio.SeqFeature import SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
 
 from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.parts import part_files, read_parts
+from plasmidpedia.parts import genbank_file, part_files, read_parts
 from plasmidpedia.paths import ASSETS, PAGES
 
 MIN_DNA, MIN_PROTEIN = 12, 6
@@ -142,7 +142,7 @@ def build(out: Path) -> dict[str, int]:
     (out / "plasmidpedia-ape.txt").write_text(ape(ps), encoding="utf-8")
     _zip(out / "plasmidpedia-geneious.zip", {"plasmidpedia-dna.gb": genbank(ps, False), "plasmidpedia-protein.gb": genbank(ps, True)})
     _zip(out / "plasmidpedia-plannotate.zip", plannotate(ps))
-    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (x.with_suffix(".gb") for x in part_files())}})
+    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (genbank_file(x.stem) for x in part_files())}})
     wheel, = (ASSETS / "annotate").glob("*.whl")
     shutil.copyfile(wheel, out / wheel.name)
     return {f.name: f.stat().st_size for f in sorted(out.iterdir())}

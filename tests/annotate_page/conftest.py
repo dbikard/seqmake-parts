@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "website" / "annotate"))
 
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import annotate
 
 
@@ -16,7 +17,7 @@ from plasmidpedia.website import annotate
 def page(tmp_path_factory):
     import annotate_page
     d = tmp_path_factory.mktemp("catalog")
-    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
     bundle = annotate.catalog_bundle(manifest)
     for name, text in bundle["files"].items():
         (d / name).write_text(text, encoding="utf-8")

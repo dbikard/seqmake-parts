@@ -29,7 +29,8 @@ def _start(root: str, scratch: str) -> None:
     sys.path[:0] = [root, f"{root}/website/annotate"]
     import annotate_page
     from plasmidpedia.website.annotate import catalog_bundle
-    bundle = catalog_bundle(json.loads(Path(root, "catalog.json").read_text(encoding="utf-8")))
+    catalog = next(f for f in (Path(root, "built", "catalog.json"), Path(root, "catalog.json")) if f.exists())      # until 2026.12.31, in git
+    bundle = catalog_bundle(json.loads(catalog.read_text(encoding="utf-8")))
     folder = Path(tempfile.mkdtemp(dir=scratch))
     for name, text in bundle["files"].items():
         (folder / name).write_text(text, encoding="utf-8")
@@ -62,7 +63,9 @@ def differences(a, b, at: str = "") -> list[str]:
 
 
 def _results(root: Path, files: list[str], jobs: int, scratch: str) -> dict:
-    """Run one checkout in a process of its own: two versions of a module cannot share one."""
+    """Build and run one checkout in processes of its own: two versions of a module cannot share one."""
+    if (root / "plasmidpedia/build/everything.py").exists():
+        subprocess.run([sys.executable, "-m", "plasmidpedia", "build"], cwd=root, check=True, stdout=subprocess.DEVNULL, env={**os.environ, "PYTHONPATH": str(root)})
     out = Path(scratch, f"{root.name}-said.json")
     listed = Path(scratch, "files.json")
     listed.write_text(json.dumps(files), encoding="utf-8")

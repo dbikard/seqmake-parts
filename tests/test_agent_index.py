@@ -13,9 +13,10 @@ import re
 from pathlib import Path
 
 from plasmidpedia.build.catalog import build_agent_index, render_llms_txt
+from plasmidpedia.paths import BUILT
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = json.loads((ROOT / "catalog.json").read_text())
+MANIFEST = json.loads((BUILT / "catalog.json").read_text())
 INDEX = build_agent_index(MANIFEST)
 LLMS = render_llms_txt(MANIFEST)
 

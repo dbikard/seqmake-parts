@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.model import vocabulary
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import browse, part_page
 
 
@@ -21,7 +22,7 @@ def test_the_dataset_names_its_licence_release_and_files():
 
 
 def test_a_part_page_describes_the_part():
-    parts = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
+    parts = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
     for slug, kind in (("EGFP", "Protein"), ("pUC_ori", "BioChemEntity")):
         d = _data(part_page.part_json_ld(parts[slug], "What it is."))
         assert d["@type"] == kind and d["@id"].endswith("/part/" + slug) and d["name"] == parts[slug]["name"]
@@ -35,13 +36,12 @@ def test_every_term_has_its_place_on_the_vocabulary_page():
 
 def test_the_schema_files_the_pages_link_to_are_published():
     linked = set(re.findall(r"schema/([a-z_.]+\.json)", (ROOT / "website" / "pages" / "downloads.html").read_text(encoding="utf-8")
-                            + (ROOT / "llms.txt").read_text(encoding="utf-8")))
+                            + (BUILT / "llms.txt").read_text(encoding="utf-8")))
     assert linked and all((ROOT / "schema" / f).exists() for f in linked)
 
 
 def test_programs_find_the_data_at_its_addresses(tmp_path, monkeypatch):
     from plasmidpedia.website import site
-    monkeypatch.setattr(site.rdf, "main", lambda: None)
     copied = []
     monkeypatch.setattr(site.shutil, "copyfile", lambda a, b: copied.append(str(b.relative_to(tmp_path))))
     site._data_files(tmp_path)

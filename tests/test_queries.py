@@ -6,8 +6,10 @@ import pytest
 
 rdflib = pytest.importorskip("rdflib")
 
+from plasmidpedia.paths import BUILT
+
 ROOT = Path(__file__).resolve().parent.parent
-TTL = ROOT / "catalog.ttl"
+TTL = BUILT / "catalog.ttl"
 
 PREFIXES = """
 PREFIX sbol: <http://sbols.org/v3#>

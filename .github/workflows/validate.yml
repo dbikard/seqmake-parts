@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  # the command everybody runs before proposing a change; here the rebuilt files must be committed too
+  # the command everybody runs before proposing a change
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
-      - run: plasmidpedia check --committed --base HEAD^1 -j 4
+      - run: plasmidpedia check --base HEAD^1 -j 4
 
   # what the pages promise a visitor, tried in a real browser: the sequence stays there,
   # the annotation works offline, the viewer and the suggestion form do what they say
@@ -30,6 +30,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
       - run: python -m playwright install --with-deps chromium
+      - run: plasmidpedia build
       - run: plasmidpedia site
       - name: Browser tests (a skipped one fails the job)
         run: |

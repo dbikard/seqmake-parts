@@ -20,7 +20,7 @@ from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import releases
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.parts import part_file, part_files, read_file, read_part
-from plasmidpedia.paths import DATA, ROOT
+from plasmidpedia.paths import BUILT, DATA
 from plasmidpedia.website import source_text
 from plasmidpedia.website.annotate import ENGINE
 from plasmidpedia.website.claims import claim_html, copy_numbers, current_claims, linkify_source, reference_html
@@ -140,7 +140,7 @@ def _source_html(part: dict) -> str:
 @functools.lru_cache(maxsize=1)
 def cut_sites_of_parts() -> dict[str, list[dict]]:
     """The restriction sites of each short cloning site (plasmidpedia/website/cut_sites.py), found by the vendored engine."""
-    parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
+    parts = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
     seqs = {}
     for p in parts:
         if p.get("part_type") == "cloning_site" and p.get("length", 0) <= LONGEST_CLONING_SITE:

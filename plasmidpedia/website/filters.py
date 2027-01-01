@@ -18,7 +18,7 @@ import json
 
 from plasmidpedia.model import key_facts
 from plasmidpedia.model.part_types import PART_TYPES
-from plasmidpedia.paths import DATA, ROOT
+from plasmidpedia.paths import BUILT, DATA
 
 COPIES = (("1 to 10", 0, 10), ("10 to 50", 10, 50), ("50 to 200", 50, 200), ("Over 200", 200, float("inf")))
 COLORS = (("blue", 0, 490), ("green", 490, 520), ("yellow", 520, 550), ("orange", 550, 580), ("red", 580, 640), ("far red", 640, 680), ("near infrared", 680, 2000))
@@ -132,7 +132,7 @@ def for_page(parts: list[dict]) -> dict:
 
 
 def main() -> int:
-    parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
+    parts = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--missing", nargs="?", const="", metavar="FACT", help="list the parts that do not state this fact")
     ap.add_argument("--fewest", action="store_true", help="list the parts with the fewest statements of any kind")

@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.build import format as F
+from plasmidpedia.paths import BUILT
 
 FMT = json.loads((ROOT / "schema" / "format.json").read_text(encoding="utf-8"))
 
@@ -36,4 +37,4 @@ def test_every_field_says_what_it_holds():
 
 def test_the_catalog_names_the_version():
     for name in ("catalog.json", "index.json"):
-        assert json.loads((ROOT / name).read_text(encoding="utf-8"))["format_version"] == FMT["version"]
+        assert json.loads((BUILT / name).read_text(encoding="utf-8"))["format_version"] == FMT["version"]

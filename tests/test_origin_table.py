@@ -6,10 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.build import catalog
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import claims, origin_table
 
 DATA = origin_table.load()
-PARTS = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
+PARTS = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
 PAGE = origin_table.body(DATA, PARTS, catalog.load_hosts(), claims.copy_numbers)
 FIRST, REST = origin_table.split(DATA)
 
