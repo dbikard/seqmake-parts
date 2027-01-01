@@ -7,7 +7,7 @@ In one step it:
   (unless ``--no-fold``; names another active part already uses are skipped);
 * deletes the part's ``.json`` and ``.md``;
 * records the retirement in ``changes.json``;
-* lists what still points at the retired part (links in other parts' qualifiers,
+* lists what still points at the retired part (the links of other parts,
   sub-feature labels, ``.md`` links, ``data/collections.json``) for you to repoint.
 
 Then run ``plasmidpedia check``.
@@ -28,10 +28,9 @@ import sys
 from pathlib import Path
 
 from plasmidpedia.author import changes
+from plasmidpedia.model.part_format import LINKS, links
 from plasmidpedia.parts import part_file, part_files, read_file, write_part
 from plasmidpedia.paths import ROOT
-
-LINKS = ("variant_of", "component", "sub_region_of", "cognate", "related", "regulated_by", "parent")
 
 
 def _find(slug: str, root: Path) -> Path:
@@ -39,24 +38,18 @@ def _find(slug: str, root: Path) -> Path:
 
 
 def _names(d: dict) -> list[str]:
-    q = d["features"][0]["qualifiers"]
-    return [*(q.get("label") or [d["slug"]])[:1], *(q.get("synonym") or [])]
+    return [d["name"], *d.get("synonyms", [])]
 
 
 def dangling(slug: str, names: list[str], root: Path) -> list[str]:
     """Places that still name the retired part."""
-    low = {n.lower() for n in names} | {slug.lower()}
+    low = {n.lower() for n in (*names, slug)}
     out = []
     for f in part_files(root):
         d = read_file(f)
-        for feat in d["features"]:
-            q = feat["qualifiers"]
-            for k in LINKS:
-                if k != "parent" and {v.lower() for v in q.get(k, [])} & low:
-                    out.append(f"{f.relative_to(root)}: {k} names it")
-            lab = (q.get("label") or [""])[0]
-            if "parent" in q and re.sub(r"\s*\([^()]*\)\s*$", "", lab).lower() in low:
-                out.append(f"{f.relative_to(root)}: sub-feature {lab!r} is named after it")
+        out += [f"{f.relative_to(root)}: {kind} names it" for kind in LINKS if slug in links(d, kind)]
+        out += [f"{f.relative_to(root)}: sub-feature {x['name']!r} is named after it" for x in d.get("features", [])
+                if re.sub(r"\s*\([^()]*\)\s*$", "", x["name"]).lower() in low]
     for f in (x.with_suffix(".md") for x in part_files(root)):
         if f.exists() and f"({slug}.md)" in f.read_text(encoding="utf-8"):
             out.append(f"{f.relative_to(root)}: links {slug}.md")
@@ -89,11 +82,10 @@ def retire(slug: str, reason: str, replaced_by: str | None = None, fold: bool = 
             taken = {n.lower() for f in part_files(root) if f not in (jf, rf)
                      for n in _names(read_file(f))}
             r = read_file(rf)
-            q = r["features"][0]["qualifiers"]
             have = {n.lower() for n in _names(r)}
             add = [n for n in names if n.lower() not in have and n.lower() not in taken]
             if add:
-                q["synonym"] = [*(q.get("synonym") or []), *add]
+                r["synonyms"] = [*r.get("synonyms", []), *add]
                 write_part(r, rf)
                 print(f"{replaced_by}: added synonyms {add}")
     day = today or dt.date.today().isoformat()

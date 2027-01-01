@@ -85,9 +85,8 @@ def _variant_part(tmp_path):
     canon = "MKVLAT" * 30                      # 180 aa "UniProt" sequence
     part = list(canon)
     part[10], part[50] = "D", "E"              # a 2-substitution variant
-    data = {"slug": "x", "molecule_type": "protein", "sequence": "".join(part),
-            "features": [{"type": "CDS", "start": 0, "end": 180, "strand": 1,
-                          "qualifiers": {"label": ["x"], "db_xref": ["UniProt:P99999"]}}]}
+    data = {"slug": "x", "name": "x", "molecule": "protein", "sequence": "".join(part), "genbank_type": "CDS",
+            "records": ["UniProt:P99999"]}
     path = tmp_path / "x.json"
     write_part(data, path)
     entry = {"sequence": {"value": canon}, "features": [], "entryAudit": {"entryVersion": 1}}
@@ -186,11 +185,11 @@ def test_a_domain_that_is_the_whole_protein_is_not_a_mark():
         return {"type": "Domain", "description": name, "location": {"start": {"value": start}, "end": {"value": end}}}
 
     entry = {"sequence": {"value": "M" * 100}, "features": [domain("whole", 3, 98), domain("part", 1, 50)]}
-    assert [f["label"] for f in features_from_uniprot(entry)] == ["part"]
+    assert [f["name"] for f in features_from_uniprot(entry)] == ["part"]
 
 
 def test_no_part_carries_a_domain_that_is_the_whole_protein():
-    whole = [(d["slug"], f["label"]) for d in read_parts()
+    whole = [(d["slug"], f["name"]) for d in read_parts()
              for f in d.get("uniprot_features") or []
              if f["uniprot_type"] == "Domain" and f["end"] - f["start"] >= 0.85 * len(d["sequence"])]
     assert not whole
@@ -200,22 +199,22 @@ def test_a_binding_site_says_what_it_binds_and_one_residue_is_marked_once():
     site = lambda at, note: {"type": "Binding site", "location": {"start": {"value": at}, "end": {"value": at}},
                              "ligand": {"name": "Mn(2+)", "label": note}}
     feats = features_from_uniprot({"features": [site(10, "1"), site(10, "2"), site(12, "1")]})
-    assert [(f["label"], f["start"]) for f in feats] == [("Binds Mn2+", 9), ("Binds Mn2+", 11)]
+    assert [(f["name"], f["start"]) for f in feats] == [("Binds Mn2+", 9), ("Binds Mn2+", 11)]
 
 
 def test_named_regions_are_domains_and_what_a_stretch_was_seen_to_do_is_not():
     region = lambda what: {"type": "Region", "description": what, "location": {"start": {"value": 1}, "end": {"value": 9}}}
     names = ["RuvC-I", "Hinge", "Bridge helix", "Disordered", "Interaction with host USP7", "Binds crRNA",
              "Not essential for gene 3 function", "Required for self-assembly"]
-    assert [f["label"] for f in features_from_uniprot({"features": [region(n) for n in names]})] == names[:3]
+    assert [f["name"] for f in features_from_uniprot({"features": [region(n) for n in names]})] == names[:3]
 
 
 def test_cas9_carries_the_domains_of_its_structure_paper():
     from plasmidpedia.author.uniprot import curated
-    marks = curated("Q99ZW2", [{"uniprot_type": "Binding site", "description": "", "label": "Binds Mn2+", "start": 9, "end": 10}])
-    limits = {f["label"]: (f["start"] + 1, f["end"]) for f in marks if f["uniprot_type"] == "Domain"}
+    marks = curated("Q99ZW2", [{"uniprot_type": "Binding site", "description": "", "name": "Binds Mn2+", "start": 9, "end": 10}])
+    limits = {f["name"]: (f["start"] + 1, f["end"]) for f in marks if f["uniprot_type"] == "Domain"}
     assert limits["HNH"] == (775, 908) and limits["REC2"] == (180, 307) and limits["PAM-interacting domain"] == (1099, 1368)
-    assert "Binds Mn2+" not in {f["label"] for f in marks} and all(f["source"] == "PMID:24529477" for f in marks)
+    assert "Binds Mn2+" not in {f["name"] for f in marks} and all(f["source"] == "PMID:24529477" for f in marks)
     dead = [{"pos": 10}, {"pos": 840}]
     from plasmidpedia.author.uniprot import lost_residue
     left = {f["start"] + 1 for f in marks if f["uniprot_type"] == "Active site" and not lost_residue(f, dead)}
@@ -225,21 +224,21 @@ def test_cas9_carries_the_domains_of_its_structure_paper():
 def test_the_pieces_of_one_domain_say_they_belong_together():
     """RuvC is three stretches of Cas9: a map draws them in one color, from ``domain_group`` in the .gb."""
     from plasmidpedia.author.uniprot import _CURATED, curated
-    from plasmidpedia.model.genbank import json_to_record
+    from plasmidpedia.model import genbank
     marks = curated("Q99ZW2", [])
-    assert [m["label"] for m in marks if m.get("domain_group") == "RuvC"] == ["RuvC-I", "RuvC-II", "RuvC-III"]
-    assert "domain_group" not in next(m for m in marks if m["label"] == "HNH")
+    assert [m["name"] for m in marks if m.get("domain_group") == "RuvC"] == ["RuvC-I", "RuvC-II", "RuvC-III"]
+    assert "domain_group" not in next(m for m in marks if m["name"] == "HNH")
     seen = set()
     for part in read_parts():
         accession = ((part.get("uniprot_import") or {}).get("accession") or "").split(":")[-1] or f"part:{part['slug']}"
         groups = _CURATED.get(accession, {}).get("groups", {})
         want = {name: g for g, names in groups.items() for name in names}
-        got = {f["label"]: f["domain_group"] for f in part.get("uniprot_features") or [] if f.get("domain_group")}
+        got = {f["name"]: f["domain_group"] for f in part.get("uniprot_features") or [] if f.get("domain_group")}
         assert got == want, part["slug"]
         if want:
             seen.add(accession)
             written = {f.qualifiers["label"][0]: f.qualifiers["domain_group"][0]
-                       for f in json_to_record(part).features if "domain_group" in f.qualifiers}
+                       for f in genbank.record(part).features if "domain_group" in f.qualifiers}
             assert written == want, part["slug"]
     assert seen == {a for a, c in _CURATED.items() if isinstance(c, dict) and c.get("groups")}
 
@@ -256,7 +255,7 @@ def test_an_exact_piece_of_a_protein_takes_the_marks_that_lie_inside_it():
         {"type": "Active site", "description": "Nucleophile", "location": {"start": {"value": 20}, "end": {"value": 20}}}]}
     marks = _marks({"sequence": piece}, entry, {"status": "fragment", "offset": 10})
     assert [(m["start"], m["end"]) for m in marks] == [(4, 20), (9, 10)]
-    assert f"{whole[19]}20" in marks[1]["label"]   # the residue keeps its number in the full protein
+    assert f"{whole[19]}20" in marks[1]["name"]   # the residue keeps its number in the full protein
 
 
 def test_a_piece_with_a_change_or_two_places_is_not_a_fragment():
@@ -270,12 +269,12 @@ def test_a_binding_site_names_the_substrate_or_is_left_out():
     site = {"type": "Binding site", "location": {"start": {"value": 27}, "end": {"value": 27}},
             "ligand": {"name": "substrate"}}
     entry = {"sequence": {"value": "M" * 159}, "features": [site]}
-    assert [f["label"] for f in features_from_uniprot({**entry, "primaryAccession": "P0ABQ4"})] == ["Binds dihydrofolate"]
+    assert [f["name"] for f in features_from_uniprot({**entry, "primaryAccession": "P0ABQ4"})] == ["Binds dihydrofolate"]
     assert features_from_uniprot({**entry, "primaryAccession": "Q9BYF1"}) == []
 
 
 def test_no_part_carries_a_mark_that_only_says_substrate():
-    bare = [(d["slug"], f["label"]) for d in read_parts()
+    bare = [(d["slug"], f["name"]) for d in read_parts()
             for f in d.get("uniprot_features") or []
-            if f["label"].lower().startswith(("binds substrate", "site: substrate binding"))]
+            if f["name"].lower().startswith(("binds substrate", "site: substrate binding"))]
     assert bare == []

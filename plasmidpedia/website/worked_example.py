@@ -7,11 +7,10 @@ the example is always a part as the catalog holds it today. The words around it 
 from __future__ import annotations
 
 import html
-import json
 import re
 
 from plasmidpedia.model.part_format import as_text
-from plasmidpedia.parts import part_file
+from plasmidpedia.parts import read_part
 
 SLUG, FEATURE, STATEMENT = "PphlF", "-10", "inducer"
 REVIEW = ("checked", "read")   # for whoever checks the statement
@@ -19,13 +18,13 @@ REVIEW = ("checked", "read")   # for whoever checks the statement
 
 def part(slug: str = SLUG) -> dict:
     """The part's file, as somebody wrote it."""
-    return json.loads(part_file(slug).read_text(encoding="utf-8"))
+    return read_part(slug)
 
 
 def command(p: dict) -> str:
     """The command that takes the part's bases from its deposit."""
     acc, start, end = re.match(r"(\w+) .*?(\d+)\.\.(\d+), identical", p["sequence_source"]).groups()
-    words = [f"--name {p['slug']} --part-type {p['type']} --type {p['genbank_type']}",
+    words = [f"--name {p['slug']} --type {p['type']} --genbank-type {p['genbank_type']}",
              f"--from {acc}:{start}..{end} --host {p['hosts'][0]}", f"--pmid {p['references'][0].removeprefix('pmid:')}"]
     return "plasmidpedia new " + " \\\n  ".join(words)
 

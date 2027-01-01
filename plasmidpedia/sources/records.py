@@ -1,6 +1,6 @@
 """The public records a part's sequence comes from: how they are cited in a text, and how to fetch one.
 
-``accessions`` and ``stated_strand`` read what ``provenance.sequence_source`` says; ``fetch`` gives the sequence of one
+``accessions`` and ``stated_strand`` read what ``sequence_source`` says; ``fetch`` gives the sequence of one
 record of GenBank, UniProt, UniParc, the iGEM registry or Addgene, and keeps it in ``.source-cache``.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ CACHE = ROOT / ".source-cache"          # git-ignored; a polite local record sto
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 HEADERS = http_headers()
 
-# Accessions as they appear in a provenance string or a db_xref.
+# Accessions as they appear in the text of a source or in ``records``.
 NUC = re.compile(r"\b(?:[A-Z]{1}\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}_\d{6,9}|[A-Z]{4}\d{8}|[A-Z]{6}\d{9})(?:\.\d+)?\b")
 PROT = re.compile(r"\b(?:(?:WP|NP|YP|XP|AP)_\d{6,9}|[A-Z]{3}\d{5,7})(?:\.\d+)?\b")
 UNIPROT = re.compile(r"\b(?:UniProt:)?([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b")
@@ -95,8 +95,7 @@ def fetch(kind: str, acc: str) -> str:
 
 def accessions(data: dict) -> list[tuple[str, str]]:
     """(kind, accession) pairs cited by a part, in the order to try them."""
-    src = str((data.get("provenance") or {}).get("sequence_source") or "")
-    xrefs = " ".join(data["features"][0]["qualifiers"].get("db_xref", []))
+    src, xrefs = data.get("sequence_source", ""), " ".join(data.get("records", []))
     text = f"{src} {xrefs}"
     out: list[tuple[str, str]] = []
     for m in ADDGENE.findall(src):

@@ -13,7 +13,7 @@ from plasmidpedia.parts import read_parts
 LIST = json.loads((ROOT / "schema" / "substances.json").read_text(encoding="utf-8"))
 HOSTS = json.loads((ROOT / "schema" / "hosts.json").read_text(encoding="utf-8"))["hosts"]
 PARTS = list(read_parts())
-CLAIMS = {f"{p['slug']}/{c['id']}": c for p in PARTS for c in p.get("functional_claims") or []}
+STATEMENTS = [s for p in PARTS for s in p.get("statements", [])]
 
 
 @pytest.mark.parametrize("text, numbers", [
@@ -24,9 +24,9 @@ def test_copy_numbers_are_read_from_the_words_of_the_source(text, numbers):
 
 
 def test_a_wrong_form_is_refused():
-    part = {"functional_claims": [{"id": "a", "type": "copy_number", "value": {"copies": "20"}}]}
+    part = {"statements": [{"id": "a", "type": "copy_number", "value": {"copies": "20"}}]}
     assert "does not have the form" in key_facts.problems("x.json", part)[0]
-    part["functional_claims"][0]["value"] = {"copies": "20", "unit": "per cell", "plasmid": "p", "host": "E. coli"}
+    part["statements"][0]["value"] = {"copies": "20", "unit": "per cell", "plasmid": "p", "host": "E. coli"}
     assert key_facts.problems("x.json", part) == []
 
 
@@ -55,7 +55,7 @@ def test_every_organism_has_its_number():
 
 
 def test_every_measured_copy_number_reaches_the_queries_or_is_ambiguous():
-    unread = {c["value"]["copies"] for c in CLAIMS.values()
+    unread = {c["value"]["copies"] for c in STATEMENTS
               if c["type"] == "copy_number" and c["value"].get("copies") and not key_facts.copies(c["value"]["copies"])}
     assert all(" or " in t or "(" in t for t in unread), unread
 

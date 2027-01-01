@@ -67,9 +67,9 @@ def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(mo
     import facts
     from facts import profile
     m = {"copies": "15-20", "unit": "per cell", "plasmid": "pA", "host": "E. coli", "condition": "", "without": [], "url": "u"}
-    cards = {"o": {"name": "o", "feature_type": "rep_origin", "hosts": ["e_coli"],
+    cards = {"o": {"name": "o", "genbank_type": "rep_origin", "hosts": ["e_coli"],
                    "copies": [{**m, "with": ["rop"]}, {**m, "copies": "60", "with": [], "without": ["rop"]}]},
-             "rop": {"name": "rop", "feature_type": "CDS"}}
+             "rop": {"name": "rop", "genbank_type": "CDS"}}
     monkeypatch.setattr(facts, "top_parts", lambda rec: rec)
     monkeypatch.setattr(facts, "is_piece_of_part", lambda f, cards: False)
     monkeypatch.setattr(facts, "slug_of", lambda f: f.slug)

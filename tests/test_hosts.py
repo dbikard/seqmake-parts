@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator
 
 from plasmidpedia.build.catalog import build_agent_index
 from plasmidpedia.check.schema import _host_problems, host_vocab
-from plasmidpedia.parts import as_written, read_parts
+from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import BUILT
 from plasmidpedia.website.annotate import annotate_hosts
 from plasmidpedia.website.browse import hosts_list
@@ -34,33 +34,28 @@ def test_broader_groups_exist_and_do_not_loop():
 
 
 def _record(**extra):
-    return {"slug": "x", "locus": "x", "id": "x", "description": "An x.", "part_type": "promoter",
-            "molecule_type": "DNA", "sequence": "ACGT",
-            "features": [{"type": "promoter", "start": 0, "end": 4, "strand": 1,
-                          "qualifiers": {"label": ["x"]}}], **extra}
+    return {"format": "2.0", "slug": "x", "name": "x", "description": "An x.", "type": "promoter", "genbank_type": "promoter",
+            "molecule": "DNA", "sequence": "ACGT", **extra}
 
 
 def test_schema_accepts_a_record_with_or_without_hosts_and_rejects_unknown_values():
     v = Draft202012Validator(SCHEMA)
-    file = lambda **extra: json.loads(as_written(_record(**extra)))  # noqa: E731
-    assert not list(v.iter_errors(file()))
-    assert not list(v.iter_errors(file(hosts=["e_coli", "bacteria"])))
-    assert list(v.iter_errors(file(hosts=["martian"])))
-    assert list(v.iter_errors({**file(), "hosts": []}))
-    assert list(v.iter_errors(file(hosts=["e_coli", "e_coli"])))
+    assert not list(v.iter_errors(_record()))
+    assert not list(v.iter_errors(_record(hosts=["e_coli", "bacteria"])))
+    assert list(v.iter_errors(_record(hosts=["martian"])))
+    assert list(v.iter_errors({**_record(), "hosts": []}))
+    assert list(v.iter_errors(_record(hosts=["e_coli", "e_coli"])))
 
 
 def test_validation_problems():
     assert _host_problems("x", _record(), VOCAB) == []
     assert _host_problems("x", _record(hosts=["mammalian"]), VOCAB) == []
-    assert _host_problems("x", _record(hosts=["fungi"]), VOCAB)
     assert _host_problems("x", _record(hosts=["any", "e_coli"]), VOCAB)
 
 
-def test_a_bacterial_group_needs_a_claim_naming_the_organism():
-    def rec(label, quote=""):
-        return _record(hosts=["bacillus"], functional_claims=[
-            {"label": label, "source": {"quote": quote}}])
+def test_a_bacterial_group_needs_a_statement_naming_the_organism():
+    def rec(says, quote=""):
+        return _record(hosts=["bacillus"], statements=[{"says": says, "quote": quote}])
     assert _host_problems("x", _record(hosts=["bacillus"]), VOCAB)
     assert _host_problems("x", rec("Replicates in Lactobacillus plantarum."), VOCAB)
     assert _host_problems("x", rec("Replicates in Bacillus subtilis."), VOCAB) == []

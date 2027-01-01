@@ -5,8 +5,8 @@ import functools
 import json
 
 from plasmidpedia.paths import STORIES
-from plasmidpedia.website.claims import record_name
 from plasmidpedia.website.layout import E, link, suggest_button
+from plasmidpedia.website.statements import record_name
 
 
 def story_html(slug: str) -> str:
@@ -62,7 +62,7 @@ def common_name(p: dict) -> str:
                                       for slug in s["names"] if " and " not in s["common_name"]})
     marker = p.get("marker") or ""
     # a marker's promoter carries the marker's name in the part, and is not the marker
-    gene = p.get("feature_type") in ("CDS", "gene", "protein_domain")
+    gene = p["genbank_type"] in ("CDS", "gene", "protein_domain")
     common = _COMMON.get(p["slug"]) or (marker if gene and "/" not in marker else "")
     # the story of a gene may cover its promoter, which is not to be called the gene
-    return "" if p.get("feature_type") == "promoter" and "promoter" not in common.lower() else common
+    return "" if p["genbank_type"] == "promoter" and "promoter" not in common.lower() else common

@@ -31,8 +31,9 @@ import argparse
 import json
 import sys
 
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, reverse_complement
-from plasmidpedia.parts import part_files, read_file, read_part, read_parts
+from plasmidpedia.parts import read_part, read_parts
 
 
 def canon_kmers(seq: str, k: int = 16) -> set[str]:
@@ -136,10 +137,9 @@ def relation(query: str, subject: str, k: int = 16, min_overlap: int = 30) -> di
 def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0.7) -> list[dict]:
     """The protein parts at least ``min_identity`` identical to the query over the shorter of the two."""
     qk, hits = kmers(query, 5), []
-    for jf in part_files():
-        d = read_file(jf)
+    for d in read_parts():
         s = d["sequence"].upper()
-        if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & kmers(s, 5):
+        if not is_protein(d) or d["slug"] == exclude or not qk & kmers(s, 5):
             continue
         if (same := identity_over_shorter(query, s, True)) >= min_identity:
             hits.append({"slug": d["slug"], "len": len(s), "identity": round(same, 3)})
@@ -147,7 +147,7 @@ def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0
 
 
 def load_catalog() -> list[tuple[str, str]]:
-    return [(d["slug"], d["sequence"].upper()) for d in read_parts() if d["molecule_type"] != "protein"]     # nucleotide overlap only
+    return [(d["slug"], d["sequence"].upper()) for d in read_parts() if not is_protein(d)]     # nucleotide overlap only
 
 
 def scan(query: str, exclude: str | None = None, k: int = 16, min_overlap: int = 30) -> list[dict]:
@@ -175,7 +175,7 @@ def main() -> None:
         d = read_part(a.slug)
         if not d:
             sys.exit(f"part {a.slug!r} not found")
-        seq, exclude, protein = d["sequence"].upper(), a.slug, d["molecule_type"] == "protein"
+        seq, exclude, protein = d["sequence"].upper(), a.slug, is_protein(d)
     if not seq:
         sys.exit("need --slug or --seq")
     if protein:

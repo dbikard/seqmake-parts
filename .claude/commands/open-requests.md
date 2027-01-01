@@ -1,48 +1,12 @@
 ---
-description: Open the papers that claims still need to be checked against, so that a person can read them through their own access.
-argument-hint: [--all] (include every claim-cited paper not yet in the store, not just those requested)
+description: Open in the browser the papers that statements still need to be checked against, so that a person can read them through their own access.
+argument-hint: [--all] (every cited paper we do not hold, not only those on the list)
 allowed-tools: Bash
 ---
 
-The human wants to fetch the papers the catalog still needs — claims whose primary full text
-isn't in the local store (see `python -m plasmidpedia papers`). Open each one in their
-browser so they can download the PDF.
-
-## Procedure
-
-1. **Get the list of fetch URLs.**
-   - Default (the requested ones):
-     `python -m plasmidpedia papers requests --urls`
-   - If the human passed `--all`, broaden to **every paper a functional_claim cites that we don't
-     yet hold**: `python -m plasmidpedia papers requests --urls --all`
-   - For a human-readable view of what each unblocks, run `python -m plasmidpedia papers requests` (no `--urls`).
-   - Each URL is a DOI link (`https://doi.org/…`, resolves to the publisher's article/PDF page) or,
-     for a PMID-only paper, a PubMed link.
-
-2. **Report first.** Tell the human how many papers will open (and list them with what each unblocks).
-   If there are **more than ~8**, confirm before opening to avoid flooding their browser with tabs.
-
-3. **Open each URL in the browser.** This is WSL2 — try these openers in order until one works, per URL:
-   ```bash
-   wslview "<url>"                                            # wslu, if installed
-   cmd.exe /c start "" "<url>"                                # Windows default browser
-   powershell.exe -NoProfile -Command "Start-Process '<url>'"
-   xdg-open "<url>"                                           # native Linux, if a browser is set
-   ```
-   A reasonable loop:
-   ```bash
-   open_url() { wslview "$1" 2>/dev/null || cmd.exe /c start "" "$1" 2>/dev/null \
-     || powershell.exe -NoProfile -Command "Start-Process '$1'" 2>/dev/null || xdg-open "$1" 2>/dev/null; }
-   python -m plasmidpedia papers requests --urls | while read -r u; do open_url "$u"; done
-   ```
-
-4. **If no opener works** (headless / no Windows shell), just print the URLs as a clean clickable list
-   for the human to open manually — don't fail silently.
-
-5. **Tell the human the next step:** download each PDF, drop the files into `sourcing/incoming/`, then
-   run **`/incoming`** — it deposits them into the paper store and clears their requests automatically.
-
-## Notes
-- Read-only except for opening browser tabs. Doesn't touch the catalog.
-- DOI links land on the article page (where the PDF download lives); some are open-access and download
-  directly, others need the human's institutional access — that's exactly why this is a manual step.
+1. `plasmidpedia papers requests` lists the wanted papers and what each is for. With `--urls` it gives their addresses only,
+   and with `--urls --all` those of every paper that a statement cites and we do not hold.
+2. Say how many there are and what they are for. Ask before you open more than eight.
+3. Open each address with the first of these that works: `wslview`, `cmd.exe /c start "" "<address>"`, `open`, `xdg-open`. If
+   none does, print the addresses.
+4. Tell the person to put what they download into `sourcing/incoming/` and to run `/incoming`.

@@ -1,4 +1,4 @@
-"""Local full-text library — the papers and supplements the catalog's claims rest on.
+"""Local full-text library — the papers and supplements the statements of the catalog rest on.
 
 Papers you have access to, kept on your own computer and keyed by PMID/DOI, so that a later check
 reads the text, the figures and the supplementary tables instead of an abstract. Nothing of it is
@@ -29,13 +29,14 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_file
+from plasmidpedia.parts import read_papers, read_parts
 from plasmidpedia.paths import ROOT
 from plasmidpedia.sources.files import now, sha256
 from plasmidpedia.sources.local_store import store_dir
@@ -137,6 +138,15 @@ def _find(pmid: str | None, doi: str | None) -> dict | None:
         if (pmid and c.get("pmid") == pmid) or (doi and c.get("doi") == doi):
             return c
     return None
+
+
+_known = functools.lru_cache(read_papers)
+
+
+def _numbers(key: str | None) -> tuple[str | None, str | None]:
+    """PubMed number and DOI of a paper that a part names ``pmid:123`` or ``doi:10...``."""
+    kind, _, number = (key or "").partition(":")
+    return (number, _known().get(key, {}).get("doi")) if kind == "pmid" else (None, number or None)
 
 
 def _resolve(pmid: str | None, doi: str | None) -> dict | None:
@@ -376,7 +386,7 @@ def cmd_render(args) -> int:
 
 def cmd_coverage(args) -> int:
     """Join every cited (pmid/doi) in the catalog against the store."""
-    cited: dict[str, dict] = {}  # key -> {pmid, doi, citing: set("slug/claim_id" | "slug/ref")}
+    cited: dict[str, dict] = {}  # key -> {pmid, doi, citing: set("slug/statement" | "slug/ref")}
 
     def note(pmid, doi, where):
         pmid = str(pmid).strip() if pmid else None
@@ -391,46 +401,39 @@ def cmd_coverage(args) -> int:
         if doi and not e["doi"]:
             e["doi"] = doi
 
-    for pf in part_files():
-        d = read_file(pf)
-        slug = d.get("slug", pf.stem)
-        for ref in d.get("references", []):
-            doi = None
-            c = ref.get("comment", "")
-            m = re.search(r"doi:(\S+)", c or "")
-            if m:
-                doi = m.group(1)
-            note(ref.get("pubmed_id"), doi, f"{slug}/ref")
-        for cl in d.get("functional_claims", []):
-            s = cl.get("source", {})
-            note(s.get("pmid"), s.get("doi"), f"{slug}/claim:{cl.get('id')}")
+    for part in read_parts():
+        for ref in part.get("references", []):
+            if isinstance(ref, str):
+                note(*_numbers(ref), f"{part['slug']}/ref")
+        for c in part.get("statements", []):
+            note(*_numbers(c.get("paper")), f"{part['slug']}/statement:{c['id']}")
 
     have, missing = [], []
     for key, e in sorted(cited.items()):
         hit = _resolve(e["pmid"], e["doi"])
         rec = {"pmid": e["pmid"], "doi": e["doi"],
                "citing": sorted(e["citing"]),
-               "claims": sorted(w for w in e["citing"] if "claim:" in w)}
+               "statements": sorted(w for w in e["citing"] if "statement:" in w)}
         (have if hit else missing).append(rec)
 
-    # a paper "needed" by a claim (not just a reference) is the priority fetch list
-    missing_for_claims = [m for m in missing if m["claims"]]
+    # a paper "needed" by a statement (not just a reference) is the priority fetch list
+    for_statements = [m for m in missing if m["statements"]]
     report = {"generated_utc": now(),
               "cited_total": len(cited), "have": len(have), "missing": len(missing),
-              "missing_blocking_claims": len(missing_for_claims),
+              "missing_for_statements": len(for_statements),
               "have_papers": have, "missing_papers": missing}
     STORE.mkdir(parents=True, exist_ok=True)
     COVERAGE.write_text(json.dumps(report, indent=2) + "\n")
 
     print(f"cited papers: {len(cited)}  |  in store: {len(have)}  |  missing: {len(missing)}"
-          f"  ({len(missing_for_claims)} are cited by a functional_claim)")
-    if missing_for_claims:
-        print("\nmissing & cited by a claim (priority to deposit):")
-        for m in missing_for_claims[: args.limit]:
+          f"  ({len(for_statements)} are cited by a statement)")
+    if for_statements:
+        print("\nmissing & cited by a statement (priority to deposit):")
+        for m in for_statements[: args.limit]:
             ident = (f"PMID {m['pmid']}" if m["pmid"] else "") + (f" doi:{m['doi']}" if m["doi"] else "")
-            print(f"  - {ident.strip()}  <- {', '.join(m['claims'])}")
-        if len(missing_for_claims) > args.limit:
-            print(f"  ... and {len(missing_for_claims) - args.limit} more (see {COVERAGE.relative_to(ROOT)})")
+            print(f"  - {ident.strip()}  <- {', '.join(m['statements'])}")
+        if len(for_statements) > args.limit:
+            print(f"  ... and {len(for_statements) - args.limit} more (see {COVERAGE.relative_to(ROOT)})")
     return 0
 
 
@@ -477,7 +480,7 @@ def cmd_request(args) -> int:
     """Note a paper that is needed and not held — store-aware & self-pruning.
 
     Skips if we already hold the paper; drops any existing request now satisfied by
-    the store; idempotent on (pmid/doi). This is the claim-evidence sibling of the
+    the store; idempotent on (pmid/doi). This is the counterpart of the
     sequence-source request path: it's how a blocked *paper* (not sequence) surfaces."""
     pmid = str(args.pmid).strip() if args.pmid else None
     doi = norm_doi(args.doi)
@@ -507,7 +510,7 @@ def cmd_request(args) -> int:
         deposit = "`plasmidpedia papers add " + ("<files> --supplement" if args.supplement else "<pdf>") + (f" --pmid {pmid}" if pmid else "") \
                   + (f" --doi {doi}" if doi else "") + "`"
         body_lines += [
-            f"- [ ] **{ident}**{title} — unblocks: {args.unblocks or 'a functional_claim'} "
+            f"- [ ] **{ident}**{title} — unblocks: {args.unblocks or 'a statement'} "
             f"— barrier: {args.barrier or 'no-access'}",
             f"      full-text not machine-accessible; deposit it: {deposit}",
         ]
@@ -554,7 +557,7 @@ def _request_url(pmid: str | None, doi: str | None) -> str | None:
 
 
 def cmd_requests(args) -> int:
-    """List requested papers (and optionally every claim-backing paper not in the store).
+    """List requested papers (and optionally every paper a statement cites that is not in the store).
     With --urls, print one resolvable URL per line (for an opener to fetch)."""
     items: list[dict] = []
     seen = set()
@@ -576,13 +579,10 @@ def cmd_requests(args) -> int:
         for e in _parse_request_entries(tail):
             add(e["pmid"], e["doi"], "REQUESTS.md", e["supplement"])
 
-    if args.all:  # every paper a functional_claim cites that we don't yet hold
-        for pf in part_files():
-            d = read_file(pf)
-            slug = d.get("slug", pf.stem)
-            for cl in d.get("functional_claims", []):
-                s = cl.get("source", {})
-                add(s.get("pmid"), s.get("doi"), f"{slug}/claim:{cl.get('id')}")
+    if args.all:  # every paper a statement cites that we don't yet hold
+        for part in read_parts():
+            for c in part.get("statements", []):
+                add(*_numbers(c.get("paper")), f"{part['slug']}/statement:{c['id']}")
 
     items = [it for it in items if it["url"]]
     if args.urls:
@@ -654,13 +654,13 @@ def main() -> int:
     q.add_argument("--doi")
     q.add_argument("--title")
     q.add_argument("--supplement", help="the supplement needed, e.g. 'Table S2'")
-    q.add_argument("--unblocks", help="what this paper would unblock, e.g. 'MBP/claim:ligand'")
+    q.add_argument("--unblocks", help="what this paper would unblock, e.g. 'MBP/ligand'")
     q.add_argument("--barrier", help="no-access | not-in-pmc | login | 403 | other")
     q.set_defaults(func=cmd_request)
 
     ls = sub.add_parser("requests", help="list requested papers (not yet in the store) + resolvable URLs")
     ls.add_argument("--urls", action="store_true", help="print one fetch URL per line (for an opener)")
-    ls.add_argument("--all", action="store_true", help="include every claim-cited paper not in the store, not just REQUESTS.md")
+    ls.add_argument("--all", action="store_true", help="include every paper cited by a statement not in the store, not just REQUESTS.md")
     ls.set_defaults(func=cmd_requests)
 
     pr = sub.add_parser("prune", help="drop REQUESTS.md entries whose paper is now in the store")

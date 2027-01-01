@@ -31,6 +31,7 @@ import re
 import sys
 from pathlib import Path
 
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.parts import read_part
 
 
@@ -111,7 +112,7 @@ def divergence(query: str, subject: str, edge_margin: int = 12) -> dict:
 def locate_in_carrier(part_seq: str, carrier_seq: str, carrier_name: str,
                       circular: bool = False) -> dict:
     """Find where a part sits **inside a local carrier** (a plasmid/map that contains it),
-    and produce the ``provenance.sequence_source`` string the add-part Source phase needs.
+    and produce the ``sequence_source`` string the add-part Source phase needs.
 
     This is the local-file counterpart of the NCBI ``_fetch`` + ``divergence`` path: the part
     is the query, the carrier is the subject. Local-aligns on both strands (doubling a circular
@@ -192,7 +193,7 @@ def pick_best(candidates: list[dict]) -> dict | None:
 def protein_source(part: dict) -> dict | None:
     imp = part.get("uniprot_import") or {}
     acc = imp.get("accession") or next(
-        (x for x in (part["features"][0]["qualifiers"].get("db_xref") or [])
+        (x for x in part.get("records", [])
          if str(x).startswith(("UniProt:", "NCBI:"))), None)
     if not acc:
         return None
@@ -282,7 +283,7 @@ def main() -> None:
         return
 
     # protein: the source is the UniProt accession, no BLAST
-    if part and part.get("molecule_type") == "protein":
+    if part and is_protein(part):
         out["protein"] = protein_source(part)
         print(json.dumps(out, indent=2))
         return

@@ -1,8 +1,9 @@
 """part pages show where the sequence came from, and how to report a problem."""
 from urllib.parse import parse_qs, urlparse
 
-from plasmidpedia.website.claims import linkify_source
+from plasmidpedia.build.catalog import entry
 from plasmidpedia.website.part_page import part_page, report_url
+from plasmidpedia.website.statements import linkify_source
 
 
 def test_linkify_routes_each_identifier_to_its_record():
@@ -38,8 +39,8 @@ def test_report_url_names_the_part():
     assert q["title"] == ["[J23119] "]
 
 
-PART = {"slug": "Px", "name": "Px", "feature_type": "promoter", 
-        "kind": "dna", "length": 30, "part_type": "promoter"}
+PART = entry({"slug": "Px", "name": "Px", "description": "A promoter.", "type": "promoter", "genbank_type": "promoter",
+              "molecule": "DNA", "sequence": "ACGT"}, False, {})
 
 
 def test_sourced_part_page_shows_its_source_and_a_report_link():

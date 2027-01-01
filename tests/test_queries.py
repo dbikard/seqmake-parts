@@ -49,7 +49,7 @@ def test_promoter_regulator_links(g):
 
 def test_iptg_inducible_promoters(g):
     rows = list(g.query(PREFIXES + """
-        SELECT ?part WHERE { ?part cat:hasFunctionalClaim ?c .
+        SELECT ?part WHERE { ?part cat:hasStatement ?c .
             ?c cat:inducer ?i . FILTER(CONTAINS(?i, "IPTG")) }"""))
     slugs = _slugs(rows)
     assert {"Plac", "Ptac"} <= slugs       # known IPTG-inducible promoters
@@ -57,14 +57,14 @@ def test_iptg_inducible_promoters(g):
 
 def test_selection_marker_statements(g):
     rows = list(g.query(PREFIXES + """
-        SELECT ?p ?l WHERE { ?p cat:hasFunctionalClaim ?c .
-            ?c cat:claimType "selection_marker" ; rdfs:label ?l }"""))
+        SELECT ?p ?l WHERE { ?p cat:hasStatement ?c .
+            ?c cat:statementType "selection_marker" ; rdfs:label ?l }"""))
     assert len(rows) >= 10
 
 
-def test_claims_carry_source_and_confidence(g):
+def test_statements_carry_source_and_confidence(g):
     rows = list(g.query(PREFIXES + """
-        SELECT ?p WHERE { ?p cat:hasFunctionalClaim ?c .
+        SELECT ?p WHERE { ?p cat:hasStatement ?c .
             ?c cat:confidence ?conf ; prov:wasDerivedFrom ?src }"""))
     assert len(rows) > 0
 

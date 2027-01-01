@@ -1,9 +1,9 @@
 """Import protein features (domains, active/binding sites, signal peptides) from
-UniProt into the canonical part JSON as a cached ``uniprot_features`` layer.
+UniProt into the part files as a cached ``uniprot_features`` layer.
 
 Protein parts defer their biology to UniProt (see AUTHORING.md): instead of
 hand-authoring residue annotations, we cache a *projection* of UniProt's curated
-features, with provenance, and bake them into the generated ``.gb`` so GenBank
+features, with provenance, and write them into the ``.gb`` so GenBank
 consumers (e.g. seqmake plasmid annotation) get authoritative, attributed
 features. Re-run this when UniProt updates; the result is a reviewable git diff.
 
@@ -32,6 +32,7 @@ from pathlib import Path
 from Bio.Align import PairwiseAligner
 from Bio.SeqUtils.CheckSum import crc64
 
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.residue_numbering import published
 from plasmidpedia.parts import part_files, read_file, write_part
 from plasmidpedia.paths import SCHEMA
@@ -159,12 +160,9 @@ def uniparc_exact_accessions(seq: str) -> list[tuple[str, bool]]:
     return [(acc, reviewed) for acc, reviewed, _ in out]
 
 
-def _set_accession(data: dict, new_acc: str) -> None:
-    """Replace the part's UniProt db_xref on the main feature with ``new_acc``."""
-    main = next(f for f in data["features"] if "parent" not in f["qualifiers"])
-    xrefs = main["qualifiers"].get("db_xref", [])
-    main["qualifiers"]["db_xref"] = [x for x in xrefs if not x.startswith("UniProt:")] + \
-        [f"UniProt:{new_acc}"]
+def _set_accession(part: dict, new_acc: str) -> None:
+    """Name ``new_acc`` as the part's UniProt entry."""
+    part["records"] = [x for x in part.get("records", []) if not x.startswith("UniProt:")] + [f"UniProt:{new_acc}"]
 
 
 # Features that mark residues, not regions: a protein has many of each, so the name says which residue.
@@ -248,14 +246,14 @@ def features_from_uniprot(entry: dict) -> list[dict]:
                 continue
             label = f"Binds {substrate}"
         # a residue that holds two ions of a kind is one mark
-        if any((x["start"], x["end"], x["label"]) == (int(b) - 1, int(e), label) for x in out):
+        if any((x["start"], x["end"], x["name"]) == (int(b) - 1, int(e), label) for x in out):
             continue
         out.append({
             "type": gb_type,
             "start": int(b) - 1,          # UniProt 1-based inclusive -> 0-based
             "end": int(e),                # -> end-exclusive
-            "label": label,
-            "so_term": so,
+            "name": label,
+            "role": so,
             "description": (uf.get("description") or "").strip(),
             "uniprot_type": uf.get("type"),
         })
@@ -270,16 +268,16 @@ def curated(accession: str | None, feats: list[dict]) -> list[dict]:
         return feats
     group = {name: g for g, names in c.get("groups", {}).items() for name in names}
     if "domains" not in c:
-        named = [{**f, "label": c.get("rename", {}).get(f["label"], f["label"])} for f in feats]
-        return [{**f, "domain_group": group[f["label"]]} if f["label"] in group else f for f in named]
+        named = [{**f, "name": c.get("rename", {}).get(f["name"], f["name"])} for f in feats]
+        return [{**f, "domain_group": group[f["name"]]} if f["name"] in group else f for f in named]
     replaced = {"Domain", "Region", "Active site", "Binding site", "Motif", "Site"}
     out = [f for f in feats if f["uniprot_type"] not in replaced or f["description"] in c["keep"]]
     for name, first, last in c["domains"]:
-        out.append({"type": "protein_domain", "start": first - 1, "end": last, "label": name, "so_term": "SO:0000417",
+        out.append({"type": "protein_domain", "start": first - 1, "end": last, "name": name, "role": "SO:0000417",
                     "description": name, "uniprot_type": "Domain", "source": c["source"],
                     **({"domain_group": group[name]} if name in group else {})})
     for name, at in c["sites"]:
-        out.append({"type": "misc_feature", "start": at - 1, "end": at, "label": name, "so_term": "SO:0000110",
+        out.append({"type": "misc_feature", "start": at - 1, "end": at, "name": name, "role": "SO:0000110",
                     "description": name, "uniprot_type": "Active site", "source": c["source"]})
     return sorted(out, key=lambda f: (f["start"], -f["end"]))
 
@@ -318,18 +316,12 @@ def _marks(data: dict, entry: dict, link: dict) -> list[dict]:
                  and f["end"] - f["start"] < 0.85 * len(data["sequence"])]   # as above: not the whole part again
         number = lambda residue: published(data, residue) or residue + cut  # noqa: E731
     for f in feats:
-        f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"], number)
+        f["name"] = residue_label(f["name"], f["uniprot_type"], f["start"], f["end"], data["sequence"], number)
     return feats
 
 
-def _accession(data: dict) -> str | None:
-    main = next((f for f in data["features"] if "parent" not in f["qualifiers"]), None)
-    if not main:
-        return None
-    for x in main["qualifiers"].get("db_xref", []):
-        if x.startswith("UniProt:"):
-            return x.split(":", 1)[1]
-    return None
+def _accession(part: dict) -> str | None:
+    return next((x.split(":", 1)[1] for x in part.get("records", []) if x.startswith("UniProt:")), None)
 
 
 _ALIGNER = None
@@ -427,7 +419,7 @@ def variant_disposition(data: dict, allow_normalize: bool = False) -> str:
 def import_part(path: Path, allow_normalize: bool = False) -> str:
     """Link a protein part to its UniProt entry and take over the marks that hold for it. Returns a line on what was done."""
     data = read_file(path)
-    if data["molecule_type"] != "protein":
+    if not is_protein(data):
         return "skip (not protein)"
     acc = _accession(data)
     if not acc and (key := f"part:{data['slug']}") in _CURATED:     # no entry (any more): the limits of the paper alone

@@ -222,14 +222,14 @@ DNA part has at least 20 bases. `plasmidpedia check library` tests this. A justi
 ## 6. Say what it does
 
 Each entry of `statements` is one sentence (`says`) with its `paper`, `pmid:` or `doi:`, and the paper's own words in `quote`. How statements are
-checked: [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md). A new one is `pending` until a second reader has opened the source.
+checked: [`guides/STATEMENTS.md`](guides/STATEMENTS.md). A new one is `pending` until a second reader has opened the source.
 
 - Quote the primary paper. What a review says needs the paper behind it (`sources-pending` until then).
 - **Say no more than the source.** Usual faults: one host told as "bacteria"; a test tube told as a cell; "3 times stronger" without saying than
   what; "up to" left out; a changed construct told as the plain part; a suggestion told as a result.
 - Never write a statement to fill a slot, and never give a figure number you have not seen.
 
-Facts that people choose a part by have a fixed `value` (`schema/claim_types.json`), so that parts can be compared:
+Facts that people choose a part by have a fixed `value` (`schema/statement_types.json`), so that parts can be compared:
 
 | `type` | `value` |
 |---|---|

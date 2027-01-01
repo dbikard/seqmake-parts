@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from plasmidpedia.model.genbank import gb_text_from_json
-from plasmidpedia.parts import genbank_file, part_files, read_file
+from plasmidpedia.model import genbank
+from plasmidpedia.parts import genbank_file, part_files, read_file, read_papers
 from plasmidpedia.paths import ROOT
 
 
@@ -14,6 +14,7 @@ def main(root: Path = ROOT) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for old in set(folder.glob("*.gb")) - set(files):       # of a part that was renamed or withdrawn
         old.unlink()
+    papers = read_papers()
     for out, f in files.items():
-        out.write_text(gb_text_from_json(read_file(f), f.with_suffix(".md").exists()), encoding="utf-8")
+        out.write_text(genbank.text(read_file(f), f.with_suffix(".md").exists(), papers), encoding="utf-8")
     print(f"{len(files)} GenBank files")

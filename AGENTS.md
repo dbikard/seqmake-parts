@@ -27,10 +27,10 @@ GitHub runs the same `plasmidpedia check` on a pull request, and also the tests 
   `closest_deposit`: the part is then not sourced.
 - **A statement says no more than its source.** It carries the source's own words. If you could not read the paper, its
   `status` is `sources-pending`; a statement you wrote is never `verified` by you
-  ([how statements are checked](guides/CLAIM-MODEL.md)). In doubt, leave it out.
+  ([how statements are checked](guides/STATEMENTS.md)). In doubt, leave it out.
 - **One name, one part.** A part that contains another one, or nearly equals it, declares the link (`variant_of`,
   `component`, `sub_region_of`).
-- **Every feature has a Sequence Ontology term**, and every statement a `type` from `schema/claim_types.json`.
+- **Every feature has a Sequence Ontology term**, and every statement a `type` from `schema/statement_types.json`.
 - **Text says what the part is now**, never how the record changed ([criteria for text](guides/REVIEW.md)).
 - **You edit the JSON** (`parts/<slug>.json`, field by field in [`FORMAT.md`](FORMAT.md)) and the texts. Everything else is built from them, in `built/`,
   and not committed. A renamed, changed or retired part is also recorded: `plasmidpedia changes record`.

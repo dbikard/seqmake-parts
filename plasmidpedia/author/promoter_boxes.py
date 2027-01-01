@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.promoter_boxes import predict
 from plasmidpedia.parts import read_part, read_parts
 
@@ -19,15 +20,10 @@ def _part(slug: str) -> dict:
     return read_part(slug) or sys.exit(f"no part {slug}")
 
 
-def _has_boxes(d: dict) -> bool:
-    """The part already declares a -35 or a -10 (by class or by label)."""
-    for f in d["features"][1:]:
-        q = f["qualifiers"]
-        if (q.get("regulatory_class") or [""])[0] in ("minus_35_signal", "minus_10_signal"):
-            return True
-        if any(t in (q.get("label") or [""])[0] for t in ("-35", "-10")):
-            return True
-    return False
+def _has_boxes(part: dict) -> bool:
+    """The part already declares a -35 or a -10, by class or by name."""
+    return any(f.get("regulatory_class") in ("minus_35_signal", "minus_10_signal") or "-35" in f["name"] or "-10" in f["name"]
+               for f in part.get("features", []))
 
 
 def main() -> int:
@@ -42,12 +38,12 @@ def main() -> int:
     if a.scan:
         n = 0
         for d in read_parts():
-            if d["features"][0]["type"] != "promoter" or d["molecule_type"] != "DNA" or _has_boxes(d):
+            if d["genbank_type"] != "promoter" or is_protein(d) or _has_boxes(d):
                 continue
             r, why = predict(d["sequence"])
             if r:
                 n += 1
-                print(f"{d['features'][0]['qualifiers']['label'][0]}: {why}")
+                print(f"{d['name']}: {why}")
         print(f"{n} promoter part(s) without boxes would gain predicted boxes")
         return 0
     seq = _part(a.slug)["sequence"] if a.slug else (a.seq or "")

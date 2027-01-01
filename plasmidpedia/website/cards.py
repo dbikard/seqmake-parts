@@ -77,6 +77,6 @@ def _draw(site: Path, parts: list[tuple[str, str, str]]) -> int:
 
 def draw(site: Path) -> None:
     catalog = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
-    parts = [(p["slug"], p.get("display_name") or p["name"], p["part_type"]) for p in catalog]
+    parts = [(p["slug"], p.get("display_name") or p["name"], p["type"]) for p in catalog]
     with ProcessPoolExecutor(WORKERS) as pool:
         print(f"{sum(pool.map(functools.partial(_draw, site), [parts[i::WORKERS] for i in range(WORKERS)]))} cards drawn")

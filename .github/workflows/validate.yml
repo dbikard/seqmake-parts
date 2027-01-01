@@ -33,6 +33,7 @@ jobs:
       - run: plasmidpedia build
       - run: plasmidpedia site
       - name: Browser tests (a skipped one fails the job)
+        shell: bash         # so that a failed test fails the line with the pipe; without it, the job passed
         run: |
           pytest -q -rs tests/browser | tee out.txt
           ! grep -q "skipped" out.txt

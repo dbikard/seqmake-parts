@@ -3,7 +3,7 @@
 Submits a part's sequence to NCBI's BLAST URL API (megablast vs ``nt``), waits for
 the queued job, and reports **full-length 100%-identity** hits with each hit's
 accession, GenBank definition and deposit date — so a curator can record the oldest
-reputable deposited record (a plasmid, ideally) as ``provenance.sequence_source``.
+reputable deposited record (a plasmid, ideally) as ``sequence_source``.
 
 Picking the *oldest reputable* source among perfect hits is a human call; this tool
 only surfaces and dates the candidates. Only meaningful for **DNA** parts — a protein

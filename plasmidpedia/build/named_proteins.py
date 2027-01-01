@@ -11,7 +11,8 @@ import re
 import urllib.request
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_file, read_parts
+from plasmidpedia.model.part_format import is_protein
+from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import DATA
 
 API = "https://www.fpbase.org/api/proteins/?format=json"
@@ -59,11 +60,7 @@ def main() -> int:
 
 def part_names() -> set[str]:
     """Every name and synonym of a part, in small letters."""
-    out = set()
-    for f in part_files():
-        q = read_file(f)["features"][0]["qualifiers"]
-        out |= {str(n).lower() for n in (*q.get("label", []), *q.get("synonym", []))}
-    return out
+    return {n.lower() for p in read_parts() for n in (p["name"], *p.get("synonyms", []))}
 
 
 def proteins() -> dict[str, str]:
@@ -71,9 +68,9 @@ def proteins() -> dict[str, str]:
     from Bio.Seq import Seq
     out = {}
     for part in read_parts():
-        q = "".join(part["sequence"].split()).upper()
-        if part["molecule_type"] != "protein":
-            if part["features"][0]["type"] != "CDS" or len(q) % 3:
+        q = part["sequence"].upper()
+        if not is_protein(part):
+            if part["genbank_type"] != "CDS" or len(q) % 3:
                 continue
             q = str(Seq(q).translate())
         q = q.rstrip("*")

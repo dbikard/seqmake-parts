@@ -1,8 +1,8 @@
 """The facts a part is chosen by, in one fixed form each.
 
-Most claims are a sentence with its source. For the few facts people compare between
+Most statements are a sentence with its source. For the few facts people compare between
 parts (copy number, inducer, excitation and emission), ``value`` has a fixed form,
-written as a small JSON Schema under ``value`` in ``schema/claim_types.json``.
+written as a small JSON Schema under ``value`` in ``schema/statement_types.json``.
 Inducers are named as in ``schema/substances.json``, which holds their ChEBI numbers.
 ``plasmidpedia check schema`` refuses a value that does not fit.
 """
@@ -14,9 +14,10 @@ import re
 
 from jsonschema import Draft202012Validator
 
+from plasmidpedia.model.part_format import as_list
 from plasmidpedia.paths import SCHEMA
 
-TYPES = SCHEMA / "claim_types.json"
+TYPES = SCHEMA / "statement_types.json"
 SUBSTANCES = SCHEMA / "substances.json"
 OBO = "http://purl.obolibrary.org/obo/"
 _N = r"(\d[\d,]*(?:\.\d+)?)"
@@ -24,8 +25,8 @@ _N = r"(\d[\d,]*(?:\.\d+)?)"
 
 @functools.lru_cache(maxsize=None)
 def forms() -> dict[str, Draft202012Validator]:
-    """Claim type -> validator of its ``value``, for the types that have a fixed form."""
-    types = json.loads(TYPES.read_text(encoding="utf-8"))["claim_types"]
+    """Type of statement -> validator of its ``value``, for the types that have a fixed form."""
+    types = json.loads(TYPES.read_text(encoding="utf-8"))["types"]
     return {t: Draft202012Validator(d["value"]) for t, d in types.items() if d.get("value")}
 
 
@@ -41,10 +42,6 @@ def _by_name() -> dict[str, str]:
         for n in (label, *s["names"]):
             out[n.casefold()] = label
     return out
-
-
-def as_list(x) -> list:
-    return x if isinstance(x, list) else [x] if x else []
 
 
 def substance(name: str) -> str | None:
@@ -76,14 +73,14 @@ def copies(text: str) -> tuple[float, float] | None:
     return None
 
 
-def misfits(claim: dict) -> list[str]:
-    """What keeps a claim's value from the fixed form of its type."""
-    form = forms().get(claim.get("type"))
+def misfits(statement: dict) -> list[str]:
+    """What keeps a statement's value from the fixed form of its type."""
+    form = forms().get(statement.get("type"))
     if not form:
         return []
-    value = claim.get("value") or {}
+    value = statement.get("value") or {}
     out = [e.message for e in form.iter_errors(value)]
-    if claim["type"] == "inducer":
+    if statement["type"] == "inducer":
         for name in as_list(value.get("inducer")):
             if name not in _vocabulary()["substances"] and name not in _vocabulary()["signals"]:
                 known = substance(name)
@@ -92,5 +89,5 @@ def misfits(claim: dict) -> list[str]:
 
 
 def problems(name: str, part: dict) -> list[str]:
-    return [f"{name}: the value of claim {c.get('id')!r} does not have the form of {c['type']!r} (schema/claim_types.json): {'; '.join(wrong)}"
-            for c in part.get("functional_claims") or [] if (wrong := misfits(c))]
+    return [f"{name}: the value of statement {c['id']!r} does not have the form of {c['type']!r} (schema/statement_types.json): {'; '.join(wrong)}"
+            for c in part.get("statements", []) if (wrong := misfits(c))]

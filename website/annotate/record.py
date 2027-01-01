@@ -93,7 +93,7 @@ def is_piece_of_part(f, cards: dict) -> bool:
     c = cards.get(slug_of(f), {})
     lost = max(span[0] - 1, (c.get("bp") or span[1]) - span[1])
     # less than half of an element is not the element, whatever the engine calls it
-    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
+    return bool(f.qualifiers.get("truncated")) or (c.get("genbank_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
 
 
 def finding(kind: str, slug: str, start: int, end: int, title: str, text: str, score: float, *, minor: bool = False, tone: str = "found", **more) -> dict:

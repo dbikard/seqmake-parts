@@ -1,144 +1,115 @@
-"""A part's JSON as a GenBank record.
+"""A part as a GenBank record: for the files people download, the map on its page, and the RDF.
 
-The JSON file is what people write. It holds everything GenBank can say (each feature with its qualifiers, the references, the
-sequence) and what GenBank has no place for: the statements with their sources, and where the sequence comes from.
-``json_to_record`` also adds the Sequence Ontology term of each feature and the features imported from UniProt, so that the
-GenBank file, the catalog, the RDF and the pages all say the same.
+GenBank has no place for the statements, nor for where the sequence comes from, so those stay in the JSON. In the record the
+part itself is the first feature, and every other names the one it lies in (``/parent``). Each feature gets its Sequence
+Ontology term, and those imported from UniProt are features like the others.
 """
 from __future__ import annotations
 
 import io
+import warnings
 
-from Bio import SeqIO
+from Bio import BiopythonWarning, SeqIO
 from Bio.Seq import Seq
-from Bio.SeqFeature import FeatureLocation, SeqFeature
-from Bio.SeqFeature import Reference as BioReference
+from Bio.SeqFeature import FeatureLocation, Reference, SeqFeature
 from Bio.SeqRecord import SeqRecord
 
 from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.model.ontology import so_for
+from plasmidpedia.model.ontology import role
+from plasmidpedia.model.part_format import LINKS, as_list, pubmed_number
 from plasmidpedia.model.residue_numbering import explained, missing
+from plasmidpedia.parts import names, read_papers
 
-# The catalog's permanent base IRI for a part (w3id.org -> the live site). Stamped
-# into the generated .gb so the downloadable bench file carries its own stable
-# catalog identifier. It goes in
-# COMMENT rather than the semantically-natural DBLINK because BioPython mangles
-# URLs in DBLINK (inserts a space after ``https:``); COMMENT round-trips intact.
-
-# BioPython writes an empty SOURCE as ``SOURCE      `` (no trailing dot); the
-# catalog's established convention is ``SOURCE      .``. Normalise on write so a
-# regenerated .gb is byte-stable against the existing corpus.
-_BIO_SOURCE = "SOURCE      \n"
-_CANON_SOURCE = "SOURCE      .\n"
+# The fields that are not qualifiers under their own name.
+NOT_QUALIFIERS = {"format", "slug", "name", "synonyms", "description", "type", "subtypes", "hosts", "links", "genbank_type", "role", "records",
+                  "papers", "variant_rationale", "molecule", "strand", "topology", "sequence", "sequence_source", "closest_deposit", "derived_from",
+                  "annotation_note", "features", "statements", "references", "uniprot_import", "uniprot_features", "start", "end", "inside", "marker"}
 
 
-def _with_so_dbxref(ftype: str, quals: dict) -> dict:
-    """Ensure the feature's qualifiers carry a Sequence Ontology ``/db_xref``.
-
-    The SO accession is a *derived projection* of the GenBank feature type
-    (via ``so_for``), so the generated .gb is uniformly SO-typed for
-    downstream consumers (e.g. seqmake reads ``/db_xref="SO:..."`` rather than
-    recomputing it). An SO db_xref already present is treated as an explicit
-    per-feature override and kept verbatim; otherwise the derived accession is
-    prepended. A type with no
-    mapping is left untouched -- ``validate_parts`` gates against that case."""
-    db = list(quals.get("db_xref", []))
-    if any(str(x).startswith("SO:") for x in db):
-        return quals
-    so = so_for(ftype, qualifiers=quals)
-    if not so:
-        return quals
-    return {**quals, "db_xref": [so[0], *db]}
-
-
-def json_to_record(data: dict) -> SeqRecord:
-    """Reconstruct a BioPython ``SeqRecord`` from a canonical part-JSON dict."""
-    rec = SeqRecord(
-        Seq(data["sequence"]),
-        id=data["id"], name=data["locus"], description=data["description"],
-        annotations={"molecule_type": data["molecule_type"],
-                     **data.get("locus_annotations", {})})
-    refs = []
-    for r in data.get("references", []):
-        br = BioReference()
-        for a in ("authors", "title", "journal", "pubmed_id", "comment"):
-            if r.get(a):
-                setattr(br, a, r[a])
-        refs.append(br)
-    if refs:
-        rec.annotations["references"] = refs
-    for f in data["features"]:
-        rec.features.append(SeqFeature(
-            FeatureLocation(int(f["start"]), int(f["end"]), strand=f["strand"]),
-            type=f["type"],
-            qualifiers=_with_so_dbxref(
-                f["type"], {k: list(v) for k, v in f["qualifiers"].items()})))
-        q = rec.features[-1].qualifiers
-        if "parent" in q and "label" in q and (told := missing(data, q["label"][0], int(f["start"]), int(f["end"]), " ".join(q.get("note") or []))):
-            q["note"] = [*(q.get("note") or []), told]
-    # the resistance a gene gives, for tools that read only the .gb
-    if data.get("marker") and (main := next((g for g in rec.features if "parent" not in g.qualifiers), None)):
-        main.qualifiers["marker"] = [data["marker"]]
-    # Cached UniProt-imported protein features are baked into the .gb as
-    # sub-features of the main feature (so GenBank consumers get them), tagged
-    # with their source. They are a projection of UniProt, not authored here.
-    uf = data.get("uniprot_features") or []
-    if uf:
-        main = next((g for g in rec.features
-                     if "parent" not in g.qualifiers), None)
-        main_label = (main.qualifiers.get("label") or [data["slug"]])[0] if main else data["slug"]
-        acc = (data.get("uniprot_import") or {}).get("accession", "")
-        src = f"source: {acc}" if acc else "source: UniProt"
-        for f in uf:
-            q = {"label": [f["label"]], "parent": [main_label], "note": [f"source: {f['source']}" if f.get("source") else src]}
-            if told := explained(data, f["label"], int(f["start"]), int(f["end"])):
-                q["note"].insert(0, told)
-            if f.get("domain_group"):   # pieces of one domain, which a map draws in one color
-                q["domain_group"] = [f["domain_group"]]
-            so_acc = f.get("so_term")
-            if not so_acc:
-                m = so_for(f["type"])
-                so_acc = m[0] if m else None
-            if so_acc:
-                q["db_xref"] = [so_acc]
-            rec.features.append(SeqFeature(
-                FeatureLocation(int(f["start"]), int(f["end"]), strand=1),
-                type=f["type"], qualifiers=q))
+def record(part: dict, papers: dict[str, dict] | None = None) -> SeqRecord:
+    """The part as a BioPython record. ``papers``: the details of what it cites (``data/papers.json``)."""
+    papers, references = read_papers() if papers is None else papers, part.get("references", [])
+    rec = SeqRecord(Seq(part["sequence"]), id=part["slug"], name=part["slug"], description=part.get("description", ""),
+                    annotations={"molecule_type": part["molecule"], "topology": part.get("topology", "linear")})
+    if references:
+        rec.annotations["references"] = [_reference(r, papers) for r in references]
+    itself = {"papers": [r if isinstance(r, str) else i for i, r in enumerate(references, 1)], **part, **part.get("links", {})}
+    main = _feature(part["genbank_type"], 0, len(part["sequence"]), part, _qualifiers(itself, references))
+    if part.get("marker"):          # the resistance a gene gives, for tools that read only this file
+        main.qualifiers["marker"] = [part["marker"]]
+    rec.features = [main, *(_inner(part, f, references) for f in part.get("features", [])),
+                    *(_from_uniprot(part, f) for f in part.get("uniprot_features", []))]
     return rec
 
 
-def is_sourced(data: dict) -> bool:
-    """A part is *sourced* when its record names the deposit its sequence was taken
-    from, in ``provenance.sequence_source``. An unsourced part is a bare sequence:
-    usable to find a span, not authoritative for its name.
-
-    References alone do not make a part sourced. A part can cite the papers that
-    describe an element and still carry a sequence nobody checked against a
-    deposit -- which is how a cloning-vector variant of the pSC101 origin sat
-    under three papers about the native one. ``plasmidpedia/check/sources.py`` goes the
-    step further and re-fetches each cited record to check it really contains the
-    part's sequence."""
-    src = str((data.get("provenance") or {}).get("sequence_source") or "")
-    return bool(src and "FILL IN" not in src)
+def _reference(cited: str | dict, papers: dict[str, dict]) -> Reference:
+    """A paper by its number, or what the part itself says of a source that has none (a patent)."""
+    known = papers.get(cited, {}) if isinstance(cited, str) else cited
+    out = Reference()
+    out.authors, out.title, out.journal = (known.get(k, "") for k in ("authors", "title", "journal"))
+    out.pubmed_id = (pubmed_number(cited) if isinstance(cited, str) else known.get("pubmed_id")) or ""
+    out.comment = known.get("comment") or (f"doi:{known['doi']}" if known.get("doi") else "")
+    return out
 
 
-def gb_text_from_json(data: dict, documented: bool | None = None) -> str:
-    """The GenBank text for a part-JSON dict (with the catalog SOURCE convention).
+def _feature(kind: str, start: int, end: int, said: dict, qualifiers: dict) -> SeqFeature:
+    if (term := role(kind, said)) and term[0] not in qualifiers.get("db_xref", []):
+        qualifiers["db_xref"] = [term[0], *qualifiers.get("db_xref", [])]
+    return SeqFeature(FeatureLocation(start, end, strand=said.get("strand", 1)), type=kind, qualifiers=qualifiers)
 
-    Stamps the part's permanent catalog IRI into the record COMMENT so the
-    downloadable .gb is self-identifying. The IRI is derived from the slug (so it
-    is not stored in the JSON spine, only projected here). With ``documented``
-    (whether the part has a longer page) a second COMMENT line says so, and
-    whether the sequence is sourced, in the fixed words other programs read:
+
+def _inner(part: dict, f: dict, references: list) -> SeqFeature:
+    q = _qualifiers({"inside": part["name"], **f}, references)
+    if told := missing(part, f["name"], f["start"], f["end"], " ".join(q.get("note", []))):
+        q["note"] = [*q.get("note", []), told]
+    return _feature(f["type"], f["start"], f["end"], f, q)
+
+
+def _from_uniprot(part: dict, f: dict) -> SeqFeature:
+    source = f.get("source") or (part.get("uniprot_import") or {}).get("accession") or "UniProt"
+    told = explained(part, f["name"], f["start"], f["end"])
+    q = {"label": [f["name"]], "parent": [part["name"]], "note": [*([told] if told else []), f"source: {source}"]}
+    if f.get("domain_group"):       # pieces of one domain, which a map draws in one color
+        q["domain_group"] = [f["domain_group"]]
+    return _feature(f["type"], f["start"], f["end"], {"role": f.get("role")}, q)
+
+
+def _qualifiers(fields: dict, references: list) -> dict[str, list[str]]:
+    """Fields as GenBank qualifiers, each a list; a link shows the name of the other part."""
+    out = {"label": [fields["name"]]}
+    if fields.get("inside"):
+        out["parent"] = [fields["inside"]]
+    if fields.get("synonyms"):
+        out["synonym"] = list(fields["synonyms"])
+    for key, value in fields.items():
+        if key not in NOT_QUALIFIERS:
+            out[key] = [names().get(v, v) for v in as_list(value)] if key in LINKS else as_list(value)
+    if fields.get("records"):
+        out["db_xref"] = list(fields["records"])
+    if fields.get("papers"):
+        out["citation"] = [f"[{p if isinstance(p, int) else references.index(p) + 1}]" for p in fields["papers"]]
+    return out
+
+
+def text(part: dict, documented: bool | None = None, papers: dict[str, dict] | None = None) -> str:
+    """The GenBank file of a part. It carries the part's permanent address, and with ``documented`` (whether the part has a
+    longer page) a line that says so and whether the sequence is sourced, in the fixed words other programs read:
     ``Catalog status: validated, sourced`` has a page, ``candidate`` has none."""
-    rec = json_to_record(data)
-    slug = data.get("slug") or rec.id or rec.name
-    if slug:
-        lines = [f"Permanent catalog identifier: {PART_IRI}{slug}"]
-        if documented is not None:
-            lines.append(f"Catalog status: {'validated' if documented else 'candidate'}, "
-                         f"{'sourced' if is_sourced(data) else 'unsourced'}")
-        rec.annotations["comment"] = "\n".join(lines)
-    buf = io.StringIO()
-    SeqIO.write([rec], buf, "genbank")
-    return buf.getvalue().replace(_BIO_SOURCE, _CANON_SOURCE)
+    rec = record(part, papers)
+    lines = [f"Permanent catalog identifier: {PART_IRI}{part['slug']}"]
+    if documented is not None:
+        lines.append(f"Catalog status: {'validated' if documented else 'candidate'}, {'sourced' if is_sourced(part) else 'unsourced'}")
+    rec.annotations["comment"] = "\n".join(lines)       # not DBLINK, where BioPython breaks an address
+    out = io.StringIO()
+    with warnings.catch_warnings():     # long names and addresses are meant
+        warnings.simplefilter("ignore", BiopythonWarning)
+        SeqIO.write([rec], out, "genbank")
+    return out.getvalue().replace("SOURCE      \n", "SOURCE      .\n")
+
+
+def is_sourced(part: dict) -> bool:
+    """Whether the part names the deposit its sequence was taken from. References alone do not make it sourced: a part can
+    cite the papers on an element and still carry a sequence that nobody compared with a deposit
+    (``plasmidpedia check sources`` fetches the deposit and compares)."""
+    said = part.get("sequence_source", "")
+    return bool(said and "FILL IN" not in said)

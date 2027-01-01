@@ -15,14 +15,15 @@ from pathlib import Path
 
 from plasmidpedia.build.catalog import load_hosts
 from plasmidpedia.model import residue_numbering
+from plasmidpedia.model.part_format import as_list, is_protein
 from plasmidpedia.parts import genbank_file, read_part
 from plasmidpedia.paths import ANNOTATE, ASSETS, DATA
 from plasmidpedia.website import fetch_pyodide
-from plasmidpedia.website.claims import copy_numbers
 from plasmidpedia.website.fetch_proteins import VERSION as PROTEINS_VERSION
 from plasmidpedia.website.fetch_pyodide import VERSION as PYODIDE_VERSION
 from plasmidpedia.website.fetch_pyodide import compile_archive
 from plasmidpedia.website.layout import E, page, tlabel
+from plasmidpedia.website.statements import copy_numbers
 from plasmidpedia.website.stories import common_name, load_stories, public_story
 
 ENGINE = ASSETS / "annotate"        # the annotation engine, a wheel seqmake publishes (plasmidpedia vendor-engine)
@@ -68,13 +69,11 @@ def subfeature_notes(records: list[dict]) -> dict[str, dict[str, str]]:
     out: dict[str, dict[str, str]] = {}
     for part in records:
         notes: dict[str, set[str]] = {}
-        for x in part["features"]:
-            q = x["qualifiers"]
-            if q.get("parent"):
-                said = " ".join(q.get("note") or [])
-                notes.setdefault(q["label"][0], set()).add(f"{said} {residue_numbering.missing(part, q['label'][0], x['start'], x['end'], said)}".strip())
-        for x in part.get("uniprot_features") or []:
-            notes.setdefault(x["label"], set()).add(residue_numbering.explained(part, x["label"], x["start"], x["end"]))
+        for x in part.get("features", []):
+            said = " ".join(as_list(x.get("note")))
+            notes.setdefault(x["name"], set()).add(f"{said} {residue_numbering.missing(part, x['name'], x['start'], x['end'], said)}".strip())
+        for x in part.get("uniprot_features", []):
+            notes.setdefault(x["name"], set()).add(residue_numbering.explained(part, x["name"], x["start"], x["end"]))
         if kept := {k: next(iter(v)) for k, v in notes.items() if len(v) == 1 and any(v)}:
             out[part["slug"]] = kept
     return out
@@ -98,7 +97,7 @@ def page_notes(slug: str) -> dict:
     found["relatives"] = _NAMED.get(slug)
     if counted := residue_numbering.ranges(part := read_part(slug)):
         found["numbering"], found["scheme"] = [[a, b, -o] for a, b, o in counted], residue_numbering.scheme(part)
-    found["met"] = part.get("molecule_type") == "protein" and part["sequence"][0] == "M"
+    found["met"] = is_protein(part) and part["sequence"][0] == "M"
     return {k: v for k, v in found.items() if v}
 
 
@@ -110,12 +109,12 @@ def part_card(p: dict) -> dict:
     """What the annotate page shows when a visitor points at a part: its common
     names and the facts that say what it is."""
     syn = [s for s in (p.get("synonyms") or []) if s != p["name"]]
-    length = p.get("length")
-    coding = p.get("feature_type") in ("CDS", "protein_domain")
+    length = p["length"]
+    coding = p["genbank_type"] in ("CDS", "protein_domain")
     return {"name": p["name"], "synonyms": syn[:6], "all_names": syn, "type": tlabel(p),
-            "bp": (length or 0) * (3 if p.get("kind") == "protein" else 1),
-            "feature_type": p.get("feature_type"), "coding": coding,
-            "part_type": p.get("part_type") or "", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
+            "bp": length * (3 if is_protein(p) else 1),
+            "genbank_type": p["genbank_type"], "coding": coding,
+            "part_type": p["type"], "mcs": p["role"] == "SO:0001954" or p["slug"].startswith("MCS_"),
             "marker": p.get("marker") or "", **page_notes(p["slug"]),
             "common": common_name(p), "hosts": annotate_hosts(p.get("hosts") or []),
             "copies": copy_numbers(p),

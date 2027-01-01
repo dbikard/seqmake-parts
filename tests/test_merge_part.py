@@ -1,183 +1,88 @@
-"""The additive, verification-aware merge (plasmidpedia/author/merge_part.py).
-
-The contract that protects independently-verified knowledge from machine re-runs:
-a claim that is not yet ``cross_checked`` may be overwritten in place; a
-``cross_checked`` (verified) claim is immutable and a contesting proposal is
-appended as a flagged, superseding claim instead. See AUTHORING.md and the trust
-model in guides/CLAIM-MODEL.md."""
+"""plasmidpedia/author/merge_part.py: a proposal never changes what a second reader confirmed, nor the sequence."""
+import copy
 import json
-from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.author.merge_part import MergeError, merge_records
-from plasmidpedia.parts import as_written
+from plasmidpedia.author.merge_part import MergeError, merge
+from plasmidpedia.paths import SCHEMA
 
-ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())
-
-
-def _claim(cid, *, verified=False, label="L", value=None, pmid="1", ctype=None):
-    """A claim. ``verified=True`` marks it cross_checked (the protected state);
-    source stays minimal so content-equality (type/label/value/source) is testable."""
-    c = {
-        "id": cid, "type": ctype or cid, "label": label,
-        "value": value if value is not None else {},
-        "source": {"pmid": pmid}, "provenance": {"agent": "an agent"},
-        "confidence": "medium",
-        "analysis_status": "verified" if verified else "pending",
-        "cross_checked": verified, "supersedes": None,
-    }
-    return c
+VALIDATOR = Draft202012Validator(json.loads((SCHEMA / "part.schema.json").read_text(encoding="utf-8")))
 
 
-def _rec(claims, *, seq="ACGTACGTAC", **extra):
-    rec = {
-        "slug": "T", "locus": "T", "id": "T",
-        "description": "d", "part_type": "promoter", "molecule_type": "DNA",
-        "locus_annotations": {"topology": "linear"},
-        "sequence": seq, "references": [],
-        "features": [{"type": "promoter", "start": 0, "end": len(seq), "strand": 1,
-                      "qualifiers": {"label": ["T"], "db_xref": ["SO:0000167"]}}],
-        "provenance": {}, "functional_claims": claims,
-    }
-    rec.update(extra)
-    return rec
+def _said(name="inducer", says="L", *, verified=False, **more):
+    return {"id": name, "type": "inducer", "says": says, "paper": "pmid:1", "confidence": "medium", "by": "an agent",
+            "status": "verified" if verified else "pending", **({"quote": "q"} if verified else {}), **more}
 
 
-def _ids(claims):
-    return [c["id"] for c in claims]
+def _part(*statements, **said):
+    return {"format": "2.0", "slug": "T", "name": "T", "description": "d", "type": "promoter", "genbank_type": "promoter", "molecule": "DNA",
+            "sequence": "ACGTACGTAC", "statements": list(statements), **said}
 
 
-def test_new_claim_is_added():
-    existing = _rec([_claim("inducer")])
-    proposed = _rec([_claim("inducer"), _claim("strength_class")])
-    merged, report = merge_records(existing, proposed)
-    assert report["claims"]["added"] == ["strength_class"]
-    assert set(_ids(merged["functional_claims"])) == {"inducer", "strength_class"}
+def _merged(old, new, **how):
+    merged, report = merge(old, new, **how)
+    return merged["statements"], report["statements"], merged, report
 
 
-def test_unverified_claim_is_overwritten_in_place():
-    existing = _rec([_claim("inducer", label="OLD")])
-    proposed = _rec([_claim("inducer", label="NEW")])
-    merged, report = merge_records(existing, proposed)
-    assert report["claims"]["overwritten"] == ["inducer"]
-    assert len(merged["functional_claims"]) == 1
-    assert merged["functional_claims"][0]["label"] == "NEW"
+def test_a_new_statement_is_added_and_is_pending():
+    bare = {k: v for k, v in _said("strength", says="strong").items() if k != "status"}
+    out, told, *_ = _merged(_part(_said()), _part(_said(), bare))
+    assert told["added"] == ["strength"] and [s["id"] for s in out] == ["inducer", "strength"] and out[1]["status"] == "pending"
 
 
-def test_verified_claim_is_immutable_and_correction_is_appended_flagged():
-    existing = _rec([_claim("inducer", verified=True, label="VERIFIED")])
-    proposed = _rec([_claim("inducer", label="CONTRADICTS")])
-    merged, report = merge_records(existing, proposed)
-
-    # the verified claim is untouched
-    original = next(c for c in merged["functional_claims"] if c["id"] == "inducer")
-    assert original["label"] == "VERIFIED"
-    assert original["cross_checked"] is True
-    assert original["analysis_status"] == "verified"
-
-    # the proposal is appended under a fresh id, superseding the verified claim
-    sup = next(c for c in merged["functional_claims"] if c["id"] != "inducer")
-    assert sup["supersedes"] == "inducer"
-    assert sup["label"] == "CONTRADICTS"
-    assert report["claims"]["flagged_superseding"] == [
-        {"id": sup["id"], "supersedes": "inducer"}]
-    assert report["flags"], "a contested verified claim must be flagged for a human"
+def test_the_status_of_a_proposal_is_kept():
+    out, *_ = _merged(_part(), _part(_said(status="sources-pending")))
+    assert out[0]["status"] == "sources-pending"
 
 
-def test_identical_proposal_against_verified_claim_is_dropped():
-    existing = _rec([_claim("inducer", verified=True, label="SAME")])
-    proposed = _rec([_claim("inducer", label="SAME")])  # same type/label/value/source
-    merged, report = merge_records(existing, proposed)
-    assert _ids(merged["functional_claims"]) == ["inducer"]
-    assert report["claims"]["preserved"] == ["inducer"]
-    assert merged["functional_claims"][0]["cross_checked"] is True
+def test_what_nobody_confirmed_is_replaced():
+    out, told, *_ = _merged(_part(_said(says="OLD")), _part(_said(says="NEW")))
+    assert told["replaced"] == ["inducer"] and [s["says"] for s in out] == ["NEW"]
 
 
-def test_content_duplicate_under_a_drifted_id_is_dropped():
-    existing = _rec([_claim("inducer", label="SAME")])
-    # same fact (type/label/value/source) but the id drifted
-    proposed = _rec([_claim("inducer_v2", ctype="inducer", label="SAME")])
-    merged, report = merge_records(existing, proposed)
-    assert _ids(merged["functional_claims"]) == ["inducer"]
-    assert report["claims"]["dropped_duplicate"] == [
-        {"id": "inducer_v2", "duplicate_of": "inducer"}]
+def test_a_verified_statement_stays_and_the_other_opinion_goes_beside_it():
+    confirmed = _said(says="CONFIRMED", verified=True)
+    out, told, _, report = _merged(_part(confirmed), _part(_said(says="CONTRADICTS")))
+    assert out[0] == confirmed and (out[1]["id"], out[1]["says"]) == ("inducer__v2", "CONTRADICTS")
+    assert told["beside"] == [{"id": "inducer__v2", "verified": "inducer"}] and "a person decides" in report["flags"][0]
 
 
-def test_proposed_claim_without_lifecycle_gets_defaults():
-    # annotate-part emits claims without analysis_status/cross_checked; the merge
-    # must fill the required lifecycle fields so the record stays schema-valid.
-    bare = {"id": "inducer", "type": "inducer", "label": "L", "value": {},
-            "source": {"pmid": "1"}, "provenance": {}, "confidence": "low"}
-    merged, _ = merge_records(_rec([]), _rec([bare]))
-    c = merged["functional_claims"][0]
-    assert c["analysis_status"] == "pending"
-    assert c["cross_checked"] is False
+def test_the_same_fact_is_not_said_twice():
+    confirmed = _said(verified=True)
+    out, told, *_ = _merged(_part(confirmed), _part(_said(quote="q")))
+    assert out == [confirmed] and told["kept"] == ["inducer"]
+    out, told, *_ = _merged(_part(_said()), _part(_said("another_name")))
+    assert out == [_said()] and told["said_already"] == [{"id": "another_name", "as": "inducer"}]
 
 
-def test_producer_set_status_is_respected():
-    # a sources-pending claim from annotate-part must not be downgraded to pending.
-    sp = dict(_claim("inducer"), analysis_status="sources-pending")
-    merged, _ = merge_records(_rec([]), _rec([sp]))
-    assert merged["functional_claims"][0]["analysis_status"] == "sources-pending"
-
-
-def test_sequence_mismatch_is_a_hard_error():
-    existing = _rec([], seq="ACGTACGTAC")
-    proposed = _rec([], seq="TTTTTTTTTT")
+def test_another_sequence_is_an_error():
     with pytest.raises(MergeError):
-        merge_records(existing, proposed)
+        merge(_part(), _part(sequence="TTTTTTTTTT"))
 
 
-def test_references_are_unioned():
-    existing = _rec([], references=[{"pubmed_id": "111", "title": "A"}])
-    proposed = _rec([], references=[{"pubmed_id": "111", "title": "A"},
-                                    {"pubmed_id": "222", "title": "B"}])
-    merged, report = merge_records(existing, proposed)
-    assert [r["pubmed_id"] for r in merged["references"]] == ["111", "222"]
-    assert report["references_added"] == ["222"]
+def test_references_are_joined():
+    _, _, merged, report = _merged(_part(references=["pmid:111"]), _part(references=["pmid:111", "pmid:222"]))
+    assert merged["references"] == ["pmid:111", "pmid:222"] and report["references_added"] == ["pmid:222"]
 
 
-def test_sequence_source_is_not_silently_overwritten():
-    existing = _rec([], provenance={"sequence_source": "Doe 2020 (PMID 1)"})
-    proposed = _rec([], provenance={"sequence_source": "Roe 2021 (PMID 9)"})
-    merged, report = merge_records(existing, proposed)
-    assert merged["provenance"]["sequence_source"] == "Doe 2020 (PMID 1)"
-    assert "Roe 2021 (PMID 9)" in report["flags"][0]
+def test_another_source_of_the_sequence_is_told_not_written():
+    _, _, merged, report = _merged(_part(sequence_source="J01830 1..10"), _part(sequence_source="J01749 1..10"))
+    assert merged["sequence_source"] == "J01830 1..10" and "J01749 1..10" in report["flags"][0]
 
 
-def test_features_kept_by_default_and_replaced_on_request():
-    existing = _rec([])
-    proposed = _rec([])
-    proposed["features"] = [dict(existing["features"][0],
-                                 qualifiers={"label": ["T"], "db_xref": ["SO:0000167"],
-                                             "note": ["new annotation"]})]
-    kept, report = merge_records(existing, proposed)
-    assert kept["features"] == existing["features"]
-    assert "kept" in report["features"]
-
-    replaced, _ = merge_records(existing, proposed, replace_features=True)
-    assert replaced["features"] == proposed["features"]
+def test_the_features_stay_unless_asked():
+    old = _part(features=[{"name": "-10", "type": "misc_feature", "start": 0, "end": 6}])
+    new = _part(features=[{"name": "-10", "type": "misc_feature", "start": 1, "end": 7}])
+    *_, merged, report = _merged(old, new)
+    assert merged["features"] == old["features"] and "kept" in report["features"]
+    assert merge(old, new, replace_features=True)[0]["features"] == new["features"]
 
 
-def test_record_carries_no_review_status():
-    # review_status is retired at the record level; a merge must not reintroduce it.
-    merged, _ = merge_records(_rec([_claim("inducer")]), _rec([_claim("inducer")]))
-    assert "review_status" not in merged
-
-
-def test_inputs_are_not_mutated():
-    existing = _rec([_claim("inducer", label="OLD")])
-    snapshot = json.dumps(existing, sort_keys=True)
-    merge_records(existing, _rec([_claim("inducer", label="NEW")]))
-    assert json.dumps(existing, sort_keys=True) == snapshot
-
-
-def test_merged_record_is_schema_valid():
-    existing = _rec([_claim("inducer", verified=True, label="VERIFIED")])
-    proposed = _rec([_claim("inducer", label="CONTRADICTS"),
-                     _claim("strength_class", label="strong")])
-    merged, _ = merge_records(existing, proposed)
-    Draft202012Validator(SCHEMA).validate(json.loads(as_written(merged)))
+def test_neither_input_is_changed_and_the_result_is_a_valid_part():
+    old, new = _part(_said(verified=True)), _part(_said(says="CONTRADICTS"), _said("strength", says="strong"), references=["pmid:1"])
+    before = copy.deepcopy((old, new))
+    merged, _ = merge(old, new)
+    assert (old, new) == before
+    VALIDATOR.validate(merged)

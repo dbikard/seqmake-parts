@@ -11,8 +11,8 @@ def work(doi: str) -> dict | None:
     return r.json()["message"] if r.status_code == 200 else None
 
 
-def reference_from_doi(doi: str) -> dict:
-    """A reference in the same form as PubMed's (``sources/pubmed.py``)."""
+def paper(doi: str) -> dict:
+    """The paper as ``data/papers.json`` describes it, in the style of ``sources/pubmed.py``."""
     if not (m := work(doi)):
         raise ValueError(f"DOI {doi} not found in Crossref")
     authors = ", ".join(f"{a['family']} {''.join(x[0] for x in a.get('given', '').replace('-', ' ').split())}".strip()
@@ -21,4 +21,4 @@ def reference_from_doi(doi: str) -> dict:
     journal += f";{m['volume']}" if m.get("volume") else ""
     journal += f"({m['issue']})" if m.get("issue") and m.get("volume") else ""
     journal += f":{m['page']}" if m.get("page") else ""
-    return {"authors": authors, "title": (m.get("title") or [""])[0], "journal": journal, "comment": f"doi:{doi}"}
+    return {"authors": authors, "title": (m.get("title") or [""])[0], "journal": journal, "doi": doi}

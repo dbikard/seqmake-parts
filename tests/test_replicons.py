@@ -68,5 +68,5 @@ def test_the_graph_answers_the_question_both_ways():
 
 def test_a_pair_is_not_written_on_a_part():
     claim = {"id": "x", "type": "incompatibility_group", "value": {"compatible_with": ["pIJ101"]}}
-    assert "replicons.json" in replicons.misplaced("a.json", {"functional_claims": [claim]})[0]
-    assert not replicons.misplaced("a.json", {"functional_claims": [{**claim, "value": {"group": "Inc3"}}]})
+    assert "replicons.json" in replicons.misplaced("a.json", {"statements": [claim]})[0]
+    assert not replicons.misplaced("a.json", {"statements": [{**claim, "value": {"group": "Inc3"}}]})

@@ -13,7 +13,7 @@ the files, so it always matches them. This is version 2.0.0.
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
 
 A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
-facts in the form of a GenBank entry, with the name and links of each part written out.
+fields for every part, without the sequence and with its terms, links and papers written out.
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
@@ -102,7 +102,7 @@ In `links`, each by the slug of the other part.
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
 | `id` | text | always | Its name within the part. It never changes. |
-| `type` | text | always | What kind of statement it is, from schema/claim_types.json. |
+| `type` | text | always | What kind of statement it is, from schema/statement_types.json. |
 | `says` | text | always | The statement, as a sentence. |
 | `value` | group |  | The same as data. Some kinds of statements have a fixed form (below); in the others it is free. |
 | `paper` | text |  | The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. Also in 'references'. |
@@ -124,7 +124,7 @@ In `links`, each by the slug of the other part.
 ## Its references
 
 A paper is `pmid:` or `doi:` and its number. The list [papers.json](https://plasmidpedia.github.io/papers.json) gives the authors, title and journal of each. In the
-file of a part that the website offers, `papers` holds them too. What has no number, such as a patent, is described in the part itself:
+file of a part that the website offers, `bibliography` holds them too. What has no number, such as a patent, is described in the part itself:
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
@@ -452,7 +452,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | `incompatibility_group` | Replicon incompatibility/compatibility group. |
 | `caveat` | Failure mode, interference, context-dependence, or scar a user must plan around. |
 | `origin` | Provenance/derivation of the sequence. Useful only when it discriminates the part. |
-| `function` | GENERIC fallback. Discouraged — re-type to a specific claim_type; a bare 'function' claim usually says too little or has the wrong type. |
+| `function` | GENERIC fallback. Discouraged — re-type to a specific type; a bare 'function' statement usually says too little or has the wrong type. |
 
 ## Changes of the format
 
@@ -460,7 +460,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 2.0.0 | 2027-01-01 | a part file has a new, shorter form: name, links, statements and papers are fields of their own, and links go by slug. data/papers.json describes each paper once. Statements have no usefulness score any more. catalog.json keeps its form |
+| 2.0.0 | 2027-01-01 | a part file has a new, shorter form: name, links, statements and papers are fields of their own, and links go by slug. data/papers.json describes each paper once. Statements have no usefulness score any more. catalog.json, index.json and the RDF use the same words, so their fields have new names too |
 | 1.7.0 | 2027-01-01 | the value of a regulation statement names the repressor or the activator |
 | 1.6.0 | 2027-01-01 | stories.json holds the stories of parts; in index.json a part with one has has_story. |
 | 1.5.0 | 2027-01-01 | Tags, linkers and recombination sites say their kind in subtypes. Seven collections of parts by use are gone: subtypes replaces them. |

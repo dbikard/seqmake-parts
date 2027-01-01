@@ -109,11 +109,11 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
     is one exon. When the rest of the protein is read on the other side of the intron, the
     gene is whole and is drawn from its start to its end."""
     n, out = len(rec.seq), []
-    introns = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "intron"]
+    introns = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("genbank_type") == "intron"]
     for f in list(top_parts(rec)) if introns else ():
         slug = slug_of(f)
         c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1]
-        if not q or c.get("feature_type") != "CDS" or not is_piece_of_part(f, cards) or f not in rec.features:
+        if not q or c.get("genbank_type") != "CDS" or not is_piece_of_part(f, cards) or f not in rec.features:
             continue
         s, e = bounds(f, n)
         for g in introns:
@@ -213,7 +213,7 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
     for f in list(top_parts(rec)):
         slug, st = slug_of(f), f.location.strand
         protein = (seqs.get(slug) or ("", ""))[1]
-        if cards.get(slug, {}).get("feature_type") != "CDS" or len(protein) < 100 or not any(f is g for g in rec.features):
+        if cards.get(slug, {}).get("genbank_type") != "CDS" or len(protein) < 100 or not any(f is g for g in rec.features):
             continue
         start = _start_of_chain(f, n, strands[st], protein, seqs)
         if start is None:
@@ -228,12 +228,12 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         # the residues at the joints count as well: they may hold the chromophore
         miss, _, name = min(((sum(x != y for x, y in zip(read[1:], q[1:])) + (20 if colour(q) and colour(q) != colour(read) else 0), o != closest, o)
-                             for o, (_, q) in seqs.items() if len(q) == len(read) and cards.get(o, {}).get("feature_type") == "CDS"), default=(99, 0, closest))
+                             for o, (_, q) in seqs.items() if len(q) == len(read) and cards.get(o, {}).get("genbank_type") == "CDS"), default=(99, 0, closest))
         if miss > 0.05 * len(read) or _cells(cards[name]) == ["bacteria"] and cards[name].get("marker") or re.match(PHAGE_GENE, name):
             continue
         gaps = [(start + u[1], start + v[0]) for u, v in zip(exons, exons[1:])]
         if any(_lies_in(g, gaps, st, n) for g in top_parts(rec) if not is_piece_of_part(g, cards)
-               and cards.get(slug_of(g), {}).get("feature_type") != "intron" and _size(g) >= 90 and slug_of(g) != name):
+               and cards.get(slug_of(g), {}).get("genbank_type") != "intron" and _size(g) >= 90 and slug_of(g) != name):
             continue                    # a gap that holds another gene is an insert, not an intron (mCherry cloned into lacZα)
         lo, hi = start, start + exons[-1][1]
         out.append(_draw_chain(rec, cards, seqs, f, name, read, len(exons), *((lo, hi) if st == 1 else (n - hi, n - lo))))
@@ -320,7 +320,7 @@ def _draw_chain(rec, cards: dict, seqs: dict, f, name: str, read: str, n_exons: 
     changed = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(seqs[name][1], read), 1) if x != y and i > 1]
     # the same protein as another part but for its first residues (mTagBFP2, which starts in another way than TagBFP)
     twin = next((o for o, (_, q) in seqs.items() if changed and q and o != name and abs(len(q) - len(read)) <= 12
-                 and cards.get(o, {}).get("feature_type") == "CDS" and q[-len(read) + 14:] == read[14:]), None)
+                 and cards.get(o, {}).get("genbank_type") == "CDS" and q[-len(read) + 14:] == read[14:]), None)
     if twin:
         name, changed = twin, []
     card = cards[name]

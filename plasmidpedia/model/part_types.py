@@ -1,6 +1,6 @@
 """The type of a part, in words a bench biologist uses (Promoter, Resistance gene...).
 
-A part names its type in its own record (``part_type``); ``schema/part_types.json``
+A part names its type in its own record (``type``); ``schema/part_types.json``
 defines the types, their labels and the Sequence Ontology terms each may carry, and
 ``plasmidpedia/check/schema.py`` refuses a part without one. This module gives the site,
 the manifest and the RDF their labels. Pure Python.
@@ -50,12 +50,12 @@ TYPE_CHIP: dict[tuple[str, str], str] = {
 }
 
 
-def chip_label(so_term: str | None, part_type: str | None) -> str:
+def chip_label(term: str | None, kind: str | None) -> str:
     """The short label shown on one part: its SO term where that says more than the type
     (IRES, polyA signal), else the type's singular."""
-    t = PART_TYPES.get(part_type or "", {})
-    if t.get("level") == "dna" and (so_term, part_type) in TYPE_CHIP:
-        return TYPE_CHIP[so_term, part_type]
-    if t.get("level") == "dna" and so_term in SO_CHIP:
-        return SO_CHIP[so_term]
+    t = PART_TYPES.get(kind or "", {})
+    if t.get("level") == "dna" and (term, kind) in TYPE_CHIP:
+        return TYPE_CHIP[term, kind]
+    if t.get("level") == "dna" and term in SO_CHIP:
+        return SO_CHIP[term]
     return t.get("one", "Part")

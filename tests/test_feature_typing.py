@@ -1,51 +1,40 @@
-"""Feature typing: GenBank key + INSDC typing qualifier -> Sequence Ontology term.
+"""Feature typing: GenBank type + what says more of it (regulatory_class, rpt_type, mobile_element_type) -> Sequence Ontology term.
 
-The schema accepts the INSDC vocabularies (/regulatory_class, /rpt_type,
-/mobile_element_type) on the keys that take them, and ``so_for``
-derives the matching SO accession from the qualifier.
-"""
+The schema accepts the vocabularies of INSDC on the types that take them, and ``role`` derives the matching term."""
 import json
-from pathlib import Path
+import re
 
 import pytest
 from jsonschema import Draft202012Validator
 
-from plasmidpedia.author.new_part import build_skeleton
-from plasmidpedia.model.genbank import gb_text_from_json
-from plasmidpedia.model.ontology import INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG, SO_BY_RPT, SO_NAMES, so_for
-from plasmidpedia.parts import as_written, read_parts
+from plasmidpedia.author.new_part import skeleton
+from plasmidpedia.model import genbank
+from plasmidpedia.model.ontology import INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG, SO_BY_RPT, SO_NAMES, role
+from plasmidpedia.parts import read_parts
+from plasmidpedia.paths import SCHEMA
 
-ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
-VALIDATOR = Draft202012Validator(SCHEMA)
-_QUALS = SCHEMA["properties"]["features"]["items"]["properties"]
+PART_SCHEMA = json.loads((SCHEMA / "part.schema.json").read_text(encoding="utf-8"))
+VALIDATOR = Draft202012Validator(PART_SCHEMA)
+TYPING = PART_SCHEMA["properties"]["features"]["items"]["properties"]
 
 
 def _part(*features):
-    return {
-        "slug": "Tx", "locus": "Tx", "id": "Tx",
-        "description": "t", "part_type": "promoter", "molecule_type": "DNA",
-        "locus_annotations": {"topology": "linear"},
-        "sequence": "ACGT" * 30, "references": [],
-        "features": [{"type": "misc_feature", "start": 0, "end": 120, "strand": 1,
-                      "qualifiers": {"label": ["Tx"]}}, *features],
-    }
+    return {"format": "2.0", "slug": "Tx", "name": "Tx", "description": "t", "type": "promoter", "genbank_type": "misc_feature", "molecule": "DNA",
+            "sequence": "ACGT" * 30, **({"features": list(features)} if features else {})}
 
 
-def _sub(ftype, **quals):
-    q = {"label": ["sub"], "parent": ["Tx"]}
-    q.update({k: v if isinstance(v, list) else [v] for k, v in quals.items()})
-    return {"type": ftype, "start": 0, "end": 20, "strand": 1, "qualifiers": q}
+def _sub(kind, **typing):
+    return {"name": "sub", "type": kind, "start": 0, "end": 20, **typing}
 
 
 def _valid(*features):
-    return VALIDATOR.is_valid(json.loads(as_written(_part(*features))))
+    return VALIDATOR.is_valid(_part(*features))
 
 
 # --- the schema and the ontology module carry the same vocabularies --------------------
 
 def test_schema_regulatory_classes_are_insdc_and_all_mapped():
-    schema_classes = _QUALS["regulatory_class"]["enum"]
+    schema_classes = TYPING["regulatory_class"]["enum"]
     assert set(schema_classes) == set(INSDC_REGULATORY_CLASSES)
     for cls in (
         "attenuator", "CAAT_signal", "DNase_I_hypersensitive_site", "enhancer",
@@ -57,16 +46,15 @@ def test_schema_regulatory_classes_are_insdc_and_all_mapped():
         "TATA_box", "terminator", "other",
     ):
         assert cls in schema_classes, cls
-        assert so_for("regulatory", cls) == SO_BY_REG[cls]
+        assert role("regulatory", {"regulatory_class": cls}) == SO_BY_REG[cls]
 
 
 def test_schema_rpt_types_are_all_mapped():
-    assert set(_QUALS["rpt_type"]["items"]["enum"]) == set(SO_BY_RPT)
+    assert set(TYPING["rpt_type"]["items"]["enum"]) == set(SO_BY_RPT)
 
 
 def test_schema_mobile_element_types_are_all_mapped():
-    import re
-    pat = re.compile(_QUALS["mobile_element_type"]["pattern"])
+    pat = re.compile(TYPING["mobile_element_type"]["pattern"])
     for t in SO_BY_MOBILE:
         assert pat.match(f"{t}:X"), t
 
@@ -90,8 +78,7 @@ def test_every_mapped_term_has_a_name():
     ("other", "SO:0005836"),
 ])
 def test_regulatory_class_so(cls, acc):
-    assert so_for("regulatory", cls)[0] == acc
-    assert so_for("regulatory", qualifiers={"regulatory_class": [cls]})[0] == acc
+    assert role("regulatory", {"regulatory_class": cls})[0] == acc
 
 
 @pytest.mark.parametrize("rpt,acc", [
@@ -106,8 +93,7 @@ def test_regulatory_class_so(cls, acc):
     ([], "SO:0000657"),                           # bare repeat_region
 ])
 def test_repeat_region_so(rpt, acc):
-    q = {"rpt_type": rpt} if rpt else {}
-    assert so_for("repeat_region", qualifiers=q)[0] == acc
+    assert role("repeat_region", {"rpt_type": rpt} if rpt else {})[0] == acc
 
 
 @pytest.mark.parametrize("met,acc", [
@@ -119,17 +105,17 @@ def test_repeat_region_so(rpt, acc):
     ("other:phage-inducible chromosomal island", "SO:0001037"),
 ])
 def test_mobile_element_so(met, acc):
-    assert so_for("mobile_element", qualifiers={"mobile_element_type": [met]})[0] == acc
+    assert role("mobile_element", {"mobile_element_type": met})[0] == acc
 
 
 def test_intron_exon_so():
-    assert so_for("intron") == ("SO:0000188", "intron")
-    assert so_for("exon") == ("SO:0000147", "exon")
+    assert role("intron") == ("SO:0000188", "intron")
+    assert role("exon") == ("SO:0000147", "exon")
 
 
-def test_legacy_positional_call_still_works():
-    assert so_for("regulatory", "enhancer", "CMV enhancer") == ("SO:0000165", "enhancer")
-    assert so_for("misc_feature", None, "+1") == ("SO:0000315", "TSS")
+def test_the_start_of_transcription_goes_by_its_name_and_a_written_term_wins():
+    assert role("misc_feature", {"name": "+1"}) == ("SO:0000315", "TSS")
+    assert role("promoter", {"role": "SO:0000165"}) == ("SO:0000165", "enhancer")
 
 
 # --- the schema accepts / rejects ------------------------------------------
@@ -138,10 +124,10 @@ def test_schema_accepts_insdc_typed_features():
     assert _valid(_sub("regulatory", regulatory_class="enhancer"))
     assert _valid(_sub("regulatory", regulatory_class="insulator"))
     assert _valid(_sub("repeat_region", rpt_type=["inverted", "terminal"]))
-    assert _valid(_sub("repeat_region", rpt_type="long_terminal_repeat"))
+    assert _valid(_sub("repeat_region", rpt_type=["long_terminal_repeat"]))
     assert _valid(_sub("repeat_region"))
     assert _valid(_sub("mobile_element", mobile_element_type="transposon:Tn7",
-                       rpt_type="terminal"))
+                       rpt_type=["terminal"]))
     assert _valid(_sub("mobile_element", mobile_element_type="insertion sequence:IS10"))
     assert _valid(_sub("intron"), _sub("exon"))
 
@@ -151,8 +137,8 @@ def test_schema_rejects_bent_typing():
     assert not _valid(_sub("regulatory", regulatory_class="operator"))     # not INSDC
     assert not _valid(_sub("regulatory", regulatory_class="Enhancer"))
     assert not _valid(_sub("misc_feature", regulatory_class="enhancer"))   # wrong key
-    assert not _valid(_sub("repeat_region", rpt_type="ITR"))
-    assert not _valid(_sub("misc_feature", rpt_type="inverted"))           # wrong key
+    assert not _valid(_sub("repeat_region", rpt_type=["ITR"]))
+    assert not _valid(_sub("misc_feature", rpt_type=["inverted"]))           # wrong key
     assert not _valid(_sub("mobile_element"))                              # type mandatory
     assert not _valid(_sub("mobile_element", mobile_element_type="other"))  # needs a name
     assert not _valid(_sub("mobile_element", mobile_element_type="plasmid"))
@@ -160,43 +146,26 @@ def test_schema_rejects_bent_typing():
     assert not _valid(_sub("LTR"))                                         # INSDC-deprecated key
 
 
-# --- the .gb and the scaffold carry the derived term -------------------------
+# --- the GenBank file, a new part and the catalog ---------------------------
 
-def test_gb_carries_qualifier_derived_so():
-    gb = gb_text_from_json(_part(
-        _sub("repeat_region", rpt_type=["inverted", "terminal"]),
-        _sub("regulatory", regulatory_class="insulator"),
-        _sub("mobile_element", mobile_element_type="insertion sequence:IS1")))
-    assert '/db_xref="SO:0000481"' in gb
-    assert '/db_xref="SO:0000627"' in gb
-    assert '/db_xref="SO:0000973"' in gb
+def test_the_genbank_file_has_the_derived_term():
+    gb = genbank.text(_part(_sub("repeat_region", rpt_type=["inverted", "terminal"]), _sub("regulatory", regulatory_class="insulator"),
+                            _sub("mobile_element", mobile_element_type="insertion sequence:IS1")))
+    for said in ("SO:0000481", "SO:0000627", "SO:0000973"):
+        assert f'/db_xref="{said}"' in gb
     assert "/rpt_type=inverted" in gb and "/rpt_type=terminal" in gb  # unquoted, as INSDC writes it
 
 
-def test_new_part_stamps_typing_qualifier():
-    data = build_skeleton("AAV ITR test", "repeat_region", "ACGT" * 10, part_type="viral_element",
-                          typing={"rpt_type": ["inverted", "terminal"]})
-    assert VALIDATOR.is_valid(json.loads(as_written(data)))
-    q = data["features"][0]["qualifiers"]
-    assert q["rpt_type"] == ["inverted", "terminal"]
-    assert q["db_xref"] == ["SO:0000481"]
-    data = build_skeleton("Enh test", "regulatory", "ACGT" * 10, part_type="enhancer_insulator",
-                          typing={"regulatory_class": ["enhancer"]})
-    assert VALIDATOR.is_valid(json.loads(as_written(data)))
-    assert data["features"][0]["qualifiers"]["db_xref"] == ["SO:0000165"]
+@pytest.mark.parametrize("filed,term", [
+    ({"type": "viral_element", "genbank_type": "repeat_region", "rpt_type": ["inverted", "terminal"]}, "SO:0000481"),
+    ({"type": "enhancer_insulator", "genbank_type": "regulatory", "regulatory_class": "enhancer"}, "SO:0000165"),
+])
+def test_a_new_part_can_be_typed(filed, term):
+    part = skeleton("A new one", "ACGT" * 10, **filed)
+    assert VALIDATOR.is_valid(part) and role(part["genbank_type"], part)[0] == term
 
 
-# --- the catalog is consistent ---------------------------------------------
-
-def test_catalog_regulatory_db_xref_agrees_with_class():
-    """An explicit SO db_xref on a regulatory feature names its class's term."""
-    bad = []
-    for d in read_parts():
-        for f in d["features"]:
-            q = f["qualifiers"]
-            cls = (q.get("regulatory_class") or [None])[0]
-            so = [x for x in q.get("db_xref", []) if x.startswith("SO:")]
-            if f["type"] == "regulatory" and cls not in (None, "other") and so \
-                    and so[0] != SO_BY_REG[cls][0]:
-                bad.append(f"{d['slug']}: {q.get('label')} {cls} has {so[0]}")
-    assert not bad, bad
+def test_a_written_term_agrees_with_the_regulatory_class():
+    wrong = [(p["slug"], f["name"], f["role"]) for p in read_parts() for kind, f in ((p["genbank_type"], p), *((f["type"], f) for f in p.get("features", [])))
+             if kind == "regulatory" and f.get("role") and f["regulatory_class"] != "other" and f["role"] != SO_BY_REG[f["regulatory_class"]][0]]
+    assert not wrong

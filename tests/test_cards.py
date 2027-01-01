@@ -22,7 +22,7 @@ def test_whole_sentences(text, shown):
 def test_every_part_has_a_type_the_card_can_draw():
     signs = json.loads((ROOT / "website" / "pages" / "type_signs.json").read_text())
     for p in json.loads((BUILT / "catalog.json").read_text())["parts"]:
-        assert p["part_type"] in signs and p["part_type"] in cards.LABELS, p["slug"]
+        assert p["type"] in signs and p["type"] in cards.LABELS, p["slug"]
 
 
 def test_a_part_page_names_its_own_card():

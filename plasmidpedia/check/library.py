@@ -6,8 +6,7 @@ name on many plasmids. This gate checks, over the canonical ``parts/*.json``:
 
   names       every name and synonym belongs to one part (case-insensitive);
   duplicate   no two parts are identical or >= 98% identical over the shorter
-              one, unless one names the other in a link qualifier on its main
-              feature (``variant_of``, ``component``, ``sub_region_of``, or
+              one, unless one names the other in its ``links`` (``variant_of``, ``component``, ``sub_region_of``, or
               ``cognate`` for a pair of recombination sites);
   contains    a part holding another part's whole sequence declares it: a
               link as above, or a sub-feature labelled with that part's name
@@ -33,7 +32,7 @@ name on many plasmids. This gate checks, over the canonical ``parts/*.json``:
   variant     a part that is a variant of another annotates every change, and
               undoing the annotated changes gives the original back;
   status      a part with a written page is sourced: its record names the deposit the
-              sequence came from (``provenance.sequence_source``). Whether that
+              sequence came from (``sequence_source``). Whether that
               deposit really contains the sequence is checked by
               ``plasmidpedia/check/sources.py``, which re-fetches it (network, so not
               part of this gate).
@@ -55,6 +54,7 @@ from pathlib import Path
 from Bio.Seq import Seq
 
 from plasmidpedia.model.genbank import is_sourced
+from plasmidpedia.model.part_format import is_protein, links, pubmed_number
 from plasmidpedia.model.promoter_boxes import predict
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, local_aligner, reverse_complement
 from plasmidpedia.parts import part_files, read_file
@@ -75,27 +75,20 @@ ALIKE = {frozenset(pair) for e in EXCEPTIONS["alike"] for pair in e["pairs"]}
 
 
 def load_parts(root: Path = ROOT) -> list[dict]:
-    """One dict per canonical part file: name, names (lower-cased name and
-    synonyms), type, sequence, features, links, and whether it is sourced and has a page."""
-    out = []
-    for jf in part_files(root):
-        d = read_file(jf)
-        feats = d["features"]
-        main = next(f for f in feats if "parent" not in f["qualifiers"])
-        q = main["qualifiers"]
-        name = (q.get("label") or [d["slug"]])[0]
+    """What the checks compare of each part: its names, links and sequence, and the file itself as ``data``. Links are by
+    slug; they are written here as the lower-case name of the other part too, since a feature names it that way."""
+    out, files = [], {f: read_file(f) for f in part_files(root)}
+    name = {p["slug"]: p["name"].strip().lower() for p in files.values()}
+    linked = lambda p, kind: {name.get(s, s.lower()) for s in links(p, kind)}  # noqa: E731
+    for f, p in files.items():
+        names = [p["name"], *p.get("synonyms", [])]
         out.append({
-            "slug": d["slug"], "name": name, "documented": jf.with_suffix(".md").exists(),
-            "variant_of": {x.strip().lower() for x in q.get("variant_of", [])},
-            "sub_region_of": {x.strip().lower() for x in q.get("sub_region_of", [])},
-            "names": {n.strip().lower() for n in [name, *q.get("synonym", [])]},
-            "names_raw": [n.strip() for n in [name, *q.get("synonym", [])]],
-            "synonyms": list(q.get("synonym", [])),
-            "type": main["type"], "protein": d["molecule_type"] == "protein",
-            "data": d, "seq": d["sequence"].upper(), "main": main, "features": feats,
-            "links": {x.strip().lower() for k in LINK_KEYS for x in q.get(k, [])},
-            "sourced": is_sourced(d),
-            "source": str((d.get("provenance") or {}).get("sequence_source") or ""),
+            "slug": p["slug"], "name": p["name"], "documented": f.with_suffix(".md").exists(),
+            "variant_of": linked(p, "variant_of"), "sub_region_of": linked(p, "sub_region_of"),
+            "links": {x for kind in LINK_KEYS for x in linked(p, kind)},
+            "names": {n.strip().lower() for n in names}, "names_raw": names, "synonyms": p.get("synonyms", []),
+            "type": p["genbank_type"], "protein": is_protein(p), "data": p, "seq": p["sequence"].upper(),
+            "features": p.get("features", []), "sourced": is_sourced(p), "source": p.get("sequence_source", ""),
         })
     return out
 
@@ -124,7 +117,7 @@ def check_names(parts: list[dict]) -> list[str]:
 
 
 def _declared(a: dict, b: dict) -> bool:
-    """Either part's main feature links the other by name, synonym or slug,
+    """Either part links the other,
     both are declared variants of the same part, or one links the part the
     other is a declared variant of (a promoter declaring tetO1 accounts for
     tetO, a variant of tetO1). Variant links are followed transitively: a
@@ -150,13 +143,10 @@ def _copies(outer: dict, inner: dict) -> list[int]:
 
 
 def _child_declares(outer: dict, inner: dict, at: int) -> bool:
-    """``outer`` has a sub-feature labelled with ``inner``'s name or synonym
-    (change tokens such as "(t24c)" allowed after it) over at least 80% of the copy of ``inner`` that starts at ``at``."""
+    """``outer`` has a sub-feature with ``inner``'s name or synonym (change tokens such as "(t24c)" allowed after it) over at
+    least 80% of the copy of ``inner`` that starts at ``at``."""
     n = len(inner["seq"])
-    return any("parent" in f["qualifiers"]
-               and _label_names((f["qualifiers"].get("label") or [""])[0]) & inner["names"]
-               and min(f["end"], at + n) - max(f["start"], at) >= 0.8 * n
-               for f in outer["features"])
+    return any(_label_names(f["name"]) & inner["names"] and min(f["end"], at + n) - max(f["start"], at) >= 0.8 * n for f in outer["features"])
 
 
 def _best_local(short: str, long_: str, protein: bool) -> tuple[float, float, float]:
@@ -348,10 +338,7 @@ def check_operators(parts: list[dict]) -> list[str]:
     out = []
     for p in parts:
         for f in p["features"]:
-            q = f["qualifiers"]
-            if "parent" not in q:
-                continue
-            label = (q.get("label") or [""])[0].strip()
+            label = f["name"].strip()
             m = _TOKENS.search(label)
             if label.lower() in ops:          # the label is a part name as written
                 m = None
@@ -377,22 +364,18 @@ def check_operators(parts: list[dict]) -> list[str]:
 
 
 def check_subfeatures(parts: list[dict]) -> list[str]:
+    """A sub-feature lies inside the one it names in ``inside``, or in the part itself."""
     out = []
     for p in parts:
-        spans: dict[str, tuple[int, int]] = {}
+        spans: dict[str, tuple[int, int]] = {p["name"]: (0, len(p["seq"]))}
         for f in p["features"]:
-            spans.setdefault((f["qualifiers"].get("label") or [""])[0], (f["start"], f["end"]))
+            spans.setdefault(f["name"], (f["start"], f["end"]))
         for f in p["features"]:
-            par = (f["qualifiers"].get("parent") or [None])[0]
-            if par is None:
-                continue                # the part itself
-            label = (f["qualifiers"].get("label") or ["?"])[0]
-            if par not in spans:
-                out.append(f"[subfeature] {p['name']}: {label!r} names parent {par!r}, "
-                           f"which is no feature of the part")
-            elif not (spans[par][0] <= f["start"] < f["end"] <= spans[par][1]):
-                out.append(f"[subfeature] {p['name']}: {label!r} {f['start']}..{f['end']} "
-                           f"lies outside its parent {par!r} {spans[par][0]}..{spans[par][1]}")
+            outer = f.get("inside", p["name"])
+            if outer not in spans:
+                out.append(f"[subfeature] {p['name']}: {f['name']!r} is inside {outer!r}, which is no feature of the part")
+            elif not (spans[outer][0] <= f["start"] < f["end"] <= spans[outer][1]):
+                out.append(f"[subfeature] {p['name']}: {f['name']!r} {f['start']}..{f['end']} lies outside {outer!r} {spans[outer][0]}..{spans[outer][1]}")
     return out
 
 
@@ -419,22 +402,20 @@ def check_evidence(parts: list[dict]) -> list[str]:
         n = len(p["seq"])
         boxes: dict[int, dict[str, tuple[int, int]]] = {}
         tss: dict[int, int] = {}
-        for f in p["features"][1:]:
-            q = f["qualifiers"]
-            label = (q.get("label") or ["?"])[0]
-            ev = (q.get("evidence") or [None])[0]
+        for f in p["features"]:
+            label, ev, strand = f["name"], f.get("evidence"), f.get("strand", 1)
             if label.strip() == "+1" or label.endswith(" +1"):
                 if ev == "experimental":
-                    tss[f["strand"]] = f["start"] if f["strand"] == 1 else n - f["end"]
+                    tss[strand] = f["start"] if strand == 1 else n - f["end"]
             if ev is None:
                 continue
             if ev not in ("experimental", "predicted"):
                 out.append(f"[evidence] {p['name']}: {label!r} has evidence {ev!r} "
                            f"(experimental or predicted)")
-            elif ev == "experimental" and not q.get("citation"):
+            elif ev == "experimental" and not f.get("papers"):
                 out.append(f"[evidence] {p['name']}: {label!r} is experimental but cites nothing")
             elif ev == "predicted":
-                kind = (q.get("regulatory_class") or [""])[0]
+                kind = f.get("regulatory_class")
                 if kind not in ("minus_35_signal", "minus_10_signal"):
                     out.append(f"[evidence] {p['name']}: {label!r} is predicted but is not a "
                                f"-35 or -10 box")
@@ -442,8 +423,8 @@ def check_evidence(parts: list[dict]) -> list[str]:
                 if not label.endswith("(predicted)"):
                     out.append(f"[evidence] {p['name']}: predicted {label!r} must say so in its "
                                f"label")
-                s0 = f["start"] if f["strand"] == 1 else n - f["end"]
-                boxes.setdefault(f["strand"], {})[kind] = (s0, f["end"] - f["start"])
+                s0 = f["start"] if strand == 1 else n - f["end"]
+                boxes.setdefault(strand, {})[kind] = (s0, f["end"] - f["start"])
         for strand, got in boxes.items():
             seq = p["seq"] if strand == 1 else reverse_complement(p["seq"])
             r, why = predict(seq, tss.get(strand))
@@ -503,15 +484,13 @@ def check_name_tokens(parts: list[dict]) -> list[str]:
 
 
 def cited_only(part: dict) -> list[str]:
-    """The papers a part's statements cite that are not in its list of references, by PubMed number."""
-    known = {str(r.get("pubmed_id") or "") for r in part.get("references") or []}
-    cited = [str((c.get("source") or {}).get("pmid") or "") for c in part.get("functional_claims") or []]
-    return [i for i in dict.fromkeys(cited) if i and i not in known]
+    """The papers a part's statements cite that are not in its list of references."""
+    return [k for k in dict.fromkeys(s.get("paper") for s in part.get("statements", [])) if pubmed_number(k) and k not in part.get("references", [])]
 
 
 def check_cited(parts: list[dict]) -> list[str]:
-    return [f"[cited] {p['slug']}: a statement cites PMID {i}, which is not in the references: "
-            f"run `plasmidpedia check references {p['slug']} --write`" for p in parts for i in cited_only(p["data"])]
+    return [f"[cited] {p['slug']}: a statement cites {paper}, which is not in the references: "
+            f"run `plasmidpedia check references {p['slug']} --write`" for p in parts for paper in cited_only(p["data"])]
 
 
 def check_exceptions(parts: list[dict]) -> list[str]:
@@ -548,17 +527,16 @@ def check_variants(root: Path = ROOT) -> list[str]:
     original back (plasmidpedia/author/variants.py), and so does each difference recorded from UniProt."""
     from plasmidpedia.model.variants import is_change, load, problem, reads_as_mutation
     out, parts = [], load(root)
-    names = {str(n) for p in parts.values() for k in ("label", "synonym") for n in p["features"][0]["qualifiers"].get(k, [])}
+    names = {n for p in parts.values() for n in (p["name"], *p.get("synonyms", []))}
     for slug, p in parts.items():
-        for f in p["features"][1:]:
-            label = (f["qualifiers"].get("label") or [""])[0]
-            if label not in names and (said := reads_as_mutation(label)):
-                out.append(f"[variant] {slug}: {label!r} holds {said!r}, which reads like a mutation of the reader's plasmid; "
+        features = p.get("features", [])
+        for f in features:
+            if f["name"] not in names and (said := reads_as_mutation(f["name"])):
+                out.append(f"[variant] {slug}: {f['name']!r} holds {said!r}, which reads like a mutation of the reader's plasmid; "
                            "name what is there, as in 'V184 (A in blaTEM-1)'")
         if why := problem(p, parts):
-            out.append(f"[variant] {slug}: {why} (plasmidpedia/author/variants.py --write adds what is missing)")
-        marked = {i for f in p["features"] if is_change((f["qualifiers"].get("label") or [""])[0])
-                  for i in range(f["start"], f["end"])}
+            out.append(f"[variant] {slug}: {why} (plasmidpedia variants --write adds what is missing)")
+        marked = {i for f in features if is_change(f["name"]) for i in range(f["start"], f["end"])}
         for v in (p.get("uniprot_import") or {}).get("variants") or []:
             if v["pos"] - 1 not in marked:
                 out.append(f"[variant] {slug}: {v['uniprot']}{v['pos']}{v['part']} against UniProt is not annotated")

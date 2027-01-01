@@ -23,6 +23,7 @@ from urllib.parse import urlencode
 import markdown
 
 from plasmidpedia.build.catalog import load_hosts, molecule
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import ASSETS, BUILT, DATA, PAGES, ROOT, SCHEMA, SITE
@@ -38,10 +39,10 @@ from plasmidpedia.website.browse import (
     search_index,
     vocabulary_page,
 )
-from plasmidpedia.website.claims import copy_numbers
 from plasmidpedia.website.layout import SITE_URL, E, moved_page, page, signs_svg, site_css
 from plasmidpedia.website.part_page import COLLECTIONS, part_page
 from plasmidpedia.website.people import contributor_pages
+from plasmidpedia.website.statements import copy_numbers
 from plasmidpedia.website.stories import stories_file
 
 BLUESKY_DID = "did:plc:csz44mbmclou4axaelidfcoe"  # the public identifier of the Plasmidpedia account
@@ -152,8 +153,8 @@ def _assets(out: Path, manifest: dict, records: list[dict]) -> None:
         shutil.copytree(ASSETS / folder, out / folder)
     put("search.json", search_index(manifest["parts"]))
     put("subfeatures.json", subfeature_notes(records))
-    dna = [[d["slug"], d["sequence"].upper().replace("U", "T")] for d in records if d["molecule_type"] != "protein"]
-    put("sequences.json", {"dna": dna, "protein": [[d["slug"], d["sequence"].upper()] for d in records if d["molecule_type"] == "protein"]})     # for lookup.js
+    dna = [[d["slug"], d["sequence"].upper().replace("U", "T")] for d in records if not is_protein(d)]
+    put("sequences.json", {"dna": dna, "protein": [[d["slug"], d["sequence"].upper()] for d in records if is_protein(d)]})     # for lookup.js
 
 
 def main() -> int:

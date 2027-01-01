@@ -394,8 +394,8 @@ def test_a_shortened_rtta_is_no_changed_tta(page):
 
 
 def test_a_markers_promoter_is_not_called_the_marker():
-    assert stories.common_name({"slug": "PURA3", "feature_type": "promoter", "marker": "URA3"}) == ""
-    assert stories.common_name({"slug": "URA3", "feature_type": "CDS", "marker": "URA3"}) == "URA3"
+    assert stories.common_name({"slug": "PURA3", "genbank_type": "promoter", "marker": "URA3"}) == ""
+    assert stories.common_name({"slug": "URA3", "genbank_type": "CDS", "marker": "URA3"}) == "URA3"
 
 
 @engine

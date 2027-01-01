@@ -146,7 +146,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
     """Guides and cloning sites for guides, hairpins and tails, in this order."""
     fr = Frame(rec)
     whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
-    promoters = [f for f in top_parts(rec) if f.type == "promoter" or cards.get(slug_of(f), {}).get("feature_type") == "promoter"]
+    promoters = [f for f in top_parts(rec) if f.type == "promoter" or cards.get(slug_of(f), {}).get("genbank_type") == "promoter"]
     scaffolds = [f for f in whole if "scaffold" in slug_of(f) and "RNA" in slug_of(f)]
     out = [x for g in scaffolds if (x := _before_scaffold(rec, fr, cards, whole, promoters, g))]
     for g in scaffolds:

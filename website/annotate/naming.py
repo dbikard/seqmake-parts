@@ -237,7 +237,7 @@ def lox_inside(rec, cards: dict, finds: list[dict]) -> None:
     """A lox site put into a promoter (the mouse U6 promoter of pSico) explains most of the changes there."""
     n = len(rec.seq)
     for x in finds:
-        if x["kind"] != "difference" or cards.get(x["slug"], {}).get("feature_type") != "promoter":
+        if x["kind"] != "difference" or cards.get(x["slug"], {}).get("genbank_type") != "promoter":
             continue
         for g in top_parts(rec):
             s, e = bounds(g, n)
