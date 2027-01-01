@@ -4,9 +4,8 @@
 from plasmidpedia.check.sources import accessions
 
 
-def _part(src, xrefs=()):
-    return {"provenance": {"sequence_source": src},
-            "features": [{"qualifiers": {"db_xref": list(xrefs)}}]}
+def _part(src, records=()):
+    return {"sequence_source": src, "records": list(records)}
 
 
 def test_an_addgene_id_is_tried_first():

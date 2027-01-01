@@ -13,10 +13,11 @@ from pathlib import Path
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, VOID, XSD
 
-from plasmidpedia.build.catalog import _crosslink_parts, entry, load_retired
+from plasmidpedia.build.catalog import all_parts, load_retired
 from plasmidpedia.model import key_facts, replicons, vocabulary
 from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
-from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.model.part_format import as_list, current, is_protein
+from plasmidpedia.parts import read_part
 from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA
 
 HOSTS = json.loads((SCHEMA / "hosts.json").read_text(encoding="utf-8"))["hosts"]
@@ -65,40 +66,25 @@ def _slug_token(s: str) -> str:
     return "".join(c if c.isalnum() else "_" for c in s)
 
 
-def so_uri(so_term: str | None) -> URIRef | None:
+def so_uri(term: str | None) -> URIRef | None:
     """``"SO:0000167"`` -> the identifiers.org SO term URI."""
-    if not so_term or not so_term.startswith("SO:"):
+    if not term or not term.startswith("SO:"):
         return None
-    return URIRef(str(SO_NS) + so_term.split(":", 1)[1])
+    return URIRef(str(SO_NS) + term.split(":", 1)[1])
 
 
-def _pub_uri(ref: dict) -> URIRef | None:
-    if ref.get("pmid"):
-        return URIRef(str(PUBMED) + ref["pmid"])
-    if ref.get("doi"):
-        return URIRef("https://doi.org/" + ref["doi"])
-    if ref.get("url"):
-        return URIRef(ref["url"])
-    return None
+def _paper(said: dict) -> URIRef | None:
+    """The address of the paper that a reference or a statement names, or of another source it links to."""
+    kind, _, number = (said.get("paper") or "").partition(":")
+    address = PUBMED[number] if kind == "pmid" else f"https://doi.org/{number}" if kind == "doi" else said.get("url")
+    return URIRef(address) if address else None
 
 
-def _ref_uris(part: dict) -> list[URIRef]:
-    out = []
-    for r in part["references"]:
-        u = _pub_uri(r)
-        if u is not None:
-            out.append(u)
-    return out
-
-
-def _cited_uris(indices: list[int], refs: list[dict]) -> list[URIRef]:
-    out = []
-    for i in indices:
-        if 1 <= i <= len(refs):
-            u = _pub_uri(refs[i - 1])
-            if u is not None:
-                out.append(u)
-    return out
+def _cited(part: dict, papers: list[str | int]) -> list[URIRef]:
+    """The addresses of some of the part's references, named as its file names them (by number, or by place in the list)."""
+    by_key = {r.get("paper"): r for r in part["references"]}
+    found = (_paper(by_key[p] if isinstance(p, str) else part["references"][p - 1]) for p in papers)
+    return [x for x in found if x]
 
 
 def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
@@ -113,8 +99,8 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     g.add((p, RDFS.label, Literal(part["name"])))
     if part.get("description"):
         g.add((p, DCTERMS.description, Literal(part["description"])))
-    g.add((p, SBOL.type, SBO_PROTEIN if part["kind"] == "protein" else SBO_DNA))
-    role = so_uri(part.get("so_term"))
+    g.add((p, SBOL.type, SBO_PROTEIN if is_protein(part) else SBO_DNA))
+    role = so_uri(part["role"])
     if role is not None:
         g.add((p, SBOL.role, role))
     for syn in part["synonyms"]:
@@ -125,8 +111,7 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     g.add((p, CAT.documented, Literal(part["documented"], datatype=XSD.boolean)))
     # Part type (schema/part_types.json) and the host groups the part is
     # meant to work in (schema/hosts.json ids).
-    if part.get("part_type"):
-        g.add((p, CAT.partType, Literal(part["part_type"])))
+    g.add((p, CAT.partType, Literal(part["type"])))
     for s in part.get("subtypes") or []:
         g.add((p, CAT.subtype, Literal(s)))
     for h in part.get("hosts") or []:
@@ -136,9 +121,8 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     for name in key_facts.selected_with(part.get("marker") or ""):
         if iri := key_facts.substance_iri(name):
             g.add((p, CAT.selectedWith, URIRef(iri)))
-    if part.get("source_accession"):
-        acc = part["source_accession"]
-        g.add((p, CAT.sourceAccession, Literal(acc)))
+    for acc in part["records"]:
+        g.add((p, CAT.record, Literal(acc)))
         # Defer protein biology to the authoritative source: a first-class,
         # federatable link (UniProt's purl is its SPARQL entity IRI) rather than
         # re-annotating domains/active sites here.
@@ -158,23 +142,22 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     g.add((seq, SBOL.hasNamespace, BASE[""]))
     g.add((seq, SBOL.displayId, Literal(part["slug"] + "_sequence")))
     g.add((seq, SBOL.encoding,
-           EDAM_PROTEIN if part["kind"] == "protein" else EDAM_DNA))
-    g.add((seq, SBOL.elements, Literal(part["_seq"])))
+           EDAM_PROTEIN if is_protein(part) else EDAM_DNA))
+    g.add((seq, SBOL.elements, Literal(read_part(part["slug"])["sequence"].upper())))
     g.add((p, SBOL.hasSequence, seq))
 
     # Citations on the part
-    for u in _ref_uris(part):
+    for u in _cited(part, [r.get("paper") or i for i, r in enumerate(part["references"], 1)]):
         g.add((p, DCTERMS.references, u))
 
     # Sub-features -> SequenceFeature + Range
-    for i, c in enumerate(part["children"]):
+    for i, c in enumerate(part["features"]):
         f = PART[f"{part['slug']}_feature_{i}"]
         g.add((p, SBOL.hasFeature, f))
         g.add((f, RDF.type, SBOL.SequenceFeature))
         g.add((f, SBOL.displayId, Literal(f"{part['slug']}_feature_{i}")))
-        if c.get("label"):
-            g.add((f, DCTERMS.title, Literal(c["label"])))
-        crole = so_uri(c.get("so_term"))
+        g.add((f, DCTERMS.title, Literal(c["name"])))
+        crole = so_uri(c["role"])
         if crole is not None:
             g.add((f, SBOL.role, crole))
         rng = PART[f"{part['slug']}_feature_{i}_range"]
@@ -185,30 +168,30 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
         g.add((rng, SBOL.end, Literal(c["end"], datatype=XSD.integer)))
         g.add((rng, SBOL.orientation,
                SBOL.inline if c["strand"] == 1 else SBOL.reverseComplement))
-        for u in _cited_uris(c.get("citations", []), part["references"]):
+        for u in _cited(part, c["papers"]):
             g.add((f, DCTERMS.references, u))
 
 
 def _operator_feature(part: dict) -> URIRef | None:
     """The promoter's operator sub-feature URI (the natural inhibited/activated
     target), if it has one."""
-    for i, c in enumerate(part["children"]):
-        if c.get("so_term") == SO_OPERATOR:
+    for i, c in enumerate(part["features"]):
+        if c["role"] == SO_OPERATOR:
             return PART[f"{part['slug']}_feature_{i}"]
     return None
 
 
-def effect(slug: str, names: set[str]) -> str | None:
+def effect(part: dict, names: set[str]) -> str | None:
     """Whether the protein with these names represses or activates the part, when a statement of the part says so."""
-    said = {k for c in read_part(slug).get("functional_claims", []) if not c.get("superseded_by")
-            for k in ("repressor", "activator") if {str(x).lower() for x in key_facts.as_list((c.get("value") or {}).get(k))} & {n.lower() for n in names}}
+    said = {k for c in current(part)
+            for k in ("repressor", "activator") if {str(x).lower() for x in as_list((c.get("value") or {}).get(k))} & {n.lower() for n in names}}
     return said.pop() if len(said) == 1 else None
 
 
 def add_regulation(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     """Emit promoter<->TF regulation: the SBOL3 Interaction model (when the TF is
     a catalog part) plus the denormalized ``cat:regulatedBy`` shortcut (always).
-    ``regulated_by`` is the resolved list built by ``_crosslink_parts``."""
+    ``regulated_by`` is the resolved list built by ``catalog.all_parts``."""
     p = PART[part["slug"]]
     for partner in part.get("works_with", []):  # already both ways round
         if partner.get("slug"):
@@ -236,11 +219,11 @@ def add_regulation(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
             g.add((target, RDF.type, SBOL.SequenceFeature))
             g.add((target, SBOL.displayId,
                    Literal(f"{part['slug']}_regulated_region")))
-            role = so_uri(part.get("so_term"))
+            role = so_uri(part["role"])
             if role is not None:
                 g.add((target, SBOL.role, role))
 
-        itype, agent_role, target_role = EFFECTS[effect(part["slug"], {rb["name"], tf_slug, *by_slug[tf_slug]["synonyms"]})]
+        itype, agent_role, target_role = EFFECTS[effect(part, {rb["name"], tf_slug, *by_slug[tf_slug]["synonyms"]})]
 
         tok = _slug_token(tf_slug)
         sub = PART[f"{part['slug']}_sub_{tok}"]
@@ -267,16 +250,6 @@ def add_regulation(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
         g.add((p_target, SBOL.participant, target))
 
 
-def _claim_source_uri(source: dict) -> URIRef | None:
-    if source.get("pmid"):
-        return URIRef(str(PUBMED) + source["pmid"])
-    if source.get("doi"):
-        return URIRef("https://doi.org/" + source["doi"])
-    if source.get("url"):
-        return URIRef(source["url"])
-    return None
-
-
 def add_numbers(g: Graph, cu: URIRef, kind: str, val: dict) -> None:
     """Copy numbers and colors as numbers, so a query can compare parts. The unit stays the
     source's own: copies per cell and per chromosome are different measurements."""
@@ -294,42 +267,34 @@ def add_numbers(g: Graph, cu: URIRef, kind: str, val: dict) -> None:
         for key, pred in (("hosts", CAT.shownIn), ("not_in", CAT.shownNotIn)):
             for host in val.get(key) or []:
                 g.add((cu, pred, Literal(host)))
-    # Peaks only: 'excitation_nm' of another kind of claim is often the light somebody used.
+    # Peaks only: 'excitation_nm' of another kind of statement is often the light somebody used.
     if kind == "fluorescence":
         for key, pred in (("excitation_nm", CAT.excitationPeak), ("emission_nm", CAT.emissionPeak)):
             g.add((cu, pred, Literal(val[key])))
 
 
-def add_functional_claims(g: Graph, part: dict) -> int:
-    """Project a part's functional_claims (from its canonical JSON) into the graph
-    in the nanopublication shape: each claim is an assertion node carrying its own
-    source, who wrote it, its confidence and its verification lifecycle (analysis_status / cross_checked), so
-    the knowledge base self-describes its trust. Returns the number of claims emitted."""
-    claims = read_part(part["slug"]).get("functional_claims", [])
-    claims = [c for c in claims if not c.get("superseded_by")]    # replaced wordings stay in the JSON only
-    p = PART[part["slug"]]
-    for c in claims:
-        cu = PART[f"{part['slug']}_claim_{c['id']}"]
-        g.add((p, CAT.hasFunctionalClaim, cu))
-        g.add((cu, RDF.type, CAT.FunctionalClaim))
-        g.add((cu, CAT.claimType, Literal(c["type"])))
-        g.add((cu, RDFS.label, Literal(c["label"])))
+def add_statements(g: Graph, part: dict) -> None:
+    """What the part's page says it does. Each statement is a node with its own source, the words of that source, who wrote
+    it and whether it was checked there (the idea of nanopublications, with PROV-O)."""
+    for c in current(part):
+        cu = PART[f"{part['slug']}_statement_{c['id']}"]
+        g.add((PART[part["slug"]], CAT.hasStatement, cu))
+        g.add((cu, RDF.type, CAT.Statement))
+        g.add((cu, CAT.statementType, Literal(c["type"])))
+        g.add((cu, RDFS.label, Literal(c["says"])))
         g.add((cu, CAT.confidence, Literal(c["confidence"])))
-        # Verification lifecycle (CLAIM-MODEL.md).
-        g.add((cu, CAT.analysisStatus, Literal(c["analysis_status"])))
-        g.add((cu, CAT.crossChecked,
-               Literal(bool(c["cross_checked"]), datatype=XSD.boolean)))
-        if c.get("last_checked"):
-            g.add((cu, CAT.lastChecked, Literal(c["last_checked"], datatype=XSD.date)))
+        g.add((cu, CAT.status, Literal(c["status"])))
+        if c.get("checked"):
+            g.add((cu, CAT.checked, Literal(c["checked"], datatype=XSD.date)))
         if c.get("comment"):
             g.add((cu, RDFS.comment, Literal(c["comment"])))
         val = c.get("value") or {}
         # Lossless value + typed convenience predicates for the common kinds.
-        g.add((cu, CAT.claimValue, Literal(json.dumps(val, sort_keys=True))))
+        g.add((cu, CAT.value, Literal(json.dumps(val, sort_keys=True))))
         if c["type"] in ("dynamic_range", "repression_dynamic_range", "induction_dynamic_range") \
                 and isinstance(val.get("fold"), (int, float)):
             g.add((cu, CAT.foldChange, Literal(val["fold"], datatype=XSD.decimal)))
-        for name in key_facts.as_list(val.get("inducer")):
+        for name in as_list(val.get("inducer")):
             g.add((cu, CAT.inducer, Literal(name)))
             if iri := key_facts.substance_iri(name):
                 g.add((cu, CAT.inducerSubstance, URIRef(iri)))
@@ -338,29 +303,20 @@ def add_functional_claims(g: Graph, part: dict) -> int:
             g.add((cu, CAT.regulation, Literal(val["regulation"])))
         if c.get("type") == "constitutive":
             g.add((cu, CAT.regulation, Literal("constitutive")))
-        # Assertion provenance (the nanopublication idea, as plain PROV-O), with
-        # granular in-source locators (a quote and/or figure/table/page) so a
-        # reviewer can find the evidence, not just the paper.
-        source = c.get("source") or {}
-        src = _claim_source_uri(source)
-        if src is not None:
-            g.add((cu, DCTERMS.references, src))
-            g.add((cu, PROV.wasDerivedFrom, src))
-        if source.get("quote"):
-            g.add((cu, CAT.sourceQuote, Literal(source["quote"])))
-        if source.get("quote_source"):
-            g.add((cu, CAT.sourceQuoteFrom, Literal(source["quote_source"])))
-        for key, pred in (("figure", CAT.sourceFigure), ("table", CAT.sourceTable),
-                          ("page", CAT.sourcePage), ("section", CAT.sourceSection)):
-            if source.get(key):
-                g.add((cu, pred, Literal(source[key])))
-        prov = c.get("provenance") or {}
-        act = PART[f"{part['slug']}_claim_{c['id']}_provenance"]
+        if source := _paper(c):
+            g.add((cu, DCTERMS.references, source))
+            g.add((cu, PROV.wasDerivedFrom, source))
+        if c.get("quote"):
+            g.add((cu, CAT.sourceQuote, Literal(c["quote"])))
+            g.add((cu, CAT.sourceQuoteFrom, Literal(c.get("quote_source", "primary"))))
+        for key, pred in (("figure", CAT.sourceFigure), ("table", CAT.sourceTable), ("page", CAT.sourcePage), ("section", CAT.sourceSection)):
+            if c.get(key):
+                g.add((cu, pred, Literal(c[key])))
+        act = PART[f"{part['slug']}_statement_{c['id']}_provenance"]
         g.add((cu, PROV.wasGeneratedBy, act))
         g.add((act, RDF.type, PROV.Activity))
-        if prov.get("agent"):
-            g.add((act, CAT.agent, Literal(prov["agent"])))
-    return len(claims)
+        if c.get("by"):
+            g.add((act, CAT.agent, Literal(c["by"])))
 
 
 def add_replicons(g: Graph, data: dict, by_slug: dict) -> None:
@@ -490,12 +446,12 @@ def _bind(g: Graph) -> None:
 
 def part_turtle(part: dict, by_slug: dict[str, dict]) -> str:
     """Turtle for a single part's subgraph (Component + sequence + features +
-    regulation + functional claims) -- the per-part RDF download on its page."""
+    regulation + statements) -- the per-part RDF download on its page."""
     g = Graph()
     _bind(g)
     add_part(g, part, by_slug)
     add_regulation(g, part, by_slug)
-    add_functional_claims(g, part)
+    add_statements(g, part)
     return g.serialize(format="turtle")
 
 
@@ -509,7 +465,7 @@ def build_graph(parts: list[dict], coll_meta: dict) -> Graph:
     for p in parts:
         add_regulation(g, p, by_slug)
     for p in parts:
-        add_functional_claims(g, p)
+        add_statements(g, p)
     add_collections(g, parts, coll_meta)
     add_replicons(g, replicons.load(), by_slug)
     add_retired(g, load_retired())
@@ -550,22 +506,10 @@ def _write_jsonld(g: Graph, path: Path) -> None:
                     encoding="utf-8")
 
 
-def linked_parts() -> list[dict]:
-    """The entry of every part, with its regulators and partners resolved."""
-    parts = sorted((entry(f) for f in part_files()), key=lambda p: p["slug"])
-    _crosslink_parts(parts)
-    return parts
-
-
 def load_graph() -> tuple[Graph, list[dict]]:
-    """Read every part, link them to each other and build the RDF
-    graph. Shared by ``main`` and the tests."""
-    parts = linked_parts()
-
-    coll_file = DATA / "collections.json"
-    coll_meta = json.loads(coll_file.read_text(encoding="utf-8")) \
-        if coll_file.exists() else {}
-    return build_graph(parts, coll_meta), parts
+    """The graph of the whole catalog, and the entry of every part it was made from."""
+    parts = all_parts()
+    return build_graph(parts, json.loads((DATA / "collections.json").read_text(encoding="utf-8"))), parts
 
 
 def main() -> None:

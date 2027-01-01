@@ -3,7 +3,7 @@
 A standalone sourcing helper for authoring parts (see AUTHORING.md): find a
 plasmid that carries a sequence you need, fetch its annotated GenBank, and
 extract the part region from it — recording the Addgene id in the part's
-``provenance.sequence_source``.
+``sequence_source``.
 
 The catalog API is **not keyless** — it needs a Developers API token. Set it in
 the environment as ``ADDGENE_TOKEN``; without it the tool exits with a clear

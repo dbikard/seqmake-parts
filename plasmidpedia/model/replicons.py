@@ -50,8 +50,8 @@ def for_part(slug: str, data: dict) -> dict | None:
 
 def misplaced(name: str, part: dict) -> list[str]:
     """A part that says itself what its origin is compatible with: the table of origins would not know."""
-    return [f"{name}: claim {c['id']!r} says which origins are compatible: write the pair in data/replicons.json instead"
-            for c in part.get("functional_claims", []) if c.get("type") == "incompatibility_group"
+    return [f"{name}: statement {c['id']!r} says which origins are compatible: write the pair in data/replicons.json instead"
+            for c in part.get("statements", []) if c.get("type") == "incompatibility_group"
             and {"compatible_with", "incompatible_with"} & set(c.get("value") or {})]
 
 

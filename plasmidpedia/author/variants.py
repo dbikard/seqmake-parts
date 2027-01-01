@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import re
 
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.variants import changes, is_change, load, originals, problem
 from plasmidpedia.parts import write_part
 
@@ -19,8 +20,7 @@ def features_for(part: dict, original: dict) -> list[dict]:
     found = changes(original["sequence"].upper(), part["sequence"].upper())
     if not found:
         return []
-    protein = part["molecule_type"] == "protein"
-    name = original["features"][0]["qualifiers"]["label"][0]
+    protein, name = is_protein(part), original["name"]
     short = re.sub(r" \([^()]*\)$", "", name) if len(name) > 20 else name
     say = (lambda s: "-".join(_AA.get(x, x) for x in s)) if protein else str
     groups: list[list] = []
@@ -43,8 +43,7 @@ def features_for(part: dict, original: dict) -> list[dict]:
             label, note, s, e = f"lacks {old} (present in {short})", f"{say(old)}, between these two in {name}, is missing here.", s - 1, s + 1
         else:
             continue
-        out.append({"type": "misc_feature", "start": s, "end": e, "strand": 1, "qualifiers": {
-            "label": [label], "parent": [part["features"][0]["qualifiers"]["label"][0]], "note": [note]}})
+        out.append({"name": label, "type": "misc_feature", "start": s, "end": e, "note": note})
     return out
 
 
@@ -62,9 +61,6 @@ def main() -> None:
                 print(f"{p['slug']}: too different from {olds[-1]['slug']} to annotate")
             continue
         new = features_for(p, olds[-1])
-        print(f"{p['slug']} <- {olds[-1]['slug']}: {'; '.join(f['qualifiers']['label'][0] for f in new)}")
+        print(f"{p['slug']} <- {olds[-1]['slug']}: {'; '.join(f['name'] for f in new)}")
         if a.write:
-            data = {k: v for k, v in p.items() if k != "_file"}
-            keep = [f for f in data["features"][1:] if not is_change((f["qualifiers"].get("label") or [""])[0])]
-            data["features"] = [data["features"][0], *keep, *new]
-            write_part(data, p["_file"])
+            write_part({**p, "features": [*(f for f in p.get("features", []) if not is_change(f["name"])), *new]})

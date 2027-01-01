@@ -41,8 +41,7 @@ def test_ordinary_names_are_not_taken_for_accessions():
     "Source-verified to PDB 8RMO chain F",
 ])
 def test_the_page_names_the_record_not_our_scripts(text):
-    note = {"features": [{"qualifiers": {"label": ["x"], "note": [text]}}]}
-    assert c.workshop_talk({"provenance": {"sequence_source": text}}) and c.workshop_talk(note)
+    assert c.workshop_talk({"sequence_source": text}) and c.workshop_talk({"features": [{"name": "x", "note": text}]})
 
 
 @pytest.mark.parametrize("text", [
@@ -52,7 +51,7 @@ def test_the_page_names_the_record_not_our_scripts(text):
     "M21778, 10 differences over 2,239 bp (99.55% the same), no gaps",
 ])
 def test_a_plain_source_passes(text):
-    assert c.workshop_talk({"provenance": {"sequence_source": text}}) == []
+    assert c.workshop_talk({"sequence_source": text}) == []
 
 
 def test_no_part_talks_of_our_scripts():

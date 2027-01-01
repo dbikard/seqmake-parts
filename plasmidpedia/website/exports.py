@@ -23,6 +23,7 @@ from Bio.SeqFeature import SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
 
 from plasmidpedia.model.addresses import PART_IRI
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.parts import genbank_file, part_files, read_parts
 from plasmidpedia.paths import ASSETS, PAGES
 
@@ -38,11 +39,10 @@ def parts() -> list[dict]:
     signs = json.loads((PAGES / "type_signs.json").read_text(encoding="utf-8"))
     out = []
     for p in read_parts():
-        protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
+        protein, seq = is_protein(p), p["sequence"].upper().rstrip("*")
         if len(seq) >= (MIN_PROTEIN if protein else MIN_DNA):
-            main = p["features"][0]
-            out.append({"slug": p["slug"], "name": main["qualifiers"]["label"][0], "type": main["type"], "protein": protein,
-                        "color": signs[p["part_type"]]["color"], "about": " ".join(p["description"].split()), "seq": seq})
+            out.append({"slug": p["slug"], "name": p["name"], "type": p["genbank_type"], "protein": protein,
+                        "color": signs[p["type"]]["color"], "about": " ".join(p["description"].split()), "seq": seq})
     return sorted(out, key=lambda p: p["name"].lower())
 
 

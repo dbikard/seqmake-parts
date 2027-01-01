@@ -75,7 +75,7 @@ def copies(replicon: dict, parts: dict, measured) -> list[tuple[str, str]]:
     where there are several. An origin measured outside the range of the ones before it stands apart: pUC beside ColE1."""
     out = []
     for s in replicon["parts"]:
-        if s not in parts or parts[s]["part_type"] != "origin" or not (m := measured(parts[s])):
+        if s not in parts or parts[s]["type"] != "origin" or not (m := measured(parts[s])):
             continue
         seen = [float(n) for x in m for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"± *[\d.]+", "", x["copies"].replace(",", "")))]
         low, high = min(seen), max(seen)
@@ -89,7 +89,7 @@ def measurements(replicon: dict, parts: dict, measured, papers: dict) -> str:
     """Every copy number measured with the origins of a replicon: the plasmid, the host and the paper."""
     out = []
     for s in replicon["parts"]:
-        if s not in parts or parts[s]["part_type"] != "origin":
+        if s not in parts or parts[s]["type"] != "origin":
             continue
         for x in measured(parts[s]):
             p = papers.get(x["source"].removeprefix("PMID "))

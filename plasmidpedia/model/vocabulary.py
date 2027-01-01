@@ -9,7 +9,7 @@ from __future__ import annotations
 
 # class, link (to another resource) or value (a text, number, date)
 TERMS: dict[str, tuple[str, str, str]] = {
-    "FunctionalClaim": ("class", "Statement", "One statement about what a part does, with its source and how it was checked."),
+    "Statement": ("class", "Statement", "One statement about what a part does, with its source and how it was checked."),
     "Replicon": ("class", "Replicon", "A plasmid origin with what it needs to replicate. Several parts can belong to one replicon."),
     "RepliconPair": ("class", "Pair of replicons", "Two replicons and whether both can be kept in one cell of a given host."),
     # parts
@@ -18,7 +18,7 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "subtype": ("value", "subtype", "A narrower kind the part belongs to, from the list of its part type in schema/part_types.json."),
     "documented": ("value", "documented", "Whether the part has a page written at length."),
     "retired": ("value", "retired on", "The day a part was withdrawn."),
-    "sourceAccession": ("value", "source accession", "The public record a sequence comes from, as database:accession."),
+    "record": ("value", "record", "A database record of this very element, as database:accession."),
     "host": ("value", "host", "An organism or group of organisms, from schema/hosts.json: where a part is meant to work, or where a pair of replicons was tested."),
     "hostTaxon": ("link", "host taxon", "The same organism in the NCBI Taxonomy."),
     "selectedWith": ("link", "selected with", "For a resistance gene, the substance it is selected with, in ChEBI."),
@@ -26,14 +26,13 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "regulates": ("link", "regulates", "From a regulator to a part it controls."),
     "regulatedBy": ("link", "regulated by", "From a part to the regulator that controls it."),
     "regulatedByName": ("value", "regulated by (name)", "The name of a regulator that is not a part of the catalog."),
-    "hasFunctionalClaim": ("link", "has statement", "From a part to a statement about it."),
+    "hasStatement": ("link", "has statement", "From a part to a statement about it."),
     # statements
-    "claimType": ("value", "statement type", "What kind of statement it is, from schema/claim_types.json."),
-    "claimValue": ("value", "statement value", "The whole value of the statement as JSON; the numbers and names below are taken from it."),
+    "statementType": ("value", "statement type", "What kind of statement it is, from schema/statement_types.json."),
+    "value": ("value", "value", "The whole value of the statement as JSON; the numbers and names below are taken from it."),
     "confidence": ("value", "confidence", "How well the source supports the statement: low, medium or high."),
-    "analysisStatus": ("value", "check status", "'verified', 'pending', 'sources-pending' or 'flagged'."),
-    "crossChecked": ("value", "cross-checked", "Whether a second reader confirmed the statement in its source."),
-    "lastChecked": ("value", "last checked", "The day of the last check."),
+    "status": ("value", "status", "'verified', 'pending', 'sources-pending' or 'flagged'."),
+    "checked": ("value", "checked on", "The day of the last check."),
     "sourceQuote": ("value", "quote", "The passage of the source, word for word."),
     "sourceQuoteFrom": ("value", "quote taken from", "'primary' when the quote was read in the paper itself, 'review' in a review."),
     "sourceFigure": ("value", "figure", "Figure of the source."),

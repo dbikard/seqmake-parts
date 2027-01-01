@@ -138,7 +138,7 @@ def _past_promoters(rec, o, cards: dict):
     for f in top_parts(rec):
         site = re.match("Gateway_att[LR]", slug_of(f))         # an insert starts behind the site it was cloned with
         ires = "IRES" in slug_of(f) and _size(f) >= 300        # it brings a start codon along in its last bases
-        if (site or f.location.strand == o.strand and (ires or cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron"))) and bounds(f, n)[0] <= bounds(f, n)[1]:
+        if (site or f.location.strand == o.strand and (ires or cards.get(slug_of(f), {}).get("genbank_type") in ("promoter", "intron"))) and bounds(f, n)[0] <= bounds(f, n)[1]:
             x, y = bounds(f, n)
             e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
             spots.append((e - _size(f), e - (2 if site else 12 if ires else 0)))         # the ATG may begin with the last bases of a site
@@ -179,7 +179,7 @@ def _cut_by_intron(rec, o, cards: dict) -> bool:
         return False
     first, last = (o.start, o.end - 1) if st == 1 else (o.end - 1, o.start)       # first and last base, 0-based
     for f in top_parts(rec):
-        if cards.get(slug_of(f), {}).get("feature_type") != "intron" or f.location.strand != st:
+        if cards.get(slug_of(f), {}).get("genbank_type") != "intron" or f.location.strand != st:
             continue
         s, e = bounds(f, n)
         if s > e:
@@ -555,7 +555,7 @@ def _expressed(rec, strand, segs, cards: dict) -> float:
     for f in top_parts(rec):
         if f.location.strand != strand or is_piece_of_part(f, cards):
             continue
-        kind = cards.get(slug_of(f), {}).get("feature_type")
+        kind = cards.get(slug_of(f), {}).get("genbank_type")
         s, e = bounds(f, n)
         if kind == "promoter" and ((lo - e if strand == 1 else s - hi) % n) <= 400:
             into = True

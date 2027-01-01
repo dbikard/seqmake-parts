@@ -19,6 +19,6 @@ def test_a_wrong_title_author_year_or_doi_is_told():
     assert differences({**REF, "doi": "10.1234/wrong"}, REAL) == ["DOI 10.1234/wrong is 10.1093/nar/12.24.9415"]
 
 
-def test_a_paper_that_only_a_claim_cites_is_told():
-    part = {"references": [{"pubmed_id": "1"}], "functional_claims": [{"id": "a", "source": {"pmid": "1"}}, {"id": "b", "source": {"pmid": "3"}}]}
-    assert cited_only(part) == ["3"]
+def test_a_paper_that_only_a_statement_cites_is_told():
+    part = {"references": ["pmid:1"], "statements": [{"id": "a", "paper": "pmid:1"}, {"id": "b", "paper": "pmid:3"}]}
+    assert cited_only(part) == ["pmid:3"]

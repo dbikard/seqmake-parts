@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from plasmidpedia.build.catalog import _crosslink_parts
+from plasmidpedia.build.catalog import _link
 from plasmidpedia.paths import BUILT
 
 
@@ -13,16 +13,16 @@ def _part(slug, name, works_with=()):
 
 
 def test_a_partner_named_on_one_side_shows_on_both():
-    end, enzyme, other = _part("end_L", "left end", ["Transposase X"]), _part("tnpX", "transposase X"), _part("o", "other")
-    _crosslink_parts([end, enzyme, other])
+    end, enzyme, other = _part("end_L", "left end", ["tnpX"]), _part("tnpX", "transposase X"), _part("o", "other")
+    _link([end, enzyme, other])
     assert end["works_with"] == [{"name": "transposase X", "slug": "tnpX"}]
     assert enzyme["works_with"] == [{"name": "left end", "slug": "end_L"}]
     assert other["works_with"] == []
 
 
-def test_naming_each_other_by_slug_and_by_name_gives_one_link():
-    a, b = _part("att_B", "att B", ["att_P"]), _part("att_P", "att P", ["att B"])
-    _crosslink_parts([a, b])
+def test_naming_each_other_gives_one_link():
+    a, b = _part("att_B", "att B", ["att_P"]), _part("att_P", "att P", ["att_B"])
+    _link([a, b])
     assert [x["slug"] for x in a["works_with"]] == ["att_P"] and [x["slug"] for x in b["works_with"]] == ["att_B"]
 
 

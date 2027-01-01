@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 
 from plasmidpedia.check.descriptions import problems
+from plasmidpedia.model.part_format import as_list, pubmed_number
 from plasmidpedia.parts import part_file, part_files, read_file
 from plasmidpedia.paths import ROOT, SCHEMA
 
@@ -66,14 +67,13 @@ def section_key(heading: str) -> str:
 def iter_fields(rec: dict, md_text: str | None):
     """Yield ``(field, text)`` for every reviewable text of a part. ``.md`` text is
     yielded per section as ``md#<Heading>`` (``md`` for the summary)."""
-    yield "description", rec.get("description") or ""
-    prov = rec.get("provenance") or {}
+    yield "description", rec["description"]
     for k in PROVENANCE_TEXT:
-        if isinstance(prov.get(k), str):
-            yield k, prov[k]
-    for i, ft in enumerate(rec.get("features") or []):
-        for note in (ft.get("qualifiers") or {}).get("note") or []:
-            yield (f"features[{i - 1}].note" if i else "note"), note
+        if rec.get(k):
+            yield k, rec[k]
+    for field, said in (("note", rec), *((f"features[{i}].note", ft) for i, ft in enumerate(rec.get("features", [])))):
+        for note in as_list(said.get("note")):
+            yield field, note
     if md_text is not None:
         for h, s, e in md_sections(md_text):
             yield (f"md#{h}" if h else "md"), md_text[s:e]
@@ -153,13 +153,9 @@ def check_part(rec: dict, md_text: str | None) -> list[dict]:
     return [*_forbidden_words(rec, md_text), *_description(rec), *_source(rec), *_notes(rec), *_page(rec, md_text), *_uncited(rec, md_text)]
 
 
-def _main_qualifiers(rec: dict) -> dict:
-    return (rec.get("features") or [{}])[0].get("qualifiers") or {}
-
-
 def _forbidden_words(rec: dict, md_text: str | None):
     """Sentences that tell the history of the part, where its bases came from, or who made it."""
-    sourced = set(ACCESSION.findall((rec.get("provenance") or {}).get("sequence_source") or ""))
+    sourced = set(ACCESSION.findall(rec.get("sequence_source", "")))
     told = set()
     for field, text in iter_fields(rec, md_text):
         found = [("no-change-history", m, "states how the part changed") for rx in HISTORY for m in rx.finditer(text)]
@@ -177,17 +173,16 @@ def _forbidden_words(rec: dict, md_text: str | None):
 
 
 def _description(rec: dict):
-    text = (rec.get("description") or "").strip()
-    for why in problems((_main_qualifiers(rec).get("label") or [rec["slug"]])[0], text):
-        yield _f(rec["slug"], "description-for-a-reader", "description", text or "(empty)", why)
+    for why in problems(rec["name"], rec["description"]):
+        yield _f(rec["slug"], "description-for-a-reader", "description", rec["description"] or "(empty)", why)
 
 
 def _source(rec: dict):
     """The source of the sequence names a deposit, and where in it the part lies."""
-    src = (rec.get("provenance") or {}).get("sequence_source") or ""
+    src = rec.get("sequence_source", "")
     if not (ACCESSION.search(src) or SOURCE_WORDS.search(src)):
         why = "names no accession, paper or registry entry"
-    elif rec.get("molecule_type") == "DNA" and len(rec.get("sequence") or "") > 60 \
+    elif rec["molecule"] == "DNA" and len(rec["sequence"]) > 60 \
             and NUC_ACCESSION.search(src) and not WHOLE_RECORD.search(src) and not SPAN.search(src):
         why = "gives no span (coordinates) in the cited deposit"
     else:
@@ -196,7 +191,7 @@ def _source(rec: dict):
 
 
 def _notes(rec: dict):
-    for note in _main_qualifiers(rec).get("note") or []:
+    for note in as_list(rec.get("note")):
         if len(note) > NOTE_MAX:
             yield _f(rec["slug"], "note-concise", "note", note[:80] + "...", f"main-feature note is {len(note)} characters (> {NOTE_MAX})")
 
@@ -210,8 +205,7 @@ def _page(rec: dict, md_text: str | None):
 
 def _uncited(rec: dict, md_text: str | None):
     """Papers that the text cites and the record does not list."""
-    known = {str(r["pubmed_id"]) for r in rec.get("references") or [] if r.get("pubmed_id")}
-    known |= {str(c["source"]["pmid"]) for c in rec.get("functional_claims") or [] if (c.get("source") or {}).get("pmid")}
+    known = {pubmed_number(k) for k in (*(r for r in rec.get("references", []) if isinstance(r, str)), *(s.get("paper") for s in rec.get("statements", [])))}
     for field, text in iter_fields(rec, md_text):
         if field == "description" or field in PROVENANCE_TEXT:
             continue
@@ -219,7 +213,7 @@ def _uncited(rec: dict, md_text: str | None):
             pmid = m.group(1) or m.group(2)
             if pmid not in known:
                 known.add(pmid)         # each once
-                yield _f(rec["slug"], "cited-in-references", field, f"PMID {pmid}", "cited in the text but in no reference or claim source")
+                yield _f(rec["slug"], "cited-in-references", field, f"PMID {pmid}", "cited in the text but in no reference or statement")
 
 
 def review(slugs: list[str] | None = None, root: Path = ROOT) -> list[dict]:

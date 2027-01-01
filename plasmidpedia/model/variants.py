@@ -19,7 +19,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_file
+from plasmidpedia.model.part_format import links
+from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import ROOT
 
 MAX_GAP, MIN_IDENTITY, MIN_SHARED = 12, 0.75, 0.25
@@ -100,7 +101,7 @@ def undo(variant: str, features: list[dict]) -> str | None:
     """``variant`` with every annotated change undone; None when a name contradicts the sequence."""
     edits = []
     for f in features:
-        found = change((f["qualifiers"].get("label") or [""])[0])
+        found = change(f["name"])
         if not found:
             continue
         (old, new), s, e = found, f["start"], f["end"]
@@ -130,24 +131,16 @@ def unexplained(original: str, variant: str, features: list[dict]) -> str | None
 
 
 def load(root: Path = ROOT) -> dict[str, dict]:
-    parts = {}
-    for f in part_files(root):
-        parts[f.stem] = {**read_file(f), "_file": f}
-    return parts
+    return {p["slug"]: p for p in read_parts(root)}
 
 
 def originals(part: dict, parts: dict[str, dict]) -> list[dict]:
     """The parts it descends from through ``variant_of``, the furthest first."""
-    names = {}
-    for p in parts.values():
-        q = p["features"][0]["qualifiers"]
-        for n in (p["slug"], *q.get("label", [])):
-            names.setdefault(n.lower(), p)
     out, todo = [], [part]
     while todo:
-        for n in todo.pop(0)["features"][0]["qualifiers"].get("variant_of", []):
-            p = names.get(n.lower())
-            if p and p is not part and p not in out and p["molecule_type"] == part["molecule_type"]:
+        for slug in links(todo.pop(0), "variant_of"):
+            p = parts.get(slug)
+            if p and p is not part and p not in out and p["molecule"] == part["molecule"]:
                 out.append(p)
                 todo.append(p)
     return out[::-1]
@@ -155,6 +148,6 @@ def originals(part: dict, parts: dict[str, dict]) -> list[dict]:
 
 def problem(part: dict, parts: dict[str, dict]) -> str | None:
     """None when the part's annotated changes lead back to a part it is a variant of."""
-    wrong = [unexplained(o["sequence"].upper(), part["sequence"].upper(), part["features"])
+    wrong = [unexplained(o["sequence"].upper(), part["sequence"].upper(), part.get("features", []))
              for o in originals(part, parts)]
     return wrong[-1] if wrong and all(wrong) else None

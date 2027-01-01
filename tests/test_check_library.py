@@ -9,15 +9,12 @@ OPERATOR = "AATTGTGAGCGGATAACAATT"                             # 21 bp
 
 
 def _part(slug, seq, ftype="promoter", documented=False, synonyms=(), children=(),
-          protein=False, refs=False, **links):
-    q = {"label": [slug], "synonym": list(synonyms), **{k: [v] for k, v in links.items()}}
-    feats = [{"type": ftype, "start": 0, "end": len(seq), "strand": 1, "qualifiers": q}]
-    feats += [{"type": (c[4] if len(c) > 4 else "protein_bind"), "start": c[1], "end": c[2], "strand": 1,
-               "qualifiers": {"label": [c[0]], "parent": [c[3] or slug]}}
-              for c in children]
-    return documented, {"slug": slug, "molecule_type": "protein" if protein else "DNA",
-                    "sequence": seq, "features": feats,
-                    "references": [{"title": "t"}] if refs else []}
+          protein=False, sourced=False, **links):
+    feats = [{"name": c[0], "type": (c[4] if len(c) > 4 else "protein_bind"), "start": c[1], "end": c[2],
+              **({"inside": c[3]} if c[3] else {})} for c in children]
+    return documented, {"slug": slug, "name": slug, "synonyms": list(synonyms), "links": links, "genbank_type": ftype,
+                        "molecule": "protein" if protein else "DNA", "sequence": seq, "features": feats,
+                        "sequence_source": "J01830" if sourced else ""}
 
 
 def _catalog(tmp_path, *parts, manifest=True):
@@ -26,8 +23,8 @@ def _catalog(tmp_path, *parts, manifest=True):
         if documented:
             (tmp_path / "parts" / f"{d['slug']}.md").write_text("A page.")
     rows = [{"slug": d["slug"], "name": d["slug"],
-             "synonyms": d["features"][0]["qualifiers"]["synonym"],
-             "sourced": bool(d["references"])} for _, d in parts]
+             "synonyms": d["synonyms"],
+             "sourced": bool(d["sequence_source"])} for _, d in parts]
     for f in ("catalog.json", "index.json"):
         (tmp_path / "built").mkdir(exist_ok=True)
         (tmp_path / "built" / f).write_text(json.dumps({"parts": rows if manifest else rows[1:]}))
@@ -143,10 +140,8 @@ def test_predicted_boxes_must_be_what_the_criteria_give(tmp_path):
     def promoter(boxes, label_suffix=" (predicted)", ev="predicted"):
         documented, d = _part("Ptest", seq)
         for lab, start, kind in boxes:
-            d["features"].append({"type": "regulatory", "start": start, "end": start + 6,
-                                  "strand": 1, "qualifiers": {
-                                      "label": [lab + label_suffix], "parent": ["Ptest"],
-                                      "regulatory_class": [kind], "evidence": [ev]}})
+            d["features"].append({"name": lab + label_suffix, "type": "regulatory", "start": start, "end": start + 6,
+                                  "regulatory_class": kind, "evidence": ev})
         return documented, d
 
     good = [("-35", 21, "minus_35_signal"), ("-10", 44, "minus_10_signal")]
@@ -193,10 +188,10 @@ def test_retired_entry_needs_a_reason_and_an_iso_date(tmp_path):
 
 
 def test_a_vendor_map_is_not_a_sequence_source(tmp_path):
-    documented, d = _part("Pa", PROMOTER, refs=True)  # refs: the fixture manifest says sourced
-    d["provenance"] = {"sequence_source": "pDONR221 (SnapGene map), positions 1-46"}
+    documented, d = _part("Pa", PROMOTER, sourced=True)
+    d["sequence_source"] = "pDONR221 (SnapGene map), positions 1-46"
     assert _kinds(_catalog(tmp_path, (documented, d))) == ["[source]"]
-    d["provenance"] = {"sequence_source": "J01830 1546..1591"}
+    d["sequence_source"] = "J01830 1546..1591"
     assert _catalog(tmp_path, (documented, d)) == []
 
 
@@ -236,16 +231,15 @@ O1 = "ACTCTATCATTGATAGAGT"
 
 def _operator_part(slug="tetO1", seq=O1):
     documented, d = _part(slug, seq, ftype="protein_bind")
-    d["features"][0]["qualifiers"]["db_xref"] = ["SO:0000057"]
+    d["role"] = "SO:0000057"
     return documented, d
 
 
 def _promoter_with(label, start, seq, component=True, strand=1, ftype="protein_bind"):
     documented, d = _part("Pop", seq)
-    d["features"].append({"type": ftype, "start": start, "end": start + 19, "strand": strand,
-                          "qualifiers": {"label": [label], "parent": ["Pop"]}})
+    d["features"].append({"name": label, "type": ftype, "start": start, "end": start + 19, "strand": strand})
     if component:
-        d["features"][0]["qualifiers"]["component"] = ["tetO1"]
+        d["links"] = {"component": "tetO1"}
     return documented, d
 
 

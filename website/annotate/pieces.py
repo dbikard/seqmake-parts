@@ -257,7 +257,7 @@ def _first_exons(rec, cards: dict, seqs: dict, parts: list, whole_slugs: set) ->
     out = []
     for f in parts:
         slug, c = slug_of(f), cards.get(slug_of(f), {})
-        if c.get("feature_type") != "CDS" or not is_piece_of_part(f, cards) or f.qualifiers.get("split") or slug in whole_slugs or c.get("marker") or slug.startswith("lacZ"):
+        if c.get("genbank_type") != "CDS" or not is_piece_of_part(f, cards) or f.qualifiers.get("split") or slug in whole_slugs or c.get("marker") or slug.startswith("lacZ"):
             continue
         if two := first_exon(f, (seqs.get(slug) or ("", ""))[1], rec):
             a, b, x, y, same = two
@@ -296,7 +296,7 @@ def _nearly_whole(p: Piece) -> list[dict]:
     if len(p.stretches) == 2 and not p.card.get("coding"):
         return _in_two_pieces(p)
     lost = [f"first {first:,}"] * (first >= 15) + [f"last {last:,}"] * (last >= 15)
-    if len(p.stretches) > 1 or p.card.get("feature_type") != "CDS" or not p.card.get("coding") or not lost:
+    if len(p.stretches) > 1 or p.card.get("genbank_type") != "CDS" or not p.card.get("coding") or not lost:
         return []
     told = p.told(f"{p.name} without its {_join(lost)} bases", f"Positions {p.a:,}\u2013{p.b:,} of the {p.bp:,} are here{_with_changes(p.f)}.", 66,
                   minor=max(first, last) < 30 or (p.a > 1 and p.b == p.bp and p.a <= 151 and _runs_in(p.f, p.rec)))
@@ -386,7 +386,7 @@ def _one_stretch(p: Piece) -> list[dict]:
         if rest:
             if instead := _with_the_rest(p, rest, told):
                 return [instead]
-        elif c.get("feature_type") == "promoter" and p.b == p.bp and p.share >= 0.5:
+        elif c.get("genbank_type") == "promoter" and p.b == p.bp and p.share >= 0.5:
             # a part may be the shortened form of an intron whose other half stands further up
             if "intron" not in p.slug or p.slug.startswith(("CAG", "PCAG")):
                 told["title"] = f"{p.name} without its first {p.a - 1:,} bases"
@@ -489,7 +489,7 @@ def _around_it(p: Piece, told: dict) -> None:
     if p.b < p.bp - 30 and re.search("GTAAGTTTAAA|GTAAGTTTGAT", str(behind)):       # the synthetic introns of worm vectors
         told |= {"title": f"An exon of {p.name}", "text": f"These {_size(f):,} bp are positions {p.a:,}\u2013{p.b:,} of {p.name}. "
                  "A synthetic intron of the kind used in worm vectors follows, so the gene goes on behind it."}
-    if c.get("feature_type") == "CDS" and p.a <= 3 and p.b < p.bp - 30 and "source" not in told and _stops_after(f, rec) and not _runs_in(f, rec):
+    if c.get("genbank_type") == "CDS" and p.a <= 3 and p.b < p.bp - 30 and "source" not in told and _stops_after(f, rec) and not _runs_in(f, rec):
         told["text"] += " It starts at the start codon and a stop codon follows."
     if p.a > 60 and p.b >= p.bp - 3 and _stops_after(f, rec) and (ahead := _frame_before(f, rec)) >= 60:
         read = _translate(rec, str(p.before(3 * ahead))) if 3 * ahead < n else ""

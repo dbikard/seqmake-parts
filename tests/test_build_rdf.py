@@ -51,40 +51,38 @@ def test_regulation_is_modeled_both_ways():
 
 def test_no_direction_is_guessed():
     """An activator is never said to repress: without a statement that gives the direction, the interaction is a control."""
-    assert effect("TRE_promoter", {"rtTA"}) == "activator"
-    assert effect("PLtetO-1", {"tetR"}) == "repressor"
-    assert effect("PtetR_pIMAY", {"TetR"}) is None
+    assert effect(read_part("TRE_promoter"), {"rtTA"}) == "activator"
+    assert effect(read_part("PLtetO-1"), {"tetR"}) == "repressor"
+    assert effect(read_part("PtetR_pIMAY"), {"TetR"}) is None
 
 
-def test_functional_claims_are_projected_with_provenance():
+def test_statements_are_projected_with_their_source():
     g, _ = load_graph()
     PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
-    # PphlF's DAPG inducer claim, with its source + confidence + verification lifecycle.
-    claim = PART["PphlF_claim_inducer"]
-    assert (PART.PphlF, CAT.hasFunctionalClaim, claim) in g
-    assert (claim, CAT.claimType, rdflib.Literal("inducer")) in g
+    # the inducer of PphlF is DAPG
+    claim = PART["PphlF_statement_inducer"]
+    assert (PART.PphlF, CAT.hasStatement, claim) in g
+    assert (claim, CAT.statementType, rdflib.Literal("inducer")) in g
     assert (claim, CAT.confidence, rdflib.Literal("high")) in g
-    # Verified: a second agent found it in the cited paper (see VerifiedClaimQuoteShape).
-    assert (claim, CAT.analysisStatus, rdflib.Literal("verified")) in g
-    assert (claim, CAT.crossChecked, rdflib.Literal(True)) in g
+    # Verified: a second agent found it in the cited paper (see plasmidpedia/check/shapes.ttl).
+    assert (claim, CAT.status, rdflib.Literal("verified")) in g
     src = rdflib.URIRef("https://identifiers.org/pubmed:28005347")
     assert (claim, PROV.wasDerivedFrom, src) in g
     # granular source: a verbatim quote travels with the citation
-    assert any(g.objects(claim, CAT.sourceQuote)), "claim should carry a source quote"
+    assert any(g.objects(claim, CAT.sourceQuote)), "it should carry a source quote"
     # the dynamic-range claim exposes a typed numeric fold-change
-    fold = PART["PphlF_claim_repression_dynamic_range"]
+    fold = PART["PphlF_statement_repression_dynamic_range"]
     assert (fold, CAT.foldChange, rdflib.Literal(85, datatype=rdflib.XSD.decimal)) in g
 
 
-def test_replaced_claims_are_not_projected(monkeypatch):
+def test_replaced_statements_are_not_projected():
     part = read_part("PphlF")
-    kept = part["functional_claims"][0]
-    part["functional_claims"] = [kept, {**kept, "id": "old_wording", "superseded_by": kept["id"]}]
-    monkeypatch.setattr(rdf, "read_part", lambda slug: part)
+    kept = part["statements"][0]
+    part["statements"] = [kept, {**kept, "id": "old_wording", "replaced_by": kept["id"]}]
     g = rdflib.Graph()
-    rdf.add_functional_claims(g, {"slug": "PphlF"})
-    assert (None, CAT.hasFunctionalClaim, PART[f"PphlF_claim_{kept['id']}"]) in g
-    assert (None, CAT.hasFunctionalClaim, PART["PphlF_claim_old_wording"]) not in g
+    rdf.add_statements(g, part)
+    assert (None, CAT.hasStatement, PART[f"PphlF_statement_{kept['id']}"]) in g
+    assert (None, CAT.hasStatement, PART["PphlF_statement_old_wording"]) not in g
 
 
 def test_serialization_is_deterministic():

@@ -34,32 +34,32 @@ SBO:0000170 stimulation, or SBO:0000168 control when no statement of the part gi
 ## Find every IPTG-inducible promoter
 ```sparql
 SELECT ?part WHERE {
-  ?part cat:hasFunctionalClaim ?c .
-  ?c cat:inducer ?inducer .
+  ?part cat:hasStatement ?s .
+  ?s cat:inducer ?inducer .
   FILTER(CONTAINS(?inducer, "IPTG"))
 }
 ```
 …or group the whole catalog by inducer:
 ```sparql
 SELECT ?inducer (COUNT(?part) AS ?n) WHERE {
-  ?part cat:hasFunctionalClaim ?c . ?c cat:inducer ?inducer .
+  ?part cat:hasStatement ?s . ?s cat:inducer ?inducer .
 } GROUP BY ?inducer ORDER BY DESC(?n)
 ```
 
 ## Selection markers and what they confer
 ```sparql
 SELECT ?part ?statement WHERE {
-  ?part cat:hasFunctionalClaim ?c .
-  ?c cat:claimType "selection_marker" ; rdfs:label ?statement .
+  ?part cat:hasStatement ?s .
+  ?s cat:statementType "selection_marker" ; rdfs:label ?statement .
 }
 ```
 
-## Functional claims with their evidence and trust
+## Statements with their source, and whether they were checked
 ```sparql
-SELECT ?part ?statement ?confidence ?checked ?source WHERE {
-  ?part cat:hasFunctionalClaim ?c .
-  ?c rdfs:label ?statement ; cat:confidence ?confidence ;
-     cat:analysisStatus ?checked ; prov:wasDerivedFrom ?source .
+SELECT ?part ?statement ?confidence ?status ?source WHERE {
+  ?part cat:hasStatement ?s .
+  ?s rdfs:label ?statement ; cat:confidence ?confidence ;
+     cat:status ?status ; prov:wasDerivedFrom ?source .
 }
 ```
 
@@ -87,8 +87,8 @@ SELECT DISTINCT ?origin ?host ?tested ?source WHERE {
 Copies per cell and per chromosome are different measurements: ask for one unit.
 ```sparql
 SELECT ?origin ?min ?max ?plasmid ?host WHERE {
-  ?origin cat:hasFunctionalClaim ?c .
-  ?c cat:copyUnit "per cell" ; cat:copiesMin ?min ; cat:copiesMax ?max ;
+  ?origin cat:hasStatement ?s .
+  ?s cat:copyUnit "per cell" ; cat:copiesMin ?min ; cat:copiesMax ?max ;
      cat:measuredOn ?plasmid ; cat:measuredIn ?host .
   FILTER(?max < 20)
 } ORDER BY ?max
@@ -98,8 +98,8 @@ SELECT ?origin ?min ?max ?plasmid ?host WHERE {
 `CHEBI_50845` is doxycycline.
 ```sparql
 SELECT ?part ?statement WHERE {
-  ?part cat:hasFunctionalClaim ?c .
-  ?c cat:inducerSubstance <http://purl.obolibrary.org/obo/CHEBI_50845> ; rdfs:label ?statement .
+  ?part cat:hasStatement ?s .
+  ?s cat:inducerSubstance <http://purl.obolibrary.org/obo/CHEBI_50845> ; rdfs:label ?statement .
 }
 ```
 

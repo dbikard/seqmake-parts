@@ -71,7 +71,7 @@ def test_a_record_is_listed_only_when_the_text_is_plain(clause):
 
 def _parts():
     for d in read_parts():
-        if text := (d.get("provenance") or {}).get("sequence_source"):
+        if text := d.get("sequence_source"):
             yield d, text
 
 
@@ -79,7 +79,7 @@ def test_every_page_says_only_what_its_text_says_and_keeps_the_text():
     token = re.compile(r"\w*\d\w*(?:\.\w+)*")          # accessions, positions, lengths, years
     wrong = []
     for d, text in _parts():
-        page = sourced_html({"sequence_source": text, "kind": d["molecule_type"], "length": len(d["sequence"])})
+        page = sourced_html({"sequence_source": text, "molecule": d["molecule"], "length": len(d["sequence"])})
         shown, _, full = page.partition("<details")
         plain = html.unescape(re.sub(r"<[^>]+>", " ", shown))
         written = set(token.findall(text))
@@ -92,5 +92,5 @@ def test_every_page_says_only_what_its_text_says_and_keeps_the_text():
 
 
 def test_most_texts_have_a_short_sentence():
-    read = [source_text.read(t, len(d["sequence"]), d["molecule_type"] == "protein") is not None for d, t in _parts()]
+    read = [source_text.read(t, len(d["sequence"]), d["molecule"] == "protein") is not None for d, t in _parts()]
     assert sum(read) > 0.9 * len(read)

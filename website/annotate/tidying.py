@@ -49,7 +49,7 @@ def waiting_tags(rec, cards: dict, seqs: dict) -> None:
     so the engine does not look there. Eight residues in a row, or six histidines, are no
     chance match in a plasmid: they are drawn wherever they are encoded."""
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
-    tags = sorted(((q, s) for s, (_, q) in seqs.items() if q and cards.get(s, {}).get("feature_type") == "protein_domain"
+    tags = sorted(((q, s) for s, (_, q) in seqs.items() if q and cards.get(s, {}).get("genbank_type") == "protein_domain"
                    and (8 <= len(q) <= 45 or q == "HHHHHH")), key=lambda x: -len(x[0]))
     n = len(rec.seq)
     circular = rec.annotations.get("topology") == "circular"
@@ -128,7 +128,7 @@ def other_origins(rec, cards: dict) -> None:
         raw = str(f.qualifiers["label"][0])
         count = re.search(r"\((\d+) changes\)", raw)
         # a piece of a relative over an origin that is here whole says nothing more
-        if cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and (count or is_piece_of_part(f, cards)) and any(
+        if cards.get(slug_of(f), {}).get("genbank_type") == "rep_origin" and (count or is_piece_of_part(f, cards)) and any(
                 g is not f and g.type == "rep_origin" and slug_of(g) != slug_of(f) and not is_piece_of_part(g, cards) and "changes)" not in str(g.qualifiers["label"][0])
                 and _overlap(f, g) >= 0.6 * _size(f) for g in top_parts(rec)):
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
@@ -200,11 +200,11 @@ def tidy(rec, cards: dict) -> None:
                 and (_size(f) < 100 or _size(f) < 0.5 * (c.get("bp") or 1)):
             f.qualifiers["tier"] = ["minor"]
         # a dozen bases like a ribosome binding site, in the middle of a gene and with no start codon behind
-        if c.get("feature_type") == "RBS" and _size(f) <= 20 and not _starts_a_gene(f, rec) and _inside_a_gene(f, rec):
+        if c.get("genbank_type") == "RBS" and _size(f) <= 20 and not _starts_a_gene(f, rec) and _inside_a_gene(f, rec):
             f.qualifiers["tier"] = ["minor"]
         # a minimal promoter inside the full one is only named when asked
-        if c.get("feature_type") == "promoter" and "minimal" in slug_of(f) and any(
-                g is not f and cards.get(slug_of(g), {}).get("feature_type") == "promoter" and _overlap(f, g) == _size(f) for g in parts):
+        if c.get("genbank_type") == "promoter" and "minimal" in slug_of(f) and any(
+                g is not f and cards.get(slug_of(g), {}).get("genbank_type") == "promoter" and _overlap(f, g) == _size(f) for g in parts):
             f.qualifiers["tier"] = ["minor"]
     used = {}
     for f in parts:

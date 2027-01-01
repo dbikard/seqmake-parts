@@ -7,7 +7,7 @@ For people who add many parts, merge the work of others, or make a release. For 
 ## Where a part goes
 
 Every part is in `parts/`: `<slug>.json` and, for some, a longer text `<slug>.md` (Origin, Properties, Use,
-References). How far a part was checked is not one grade: each statement says it for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
+References). How far a part was checked is not one grade: each statement says it for itself ([`STATEMENTS.md`](STATEMENTS.md)).
 
 ## What a part may not mention
 

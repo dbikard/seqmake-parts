@@ -19,11 +19,9 @@ import unicodedata
 import requests
 
 from plasmidpedia.check.library import cited_only
-from plasmidpedia.model import cited_papers
-from plasmidpedia.model.part_format import paper, paper_id
-from plasmidpedia.parts import read_parts, write_papers, write_part
+from plasmidpedia.parts import read_papers, read_parts, write_papers, write_part
+from plasmidpedia.sources import pubmed
 from plasmidpedia.sources.crossref import work
-from plasmidpedia.sources.pubmed import fetch_references
 
 
 def plain(s: str) -> str:
@@ -46,7 +44,7 @@ def same_name(a: str, real: set[str]) -> bool:
     return any(a in q or q in a or fold(a) == fold(q) for q in real)
 
 
-def pubmed(ids: list[str]) -> dict[str, dict]:
+def in_pubmed(ids: list[str]) -> dict[str, dict]:
     out = {}
     for i in range(0, len(ids), 200):
         r = requests.post("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", timeout=60, data={
@@ -62,7 +60,7 @@ def pubmed(ids: list[str]) -> dict[str, dict]:
     return out
 
 
-def crossref(doi: str) -> dict | None:
+def in_crossref(doi: str) -> dict | None:
     if not (m := work(doi)):
         return None
     return {"title": (m.get("title") or [""])[0], "year": str(m["issued"]["date-parts"][0][0] or ""),
@@ -92,25 +90,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write", action="store_true", help="replace what differs with PubMed's record")
     args = ap.parse_args(argv)
     parts = [p for p in read_parts() if not args.parts or p["slug"] in args.parts]
-    papers = cited_papers.load()
-    cited = {key for p in parts for r in p["references"] if (key := paper_id(r)) in papers} if args.parts else set(papers)
-    records = pubmed(sorted(k[5:] for k in cited if k.startswith("pmid:")))
+    papers = read_papers()
+    cited = {r for p in parts for r in p.get("references", []) if isinstance(r, str)} if args.parts else set(papers)
+    records = in_pubmed(sorted(k[5:] for k in cited if k.startswith("pmid:")))
     bad = 0
     for key in sorted(cited):
         kind, _, number = key.partition(":")
-        real = records.get(number) if kind == "pmid" else crossref(number)
+        real = records.get(number) if kind == "pmid" else in_crossref(number)
         why = differences(papers[key], real) if real else ["no such record"]
         if not why:
             continue
         bad += 1
         print(f"{key}: " + "; ".join(why))
         if args.write and kind == "pmid" and real:
-            papers[key] = {**papers[key], **paper(fetch_references([number])[0])}
-    if args.write:
-        write_papers(papers)
+            papers[key] = {**papers[key], **pubmed.papers([number])[key]}
     added = [p for p in parts if cited_only(p)] if args.write else []
     for p in added:
-        p["references"] += fetch_references(cited_only(p))
+        p["references"] = [*p.get("references", []), *cited_only(p)]
         write_part(p)
+    if args.write:
+        write_papers(papers)
     print(f"{len(cited)} papers, {bad} differ" + (f"; {len(added)} parts now list what their statements cite" if args.write else ""))
     return 1 if bad and not args.write else 0

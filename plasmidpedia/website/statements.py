@@ -3,89 +3,76 @@ from __future__ import annotations
 
 import re
 
+from plasmidpedia.model.part_format import current, paper_url, pubmed_number
 from plasmidpedia.website.layout import E, link
 
 
+def source_of(said: dict) -> tuple[str, str]:
+    """(address, words) of the paper that a statement or a reference names, or of another source it links to."""
+    if key := said.get("paper"):
+        return paper_url(key), f"PMID {n}" if (n := pubmed_number(key)) else key
+    url = said.get("url", "")
+    return url, record_name(url) if url else "Source"
+
+
 def source_link(s: dict) -> str:
-    if not s:
-        return ""
-    url = (f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/" if s.get("pmid")
-           else f"https://doi.org/{s['doi']}" if s.get("doi") else s.get("url", ""))
-    lab = (f"PMID {s['pmid']}" if s.get("pmid")
-           else f"doi:{s['doi']}" if s.get("doi") else record_name(url) if url else "Source")
-    loc = ", ".join(x for x in (s.get("figure"), s.get("table"), s.get("page")) if x)
-    a = f'<a href="{E(url)}" target="_blank" rel="noopener">{E(lab)}</a>' if url else E(lab)
-    return a + (f", {E(loc)}" if loc else "")
-
-
-def current_claims(p: dict) -> list[dict]:
-    """The part's claims without those a check has replaced (kept in the record)."""
-    return [c for c in p.get("functional_claims") or [] if not c.get("superseded_by")]
+    url, words = source_of(s)
+    loc = ", ".join(s[k] for k in ("figure", "table", "page") if s.get(k))
+    return (link(url, E(words)) if url else E(words)) + (f", {E(loc)}" if loc else "")
 
 
 def copy_numbers(p: dict) -> list[dict]:
     """The measured copy numbers of an origin, the most representative first. Each belongs to the
     plasmid, host and condition it was measured in: another plasmid with this origin can differ."""
     out = []
-    for c in current_claims(p):
-        v = c.get("value") or {}
-        if c.get("type") != "copy_number" or not v.get("copies") or not v.get("plasmid"):
+    for s in current(p):
+        v = s.get("value", {})
+        if s["type"] != "copy_number" or not v.get("copies") or not v.get("plasmid"):
             continue
-        src = c.get("source") or {}
-        url = (f"https://pubmed.ncbi.nlm.nih.gov/{src['pmid']}/" if src.get("pmid")
-               else f"https://doi.org/{src['doi']}" if src.get("doi") else src.get("url", ""))
+        url, words = source_of(s)
         out.append({k: v.get(k) or "" for k in ("copies", "unit", "plasmid", "host", "condition")}
-                   | {"with": v.get("with_parts") or [], "without": v.get("without_parts") or [], "url": url,
-                      "source": f"PMID {src['pmid']}" if src.get("pmid") else src.get("doi") or record_name(url)})
+                   | {"with": v.get("with_parts") or [], "without": v.get("without_parts") or [], "url": url, "source": words})
     return out
 
 
-def is_confirmed(c: dict) -> bool:
-    """A second agent found the claim in the cited source."""
-    return bool(c.get("cross_checked")) or c.get("analysis_status") == "verified"
+def corrected(p: dict) -> set[str]:
+    """The statements that replaced another one, by id."""
+    return {s["replaced_by"] for s in p.get("statements", []) if s.get("replaced_by")}
 
 
-def is_corrected(c: dict) -> bool:
-    """A second agent rewrote the claim to what the cited source, or its abstract, says."""
-    return not is_confirmed(c) and bool(c.get("supersedes")) and (
-        c.get("analysis_status") == "flagged" or c.get("source_read") == "abstract")
-
-
-def status_badge(c: dict) -> str:
-    """The verification-lifecycle marker (CLAIM-MODEL.md)."""
-    st = c.get("analysis_status")
-    what = "abstract" if c.get("source_read") == "abstract" else "source"
-    if is_confirmed(c):
+def status_badge(s: dict, corrects: bool = False) -> str:
+    """Whether the statement was checked against its source (guides/STATEMENTS.md). ``corrects``: it replaced another one."""
+    status, read = s["status"], s.get("read")
+    what = "abstract" if read == "abstract" else "source"
+    if status == "verified":
         return f'<span class="ok" title="A second agent read the cited {what} and found it supports this">Checked against the {what}</span>'
-    if is_corrected(c):
-        return f'<span class="ok" title="A second agent read the cited {what} and corrected the claim to what it says">Corrected from the {what}</span>'
-    if st == "flagged":
+    if corrects and (status == "flagged" or read == "abstract"):
+        return f'<span class="ok" title="A second agent read the cited {what} and corrected the statement to what it says">Corrected from the {what}</span>'
+    if status == "flagged":
         return '<span class="warn" title="A second agent read the cited source: it supports this only in part, or has been superseded">Partly supported</span>'
-    if st == "sources-pending" and what == "abstract":
-        return '<span title="The abstract does not settle this claim, and the full text could not be read">Full text not read yet</span>'
-    if st == "sources-pending" and c.get("source_read") == "full_text":
+    if status == "sources-pending" and read == "abstract":
+        return '<span title="The abstract does not settle this, and the full text could not be read">Full text not read yet</span>'
+    if status == "sources-pending" and read == "full_text":
         return '<span title="A review supports this; the original paper has not been read">Supported by a review</span>'
-    if st == "sources-pending":
+    if status == "sources-pending":
         return '<span title="The cited source could not be read yet">Source not read yet</span>'
     return '<span title="No second agent has checked this against the cited source yet">Not checked yet</span>'
 
 
-def claim_html(c: dict) -> str:
-    src = c.get("source", {})
+def statement_html(s: dict, corrects: bool = False) -> str:
     # only words taken from the source go in quotation marks; a "catalog-doc" passage is ours
-    q = ("" if not src.get("quote") else
-         f'<p class="src">Our summary: {E(src["quote"])}</p>' if src.get("quote_source") == "catalog-doc" else
-         f'<blockquote>“{E(src["quote"])}”</blockquote>')
-    note = f'<p class="src warn">{E(c["comment"])}</p>' if c.get("comment") else ""
-    return (f'<div class="claim"><p>{E(c.get("label", ""))}</p>{q}{note}'
-            f'<p class="src">{source_link(src)}. {status_badge(c)}</p></div>')
+    q = ("" if not s.get("quote") else
+         f'<p class="src">Our summary: {E(s["quote"])}</p>' if s.get("quote_source") == "catalog-doc" else
+         f'<blockquote>“{E(s["quote"])}”</blockquote>')
+    note = f'<p class="src warn">{E(s["comment"])}</p>' if s.get("comment") else ""
+    return (f'<div class="statement"><p>{E(s["says"])}</p>{q}{note}'
+            f'<p class="src">{source_link(s)}. {status_badge(s, corrects)}</p></div>')
 
 
 def reference_html(r: dict) -> str:
-    m = re.search(r"doi:(\S+)", r.get("comment", "") or "")
-    pmid = r.get("pubmed_id") or r.get("pmid")
-    url = (f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else f"https://doi.org/{m[1]}" if m else "")
-    title = E((r.get("title") or (f"PMID {pmid}" if pmid else "Link")).rstrip("."))
+    """A reference as catalog.json has it, with the details of the paper."""
+    number, url = pubmed_number(r.get("paper")), r.get("url", "")
+    title = E((r.get("title") or (f"PMID {number}" if number else "Link")).rstrip("."))
     by = ". ".join(E(r[k].rstrip(".")) for k in ("authors", "journal") if r.get(k))
     return f'<li>{link(url, title) if url else title} <span class="src">{by}</span></li>'
 
@@ -106,7 +93,7 @@ _ACC_RE = re.compile(
 
 
 def linkify_source(text: str) -> str:
-    """HTML for a provenance sentence, with each accession linked to its record."""
+    """HTML for the text of a source, with each accession linked to its record."""
     out, pos = [], 0
     for m in _ACC_RE.finditer(text):
         out.append(E(text[pos:m.start()]))

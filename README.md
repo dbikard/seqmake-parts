@@ -70,7 +70,7 @@ Every correction and every part is welcome. Read only the guide for what you wan
 | merge the work of others, or make a release | [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
 | work on the website, the annotation page or the checks | [`DEVELOPING.md`](DEVELOPING.md) |
 | send an AI agent | [`AGENTS.md`](AGENTS.md) |
-| know how statements are checked | [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md) |
+| know how statements are checked | [`guides/STATEMENTS.md`](guides/STATEMENTS.md) |
 | review the text of parts | [`guides/REVIEW.md`](guides/REVIEW.md) |
 
 The data and the programs are kept apart: `parts/`, `stories/` and `data/` are what people write, `plasmidpedia/` is the program that

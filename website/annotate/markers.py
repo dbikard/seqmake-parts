@@ -69,7 +69,7 @@ def unread_markers(rec, cards: dict) -> list[dict]:
     n, out = len(rec.seq), []
     parts = top_parts(rec)
     # a start codon may stand in an exon further up, unless a site for recombination is right before the gene
-    intron = any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in parts)
+    intron = any(cards.get(slug_of(g), {}).get("genbank_type") == "intron" for g in parts)
     for f in parts:
         c = cards.get(slug_of(f), {})
         s, e = bounds(f, n)

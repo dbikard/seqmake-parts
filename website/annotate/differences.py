@@ -457,8 +457,8 @@ def _last_residues(c: Copy) -> str:
 
 def _end_of_a_longer_promoter(c: Copy) -> bool:
     """A longer promoter that holds it is here too: the changes are told of that one."""
-    return not c.coding and c.card.get("feature_type") == "promoter" and any(
-        g is not c.f and c.cards.get(slug_of(g), {}).get("feature_type") == "promoter" and g.location.strand == c.f.location.strand
+    return not c.coding and c.card.get("genbank_type") == "promoter" and any(
+        g is not c.f and c.cards.get(slug_of(g), {}).get("genbank_type") == "promoter" and g.location.strand == c.f.location.strand
         and _size(g) > 2 * c.size and _overlap(c.f, g) >= 0.6 * c.size for g in top_parts(c.rec))
 
 

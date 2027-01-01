@@ -2,16 +2,15 @@
 
 Two families (canonical ColE1, pUC ori = ColE1 + c148t) at two lengths (771 bp with the DnaA box and pas; the 589 bp
 minimal origin). Every part carries its length's biological sub-features with
-the same coordinates, labels, types, strands, SO terms, notes and cited papers,
+the same places, names, types, strands, ontology terms, notes and papers,
 plus one feature marking its family's difference from ColE1.
 """
-from pathlib import Path
-
 import pytest
 
+from plasmidpedia.model import part_format
+from plasmidpedia.model.ontology import role
+from plasmidpedia.model.part_format import as_list
 from plasmidpedia.parts import read_part
-
-ROOT = Path(__file__).resolve().parent.parent
 
 FAMILY = {
     # slug: (length, template slug, (variant label, start, end) or None)
@@ -29,18 +28,9 @@ def load(slug):
 
 
 def subfeatures(d):
-    """Normalized sub-features: cited papers by PMID, parent dropped."""
-    refs = d["references"]
-    out = []
-    for f in d["features"]:
-        q = f["qualifiers"]
-        if "parent" not in q:
-            continue
-        cites = frozenset(refs[int(c.strip("[]")) - 1].get("pubmed_id") for c in q.get("citation", []))
-        out.append((q["label"][0], f["type"], f["start"], f["end"], f["strand"],
-                    tuple(q.get("db_xref", [])), tuple(q.get("regulatory_class", [])),
-                    tuple(q.get("note", [])), cites))
-    return sorted(out)
+    """What two parts are compared by of their sub-features."""
+    return sorted((f["name"], f["type"], f["start"], f["end"], f.get("strand", 1), role(f["type"], f)[0], f.get("regulatory_class", ""),
+                   tuple(as_list(f.get("note"))), frozenset(f.get("papers", []))) for f in d["features"])
 
 
 def biological(d):
@@ -86,21 +76,21 @@ def test_variant_feature_same_on_both_lengths(pair):
 
 
 @pytest.mark.parametrize("slug", FAMILY)
-def test_promoter_box_so_terms(slug):
+def test_promoter_boxes_have_their_terms(slug):
     for f in subfeatures(load(slug)):
         if f[0].endswith("-35"):
-            assert f[5] == ("SO:0000176",) and f[6] == ("minus_35_signal",)
+            assert f[5:7] == ("SO:0000176", "minus_35_signal")
         if f[0].endswith("-10"):
-            assert f[5] == ("SO:0000175",) and f[6] == ("minus_10_signal",)
+            assert f[5:7] == ("SO:0000175", "minus_10_signal")
 
 
 def test_variant_and_sub_region_links():
     """A 589 bp form is a sub-region of its family's 771 bp part (same bases);
     the pUC parts are variants of their canonical counterpart."""
-    def links(slug, key):
-        return set(load(slug)["features"][0]["qualifiers"].get(key, []))
+    def links(slug, kind):
+        return set(part_format.links(load(slug), kind))
     assert links("ColE1", "variant_of") == set()
     assert links("pUC_ori", "variant_of") == {"ColE1"}
     assert links("ColE1_589", "sub_region_of") == {"ColE1"} and links("ColE1_589", "variant_of") == set()
-    assert links("pUC_ori_589", "sub_region_of") == {"pUC ori"}
-    assert links("pUC_ori_589", "variant_of") == {"ColE1 (589 bp form)"}
+    assert links("pUC_ori_589", "sub_region_of") == {"pUC_ori"}
+    assert links("pUC_ori_589", "variant_of") == {"ColE1_589"}

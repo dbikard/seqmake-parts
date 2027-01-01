@@ -1,29 +1,22 @@
-"""Scaffold a schema-valid canonical part JSON skeleton.
-
-The deterministic first step of the authoring workflow (see ``AUTHORING.md``):
-given a name, feature type and a sequence sourced from a cited reference, it
-writes ``parts/<slug>.json`` with the boilerplate filled in correctly
-(schema version, slug/locus, molecule type, the main feature with its Sequence
-Ontology ``db_xref``). The author then adds sub-features, references, and
-functional_claims, and — to validate the part — a sibling ``<slug>.md``.
+"""Start the file of a new part (``parts/<slug>.json``): its sequence from the deposit, its type, and what is left to fill in.
 
 Usage:
     plasmidpedia new --name "dif (E. coli)" --like cer --from "U00096.3:1590750..1590777:-" --pmid 11114887
-    plasmidpedia new --name PphlF --part-type promoter --type promoter --sequence tctga...
-    plasmidpedia new --name bla --part-type resistance --type CDS --sequence-file bla.txt \
-        --source-accession UniProt:P62593
-    plasmidpedia new --name "pBR322 pas/DnaA" --part-type origin --type regulatory \
+    plasmidpedia new --name PphlF --type promoter --genbank-type promoter --sequence tctga...
+    plasmidpedia new --name bla --type resistance --genbank-type CDS --sequence-file bla.txt \
+        --record UniProt:P62593
+    plasmidpedia new --name "pBR322 pas/DnaA" --type origin --genbank-type regulatory \
         --from J01749:2352..2447:- --pmid 6279609
 
-``--like <slug>`` files the part as a similar one in the catalog is filed: its type, kinds, feature type and
-Sequence Ontology term. Without it, give ``--part-type`` and ``--type``.
+``--like <slug>`` files the part as a similar one in the catalog is filed: its type, kinds, GenBank type and
+Sequence Ontology term. Without it, give ``--type`` and ``--genbank-type``.
 
 ``--from ACC:start..end[:-]`` fetches the bases from the deposit itself
 (GenBank 1-based inclusive coordinates; ``:-`` for the reverse complement;
 start > end wraps a circular record) and writes the accession and span into
-``provenance.sequence_source``, so the part starts sourced to a real record.
+``sequence_source``, so the part starts sourced to a real record.
 ``UniProt:P12345`` (no span) takes a whole protein. ``--pmid`` (repeatable)
-adds a reference built from PubMed's own record.
+adds a reference, and the details of the paper to ``data/papers.json``.
 """
 from __future__ import annotations
 
@@ -32,10 +25,11 @@ import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.model.ontology import TYPING_QUALIFIERS, so_for
+from plasmidpedia.model.ontology import TYPING_QUALIFIERS, role
+from plasmidpedia.model.part_format import VERSION, is_protein, tidy
 from plasmidpedia.model.sequence import reverse_complement
-from plasmidpedia.parts import part_file, read_part, write_part
-from plasmidpedia.sources.pubmed import fetch_references
+from plasmidpedia.parts import names, part_file, read_papers, read_part, write_papers, write_part
+from plasmidpedia.sources import pubmed
 from plasmidpedia.sources.records import fetch
 from plasmidpedia.sources.web import load_env
 
@@ -82,91 +76,39 @@ def source_text(acc: str, start: int | None, end: int | None, strand: int, n: in
 
 
 def filed_like(part: dict) -> dict:
-    """How a part of the catalog is filed: type, kinds, feature type, and the qualifiers that say what the feature is."""
-    main = part["features"][0]
-    return {"part_type": part["part_type"], "subtypes": part.get("subtypes", []), "type": main["type"],
-            "typing": {k: v for k, v in main["qualifiers"].items() if k in TYPING_QUALIFIERS},
-            "so": [x for x in main["qualifiers"].get("db_xref", []) if x.startswith("SO:")][:1]}
+    """How a part of the catalog is filed: its type and kinds, its GenBank type and what says more of that, its term."""
+    return {k: part[k] for k in ("type", "subtypes", "genbank_type", *TYPING_QUALIFIERS, "role") if k in part}
 
 
-def build_skeleton(name: str, feature_type: str, sequence: str, *,
-                   synonyms: list[str] | None = None, note: str = "",
-                   source_accession: str = "",
-                   regulated_by: list[str] | None = None,
-                   collections: list[str] | None = None,
-                   typing: dict[str, list[str]] | None = None,
-                   hosts: list[str] | None = None,
-                   part_type: str = "", subtypes: list[str] | None = None,
-                   so_term: list[str] | None = None) -> dict:
-    """A schema-valid canonical-record dict with only the main feature filled in.
+def skeleton(name: str, sequence: str, **said) -> dict:
+    """A part with this name and sequence and the fields ``said``, as its file has them. The sequence comes from a cited
+    source, never from memory, so the field that names it stands there to be filled in."""
+    if not (seq := "".join(sequence.split())):
+        raise ValueError("a part needs a sequence (from a cited source)")
+    part = {"format": VERSION, "slug": slugify(name), "name": name, "description": "FILL IN: what it is and what it is used for",
+            "molecule": "protein" if set(seq.upper()) - set("ACGTUN") else "DNA", "sequence": seq,
+            "sequence_source": "FILL IN: the public record the sequence is from", **said}
+    if not role(part["genbank_type"], part):
+        raise ValueError(f"the GenBank type {part['genbank_type']!r} has no Sequence Ontology term (plasmidpedia/model/ontology.py)")
+    return tidy(part)
 
-    ``sequence`` must come from a cited source (never from memory); the
-    provenance block records a placeholder for that citation to force the author
-    to fill it. Sub-features / references / functional_claims start empty."""
-    seq = sequence.strip()
-    if not seq:
-        raise ValueError("a part needs a sequence (sourced from a cited reference)")
-    is_protein = bool(set(seq.upper()) - set("ACGTUN"))
-    slug = slugify(name)
-    q: dict[str, list[str]] = {"label": [name]}
-    if synonyms:
-        q["synonym"] = list(synonyms)
-    if note:
-        q["note"] = [note]
-    for key, vals in (typing or {}).items():  # regulatory_class / rpt_type / ...
-        q[key] = list(vals)
-    xrefs: list[str] = []
-    so = so_for(feature_type, qualifiers=q)
-    if so_term or so:
-        xrefs.append(so_term[0] if so_term else so[0])
-    if source_accession:
-        xrefs.append(source_accession)
-    if xrefs:
-        q["db_xref"] = xrefs
-    if regulated_by:
-        q["regulated_by"] = list(regulated_by)
-    if collections:
-        q["collection"] = list(collections)
-    data = {
-        "slug": slug,
-        "locus": slug,
-        "id": slug,
-        "description": note or name,
-        "molecule_type": "protein" if is_protein else "DNA",
-        **({"part_type": part_type} if part_type else {}),
-        **({"subtypes": list(subtypes)} if subtypes else {}),
-        "locus_annotations": {"topology": "linear"},
-        "sequence": seq,
-        "references": [],
-        "features": [{
-            "type": feature_type,
-            "start": 0,
-            "end": len(seq),
-            "strand": 1,
-            "qualifiers": q,
-        }],
-        "provenance": {
-            "sequence_source": "FILL IN: cite the primary/registry source the sequence is from",
-        },
-        "functional_claims": [],
-    }
-    if hosts:   # optional: the organisms it is meant to work in (schema/hosts.json)
-        data = {**{k: v for k, v in data.items() if k not in ("provenance", "functional_claims")},
-                "hosts": list(hosts), "provenance": data["provenance"],
-                "functional_claims": data["functional_claims"]}
-    return data
+
+def slug_of(name: str) -> str:
+    """The slug of a part given by its slug or its name."""
+    known = names()
+    return name if name in known else next((s for s, n in known.items() if n.lower() == name.lower()), None) or sys.exit(f"no part is called {name!r}")
 
 
 def _parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="Scaffold a new canonical part JSON.")
+    ap = argparse.ArgumentParser(description="Start the file of a new part.")
     ap.add_argument("--name", required=True)
     ap.add_argument("--like", metavar="SLUG",
-                    help="file it as this part of the catalog is filed; then --part-type and --type are not needed")
-    ap.add_argument("--part-type",
-                    help="what the part is filed under, from schema/part_types.json "
-                         "(promoter, resistance, tag, ...)")
+                    help="file it as this part of the catalog is filed; then --type and --genbank-type are not needed")
     ap.add_argument("--type",
-                    help="GenBank feature type (promoter, CDS, terminator, RBS, ...)")
+                    help="the type it is filed under, from schema/part_types.json "
+                         "(promoter, resistance, tag, ...)")
+    ap.add_argument("--genbank-type",
+                    help="its type in a GenBank file (promoter, CDS, terminator, RBS, ...)")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sequence", help="the part sequence (DNA, or protein aa)")
     g.add_argument("--sequence-file", help="read the sequence from this file")
@@ -177,7 +119,7 @@ def _parser() -> argparse.ArgumentParser:
                     help="add a reference built from this PubMed record (repeatable)")
     ap.add_argument("--synonym", action="append", default=[])
     ap.add_argument("--note", default="")
-    ap.add_argument("--source-accession", default="",
+    ap.add_argument("--record", default="",
                     help="UniProt:Pxxxxx / NCBI:... for a coding part")
     ap.add_argument("--variant-of", action="append", default=[],
                     help="the catalog part this one is a variant of (repeatable)")
@@ -195,14 +137,14 @@ def _parser() -> argparse.ArgumentParser:
     return ap
 
 
-def _typing(qualifiers: list[str]) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {}
+def _typing(qualifiers: list[str]) -> dict[str, str | list[str]]:
+    """``rpt_type=inverted`` as the field of a part file; only ``rpt_type`` can have several values."""
+    out: dict[str, str | list[str]] = {}
     for kv in qualifiers:
         key, _, val = kv.partition("=")
         if key not in TYPING_QUALIFIERS or not val:
-            sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of "
-                     f"{', '.join(TYPING_QUALIFIERS)}")
-        out.setdefault(key, []).append(val)
+            sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of {', '.join(TYPING_QUALIFIERS)}")
+        out[key] = [*out.get(key, []), val] if key == "rpt_type" else val
     return out
 
 
@@ -220,44 +162,37 @@ def _from_record(spec: str) -> tuple[str, str, str]:
 def main() -> None:
     ap = _parser()
     args = ap.parse_args()
-    like: dict = {}
-    if args.like:
-        like = filed_like(read_part(args.like) or sys.exit(f"--like: no part {args.like}"))
-    part_type, feature_type = args.part_type or like.get("part_type"), args.type or like.get("type")
-    if not (part_type and feature_type):
-        ap.error("give --like <a similar part>, or both --part-type and --type")
-    if (part_type, feature_type) != (like.get("part_type"), like.get("type")):
+    like = filed_like(read_part(args.like) or sys.exit(f"--like: no part {args.like}")) if args.like else {}
+    filed = {"type": args.type or like.get("type"), "genbank_type": args.genbank_type or like.get("genbank_type")}
+    if not all(filed.values()):
+        ap.error("give --like <a similar part>, or both --type and --genbank-type")
+    if any(like.get(k) != v for k, v in filed.items()):
         like = {}                       # the author files it elsewhere
     typing = _typing(args.qualifier)
+    if typing:                          # said more closely than the similar part
+        like = {k: v for k, v in like.items() if k in ("type", "subtypes", "genbank_type")}
 
     load_env()
-    source, accession = "", args.source_accession
+    source, record = {}, args.record
     if args.from_:
-        seq, source, found = _from_record(args.from_)
-        accession = accession or found
+        seq, text, found = _from_record(args.from_)
+        source, record = {"sequence_source": text}, record or found
     else:
         seq = Path(args.sequence_file).read_text(encoding="utf-8") if args.sequence_file else args.sequence
-    data = build_skeleton(
-        args.name, feature_type, "".join(seq.split()), synonyms=args.synonym, note=args.note,
-        source_accession=accession, regulated_by=args.regulated_by,
-        collections=args.collection, typing=typing or like.get("typing"), hosts=args.host,
-        part_type=part_type, subtypes=like.get("subtypes"), so_term=None if typing else like.get("so"))
-    if source:
-        data["provenance"]["sequence_source"] = source
-    if args.variant_of:
-        data["features"][0]["qualifiers"]["variant_of"] = args.variant_of
+    links = {"variant_of": [*map(slug_of, args.variant_of)], "regulated_by": [*map(slug_of, args.regulated_by)]}
+    part = skeleton(args.name, seq, **{**like, **filed, **typing, **source}, synonyms=args.synonym, hosts=args.host, note=args.note,
+                    collection=args.collection, records=[record] if record else [], links={k: v for k, v in links.items() if v},
+                    references=[f"pmid:{n}" for n in args.pmid])
+    if is_protein(part) and not record:
+        print("WARNING: name the protein's entry in UniProt (--record UniProt:P12345, or NCBI:...): its domains and active "
+              "sites come from there.", file=sys.stderr)
+    if there := part_file(part["slug"]):
+        sys.exit(f"{there} exists already")
     if args.pmid:
-        data["references"] = fetch_references(args.pmid)
-    if data["molecule_type"] == "protein" and not accession:
-        print("WARNING: protein parts must defer biology to UniProt — re-run with "
-              "--source-accession UniProt:Pxxxxx (or NCBI:...). Do NOT annotate "
-              "residue-level features; link to UniProt/InterPro/AlphaFold instead.",
-              file=sys.stderr)
-    if there := part_file(data["slug"]):
-        sys.exit(f"refusing to overwrite existing {there}")
-    print(f"wrote {write_part(data)}")
+        write_papers(read_papers() | pubmed.papers(args.pmid))
+    print(f"wrote {write_part(part)}")
     print("Next: replace each FILL IN, write the description, and add what you have a source for\n"
-          "(references, features inside it, functional_claims). Then:\n"
-          f"    plasmidpedia check sources --slug {data['slug']}    # the deposit holds these bases\n"
-          f"    plasmidpedia source-text --slug {data['slug']}      # what the page will say of the source\n"
+          "(references, features inside it, statements). Then:\n"
+          f"    plasmidpedia check sources --slug {part['slug']}    # the deposit holds these bases\n"
+          f"    plasmidpedia source-text --slug {part['slug']}      # what the page will say of the source\n"
           "    plasmidpedia check")

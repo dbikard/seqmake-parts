@@ -8,6 +8,7 @@ import pytest
 from Bio import SeqIO
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.parts import read_parts
 from plasmidpedia.website import exports
 
@@ -24,9 +25,9 @@ def ours():
     """name -> (sequence, protein?) of every part that is long enough."""
     found = {}
     for p in read_parts():
-        protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
+        protein, seq = is_protein(p), p["sequence"].upper().rstrip("*")
         if len(seq) >= (exports.MIN_PROTEIN if protein else exports.MIN_DNA):
-            found[p["features"][0]["qualifiers"]["label"][0]] = (seq, protein)
+            found[p["name"]] = (seq, protein)
     return found
 
 

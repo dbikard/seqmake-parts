@@ -4,18 +4,18 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from pathlib import Path
 
-from plasmidpedia.model import replicons
+from plasmidpedia.model import genbank, replicons
 from plasmidpedia.model.addresses import BASE_IRI, REPO_URL, SITE_URL
-from plasmidpedia.model.genbank import is_sourced, json_to_record
-from plasmidpedia.model.ontology import SO_NAMES, so_for
+from plasmidpedia.model.genbank import is_sourced
+from plasmidpedia.model.ontology import role
+from plasmidpedia.model.part_format import as_list, current, is_protein, links, paper_url
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.model.sequence import reverse_complement
-from plasmidpedia.parts import part_files, read_file, read_part
+from plasmidpedia.parts import part_files, read_file, read_papers
 from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA, STORIES
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 
 COLLECTIONS_FILE = DATA / "collections.json"
 # Retired parts: a part's IRI is permanent, so a part taken out of the catalog
@@ -24,130 +24,54 @@ RETIRED_FILE = DATA / "retired.json"
 # The host vocabulary of a part's optional ``hosts`` field (schema/hosts.json).
 HOSTS_FILE = SCHEMA / "hosts.json"
 
-# SO accession -> name, for reverse lookup when a feature carries an explicit
-# /db_xref="SO:...". The type/qualifier -> SO mapping itself lives in model/ontology.py
-# (shared with new_part so the read and write sides can't drift), which
-# also names the explicit-only terms (TSS, Shine-Dalgarno, att/lox/FRT sites).
-_SO_NAMES = SO_NAMES
+
+def reference(cited: str | dict, papers: dict[str, dict]) -> dict:
+    """A paper of a part with its details and where to read it; what has no number (a patent) as the part describes it."""
+    if isinstance(cited, str):
+        return {"paper": cited, **papers.get(cited, {}), "url": paper_url(cited)}
+    doi = re.match(r"doi:(\S+)", cited.get("comment", ""))
+    return {**cited, "url": paper_url(doi[0])} if doi else dict(cited)
 
 
-def _so_term(feature):
-    """(SO accession, SO name) for a feature: an explicit /db_xref="SO:..." wins,
-    else derive from the feature type / regulatory_class / label."""
-    for x in feature.qualifiers.get("db_xref", []):
-        if str(x).startswith("SO:"):
-            return str(x), _SO_NAMES.get(str(x), "")
-    return so_for(feature.type, qualifiers=feature.qualifiers) or (None, None)
-
-
-def _pmid_url(pmid: str) -> str:
-    return f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
-
-
-def _ref_url(ref: dict) -> str | None:
-    if ref.get("pmid"):
-        return _pmid_url(ref["pmid"])
-    if ref.get("doi"):
-        return f"https://doi.org/{ref['doi']}"
-    return None
-
-
-def _parse_references(record) -> list[dict]:
-    """Turn BioPython REFERENCE blocks into citation dicts (1-based order)."""
-    out = []
-    for r in record.annotations.get("references", []):
-        doi = ""
-        m = re.search(r"doi:\s*(\S+)", getattr(r, "comment", "") or "", re.I)
-        if m:
-            doi = m.group(1).rstrip(".")
-        pmid = (getattr(r, "pubmed_id", "") or "").strip()
-        ref = {"authors": r.authors or "", "title": r.title or "",
-               "journal": r.journal or "", "pmid": pmid, "doi": doi}
-        ref["url"] = _ref_url(ref)
-        out.append(ref)
-    return out
-
-
-def _citation_indices(qualifiers) -> list[int]:
-    """`/citation=['[1]', '[2]']` -> [1, 2] (1-based reference indices)."""
-    idx = []
-    for c in qualifiers.get("citation", []):
-        m = re.search(r"\d+", str(c))
-        if m:
-            idx.append(int(m.group()))
-    return idx
-
-
-def entry(path: Path) -> dict:
-    """A part's entry in catalog.json, from its JSON file."""
-    data = read_file(path)
-    record = json_to_record(data)      # adds the SO terms and the features imported from UniProt
-    seq = data["sequence"].upper()
-    main = next(f for f in record.features if "parent" not in f.qualifiers)
-    q = main.qualifiers
-    name = (q.get("label") or [data["slug"]])[0]
-    # A protein-only coding part stores its amino-acid sequence directly; its
-    # sub-feature coords are residues, and length is reported in aa.
-    is_protein = bool(seq) and bool(set(seq) - set("ACGTUN"))
-    source_accession = next(
-        (str(x) for x in q.get("db_xref", []) if not str(x).startswith("SO:")), None)
-    refs = _parse_references(record)
-    children = []
-    for f in record.features:
-        if "parent" not in f.qualifiers:
-            continue
-        so_id, so_name = _so_term(f)
-        children.append({
-            "label": (f.qualifiers.get("label") or [""])[0],
-            "feature_type": f.type,
-            "so_term": so_id,
-            "so_name": so_name,
-            "start": int(f.location.start),
-            "end": int(f.location.end),
-            "strand": 1 if f.location.strand in (None, 1) else -1,
-            "citations": _citation_indices(f.qualifiers),
-        })
-    documented = path.with_suffix(".md").exists()
-    main_so_id, main_so_name = _so_term(main)
-    # A selectable-marker gene keeps its specific name (blaTEM-116); displays
-    # append the short phenotype it confers: "blaTEM-116 (AmpR)".
-    marker = data.get("marker")
+def entry(part: dict, documented: bool, papers: dict[str, dict]) -> dict:
+    """A part in catalog.json: its file without the bases, with the terms, papers and links written out."""
+    term, term_name = role(part["genbank_type"], part) or (None, None)
+    name, marker, cited = part["name"], part.get("marker"), part.get("references", [])
     return {
+        "slug": part["slug"],
         "name": name,
-        "display_name": f"{name} ({marker})" if marker else name,
+        "display_name": f"{name} ({marker})" if marker else name,       # a resistance gene with what it gives: blaTEM-116 (AmpR)
+        "synonyms": part.get("synonyms", []),
+        "description": part["description"],
+        "type": part["type"],
+        "subtypes": part.get("subtypes", []),
+        "hosts": part.get("hosts", []),
         "marker": marker,
-        "slug": data["slug"],
-        "feature_type": main.type,
-        "kind": "protein" if is_protein else "dna",
-        "source_accession": source_accession,
-        "so_term": main_so_id,
-        "so_name": main_so_name,
-        # What a bench biologist calls it (schema/part_types.json).
-        "part_type": data.get("part_type"),
-        "subtypes": data.get("subtypes") or [],
-        "hosts": data.get("hosts") or [],
-        "synonyms": list(q.get("synonym", [])),
-        # Collection membership is self-declared on the part's main feature
-        # (one /collection per family it belongs to); prose comes from
-        # data/collections.json.
-        "collections": [str(x) for x in q.get("collection", [])],
-        "description": data.get("description") or (q.get("note") or [""])[0],
-        "length": len(seq),
-        "protein_length_aa": len(seq) if is_protein else None,
-        # Cognate regulator(s): a promoter names the TF part(s) that control it
-        # via /regulated_by; build_catalog resolves these + derives the inverse
-        # ("regulates") on the TF's entry. Raw names here; resolved in main().
-        "regulated_by": list(q.get("regulated_by", [])),
-        "regulates": [],
-        # What it only works together with (/cognate: a transposon end and its
-        # transposase, an att site and its integrase); resolved, both ways, in main().
-        "works_with": list(q.get("cognate", [])),
+        "genbank_type": part["genbank_type"],
+        "role": term,
+        "role_name": term_name,
+        "records": part.get("records", []),
+        "collections": as_list(part.get("collection")),
+        "molecule": part["molecule"],
+        "length": len(part["sequence"]),        # bases, or residues of a protein
+        **{k: part[k] for k in ("sequence_source", "closest_deposit", "uniprot_import") if k in part},
+        "sourced": is_sourced(part),
         "documented": documented,
-        "children": children,
-        "references": refs,
-        "main_citations": _citation_indices(q),
-        "_seq": seq,  # stripped before serialising the manifest
+        # links, resolved and given both ways by _link()
+        "regulated_by": links(part, "regulated_by"),
+        "regulates": [],
+        "works_with": links(part, "cognate"),
+        "features": [_feature(f, part["name"]) for f in (*part.get("features", []), *part.get("uniprot_features", []))],
+        "statements": part.get("statements", []),
+        "papers": part.get("papers", [r if isinstance(r, str) else i for i, r in enumerate(cited, 1)]),
+        "references": [reference(r, papers) for r in cited],
     }
+
+
+def _feature(f: dict, part: str) -> dict:
+    term, term_name = role(f["type"], f) or (None, None)
+    return {"name": f["name"], "type": f["type"], "role": term, "role_name": term_name, "start": f["start"], "end": f["end"],
+            "strand": f.get("strand", 1), "inside": f.get("inside", part), "papers": f.get("papers", [])}
 
 
 # --------------------------------------------------------------------------
@@ -161,9 +85,9 @@ def molecule(data: dict) -> dict:
     'protein'`` and no crick strand; a DNA part gets the reverse-complement
     crick. Feature colors are omitted (the widget derives them from the type).
     """
-    record = json_to_record(data)
+    record = genbank.record(data)
     seq = data["sequence"].upper()
-    is_protein = bool(seq) and bool(set(seq) - set("ACGTUN"))
+    protein = is_protein(data)
     features = []
     for f in record.features:
         if f.type == "source":
@@ -183,50 +107,42 @@ def molecule(data: dict) -> dict:
     main = next((f for f in features if "parent" not in f), None)
     return {
         "name": main["label"] if main else data["slug"],
-        "kind": "protein" if is_protein else "dna",
+        "kind": "protein" if protein else "dna",
         "topology": "linear",
         "watson": seq,
-        "crick": "" if is_protein else reverse_complement(seq),
+        "crick": "" if protein else reverse_complement(seq),
         "length_bp": len(seq),
-        "strand_state": "single" if is_protein else "double",
+        "strand_state": "single" if protein else "double",
         "features": features,
     }
 
 
-def _crosslink_parts(parts: list[dict]) -> None:
-    """Resolve each part's /regulated_by names to catalog parts and derive the
-    inverse ("regulates") on the named regulator. Modifies parts in place; an
-    unresolved name is kept (rendered as plain text, not a link)."""
-    by_name: dict[str, dict] = {}
-    for p in parts:
-        by_name.setdefault(p["name"].lower(), p)
-        for s in p["synonyms"]:
-            by_name.setdefault(s.lower(), p)
-    for p in parts:
-        resolved = []
-        for tf in p["regulated_by"]:
-            t = by_name.get(tf.lower())
-            resolved.append({"name": tf, "slug": t["slug"] if t else None,
-                             "documented": bool(t and t["documented"])})
-            if t:
-                t["regulates"].append({"name": p["name"], "slug": p["slug"],
-                                       "documented": p["documented"]})
-        p["regulated_by"] = resolved
-
-    # Partners: declared on either side, shown on both.
+def _link(parts: list[dict]) -> None:
+    """Regulators and partners, each with its name, and shown on both sides whichever part says it."""
     by_slug = {p["slug"]: p for p in parts}
-    declared = {p["slug"]: p["works_with"] for p in parts}
-    partners: dict[str, dict[str, dict]] = {s: {} for s in by_slug}
-    for slug, wanted in declared.items():
-        for name in wanted:
-            t = by_slug.get(name) or by_name.get(name.lower())
-            if t is None:
-                partners[slug].setdefault(name, {"name": name, "slug": None})
-                continue
-            partners[slug][t["slug"]] = {"name": t["name"], "slug": t["slug"]}
-            partners[t["slug"]][slug] = {"name": by_slug[slug]["name"], "slug": slug}
+    who = lambda s: {"name": by_slug[s]["name"] if s in by_slug else s, "slug": s if s in by_slug else None}  # noqa: E731
+    partners: dict[str, set[str]] = {s: set(p["works_with"]) for s, p in by_slug.items()}
     for p in parts:
-        p["works_with"] = sorted(partners[p["slug"]].values(), key=lambda r: r["name"].lower())
+        for s in p["regulated_by"]:
+            if s in by_slug:
+                by_slug[s]["regulates"].append(who(p["slug"]))
+        for s in p["works_with"]:
+            if s in by_slug:
+                partners[s].add(p["slug"])
+        p["regulated_by"] = [who(s) for s in p["regulated_by"]]
+    for p in parts:
+        p["works_with"] = sorted(map(who, partners[p["slug"]]), key=lambda r: r["name"].lower())
+
+
+def all_parts(papers: dict[str, dict] | None = None) -> list[dict]:
+    """The entry of every part, by slug, linked to each other."""
+    papers, pairs = papers or read_papers(), replicons.load()
+    parts = [entry(read_file(f), f.with_suffix(".md").exists(), papers) for f in part_files()]
+    _link(parts)
+    for p in parts:
+        if shared := replicons.for_part(p["slug"], pairs):      # which origins are compatible with it
+            p["compatibility"] = shared
+    return parts
 
 
 def _latest_release() -> dict | None:
@@ -256,8 +172,8 @@ def retired_entries(retired: dict) -> list[dict]:
 def part_types_summary(parts: list[dict]) -> list[dict]:
     """The part types (schema/part_types.json) in display order, with counts."""
     return [{"id": tid, "label": t["label"], "definition": t["definition"],
-             "n_parts": sum(p.get("part_type") == tid for p in parts)}
-            | ({"subtypes": [{**s, "n_parts": sum(p.get("part_type") == tid and s["id"] in p.get("subtypes", []) for p in parts)}
+             "n_parts": sum(p["type"] == tid for p in parts)}
+            | ({"subtypes": [{**s, "n_parts": sum(p["type"] == tid and s["id"] in p.get("subtypes", []) for p in parts)}
                              for s in t["subtypes"]]} if "subtypes" in t else {}) for tid, t in PART_TYPES.items()]
 
 
@@ -281,37 +197,18 @@ def parts_with_a_story() -> set[str]:
 
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
-    and filter (slug, name, synonyms, type, SO role, part type, hosts, claim count,
-    cognate TFs), not the full detail. An agent narrows here, then fetches each
-    part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
-    functional claims, and references. Projected from the manifest, so it can
+    and filter (slug, name, synonyms, type, hosts, number of statements, regulators), not the full detail. An agent narrows here, then fetches each
+    part's ``record`` or the whole ``catalog`` for sub-features,
+    statements, and references. Projected from the manifest, so it can
     never disagree with catalog.json."""
     parts, told = [], parts_with_a_story()
     for p in manifest["parts"]:
-        entry = {
-            "slug": p["slug"],
-            "name": p["name"],
-            "display_name": p["display_name"],
-            "feature_type": p["feature_type"],
-            "kind": p["kind"],
-            "so_term": p["so_term"],
-            "so_name": p["so_name"],
-            "part_type": p.get("part_type"),
-            "sourced": p["sourced"],
-            "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
-        }
-        if p.get("subtypes"):
-            entry["subtypes"] = p["subtypes"]
-        if p.get("hosts"):
-            entry["hosts"] = p["hosts"]
+        entry = {k: p[k] for k in ("slug", "name", "display_name", "type", "genbank_type", "role", "role_name", "molecule", "sourced")}
+        entry["n_statements"] = len(current(p))
+        entry |= {k: p[k] for k in ("subtypes", "hosts") if p[k]}
         if p["slug"] in told:
             entry["has_story"] = True                       # its text is in stories.json
-        if p.get("synonyms"):
-            entry["synonyms"] = p["synonyms"]
-        if p.get("regulated_by"):
-            entry["regulated_by"] = p["regulated_by"]
-        if p.get("works_with"):
-            entry["works_with"] = p["works_with"]
+        entry |= {k: p[k] for k in ("synonyms", "regulated_by", "works_with") if p[k]}
         if shared := p.get("compatibility"):
             # compatible origins, by slug; hosts, sources and the pairs that fail are in data/replicons.json
             entry["replicon"] = shared["replicon"]
@@ -324,12 +221,12 @@ def build_agent_index(manifest: dict) -> dict:
         "description": (
             "One compact line per part: enough to find and filter. Fetch full "
             "detail from each part's `record` URL (canonical JSON: sequence, "
-            "located sub-features, functional claims with source/confidence/"
-            "analysis_status, references) or the whole `catalog` at "
-            "once. A claim's analysis_status says whether a second agent confirmed "
+            "features with positions, statements with their papers, "
+            "references) or the whole `catalog` at "
+            "once. The status of a statement says whether a second agent confirmed "
             "it against the cited paper ('verified'), corrected or doubted it "
             "('flagged'), could not read the paper ('sources-pending') or has not "
-            "checked it yet ('pending'); prefer 'verified' claims and always "
+            "checked it yet ('pending'); prefer 'verified' statements and always "
             "verify against the cited primary literature before relying on one."),
         "base_iri": BASE_IRI,
         "site": SITE_URL,
@@ -351,7 +248,7 @@ def build_agent_index(manifest: dict) -> dict:
         },
         "n_parts": manifest["n_parts"],
         "n_documented": manifest["n_documented"],
-        "n_functional_claims": manifest["n_functional_claims"],
+        "n_statements": manifest["n_statements"],
         "parts": parts,
         "collections": [
             {"id": c["id"], "name": c["name"], "n_parts": c["n_parts"]}
@@ -368,7 +265,7 @@ def render_llms_txt(manifest: dict) -> str:
     orientation for LLM agents -- what this is, the trust caveat, and the few
     URLs to start from. Generated, so the counts stay honest."""
     n = manifest
-    status = Counter(c.get("analysis_status") for p in n["parts"] for c in p.get("functional_claims", []))
+    status = Counter(s.get("status") for p in n["parts"] for s in current(p))
     release = (n.get("release") or {}).get("version", "")
     return f"""\
 # Plasmidpedia
@@ -381,8 +278,7 @@ def render_llms_txt(manifest: dict) -> str:
 AI agents wrote the records and programs checked them. Read the cited paper before you
 rely on a statement.
 
-{n['n_parts']} parts, {n['n_functional_claims']} statements ("functional claims"): {status['verified']} verified, \
-{n['n_functional_claims'] - status['verified']} not yet. Latest release: {release}.
+{n['n_parts']} parts, {n['n_statements']} statements: {status['verified']} verified, {n['n_statements'] - status['verified']} not yet. Latest release: {release}.
 
 ## Find a part and read it
 
@@ -419,14 +315,14 @@ Each entry of `statements` in the record of a part `says` something, with a `typ
   pending          not checked yet
   sources-pending  the source could not be read
   flagged          corrected or doubted
-Prefer verified claims. When you use one, give its source and its status, and VERIFY it in the paper.
+Prefer verified statements. When you use one, give its source and its status, and VERIFY it in the paper.
 
 ## Part types and hosts
 
 `type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
 tag, ...); `subtypes` says more for tags, linkers and recombination sites (`purification`, `2a`,
 `gateway`). `hosts` lists where the part is meant to work. The index defines the values of both in
-`part_types` and `hosts` (each entry has its `part_type`), and gives each host its broader group (e_coli lies within bacteria), so
+`part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 
 ## Are two origins compatible?
@@ -451,7 +347,7 @@ what the name means. One story can serve several parts (`applies_to`, by slug). 
 - SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/guides/QUERIES.md
 - JSON Schema of a part: {SITE_URL}/schema/part.schema.json
 - What each field means, and the changes of the format: {SITE_URL}/format/
-- Schema and lists of allowed values: {SITE_URL}/schema/part.schema.json, {SITE_URL}/schema/claim_types.json, {SITE_URL}/schema/hosts.json, {SITE_URL}/schema/substances.json
+- Schema and lists of allowed values: {SITE_URL}/schema/part.schema.json, {SITE_URL}/schema/statement_types.json, {SITE_URL}/schema/hosts.json, {SITE_URL}/schema/substances.json
 - The terms of our own in the RDF: {SITE_URL}/vocabulary/
 - Releases, for the same result later: {REPO_URL}/blob/main/releases.json
 - Parts renamed, changed or withdrawn: {SITE_URL}/changes.json
@@ -466,77 +362,34 @@ what the name means. One story can serve several parts (`applies_to`, by slug). 
 
 
 def main() -> None:
-    parts = [entry(f) for f in part_files()]
-
-    # Resolve promoter<->TF cross-links + derive the inverse across all parts.
-    _crosslink_parts(parts)
-
-    # Collections: group related parts (membership self-declared via the
-    # /collection qualifier); data/collections.json supplies display prose only.
-    coll_meta = json.loads(COLLECTIONS_FILE.read_text(encoding="utf-8")) \
-        if COLLECTIONS_FILE.exists() else {}
+    papers = read_papers()
+    parts = all_parts(papers)
+    told = json.loads(COLLECTIONS_FILE.read_text(encoding="utf-8"))     # names and texts; the parts say themselves where they belong
     collections: dict[str, list[dict]] = {}
     for p in parts:
-        for cid in p.get("collections", []):
-            collections.setdefault(cid, []).append(p)
-
-    def _coll_name(cid: str) -> str:
-        return (coll_meta.get(cid) or {}).get("name") or cid.replace("-", " ").capitalize()
-
-    # Attach the functional-knowledge layer (from each part's canonical JSON) so
-    # the manifest carries it too -- parity with the RDF graph, for non-RDF
-    # programmatic consumers.
-    pairs = replicons.load()
-    for p in parts:
-        data = read_part(p["slug"])
-        p["sourced"] = is_sourced(data)
-        # Where the sequence came from, as the part record states it: the deposit
-        # it was taken from, or (unsourced) the nearest deposit found.
-        prov = data.get("provenance") or {}
-        if p["sourced"]:
-            p["sequence_source"] = prov["sequence_source"]
-        if prov.get("closest_deposit"):
-            p["closest_deposit"] = prov["closest_deposit"]
-        p["functional_claims"] = data.get("functional_claims", [])
-        if shared := replicons.for_part(p["slug"], pairs):    # which origins are compatible with it
-            p["compatibility"] = shared
-        if data.get("uniprot_import"):
-            p["uniprot_import"] = data["uniprot_import"]
-
-    # Manifest covers every part, minus the internal ``_seq``.
+        for c in p["collections"]:
+            collections.setdefault(c, []).append(p)
+    by_name = lambda x: x["name"].lower()  # noqa: E731
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "format_version": json.loads((SCHEMA / "format.json").read_text(encoding="utf-8"))["version"],
-        # The last release prepared in this tree (releases.json); a tree past its
-        # v<version> tag is a development build of the next release.
-        "release": _latest_release(),
+        "release": _latest_release(),           # the last one; the parts may have changed since
         "n_parts": len(parts),
         "n_documented": sum(p["documented"] for p in parts),
         "n_sourced": sum(p["sourced"] for p in parts),
-        "n_functional_claims": sum(not c.get("superseded_by") for p in parts for c in p["functional_claims"]),
-        "parts": [{k: v for k, v in p.items() if k != "_seq"}
-                  for p in sorted(parts, key=lambda x: x["name"].lower())],
-        "collections": [
-            {"id": cid, "name": _coll_name(cid),
-             "source": (coll_meta.get(cid) or {}).get("source", ""),
-             "references": (coll_meta.get(cid) or {}).get("references", []),
-             "resources": (coll_meta.get(cid) or {}).get("resources", []),
-             "n_parts": len(ms),
-             "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
-            for cid, ms in sorted(collections.items())],
+        "n_statements": sum(len(current(p)) for p in parts),
+        "parts": sorted(parts, key=by_name),
+        "collections": [{"id": c, "name": told.get(c, {}).get("name") or c.replace("-", " ").capitalize(),
+                         "source": told.get(c, {}).get("source", ""), "resources": told.get(c, {}).get("resources", []),
+                         "references": [reference(r, papers) for r in told.get(c, {}).get("references", [])],
+                         "n_parts": len(members), "members": [p["slug"] for p in sorted(members, key=by_name)]}
+                        for c, members in sorted(collections.items())],
         "part_types": part_types_summary(parts),
         "hosts": hosts_summary(parts),
         "retired": retired_entries(load_retired()),
     }
-    (BUILT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
-                                       encoding="utf-8")
-
-    # Agent-facing self-describing layer: a token-cheap discovery index and an
-    # llms.txt entry point, both PROJECTED from the manifest (single source of
-    # truth, so they can never disagree) and published at the site root by
-    # .github/workflows/pages.yml. The CI staleness gate keeps them in step.
-    (BUILT / "index.json").write_text(
-        json.dumps(build_agent_index(manifest), indent=2) + "\n", encoding="utf-8")
-    (BUILT / "llms.txt").write_text(render_llms_txt(manifest), encoding="utf-8")
-
+    BUILT.mkdir(exist_ok=True)
+    for name, text in (("catalog.json", json.dumps(manifest, indent=2) + "\n"),
+                       ("index.json", json.dumps(build_agent_index(manifest), indent=2) + "\n"), ("llms.txt", render_llms_txt(manifest))):
+        (BUILT / name).write_text(text, encoding="utf-8")
     print(f"catalog: {len(parts)} parts")

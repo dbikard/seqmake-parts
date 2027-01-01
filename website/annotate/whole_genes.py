@@ -290,7 +290,7 @@ def _with_more_bases(g: Gene) -> tuple[str, list[dict]]:
             g.become(better)
             g.reads = g.fit(better)
     c, here, hosts = g.card, g.here, _cells(g.card)
-    broken = bool(c.get("marker")) and "bacteria" in hosts and not any(g.cards.get(slug_of(h), {}).get("feature_type") == "intron" for h in top_parts(g.rec))
+    broken = bool(c.get("marker")) and "bacteria" in hosts and not any(g.cards.get(slug_of(h), {}).get("genbank_type") == "intron" for h in top_parts(g.rec))
     if broken:
         g.f.qualifiers["unread"] = ["yes"]
     # a protein of a phage or a bacterium has no introns: something was put into its gene

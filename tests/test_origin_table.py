@@ -7,11 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.build import catalog
 from plasmidpedia.paths import BUILT
-from plasmidpedia.website import claims, origin_table
+from plasmidpedia.website import origin_table
+from plasmidpedia.website.statements import copy_numbers
 
 DATA = origin_table.load()
 PARTS = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
-PAGE = origin_table.body(DATA, PARTS, catalog.load_hosts(), claims.copy_numbers)
+PAGE = origin_table.body(DATA, PARTS, catalog.load_hosts(), copy_numbers)
 FIRST, REST = origin_table.split(DATA)
 
 
@@ -36,7 +37,7 @@ def test_no_origin_of_the_table_is_left_open_with_itself():
 
 
 def test_copy_numbers_run_from_the_lowest_to_the_highest_measured():
-    text = lambda r: origin_table.copies(DATA["replicons"][r], PARTS, claims.copy_numbers)  # noqa: E731
+    text = lambda r: origin_table.copies(DATA["replicons"][r], PARTS, copy_numbers)  # noqa: E731
     assert text("R6K") == [("15 to 250", "")]                # two strains, two numbers: never only one of them
     assert text("ColE1")[0] == ("7.3 to 55", "ColE1") and "pUC" in text("ColE1")[1][1]
     assert text("ColA") == []
@@ -57,7 +58,7 @@ def test_a_new_pair_shows_by_itself():
     """The page is written from the data: nothing else has to be edited."""
     new = {"a": "CloDF13", "b": "pSC101", "compatible": True, "host": "e_coli", "tested": True,
            "sources": [{**DATA["pairs"][0]["sources"][0], "quote": "a passage of a new paper", "tested": True}]}
-    page = origin_table.body({**DATA, "pairs": [*DATA["pairs"], new]}, PARTS, catalog.load_hosts(), claims.copy_numbers)
+    page = origin_table.body({**DATA, "pairs": [*DATA["pairs"], new]}, PARTS, catalog.load_hosts(), copy_numbers)
     assert page.count('popovertarget="CloDF13--pSC101" title="') == 2 and "a passage of a new paper" in page
 
 

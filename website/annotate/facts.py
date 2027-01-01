@@ -46,7 +46,7 @@ def profile(rec, cards: dict) -> dict:
         related = "related" in getattr(f, "qualifiers", {})
         if related:
             name = f"an origin related to the {name}"
-        if (c.get("feature_type") == "rep_origin" or slug.startswith("CEN")) \
+        if (c.get("genbank_type") == "rep_origin" or slug.startswith("CEN")) \
                 and not _NOT_A_REPLICON.match(slug):
             if name not in origins:
                 origins.append(name)
@@ -70,7 +70,7 @@ def profile(rec, cards: dict) -> dict:
 
 def _closed(f, rec, cards: dict) -> bool:
     """A stop codon stands before this tag in its frame, with no start codon in between, and no intron may skip it."""
-    if any(cards.get(slug_of(g), {}).get("feature_type") == "intron" or g.type == "intron" for g in rec.features):
+    if any(cards.get(slug_of(g), {}).get("genbank_type") == "intron" or g.type == "intron" for g in rec.features):
         return False
     n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
     if st not in (1, -1) or s > e:
@@ -95,7 +95,7 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
         kind = c.get("part_type", "")
         # lacI and the like serve the backbone; a gene that is not a marker is why the plasmid was made
         first = 1 if c.get("marker") or f.type == "rep_origin" or slug_of(f) in ("lacI", "lacIq", "lacZalpha", "rop") \
-            else 0 if c.get("feature_type") == "CDS" else 2
+            else 0 if c.get("genbank_type") == "CDS" else 2
         return (3 if kind == "operator" or _size(f) < 25 else first, min(spans(f)))
     out, seen = [], set()
     for f in sorted(top_parts(rec), key=rank):

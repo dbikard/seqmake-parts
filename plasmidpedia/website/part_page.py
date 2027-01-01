@@ -18,14 +18,15 @@ import markdown
 from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import releases
+from plasmidpedia.model.part_format import current, is_protein, links
 from plasmidpedia.model.part_types import PART_TYPES
-from plasmidpedia.parts import part_file, part_files, read_file, read_part
+from plasmidpedia.parts import part_file, read_part, read_parts
 from plasmidpedia.paths import BUILT, DATA
 from plasmidpedia.website import source_text
 from plasmidpedia.website.annotate import ENGINE
-from plasmidpedia.website.claims import claim_html, copy_numbers, current_claims, linkify_source, reference_html
 from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, suggest_button, tlabel
 from plasmidpedia.website.people import credit_html
+from plasmidpedia.website.statements import copy_numbers, corrected, linkify_source, reference_html, statement_html
 from plasmidpedia.website.stories import common_name, story_html
 
 COLLECTIONS = json.loads((DATA / "collections.json").read_text(encoding="utf-8"))
@@ -105,7 +106,7 @@ def _record_link(r: source_text.Record) -> str:
 def sourced_html(part: dict) -> str:
     """One plain sentence, the other records that carry the sequence, and the full text
     under Details (plasmidpedia/website/source_text.py reads the first two from the third)."""
-    text, protein = part.get("sequence_source", ""), part.get("kind") == "protein"
+    text, protein = part.get("sequence_source", ""), is_protein(part)
     n = part.get("length") or 0
     s = source_text.read(text, n, protein)
     if s:
@@ -143,7 +144,7 @@ def cut_sites_of_parts() -> dict[str, list[dict]]:
     parts = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
     seqs = {}
     for p in parts:
-        if p.get("part_type") == "cloning_site" and p.get("length", 0) <= LONGEST_CLONING_SITE:
+        if p["type"] == "cloning_site" and p.get("length", 0) <= LONGEST_CLONING_SITE:
             seqs[p["slug"]] = read_part(p["slug"])["sequence"]
     with tempfile.TemporaryDirectory() as tmp:
         zipfile.ZipFile(next(ENGINE.glob("*.whl"))).extractall(tmp)
@@ -167,16 +168,16 @@ def cut_table(seq: str, cuts: list[dict]) -> str:
 def _viewer(part: dict, mol: dict | None) -> str:
     if not mol:
         return ""
-    cuts = cut_sites_of_parts().get(part["slug"]) if part.get("part_type") == "cloning_site" else None
+    cuts = cut_sites_of_parts().get(part["slug"]) if part["type"] == "cloning_site" else None
     j = json.dumps({**mol, "sites": cuts} if cuts else mol, separators=(",", ":")).replace("<", "\\u003c")
     told = '<p>Marked: the enzymes that cut this site once and recognize six bases or more. They may also cut elsewhere in your plasmid.</p>' if cuts else ""
-    return (f'<h2>Sequence ({length_text(part)})</h2>{told}<div id="viewer" data-t="{part.get("part_type")}"><div class="pmap"></div><div class="pseq"></div>'
+    return (f'<h2>Sequence ({length_text(part)})</h2>{told}<div id="viewer" data-t="{part["type"]}"><div class="pmap"></div><div class="pseq"></div>'
             f'<p class="pnote" aria-live="polite"></p><script type="application/json">{j}</script></div>' + (cut_table(mol["watson"], cuts) if cuts else ""))
 
 
 def length_text(part: dict) -> str:
     n = part.get("length")
-    return "" if n is None else f"{n:,} {'aa' if part.get('kind') == 'protein' else 'bp'}"
+    return "" if n is None else f"{n:,} {'aa' if is_protein(part) else 'bp'}"
 
 
 def doc_html(slug: str, desc: str = "") -> str:
@@ -205,20 +206,17 @@ _KIND = {"parent": "The original form", "variant": "A variant of this part", "si
 @functools.lru_cache(maxsize=1)
 def relations() -> dict[str, dict[str, str]]:
     """slug -> {related slug: how}, both ways round, from what each record declares."""
-    recs = {d["slug"]: d for d in (read_file(f) for f in part_files())}
-    named = {d["features"][0]["qualifiers"]["label"][0]: s for s, d in recs.items()}
+    recs = {d["slug"]: d for d in read_parts()}
     rel: dict[str, dict[str, str]] = {s: {} for s in recs}
 
     def add(a, b, how):
         if a != b and a in rel and b in rel:
             rel[a].setdefault(b, how)
-    for slug in sorted(recs):
-        q = recs[slug]["features"][0]["qualifiers"]
-        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole"), ("related", "relative", "relative")):
-            for n in q.get(key, []):
-                o = n if n in recs else named.get(n, "")
+    for slug, part in sorted(recs.items()):
+        for kind, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole"), ("related", "relative", "relative")):
+            for o in links(part, kind):
                 # a region inside something of another kind is a piece of it, not a shorter form
-                other = key == "sub_region_of" and o in recs and recs[o].get("part_type") != recs[slug].get("part_type")
+                other = kind == "sub_region_of" and o in recs and recs[o]["type"] != part["type"]
                 add(slug, o, "whole" if other else there)
                 add(o, slug, "piece" if other else here)
     for slug in rel:
@@ -268,10 +266,10 @@ def json_ld(data: dict) -> str:
 def part_json_ld(part: dict, desc: str) -> str:
     """One part as a schema.org BioChemEntity (Protein for a protein), after the Bioschemas profiles."""
     files = f"{SITE_URL}parts/files/{part['slug']}"
-    data = {"@type": "Protein" if part.get("kind") == "protein" else "BioChemEntity", "@id": f"{BASE_IRI}/part/{part['slug']}",
+    data = {"@type": "Protein" if is_protein(part) else "BioChemEntity", "@id": f"{BASE_IRI}/part/{part['slug']}",
             "identifier": part["slug"], "name": part["name"], "url": f"{SITE_URL}parts/{part['slug']}/", "description": desc,
             "alternateName": part.get("synonyms") or None,
-            "additionalType": f"http://purl.obolibrary.org/obo/{part['so_term'].replace(':', '_')}" if part.get("so_term") else None,
+            "additionalType": f"http://purl.obolibrary.org/obo/{part['role'].replace(':', '_')}" if part["role"] else None,
             "subjectOf": {"@type": "Dataset", "@id": BASE_IRI + "/", "name": NAME, "description": rdf.DESCRIPTION,
                           "license": "https://creativecommons.org/licenses/by/4.0/"}}
     return (json_ld({k: v for k, v in data.items() if v})
@@ -280,7 +278,7 @@ def part_json_ld(part: dict, desc: str) -> str:
 
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
     """A part: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
-    slug, name, t, root = part["slug"], part["name"], part.get("part_type") or "", "../../"
+    slug, name, t, root = part["slug"], part["name"], part["type"], "../../"
     names = names or {}
     file = f"parts/{slug}.json"
     marker = f' <small title="The resistance it gives">({E(part["marker"])})</small>' if part.get("marker") else ""
@@ -300,13 +298,13 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
         ("Length", length_text(part)), ("Used for" if t == "tag" else "Kind", E(kinds)), ("Also called", E(", ".join(dict.fromkeys(also)))),
         ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
         ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Family", family)) if v)
-    claims = [c for c in current_claims(part) if c.get("type") != "copy_number"]
-    replaced = [c for c in part.get("functional_claims") or [] if c.get("superseded_by")]
+    said = [s for s in current(part) if s["type"] != "copy_number"]
+    replaced, correct = [s for s in part["statements"] if s.get("replaced_by")], corrected(part)
     old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
-           + "".join(claim_html(c) for c in replaced) + "</details>") if replaced else ""
-    known = f'<h2>Characterization</h2>{"".join(claim_html(c) for c in claims)}{old}' if claims or old else ""
+           + "".join(statement_html(s, s["id"] in correct) for s in replaced) + "</details>") if replaced else ""
+    known = f'<h2>Characterization</h2>{"".join(statement_html(s, s["id"] in correct) for s in said)}{old}' if said or old else ""
     refs = part.get("references") or []
-    uni = part.get("uniprot_import", {}).get("accession") if isinstance(part.get("uniprot_import"), dict) else None
+    uni = part.get("uniprot_import", {}).get("accession")
     files = ", ".join(f'<a href="../files/{slug}.{x}">{label}</a>' for x, label in (("gb", "GenBank"), ("fasta", "FASTA"), ("json", "JSON"), ("ttl", "RDF")))
     body = f"""<div class="phead band i-{t}"><div class="w">
 <a class="kind" href="../?t={t}">{sign(t, root)}<span>{E(tlabel(part))}</span></a>

@@ -1,7 +1,7 @@
 """Descriptions are written for a person (AUTHORING.md, "Writing a description").
 
 Checks what a machine can: length, sentence length, no name repeated in front, no database talk.
-The source of the sequence, the notes and the claims stand on the part page too: they name the public
+The source of the sequence, the notes and the statements stand on the part page too: they name the public
 record and how it compares, never the script or the steps that compared them.
 
     plasmidpedia check descriptions            # every part
@@ -12,7 +12,8 @@ from __future__ import annotations
 import re
 import sys
 
-from plasmidpedia.parts import part_files, read_file
+from plasmidpedia.model.part_format import as_list
+from plasmidpedia.parts import read_parts
 
 SHORTEST, LONGEST, SENTENCES, WORDS = 60, 360, 3, 32
 _ABBREVIATION = re.compile(r"\b(?:[A-Z]|sp|spp|subsp|var|cv|approx|vs|e\.g|i\.e|no|St)\.(?= )")
@@ -34,13 +35,10 @@ WORKSHOP = re.compile(
 
 def workshop_talk(part: dict) -> list[str]:
     """Texts of the part page that name our scripts or our checking instead of the public record."""
-    prov = part.get("provenance") or {}
-    texts = [(k, prov.get(k)) for k in ("sequence_source", "closest_deposit")]
-    texts += [(f"note of feature {i}", " ".join(f["qualifiers"].get("note") or [])) for i, f in enumerate(part.get("features") or [])]
-    texts += [(f"claim {i} {k}", c.get(k)) for i, c in enumerate(part.get("functional_claims") or [])
-              for k in ("label", "comment")]
-    return [f"{where}: our own checking, not the public record: {m[0]!r}" for where, x in texts
-            if isinstance(x, str) and (m := WORKSHOP.search(x))]
+    texts = [(k, part.get(k)) for k in ("sequence_source", "closest_deposit", "note")]
+    texts += [(f"note of {f['name']!r}", f.get("note")) for f in part.get("features", [])]
+    texts += [(f"statement {s['id']!r}", s.get(k)) for s in part.get("statements", []) for k in ("says", "comment")]
+    return [f"{where}: our own checking, not the public record: {m[0]!r}" for where, x in texts for t in as_list(x) if (m := WORKSHOP.search(t))]
 
 
 def sentences(text: str) -> list[str]:
@@ -64,15 +62,9 @@ def problems(name: str, text: str) -> list[str]:
 
 def main() -> int:
     slugs = sys.argv[1:]
-    n = bad = 0
-    for f in part_files():
-        if slugs and f.stem not in slugs:
-            continue
-        d = read_file(f)
-        n += 1
-        found = problems(d["features"][0]["qualifiers"]["label"][0], d.get("description") or "") + workshop_talk(d)
-        bad += bool(found)
-        for x in found:
-            print(f"{d['slug']}: {x}")
-    print(f"descriptions: {bad} of {n} to rewrite")
-    return 1 if bad else 0
+    parts = [p for p in read_parts() if not slugs or p["slug"] in slugs]
+    found = {p["slug"]: why for p in parts if (why := problems(p["name"], p["description"]) + workshop_talk(p))}
+    for slug, why in found.items():
+        print("\n".join(f"{slug}: {x}" for x in why))
+    print(f"descriptions: {len(found)} of {len(parts)} to rewrite")
+    return bool(found)

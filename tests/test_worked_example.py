@@ -8,7 +8,6 @@ from jsonschema import Draft202012Validator  # noqa: E402
 
 from plasmidpedia.author import new_part
 from plasmidpedia.check import schema as validate_parts
-from plasmidpedia.model import cited_papers, part_format
 from plasmidpedia.website import worked_example
 
 
@@ -19,10 +18,8 @@ def test_the_pieces_shown_make_a_valid_part():
     part = {**p, "features": [box], "statements": [shown]}
     schema = json.loads(validate_parts.PART_SCHEMA.read_text(encoding="utf-8"))
     assert not list(Draft202012Validator(schema).iter_errors(part))
-    record = part_format.expand(part, lambda slug: slug, cited_papers.load())
-    for check in (validate_parts._coordinate_problems, validate_parts._claim_verification_problems,
-                  validate_parts._claim_type_problems, validate_parts._so_coverage_problems):
-        assert not check("example.json", record)
+    for check in (validate_parts._place_problems, validate_parts._statement_problems, validate_parts._type_problems, validate_parts._role_problems):
+        assert not check("example.json", part)
 
 
 def test_the_command_takes_the_bases_of_the_part():

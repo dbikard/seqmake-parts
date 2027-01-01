@@ -26,7 +26,7 @@ def test_known_parts_state_what_their_sources_say():
 
 
 def test_a_range_counts_wherever_it_reaches():
-    part = {"functional_claims": [{"type": "copy_number", "value": {"copies": "40 to 300"}}]}
+    part = {"statements": [{"type": "copy_number", "value": {"copies": "40 to 300"}}]}
     assert part_filters.copy_number(part, None) == ["10 to 50", "50 to 200", "Over 200"]
 
 
@@ -45,9 +45,9 @@ def test_the_kind_of_a_tag_a_linker_or_a_site():
 
 def test_a_kind_belongs_to_the_type_of_the_part():
     from plasmidpedia.check import schema as validate_parts
-    assert not validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["purification"]})
-    assert validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["gateway"]})
-    assert validate_parts._subtype_problems("x", {"part_type": "promoter", "subtypes": ["linker"]})
+    assert not validate_parts._type_problems("x", {"type": "tag", "genbank_type": "CDS", "subtypes": ["purification"]})
+    assert validate_parts._type_problems("x", {"type": "tag", "genbank_type": "CDS", "subtypes": ["gateway"]})
+    assert validate_parts._type_problems("x", {"type": "promoter", "genbank_type": "promoter", "subtypes": ["linker"]})
     known = [s["id"] for t in PART_TYPES.values() for s in t.get("subtypes", ())]
     schema = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
     assert sorted(schema["properties"]["subtypes"]["items"]["enum"]) == sorted(known)

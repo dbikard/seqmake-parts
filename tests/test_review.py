@@ -18,13 +18,9 @@ MD = ("Summary paragraph.\n\n## Origin\nFrom yeast. Until 2026-11 the part was 4
 
 
 def _rec(slug="GAL1"):
-    return {"slug": slug, "locus": slug, "id": slug,
-            "description": "GAL1.", "molecule_type": "DNA", "sequence": "ACGT" * 10,
-            "references": [{"pubmed_id": "111"}],
-            "features": [{"type": "promoter", "start": 0, "end": 40, "strand": 1,
-                          "qualifiers": {"label": [slug], "synonym": ["PGAL1"],
-                                         "note": [NOTE]}}],
-            "provenance": {"sequence_source": SOURCE}, "functional_claims": []}
+    return {"slug": slug, "name": slug, "synonyms": ["PGAL1"], "description": "GAL1.", "type": "promoter", "genbank_type": "promoter", "note": NOTE,
+            "molecule": "DNA", "sequence": "ACGT" * 10, "sequence_source": SOURCE, "references": ["pmid:111"],
+            "features": [{"name": "TATA box", "type": "regulatory", "regulatory_class": "TATA_box", "start": 3, "end": 9}]}
 
 
 def _catalog(tmp_path, md=MD):
@@ -133,9 +129,9 @@ def test_apply_write_edits_only_the_text(tmp_path):
         _f(field="md#Origin", current=" Until 2026-11 the part was 450 bp.", proposed=""))
     assert _run(tmp_path, fs, "--write") == 0
     rec = read_file(d / "GAL1.json")
-    assert rec["provenance"]["sequence_source"] == (
+    assert rec["sequence_source"] == (
         "K02115 (GAL1-GAL10; Johnston et al. 1984) 368..809, identical over 442 bp.")
-    assert rec["features"][0]["qualifiers"]["note"] == ["Yeast GAL1 promoter."]
+    assert rec["note"] == "Yeast GAL1 promoter."
     assert "## Origin\nFrom yeast.\n" in (d / "GAL1.md").read_text()
     assert rec["sequence"] == _rec()["sequence"]
 
@@ -202,13 +198,13 @@ def test_apply_holds_review_criteria_without_accept_review(tmp_path):
 def test_protected_projection_ignores_only_text_fields():
     a, b = _rec(), _rec()
     b["description"] = "x"
-    b["provenance"]["sequence_source"] = "y"
-    b["features"][0]["qualifiers"]["note"] = ["z"]
+    b["sequence_source"] = "y"
+    b["note"] = b["features"][0]["note"] = "z"
     assert apply_review.protected(a) == apply_review.protected(b)
     b["features"][0]["end"] = 39
     assert apply_review.protected(a) != apply_review.protected(b)
     c = _rec()
-    c["features"][0]["qualifiers"]["synonym"] = ["other"]
+    c["synonyms"] = ["other"]
     assert apply_review.protected(a) != apply_review.protected(c)
 
 

@@ -205,7 +205,7 @@
         "md"
       ],
       "rule": "The text states facts about the part and its sources, not the steps of curating it: no fetch or check dates, tool or script names, query engines or 'independently fetched and compared'. Facts that came out of those steps stay ('the oldest of 495 exact deposits').",
-      "basis": "Same reason as no-change-history: process belongs in git and in the claims' provenance, not in the description of the part.",
+      "basis": "Same reason as no-change-history: process belongs in git, not in the description of the part.",
       "fail_examples": [
         "'independently fetched and compared 2026-06-22'",
         "'BLAST vs NCBI nt (plasmidpedia/sources/blast.py): 142 perfect full-length carriers'"
@@ -245,20 +245,20 @@
         "features[i].note",
         "md"
       ],
-      "rule": "Every PMID the text cites is in the record's references or in one of its functional_claims' sources, so the page's bibliography is complete.",
+      "rule": "Every PMID the text cites is in the record's references or cited by one of its statements, so the list of papers on the page is complete.",
       "basis": "AUTHORING.md, 'Say what it does'; references[] is what the .gb, RDF and site show.",
       "fail_examples": [
-        "md cites PMID 4587255, which is in no reference or claim"
+        "md cites PMID 4587255, which is in no reference and no statement"
       ],
       "pass_examples": [
-        "every PMID in the .md appears in references[].pubmed_id"
+        "every PMID in the .md appears in references"
       ],
       "severity": "minor",
       "fix": "report",
       "detect": "plasmidpedia check text"
     },
     {
-      "id": "claims-sourced",
+      "id": "statements-sourced",
       "status": "proposed",
       "since": "1.0.0",
       "fields": [
@@ -267,8 +267,8 @@
         "features[i].note",
         "md"
       ],
-      "rule": "A statement about what the part does (strength, inducibility, host range, a measured value, 'the strongest', 'the standard') cites its source inline or repeats a functional_claim that does; an unsourced evaluative word is removed or sourced.",
-      "basis": "AUTHORING.md, 'Say what it does', and the claim model (functional_claims carry the evidence).",
+      "rule": "A statement about what the part does (strength, inducibility, host range, a measured value, 'the strongest', 'the standard') cites its source inline or repeats one of its statements that does; an unsourced evaluative word is removed or sourced.",
+      "basis": "AUTHORING.md, 'Say what it does', and guides/STATEMENTS.md (the statements carry the evidence).",
       "fail_examples": [
         "'the default strong constitutive mammalian promoter' with no citation"
       ],
@@ -287,7 +287,7 @@
         "note",
         "features[i].note"
       ],
-      "rule": "The main feature's note is what a plasmid map shows on hover: one to three sentences on what the part is and its extent. Extended discussion (variants, open questions, mechanism) goes in the .md of a validated part.",
+      "rule": "The main feature's note is what a plasmid map shows on hover: one to three sentences on what the part is and its extent. Extended discussion (variants, open questions, mechanism) goes on the longer page (.md).",
       "basis": "The note travels into every generated .gb and onto every plasmid annotated with the part.",
       "fail_examples": [
         "a 900-character main-feature note that repeats the .md"

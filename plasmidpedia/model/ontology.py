@@ -4,7 +4,7 @@ The Sequence Ontology (SO, https://www.ebi.ac.uk/ols4/ontologies/so) is the
 INSDC-aligned controlled vocabulary for sequence features. Parts and their
 sub-features carry a SO accession so a part's functional class is unambiguous
 and portable - written as a GenBank ``/db_xref="SO:..."`` and surfaced as the
-catalog manifest's ``so_term``. This typing is what keeps functionally distinct
+``role`` in catalog.json. This typing is what keeps functionally distinct
 parts distinct (e.g. a promoter SO:0000167 is not a ribosome entry site
 SO:0000139).
 
@@ -16,7 +16,7 @@ Definition v11.4 and the INSDC controlled-vocabulary pages for
 /regulatory_class and /rpt_type, read 2026-12-03); ``schema/part.schema.json``
 enforces the same lists.
 
-Shared by ``build/catalog.py`` (read: derive a feature's so_term),
+Shared by ``build/catalog.py`` (read: a feature's term),
 ``model/genbank.py`` (stamp /db_xref into the .gb), ``check/schema.py`` (coverage
 gate), ``author/new_part.py`` (write), so the sides cannot
 drift. Pure-Python (no BioPython) so any of them can import it cheaply.
@@ -25,8 +25,6 @@ Every accession and name below was checked against EBI OLS4 (SO) on
 2026-12-03.
 """
 from __future__ import annotations
-
-from collections.abc import Mapping
 
 # /regulatory_class -> (SO accession, SO name). INSDC's list (the "Value format"
 # list plus the terms the vocabulary page defines below it). The vocabulary page
@@ -74,7 +72,7 @@ INSDC_REGULATORY_CLASSES: tuple[str, ...] = tuple(k for k in SO_BY_REG if k != "
 # /rpt_type on a repeat_region (case-insensitive in INSDC; the catalog writes it
 # lower case) -> (SO accession, SO name). A repeat with both "inverted" and
 # "terminal" is a terminal_inverted_repeat (e.g. an AAV ITR, a transposon TIR);
-# "long_terminal_repeat" wins over any other value: see _so_for_repeat. (On a
+# "long_terminal_repeat" wins over any other value: see _repeat. (On a
 # mobile_element, /mobile_element_type types the feature, not /rpt_type.)
 SO_BY_RPT: dict[str, tuple[str, str]] = {
     "tandem": ("SO:0000705", "tandem_repeat"),
@@ -198,7 +196,7 @@ SO_EXPLICIT: dict[str, str] = {
     "SO:0000236": "ORF",
 }
 
-# The qualifiers that type a feature beyond its key (so_for reads them).
+# The qualifiers that type a feature beyond its key (role() reads them).
 TYPING_QUALIFIERS: tuple[str, ...] = ("regulatory_class", "rpt_type", "mobile_element_type")
 
 # SO accession -> SO name, for every term this module knows.
@@ -211,70 +209,41 @@ SO_NAMES[TERMINAL_INVERTED_REPEAT[0]] = TERMINAL_INVERTED_REPEAT[1]
 SO_NAMES.update(SO_EXPLICIT)
 
 
-def _first(quals: Mapping | None, key: str) -> str | None:
-    v = (quals or {}).get(key)
-    if isinstance(v, str):
-        return v
-    return v[0] if v else None
-
-
-def _so_for_repeat(rpt_types) -> tuple[str, str] | None:
-    vals = [str(v).strip().lower() for v in rpt_types or []]
+def _repeat(kinds: list[str]) -> tuple[str, str] | None:
+    vals = [str(v).strip().lower() for v in kinds]
     if "long_terminal_repeat" in vals:
         return SO_BY_RPT["long_terminal_repeat"]
     if "inverted" in vals and "terminal" in vals:
         return TERMINAL_INVERTED_REPEAT
-    for v in vals:
-        if v in SO_BY_RPT:
-            return SO_BY_RPT[v]
-    return None
+    return next((SO_BY_RPT[v] for v in vals if v in SO_BY_RPT), None)
 
 
-def so_for(feature_type: str, regulatory_class: str | None = None,
-           label: str | None = None, *,
-           qualifiers: Mapping | None = None) -> tuple[str, str] | None:
-    """Return ``(SO_accession, SO_name)`` for a feature, or ``None`` if unmapped.
+def role(kind: str, said: dict | None = None) -> tuple[str, str] | None:
+    """(accession, name) of the Sequence Ontology term of a feature, None when there is none.
 
-    The typing qualifier is the most specific signal: ``regulatory_class``
-    (an argument, or read from ``qualifiers``), then ``rpt_type`` on a
-    repeat_region and ``mobile_element_type`` on a mobile_element (both read
-    from ``qualifiers``); otherwise the feature type, with a few label-based
-    refinements (the +1/TSS, operators). ``label`` is also read from
-    ``qualifiers`` when not given.
+    ``kind`` is its GenBank type and ``said`` the part or feature as its file has it. A ``role`` written there wins; then the
+    field that types it more closely (``regulatory_class``, ``rpt_type``, ``mobile_element_type``); then its GenBank type, with
+    two read from the name (+1, operators).
 
-    Example:
-        >>> so_for("regulatory", regulatory_class="minus_35_signal")
+        >>> role("regulatory", {"regulatory_class": "minus_35_signal"})
         ('SO:0000176', 'minus_35_signal')
-        >>> so_for("RBS")
+        >>> role("RBS")
         ('SO:0000139', 'ribosome_entry_site')
-        >>> so_for("repeat_region", qualifiers={"rpt_type": ["inverted", "terminal"]})
-        ('SO:0000481', 'terminal_inverted_repeat')
-        >>> so_for("mobile_element", qualifiers={"mobile_element_type": ["transposon:Tn7"]})
-        ('SO:0000101', 'transposable_element')
     """
-    regulatory_class = regulatory_class or _first(qualifiers, "regulatory_class")
-    if label is None:
-        label = _first(qualifiers, "label")
-    if regulatory_class and regulatory_class in SO_BY_REG:
-        return SO_BY_REG[regulatory_class]
-    if feature_type == "mobile_element":
-        mtype = (_first(qualifiers, "mobile_element_type") or "").split(":", 1)[0].strip()
-        if mtype in SO_BY_MOBILE:
-            return SO_BY_MOBILE[mtype]
-    if feature_type == "repeat_region":
-        rep = _so_for_repeat((qualifiers or {}).get("rpt_type"))
-        if rep:
-            return rep
-    lab = (label or "").lower()
-    if lab.startswith("+1") or "transcription start" in lab or lab.strip() == "tss":
-        return ("SO:0000315", "TSS")
-    if feature_type == "protein_bind" and (
-        "operator" in lab or any(t in lab for t in ("teto", "laco", "arao", "pho"))
-    ):
-        return ("SO:0000057", "operator")
-    # Type at the functional-class level: an RBS is ribosome_entry_site
-    # (SO:0000139), matching how a promoter is SO:0000167 rather than the more
-    # specific bacterial_RNApol_promoter. Shine_Dalgarno_sequence (SO:0000552) is
-    # a sub-element - use it only on an explicit /db_xref or a dedicated
-    # sub-feature, never derived from an RBS feature's label.
-    return SO_BY_TYPE.get(feature_type)
+    said = said or {}
+    if written := said.get("role"):
+        return written, SO_NAMES.get(written, "")
+    if (regulatory := said.get("regulatory_class")) in SO_BY_REG:
+        return SO_BY_REG[regulatory]
+    if kind == "mobile_element" and (mobile := said.get("mobile_element_type", "").split(":", 1)[0].strip()) in SO_BY_MOBILE:
+        return SO_BY_MOBILE[mobile]
+    if kind == "repeat_region" and (repeat := _repeat(said.get("rpt_type", []))):
+        return repeat
+    name = said.get("name", "").lower()
+    if name.startswith("+1") or "transcription start" in name or name.strip() == "tss":
+        return "SO:0000315", "TSS"
+    if kind == "protein_bind" and any(t in name for t in ("operator", "teto", "laco", "arao", "pho")):
+        return "SO:0000057", "operator"
+    # An RBS is ribosome_entry_site, the functional class, as a promoter is SO:0000167; Shine_Dalgarno_sequence is a piece of
+    # one, and only ever written as an explicit role.
+    return SO_BY_TYPE.get(kind)

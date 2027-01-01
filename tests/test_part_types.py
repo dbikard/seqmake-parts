@@ -1,11 +1,11 @@
-"""The part-level 'part_type' field: vocabulary (schema/part_types.json), schema and
+"""The type of a part: vocabulary (schema/part_types.json), schema and
 its agreement with the Sequence Ontology term of the main feature."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-from plasmidpedia.check.schema import _part_type_problems, part_types
+from plasmidpedia.check.schema import _type_problems, part_types
 from plasmidpedia.model.part_types import chip_label
 from plasmidpedia.parts import read_parts
 
@@ -13,9 +13,8 @@ VOCAB = part_types()
 PARTS = list(read_parts())
 
 
-def _record(key, part_type, **qualifiers):
-    return {"part_type": part_type,
-            "features": [{"type": key, "qualifiers": {"label": ["x"], **qualifiers}}]}
+def _record(genbank_type, kind):
+    return {"type": kind, "genbank_type": genbank_type}
 
 
 def test_schema_enum_matches_the_vocabulary():
@@ -24,32 +23,30 @@ def test_schema_enum_matches_the_vocabulary():
 
 
 def test_every_type_is_defined_and_used():
-    used = {d["part_type"] for d in PARTS}
+    used = {d["type"] for d in PARTS}
     for tid, t in VOCAB.items():
         assert t["label"] and t["one"] and t["definition"], tid
         assert t["level"] in ("dna", "protein") and bool(t.get("so")) == (t["level"] == "dna"), tid
         assert tid in used, tid
 
 
-def test_every_part_has_a_type_that_agrees_with_its_so_term():
-    assert [p for d in PARTS for p in _part_type_problems(d["slug"], d, VOCAB)] == []
+def test_every_part_has_a_type_that_agrees_with_its_ontology_term():
+    assert [p for d in PARTS for p in _type_problems(d["slug"], d)] == []
 
 
 def test_a_wrong_type_is_refused():
-    assert _part_type_problems("x", _record("promoter", "promoter"), VOCAB) == []
-    assert _part_type_problems("x", _record("promoter", "terminator"), VOCAB)
-    assert _part_type_problems("x", _record("promoter", "tag"), VOCAB)
-    assert _part_type_problems("x", _record("CDS", "promoter"), VOCAB)
-    assert _part_type_problems("x", _record("CDS", "resistance"), VOCAB) == []
-    assert _part_type_problems("x", _record("CDS", "nonsense"), VOCAB)
-    assert _part_type_problems("x", {"features": []}, VOCAB)
+    assert _type_problems("x", _record("promoter", "promoter")) == []
+    assert _type_problems("x", _record("promoter", "terminator"))
+    assert _type_problems("x", _record("promoter", "tag"))
+    assert _type_problems("x", _record("CDS", "promoter"))
+    assert _type_problems("x", _record("CDS", "resistance")) == []
 
 
 def test_what_moves_or_shares_out_a_plasmid_is_no_origin_of_replication():
-    filed = {d["slug"]: d["part_type"] for d in PARTS}
+    filed = {d["slug"]: d["type"] for d in PARTS}
     assert {filed[x] for x in ("RP4_oriT", "RSF1010_oriT", "bom")} == {"transfer"}
     assert {filed[x] for x in ("sopC", "pSC101_par", "CEN4")} == {"partition"}
-    assert not {d["slug"] for d in PARTS if d["part_type"] == "origin" and d["features"][0]["type"] in ("oriT", "centromere")}
+    assert not {d["slug"] for d in PARTS if d["type"] == "origin" and d["genbank_type"] in ("oriT", "centromere")}
     assert chip_label("SO:0000724", "transfer") == "Origin of transfer"
 
 

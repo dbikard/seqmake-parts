@@ -1,18 +1,11 @@
 """Check that each part's cited record really contains the part's sequence.
 
-``provenance.sequence_source`` is what makes a part *sourced* — the claim that
-its bases were taken from a named deposit. This re-fetches every accession named
-there (or in the main feature's ``db_xref``) and checks the part's sequence is
-in it: as a substring on either strand for a DNA part, as a substring of the
-protein for a protein part, and, for a protein part cited to a nucleotide
-record, as a substring of that record's six-frame translation.
+``sequence_source`` makes a part *sourced*: its bases were taken from the deposit named there. This fetches every record
+named there, or in ``records``, and looks for the sequence in it: on either strand for DNA, in the protein or in the six
+reading frames of the DNA for a protein. A related record named for context (the natural protein a designed tag comes from)
+belongs in ``derived_from``, and one that almost matches in ``closest_deposit``; neither makes a part sourced.
 
-It needs the network, so it is **not** part of ``check/library.py`` / CI: run it
-when sourcing a part, and when reviewing a change to sourcing. Only
-``sequence_source`` and the main feature's ``db_xref`` are read: a related record
-named for context (the natural protein a designed tag comes from) belongs in
-``provenance.derived_from``, and a near-but-not-exact deposit in
-``provenance.closest_deposit``; neither makes a part sourced.
+It needs the network, so GitHub does not run it: use it when you source a part, or review one.
 
 Usage::
 
@@ -25,6 +18,8 @@ from __future__ import annotations
 import argparse
 import re
 
+from plasmidpedia.model.genbank import is_sourced
+from plasmidpedia.model.part_format import is_protein
 from plasmidpedia.model.sequence import reverse_complement
 from plasmidpedia.parts import read_parts
 from plasmidpedia.sources.records import accessions, fetch, stated_strand
@@ -42,10 +37,10 @@ def _frames(dna: str):
 def verify(data: dict) -> tuple[str, str]:
     """(verdict, detail) for one part: ok / FAIL / skipped."""
     seq = data["sequence"].upper()
-    protein = data["molecule_type"] == "protein"
+    protein = is_protein(data)
     accs = accessions(data)
     if not accs:
-        return "skipped", "no accession in provenance.sequence_source"
+        return "skipped", "no accession in sequence_source"
     tried = []
     for kind, acc in accs:
         rec = fetch(kind, acc)
@@ -58,7 +53,7 @@ def verify(data: dict) -> tuple[str, str]:
             if set(rec) <= set("ACGTUN") and any(seq in t for t in _frames(rec)):
                 return "ok", f"{acc} encodes the {len(seq)} aa"
             # a gene over base 1 of a circular record, which the source text gives as a join
-            said = str((data.get("provenance") or {}).get("sequence_source") or "")
+            said = data.get("sequence_source", "")
             if set(rec) <= set("ACGTUN") and re.search(re.escape(acc) + r"[^;]*join\(", said) \
                     and any(seq in t for t in _frames(rec + rec[:3 * len(seq)])):
                 return "ok", f"{acc} encodes the {len(seq)} aa, over base 1 of the circular record"
@@ -67,8 +62,7 @@ def verify(data: dict) -> tuple[str, str]:
             fwd, rev = seq in circ, reverse_complement(seq) in circ
             if fwd or rev:
                 found = "forward" if fwd and not rev else "reverse" if rev and not fwd else None
-                src = str((data.get("provenance") or {}).get("sequence_source") or "")
-                said = stated_strand(src, acc)
+                said = stated_strand(data.get("sequence_source", ""), acc)
                 where = f"{acc} contains the {len(seq)} bp" + (f" ({found} strand)" if found else "")
                 if found and said and found != said:
                     return "FAIL", f"{where}, but the source text says {said} strand"
@@ -85,8 +79,6 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="print only failures")
     a = ap.parse_args()
     load_env()   # ADDGENE_TOKEN / NCBI_API_KEY from .env, so Addgene sources are checked
-    from plasmidpedia.model.genbank import is_sourced
-
     n = fails = warns = 0
     for data in read_parts():
         if a.slug and data["slug"] not in a.slug:

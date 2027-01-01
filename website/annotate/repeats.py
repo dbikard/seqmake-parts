@@ -16,7 +16,7 @@ def hairpin(rec, cards: dict) -> list[dict]:
     ring = str(rec.seq).upper() * 2
     out = []
     for f in top_parts(rec):
-        if cards.get(slug_of(f), {}).get("feature_type") != "intron" or is_piece_of_part(f, cards):
+        if cards.get(slug_of(f), {}).get("genbank_type") != "intron" or is_piece_of_part(f, cards):
             continue
         s, e = bounds(f, n)
         e += n if e < s else 0
@@ -38,7 +38,7 @@ def hairpin(rec, cards: dict) -> list[dict]:
         a = (s - 1 - len(left) + i) % n
         b = (e + len(right) - j - size) % n
         # the ITRs of an AAV plasmid, or two copies of one part, are no insert of an RNA hairpin
-        if any(_overlap_span(g, x, x + size, n) >= 0.5 * size and cards.get(slug_of(g), {}).get("feature_type") != "CDS"
+        if any(_overlap_span(g, x, x + size, n) >= 0.5 * size and cards.get(slug_of(g), {}).get("genbank_type") != "CDS"
                and re.search("ITR|LTR|TIR|IRS|repeat|lox|FRT|att|promoter|terminator|polyA", slug_of(g) + g.type) for g in top_parts(rec) for x in (a, b)):
             continue
         name = _called(f, cards)

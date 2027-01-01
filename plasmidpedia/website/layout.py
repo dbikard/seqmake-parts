@@ -22,7 +22,7 @@ SITE_URL = addresses.SITE_URL + "/"
 
 def tlabel(part: dict) -> str:
     """The short type of a part: its SO term where that says more (IRES, polyA signal, oriT)."""
-    return chip_label(part.get("so_term"), part.get("part_type"))
+    return chip_label(part["role"], part["type"])
 
 
 def type_signs() -> dict[str, dict]:

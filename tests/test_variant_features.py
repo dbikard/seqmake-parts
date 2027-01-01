@@ -7,9 +7,8 @@ PROTEIN = "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESF"
 DNA = "GATTACAGGCTTAACCGGATATCGCGTACGTTAGCCATGGCTAAGCTTGCATGCCTGCAGG"
 
 
-def part(name, seq, kind="DNA", **q):
-    return {"slug": name, "sequence": seq, "molecule_type": kind,
-            "features": [{"type": "CDS", "start": 0, "end": len(seq), "strand": 1, "qualifiers": {"label": [name], **q}}]}
+def part(name, seq, kind="DNA", **links):
+    return {"slug": name, "name": name, "sequence": seq, "molecule": kind, "links": links, "features": []}
 
 
 def pair(old, new, kind="DNA"):
@@ -18,7 +17,7 @@ def pair(old, new, kind="DNA"):
 
 
 def labels(b):
-    return [f["qualifiers"]["label"][0] for f in b["features"][1:]]
+    return [f["name"] for f in b["features"]]
 
 
 def test_substitutions_in_a_protein_are_found_and_proven():
@@ -39,20 +38,20 @@ def test_deletion_insertion_and_neighbouring_bases():
 def test_a_label_may_use_the_numbering_of_the_literature_but_not_other_letters():
     a, b, parts = pair(PROTEIN, PROTEIN[:9] + "V" + PROTEIN[10:], "protein")
     b["features"] += features_for(b, a)
-    b["features"][1]["qualifiers"]["label"] = ["V12 (L in old)"]
+    b["features"][0]["name"] = "V12 (L in old)"
     assert vf.problem(b, parts) is None
-    b["features"][1]["qualifiers"]["label"] = ["V12 (A in old)"]
+    b["features"][0]["name"] = "V12 (A in old)"
     assert vf.problem(b, parts)
 
 
 def test_a_wrong_position_or_an_extra_change_is_refused():
     a, b, parts = pair(DNA, DNA[:20] + "C" + DNA[21:])
     b["features"] += features_for(b, a)
-    good = b["features"][1]
-    b["features"][1] = {**good, "start": 5, "end": 6}
+    good = b["features"][0]
+    b["features"][0] = {**good, "start": 5, "end": 6}
     assert vf.problem(b, parts)
-    extra = {**good, "start": 0, "end": 1, "qualifiers": {"label": ["base G1 (A in old)"]}}
-    b["features"][1:] = [good, extra]
+    extra = {**good, "start": 0, "end": 1, "name": "base G1 (A in old)"}
+    b["features"] = [good, extra]
     assert vf.problem(b, parts)
 
 

@@ -19,7 +19,7 @@ else. It refuses a finding when:
   agreed criterion forbids;
 * after the edit, anything outside those text fields differs: the sequence, the
   slug, a name or synonym, a feature's type or coordinates, the references, the
-  claims, the file name. This check runs on every edited
+  statements, the file name. This check runs on every edited
   record, so a bug in this tool cannot rename, re-sequence or re-delimit a part
   (standing rule: no rename, or sequence change unless a
   gate requires it or the owner says so).
@@ -41,10 +41,11 @@ import re
 from pathlib import Path
 
 from plasmidpedia.check import text as rt
-from plasmidpedia.parts import as_written, part_file, read_file
+from plasmidpedia.model.part_format import as_list, as_text, tidy
+from plasmidpedia.parts import part_file, read_file
 from plasmidpedia.paths import ROOT
 
-FIELD_RX = re.compile(r"^(description|(sequence_source|closest_deposit)|"
+FIELD_RX = re.compile(r"^(description|sequence_source|closest_deposit|"
                       r"note|features\[(\d+)\]\.note|md(?:#(.+))?)$")
 IDENTITY_RX = re.compile(r"\bidentical\b|\b100\s*%|\bidentity\b", re.IGNORECASE)
 
@@ -69,16 +70,9 @@ def load_findings(path: Path) -> tuple[dict, list[dict]]:
 
 # --------------------------------------------------------------------- protection
 def protected(rec: dict) -> dict:
-    """Everything apply_review must never change: the record minus the editable
-    text fields."""
-    r = copy.deepcopy(rec)
-    r.pop("description", None)
-    prov = r.get("provenance") or {}
-    for k in rt.PROVENANCE_TEXT:
-        prov.pop(k, None)
-    for ft in r.get("features") or []:
-        (ft.get("qualifiers") or {}).pop("note", None)
-    return r
+    """Everything a review must never change: the part without the texts it may edit."""
+    texts = ("description", "note", *rt.PROVENANCE_TEXT)
+    return {k: v for k, v in rec.items() if k not in texts} | {"features": [{k: v for k, v in f.items() if k != "note"} for f in rec.get("features", [])]}
 
 
 def accessions(text: str) -> set[str]:
@@ -146,37 +140,31 @@ def apply_one(rec: dict, md: str | None, f: dict, patterns) -> tuple[dict, str |
         _guard(field, old, new, patterns)
         return new
 
-    if field == "description":
-        rec["description"] = edited(rec.get("description") or "")
-    elif field in rt.PROVENANCE_TEXT:
-        old = (rec.get("provenance") or {}).get(m[2])
-        if not isinstance(old, str):
+    if field == "description" or field in rt.PROVENANCE_TEXT:
+        if field not in rec:
             raise Refused(f"{field} is absent")
-        rec["provenance"][m[2]] = edited(old)
-    elif field.endswith("note"):       # in the record, the part itself is the first feature
-        field = f"{field}[{_edit_note(rec, int(m[3]) + 1 if m[3] else 0, f['current'], field, edited)}]"
+        rec[field] = edited(rec[field])
+    elif field.endswith("note"):
+        features = rec.get("features", [])
+        if m[2] and int(m[2]) >= len(features):
+            raise Refused(f"no such feature: {field}")
+        _edit_note(features[int(m[2])] if m[2] else rec, f["current"], field, edited)
     else:
-        md = _edit_page(md, m[4], edited)
+        md = _edit_page(md, m[3], edited)
     return rec, md, field
 
 
-def _edit_note(rec: dict, i: int, current: str, field: str, edited) -> int:
-    """Edit the one note of feature ``i`` that holds ``current``; a note left empty goes. Returns which note it was."""
-    feats = rec.get("features") or []
-    if i >= len(feats):
-        raise Refused(f"no such feature: {field}")
-    notes = (feats[i].get("qualifiers") or {}).get("note") or []
+def _edit_note(of: dict, current: str, field: str, edited) -> None:
+    """Edit the one note of a part or feature that holds ``current``; a note left empty goes."""
+    notes = as_list(of.get("note"))
     total = sum(n.count(current) for n in notes)
     if total != 1:
         raise Refused(f"'current' occurs {total} times in {field} (must be exactly once)")
-    j = next(j for j, n in enumerate(notes) if current in n)
-    if text := edited(notes[j]):
-        notes[j] = text
+    kept = [x for n in notes if (x := edited(n) if current in n else n)]
+    if kept:
+        of["note"] = kept if isinstance(of["note"], list) else kept[0]
     else:
-        del notes[j]
-        if not notes:
-            del feats[i]["qualifiers"]["note"]
-    return j
+        del of["note"]
 
 
 def _edit_page(md: str | None, heading: str | None, edited) -> str:
@@ -239,7 +227,7 @@ def _review_part(path: Path, findings: list[dict], criteria: dict, patterns, arg
         rec, md = new, new_md
         tally["applied"] += 1
         lines.append(f"applied {path.stem} {f.get('criterion')} {where}")
-    after = {path: as_written(rec, path.parent), page: md}
+    after = {path: as_text(tidy(rec)), page: md}
     return {f: (old, after[f]) for f, old in before.items() if after[f] != old}
 
 

@@ -197,7 +197,7 @@ def _weigh(rec, cards: dict, finds: list[dict]) -> None:
             if letters := len(re.findall("[^ACGT]", ring[x["start"] - 1:x["end"] + (len(rec.seq) if x["end"] < x["start"] else 0)])):
                 x |= {"minor": False, "text": x["text"] + f" The sequence has {letters} unclear {'letter' if letters == 1 else 'letters'} (not A, C, G or T) in this gene, so the fault may be in the sequence and not in the plasmid."}
         # what a base change does to an origin is told only with a source
-        elif x["kind"] == "difference" and cards.get(x["slug"], {}).get("feature_type") == "rep_origin" and not x.get("source") and x["tone"] != "check":
+        elif x["kind"] == "difference" and cards.get(x["slug"], {}).get("genbank_type") == "rep_origin" and not x.get("source") and x["tone"] != "check":
             x |= {"minor": True, "score": min(x["score"], 30)}
 
 
@@ -222,7 +222,7 @@ def _open_before(rec, cards: dict, left: list, finds: list[dict], ahead: list[di
         if any(x["start"] <= end <= x["end"] for x in ahead for end in (g["start"], g["end"])):
             continue
         # an ATG inside a promoter or an origin starts nothing
-        if any(a <= at <= b for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "rep_origin") for a, b in [bounds(f, n)]):
+        if any(a <= at <= b for f in top_parts(rec) if cards.get(slug_of(f), {}).get("genbank_type") in ("promoter", "rep_origin") for a, b in [bounds(f, n)]):
             continue
         slug = next((slug_of(f) for f in top_parts(rec) if _names(cards.get(slug_of(f), {}), slug_of(f)) == g["into"]), "")
         out.append(finding("open_before", slug, g["start"], g["end"], f"The reading frame is open before {g['into']}",
@@ -231,7 +231,7 @@ def _open_before(rec, cards: dict, left: list, finds: list[dict], ahead: list[di
 
 
 def _no_origin(rec, own: list, cards: dict) -> list[dict]:
-    if rec.annotations.get("topology") != "circular" or len(rec.seq) < 1500 or any(cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" for f in rec.features) \
+    if rec.annotations.get("topology") != "circular" or len(rec.seq) < 1500 or any(cards.get(slug_of(f), {}).get("genbank_type") == "rep_origin" for f in rec.features) \
             or any(f.type == "rep_origin" or re.search(r"\b(ori|rep)", own_label(f), re.I) for f in own):
         return []
     return [finding("no_origin", "", 1, len(rec.seq), "No origin of replication found",

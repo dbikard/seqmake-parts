@@ -24,7 +24,7 @@ def _frame_in_front(text: str, at: int, parts: list, n: int) -> tuple[int, int] 
     """The longest reading frame of 100 residues or more, from an ATG, whose stop codon lies in the 300 bases before
     a tag at ``at``: (its stop, its start). None unless the tag's own frame is closed there as well, with
     no start codon between that stop and the tag, and nothing between that starts or ends a transcript."""
-    inside = lambda i, kinds: any(c.get("feature_type") in kinds and (i % n - a) % n < size for (a, size), c in parts)
+    inside = lambda i, kinds: any(c.get("genbank_type") in kinds and (i % n - a) % n < size for (a, size), c in parts)
     own = next((i for i in range(at - 3, max(-1, at - 304), -3) if text[i:i + 3] in STOPS), None)
     if own is None or any(text[k:k + 3] == "ATG" for k in range(own, at, 3)):
         return None
@@ -70,7 +70,7 @@ class Strand:
         return s - 1 if self.way == 1 else self.n - e
 
     def type_of(self, g) -> str:
-        return self.cards.get(slug_of(g), {}).get("feature_type", "")
+        return self.cards.get(slug_of(g), {}).get("genbank_type", "")
 
     def around(self, at: int) -> tuple[str, int]:
         """The strand written so that it can be read far to both sides of the base ``at``, and where that base is then."""
@@ -80,12 +80,12 @@ class Strand:
 def unfused_tags(rec, cards: dict) -> list[dict]:
     """A short tag behind the stop codon of the gene in front of it, in no frame that starts
     in between: it is on the plasmid, but not on that protein."""
-    introns = [g for g in rec.features if g.location is not None and (cards.get(slug_of(g), {}).get("feature_type") == "intron" or "intron" in _label(g))]
+    introns = [g for g in rec.features if g.location is not None and (cards.get(slug_of(g), {}).get("genbank_type") == "intron" or "intron" in _label(g))]
     strands = {way: Strand(rec, cards, way) for way in (1, -1)}
     out: list[dict] = []
     for f in top_parts(rec):
         # gp41's is a rest of HIV's env gene in lentiviral vectors, no tag; a linker or a signal serves the protein it is read with
-        if cards.get(slug_of(f), {}).get("feature_type") != "protein_domain" or _size(f) > 135 or is_piece_of_part(f, cards) \
+        if cards.get(slug_of(f), {}).get("genbank_type") != "protein_domain" or _size(f) > 135 or is_piece_of_part(f, cards) \
                 or re.search("gp41|linker|signal", slug_of(f), re.I) or re.search("2A$|intein|NLS|NES", slug_of(f), re.I):
             continue
         strand = strands[f.location.strand]

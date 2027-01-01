@@ -35,7 +35,7 @@ def _shape(x):
 
 
 def fingerprint() -> str:
-    forms = {t: d["value"] for t, d in _load("claim_types.json")["claim_types"].items() if d.get("value")}
+    forms = {t: d["value"] for t, d in _load("statement_types.json")["types"].items() if d.get("value")}
     data = [_shape(_load("part.schema.json")), _shape(_load("replicons.schema.json")), _shape(forms)]
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -84,7 +84,7 @@ def _fields(o: dict, skip: tuple = ()) -> str:
 
 
 def render() -> str:
-    part, types, claims = _load("part.schema.json"), _load("part_types.json")["types"], _load("claim_types.json")
+    part, types, kinds = _load("part.schema.json"), _load("part_types.json")["types"], _load("statement_types.json")
     hosts, substances, pairs = _load("hosts.json")["hosts"], _load("substances.json"), _load("replicons.schema.json")
     props, fmt = part["properties"], _load("format.json")
     feature, statement = props["features"]["items"], props["statements"]["items"]
@@ -104,7 +104,7 @@ the files, so it always matches them. This is version {fmt['version']}.
 - The schema: [part.schema.json]({SITE_URL}/schema/part.schema.json)
 
 A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
-facts in the form of a GenBank entry, with the name and links of each part written out.
+fields for every part, without the sequence and with its terms, links and papers written out.
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
@@ -116,10 +116,10 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 ## Its references
 
 A paper is `pmid:` or `doi:` and its number. The list [papers.json]({site}/papers.json) gives the authors, title and journal of each. In the
-file of a part that the website offers, `papers` holds them too. What has no number, such as a patent, is described in the part itself:
+file of a part that the website offers, `bibliography` holds them too. What has no number, such as a patent, is described in the part itself:
 """.replace("{site}", SITE_URL), _fields(props["references"]["items"]["anyOf"][1]),
            "\n## Facts with a fixed form\n\nFor these kinds of statements `value` always has the same fields, so parts can be compared.\n"]
-    for t, d in claims["claim_types"].items():
+    for t, d in kinds["types"].items():
         if d.get("value"):
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]
     out += ["\n## Compatibility of plasmid origins\n\nEach entry of `pairs` in `data/replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
@@ -129,7 +129,7 @@ file of a part that the website offers, `papers` holds them too. What has no num
             _table(("Value", "Name", "NCBI Taxonomy"), [(f"`{k}`", h["label"], ", ".join(obo("NCBITaxon", n) for n in h["taxon"])) for k, h in hosts.items()]),
             "\n## Substances\n\nInducers and antibiotics, with their numbers in ChEBI.\n",
             _table(("Name", "ChEBI", "Selects for"), [(k, obo("CHEBI", s["chebi"].split(":")[1]) if s["chebi"] else "", ", ".join(s.get("marker", []))) for k, s in substances["substances"].items()]),
-            "\n## Kinds of statements\n", _table(("Type", "Meaning"), [(f"`{t}`", d["description"]) for t, d in claims["claim_types"].items()]),
+            "\n## Kinds of statements\n", _table(("Type", "Meaning"), [(f"`{t}`", d["description"]) for t, d in kinds["types"].items()]),
             "\n## Changes of the format\n\nThe first number goes up when a program that reads the files must be adapted, the second when something was added.\n",
             _table(("Version", "Date", "Change"), [(c["version"], c["date"], c["what"]) for c in fmt["changes"]])]
     return "\n".join(x.rstrip("\n") if x.startswith("|") else x.rstrip("\n") + "\n" for x in out) + "\n"

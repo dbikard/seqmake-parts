@@ -5,8 +5,9 @@ import shutil
 from pathlib import Path
 
 from plasmidpedia.build import rdf
+from plasmidpedia.build.catalog import all_parts
 from plasmidpedia.model.part_format import as_text
-from plasmidpedia.parts import genbank_file, in_full
+from plasmidpedia.parts import genbank_file, in_full, read_part
 
 
 def fasta(name: str, seq: str) -> str:
@@ -15,9 +16,9 @@ def fasta(name: str, seq: str) -> str:
 
 def write(out: Path) -> None:
     out.mkdir(parents=True)
-    parts = {p["slug"]: p for p in rdf.linked_parts()}
+    parts = {p["slug"]: p for p in all_parts()}
     for slug, part in parts.items():
         (out / f"{slug}.json").write_text(as_text(in_full(slug)), encoding="utf-8")
         shutil.copyfile(genbank_file(slug), out / f"{slug}.gb")
-        (out / f"{slug}.fasta").write_text(fasta(part["name"], part["_seq"]), encoding="utf-8")
+        (out / f"{slug}.fasta").write_text(fasta(part["name"], read_part(slug)["sequence"].upper()), encoding="utf-8")
         (out / f"{slug}.ttl").write_text(rdf.part_turtle(part, parts), encoding="utf-8")

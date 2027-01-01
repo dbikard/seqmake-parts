@@ -146,7 +146,7 @@ def _another_thing(f, g, rec, own: list, cards: dict) -> bool:
     if re.search(r"with introns|split by an intron", _label(g)) and gene and len(f.location.parts) == 1 and not same(True):
         return True
     # two things of different kinds whose names share nothing are not one, unless the two stretches are nearly the same
-    if not slug or c.get("mcs") or label == f.type or shared >= (0.9 if _kind_of(f) else 0.6) * max(_size(f), _size(g)) or _kind_of(f) == _kind_of(g, c.get("feature_type", "")):
+    if not slug or c.get("mcs") or label == f.type or shared >= (0.9 if _kind_of(f) else 0.6) * max(_size(f), _size(g)) or _kind_of(f) == _kind_of(g, c.get("genbank_type", "")):
         return False
     return not same(coding) and not {w for w in _words(label) if len(w) > 2} & {w for x in _names_of(g, cards) for w in _words(x)} - _PLAIN_WORDS
 
@@ -194,7 +194,7 @@ def _has_it(everything: list, g, cards: dict) -> bool:
     """The file has our feature as a gene or an exon, or under the same name on fewer bases: a ribosome binding site of nine,
     or the hairpin of a terminator, which a shorter part of ours fits as well."""
     c = _card(g, cards)
-    kind, names = _kind_of(g, c.get("feature_type", "")), [*_names_of(g, cards), c.get("name", ""), c.get("common", "")]
+    kind, names = _kind_of(g, c.get("genbank_type", "")), [*_names_of(g, cards), c.get("name", ""), c.get("common", "")]
     return any(f.location is not None and (
         f.type in ("gene", "exon") and _overlap(f, g) > 0.5 * max(_size(f), _size(g))
         or f.type not in SKIPPED and f.location.strand == g.location.strand and _size(f) and _overlap(f, g) >= 0.8 * _size(f)

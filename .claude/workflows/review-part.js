@@ -1,7 +1,7 @@
 export const meta = {
   name: 'review-part',
   description: 'Review part pages (description, notes, sequence_source, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by python -m plasmidpedia apply-review.',
-  whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, date, parts_reviewed, findings} in a file outside the repository, run `python -m plasmidpedia apply-review --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python -m plasmidpedia check`. Findings on proposed criteria are reported, not applied.',
+  whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, parts_reviewed, findings} in a file outside the repository, run `python -m plasmidpedia apply-review --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python -m plasmidpedia check`. Findings on proposed criteria are reported, not applied.',
   phases: [
     { title: 'Precheck', detail: 'python -m plasmidpedia check text for the mechanical findings' },
     { title: 'Review', detail: 'one read-only reviewer per part against every criterion' },
@@ -53,7 +53,7 @@ PART: ${slug}
      (a wrong record value, a missing reference, a source to find).
    - rationale: one or two sentences, citing what you checked.
    - severity: the criterion's severity.
-   Never propose changing a sequence, a name or synonym, a slug, a status, a feature coordinate or a claim.
+   Never propose changing a sequence, a name or synonym, a slug, a status, the place of a feature or a statement.
    Do not invent facts: a rewrite may only use what the page or its cited records say.
 5. Write nothing to the repository. Return {part: "${slug}", findings: [...]} (an empty list if the page passes).`
 
@@ -71,7 +71,6 @@ log('Next: save this result in a file outside the repository, then ' +
 return {
   criteria_version: '1.0.0',
   reviewer: 'review-part workflow (Claude Code)',
-  date: new Date().toISOString().slice(0, 10),
   parts_reviewed: slugs,
   by_criterion: tally,
   findings,

@@ -116,7 +116,7 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         # every ATG in front that opens the same frame; one right behind a ribosome binding site is the start
         fronts = [len(lead) - i for i, x in enumerate(lead) if x == "M"]
         ribo = [((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n for g in top_parts(rec)
-                if g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("feature_type") == "RBS"]
+                if g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("genbank_type") == "RBS"]
         real = next((k for k in sorted(fronts, reverse=True) if k > 6 and any(-3 <= r - 3 * k <= 15 for r in ribo)), 0)
         # a tag in between: that is a tagged protein, not one with another beginning
         if real and any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding")

@@ -1,4 +1,4 @@
-"""Read a part's ``provenance.sequence_source`` into what its page shows first.
+"""Read a part's ``sequence_source`` into what its page shows first.
 
 The field is written for checking: accessions, spans, strands, differences. The
 part page opens with one plain sentence (the record the sequence comes from) and a
@@ -23,7 +23,8 @@ import re
 from dataclasses import dataclass
 
 from plasmidpedia.check.descriptions import sentences
-from plasmidpedia.parts import part_files, read_file
+from plasmidpedia.model.part_format import is_protein
+from plasmidpedia.parts import read_parts
 from plasmidpedia.sources.records import IGEM, NUC, PROT, UNIPARC, UNIPROT, stated_strand
 
 _DB = re.compile(r"(?:GenBank|NCBI(?: RefSeq)?(?: protein)?|UniProt(?:KB)?|UniParc|Addgene(?: plasmid)?|"
@@ -330,12 +331,11 @@ def main() -> int:
     ap.add_argument("--slug", action="append", default=[])
     a = ap.parse_args()
     n = short = complete = rows = 0
-    for f in part_files():
-        d = read_file(f)
-        text = str((d.get("provenance") or {}).get("sequence_source") or "")
+    for d in read_parts():
+        text = d.get("sequence_source")
         if not text or (a.slug and d["slug"] not in a.slug):
             continue
-        protein, length = d["molecule_type"] == "protein", len(d["sequence"])
+        protein, length = is_protein(d), len(d["sequence"])
         s = read(text, length, protein)
         n, short = n + 1, short + bool(s)
         if s:

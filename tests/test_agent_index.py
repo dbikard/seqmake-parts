@@ -22,7 +22,7 @@ LLMS = render_llms_txt(MANIFEST)
 
 
 def test_index_counts_match_manifest():
-    for key in ("n_parts", "n_documented", "n_functional_claims"):
+    for key in ("n_parts", "n_documented", "n_statements"):
         assert INDEX[key] == MANIFEST[key], key
     assert len(INDEX["parts"]) == MANIFEST["n_parts"]
 
@@ -32,9 +32,9 @@ def test_index_part_set_and_fields_mirror_manifest():
     assert {p["slug"] for p in INDEX["parts"]} == set(by_slug)
     for entry in INDEX["parts"]:
         src = by_slug[entry["slug"]]
-        # The claim count is the agent's trust/coverage signal -- it must be exact.
-        assert entry["n_claims"] == sum(not c.get("superseded_by") for c in src.get("functional_claims", [])), entry["slug"]
-        for field in ("name", "feature_type", "kind", "so_term"):
+        # how much is said of a part: an agent chooses by it
+        assert entry["n_statements"] == sum("replaced_by" not in s for s in src["statements"]), entry["slug"]
+        for field in ("name", "type", "genbank_type", "molecule", "role"):
             assert entry[field] == src[field], (entry["slug"], field)
 
 

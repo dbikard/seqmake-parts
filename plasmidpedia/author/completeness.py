@@ -1,22 +1,22 @@
-"""Datasheet-completeness audit — which parts are MISSING claims their peers have.
+"""Datasheet-completeness audit — which parts lack statements their peers have.
 
-Correctness (does a claim hold?) is the cross-check engine's job; this is the orthogonal
-question of COMPLETENESS (is an important claim absent?). Rather than hardcode a fuzzy
+Correctness (does a statement hold?) is the cross-check engine's job; this is the orthogonal
+question of COMPLETENESS (is an important one absent?). Rather than hardcode a fuzzy
 "expected slots per part class" table, it is **peer-derived**: parts are grouped by their
-main feature type, and a datasheet slot counts as *expected* for that group when most peers
+type, and a datasheet slot counts as *expected* for that group when most peers
 carry it. A part missing an expected slot is flagged. Self-tuning from the corpus; no LLM.
 
-Only ``datasheet_slot`` claim types (from schema/claim_types.json) are considered — the
+Only ``datasheet_slot`` types of statements (from schema/statement_types.json) are considered — the
 operational parameters a designer selects/operates by — so identity/origin chatter is ignored.
-Claim types are canonicalised (aliases resolved) before counting.
+Types are canonicalised (aliases resolved) before counting.
 
 This is a triage worklist: a flagged part is a candidate to send through ``/add-part`` (the only
-engine that can SOURCE the missing claim). Use ``--json`` for tooling.
+engine that can SOURCE the missing statement). Use ``--json`` for tooling.
 
 Usage:
     plasmidpedia gaps
     plasmidpedia gaps --threshold 0.5 --min-peers 3
-    plasmidpedia gaps --type promoter # one feature-type group
+    plasmidpedia gaps --type promoter # one type
     plasmidpedia gaps --json
 """
 from __future__ import annotations
@@ -26,34 +26,25 @@ import json
 import re
 from collections import Counter, defaultdict
 
+from plasmidpedia.model.part_format import as_list, current, pubmed_number
 from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import SCHEMA
 from plasmidpedia.sources.local_store import store_dir
 
-CLAIM_TYPES = SCHEMA / "claim_types.json"
-
+STATEMENT_TYPES = SCHEMA / "statement_types.json"
 
 
 def _vocab() -> dict:
-    return json.loads(CLAIM_TYPES.read_text(encoding="utf-8"))
+    return json.loads(STATEMENT_TYPES.read_text(encoding="utf-8"))
 
 
-def _main_feature_type(part: dict) -> str | None:
-    """The first parent-less feature is the part itself (schema contract)."""
-    for f in part.get("features", []):
-        if "parent" not in (f.get("qualifiers") or {}):
-            return f.get("type")
-    feats = part.get("features") or [{}]
-    return feats[0].get("type")
-
-
-def audit(threshold: float, min_peers: int, 
+def audit(threshold: float, min_peers: int,
           only_type: str | None) -> dict:
     voc = _vocab()
-    canon = set(voc["claim_types"])
+    canon = set(voc["types"])
     alias = voc.get("aliases", {})
-    slot = {t: voc["claim_types"][t].get("datasheet_slot") for t in canon}
-    section = {t: voc["claim_types"][t].get("section") for t in canon}
+    slot = {t: voc["types"][t].get("datasheet_slot") for t in canon}
+    section = {t: voc["types"][t].get("section") for t in canon}
 
     def canonical(t: str) -> str:
         return alias.get(t, t)
@@ -61,30 +52,30 @@ def audit(threshold: float, min_peers: int,
     parts = list(read_parts())
 
     # Completeness is judged at the datasheet-SECTION level (so a promoter with an
-    # `inducer` claim isn't flagged for "missing regulation" — same need, different slot);
+    # `inducer` statement isn't flagged for "missing regulation" — same need, different slot);
     # the specific missing SLOT is named only as an actionable suggestion.
-    psec: dict[str, set[str]] = {}     # sections a part has >=1 datasheet claim in
+    psec: dict[str, set[str]] = {}     # sections a part has >=1 datasheet statement in
     pslot: dict[str, set[str]] = {}    # the datasheet slots a part has
-    by_ftype: dict[str, list[str]] = defaultdict(list)
+    by_type: dict[str, list[str]] = defaultdict(list)
     meta: dict[str, dict] = {}
     for p in parts:
         slug = p.get("slug")
-        ft = _main_feature_type(p) or "?"
+        ft = p["type"]
         if only_type and ft != only_type:
             continue
-        slots = {canonical(c.get("type")) for c in p.get("functional_claims", []) if c.get("type")}
+        slots = {canonical(s["type"]) for s in current(p)}
         slots = {t for t in slots if slot.get(t)}
         pslot[slug] = slots
         psec[slug] = {section[t] for t in slots if section.get(t)}
-        by_ftype[ft].append(slug)
-        meta[slug] = {"feature_type": ft, "n_claims": len(p.get("functional_claims", []))}
+        by_type[ft].append(slug)
+        meta[slug] = {"type": ft, "n_statements": len(current(p))}
 
     groups = []
     flagged: dict[str, list[dict]] = {}
-    for ft, slugs in sorted(by_ftype.items()):
+    for ft, slugs in sorted(by_type.items()):
         n = len(slugs)
         if n < min_peers:
-            groups.append({"feature_type": ft, "n_parts": n, "skipped": "too few peers",
+            groups.append({"type": ft, "n_parts": n, "skipped": "too few peers",
                            "expected": [], "parts_with_gaps": []})
             continue
         sec_freq, slot_freq = Counter(), Counter()
@@ -109,7 +100,7 @@ def audit(threshold: float, min_peers: int,
                 flagged[s] = miss
                 gaps_here.append({"part": s, "missing": miss})
         groups.append({
-            "feature_type": ft, "n_parts": n, "peer_threshold": need,
+            "type": ft, "n_parts": n, "peer_threshold": need,
             "expected_sections": [{"section": sec, "coverage": f"{expected[sec]}/{n}",
                                    "slots": sec_slots.get(sec, [])}
                                   for sec in sorted(expected, key=lambda x: -expected[x])],
@@ -136,27 +127,25 @@ def requested_pmids(text: str | None = None) -> set[str]:
 
 
 def _part_text(part: dict) -> str:
-    bits = [part.get("description", ""), str((part.get("provenance") or {}).get("sequence_source", ""))]
-    for f in part.get("features", []):
-        bits += f.get("qualifiers", {}).get("note", [])
-    return " ".join(bits)
+    notes = [n for x in (part, *part.get("features", [])) for n in as_list(x.get("note"))]
+    return " ".join([part["description"], part.get("sequence_source", ""), *notes])
 
 
 def follow_ups(requested: set[str] | None = None) -> dict:
-    """Two worklists the peer audit cannot see: parts with no claim at all, and
+    """Two worklists the peer audit cannot see: parts without any statement, and
     parts whose notes say a detail is provisional while none of their cited
     papers is requested (so nobody will fetch the source that would settle it)."""
     req = requested_pmids() if requested is None else requested
-    no_claims, provisional = [], []
-    for part in list(read_parts()):
-        if not part.get("functional_claims"):
-            no_claims.append(part["slug"])
+    silent, provisional = [], []
+    for part in read_parts():
+        if not part.get("statements"):
+            silent.append(part["slug"])
         m = PROVISIONAL.search(_part_text(part))
         if m:
-            pmids = {str(r.get("pubmed_id")) for r in part.get("references", []) if r.get("pubmed_id")}
+            pmids = {n for r in part.get("references", []) if isinstance(r, str) and (n := pubmed_number(r))}
             if not pmids & req:
                 provisional.append({"part": part["slug"], "phrase": m.group(0), "cited": sorted(pmids)})
-    return {"no_claims": sorted(no_claims), "provisional_without_request": provisional}
+    return {"no_statements": sorted(silent), "provisional_without_request": provisional}
 
 
 def main() -> int:
@@ -165,8 +154,8 @@ def main() -> int:
     ap.add_argument("--threshold", type=float, default=0.6,
                     help="fraction of peers that must carry a slot for it to be 'expected' (default 0.6)")
     ap.add_argument("--min-peers", type=int, default=4,
-                    help="min parts in a feature-type group to audit it (default 4)")
-    ap.add_argument("--type", dest="only_type", help="restrict to one feature type")
+                    help="min parts in a type to audit it (default 4)")
+    ap.add_argument("--type", dest="only_type", help="only parts of this type")
     ap.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = ap.parse_args()
 
@@ -182,20 +171,20 @@ def main() -> int:
         if g.get("skipped"):
             continue
         exp = ", ".join(f"{e['section']} ({e['coverage']})" for e in g["expected_sections"]) or "—"
-        print(f"■ {g['feature_type']}  ({g['n_parts']} parts) — peers cover: {exp}")
+        print(f"■ {g['type']}  ({g['n_parts']} parts) — peers cover: {exp}")
         for pg in g["parts_with_gaps"]:
             for m in pg["missing"]:
                 sug = f" → try: {', '.join(m['suggest'][:3])}" if m["suggest"] else ""
-                print(f"    {pg['part']:26s} no «{m['section']}» claim  ({m['coverage']} peers have one){sug}")
+                print(f"    {pg['part']:26s} no «{m['section']}» statement  ({m['coverage']} peers have one){sug}")
         if not g["parts_with_gaps"]:
             print("    (all peers complete)")
         print()
     if rep["n_flagged"]:
-        print("→ send flagged parts through /add-part to source the missing claims.")
+        print("→ send flagged parts through /add-part to source the missing statements.")
     fu = follow_ups()
-    print(f"\nParts with no functional claim: {len(fu['no_claims'])}")
-    if fu["no_claims"]:
-        print("    " + ", ".join(fu["no_claims"][:60]) + (" ..." if len(fu["no_claims"]) > 60 else ""))
+    print(f"\nParts without a statement: {len(fu['no_statements'])}")
+    if fu["no_statements"]:
+        print("    " + ", ".join(fu["no_statements"][:60]) + (" ..." if len(fu["no_statements"]) > 60 else ""))
     print(f"\nProvisional details with no paper requested: {len(fu['provisional_without_request'])}")
     for x in fu["provisional_without_request"]:
         print(f"    {x['part']:26s} '{x['phrase']}'  cited: {', '.join(x['cited']) or 'none'}"

@@ -1,16 +1,8 @@
-"""Local sequence-provenance store — the byte-source companion to ``sourcing/incoming/``.
+"""The sequence files kept on this computer, in ``sourcing/sequences/`` and never in git.
 
-The sequence side of the ``sourcing/`` handoff (``plasmidpedia/sources/papers.py`` is the claim-evidence
-side). A part's sequence must trace to a cited source; when that source is **not publicly
-re-fetchable** — a commercial or unpublished **carrier** map (e.g. pDONR221, a kit plasmid)
-that contains the part as a sub-region — the carrier is deposited here so the add-part Source
-phase can **byte-verify** the part against it. Public NCBI/UniProt accessions are NOT stored
-(they are cited and re-fetched on demand by ``sources/finder.py``); only what cannot be
-re-downloaded lives here.
-
-The store is **gitignored** — carrier maps stay local; only the resulting
-``provenance.sequence_source`` string (e.g. ``"pDONR221 positions 1–232 (+ strand)"``) is ever
-committed. A personal reference cache, not a redistribution channel.
+A plasmid map that nobody can fetch again (from a kit, or unpublished) can show where a part lies in it, so
+``plasmidpedia find-source --carrier-name`` compares parts with it. Records of NCBI and UniProt are not kept: they are
+fetched when needed. ``sources/papers.py`` does the same for papers.
 
 Reads SnapGene ``.dna``, GenBank ``.gb``/``.gbk``, FASTA ``.fa``/``.fasta``, and raw
 ``.txt``/``.seq`` (the formats a human actually drops). Keyed by accession (if any) else a

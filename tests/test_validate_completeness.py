@@ -1,107 +1,73 @@
-"""What `plasmidpedia check schema` asks of a part beyond the schema: positions, ontology terms, the state of a statement,
+"""What `plasmidpedia check schema` asks of a part beyond the schema: places, ontology terms, the state of a statement,
 and what a part with a written page has to have."""
 import json
 
-from plasmidpedia.check.schema import _claim_verification_problems, _coordinate_problems, _page_problems, _so_coverage_problems
+from plasmidpedia.check.schema import _page_problems, _place_problems, _role_problems, _statement_problems
 
 
-def test_out_of_range_coordinates_are_flagged():
-    assert _coordinate_problems("X.json",
-        {"sequence": "ACGTACGTAC", "features": [{"type": "x", "start": 0, "end": 5}]}) == []
-    # start == end (empty/inverted)
-    assert _coordinate_problems("X.json",
-        {"sequence": "ACGT", "features": [{"type": "x", "start": 2, "end": 2}]})
-    # end past the sequence
-    assert _coordinate_problems("X.json",
-        {"sequence": "ACGT", "features": [{"type": "x", "start": 0, "end": 99}]})
-    # uniprot_features are bounded too (residue space)
-    assert _coordinate_problems("X.json",
-        {"sequence": "MKV", "uniprot_features": [{"type": "d", "start": 0, "end": 9}]})
+def _part(**changed):
+    return {"slug": "X", "name": "X", "genbank_type": "promoter", "sequence": "ACGTACGTAC", "sequence_source": "J01830 1..10", "references": ["pmid:1"],
+            "statements": [_said()]} | changed
 
 
-def _complete():
-    return {
-        "slug": "X",
-        "features": [{"type": "promoter", "start": 0, "end": 10, "strand": 1,
-                      "qualifiers": {"label": ["X"], "db_xref": ["SO:0000167"]}}],
-        "references": [{"pubmed_id": "1"}],
-        "functional_claims": [{"id": "inducer", "type": "inducer", "label": "L",
-                               "source": {"pmid": "1"}, "provenance": {},
-                               "confidence": "low", "analysis_status": "pending",
-                               "cross_checked": False}],
-        "provenance": {"sequence_source": "Doe 2020 (PMID 1)"},
-    }
+def _said(**changed):
+    return {"id": "a", "type": "inducer", "says": "L", "paper": "pmid:1", "confidence": "low", "status": "pending"} | changed
 
 
-def _said(tmp_path, page="What it is (PMID 1).", **changed):
-    """The problems of a complete part with a page, after these changes."""
+def _feature(start, end, **said):
+    return {"name": "x", "type": "misc_feature", "start": start, "end": end} | said
+
+
+def test_a_feature_lies_in_the_sequence():
+    assert _place_problems("X", _part(features=[_feature(0, 10)])) == []
+    for start, end in ((2, 2), (5, 3), (0, 11), (-1, 4)):
+        assert _place_problems("X", _part(features=[_feature(start, end)])), (start, end)
+        assert _place_problems("X", _part(uniprot_features=[_feature(start, end)])), (start, end)
+
+
+def _with_page(tmp_path, page="What it is (PMID 1).", **changed):
+    """The problems of a part with a page, after these changes."""
     f = tmp_path / "X.json"
-    f.write_text(json.dumps(_complete() | changed))
+    f.write_text(json.dumps(_part(**changed)))
     f.with_suffix(".md").write_text(page)
-    return _page_problems(f, _complete() | changed)
+    return " ".join(_page_problems(f, _part(**changed)))
 
 
 def test_a_part_with_a_page_names_its_source_a_reference_and_a_paper(tmp_path):
-    assert _said(tmp_path) == []
-    assert _said(tmp_path, page="What it is.") == []                       # a statement cites the paper
-    assert _said(tmp_path, functional_claims=[]) == []                     # the page does
-    cites_none = {**_complete()["functional_claims"][0], "source": {}}
-    assert any("cites no paper" in p for p in _said(tmp_path, page="What it is.", functional_claims=[cites_none]))
-    assert any("a reference" in p for p in _said(tmp_path, references=[{}]))
-    assert any("sequence_source" in p for p in _said(tmp_path, provenance={}))
-    assert any("sequence_source" in p for p in _said(tmp_path, provenance={"sequence_source": ""}))
-    assert any("empty" in p for p in _said(tmp_path, page=" \n"))
+    assert not _with_page(tmp_path)
+    assert not _with_page(tmp_path, page="What it is.")                    # a statement cites the paper
+    assert not _with_page(tmp_path, statements=[])                         # the page does
+    assert "cites no paper" in _with_page(tmp_path, page="What it is.", statements=[_said(paper=None)])
+    assert "a reference" in _with_page(tmp_path, references=[])
+    assert "sequence_source" in _with_page(tmp_path, sequence_source="")
+    assert "empty" in _with_page(tmp_path, page=" \n")
 
 
 def test_a_part_without_a_page_may_be_bare(tmp_path):
-    (tmp_path / "Y.json").write_text("{}")
     assert _page_problems(tmp_path / "Y.json", {}) == []
 
 
-def test_so_coverage_gate():
-    # A derivable type with no stored SO db_xref still passes -- part_json
-    # injects the SO term at .gb-build time.
-    d = _complete(); d["features"][0]["qualifiers"]["db_xref"] = []
-    assert _so_coverage_problems("X.json", d) == []
-    # An unmappable type with no explicit SO db_xref is flagged.
-    d = _complete()
-    d["features"][0]["type"] = "totally_made_up"
-    d["features"][0]["qualifiers"]["db_xref"] = []
-    assert any("no SO mapping" in p for p in _so_coverage_problems("X.json", d))
-    # ...unless the author pins an explicit SO db_xref (the override path).
-    d["features"][0]["qualifiers"]["db_xref"] = ["SO:0000110"]
-    assert _so_coverage_problems("X.json", d) == []
-    # uniprot_features are covered too: a mapped type passes, unmapped is flagged.
-    d = _complete()
-    d["uniprot_features"] = [{"type": "binding", "start": 0, "end": 3,
-                             "label": "site"}]
-    assert _so_coverage_problems("X.json", d) == []
-    d["uniprot_features"] = [{"type": "made_up", "start": 0, "end": 3,
-                             "label": "site"}]
-    assert any("uniprot_feature" in p for p in _so_coverage_problems("X.json", d))
+def test_every_feature_has_an_ontology_term():
+    assert _role_problems("X", _part(features=[_feature(0, 3)])) == []
+    assert "no Sequence Ontology term" in _role_problems("X", _part(genbank_type="made_up"))[0]
+    assert _role_problems("X", _part(genbank_type="made_up", role="SO:0000110")) == []
+    for kind in ("features", "uniprot_features"):
+        assert _role_problems("X", _part(**{kind: [_feature(0, 3, type="made_up")]})), kind
+        assert _role_problems("X", _part(**{kind: [_feature(0, 3, type="made_up", role="SO:0000110")]})) == [], kind
 
 
-def test_verified_status_must_be_earned():
-    # a pending claim needs nothing extra.
-    assert _claim_verification_problems("X.json", _complete()) == []
-    # verified with a catalog-doc quote is rejected.
-    d = _complete()
-    c = d["functional_claims"][0]
-    c["analysis_status"] = "verified"
-    c["cross_checked"] = True
-    c["source"] = {"pmid": "1", "quote": "q", "quote_source": "catalog-doc"}
-    assert any("primary source" in p for p in _claim_verification_problems("X.json", d))
-    # ...but a primary-sourced, quoted, cited, useful claim is accepted as verified.
-    c["source"] = {"pmid": "1", "quote": "q", "quote_source": "primary"}
-    assert _claim_verification_problems("X.json", d) == []
-    # cross_checked must agree with analysis_status (verified iff cross_checked).
-    c["cross_checked"] = False
-    assert any("cross_checked" in p for p in _claim_verification_problems("X.json", d))
+def test_verified_is_earned():
+    wrong = lambda **k: " ".join(_statement_problems("X", _part(statements=[_said(**k)])))  # noqa: E731
+    assert not wrong()
+    assert not wrong(status="verified", quote="q")
+    assert "quotes nothing" in wrong(status="verified")
+    assert "not from the paper itself" in wrong(status="verified", quote="q", quote_source="catalog-doc")
+    assert "cites no source" in wrong(status="verified", quote="q", paper=None)
+    assert "cites no source" in wrong(status="sources-pending", paper=None)
 
 
-def test_sources_pending_needs_a_source():
-    d2 = _complete()
-    c2 = d2["functional_claims"][0]
-    c2["analysis_status"] = "sources-pending"
-    c2["source"] = {}
-    assert any("sources-pending" in p for p in _claim_verification_problems("X.json", d2))
+def test_a_statement_has_a_known_type_and_a_replacement_that_exists():
+    wrong = lambda *said: " ".join(_statement_problems("X", _part(statements=list(said))))  # noqa: E731
+    assert "unknown type" in wrong(_said(type="invented"))
+    assert "is not there" in wrong(_said(replaced_by="b"))
+    assert not wrong(_said(replaced_by="b", status="flagged"), _said(id="b"))

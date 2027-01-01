@@ -6,13 +6,14 @@ import json
 from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import vocabulary
+from plasmidpedia.model.part_format import current, is_protein
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.paths import DATA, PAGES, ROOT
 from plasmidpedia.website import filters
 from plasmidpedia.website.annotate import first_sentence
-from plasmidpedia.website.claims import current_claims, is_confirmed, reference_html
 from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, tlabel
 from plasmidpedia.website.part_page import json_ld, lede, length_text, relations
+from plasmidpedia.website.statements import reference_html
 from plasmidpedia.website.stories import common_name, load_stories
 
 
@@ -33,11 +34,11 @@ def search_index(parts: list[dict]) -> dict:
     for p in sorted(parts, key=lambda p: p["name"].lower()):
         common = common_name(p) or (p.get("marker") or "")
         rows.append({"s": p["slug"], "n": p["name"], "c": "" if common.lower() == p["name"].lower() or "/" in common else common,
-                     "y": [x for x in p.get("synonyms") or [] if x != p["name"]], "t": p.get("part_type"), "l": p.get("length"),
-                     "u": "aa" if p.get("kind") == "protein" else "bp", "o": int(p["slug"] in told), "a": first_sentence(lede(p)),
-                     "x": " ".join([tlabel(p), PART_TYPES[p["part_type"]]["label"], p.get("marker") or "", *(hosts[h]["label"] for h in p.get("hosts") or []),
+                     "y": [x for x in p.get("synonyms") or [] if x != p["name"]], "t": p["type"], "l": p.get("length"),
+                     "u": "aa" if is_protein(p) else "bp", "o": int(p["slug"] in told), "a": first_sentence(lede(p)),
+                     "x": " ".join([tlabel(p), PART_TYPES[p["type"]]["label"], p.get("marker") or "", *(hosts[h]["label"] for h in p.get("hosts") or []),
                                     *(r["name"] if isinstance(r, dict) else r for k in ("regulated_by", "regulates", "works_with") for r in p.get(k) or []),
-                                    p.get("source_accession") or ""])})
+                                    *p["records"]])})
     # forms that share an everyday name are told apart by their own: "CMV promoter (pEGFP form)"
     shared: dict[str, list[dict]] = {}
     for r in rows:
@@ -50,15 +51,16 @@ def search_index(parts: list[dict]) -> dict:
 
 def home_page(manifest: dict) -> str:
     parts = manifest["parts"]
-    counts = {t: sum(p.get("part_type") == t for p in parts) for t in PART_TYPES}
+    counts = {t: sum(p["type"] == t for p in parts) for t in PART_TYPES}
 
     def wall(level):
         return "".join(f'<a class="i-{t}" data-t="{t}" href="parts/?t={t}" title="{E(x["definition"])}">{sign(t, "")}<b>{E(x["label"])}</b>'
                        f'<span>{counts[t]}</span></a>' for t, x in PART_TYPES.items() if x["level"] == level and counts[t])
-    claims = [c for p in parts for c in current_claims(p)]
+    statements = [s for p in parts for s in current(p)]
+    verified = [s for s in statements if s["status"] == "verified"]
     body = (PAGES / "index.html").read_text(encoding="utf-8")
-    for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": f"{len(claims):,}",
-                 "N_CONFIRMED": f"{sum(map(is_confirmed, claims)):,}"}.items():
+    for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_STATEMENTS": f"{len(statements):,}",
+                 "N_CONFIRMED": f"{len(verified):,}"}.items():
         body = body.replace("{{" + k + "}}", v)
     return page(f"{NAME}: know what's on your plasmid",
                 "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True, head=dataset_json_ld())
@@ -67,8 +69,8 @@ def home_page(manifest: dict) -> str:
 def _part_rows(parts: list[dict], root: str) -> str:
     """One row per part: its sign, name, first sentence and length."""
     return "".join(
-        f'<li class="i-{p["part_type"]}" data-s="{E(p["slug"])}" data-t="{p["part_type"]}" data-h="{" ".join(p.get("hosts") or [])}">'
-        f'<span class="sg">{sign(p["part_type"], root)}</span><div><a href="{root}parts/{E(p["slug"])}/">{E(p.get("display_name") or p["name"])}</a>'
+        f'<li class="i-{p["type"]}" data-s="{E(p["slug"])}" data-t="{p["type"]}" data-h="{" ".join(p.get("hosts") or [])}">'
+        f'<span class="sg">{sign(p["type"], root)}</span><div><a href="{root}parts/{E(p["slug"])}/">{E(p.get("display_name") or p["name"])}</a>'
         f'<p>{E(first_sentence(lede(p), 160))}</p></div><span class="ln">{length_text(p)}</span>'
         f'<button type="button" class="btn" data-copy="{E(p["slug"])}" data-name="{E(p["name"])}" aria-label="Copy the sequence of {E(p["name"])}">Copy</button></li>'
         for p in parts)
@@ -78,7 +80,7 @@ def browse_page(manifest: dict) -> str:
     """Every part, by type: readable and followed without scripts, narrowed with them (browse.js)."""
     by: dict[str, list[dict]] = {}
     for p in sorted(manifest["parts"], key=lambda p: p["name"].lower()):
-        by.setdefault(p["part_type"], []).append(p)
+        by.setdefault(p["type"], []).append(p)
     sections = "".join(f'<section data-t="{t}"><h2>{E(x["label"])}</h2><ul class="blist">{_part_rows(by[t], "../")}</ul></section>'
                        for t, x in PART_TYPES.items() if t in by)
     data = {
