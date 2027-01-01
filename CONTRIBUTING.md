@@ -1,6 +1,6 @@
 # Contributing: correct a statement, add a fact, or add a part
 
-For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an improvement"
+For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an edit"
 button on the site, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose):
 one sentence and a PMID is a complete contribution, and someone else makes the change.
 **A programmer?** To work on the site, the annotation page or the data format, see [`DEVELOPING.md`](DEVELOPING.md)
@@ -85,7 +85,8 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 
 1. Look for it first: `grep -il "<name>" parts/*.json`. It may be there under another name, and its
    parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
-2. Find the deposit its bases come from (GenBank, UniProt), and a part of the same kind in the catalog. Then
+2. Find the deposit its bases come from (GenBank, UniProt), and a part of the same kind in the catalog. This command
+   made the part `dif_E_coli`; put your own part in its place:
 
    ```bash
    plasmidpedia new --name "dif (E. coli)" --like cer --from "U00096.3:1590750..1590777:-" --pmid 11114887

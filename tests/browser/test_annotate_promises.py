@@ -319,3 +319,26 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     page.wait_for_function("document.getElementById('theirs').hidden && !document.getElementById('result').hidden", timeout=90000)
     page.close()
     assert not errors
+
+
+def test_a_file_given_on_the_homepage_that_cannot_be_read_gets_an_answer(address, browser):
+    """The page says "Ready" a moment after the engine has started: that must not wipe the answer away."""
+    page = browser.new_page()
+    page.goto(address)
+    page.set_input_files("#file", {"name": "protein.fasta", "mimeType": "text/plain", "buffer": b">p\n" + b"MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGK" * 5})
+    page.wait_for_function("/looks like a protein/.test(document.getElementById('status')?.textContent)", timeout=90000)
+    page.wait_for_timeout(9000)          # the word "Ready" waits up to 8 s for the files to be kept
+    assert "looks like a protein" in page.inner_text("#status")
+    page.close()
+
+
+def test_the_page_for_a_wrong_address_works_at_any_depth(site, browser):
+    page = browser.new_page()
+    text = (site / "404.html").read_text(encoding="utf-8")
+    page.route("**/*", lambda r: r.fulfill(status=404, body=text, content_type="text/html") if "no-such" in r.request.url
+               else r.fulfill(path=site / r.request.url.split("/", 3)[3]))
+    page.goto("http://plasmidpedia.test/parts/no-such/part/")
+    page.fill("#q", "EGFP")
+    page.wait_for_selector("#qlist [role=option], #qlist li", timeout=15000)
+    assert page.locator("main a").first.get_attribute("href") == "/parts/"
+    page.close()
