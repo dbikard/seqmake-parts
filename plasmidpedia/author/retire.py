@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_file, part_files, write_part
 from plasmidpedia.paths import ROOT
 
 from plasmidpedia.author import changes
@@ -36,10 +36,7 @@ LINKS = ("variant_of", "component", "sub_region_of", "cognate", "related", "regu
 
 
 def _find(slug: str, root: Path) -> Path:
-    hits = list(root.glob(f"parts/*/{slug}.json"))
-    if not hits:
-        sys.exit(f"no active part with slug {slug!r}")
-    return hits[0]
+    return part_file(slug, root) or sys.exit(f"no active part with slug {slug!r}")
 
 
 def _names(d: dict) -> list[str]:
@@ -61,8 +58,8 @@ def dangling(slug: str, names: list[str], root: Path) -> list[str]:
             lab = (q.get("label") or [""])[0]
             if "parent" in q and re.sub(r"\s*\([^()]*\)\s*$", "", lab).lower() in low:
                 out.append(f"{f.relative_to(root)}: sub-feature {lab!r} is named after it")
-    for f in sorted(root.glob("parts/*/*.md")):
-        if f"({slug}.md)" in f.read_text(encoding="utf-8"):
+    for f in (x.with_suffix(".md") for x in part_files(root)):
+        if f.exists() and f"({slug}.md)" in f.read_text(encoding="utf-8"):
             out.append(f"{f.relative_to(root)}: links {slug}.md")
     col = root / "data" / "collections.json"
     if col.exists() and re.search(rf'"{re.escape(slug)}"', col.read_text(encoding="utf-8")):
@@ -98,7 +95,7 @@ def retire(slug: str, reason: str, replaced_by: str | None = None, fold: bool = 
             add = [n for n in names if n.lower() not in have and n.lower() not in taken]
             if add:
                 q["synonym"] = [*(q.get("synonym") or []), *add]
-                rf.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                write_part(r, rf)
                 print(f"{replaced_by}: added synonyms {add}")
     day = today or dt.date.today().isoformat()
     retired[slug] = {"name": names[0], "retired": day, "replaced_by": replaced_by, "reason": reason.strip()}

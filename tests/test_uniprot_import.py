@@ -1,10 +1,10 @@
 """The UniProt sequence classifier: it must tell a few-SNP variant from a wrong
 accession (and from an isoform), using sequence identity."""
-from pathlib import Path
 
 
 import pytest  # noqa: E402
 
+from plasmidpedia.parts import read_parts
 from plasmidpedia.author.uniprot import (
     classify_sequences,
     features_from_uniprot,
@@ -193,9 +193,7 @@ def test_a_domain_that_is_the_whole_protein_is_not_a_mark():
 
 
 def test_no_part_carries_a_domain_that_is_the_whole_protein():
-    import json
-    root = Path(__file__).resolve().parent.parent
-    whole = [(d["slug"], f["label"]) for p in root.glob("parts/*/*.json") for d in [json.loads(p.read_text(encoding="utf-8"))]
+    whole = [(d["slug"], f["label"]) for d in read_parts()
              for f in d.get("uniprot_features") or []
              if f["uniprot_type"] == "Domain" and f["end"] - f["start"] >= 0.85 * len(d["sequence"])]
     assert not whole
@@ -229,16 +227,13 @@ def test_cas9_carries_the_domains_of_its_structure_paper():
 
 def test_the_pieces_of_one_domain_say_they_belong_together():
     """RuvC is three stretches of Cas9: a map draws them in one color, from ``domain_group`` in the .gb."""
-    import json
-    from pathlib import Path
     from plasmidpedia.author.uniprot import _CURATED, curated
     from plasmidpedia.model.genbank import json_to_record
     marks = curated("Q99ZW2", [])
     assert [m["label"] for m in marks if m.get("domain_group") == "RuvC"] == ["RuvC-I", "RuvC-II", "RuvC-III"]
     assert "domain_group" not in next(m for m in marks if m["label"] == "HNH")
     seen = set()
-    for path in sorted((Path(__file__).resolve().parents[1] / "parts").glob("*/*.json")):
-        part = json.loads(path.read_text(encoding="utf-8"))
+    for part in read_parts():
         accession = ((part.get("uniprot_import") or {}).get("accession") or "").split(":")[-1] or f"part:{part['slug']}"
         groups = _CURATED.get(accession, {}).get("groups", {})
         want = {name: g for g, names in groups.items() for name in names}
@@ -283,9 +278,7 @@ def test_a_binding_site_names_the_substrate_or_is_left_out():
 
 
 def test_no_part_carries_a_mark_that_only_says_substrate():
-    import json
-    root = Path(__file__).resolve().parent.parent / "parts"
-    bare = [(p.stem, f["label"]) for p in sorted(root.glob("*/*.json"))
-            for f in json.loads(p.read_text(encoding="utf-8")).get("uniprot_features") or []
+    bare = [(d["slug"], f["label"]) for d in read_parts()
+            for f in d.get("uniprot_features") or []
             if f["label"].lower().startswith(("binds substrate", "site: substrate binding"))]
     assert bare == []

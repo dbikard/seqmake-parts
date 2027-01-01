@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from helpers import PUC19, ROOT, _annotate, _changed, _coded, _filler, _part, _protein, _say, _turned, engine
+from plasmidpedia.parts import read_part
+from helpers import PUC19, _annotate, _changed, _coded, _filler, _part, _protein, _say, _turned, engine
 
 
 @engine
@@ -258,7 +259,7 @@ def test_ms2_hairpins_are_found_by_their_shape(page):
 @pytest.mark.parametrize("turn", [0, 60, 4000])
 def test_a_cut_itr_is_not_joined_to_the_whole_one(page, turn):
     """Wherever the numbering starts, also inside the whole copy: its bases are not the rest of the cut one."""
-    itr = json.loads((ROOT / "parts" / "candidate" / "AAV2_vector_ITR.json").read_text(encoding="utf-8"))["sequence"].upper()
+    itr = read_part("AAV2_vector_ITR")["sequence"].upper()
     seq = itr + PUC19[:2600] + itr[:58] + PUC19[500:2600]
     seq = seq[turn:] + seq[:turn]
     assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in two stretches" in f["title"]]

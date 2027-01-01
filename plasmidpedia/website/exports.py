@@ -17,8 +17,8 @@ import zipfile
 from pathlib import Path
 
 from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.parts import read_parts
-from plasmidpedia.paths import ASSETS, PAGES, PARTS
+from plasmidpedia.parts import part_files, read_parts
+from plasmidpedia.paths import ASSETS, PAGES
 from xml.sax.saxutils import escape, quoteattr
 
 from Bio import SeqIO
@@ -142,7 +142,7 @@ def build(out: Path) -> dict[str, int]:
     (out / "plasmidpedia-ape.txt").write_text(ape(ps), encoding="utf-8")
     _zip(out / "plasmidpedia-geneious.zip", {"plasmidpedia-dna.gb": genbank(ps, False), "plasmidpedia-protein.gb": genbank(ps, True)})
     _zip(out / "plasmidpedia-plannotate.zip", plannotate(ps))
-    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (PARTS).glob("*/*.gb")}})
+    _zip(out / "plasmidpedia-parts.zip", {"LICENSE.txt": LICENSE + "\n", **{f"parts/{f.name}": f.read_bytes() for f in (x.with_suffix(".gb") for x in part_files())}})
     wheel, = (ASSETS / "annotate").glob("*.whl")
     shutil.copyfile(wheel, out / wheel.name)
     return {f.name: f.stat().st_size for f in sorted(out.iterdir())}

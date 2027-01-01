@@ -29,7 +29,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, write_part
 from plasmidpedia.paths import SCHEMA
 
 from Bio.Align import PairwiseAligner
@@ -304,7 +304,7 @@ def refresh_part(path: Path, entry: dict) -> str:
     data["uniprot_features"] = feats
     link["fetched"] = _dt.date.today().isoformat()
     link["uniprot_entry_version"] = entry.get("entryAudit", {}).get("entryVersion")
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_part(data, path)
     return f"{len(feats)} marks"
 
 
@@ -433,7 +433,7 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     acc = _accession(data)
     if not acc and (key := f"part:{data['slug']}") in _CURATED:     # no entry (any more): the limits of the paper alone
         data["uniprot_features"] = _marks(data, {"primaryAccession": key}, {})
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_part(data, path)
         return f"imported {len(data['uniprot_features'])} features [from the paper alone]"
     if not acc:
         return "skip (no UniProt accession)"
@@ -446,7 +446,7 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     def do_import(entry2: dict, prov: dict, result: str) -> str:
         feats = data["uniprot_features"] = _marks(data, entry2, prov)
         data["uniprot_import"] = {"fetched": today, **prov}
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_part(data, path)
         return f"imported {len(feats)} features [{result}]"
 
     # 1) Exact match to the assigned accession.
@@ -515,7 +515,7 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
     prov = {"accession": f"UniProt:{acc}", "fetched": today,
             "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion"), **cmp}
     data["uniprot_import"] = prov
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_part(data, path)
     idpct = f"{cmp['identity']*100:.1f}% id"
     if cmp["status"] == "wrong_accession":
         return (f"WRONG-ACCESSION {acc}: only {idpct}, no exact match anywhere in "

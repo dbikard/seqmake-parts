@@ -7,17 +7,21 @@ from pathlib import Path
 from Bio import SeqIO
 
 
-from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.parts import as_written, part_files, read_part
 from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
 from plasmidpedia.check.schema import problems
 
 ROOT = Path(__file__).resolve().parent.parent
-GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "*" / "*.gb")))
+GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "**" / "*.gb"), recursive=True))
 
 
 def test_every_part_has_canonical_json():
-    jsons = sorted(glob.glob(str(ROOT / "parts" / "*" / "*.json")))
-    assert len(jsons) == len(GB_FILES) > 0
+    assert len(part_files()) == len(GB_FILES) > 0
+
+
+def test_every_part_file_is_written_alike():
+    """So that a change to a part shows as that change only."""
+    assert [f.name for f in part_files() if f.read_text(encoding="utf-8") != as_written(read_part(f.stem))] == []
 
 
 def test_json_round_trips_to_committed_gb():

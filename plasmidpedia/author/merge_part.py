@@ -37,6 +37,7 @@ import json
 import sys
 from pathlib import Path
 
+from plasmidpedia.parts import write_part
 
 
 class MergeError(ValueError):
@@ -98,8 +99,9 @@ def merge_records(existing: dict, proposed: dict, *,
 
     ``existing`` is the on-disk canonical record; ``proposed`` is the workflow's
     schema-shaped output for the same slug. The merge is additive and protects
-    verified (``cross_checked``) claims (see the module docstring / the proposal).
+    verified (``cross_checked``) claims (see the module docstring).
     Neither input is mutated. Raises ``MergeError`` on a sequence mismatch."""
+    _same_sequence(existing, proposed)
     merged = _copy(existing)
     report: dict = {
         "slug": existing.get("slug"),
@@ -108,96 +110,83 @@ def merge_records(existing: dict, proposed: dict, *,
         "references_added": [],
         "flags": [],
     }
-
-    # ---- sequence: must match -- never rewrite a stored, sourced sequence here ----
-    ex_seq = (existing.get("sequence") or "").upper()
-    pr_seq = (proposed.get("sequence") or "").upper()
-    if pr_seq and ex_seq and pr_seq != ex_seq:
-        raise MergeError(
-            f"sequence mismatch for {existing.get('slug')!r}: the proposed sequence "
-            f"differs from the stored one ({len(pr_seq)} vs {len(ex_seq)} bp). A merge "
-            "must not rewrite a sourced sequence -- resolve it via the Source phase.")
-
-    # ---- functional_claims: the heart ----
-    out_claims = [_copy(c) for c in (existing.get("functional_claims") or [])]
-    by_id = {c.get("id"): c for c in out_claims}
-    ex_assertions = {_assertion(c): c for c in out_claims}
-    taken_ids = {c.get("id") for c in out_claims}
-
-    for p in (proposed.get("functional_claims") or []):
-        p = _with_lifecycle(p)
-        pid = p.get("id")
-        e = by_id.get(pid)
-        if e is None:
-            dup = ex_assertions.get(_assertion(p))
-            if dup is not None:                       # same fact under a drifted id
-                report["claims"]["dropped_duplicate"].append(
-                    {"id": pid, "duplicate_of": dup.get("id")})
-                continue
-            out_claims.append(_copy(p))
-            taken_ids.add(pid)
-            report["claims"]["added"].append(pid)
-            continue
-        if not _is_protected(e):                       # not yet verified -> overwrite
-            idx = next(i for i, c in enumerate(out_claims) if c.get("id") == pid)
-            out_claims[idx] = _copy(p)
-            report["claims"]["overwritten"].append(pid)
-            continue
-        # existing claim is cross_checked -> immutable
-        if _assertion(p) == _assertion(e):
-            report["claims"]["preserved"].append(pid)  # identical, drop the proposal
-            continue
-        new_id = _fresh_id(pid, taken_ids)             # a contested correction
-        sp = _copy(p)
-        sp["id"] = new_id
-        sp["supersedes"] = e.get("id")
-        out_claims.append(sp)
-        taken_ids.add(new_id)
-        report["claims"]["flagged_superseding"].append(
-            {"id": new_id, "supersedes": e.get("id")})
-        report["flags"].append(
-            f"claim {new_id!r} proposes a correction to a verified (cross_checked) "
-            f"claim {e.get('id')!r}; needs human review")
-
-    if out_claims:
-        merged["functional_claims"] = out_claims
-
-    # ---- references: union ----
-    refs = [_copy(r) for r in (existing.get("references") or [])]
-    seen = {_ref_key(r) for r in refs}
-    for r in (proposed.get("references") or []):
-        key = _ref_key(r)
-        if key not in seen:
-            refs.append(_copy(r))
-            seen.add(key)
-            report["references_added"].append(key)
-    if refs:
-        merged["references"] = refs
-
-    # ---- provenance: add new keys; protect sequence_source ----
-    prov = dict(existing.get("provenance") or {})
-    for key, val in (proposed.get("provenance") or {}).items():
-        if key == "sequence_source" and prov.get(key) and prov[key] != val:
-            prov["sequence_source_proposed"] = val
-            report["flags"].append(
-                f"provenance.sequence_source differs (kept {prov[key]!r}, proposed "
-                f"{val!r}); recorded under sequence_source_proposed")
-        elif key not in prov:
-            prov[key] = val
-    if prov:
-        merged["provenance"] = prov
-
-    # ---- features: kept by default ----
+    for key, value in (("functional_claims", _merge_claims(existing, proposed, report)),
+                       ("references", _merge_references(existing, proposed, report)),
+                       ("provenance", _merge_provenance(existing, proposed, report))):
+        if value:
+            merged[key] = value
     if proposed.get("features") and proposed["features"] != existing.get("features"):
         if replace_features:
             merged["features"] = _copy(proposed["features"])
             report["features"] = "replaced"
         else:
             report["features"] = "kept (proposed differs; pass --replace-features to apply)"
-            report["flags"].append(
-                "proposed features differ from the stored annotation; kept existing")
-
+            report["flags"].append("proposed features differ from the stored annotation; kept existing")
     return merged, report
+
+
+def _same_sequence(existing: dict, proposed: dict) -> None:
+    old, new = ((x.get("sequence") or "").upper() for x in (existing, proposed))
+    if old and new and old != new:
+        raise MergeError(
+            f"sequence mismatch for {existing.get('slug')!r}: the proposed sequence "
+            f"differs from the stored one ({len(new)} vs {len(old)} bp). A merge "
+            "must not rewrite a sourced sequence -- resolve it via the Source phase.")
+
+
+def _merge_claims(existing: dict, proposed: dict, report: dict) -> list[dict]:
+    """The stored claims with the proposed ones merged in. A verified claim is never changed: one that corrects it
+    is added beside it, for a person to look at."""
+    claims = [_copy(c) for c in existing.get("functional_claims") or []]
+    stored = {c.get("id"): i for i, c in enumerate(claims)}
+    said = {_assertion(c): c.get("id") for c in claims}
+    taken, told = set(stored), report["claims"]
+    for p in map(_with_lifecycle, proposed.get("functional_claims") or []):
+        pid = p.get("id")
+        if pid not in stored:
+            if (same := said.get(_assertion(p))) is not None:       # the same fact under another id
+                told["dropped_duplicate"].append({"id": pid, "duplicate_of": same})
+                continue
+            claims.append(p)
+            taken.add(pid)
+            told["added"].append(pid)
+            continue
+        old = claims[stored[pid]]
+        if not _is_protected(old):
+            claims[stored[pid]] = p
+            told["overwritten"].append(pid)
+        elif _assertion(p) == _assertion(old):
+            told["preserved"].append(pid)
+        else:
+            p["id"], p["supersedes"] = _fresh_id(pid, taken), pid
+            claims.append(p)
+            taken.add(p["id"])
+            told["flagged_superseding"].append({"id": p["id"], "supersedes": pid})
+            report["flags"].append(f"claim {p['id']!r} proposes a correction to a verified (cross_checked) claim {pid!r}; needs human review")
+    return claims
+
+
+def _merge_references(existing: dict, proposed: dict, report: dict) -> list[dict]:
+    refs = [_copy(r) for r in existing.get("references") or []]
+    known = {_ref_key(r) for r in refs}
+    for r in proposed.get("references") or []:
+        if (key := _ref_key(r)) not in known:
+            known.add(key)
+            refs.append(_copy(r))
+            report["references_added"].append(key)
+    return refs
+
+
+def _merge_provenance(existing: dict, proposed: dict, report: dict) -> dict:
+    """New keys are added; a stored ``sequence_source`` stays, and another one is kept beside it."""
+    prov = dict(existing.get("provenance") or {})
+    for key, val in (proposed.get("provenance") or {}).items():
+        if key not in prov:
+            prov[key] = val
+        elif key == "sequence_source" and prov[key] and prov[key] != val:
+            prov["sequence_source_proposed"] = val
+            report["flags"].append(f"provenance.sequence_source differs (kept {prov[key]!r}, proposed {val!r}); recorded under sequence_source_proposed")
+    return prov
 
 
 def main() -> None:
@@ -225,8 +214,7 @@ def main() -> None:
         sys.exit(1)
 
     if args.write:
-        into.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
+        write_part(merged, into)
         report["written"] = str(into)
     else:
         report["dry_run"] = True

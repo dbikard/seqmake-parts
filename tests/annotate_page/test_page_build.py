@@ -12,7 +12,7 @@ import zipfile
 
 import pytest
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_file, part_files
 from plasmidpedia import paths
 from plasmidpedia.website import annotate, layout
 from plasmidpedia.website.fetch_pyodide import closure
@@ -258,7 +258,7 @@ def test_what_the_page_never_loads_is_never_imported(page):
     if d is None:
         import tempfile
         d = Path(tempfile.mkdtemp())
-        src = ROOT / "parts" / "candidate" / "PT7.gb"
+        src = part_file("PT7").with_suffix(".gb")
         (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
                           str(ROOT / "website" / "annotate"), str(d), str(EXAMPLE)],

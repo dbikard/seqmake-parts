@@ -17,7 +17,7 @@ import re
 import time
 import unicodedata
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, write_part
 
 import requests
 
@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
             parts[f]["references"] += [new[i] for i in missing if i in new]
             fixed.add(f)
     for f in fixed:
-        f.write_text(json.dumps(parts[f], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_part(parts[f], f)
     print(f"{len(refs)} references, {bad} differ" + (f", {len(fixed)} parts corrected" if args.write else "")
           + f"; {none} have neither a PubMed number nor a DOI")
     return 1 if bad and not args.write else 0

@@ -6,9 +6,9 @@
 from __future__ import annotations
 
 import argparse
-import json
 import re
 
+from plasmidpedia.parts import write_part
 from plasmidpedia.model.variants import changes, is_change, load, originals, problem
 
 _AA = dict(zip("ACDEFGHIKLMNPQRSTVWY", "Ala Cys Asp Glu Phe Gly His Ile Lys Leu Met Asn Pro Gln Arg Ser Thr Val Trp Tyr".split()))
@@ -67,4 +67,4 @@ def main() -> None:
             data = {k: v for k, v in p.items() if k != "_file"}
             keep = [f for f in data["features"][1:] if not is_change((f["qualifiers"].get("label") or [""])[0])]
             data["features"] = [data["features"][0], *keep, *new]
-            p["_file"].write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            write_part(data, p["_file"])
