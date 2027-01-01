@@ -1,13 +1,13 @@
 """Vendor the seqmake-annotate wheel that the annotation page runs in the browser.
 
 The page (site/annotate/) loads the engine as a wheel served from this site.
-The wheel is built from a named seqmake commit (the one seqmake gives for a
-release of the engine), never from a working tree: the commit is exported with
+The wheel is built from a named commit of the repository of the engine (the one given for a
+release), never from a working tree: the commit is exported with
 ``git archive``, built with ``uv build``, and copied into ``website/assets/annotate/``
 with the rules it follows (RULES.md, the page annotation-rules/) and a provenance sidecar (source, version, commit, built, sha256) that
 tests/annotate_page/ checks against the committed file.
 
-Usage:  plasmidpedia vendor-engine --seqmake ~/seqmake --commit <sha>
+Usage:  plasmidpedia vendor-engine --engine <its checkout> --commit <sha>
 """
 from __future__ import annotations
 
@@ -34,10 +34,10 @@ def _git(repo: Path, *args: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--seqmake", required=True, type=Path, help="a seqmake git checkout")
-    ap.add_argument("--commit", required=True, help="the seqmake commit to build from")
+    ap.add_argument("--engine", required=True, type=Path, help="a git checkout of the repository of the engine")
+    ap.add_argument("--commit", required=True, help="the commit to build from")
     a = ap.parse_args()
-    repo = a.seqmake.expanduser().resolve()
+    repo = a.engine.expanduser().resolve()
     commit = _git(repo, "rev-parse", "--verify", a.commit + "^{commit}")
     version = _git(repo, "describe", "--tags", "--always", commit)
 

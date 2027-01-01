@@ -64,7 +64,7 @@ def test_no_mark_counts_otherwise_than_its_part():
 
 
 def test_every_numbered_mark_says_whose_number_it_has():
-    """In the page's notes and in the .gb, from which seqmake shows them."""
+    """In the page's notes and in the .gb, from which other programs show them."""
     from plasmidpedia.model import genbank
     from plasmidpedia.model.residue_numbering import scheme
     from plasmidpedia.website.annotate import subfeature_notes

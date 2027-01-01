@@ -270,7 +270,7 @@ const Site = (() => {
     });
   }
 
-  // ---------------------------------------------------------------- the viewer, shared with seqmake
+  // ---------------------------------------------------------------- the map viewer
   // It colors a feature by the ``part_type`` it is given, in the colors of this site. What is no part here (a frame
   // no part covers, a feature of the visitor's own) stays grey: the color would say more than the page knows.
   const UNKNOWN = "#8e9cb0";

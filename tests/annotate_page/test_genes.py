@@ -437,7 +437,7 @@ def test_a_gfp_with_introns_goes_by_the_form_its_residues_are(page):
     assert not told or "S65C" in told[0], told
 
 
-@pytest.mark.xfail(reason="seqmake's engine: changes in the first residues are not listed", strict=True)
+@pytest.mark.xfail(reason="the engine: changes in the first residues are not listed", strict=True)
 @engine
 def test_an_intein_that_lost_its_first_cysteine_says_so(page):
     """C1A stops splicing: the first residue is a change, not another beginning."""

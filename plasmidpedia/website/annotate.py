@@ -26,7 +26,7 @@ from plasmidpedia.website.layout import E, page, tlabel
 from plasmidpedia.website.statements import copy_numbers
 from plasmidpedia.website.stories import common_name, load_stories, public_story
 
-ENGINE = ASSETS / "annotate"        # the annotation engine, a wheel seqmake publishes (plasmidpedia vendor-engine)
+ENGINE = ASSETS / "annotate"        # the annotation engine, a wheel (plasmidpedia vendor-engine)
 
 
 def catalog_bundle(manifest: dict) -> dict:
@@ -144,7 +144,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / page_dir).mkdir(parents=True)
     for f in modules:
         shutil.copyfile(f, d / page_dir / f.name)
-    # The wheel's version moves only at a seqmake release, so its URL names the
+    # The wheel's version moves only at a release of the engine, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
     # never reaches a visitor as a stale cached copy under the same URL.
     wheel_rel = f"wheels/{meta['commit'][:12]}/{meta['wheel']}"

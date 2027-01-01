@@ -2,8 +2,8 @@
 in a Web Worker) and natively in the tests.
 
 It reads a sequence the visitor pasted or dropped (GenBank, FASTA, SnapGene
-.dna or bare bases), annotates it against the catalog with seqmake-annotate
-(the same engine seqmake uses, so the labels are the same), and returns what
+.dna or bare bases), annotates it against the catalog with seqmake-annotate,
+and returns what
 the page shows: the part-view widget's MoleculeInfo, a table of the catalog
 parts found, and the annotated record as GenBank text.
 
@@ -258,7 +258,7 @@ _ORIGINAL = re.compile(r"original_label: (.+)$")
 
 
 def display_label(f) -> str:
-    """The label a reader should see: seqmake numbers copies of one element by
+    """The label a reader should see: the engine numbers copies of one element by
     place (loxP_1, loxP_2) and records the name it numbered in the feature's
     note; the table shows that name."""
     for note in f.qualifiers.get("note", []):
@@ -388,8 +388,7 @@ MAX_SITES_PER_ENZYME = 100
 
 
 def restriction_sites(rec: SeqRecord) -> list[dict]:
-    """The NEB enzymes' sites from seqmake's own scan, so the page shows the
-    sites the seqmake app shows, less the enzymes with more than
+    """The NEB enzymes' sites from the engine's own scan, less the enzymes with more than
     MAX_SITES_PER_ENZYME sites. The shape is the part-view widget's
     restrictionSites option: 0-based recognition spans, the cuts, and n_cuts,
     the enzyme's number of sites (the widget opens on the enzymes with one)."""

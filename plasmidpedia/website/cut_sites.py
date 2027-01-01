@@ -1,4 +1,4 @@
-"""The restriction sites of short cloning sites, as seqmake's own scan finds them.
+"""The restriction sites of short cloning sites, as the engine's own scan finds them.
 
 For the pages of the multiple cloning sites (part_page.py calls it): the enzymes that cut
 the part once and recognize six or more fixed bases, which are the ones people clone with.

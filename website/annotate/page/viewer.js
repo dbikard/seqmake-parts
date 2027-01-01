@@ -1,4 +1,4 @@
-// The map above the sequence: seqmake's viewer (../../assets/seqmake-part-view.js), with its control of the open reading frames.
+// The map above the sequence: the viewer (../../assets/seqmake-part-view.js), with its control of the open reading frames.
 import { ask } from "./engine.js";
 import { frames, framesWanted, page, pickedFeature, setFrames } from "./state.js";
 const { num } = Site;

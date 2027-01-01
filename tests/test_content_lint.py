@@ -12,7 +12,7 @@ def test_catalog_part_content_is_clean():
 def test_guard_catches_known_violations():
     # Every anti-pattern the guard exists to stop must be detected.
     for text in (
-        "annotated by seqmake as the variant",        # names the consuming tool
+        "annotated by seqmake as the variant",        # names a tool
         "The Bikard-lab lineage carries a variant",   # internal lineage
         "we use this in our lab for tuning",          # the using lab
         "This is **not** the PLtetO-1 promoter",      # definition by negation

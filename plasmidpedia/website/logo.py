@@ -1,6 +1,6 @@
 """Draw the Plasmidpedia logo: a P that is a plasmid, its insert in a second color.
 
-It belongs to the family of the seqmake logo (dark disc, round line ends, soft glow).
+A dark disc, round line ends, a soft glow.
 Writes website/assets/logo/: logo.svg (the disc), mark.svg (the P alone, in the color of the
 text around it), favicon.svg (heavier, for a browser tab), and with a browser at hand
 (playwright) icon-32.png, icon-180.png and preview.png, the image a shared link shows.

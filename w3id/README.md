@@ -1,7 +1,7 @@
 # Stable namespace — `w3id.org/seqmake/parts`
 
 The catalog's RDF IRIs use the permanent base **`https://w3id.org/seqmake/parts/`**
-— the parts dataset under the **SeqMake** house brand — instead of the GitHub
+instead of the GitHub
 Pages URL, so they survive a change of host or repo name.
 [`seqmake/.htaccess`](seqmake/.htaccess) is the redirect that makes them resolve;
 it forwards to the current site (`plasmidpedia.github.io`).
@@ -23,7 +23,7 @@ it forwards to the current site (`plasmidpedia.github.io`).
 w3id.org is a community service; the redirect lives in the
 [`perma-id/w3id.org`](https://github.com/perma-id/w3id.org) repo, one directory
 per namespace prefix. We register the **`seqmake/`** prefix once; the
-`.htaccess` routes the `parts/…` paths (and leaves room for other SeqMake
+`.htaccess` routes the `parts/…` paths (and leaves room for other
 datasets under the same prefix later).
 
 1. Fork `perma-id/w3id.org`.

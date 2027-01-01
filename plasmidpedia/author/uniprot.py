@@ -4,7 +4,7 @@ UniProt into the part files as a cached ``uniprot_features`` layer.
 Protein parts defer their biology to UniProt (see AUTHORING.md): instead of
 hand-authoring residue annotations, we cache a *projection* of UniProt's curated
 features, with provenance, and write them into the ``.gb`` so GenBank
-consumers (e.g. seqmake plasmid annotation) get authoritative, attributed
+consumers (e.g. a program that annotates plasmids) get authoritative, attributed
 features. Re-run this when UniProt updates; the result is a reviewable git diff.
 
 Network: needs egress to ``rest.uniprot.org``. Run it where that is allowed;
