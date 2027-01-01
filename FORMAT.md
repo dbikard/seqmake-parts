@@ -13,7 +13,7 @@ the files, so it always matches them. This is version 2.0.0.
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
 
 A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
-fields for every part, without the sequence and with its terms, links and papers written out.
+facts for every part, without the sequence and with its terms, links and papers written out ([its fields](#the-entries-of-catalogjson-and-indexjson)).
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
@@ -240,6 +240,70 @@ Each entry of `pairs` in `data/replicons.json`.
 | `tested` | true or false | always | True when an experiment of a cited source shows it. |
 | `sources` | list of texts | always | Papers, each with the passage it rests on. |
 | `note` | text |  | What else to know. |
+
+## The entries of catalog.json and index.json
+
+In `parts`. These files are built, and nobody edits them.
+
+### `catalog.json`
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `slug` | text | always | As in the part's file. |
+| `name` | text | always | As in the part's file. |
+| `display_name` | text | always | The name with the resistance it gives in brackets: blaTEM-116 (AmpR). |
+| `synonyms` | list of texts | always | As in the part's file. |
+| `description` | text | always | As in the part's file. |
+| `type` | text | always | As in the part's file. |
+| `subtypes` | list of texts | always | As in the part's file. |
+| `hosts` | list of texts | always | As in the part's file. |
+| `marker` | text | always | As in the part's file. |
+| `genbank_type` | text | always | As in the part's file. |
+| `role` | text | always | The Sequence Ontology term, also when the file leaves it to the GenBank type. |
+| `role_name` | text | always | The name of that term. |
+| `records` | list of texts | always | As in the part's file. |
+| `collections` | list of texts | always | The families it belongs to: 'collection' in the file. |
+| `molecule` | text | always | As in the part's file. |
+| `length` | whole number | always | Number of bases, or of residues of a protein. |
+| `mass_kda` | number |  | Of a protein: its average mass in kDa, calculated from the sequence without modifications. |
+| `sequence_source` | text |  | As in the part's file. |
+| `closest_deposit` | text |  | As in the part's file. |
+| `uniprot_import` | group |  | As in the part's file. |
+| `sourced` | true or false | always | Whether 'sequence_source' names the record the bases were taken from. |
+| `documented` | true or false | always | Whether the part has a longer text, parts/<slug>.md. |
+| `regulated_by` | list | always | What controls it, by name, and by slug when it is a part. |
+| `regulates` | list | always | The parts it controls: the same links, seen from the other side. |
+| `works_with` | list | always | Its partners, whichever of the two names the other ('cognate' in the file). |
+| `features` | list of texts | always | As in the file, with those imported from UniProt. 'role' and 'role_name' are always given, and 'inside' names the part itself for a feature that lies in no other. |
+| `statements` | list of texts | always | As in the part's file. |
+| `papers` | list of texts | always | The papers the whole part rests on, by their place in 'references' or by number. |
+| `references` | list of texts | always | As in the file, each with its authors, title, journal and address. |
+| `compatibility` | group |  | Of an origin: its replicon, and the origins it is or is not compatible with. |
+
+### `index.json`
+
+A short entry for each part, to find it.
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `slug` | text | always | As in catalog.json. |
+| `name` | text | always | As in catalog.json. |
+| `display_name` | text | always | As in catalog.json. |
+| `type` | text | always | As in catalog.json. |
+| `genbank_type` | text | always | As in catalog.json. |
+| `role` | text | always | As in catalog.json. |
+| `role_name` | text | always | As in catalog.json. |
+| `molecule` | text | always | As in catalog.json. |
+| `sourced` | true or false | always | As in catalog.json. |
+| `n_statements` | whole number | always | How many statements it has, without those that were replaced. |
+| `subtypes` | list of texts |  | As in catalog.json. |
+| `hosts` | list of texts |  | As in catalog.json. |
+| `has_story` | true or false |  | True when stories.json tells where it came from. |
+| `synonyms` | list of texts |  | As in catalog.json. |
+| `regulated_by` | list |  | As in catalog.json. |
+| `works_with` | list |  | As in catalog.json. |
+| `replicon` | text |  | Of an origin: its replicon in replicons.json. |
+| `compatible_with` | list of texts |  | Of an origin: the origins it is compatible with. |
 
 ## Types of parts
 

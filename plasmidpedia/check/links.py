@@ -26,7 +26,7 @@ def tracked_md() -> list[Path]:
         out = subprocess.run(
             ["git", "ls-files", "*.md"], cwd=ROOT,
             capture_output=True, text=True, check=True).stdout
-        return [ROOT / line for line in out.splitlines() if line]
+        return [ROOT / line for line in out.splitlines() if (ROOT / line).exists()]       # not one just deleted
     except Exception:  # not a git checkout — fall back to a filtered walk
         skip = (str(SITE), str(ROOT / ".git"))
         return [p for p in ROOT.rglob("*.md") if not str(p).startswith(skip)]

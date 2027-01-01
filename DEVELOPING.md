@@ -107,7 +107,7 @@ pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
 plasmidpedia setup-git               # once: quick checks before each push
 
 plasmidpedia build                   # the catalog, in built/ (half a minute); again after a change to a part
-plasmidpedia site --serve            # builds the website and shows it at http://127.0.0.1:8000
+plasmidpedia site --serve            # builds the website and shows it at http://127.0.0.1:8000; the first time it fetches 20 MB into ~/.cache/plasmidpedia
 plasmidpedia site --serve --pages    # quicker: without what the annotation page needs
 ```
 
@@ -128,6 +128,15 @@ compare with the current site. After a change that only moves code, nothing may 
 ```bash
 plasmidpedia check annotations <folder>     # every statement, before and after
 ```
+
+## Two common changes
+
+**Show something new of a part.** If people write it, it starts as a field in `schema/part.schema.json`. If it is calculated, such as the mass of
+a protein, it starts in `entry()` of `plasmidpedia/build/catalog.py` and in `schema/catalog.schema.json`. The page of a part
+(`plasmidpedia/website/part_page.py`) is made from that entry, not from the part's file. What only the page needs does not go into `index.json` or the RDF.
+Then give the format a new version, as below.
+
+**Change what the annotation page says.** Find the module in the table above, and a test like yours in `tests/annotate_page/`.
 
 ## Rules that keep it working
 

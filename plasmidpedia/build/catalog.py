@@ -11,7 +11,7 @@ from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.model.ontology import role
 from plasmidpedia.model.part_format import as_list, current, is_protein, links, paper_url
 from plasmidpedia.model.part_types import PART_TYPES
-from plasmidpedia.model.sequence import reverse_complement
+from plasmidpedia.model.sequence import protein_mass_kda, reverse_complement
 from plasmidpedia.parts import part_files, read_file, read_papers
 from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA, STORIES
 
@@ -34,9 +34,11 @@ def reference(cited: str | dict, papers: dict[str, dict]) -> dict:
 
 
 def entry(part: dict, documented: bool, papers: dict[str, dict]) -> dict:
-    """A part in catalog.json: its file without the bases, with the terms, papers and links written out."""
+    """A part in catalog.json: its file without the bases, with the terms, papers and links written out, and what is
+    calculated from it. The pages are made from these entries. Its fields are those of schema/catalog.schema.json."""
     term, term_name = role(part["genbank_type"], part) or (None, None)
     name, marker, cited = part["name"], part.get("marker"), part.get("references", [])
+    mass = protein_mass_kda(part["sequence"]) if is_protein(part) else None
     return {
         "slug": part["slug"],
         "name": name,
@@ -54,6 +56,7 @@ def entry(part: dict, documented: bool, papers: dict[str, dict]) -> dict:
         "collections": as_list(part.get("collection")),
         "molecule": part["molecule"],
         "length": len(part["sequence"]),        # bases, or residues of a protein
+        **({"mass_kda": mass} if mass is not None else {}),
         **{k: part[k] for k in ("sequence_source", "closest_deposit", "uniprot_import") if k in part},
         "sourced": is_sourced(part),
         "documented": documented,

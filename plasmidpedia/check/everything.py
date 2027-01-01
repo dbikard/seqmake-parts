@@ -78,5 +78,7 @@ def main() -> int:
     failed = run(FIRST, args.jobs)
     for tasks in (BUILD, last_checks(args.fast, base)):      # each needs what the one before it made
         failed = failed or run(tasks, args.jobs)
+    if not base:
+        print("\nNot checked, for want of a branch to compare with (--base <commit>): whether renamed and changed parts are recorded.")
     print("\nFAILED: " + "; ".join(failed) if failed else "\nEverything passes.")
     return bool(failed)

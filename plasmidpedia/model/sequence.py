@@ -2,12 +2,22 @@
 from __future__ import annotations
 
 from Bio.Align import PairwiseAligner, substitution_matrices
+from Bio.SeqUtils import molecular_weight
 
 _COMPLEMENT = str.maketrans("ACGTUNacgtun", "TGCAANtgcaan")
 
 
 def reverse_complement(seq: str) -> str:
     return seq.translate(_COMPLEMENT)[::-1]
+
+
+def protein_mass_kda(seq: str) -> float | None:
+    """The average mass of a protein in kDa, calculated from its residues alone: no modification, no cut signal peptide.
+    None when a letter stands for no single amino acid, such as X."""
+    try:
+        return round(molecular_weight(seq.upper(), "protein") / 1000, 1)
+    except ValueError:
+        return None
 
 
 def kmers(seq: str, k: int) -> set[str]:
