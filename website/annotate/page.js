@@ -433,7 +433,7 @@
         ${x.protein ? protein(x) : ""}
         ${p ? search("blastp", p, "protein") : search("blastn", bases(x), "stretch")}</div>`;
     }
-    const c = cards[x.slug] || {}, s = x.story, twice = items.filter((y) => y.slug === x.slug).length > 1;
+    const c = cards[x.slug] || {}, s = x.story, twice = shown.parts.filter((y) => y.slug === x.slug).length > 1;     // hidden ones too
     const here = (q) => x.start > x.end || q.start > q.end ? q.start === x.start : q.start <= x.end && q.end >= x.start;      // not what differs in another copy
     const own = shown.insights.findings.filter((q) => about(q, x) && (!twice || !DIFFERS.has(q.kind) || here(q)));
     const row = (k) => { const j = x.kids.indexOf(k); return `<li class="deep${k.differs ? 0 : k.deep}"><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${k.end - k.start === 1 ? num(k.end) : `${num(k.start + 1)}–${num(k.end)}`}</span></button>${k.slug && k.slug !== x.slug ? `<a href="${partUrl(k.slug)}" aria-label="Part page of ${esc(kidName(k))}">Part page</a>` : ""}${j === kid && noteOf(x, k) ? `<p>${esc(noteOf(x, k))}</p>` : ""}</li>`; };
