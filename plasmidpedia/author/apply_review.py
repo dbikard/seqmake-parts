@@ -4,8 +4,8 @@ Reads a findings file (``schema/review_findings.schema.json``) that a reviewer
 produced against ``schema/review_criteria.json`` (guides/REVIEW.md) and applies each
 finding's ``proposed`` text in place of its ``current`` text.
 
-What it may change: the text of ``description``, ``provenance.sequence_source``,
-``provenance.closest_deposit``, a feature's ``note``, and the part's ``.md``. Nothing
+What it may change: the text of ``description``, ``sequence_source``,
+``closest_deposit``, the ``note`` of the part or of a feature, and the part's ``.md``. Nothing
 else. It refuses a finding when:
 
 * the criterion is unknown, only ``proposed`` (unless ``--include-proposed``),
@@ -41,11 +41,11 @@ import re
 from pathlib import Path
 
 from plasmidpedia.check import text as rt
-from plasmidpedia.parts import as_written, part_file
+from plasmidpedia.parts import as_written, part_file, read_file
 from plasmidpedia.paths import ROOT
 
-FIELD_RX = re.compile(r"^(description|provenance\.(sequence_source|closest_deposit)|"
-                      r"features\[(\d+)\]\.note|md(?:#(.+))?)$")
+FIELD_RX = re.compile(r"^(description|(sequence_source|closest_deposit)|"
+                      r"note|features\[(\d+)\]\.note|md(?:#(.+))?)$")
 IDENTITY_RX = re.compile(r"\bidentical\b|\b100\s*%|\bidentity\b", re.IGNORECASE)
 
 
@@ -93,7 +93,7 @@ def agreed_patterns(criteria: dict):
         out += [("no-change-history", rx, ()) for rx in rt.HISTORY]
     if criteria["by_id"].get("provenance-in-sequence-source", {}).get("status") == "agreed":
         out.append(("provenance-in-sequence-source", rt.EXTRACTED,
-                    ("provenance.sequence_source",)))
+                    ("sequence_source",)))
     return out
 
 
@@ -124,12 +124,12 @@ def _guard(field: str, old: str, new: str, patterns) -> None:
         for x in () if field in exempt else rx.finditer(new):
             if x.group(0).lower() not in before:
                 raise Refused(f"the new text introduces '{x.group(0)}' ({cid})")
-    if field.startswith("provenance."):
+    if field in rt.PROVENANCE_TEXT:
         if lost := accessions(old) - accessions(new):
             raise Refused(f"would drop accession(s) {sorted(lost)} from {field}")
         if len(IDENTITY_RX.findall(new)) < len(IDENTITY_RX.findall(old)):
             raise Refused(f"would drop an identity statement from {field}")
-    if field in ("description", "provenance.sequence_source") and not new.strip():
+    if field in ("description", "sequence_source") and not new.strip():
         raise Refused(f"would leave {field} empty")
 
 
@@ -148,13 +148,13 @@ def apply_one(rec: dict, md: str | None, f: dict, patterns) -> tuple[dict, str |
 
     if field == "description":
         rec["description"] = edited(rec.get("description") or "")
-    elif field.startswith("provenance."):
+    elif field in rt.PROVENANCE_TEXT:
         old = (rec.get("provenance") or {}).get(m[2])
         if not isinstance(old, str):
             raise Refused(f"{field} is absent")
         rec["provenance"][m[2]] = edited(old)
-    elif field.startswith("features["):
-        field = f"{field}[{_edit_note(rec, int(m[3]), f['current'], field, edited)}]"
+    elif field.endswith("note"):       # in the record, the part itself is the first feature
+        field = f"{field}[{_edit_note(rec, int(m[3]) + 1 if m[3] else 0, f['current'], field, edited)}]"
     else:
         md = _edit_page(md, m[4], edited)
     return rec, md, field
@@ -164,7 +164,7 @@ def _edit_note(rec: dict, i: int, current: str, field: str, edited) -> int:
     """Edit the one note of feature ``i`` that holds ``current``; a note left empty goes. Returns which note it was."""
     feats = rec.get("features") or []
     if i >= len(feats):
-        raise Refused(f"no feature {i}")
+        raise Refused(f"no such feature: {field}")
     notes = (feats[i].get("qualifiers") or {}).get("note") or []
     total = sum(n.count(current) for n in notes)
     if total != 1:
@@ -220,7 +220,7 @@ def _review_part(path: Path, findings: list[dict], criteria: dict, patterns, arg
     """Apply the findings on one part. Returns the files that change: path -> (text before, text after)."""
     page = path.with_suffix(".md")
     before = {f: f.read_text(encoding="utf-8") for f in (path, page) if f.exists()}
-    rec, md = json.loads(before[path]), before.get(page)
+    rec, md = read_file(path), before.get(page)
     keep = protected(rec)
     for f in findings:
         tag = f"{path.stem} {f.get('criterion')} {f.get('field')}"
@@ -239,7 +239,7 @@ def _review_part(path: Path, findings: list[dict], criteria: dict, patterns, arg
         rec, md = new, new_md
         tally["applied"] += 1
         lines.append(f"applied {path.stem} {f.get('criterion')} {where}")
-    after = {path: as_written(rec), page: md}
+    after = {path: as_written(rec, path.parent), page: md}
     return {f: (old, after[f]) for f, old in before.items() if after[f] != old}
 
 

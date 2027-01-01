@@ -1,44 +1,37 @@
-"""``papers.json``: the papers cited for the compatibility and the copy numbers of origins, each described once.
+"""``data/papers.json``: every paper the catalog cites, described once.
 
-A statement cites a paper by its PubMed number. The authors, title, journal and year are PubMed's own:
+Write ``pmid:8980677`` in a part, and let this fetch the authors, title, journal and DOI from PubMed:
 
     plasmidpedia build cited-papers            # is every cited paper there, and no other? (no network)
-    plasmidpedia build cited-papers --write    # fetch the missing ones from PubMed, drop the ones no longer cited
+    plasmidpedia build cited-papers --write    # fetch the missing ones, drop the ones no longer cited
 """
 from __future__ import annotations
 
 import argparse
-import html
-import json
-import re
-import urllib.request
 
-from plasmidpedia.model.cited_papers import FILE, load, needed, problems
+from plasmidpedia.model.cited_papers import load, needed, problems
+from plasmidpedia.model.part_format import paper
+from plasmidpedia.parts import write_papers
+from plasmidpedia.sources.crossref import reference_from_doi
+from plasmidpedia.sources.pubmed import fetch_references
+from plasmidpedia.sources.web import load_env
 
-SUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="
 
-
-def fetch(ids: list[str]) -> dict[str, dict]:
-    out = {}
-    for n in range(0, len(ids), 100):
-        with urllib.request.urlopen(SUMMARY + ",".join(ids[n:n + 100]), timeout=30) as r:
-            found = json.load(r)["result"]
-        for i in ids[n:n + 100]:
-            a = found[i]
-            out[i] = {"authors": [x["name"] for x in a["authors"]], "title": re.sub("<[^>]+>", "", html.unescape(a["title"])).strip("[]").rstrip("."),
-                      "journal": a["source"], "year": int(a["pubdate"][:4])}
-    return out
+def fetch(keys: list[str]) -> dict[str, dict]:
+    numbers = [k[5:] for k in keys if k.startswith("pmid:")]
+    found = [r for n in range(0, len(numbers), 100) for r in fetch_references(numbers[n:n + 100])]
+    return {f"pmid:{r['pubmed_id']}": paper(r) for r in found} | {k: paper(reference_from_doi(k[4:])) for k in keys if k.startswith("doi:")}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--write", action="store_true", help="fetch what is missing from PubMed")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true", help="fetch what is missing from PubMed, or from Crossref for a DOI")
     if ap.parse_args().write:
+        load_env()
         have, want = load(), needed()
-        new = fetch(sorted(want - set(have), key=int))
-        kept = {i: (have | new)[i] for i in sorted(want, key=int)}
-        FILE.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"papers.json: {len(new)} added, {len(set(have) - want)} removed, {len(kept)} papers")
+        new = fetch(sorted(want - set(have)))
+        write_papers({k: p for k, p in (have | new).items() if k in want})
+        print(f"papers.json: {len(new)} added, {len(set(have) - want)} removed, {len(want)} papers")
     if bad := problems():
         print("\n".join(bad))
         return 1

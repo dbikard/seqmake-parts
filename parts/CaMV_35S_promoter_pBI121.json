@@ -1,122 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CaMV_35S_promoter_pBI121",
-  "locus": "CaMV_35S_promote",
-  "id": "CaMV_35S_promote",
+  "name": "CaMV 35S promoter (pBI121)",
+  "synonyms": ["35S promoter (pBI121)"],
   "description": "Strong plant promoter from cauliflower mosaic virus, as found in pBI121, pBI221 and the pCAMBIA GUS vectors. It differs from the natural viral 35S promoter by a single base near its end.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["plants"],
+  "links": {
+    "variant_of": "CaMV_35S_promoter"
   },
+  "genbank_type": "promoter",
+  "note": "A for G at position 343.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U28417"],
+  "molecule": "DNA",
   "sequence": "TGAGACTTTTCAACAAAGGGTAATATCCGGAAACCTCCTCGGATTCCATTGCCCAGCTATCTGTCACTTTATTGTGAAGATAGTGGAAAAGGAAGGTGGCTCCTACAAATGCCATCATTGCGATAAAGGAAAGGCCATCGTTGAAGATGCCTCTGCCGACAGTGGTCCCAAAGATGGACCCCCACCCACGAGGAGCATCGTGGAAAAAGAAGACGTTCCAACCACGTCTTCAAAGCAAGTGGATTGATGTGATATCTCCACTGACGTAAGGGATGACGCACAATCCCACTATCCTTCGCAAGACCCTTCCTCTATATAAGGAAGTTCATTTCATTTGGAGAGAAC",
-  "references": [
-    {
-      "authors": "Jefferson RA, Kavanagh TA, Bevan MW",
-      "title": "GUS fusions: beta-glucuronidase as a sensitive and versatile gene fusion marker in higher plants.",
-      "journal": "EMBO J. 1987;6(13):3901-7",
-      "pubmed_id": "3327686",
-      "comment": "doi:10.1002/j.1460-2075.1987.tb02730.x"
-    },
-    {
-      "authors": "Niedz RP, Sussman MR, Satterlee JS",
-      "title": "Green fluorescent protein: an in vivo reporter of plant gene expression.",
-      "journal": "Plant Cell Rep. 1995;14(7):403-6",
-      "pubmed_id": "24185445",
-      "comment": "doi:10.1007/BF00234043"
-    },
-    {
-      "authors": "He Y, Zhang T, Sun H, Zhan H, Zhao Y",
-      "title": "A reporter for noninvasively monitoring gene expression and plant transformation.",
-      "journal": "Hortic Res. 2020;7(1):152",
-      "pubmed_id": "33024566",
-      "comment": "doi:10.1038/s41438-020-00390-1"
-    }
-  ],
+  "sequence_source": "U28417 (cloning vector p35S-GFP, built from pBI221; Niedz et al. 1995, deposited 1995, the oldest exact record) 512..856, identical over 345 bp. pBI121 AF485783 5461..5805, pBI221 AF502128 512..856 and pCAMBIA-1301 AF234297 11482..11826 carry it identically.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 345,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CaMV 35S promoter (pBI121)"
-        ],
-        "synonym": [
-          "35S promoter (pBI121)"
-        ],
-        "note": [
-          "A for G at position 343."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U28417"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "variant_of": [
-          "CaMV 35S promoter"
-        ]
-      }
-    },
-    {
+      "name": "base A343 (G in CaMV 35S promoter)",
       "type": "misc_feature",
       "start": 342,
       "end": 343,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base A343 (G in CaMV 35S promoter)"
-        ],
-        "parent": [
-          "CaMV 35S promoter (pBI121)"
-        ],
-        "note": [
-          "A here, G in CaMV 35S promoter."
-        ]
-      }
+      "note": "A here, G in CaMV 35S promoter."
     }
   ],
-  "hosts": [
-    "plants"
-  ],
-  "provenance": {
-    "sequence_source": "U28417 (cloning vector p35S-GFP, built from pBI221; Niedz et al. 1995, deposited 1995, the oldest exact record) 512..856, identical over 345 bp. pBI121 AF485783 5461..5805, pBI221 AF502128 512..856 and pCAMBIA-1301 AF234297 11482..11826 carry it identically."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in Arabidopsis.",
+      "says": "Used as a constitutive promoter in Arabidopsis.",
       "value": {
         "host": "Arabidopsis thaliana"
       },
-      "source": {
-        "pmid": "33024566",
-        "doi": "10.1038/s41438-020-00390-1",
-        "quote": "Consistent with previous reports that CaMV 35S promoter is constitutively active, we observed red color in all tissues throughout the plant life cycle",
-        "section": "results",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:33024566",
+      "quote": "Consistent with previous reports that CaMV 35S promoter is constitutively active, we observed red color in all tissues throughout the plant life cycle",
+      "section": "results",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:3327686", "pmid:24185445", "pmid:33024566"]
 }

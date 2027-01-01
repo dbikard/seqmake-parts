@@ -1,124 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "kanR_Tn5_E182D",
-  "locus": "kanR_Tn5_E182D",
-  "id": "kanR_Tn5_E182D",
+  "name": "aph(3')-IIa (E182D)",
+  "synonyms": ["kanR (Tn5) (E182D)", "nptII (E182D)", "neo (E182D)", "mutant nptII"],
   "description": "Kanamycin and neomycin resistance gene (neo, nptII) with a single change that weakens the enzyme. Plants and bacteria that carry it resist less antibiotic than those with the normal gene.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "resistance",
+  "hosts": ["e_coli", "bacteria", "mammalian", "plants"],
+  "marker": "NeoR/KanR",
+  "links": {
+    "variant_of": "kanR_Tn5"
   },
+  "genbank_type": "CDS",
+  "note": "Asp at residue 182 where the Tn5 enzyme (UniProt P00552) has Glu.",
+  "role": "SO:0000316",
+  "records": ["GenBank:U09365"],
+  "molecule": "protein",
   "sequence": "MIEQDGLHAGSPAAWVERLFGYDWAQQTIGCSDAAVFRLSAQGRPVLFVKTDLSGALNELQDEAARLSWLATTGVPCAAVLDVVTEAGRDWLLLGEVPGQDLLSSHLAPAEKVSIMADAMRRLHTLDPATCPFDHQAKHRIERARTRMEAGLVDQDDLDEEHQGLAPAELFARLKARMPDGDDLVVTHGDACLPNIMVENGRFSGFIDCGRLGVADRYQDIALATRDIAEELGGEWADRFLVLYGIAAPDSQRIAFYRLLDEFF",
-  "hosts": [
-    "e_coli",
-    "bacteria",
-    "mammalian",
-    "plants"
-  ],
-  "references": [
-    {
-      "authors": "Yenofsky RL, Fine M, Pellow JW",
-      "title": "A mutant neomycin phosphotransferase II gene reduces the resistance of transformants to antibiotic selection pressure.",
-      "journal": "Proc Natl Acad Sci U S A. 1990;87(9):3435-9",
-      "pubmed_id": "2159150",
-      "comment": "doi:10.1073/pnas.87.9.3435"
-    },
-    {
-      "authors": "Beck E, Ludwig G, Auerswald EA, Reiss B, Schaller H",
-      "title": "Nucleotide sequence and exact localization of the neomycin phosphotransferase gene from transposon Tn5.",
-      "journal": "Gene. 1982;19(3):327-36",
-      "pubmed_id": "6295884",
-      "comment": "doi:10.1016/0378-1119(82)90023-3"
-    }
-  ],
+  "sequence_source": "The 264 residues are encoded by GenBank U09365 complement(8149..8940), GenBank MN187568 6350..7141, GenBank MT180301 1852..2643.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 264,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "aph(3')-IIa (E182D)"
-        ],
-        "synonym": [
-          "kanR (Tn5) (E182D)",
-          "nptII (E182D)",
-          "neo (E182D)",
-          "mutant nptII"
-        ],
-        "note": [
-          "Asp at residue 182 where the Tn5 enzyme (UniProt P00552) has Glu."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "GenBank:U09365"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "variant_of": [
-          "aph(3')-IIa"
-        ]
-      }
-    },
-    {
+      "name": "D182 (E in aph(3')-IIa)",
       "type": "misc_feature",
       "start": 181,
       "end": 182,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "D182 (E in aph(3')-IIa)"
-        ],
-        "parent": [
-          "aph(3')-IIa (E182D)"
-        ],
-        "db_xref": [
-          "SO:0000110"
-        ],
-        "note": [
-          "Asp here, Glu in aph(3')-IIa."
-        ]
-      }
+      "note": "Asp here, Glu in aph(3')-IIa.",
+      "role": "SO:0000110"
     }
   ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "The 264 residues are encoded by GenBank U09365 complement(8149..8940), GenBank MN187568 6350..7141, GenBank MT180301 1852..2643."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "reduced_activity",
       "type": "sequence_variant",
-      "label": "E182D substantially reduces the enzyme activity; plants and bacteria with it are less resistant.",
+      "says": "E182D substantially reduces the enzyme activity; plants and bacteria with it are less resistant.",
       "value": {
         "substitution": "E182D"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2159150",
-        "doi": "10.1073/pnas.87.9.3435",
-        "quote": "Plants and bacteria transformed with the mutant gene are less resistant to antibiotics than those transformed with the normal gene.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:2159150",
+      "quote": "Plants and bacteria transformed with the mutant gene are less resistant to antibiotics than those transformed with the normal gene.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     }
   ],
-  "marker": "NeoR/KanR"
+  "references": ["pmid:2159150", "pmid:6295884"]
 }

@@ -19,7 +19,7 @@ from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import BASE_IRI, load_hosts
 from plasmidpedia.model import releases
 from plasmidpedia.model.part_types import PART_TYPES
-from plasmidpedia.parts import part_file, part_files, read_part
+from plasmidpedia.parts import part_file, part_files, read_file, read_part
 from plasmidpedia.paths import DATA, ROOT
 from plasmidpedia.website import source_text
 from plasmidpedia.website.annotate import ENGINE
@@ -205,7 +205,7 @@ _KIND = {"parent": "The original form", "variant": "A variant of this part", "si
 @functools.lru_cache(maxsize=1)
 def relations() -> dict[str, dict[str, str]]:
     """slug -> {related slug: how}, both ways round, from what each record declares."""
-    recs = {d["slug"]: d for d in (json.loads(f.read_text(encoding="utf-8")) for f in part_files())}
+    recs = {d["slug"]: d for d in (read_file(f) for f in part_files())}
     named = {d["features"][0]["qualifiers"]["label"][0]: s for s, d in recs.items()}
     rel: dict[str, dict[str, str]] = {s: {} for s in recs}
 

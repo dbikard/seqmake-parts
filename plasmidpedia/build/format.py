@@ -87,7 +87,7 @@ def render() -> str:
     part, types, claims = _load("part.schema.json"), _load("part_types.json")["types"], _load("claim_types.json")
     hosts, substances, pairs = _load("hosts.json")["hosts"], _load("substances.json"), _load("replicons.schema.json")
     props, fmt = part["properties"], _load("format.json")
-    feature, claim = props["features"]["items"], props["functional_claims"]["items"]
+    feature, statement = props["features"]["items"], props["statements"]["items"]
     obo = lambda kind, n: f"[{n}]({key_facts.OBO}{kind}_{n})"  # noqa: E731
     out = [f"""# The format of our files
 
@@ -96,20 +96,28 @@ def render() -> str:
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
 the files, so it always matches them. This is version {fmt['version']}.
 
-- One part: `{SITE_URL}/parts/files/<slug>.json`
+- One part: `{SITE_URL}/parts/files/<slug>.json`, such as [PphlF.json]({SITE_URL}/parts/files/PphlF.json)
 - All parts: [catalog.json]({SITE_URL}/catalog.json), or the short list [index.json]({SITE_URL}/index.json)
 - As RDF: [catalog.ttl]({SITE_URL}/catalog.ttl)
 - Compatibility of plasmid origins: [data/replicons.json]({SITE_URL}/replicons.json), and the papers it cites: [papers.json]({SITE_URL}/papers.json)
 - Where parts came from: [stories.json]({SITE_URL}/stories.json), each story once with the parts it is about (`applies_to`)
 - The schema: [part.schema.json]({SITE_URL}/schema/part.schema.json)
 
+A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
+facts in the form of a GenBank entry, with the name and links of each part written out.
+
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
 
 ## A part
-""", _fields(part), "\n## Its features\n", _fields(feature), "\nThe `qualifiers` of a feature:\n", _fields(feature["properties"]["qualifiers"]), "\n## Its references\n", _fields(props["references"]["items"]),
-           "\n## Its statements\n\nThe entries of `functional_claims`.\n", _fields(claim, ("source",)),
-           "\nEvery statement also has a `source`:\n", _fields(claim["properties"]["source"]),
+""", _fields(part), "\n## Its features\n", _fields(feature), "\n## Its links to other parts\n\nIn `links`, each by the slug of the other part.\n", _fields(props["links"]),
+           "\n## Its statements\n", _fields(statement),
+           """
+## Its references
+
+A paper is `pmid:` or `doi:` and its number. The list [papers.json]({site}/papers.json) gives the authors, title and journal of each. In the
+file of a part that the website offers, `papers` holds them too. What has no number, such as a patent, is described in the part itself:
+""".replace("{site}", SITE_URL), _fields(props["references"]["items"]["anyOf"][1]),
            "\n## Facts with a fixed form\n\nFor these kinds of statements `value` always has the same fields, so parts can be compared.\n"]
     for t, d in claims["claim_types"].items():
         if d.get("value"):

@@ -1,95 +1,34 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CBA_promoter",
-  "locus": "CBA_promoter",
-  "id": "CBA_promoter",
+  "name": "CBA promoter",
+  "synonyms": ["chicken β-actin promoter", "chicken beta-actin promoter"],
   "description": "Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. In papers on AAV vectors, CBA promoter can mean a longer unit of about 800 bp.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "The chicken cytoplasmic beta-actin promoter, X00182 268..543 with two more G in its G tract (positions 107-122: 16 G instead of 14).",
+  "records": ["GenBank:AF334827"],
+  "molecule": "DNA",
   "sequence": "TCGAGGTGAGCCCCACGTTCTGCTTCACTCTCCCCATCTCCCCCCCCTCCCCACCCCCAATTTTGTATTTATTTATTTTTTAATTATTTTGTGCAGCGATGGGGGCGGGGGGGGGGGGGGGGCGCGCGCCAGGCGGGGCGGGGCGGGGCGAGGGGCGGGGCGGGGCGAGGCGGAGAGGTGCGGCGGCAGCCAATCAGAGCGGCGCGCTCCGAAAGTTTCCTTTTATGGCGAGGCGGCGGCGGCGGCGGCCCTATAAAAAGCGAAGCGCGCGGCGGGCG",
-  "references": [
-    {
-      "authors": "Kost TA, Theodorakis N, Hughes SH",
-      "title": "The nucleotide sequence of the chick cytoplasmic beta-actin gene.",
-      "journal": "Nucleic Acids Res. 1983;11(23):8287-301",
-      "pubmed_id": "6324080",
-      "comment": "doi:10.1093/nar/11.23.8287"
-    },
-    {
-      "authors": "Yoshimura I, Suzuki S, Tadakuma T, Hayakawa M",
-      "title": "Suicide gene therapy on LNCaP human prostate cancer cells.",
-      "journal": "Int J Urol. 2001;8(7):S5-8",
-      "pubmed_id": "11442669",
-      "comment": "doi:10.1046/j.1442-2042.2001.00327.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 278,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CBA promoter"
-        ],
-        "synonym": [
-          "chicken β-actin promoter",
-          "chicken beta-actin promoter"
-        ],
-        "db_xref": [
-          "GenBank:AF334827"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "The chicken cytoplasmic beta-actin promoter, X00182 268..543 with two more G in its G tract (positions 107-122: 16 G instead of 14)."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "AF334827 (cloning vector pTurbo-Cre, submitted 2001) 368..645, identical over 278 bp: the oldest exact GenBank deposit, among about 60 vector deposits that carry it. No chicken record holds it: the beta-actin gene record X00182 (Kost et al. 1983) 268..543 has two G fewer in the G tract."
-  },
-  "functional_claims": [
+  "sequence_source": "AF334827 (cloning vector pTurbo-Cre, submitted 2001) 368..645, identical over 278 bp: the oldest exact GenBank deposit, among about 60 vector deposits that carry it. No chicken record holds it: the beta-actin gene record X00182 (Kost et al. 1983) 268..543 has two G fewer in the G tract.",
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in the human prostate cancer cell line LNCaP.",
+      "says": "Used as a constitutive promoter in the human prostate cancer cell line LNCaP.",
       "value": {
         "host": "Homo sapiens (LNCaP cells)"
       },
-      "source": {
-        "pmid": "11442669",
-        "doi": "10.1046/j.1442-2042.2001.00327.x",
-        "quote": "A constitutive chicken beta-actin promoter drove one and a prostate-specific antigen (PSA) promoter drove the other.",
-        "section": "abstract",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:11442669",
+      "quote": "A constitutive chicken beta-actin promoter drove one and a prostate-specific antigen (PSA) promoter drove the other.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2027-01-01",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:6324080", "pmid:11442669"]
 }

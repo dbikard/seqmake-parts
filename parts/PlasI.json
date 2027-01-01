@@ -1,174 +1,75 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PlasI",
-  "locus": "PlasI",
-  "id": "PlasI",
+  "name": "PlasI",
+  "synonyms": ["Plas", "pLas", "lasI promoter", "las promoter"],
   "description": "Promoter of the Pseudomonas aeruginosa lasI gene, used in quorum-sensing circuits. The activator LasR switches it on when it binds the signal 3-oxo-C12-HSL, so the cell must also make LasR.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas"],
+  "links": {
+    "regulated_by": ["LasR"]
   },
+  "genbank_type": "promoter",
+  "note": "It ends at the main transcription start mapped by S1 nuclease, 25 bases before the lasI start codon. One base differs from the P. aeruginosa PAO1 genome. In P. aeruginosa the repressor RsaL also binds the lasI promoter, partly over the LasR site.",
+  "role": "SO:0000167",
+  "records": ["GenBank:NC_002516"],
+  "papers": ["pmid:7836299", "pmid:16385073"],
+  "molecule": "DNA",
   "sequence": "TTCGAGCCTAGCAAGGGTCCGGGTTCACCGAAATCTATCTCATTTGCTAGTTATAAAATTATGAAATTTGCGTAAATTCTTCA",
-  "references": [
-    {
-      "authors": "Seed PC, Passador L, Iglewski BH",
-      "title": "Activation of the Pseudomonas aeruginosa lasI gene by LasR and the Pseudomonas autoinducer PAI: an autoinduction regulatory hierarchy.",
-      "journal": "J Bacteriol. 1995;177(3):654-9",
-      "pubmed_id": "7836299",
-      "comment": "doi:10.1128/jb.177.3.654-659.1995"
-    },
-    {
-      "authors": "Rampioni G, Bertani I, Zennaro E, Polticelli F, Venturi V, Leoni L",
-      "title": "The quorum-sensing negative regulator RsaL of Pseudomonas aeruginosa binds to the lasI promoter.",
-      "journal": "J Bacteriol. 2006;188(2):815-9",
-      "pubmed_id": "16385073",
-      "comment": "doi:10.1128/JB.188.2.815-819.2006"
-    },
-    {
-      "authors": "Mellini M, Letizia M, Caruso L, Guiducci A, Meneghini C, Heeb S, Williams P, Cámara M, Visca P, Imperi F, Leoni L, Rampioni G",
-      "title": "RsaL-driven negative regulation promotes heterogeneity in Pseudomonas aeruginosa quorum sensing.",
-      "journal": "mBio. 2023;14(6):e0203923",
-      "pubmed_id": "37843294",
-      "comment": "doi:10.1128/mbio.02039-23"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 83,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PlasI"
-        ],
-        "synonym": [
-          "Plas",
-          "pLas",
-          "lasI promoter",
-          "las promoter"
-        ],
-        "note": [
-          "It ends at the main transcription start mapped by S1 nuclease, 25 bases before the lasI start codon. One base differs from the P. aeruginosa PAO1 genome. In P. aeruginosa the repressor RsaL also binds the lasI promoter, partly over the LasR site."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:NC_002516"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "regulated_by": [
-          "LasR"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "Addgene 189573 (reporter for Las activation), identical over 83 bp; the same bases are in Addgene 85155, 106900, 193630 and 204463. The P. aeruginosa PAO1 genome (NC_002516) has A instead of G at position 72."
-  },
-  "functional_claims": [
+  "sequence_source": "Addgene 189573 (reporter for Las activation), identical over 83 bp; the same bases are in Addgene 85155, 106900, 193630 and 204463. The P. aeruginosa PAO1 genome (NC_002516) has A instead of G at position 72.",
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "The signal 3OC12-HSL, bound to the activator LasR, raises transcription from it.",
+      "says": "The signal 3OC12-HSL, bound to the activator LasR, raises transcription from it.",
       "value": {
         "inducer": "3OC12-HSL",
         "host": "Pseudomonas aeruginosa",
         "activator": "LasR",
         "mode": "activation"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "37843294",
-        "doi": "10.1128/mbio.02039-23",
-        "quote": "PlasI was selected as this promoter is directly controlled by both the LasR/3OC12-HSL complex and RsaL (32, 33), and the LasR/3OC12-HSL-dependent increase of lasI transcription is generally considered as the triggering event for QS activation",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:37843294",
+      "quote": "PlasI was selected as this promoter is directly controlled by both the LasR/3OC12-HSL complex and RsaL (32, 33), and the LasR/3OC12-HSL-dependent increase of lasI transcription is generally considered as the triggering event for QS activation",
+      "section": "results",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "activation",
       "type": "regulation",
-      "label": "With LasR and its autoinducer, a lasI-lacZ fusion in E. coli rose about 60-fold.",
+      "says": "With LasR and its autoinducer, a lasI-lacZ fusion in E. coli rose about 60-fold.",
       "value": {
         "fold": 60,
         "host": "E. coli",
         "regulator": "LasR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7836299",
-        "doi": "10.1128/jb.177.3.654-659.1995",
-        "quote": "a lysogen in which lasR was supplied in trans and which was grown in the presence of exogenous PAI exhibited a 60-fold increase.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:7836299",
+      "quote": "a lysogen in which lasR was supplied in trans and which was grown in the presence of exogenous PAI exhibited a 60-fold increase.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "add-part"
     },
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "Transcription starts from this promoter were mapped in Pseudomonas aeruginosa as well as in E. coli.",
+      "says": "Transcription starts from this promoter were mapped in Pseudomonas aeruginosa as well as in E. coli.",
       "value": {
-        "hosts": [
-          "Pseudomonas aeruginosa"
-        ]
+        "hosts": ["Pseudomonas aeruginosa"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7836299",
-        "doi": "10.1128/jb.177.3.654-659.1995",
-        "quote": "The transcriptional start points of lasI in Escherichia coli and P. aeruginosa were determined by S1 nuclease mapping.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:7836299",
+      "quote": "The transcriptional start points of lasI in Escherichia coli and P. aeruginosa were determined by S1 nuclease mapping.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "Confirms it is read in both hosts",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:7836299", "pmid:16385073", "pmid:37843294"]
 }

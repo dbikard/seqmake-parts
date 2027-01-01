@@ -33,7 +33,7 @@ from Bio.Align import PairwiseAligner
 from Bio.SeqUtils.CheckSum import crc64
 
 from plasmidpedia.model.residue_numbering import published
-from plasmidpedia.parts import part_files, write_part
+from plasmidpedia.parts import part_files, read_file, write_part
 from plasmidpedia.paths import SCHEMA
 from plasmidpedia.sources.web import http_headers
 
@@ -287,7 +287,7 @@ def curated(accession: str | None, feats: list[dict]) -> list[dict]:
 def refresh_part(path: Path, entry: dict) -> str:
     """The marks read again from ``entry``, for a part already linked to it. Nothing else of the part changes: an entry
     whose sequence is no longer the one the part was compared with is reported and left alone."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_file(path)
     link, seq, up = data["uniprot_import"], data["sequence"], (entry.get("sequence") or {}).get("value", "")
     diffs = {i + 1 for i, (a, b) in enumerate(zip(seq, up)) if a != b}
     if link.get("status") == "fragment":
@@ -426,7 +426,7 @@ def variant_disposition(data: dict, allow_normalize: bool = False) -> str:
 
 def import_part(path: Path, allow_normalize: bool = False) -> str:
     """Link a protein part to its UniProt entry and take over the marks that hold for it. Returns a line on what was done."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_file(path)
     if data["molecule_type"] != "protein":
         return "skip (not protein)"
     acc = _accession(data)
@@ -527,7 +527,7 @@ def main() -> None:
     if "--refresh" in args:
         linked = {}
         for jf in paths:
-            d = json.loads(jf.read_text(encoding="utf-8"))
+            d = read_file(jf)
             if d.get("uniprot_features") is not None and d.get("uniprot_import"):
                 linked.setdefault(d["uniprot_import"]["accession"].split(":", 1)[1], []).append(jf)
         accs = sorted(linked)

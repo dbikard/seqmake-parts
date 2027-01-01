@@ -1,128 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "SloxP",
-  "locus": "SloxP",
-  "id": "SloxP",
+  "name": "SloxP",
+  "synonyms": ["SloxP site", "SCre recombination site"],
   "description": "The site recognised by SCre recombinase, from a Shewanella plasmid. SCre removes the DNA between two sites that point the same way, as Cre does with loxP. SCre does not act on loxP or VloxP, nor Cre on SloxP.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "recombinase_site"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombination_site",
+  "subtypes": ["recombinase_site"],
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["SCre"]
   },
+  "genbank_type": "protein_bind",
+  "note": "Two 13-base arms around an 8-base spacer.",
+  "role": "SO:0000410",
+  "records": ["GenBank:FW590105.1"],
+  "molecule": "DNA",
   "sequence": "CTCGTGTCCGATAACTGTAATTATCGGACATGAT",
-  "references": [
-    {
-      "authors": "Suzuki E, Nakayama M",
-      "title": "VCre/VloxP and SCre/SloxP: new site-specific recombination systems for genome engineering.",
-      "journal": "Nucleic Acids Res. 2011;39(8):e49",
-      "pubmed_id": "21288882",
-      "comment": "doi:10.1093/nar/gkq1280"
-    },
-    {
-      "authors": "Yoshimura Y, Ida-Tanaka M, Hiramaki T, Goto M, Kamisako T, Eto T, Yagoto M, Kawai K, Takahashi T, Nakayama M, Ito M",
-      "title": "Novel reporter and deleter mouse strains generated using VCre/VloxP and SCre/SloxP systems, and their system specificity in mice.",
-      "journal": "Transgenic Res. 2018;27(2):193-201",
-      "pubmed_id": "29546522",
-      "comment": "doi:10.1007/s11248-018-0067-0"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 34,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SloxP"
-        ],
-        "db_xref": [
-          "SO:0000410",
-          "GenBank:FW590105.1"
-        ],
-        "synonym": [
-          "SloxP site",
-          "SCre recombination site"
-        ],
-        "cognate": [
-          "SCre recombinase"
-        ],
-        "note": [
-          "Two 13-base arms around an 8-base spacer."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank FW590105.1 (patent record), identical over 34 bp. Same bases in the patent records MC003132 and PG221933."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank FW590105.1 (patent record), identical over 34 bp. Same bases in the patent records MC003132 and PG221933.",
+  "statements": [
     {
       "id": "no_cross",
       "type": "recognition_specificity",
-      "label": "VCre/VloxP, SCre/SloxP and Cre/loxP do not cross-react.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29546522",
-        "quote": "VCre/VloxP, SCre/SloxP, and Cre/loxP have no cross-reactivity with each other",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/s11248-018-0067-0"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "VCre/VloxP, SCre/SloxP and Cre/loxP do not cross-react.",
+      "paper": "pmid:29546522",
+      "quote": "VCre/VloxP, SCre/SloxP, and Cre/loxP have no cross-reactivity with each other",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which systems can be combined",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "mice",
       "type": "application",
-      "label": "SCre recombines SloxP sites in mice.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29546522",
-        "quote": "VCre/VloxP and SCre/SloxP systems were functional in mice similar to Cre/loxP",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/s11248-018-0067-0"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "SCre recombines SloxP sites in mice.",
+      "paper": "pmid:29546522",
+      "quote": "VCre/VloxP and SCre/SloxP systems were functional in mice similar to Cre/loxP",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "use in mice",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:21288882", "pmid:29546522"]
 }

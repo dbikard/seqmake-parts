@@ -1,177 +1,66 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "FRT_F3",
-  "locus": "FRT_F3",
-  "id": "FRT_F3",
+  "name": "FRT F3",
+  "synonyms": ["F3 FRT", "FRT3", "FRT-3"],
   "description": "Variant FRT site that FLP recombines with another F3 site, but little with the normal FRT. Flank a cassette with F3 on one side and FRT on the other, and FLP can swap it for another cassette flanked the same way.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "recombinase_site"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombination_site",
+  "subtypes": ["recombinase_site"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "FRT",
+    "cognate": ["FLP", "FLPe"]
   },
+  "genbank_type": "protein_bind",
+  "note": "F3 spacer mutant of Schlake & Bode 1994: two 13 bp FLP-binding arms around the spacer TTCAAATA, where the wild-type FRT has TCTAGAAA.",
+  "role": "SO:0000410",
+  "records": ["GenBank:GU983383"],
+  "molecule": "DNA",
   "sequence": "GAAGTTCCTATTCTTCAAATAGTATAGGAACTTC",
-  "references": [
-    {
-      "authors": "Schlake T, Bode J",
-      "title": "Use of mutated FLP recognition target (FRT) sites for the exchange of expression cassettes at defined chromosomal loci.",
-      "journal": "Biochemistry. 1994;33(43):12746-51",
-      "pubmed_id": "7947678",
-      "comment": "doi:10.1021/bi00209a003"
-    },
-    {
-      "authors": "Kaufman WL, Kocman I, Agrawal V, Rahn HP, Besser D, Gossen M",
-      "title": "Homogeneity and persistence of transgene expression by omitting antibiotic selection in cell line isolation.",
-      "journal": "Nucleic Acids Res. 2008;36(17):e111",
-      "pubmed_id": "18682524",
-      "comment": "doi:10.1093/nar/gkn508"
-    }
-  ],
+  "sequence_source": "GU983383 (cloning vector pEF-F3-EGFP-F3-mcs; Kaufman et al. 2008) 1336..1369, identical over 34 bp, within the record's 'FRT-3 site' (misc_recomb 1322..1369); the oldest of 86 exact deposits.",
   "features": [
     {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 34,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "FRT F3"
-        ],
-        "synonym": [
-          "F3 FRT",
-          "FRT3",
-          "FRT-3"
-        ],
-        "db_xref": [
-          "SO:0000410",
-          "GenBank:GU983383"
-        ],
-        "note": [
-          "F3 spacer mutant of Schlake & Bode 1994: two 13 bp FLP-binding arms around the spacer TTCAAATA, where the wild-type FRT has TCTAGAAA."
-        ],
-        "variant_of": [
-          "FRT"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "FLP",
-          "FLPe"
-        ]
-      }
-    },
-    {
+      "name": "FLP-binding arm (left)",
       "type": "protein_bind",
       "start": 0,
       "end": 13,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "FLP-binding arm (left)"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "13 bp FLP-binding element, inverted repeat (12 of 13 bp) of the right arm."
-        ]
-      }
+      "note": "13 bp FLP-binding element, inverted repeat (12 of 13 bp) of the right arm."
     },
     {
+      "name": "F3 spacer",
       "type": "misc_feature",
       "start": 13,
       "end": 21,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "F3 spacer"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "8 bp spacer TTCAAATA, where FLP cleaves and exchanges strands; its sequence sets which FRTs recombine with each other."
-        ]
-      }
+      "note": "8 bp spacer TTCAAATA, where FLP cleaves and exchanges strands; its sequence sets which FRTs recombine with each other."
     },
     {
+      "name": "FLP-binding arm (right)",
       "type": "protein_bind",
       "start": 21,
       "end": 34,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "FLP-binding arm (right)"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "13 bp FLP-binding element, inverted repeat (12 of 13 bp) of the left arm."
-        ]
-      }
+      "note": "13 bp FLP-binding element, inverted repeat (12 of 13 bp) of the left arm."
     },
     {
+      "name": "bases TC 15-16 (CT in FRT)",
       "type": "misc_feature",
       "start": 14,
       "end": 16,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "bases TC 15-16 (CT in FRT)"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "TC here, CT in FRT."
-        ]
-      }
+      "note": "TC here, CT in FRT."
     },
     {
+      "name": "base A18 (G in FRT)",
       "type": "misc_feature",
       "start": 17,
       "end": 18,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base A18 (G in FRT)"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "A here, G in FRT."
-        ]
-      }
+      "note": "A here, G in FRT."
     },
     {
+      "name": "base T20 (A in FRT)",
       "type": "misc_feature",
       "start": 19,
       "end": 20,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base T20 (A in FRT)"
-        ],
-        "parent": [
-          "FRT F3"
-        ],
-        "note": [
-          "T here, A in FRT."
-        ]
-      }
+      "note": "T here, A in FRT."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "sequence_source": "GU983383 (cloning vector pEF-F3-EGFP-F3-mcs; Kaufman et al. 2008) 1336..1369, identical over 34 bp, within the record's 'FRT-3 site' (misc_recomb 1322..1369); the oldest of 86 exact deposits."
-  },
-  "functional_claims": []
+  "references": ["pmid:7947678", "pmid:18682524"]
 }

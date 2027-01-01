@@ -1,180 +1,68 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "MSCV_PBS_region",
-  "locus": "MSCV_PBS_region",
-  "id": "MSCV_PBS_region",
+  "name": "MSCV PBS region",
+  "synonyms": ["MSCV primer binding site", "MSCV PBS", "MESV primer binding site", "dl587rev primer binding site"],
   "description": "Primer binding site of MSCV retroviral vectors, with the bases that follow it. It matches a glutamine transfer RNA, where Moloney virus has a proline site that silences expression in embryonic carcinoma cells. It lies between the 5' LTR and psi.",
-  "molecule_type": "DNA",
-  "part_type": "viral_element",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "viral_element",
+  "hosts": ["mammalian"],
+  "genbank_type": "misc_feature",
+  "note": "From the first base after the MSCV 5' LTR to the last base before the MESV psi part. The primer binding site proper is the first 18 bases.",
+  "role": "SO:0000715",
+  "records": ["GenBank:DQ465352"],
+  "molecule": "DNA",
   "sequence": "TGGAGGTTCCACCGAGATTTGGAGACCCCTGCCCAGGGACCACCGACCCCCCCGCCGGGAGGT",
-  "references": [
-    {
-      "authors": "Petersen R, Kempler G, Barklis E",
-      "title": "A stem cell-specific silencer in the primer-binding site of a retrovirus.",
-      "journal": "Mol Cell Biol. 1991;11(3):1214-21",
-      "pubmed_id": "1996087",
-      "comment": "doi:10.1128/mcb.11.3.1214-1221.1991"
-    },
-    {
-      "authors": "Hamanaka S, Nabekura T, Otsu M, Yoshida H, Nagata M, Usui J, Takahashi S, Nagasawa T, Nakauchi H, Onodera M",
-      "title": "Stable transgene expression in mice generated from retrovirally transduced embryonic stem cells.",
-      "journal": "Mol Ther. 2007;15(3):560-5",
-      "pubmed_id": "17180117",
-      "comment": "doi:10.1038/sj.mt.6300063"
-    },
-    {
-      "authors": "Colicelli J, Goff SP",
-      "title": "Isolation of a recombinant murine leukemia virus utilizing a new primer tRNA.",
-      "journal": "J Virol. 1986;57(1):37-45",
-      "pubmed_id": "2416955",
-      "comment": "doi:10.1128/JVI.57.1.37-45.1986"
-    }
-  ],
+  "sequence_source": "DQ465352 (retroviral shRNA vector pSiRPG) complement(2078..2140), identical over 63 bp. Same bases in LT726944 (vector pMSCV-F-BirA) and EU424172 (cloning vector L071 RRI-Green).",
   "features": [
     {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 63,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MSCV PBS region"
-        ],
-        "synonym": [
-          "MSCV primer binding site",
-          "MSCV PBS",
-          "MESV primer binding site",
-          "dl587rev primer binding site"
-        ],
-        "note": [
-          "From the first base after the MSCV 5' LTR to the last base before the MESV psi part. The primer binding site proper is the first 18 bases."
-        ],
-        "db_xref": [
-          "SO:0000715",
-          "GenBank:DQ465352"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    },
-    {
+      "name": "MSCV PBS (18 nt)",
       "type": "primer_bind",
       "start": 0,
       "end": 18,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MSCV PBS (18 nt)"
-        ],
-        "parent": [
-          "MSCV PBS region"
-        ],
-        "note": [
-          "Pairs with the 3' end of a glutamine tRNA."
-        ],
-        "db_xref": [
-          "SO:0005850"
-        ]
-      }
+      "note": "Pairs with the 3' end of a glutamine tRNA.",
+      "role": "SO:0005850"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "DQ465352 (retroviral shRNA vector pSiRPG) complement(2078..2140), identical over 63 bp. Same bases in LT726944 (vector pMSCV-F-BirA) and EU424172 (cloning vector L071 RRI-Green)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "mechanism-1",
       "type": "mechanism",
-      "label": "Swapping the proline primer binding site of Moloney virus for a glutamine one lets the virus be expressed in embryonal carcinoma cells.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "1996087",
-        "quote": "exchanging the M-MuLV proline PBS for a glutamine one in a recombinant virus permits expression in EC cells",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/mcb.11.3.1214-1221.1991"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Swapping the proline primer binding site of Moloney virus for a glutamine one lets the virus be expressed in embryonal carcinoma cells.",
+      "paper": "pmid:1996087",
+      "quote": "exchanging the M-MuLV proline PBS for a glutamine one in a recombinant virus permits expression in EC cells",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "The reason to choose MSCV over a Moloney vector.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "origin-2",
       "type": "origin",
-      "label": "A vector of the MSCV type takes its primer binding site from the endogenous mouse retrovirus dl587rev.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "17180117",
-        "quote": "the long terminal repeat and primer-binding site were derived from a PCC4 cell-passaged myeloproliferative sarcoma virus and the endogenous retrovirus dl587rev, respectively",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/sj.mt.6300063"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A vector of the MSCV type takes its primer binding site from the endogenous mouse retrovirus dl587rev.",
+      "paper": "pmid:17180117",
+      "quote": "the long terminal repeat and primer-binding site were derived from a PCC4 cell-passaged myeloproliferative sarcoma virus and the endogenous retrovirus dl587rev, respectively",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says where the site comes from.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "ligand-3",
       "type": "ligand",
-      "label": "A mouse retrovirus with a glutamine site instead of the usual proline one can use the glutamine tRNA as primer.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "2416955",
-        "quote": "the tRNA primer binding site was no longer homologous to the usual proline tRNAs, but was a perfect match for glutamine tRNA",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/JVI.57.1.37-45.1986"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A mouse retrovirus with a glutamine site instead of the usual proline one can use the glutamine tRNA as primer.",
+      "paper": "pmid:2416955",
+      "quote": "the tRNA primer binding site was no longer homologous to the usual proline tRNAs, but was a perfect match for glutamine tRNA",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says which tRNA it uses.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:1996087", "pmid:17180117", "pmid:2416955"]
 }

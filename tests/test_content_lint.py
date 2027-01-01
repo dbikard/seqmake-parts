@@ -33,12 +33,12 @@ def test_guard_allows_legitimate_science():
 
 
 def test_guard_scans_canonical_json(tmp_path):
-    """The .json is the canonical record — functional_claims prose lives only
+    """The .json is the canonical record — the prose of statements lives only
     there — so the guard must scan it, not just the generated .gb / curated .md."""
     d = tmp_path / "parts"
     d.mkdir(parents=True)
     (d / "X.json").write_text(
-        '{"functional_claims": [{"label": "induction measured by seqmake"}]}'
+        '{"statements": [{"says": "induction measured by seqmake"}]}'
     )
     problems = scan(tmp_path)
     assert any("X.json" in p and "seqmake" in p for p in problems), problems

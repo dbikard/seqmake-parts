@@ -1,118 +1,46 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CymR",
-  "locus": "CymR",
-  "id": "CymR",
+  "name": "CymR",
+  "synonyms": ["cymR", "cumate repressor", "p-cymene repressor CymR"],
   "description": "Repressor for cumate-inducible expression in bacteria and mammalian cells. It sits on the cumate operator CuO and blocks the promoter until cumate is added.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli", "streptomyces", "bacteria", "mammalian"],
+  "genbank_type": "CDS",
+  "note": "Repressor of the p-cymene operon of Pseudomonas putida.",
+  "role": "SO:0000316",
+  "records": ["UniProt:O33453"],
+  "papers": ["pmid:17083727", "pmid:9150211"],
+  "molecule": "protein",
   "sequence": "MSPKRRTQAERAMETQGKLIAAALGVLREKGYAGFRIADVPGAAGVSRGAQSHHFPTKLELLLATFEWLYEQITERSRARLAKLKPEDDVIQQMLDDAAEFFLDDDFSISLDLIVAADRDPALREGIQRTVERNRFVVEDMWLGVLVSRGLSRDDAEDILWLIFNSVRGLAVRSLWQKDKERFERVRNSTLEIARERYAKFKR",
-  "references": [
-    {
-      "authors": "Mullick A, Xu Y, Warren R, Koutroumanis M, Guilbault C, Broussau S, Malenfant F, Bourget L, Lamoureux L, Lo R, Caron AW, Pilotte A, Massie B",
-      "title": "The cumate gene-switch: a system for regulated expression in mammalian cells.",
-      "journal": "BMC Biotechnol. 2006;6:43",
-      "pubmed_id": "17083727",
-      "comment": "doi:10.1186/1472-6750-6-43"
-    },
-    {
-      "authors": "Eaton RW",
-      "title": "p-Cymene catabolic pathway in Pseudomonas putida F1: cloning and characterization of DNA encoding conversion of p-cymene to p-cumate.",
-      "journal": "J Bacteriol. 1997;179(10):3171-80",
-      "pubmed_id": "9150211",
-      "comment": "doi:10.1128/jb.179.10.3171-3180.1997"
-    },
-    {
-      "authors": "Choi YJ, Morel L, Le François T, Bourque D, Bourget L, Groleau D, Massie B, Míguez CB",
-      "title": "Novel, versatile, and tightly regulated expression system for Escherichia coli strains.",
-      "journal": "Appl Environ Microbiol. 2010;76(15):5058-66",
-      "pubmed_id": "20562288",
-      "comment": "doi:10.1128/AEM.00413-10"
-    },
-    {
-      "authors": "Bai C, van Wezel GP",
-      "title": "CUBIC: A Versatile Cumate-Based Inducible CRISPRi System in Streptomyces.",
-      "journal": "ACS Synth Biol. 2023;12(10):3143-3147",
-      "pubmed_id": "37801665",
-      "comment": "doi:10.1021/acssynbio.3c00464"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 203,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CymR"
-        ],
-        "synonym": [
-          "cymR",
-          "cumate repressor",
-          "p-cymene repressor CymR"
-        ],
-        "note": [
-          "Repressor of the p-cymene operon of Pseudomonas putida."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:O33453"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "streptomyces",
-    "bacteria",
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt O33453 (CymR of Pseudomonas putida), the whole 203 aa sequence."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt O33453 (CymR of Pseudomonas putida), the whole 203 aa sequence.",
+  "statements": [
     {
       "id": "works_in_streptomyces",
       "type": "host_range",
-      "label": "In Streptomyces, CymR and its operator CuO keep a CRISPR interference system off until cumate is added.",
+      "says": "In Streptomyces, CymR and its operator CuO keep a CRISPR interference system off until cumate is added.",
       "value": {
-        "hosts": [
-          "Streptomyces"
-        ]
+        "hosts": ["Streptomyces"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "37801665",
-        "doi": "10.1021/acssynbio.3c00464",
-        "quote": "In the absence of cumate, expression of sgRNA and dCas9 are tightly repressed by the binding of the repressor CymR to the cumate operator CuO located upstream of the genes for both sgRNA and dCas9.",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:37801665",
+      "quote": "In the absence of cumate, expression of sgRNA and dCas9 are tightly repressed by the binding of the repressor CymR to the cumate operator CuO located upstream of the genes for both sgRNA and dCas9.",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "shows the cumate switch works in a Gram-positive host",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:17083727", "pmid:9150211", "pmid:20562288", "pmid:37801665"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:O33453",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 110
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -132,13 +60,5 @@
       "description": "H-T-H motif",
       "uniprot_type": "DNA binding"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:O33453",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 110
-  }
+  ]
 }

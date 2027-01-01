@@ -12,7 +12,7 @@ from plasmidpedia.model.genbank import is_sourced, json_to_record
 from plasmidpedia.model.ontology import SO_NAMES, so_for
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.model.sequence import reverse_complement
-from plasmidpedia.parts import part_files, read_part
+from plasmidpedia.parts import part_files, read_file, read_part
 from plasmidpedia.paths import DATA, ROOT, SCHEMA, STORIES
 
 SCHEMA_VERSION = "1.0"
@@ -80,7 +80,7 @@ def _citation_indices(qualifiers) -> list[int]:
 
 def entry(path: Path) -> dict:
     """A part's entry in catalog.json, from its JSON file."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_file(path)
     record = json_to_record(data)      # adds the SO terms and the features imported from UniProt
     seq = data["sequence"].upper()
     main = next(f for f in record.features if "parent" not in f.qualifiers)
@@ -325,7 +325,7 @@ def build_agent_index(manifest: dict) -> dict:
             "One compact line per part: enough to find and filter. Fetch full "
             "detail from each part's `record` URL (canonical JSON: sequence, "
             "located sub-features, functional claims with source/confidence/"
-            "usefulness/analysis_status, references) or the whole `catalog` at "
+            "analysis_status, references) or the whole `catalog` at "
             "once. A claim's analysis_status says whether a second agent confirmed "
             "it against the cited paper ('verified'), corrected or doubted it "
             "('flagged'), could not read the paper ('sources-pending') or has not "
@@ -390,7 +390,7 @@ rely on a statement.
    regulates it, what it works with):
      {SITE_URL}/index.json
 2. Fetch the record of the part: sequence, elements inside it with positions (0-based, end not
-   included), claims, provenance, references:
+   included), statements with their sources, and the papers:
      {SITE_URL}/parts/files/{{slug}}.json
    The same path with .gb, .fasta or .ttl gives GenBank, FASTA and RDF.
 3. Its page for people:
@@ -411,10 +411,10 @@ Benchling, Geneious, ApE and pLannotate:
 A name on the map means that the sequence matches the part, not that it works in this
 plasmid. A part the catalog lacks is not reported.
 
-## Read a claim
+## Read a statement
 
-Each entry of `functional_claims` has a `type`, a `value`, a `source` (PMID or DOI, with a
-quote or a figure), a `confidence`, a `usefulness` (low, medium, high) and an `analysis_status`:
+Each entry of `statements` in the record of a part `says` something, with a `type`, a `value`, the `paper`
+(pmid: or doi:), its own words in `quote`, a `confidence` and a `status`:
   verified         a second agent confirmed it against the cited source
   pending          not checked yet
   sources-pending  the source could not be read
@@ -423,10 +423,10 @@ Prefer verified claims. When you use one, give its source and its status, and VE
 
 ## Part types and hosts
 
-`part_type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
+`type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
 tag, ...); `subtypes` says more for tags, linkers and recombination sites (`purification`, `2a`,
 `gateway`). `hosts` lists where the part is meant to work. The index defines the values of both in
-`part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
+`part_types` and `hosts` (each entry has its `part_type`), and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 
 ## Are two origins compatible?

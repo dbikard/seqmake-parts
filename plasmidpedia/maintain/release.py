@@ -41,7 +41,7 @@ from pathlib import Path
 from plasmidpedia.author import changes
 from plasmidpedia.model import contributors
 from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
-from plasmidpedia.parts import genbank_files, part_files
+from plasmidpedia.parts import genbank_files, part_files, read_file
 from plasmidpedia.paths import ROOT
 
 CITATION = ROOT / "CITATION.cff"
@@ -126,7 +126,7 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     log = changes.load()
     n = stamp(log, v)
     changes.save(log)
-    parts = [json.loads(f.read_text(encoding="utf-8")) for f in part_files()]
+    parts = [read_file(f) for f in part_files()]
     n_parts = len(parts)
     PARTS.write_text(json.dumps({p["slug"]: fingerprint(p) for p in sorted(parts, key=lambda p: p["slug"])}, indent=0) + "\n", encoding="utf-8")
     rel.append({"version": v, "date": day, "previous": rel[-1]["version"] if rel else None,

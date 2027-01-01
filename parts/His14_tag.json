@@ -1,127 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "His14_tag",
-  "locus": "His14_tag",
-  "id": "His14_tag",
+  "name": "His14 tag",
+  "synonyms": ["His14-tag", "spaced His14 tag"],
   "description": "Affinity tag of fourteen histidines in four groups, for purification on nickel beads. It often stands in front of a SUMO or NEDD8 domain, so that a protease can remove the whole tag.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "purification"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Fourteen histidines in four groups, separated by Ser-Gly, Thr-Gly and Ser-Gly-Ser.",
+  "role": "SO:0000417",
+  "records": ["PDB:8PPT"],
+  "molecule": "protein",
   "sequence": "HHHHSGHHHTGHHHHSGSHHH",
-  "references": [
-    {
-      "authors": "Li H, Ji Z, Paulo JA, Gygi SP, Rapoport TA",
-      "title": "Bidirectional substrate shuttling between the 26S proteasome and the Cdc48 ATPase promotes protein degradation.",
-      "journal": "Mol Cell. 2024;84(7):1290-1303.e7",
-      "pubmed_id": "38401542",
-      "comment": "doi:10.1016/j.molcel.2024.01.029"
-    },
-    {
-      "authors": "Arimura Y, Konishi HA, Funabiki H",
-      "title": "MagIC-Cryo-EM, structural determination on magnetic beads for scarce macromolecules in heterogeneous samples.",
-      "journal": "Elife. 2025;13",
-      "pubmed_id": "40390365",
-      "comment": "doi:10.7554/eLife.103486"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 21,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "His14 tag"
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "PDB:8PPT"
-        ],
-        "synonym": [
-          "His14-tag",
-          "spaced His14 tag"
-        ],
-        "note": [
-          "Fourteen histidines in four groups, separated by Ser-Gly, Thr-Gly and Ser-Gly-Ser."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "PDB 8PPT chain A (Pyrococcus abyssi DNA polymerase II small subunit, tagged) residues 4..24, identical over 21 aa. Same residues in PDB 8W1P chain G and 36XC chain A."
-  },
-  "functional_claims": [
+  "sequence_source": "PDB 8PPT chain A (Pyrococcus abyssi DNA polymerase II small subunit, tagged) residues 4..24, identical over 21 aa. Same residues in PDB 8W1P chain G and 36XC chain A.",
+  "statements": [
     {
       "id": "sequence",
       "type": "sequence_feature",
-      "label": "The tag, with its sequence, was put on the N-terminus of a yeast protein.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "38401542",
-        "quote": "with an N-terminal modified His14-tag (HHHHSGHHHTGHHHHSGSHHH) followed by a Tobacco Etch Virus (TEV)-protease cleavage site",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1016/j.molcel.2024.01.029"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The tag, with its sequence, was put on the N-terminus of a yeast protein.",
+      "paper": "pmid:38401542",
+      "quote": "with an N-terminal modified His14-tag (HHHHSGHHHTGHHHHSGSHHH) followed by a Tobacco Etch Virus (TEV)-protease cleavage site",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "defines the tag",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "nickel",
       "type": "affinity_matrix",
-      "label": "After cleavage, the His14-bdSUMO tag stays on Ni-NTA beads and the freed protein does not.",
+      "says": "After cleavage, the His14-bdSUMO tag stays on Ni-NTA beads and the freed protein does not.",
       "value": {
         "matrix": "Ni-NTA"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "40390365",
-        "quote": "Ni-NTA agarose beads that bound the cleaved His14-bdSUMO-tag and His14-SENP1 were filtered out",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.7554/eLife.103486"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:40390365",
+      "quote": "Ni-NTA agarose beads that bound the cleaved His14-bdSUMO-tag and His14-SENP1 were filtered out",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to purify",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:38401542", "pmid:40390365"]
 }

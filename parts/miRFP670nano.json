@@ -1,158 +1,69 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "miRFP670nano",
-  "locus": "miRFP670nano",
-  "id": "miRFP670nano",
+  "name": "miRFP670nano",
   "description": "Small near-infrared fluorescent protein for mammalian cells. It glows with the biliverdin that the cells already make, with excitation at 645 nm and emission at 670 nm. It is half the size of miRFP670; its successor miRFP670nano3 is brighter.",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "fluorescent",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Made from one domain of a cyanobacteriochrome.",
+  "role": "SO:0000316",
+  "records": ["NCBI:QAV53820.1", "GenBank:MK176509.1"],
+  "molecule": "protein",
   "sequence": "MANLDKMLNTTVTEVRQFLQVDRVCVFQFEEDYSGVVVVEAVDDRWISILKTQVRDRYFMETRGEEYSHGRYQAIADIYTANLTECYRDLLTQFQVRAILAVPILQGKKLWGLLVAHQLAAPRQWQTWEIDFLKQQAVVVGIAIQQS",
-  "references": [
-    {
-      "authors": "Oliinyk OS, Shemetov AA, Pletnev S, Shcherbakova DM, Verkhusha VV",
-      "title": "Smallest near-infrared fluorescent protein evolved from cyanobacteriochrome as versatile tag for spectral multiplexing.",
-      "journal": "Nat Commun. 2019;10(1):279",
-      "pubmed_id": "30655515",
-      "comment": "doi:10.1038/s41467-018-08050-8"
-    },
-    {
-      "authors": "Oliinyk OS, Baloban M, Clark CL, Carey E, Pletnev S, Nimmerjahn A, Verkhusha VV",
-      "title": "Single-domain near-infrared protein provides a scaffold for antigen-dependent fluorescent nanobodies.",
-      "journal": "Nat Methods. 2022;19(6):740-750",
-      "pubmed_id": "35606446",
-      "comment": "doi:10.1038/s41592-022-01467-6"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 147,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "miRFP670nano"
-        ],
-        "note": [
-          "Made from one domain of a cyanobacteriochrome."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:QAV53820.1",
-          "GenBank:MK176509.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI QAV53820.1 (CDS of GenBank MK176509.1, miRFP670nano), the whole 147 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI QAV53820.1 (CDS of GenBank MK176509.1, miRFP670nano), the whole 147 aa.",
+  "statements": [
     {
       "id": "spectra",
       "type": "fluorescence",
-      "label": "Excitation is at 645 nm and emission at 670 nm.",
+      "says": "Excitation is at 645 nm and emission at 670 nm.",
       "value": {
         "excitation_nm": 645,
         "emission_nm": 670
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30655515",
-        "doi": "10.1038/s41467-018-08050-8",
-        "quote": "miRFP670nano exhibited fluorescence excitation and emission maxima at 645 and 670 nm, respectively, which were close to those observed for blue-shifted two-domain BphP-based NIR FPs, like miRFP670 (Fig. 2a and Table 1).",
-        "quote_source": "primary",
-        "section": "Results, Characterization of miRFP670nano protein in vitro"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30655515",
+      "quote": "miRFP670nano exhibited fluorescence excitation and emission maxima at 645 and 670 nm, respectively, which were close to those observed for blue-shifted two-domain BphP-based NIR FPs, like miRFP670 (Fig. 2a and Table 1).",
+      "section": "Results, Characterization of miRFP670nano protein in vitro",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "filter choice",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "biliverdin",
       "type": "host_range",
-      "label": "It takes up the biliverdin present in mammalian cells and fluoresces brightly there.",
+      "says": "It takes up the biliverdin present in mammalian cells and fluoresces brightly there.",
       "value": {
-        "hosts": [
-          "mammalian cells"
-        ],
+        "hosts": ["mammalian cells"],
         "cofactor": "biliverdin"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30655515",
-        "doi": "10.1038/s41467-018-08050-8",
-        "quote": "The cellular (a.k.a. effective) brightness of miRFP670nano was comparable to that to miRFP670 and exceeded that of miRFP703 in all tested mammalian cells (Fig. 2e).",
-        "quote_source": "primary",
-        "section": "Results, Performance of miRFP670nano in mammalian cells"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30655515",
+      "quote": "The cellular (a.k.a. effective) brightness of miRFP670nano was comparable to that to miRFP670 and exceeded that of miRFP703 in all tested mammalian cells (Fig. 2e).",
+      "section": "Results, Performance of miRFP670nano in mammalian cells",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "needs biliverdin",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "size",
       "type": "biophysics",
-      "label": "It is a monomer of 17 kDa, half the size of near-infrared proteins made from bacterial phytochromes.",
+      "says": "It is a monomer of 17 kDa, half the size of near-infrared proteins made from bacterial phytochromes.",
       "value": {
         "kDa": 17,
         "oligomer": "monomer"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30655515",
-        "doi": "10.1038/s41467-018-08050-8",
-        "quote": "miRFP670nano exhibited monomeric behavior in size-exclusion chromatography at high concentration of 10 mg ml−1 (Fig. 2b and Supplementary Fig. 3b).",
-        "quote_source": "primary",
-        "section": "Results, Characterization of miRFP670nano protein in vitro"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30655515",
+      "quote": "miRFP670nano exhibited monomeric behavior in size-exclusion chromatography at high concentration of 10 mg ml−1 (Fig. 2b and Supplementary Fig. 3b).",
+      "section": "Results, Characterization of miRFP670nano protein in vitro",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why to choose it",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:30655515", "pmid:35606446"]
 }

@@ -1,34 +1,45 @@
-"""``data/papers.json``: the papers cited for the compatibility and the copy numbers of origins, each described once.
+"""``data/papers.json``: every paper the catalog cites, described once.
 
-A statement cites a paper by its PubMed number. ``plasmidpedia build cited-papers --write`` fetches what is missing."""
+A part, a statement or the table of origins names a paper by its PubMed number (``pmid:8980677``), or by its DOI
+when PubMed does not have it. ``plasmidpedia build cited-papers --write`` fetches the details of what is missing."""
 from __future__ import annotations
 
 import json
+import re
 
 from plasmidpedia.parts import part_files
 from plasmidpedia.paths import DATA
 
 FILE = DATA / "papers.json"
-FIELDS = {"authors": list, "title": str, "journal": str, "year": int}
+REQUIRED = ("title", "journal")
 
 
 def load() -> dict[str, dict]:
     return json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
 
 
+def by_pubmed_number() -> dict[str, dict]:
+    """PubMed number -> title, list of authors, journal and year, for the pages that name a paper in a few words."""
+    out = {}
+    for key, p in load().items():
+        journal, _, rest = p["journal"].partition(". ")
+        if key.startswith("pmid:") and (year := re.match(r"\d{4}", rest)):
+            out[key[5:]] = {"authors": p.get("authors", "").split(", "), "title": p["title"].rstrip("."), "journal": journal, "year": int(year[0])}
+    return out
+
+
 def needed() -> set[str]:
     data = json.loads((DATA / "replicons.json").read_text(encoding="utf-8"))
-    out = {s.get("pmid") for x in [*data["pairs"], *data["replicons"].values()] for s in [*x.get("sources", []), x.get("group_source", {})]}
+    out = {f"pmid:{s['pmid']}" for x in [*data["pairs"], *data["replicons"].values()]
+           for s in [*x.get("sources", []), x.get("group_source", {})] if s.get("pmid")}
     for f in part_files():
-        text = f.read_text(encoding="utf-8")
-        if '"copy_number"' in text:
-            out |= {(c.get("source") or {}).get("pmid") for c in json.loads(text).get("functional_claims", []) if c.get("type") == "copy_number"}
-    return out - {None, ""}
+        part = json.loads(f.read_text(encoding="utf-8"))
+        out |= {r for r in part.get("references", []) if isinstance(r, str)} | {s["paper"] for s in part.get("statements", []) if s.get("paper")}
+    return out
 
 
 def problems() -> list[str]:
-    have, want = load(), needed()
-    out = [f"papers.json: PMID {i} is cited but not there: run plasmidpedia build cited-papers --write" for i in sorted(want - set(have))]
-    out += [f"papers.json: PMID {i} is not cited any more: run plasmidpedia build cited-papers --write" for i in sorted(set(have) - want)]
-    return out + [f"papers.json: PMID {i}: {k} is missing or of the wrong kind" for i, p in have.items()
-                  for k, kind in FIELDS.items() if not isinstance(p.get(k), kind) or not p[k]]
+    have, want, how = load(), needed(), "run plasmidpedia build cited-papers --write"
+    return ([f"papers.json: {i} is cited but not there: {how}" for i in sorted(want - set(have))]
+            + [f"papers.json: {i} is not cited any more: {how}" for i in sorted(set(have) - want)]
+            + [f"papers.json: {i} has no {k}" for i, p in have.items() for k in REQUIRED if not p.get(k)])

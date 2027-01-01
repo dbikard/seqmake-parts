@@ -1,96 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "lac_CAP_site",
-  "locus": "lac_CAP_site",
-  "id": "lac_CAP_site",
+  "name": "lac CAP site",
+  "synonyms": ["lac CRP site", "CAP site (lac)", "LCAP"],
   "description": "Site just upstream of the E. coli lac promoter where the activator CAP binds, together with cyclic AMP, to boost transcription. CAP binds this natural site much more weakly than its ideal sequence.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "operator",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["CRP"]
   },
+  "genbank_type": "protein_bind",
+  "note": "lac CAP site: the 22 bp catabolite gene activator protein (CAP/CRP) binding site of the E. coli lac promoter, upstream of the -35, as Ebright et al. 1989 mark it in their 40 bp lac DNA fragment 'LCAP' (Fig. 1). CAP binds it about 450-fold less tightly than the consensus site.",
+  "role": "SO:0000057",
+  "records": ["GenBank:J01636"],
+  "papers": ["pmid:2557589"],
+  "molecule": "DNA",
   "sequence": "TAATGTGAGTTAGCTCACTCAT",
-  "references": [
-    {
-      "authors": "Ebright RH, Ebright YW, Gunasekera A",
-      "title": "Consensus DNA site for the Escherichia coli catabolite gene activator protein (CAP): CAP exhibits a 450-fold higher affinity for the consensus DNA site than for the E. coli lac DNA site.",
-      "journal": "Nucleic Acids Res. 1989;17(24):10295-10305",
-      "pubmed_id": "2557589",
-      "comment": "doi:10.1093/nar/17.24.10295"
-    },
-    {
-      "authors": "Zhou Y, Merkel TJ, Ebright RH",
-      "title": "Characterization of the activating region of Escherichia coli catabolite gene activator protein (CAP). II. Role at Class I and class II CAP-dependent promoters.",
-      "journal": "J Mol Biol. 1994;243(4):603-10",
-      "pubmed_id": "7966285",
-      "comment": "doi:10.1016/0022-2836(94)90035-3"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 22,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lac CAP site"
-        ],
-        "synonym": [
-          "lac CRP site",
-          "CAP site (lac)",
-          "LCAP"
-        ],
-        "note": [
-          "lac CAP site: the 22 bp catabolite gene activator protein (CAP/CRP) binding site of the E. coli lac promoter, upstream of the -35, as Ebright et al. 1989 mark it in their 40 bp lac DNA fragment 'LCAP' (Fig. 1). CAP binds it about 450-fold less tightly than the consensus site."
-        ],
-        "db_xref": [
-          "SO:0000057",
-          "GenBank:J01636"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "regulated_by": [
-          "CRP"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "J01636 (E. coli lac operon) 1174..1195, identical over 22 bp, inside the record's 'cap protein binding site' feature; the site Ebright et al. 1989 underline in fragment LCAP (Fig. 1), whose 40 bp match J01636 1164..1203."
-  },
-  "functional_claims": [
+  "sequence_source": "J01636 (E. coli lac operon) 1174..1195, identical over 22 bp, inside the record's 'cap protein binding site' feature; the site Ebright et al. 1989 underline in fragment LCAP (Fig. 1), whose 40 bp match J01636 1164..1203.",
+  "statements": [
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In E. coli, CAP (CRP) activates the lac promoter from a site upstream of where RNA polymerase binds.",
+      "says": "In E. coli, CAP (CRP) activates the lac promoter from a site upstream of where RNA polymerase binds.",
       "value": {
         "activator": "CRP"
       },
-      "source": {
-        "pmid": "7966285",
-        "doi": "10.1016/0022-2836(94)90035-3",
-        "quote": "In class I CAP-dependent promoters, the DNA site for CAP is located upstream of the DNA site for polymerase [...] a surface loop consisting of amino acid residues 152 to 166 of CAP is essential for transcription activation at the best-characterized class I CAP-dependent promoter, the lac promoter",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:7966285",
+      "quote": "In class I CAP-dependent promoters, the DNA site for CAP is located upstream of the DNA site for polymerase [...] a surface loop consisting of amino acid residues 152 to 166 of CAP is essential for transcription activation at the best-characterized class I CAP-dependent promoter, the lac promoter",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:2557589", "pmid:7966285"]
 }

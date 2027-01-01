@@ -20,7 +20,7 @@ const FINDING = {
   properties: {
     part: { type: 'string' },
     criterion: { type: 'string', description: 'a criterion id from schema/review_criteria.json' },
-    field: { type: 'string', description: 'description | provenance.sequence_source | provenance.closest_deposit | features[i].note | md | md#<Heading>' },
+    field: { type: 'string', description: 'description | sequence_source | closest_deposit | note | features[i].note | md | md#<Heading>' },
     current: { type: 'string', description: 'verbatim text from the field; must occur exactly once there' },
     proposed: { type: ['string', 'null'], description: 'replacement text; "" deletes; null when no text edit fixes it' },
     rationale: { type: 'string', description: 'one or two sentences; cite what you checked' },
@@ -45,7 +45,7 @@ PART: ${slug}
    (the sequence_source accession, cited PMIDs). Check lengths and coordinates the text states against the
    record (sequence length, feature start/end are 0-based end-exclusive; text usually uses 1-based).
 4. For each failure emit a finding:
-   - field: description | provenance.sequence_source | provenance.closest_deposit | features[i].note | md | md#<Heading>
+   - field: description | sequence_source | closest_deposit | note | features[i].note | md | md#<Heading>
    - current: copied VERBATIM from that field (or .md section), occurring exactly once there. Include the
      leading space or trailing full stop when you remove a whole sentence.
    - proposed: the smallest replacement that meets the criterion ("" deletes). Keep every still-true fact

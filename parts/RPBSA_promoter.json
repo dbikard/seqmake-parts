@@ -1,95 +1,35 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "RPBSA_promoter",
-  "locus": "RPBSA_promoter",
-  "id": "RPBSA_promoter",
+  "name": "RPBSA promoter",
+  "synonyms": ["RPBSA", "synthetic RPBSA promoter"],
   "description": "Synthetic promoter that is always on in mammalian cells. The pSBbi Sleeping Beauty vectors use it to express their selection marker and fluorescent protein, next to an EF-1 alpha promoter that drives the gene of interest.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "The span is the one the vector deposits MG437034 and MN811119 annotate.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MG437034"],
+  "molecule": "DNA",
   "sequence": "CGAGACCCTGTCTCACAAAATAAAGTAAGCCCGGACTGAGTGCGGAAAGGCGGGCCTGGCGGGTCTGGTCTCCCCATGCGGGCCACCAGAGGCCCTGCAGCCTTCAGTCGCTTGAAGGGGTAATGGCGCTTCCACTCACAAACATGGCGGACAGAGCGTGTGAACGAGATGAACAGCCCCTCAAAAATATGGCCGCCGAGGCTGGACGGCCGTGCCCCAGCAGCACCGCCTCCGCGCCCCACGTGATCTCTCGCCGGGCACAGCGCTGACCGCGGAGGTCCAACCGGAAGAATGTCCGGATTGGACATTCGGAAGAGGGCCCGCCTTCCCTGGGGAATCTCTGCGCACGCGCAGAACGCTTCGACCAATGAAAACACAGGAAGCCGTCCGCGCAACCGCGTTGCGTCACTTCTGCCGCCCCTGTTTCAAGGTATATAGCCGTAGACGGAACTTCGCCTTTCTCTCGGCCTTAGCGCCATTTTTTTGGGTGAGTGTTTTTTGGTTCCTGCGTTGGGATTCCGTGTACAATCCATAGACATCTGACCTCGGCACTTAGCATCATCACAGCAAACTAACTGTAGCCTTTCTCTCTTTCCCTGTAGAAACCTCTGC",
-  "references": [
-    {
-      "authors": "Kowarz E, Löscher D, Marschalek R",
-      "title": "Optimized Sleeping Beauty transposons rapidly generate stable transgenic cell lines.",
-      "journal": "Biotechnol J. 2015;10(4):647-53",
-      "pubmed_id": "25650551",
-      "comment": "doi:10.1002/biot.201400821"
-    },
-    {
-      "authors": "Zak K, Antonescu CN",
-      "title": "Doxycycline-inducible Expression of Proteins at Near-endogenous Levels in Mammalian Cells Using the Sleeping Beauty Transposon System.",
-      "journal": "Bio Protoc. 2023;13(20):e4846",
-      "pubmed_id": "37900104",
-      "comment": "doi:10.21769/BioProtoc.4846"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 612,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RPBSA promoter"
-        ],
-        "synonym": [
-          "RPBSA",
-          "synthetic RPBSA promoter"
-        ],
-        "note": [
-          "The span is the one the vector deposits MG437034 and MN811119 annotate."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:MG437034"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MG437034 (expression vector pLeo695) complement(7921..8532), annotated there as RPBSA, identical over 612 bp; also MN811119 2761..3372."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MG437034 (expression vector pLeo695) complement(7921..8532), annotated there as RPBSA, identical over 612 bp; also MN811119 2761..3372.",
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in mammalian cells.",
+      "says": "Used as a constitutive promoter in mammalian cells.",
       "value": {
         "host": "mammalian cells"
       },
-      "source": {
-        "pmid": "37900104",
-        "doi": "10.21769/bioprotoc.4846",
-        "quote": "the expression of a polyprotein from the constitutive synthetic RPBSA promoter",
-        "section": "figure legend",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:37900104",
+      "quote": "the expression of a polyprotein from the constitutive synthetic RPBSA promoter",
+      "section": "figure legend",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:25650551", "pmid:37900104"]
 }

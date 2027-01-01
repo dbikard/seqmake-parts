@@ -1,99 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "amyE_front_homology_arm",
-  "locus": "amyE_front_homol",
-  "id": "amyE_front_homology_arm",
+  "name": "amyE front homology arm (Bacillus subtilis)",
+  "synonyms": ["amyE front", "amyE upstream homology arm", "amyE 5' arm"],
   "description": "Front homology arm for inserting DNA into the amyE gene of Bacillus subtilis by double crossover. Use it with the amyE back arm, on the other side of the insert.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "homology_arm"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombination_site",
+  "subtypes": ["homology_arm"],
+  "hosts": ["bacillus"],
+  "links": {
+    "cognate": ["amyE_back_homology_arm", "amyE_back_homology_arm_pDG1662"]
   },
+  "genbank_type": "misc_recomb",
+  "note": "Starts 114 bases before the amyE start codon and ends inside the gene.",
+  "role": "SO:0000298",
+  "records": ["GenBank:U46197", "GenBank:AL009126"],
+  "molecule": "DNA",
   "sequence": "AACAAAATTCTCCAGTCTTCACATCGGTTTGAAAGGAGGAAGCGGAAGAATGAAGTAAGAGGGATTTTTGACTCCGAAGTAAGTCTTCAAAAAATCAAATAAGGAGTGTCAAGAATGTTTGCAAAACGATTCAAAACCTCTTTACTGCCGTTATTCGCTGGATTTTTATTGCTGTTTCATTTGGTTCTGGCAGGACCGGCGGCTGCGAGTGCTGAAACGGCGAACAAATCGAATGAGCTTACAGCACCGTCGATCAAAAGCGGAACCATTCTTCATGCATGGAATTGGTCGTTCAATACGTTAAAACACAATATGAAGGATATTCATGATGCAGGATATACAGCCATTCAGACATCTCCGATTAACCAAGTAAAGGAAGGGAATCAAGGAGATAAAAGCATGTCGAACTGGTACTGGCTGTATCAGCCGACATCGTATCAAATTGGCAACCGTTACTTAGGTACTGAACAAGAATTTAAAGAAATGTGTGCAGCCGCTGAAGAATATGGCATAAAGGTCATTGTTGACGCGGTCATCAATCATACCACCAGTGATTATGCCGCGATTTCCAATGAGGTTAAGAGTATTCCAAACTGGACACATGGAAACACACAAATTAAAAACTGGTCTGATCG",
-  "hosts": [
-    "bacillus"
-  ],
-  "references": [
-    {
-      "authors": "Guérout-Fleury AM, Frandsen N, Stragier P",
-      "title": "Plasmids for ectopic integration in Bacillus subtilis.",
-      "journal": "Gene. 1996;180(1-2):57-61",
-      "pubmed_id": "8973347",
-      "comment": "doi:10.1016/s0378-1119(96)00404-0"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_recomb",
-      "start": 0,
-      "end": 635,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "amyE front homology arm (Bacillus subtilis)"
-        ],
-        "synonym": [
-          "amyE front",
-          "amyE upstream homology arm",
-          "amyE 5' arm"
-        ],
-        "note": [
-          "Starts 114 bases before the amyE start codon and ends inside the gene."
-        ],
-        "db_xref": [
-          "SO:0000298",
-          "GenBank:U46197",
-          "GenBank:AL009126"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "amyE back homology arm (Bacillus subtilis)",
-          "amyE back homology arm (pDG1662)"
-        ]
-      }
-    }
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank AL009126 (Bacillus subtilis 168 genome) 327504..328138, identical over 635 bp. The same bases are in GenBank U46197 (pDG1662) 1..635 and OR754212 complement(1866..2500)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank AL009126 (Bacillus subtilis 168 genome) 327504..328138, identical over 635 bp. The same bases are in GenBank U46197 (pDG1662) 1..635 and OR754212 complement(1866..2500).",
+  "statements": [
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "The amyE gene is a site in the Bacillus subtilis chromosome at which plasmids are made to integrate.",
+      "says": "The amyE gene is a site in the Bacillus subtilis chromosome at which plasmids are made to integrate.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis"
-        ]
+        "hosts": ["Bacillus subtilis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8973347",
-        "doi": "10.1016/s0378-1119(96)00404-0",
-        "quote": "The existing plasmids used for ectopic integration at the amyE locus have been modified similarly.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "cross-check",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8973347",
+      "quote": "The existing plasmids used for ectopic integration at the amyE locus have been modified similarly.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "last_checked": "2026-12-28",
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "says in which organism the arm is used"
+      "status": "verified",
+      "by": "cross-check",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:8973347"]
 }

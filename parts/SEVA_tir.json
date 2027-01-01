@@ -1,101 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "SEVA_tir",
-  "locus": "SEVA_tir",
-  "id": "SEVA_tir",
+  "name": "SEVA tir",
+  "synonyms": ["SEVA tir", "tir region", "SEVA translation initiation region"],
   "description": "Bacterial ribosome binding site placed just before a start codon to drive translation. SEVA vectors use it for GFP reporters and regulator genes.",
-  "molecule_type": "DNA",
-  "part_type": "rbs_utr",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "rbs_utr",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "genbank_type": "RBS",
+  "note": "Translation initiation region with the ribosome binding site AGGAGG, from the GFP reporter cassette of Miller and Lindow.",
+  "records": ["GenBank:AF286453"],
+  "papers": ["pmid:11059491"],
+  "molecule": "DNA",
   "sequence": "GATTAACTTTATAAGGAGGAAAAA",
-  "references": [
-    {
-      "authors": "Miller WG, Leveau JH, Lindow SE",
-      "title": "Improved gfp and inaZ broad-host-range promoter-probe vectors.",
-      "journal": "Mol Plant Microbe Interact. 2000;13(11):1243-50",
-      "pubmed_id": "11059491",
-      "comment": "doi:10.1094/MPMI.2000.13.11.1243"
-    },
-    {
-      "authors": "Miller WG, Lindow SE",
-      "title": "An improved GFP cloning cassette designed for prokaryotic transcriptional fusions.",
-      "journal": "Gene. 1997;191(2):149-53",
-      "pubmed_id": "9218713",
-      "comment": "doi:10.1016/s0378-1119(97)00051-6"
-    }
-  ],
-  "features": [
-    {
-      "type": "RBS",
-      "start": 0,
-      "end": 24,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SEVA tir"
-        ],
-        "synonym": [
-          "SEVA tir",
-          "tir region",
-          "SEVA translation initiation region"
-        ],
-        "db_xref": [
-          "GenBank:AF286453"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "Translation initiation region with the ribosome binding site AGGAGG, from the GFP reporter cassette of Miller and Lindow."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "AF286453 (Promoter probe vector pPROBE-NT, complete sequence; Miller et al. 2000) 4039..4062, identical over 24 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "AF286453 (Promoter probe vector pPROBE-NT, complete sequence; Miller et al. 2000) 4039..4062, identical over 24 bp.",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "The gfp cassette this site comes from, which also has an improved GFP, gives enough fluorescence for use in Pseudomonas.",
+      "says": "The gfp cassette this site comes from, which also has an improved GFP, gives enough fluorescence for use in Pseudomonas.",
       "value": {
-        "hosts": [
-          "Pseudomonas"
-        ],
+        "hosts": ["Pseudomonas"],
         "other_factor": "GFP with S65T and F64L"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9218713",
-        "doi": "10.1016/s0378-1119(97)00051-6",
-        "quote": "this cassette confers sufficient fluorescence to recipient cells to be used in low copy-number plasmids, with promoters conferring low levels of transcription, and in bacterial taxa other than Escherichia, such as Pseudomonas.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:9218713",
+      "quote": "this cassette confers sufficient fluorescence to recipient cells to be used in low copy-number plasmids, with promoters conferring low levels of transcription, and in bacterial taxa other than Escherichia, such as Pseudomonas.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "Suggests that the site works in Pseudomonas",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:11059491", "pmid:9218713"]
 }

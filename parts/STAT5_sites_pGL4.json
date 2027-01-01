@@ -1,254 +1,114 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "STAT5_sites_pGL4",
-  "locus": "STAT5_sites_pGL4",
-  "id": "STAT5_sites_pGL4",
+  "name": "STAT5 sites (pGL4.52)",
+  "synonyms": ["STAT5 response element", "STAT5-RE", "5xSTAT5"],
   "description": "Five binding sites for the transcription factor STAT5. In front of a minimal promoter they switch a reporter on when a cytokine receptor activates STAT5. HEK293T cells need the receptor genes added for some cytokines, such as TSLP.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JX206457"],
+  "molecule": "DNA",
   "sequence": "AGTTCTGAGAAAAGTAGTTCTGAGAAAAGTAGTTCTGAGAAAAGTAGTTCTGAGAAAAGTAGTTCTGAGAAAAGT",
-  "references": [
-    {
-      "authors": "Shi L, Yu M, Jin Y, Chen P, Mu G, Tam SH, Cho M, Tornetta M, Han C, Fung MC, Chiu ML, Zhang D",
-      "title": "A novel monoclonal antibody against human thymic stromal lymphopoietin for the treatment of TSLP-mediated diseases.",
-      "journal": "Front Immunol. 2024;15:1442588",
-      "pubmed_id": "39726595",
-      "comment": "doi:10.3389/fimmu.2024.1442588"
-    }
-  ],
+  "sequence_source": "JX206457 (reporter vector pGL4.52[luc2P/STAT5 RE/Hygro]) 285..359, identical over 75 bp.",
   "features": [
     {
-      "type": "regulatory",
-      "start": 0,
-      "end": 75,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "synonym": [
-          "STAT5 response element",
-          "STAT5-RE",
-          "5xSTAT5"
-        ],
-        "note": [
-          "The insert between the cloning sites of the vector."
-        ],
-        "db_xref": [
-          "SO:0002205",
-          "GenBank:JX206457"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ]
-      }
-    },
-    {
+      "name": "STAT5 site 1",
       "type": "regulatory",
       "start": 2,
       "end": 11,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 site 1"
-        ],
-        "parent": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "STAT5 site 2",
       "type": "regulatory",
       "start": 17,
       "end": 26,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 site 2"
-        ],
-        "parent": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "STAT5 site 3",
       "type": "regulatory",
       "start": 32,
       "end": 41,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 site 3"
-        ],
-        "parent": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "STAT5 site 4",
       "type": "regulatory",
       "start": 47,
       "end": 56,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 site 4"
-        ],
-        "parent": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "STAT5 site 5",
       "type": "regulatory",
       "start": 62,
       "end": 71,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "STAT5 site 5"
-        ],
-        "parent": [
-          "STAT5 sites (pGL4.52)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "JX206457 (reporter vector pGL4.52[luc2P/STAT5 RE/Hygro]) 285..359, identical over 75 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "The cytokine TSLP switches on a reporter with these sites in cells given the TSLP receptor.",
+      "says": "The cytokine TSLP switches on a reporter with these sites in cells given the TSLP receptor.",
       "value": {
         "inducer": "TSLP",
         "host": "human",
         "cells": "HEK293T"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "39726595",
-        "doi": "10.3389/fimmu.2024.1442588",
-        "quote": "It was observed that human TSLP could concentration-dependently drive reporter gene expression",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:39726595",
+      "quote": "It was observed that human TSLP could concentration-dependently drive reporter gene expression",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "copies",
       "type": "sequence_feature",
-      "label": "The vector carries five copies of STAT5-responsive motifs that drive luciferase.",
+      "says": "The vector carries five copies of STAT5-responsive motifs that drive luciferase.",
       "value": {
         "copies": 5
       },
-      "ontology": {},
-      "source": {
-        "pmid": "39726595",
-        "quote": "carries five copies of STAT5-responsive motifs that drive the transcription and expression of the luciferase reporter gene luc2P.",
-        "quote_source": "primary",
-        "section": "methods",
-        "doi": "10.3389/fimmu.2024.1442588"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:39726595",
+      "quote": "carries five copies of STAT5-responsive motifs that drive the transcription and expression of the luciferase reporter gene luc2P.",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "medium",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "tslp",
       "type": "application",
-      "label": "To test antibodies against the cytokine TSLP, HEK293T cells were given the reporter together with the two chains of the TSLP receptor.",
+      "says": "To test antibodies against the cytokine TSLP, HEK293T cells were given the reporter together with the two chains of the TSLP receptor.",
       "value": {
         "host": "human HEK293T cells",
         "inducer": "TSLP",
         "receptor": "TSLPR and IL-7Rα"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "39726595",
-        "quote": "In this assay, TSLPR and IL-7Rα expression constructs along with a STAT5-responsive luciferase reporter gene construct were transiently transfected into HEK293T cells.",
-        "quote_source": "primary",
-        "section": "results",
-        "doi": "10.3389/fimmu.2024.1442588"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:39726595",
+      "quote": "In this assay, TSLPR and IL-7Rα expression constructs along with a STAT5-responsive luciferase reporter gene construct were transiently transfected into HEK293T cells.",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "high",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:39726595"]
 }

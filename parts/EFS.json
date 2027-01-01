@@ -1,177 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "EFS",
-  "locus": "EFS",
-  "id": "EFS",
+  "name": "EFS",
+  "synonyms": ["EFS promoter", "EF1a short promoter", "EF-1alpha short promoter", "EF1a core promoter", "EF-1a core promoter"],
   "description": "Short version of the human EF1a promoter, without the intron, for constitutive expression in mammalian cells. It takes much less room than the full EF1a promoter, but promoters of this kind were weaker than the form with the intron.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "sub_region_of": ["EF1a"]
   },
+  "genbank_type": "promoter",
+  "note": "EF1a bases 1-231: the promoter and first exon, ending at the exon 1 splice donor. Kim et al. 1990 found EF-1α promoter fragments ending in exon 1 strong in many cell types, though weaker than the form with the intron.",
+  "role": "SO:0000167",
+  "records": ["GenBank:J04617"],
+  "molecule": "DNA",
   "sequence": "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG",
-  "references": [
-    {
-      "authors": "Uetsuki T, Naito A, Nagata S, Kaziro Y",
-      "title": "Isolation and characterization of the human chromosomal gene for polypeptide chain elongation factor-1 alpha.",
-      "journal": "J Biol Chem. 1989;264(10):5791-8",
-      "pubmed_id": "2564392"
-    },
-    {
-      "authors": "Kim DW, Uetsuki T, Kaziro Y, Yamaguchi N, Sugano S",
-      "title": "Use of the human elongation factor 1 alpha promoter as a versatile and efficient expression system.",
-      "journal": "Gene. 1990;91(2):217-23",
-      "pubmed_id": "2210382",
-      "comment": "doi:10.1016/0378-1119(90)90091-5"
-    },
-    {
-      "authors": "Guo T, Ma D, Lu TK",
-      "title": "Sense-and-Respond Payload Delivery Using a Novel Antigen-Inducible Promoter Improves Suboptimal CAR-T Activation.",
-      "journal": "ACS Synth Biol. 2022;11(4):1440-1453",
-      "pubmed_id": "35316028",
-      "comment": "doi:10.1021/acssynbio.1c00236"
-    }
-  ],
+  "sequence_source": "J04617 (human EF-1-alpha gene, Uetsuki et al. 1989) 378..608, identical over 231 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 231,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "EFS"
-        ],
-        "synonym": [
-          "EFS promoter",
-          "EF1a short promoter",
-          "EF-1alpha short promoter",
-          "EF1a core promoter",
-          "EF-1a core promoter"
-        ],
-        "note": [
-          "EF1a bases 1-231: the promoter and first exon, ending at the exon 1 splice donor. Kim et al. 1990 found EF-1α promoter fragments ending in exon 1 strong in many cell types, though weaker than the form with the intron."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:J04617"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "sub_region_of": [
-          "EF1a"
-        ]
-      }
-    },
-    {
+      "name": "TATA box",
       "type": "regulatory",
       "start": 168,
       "end": 175,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TATA box"
-        ],
-        "parent": [
-          "EFS"
-        ],
-        "regulatory_class": [
-          "TATA_box"
-        ],
-        "note": [
-          "TATA box, J04617 546..552 as the record annotates it; Uetsuki et al. 1989 find a TATA box 24 bp upstream of the transcription start."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "regulatory_class": "TATA_box",
+      "note": "TATA box, J04617 546..552 as the record annotates it; Uetsuki et al. 1989 find a TATA box 24 bp upstream of the transcription start.",
+      "papers": ["pmid:2564392"]
     },
     {
+      "name": "+1",
       "type": "misc_feature",
       "start": 198,
       "end": 199,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1"
-        ],
-        "parent": [
-          "EFS"
-        ],
-        "note": [
-          "Transcription start, a C residue (J04617 576, the record's primary transcript start; Uetsuki et al. 1989)."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ]
-      }
+      "note": "Transcription start, a C residue (J04617 576, the record's primary transcript start; Uetsuki et al. 1989).",
+      "role": "SO:0000315",
+      "papers": ["pmid:2564392"]
     },
     {
+      "name": "exon 1",
       "type": "exon",
       "start": 198,
       "end": 231,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "exon 1"
-        ],
-        "parent": [
-          "EFS"
-        ],
-        "note": [
-          "The 33 bp first, non-coding exon (Uetsuki et al. 1989)."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000147"
-        ]
-      }
+      "note": "The 33 bp first, non-coding exon (Uetsuki et al. 1989).",
+      "role": "SO:0000147",
+      "papers": ["pmid:2564392"]
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "J04617 (human EF-1-alpha gene, Uetsuki et al. 1989) 378..608, identical over 231 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in human T cells.",
+      "says": "Used as a constitutive promoter in human T cells.",
       "value": {
         "host": "Homo sapiens (T cells)"
       },
-      "source": {
-        "pmid": "35316028",
-        "doi": "10.1021/acssynbio.1c00236",
-        "quote": "In this module, the constitutive EFS promoter drives the expression of truncated CD271 (tCD271) to mark transduced cells.",
-        "section": "results",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:35316028",
+      "quote": "In this module, the constitutive EFS promoter drives the expression of truncated CD271 (tCD271) to mark transduced cells.",
+      "section": "results",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:2564392", "pmid:2210382", "pmid:35316028"]
 }

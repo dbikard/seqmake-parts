@@ -1,119 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "bpNLS",
-  "locus": "bpNLS",
-  "id": "bpNLS",
+  "name": "bpNLS (SV40)",
+  "synonyms": ["bpNLS", "BPSV40 NLS", "bipartite SV40 NLS", "bipartite NLS", "bpSV40 NLS"],
   "description": "Nuclear localization signal in two parts, built around the SV40 signal PKKKRKV with a second basic cluster in front. It is common in base editors and prime editors, often one at each end of the fusion protein.",
-  "molecule_type": "protein",
-  "part_type": "localization",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "localization",
+  "hosts": ["mammalian", "plants"],
+  "links": {
+    "component": ["SV40_NLS"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Editors often carry this 18-residue form at the N-terminus and the form without Ser11 (its own part) at the C-terminus.",
+  "role": "SO:0000417",
+  "molecule": "protein",
   "sequence": "KRTADGSEFESPKKKRKV",
-  "references": [
-    {
-      "authors": "Koblan LW, Doman JL, Wilson C, Levy JM, Tay T, Newby GA, Maianti JP, Raguram A, Liu DR",
-      "title": "Improving cytidine and adenine base editors by expression optimization and ancestral reconstruction.",
-      "journal": "Nat Biotechnol. 2018;36(9):843-846",
-      "pubmed_id": "29813047",
-      "comment": "doi:10.1038/nbt.4172"
-    },
-    {
-      "authors": "Anzalone AV, Randolph PB, Davis JR, Sousa AA, Koblan LW, Levy JM, Chen PJ, Wilson C, Newby GA, Raguram A, Liu DR",
-      "title": "Search-and-replace genome editing without double-strand breaks or donor DNA.",
-      "journal": "Nature. 2019;576(7785):149-157",
-      "pubmed_id": "31634902",
-      "comment": "doi:10.1038/s41586-019-1711-4"
-    }
-  ],
+  "sequence_source": "Addgene 132775 (pCMV-PE2) 661..714, translated, identical over 18 aa; also PDB 6VPC chain E (the ABE8e deaminase) residues 12-29. A designed signal: no natural protein holds it.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 18,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "bpNLS (SV40)"
-        ],
-        "synonym": [
-          "bpNLS",
-          "BPSV40 NLS",
-          "bipartite SV40 NLS",
-          "bipartite NLS",
-          "bpSV40 NLS"
-        ],
-        "note": [
-          "Editors often carry this 18-residue form at the N-terminus and the form without Ser11 (its own part) at the C-terminus."
-        ],
-        "component": [
-          "SV40 NLS"
-        ],
-        "db_xref": [
-          "SO:0000417"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "SV40 NLS",
       "type": "protein_domain",
       "start": 11,
       "end": 18,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SV40 NLS"
-        ],
-        "parent": [
-          "bpNLS (SV40)"
-        ],
-        "note": [
-          "The SV40 nuclear localization signal, as the catalog part."
-        ],
-        "db_xref": []
-      }
+      "note": "The SV40 nuclear localization signal, as the catalog part."
     }
   ],
-  "hosts": [
-    "mammalian",
-    "plants"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "Addgene 132775 (pCMV-PE2) 661..714, translated, identical over 18 aa; also PDB 6VPC chain E (the ABE8e deaminase) residues 12-29. A designed signal: no natural protein holds it."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "bis",
       "type": "application",
-      "label": "In HEK293T cells, one bpNLS at each end raised C-to-T editing by the base editor BE4 1.3-fold on average over five sites, compared with BE4 and its SV40 signal; it was the best of six arrangements.",
+      "says": "In HEK293T cells, one bpNLS at each end raised C-to-T editing by the base editor BE4 1.3-fold on average over five sites, compared with BE4 and its SV40 signal; it was the best of six arrangements.",
       "value": {
         "application": "base editing",
         "fold": 1.3
       },
-      "ontology": {},
-      "source": {
-        "pmid": "29813047",
-        "quote": "A bpNLS at both the N- and C-termini (bis-bpNLS) performed best, resulting in a 1.3-fold average improvement in BE4-mediated C:G-to-T:A editing efficiency at five genomic loci (Fig. 1d, Supplementary Fig. 2a).",
-        "quote_source": "primary",
-        "section": "Main text",
-        "doi": "10.1038/nbt.4172"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:29813047",
+      "quote": "A bpNLS at both the N- and C-termini (bis-bpNLS) performed best, resulting in a 1.3-fold average improvement in BE4-mediated C:G-to-T:A editing efficiency at five genomic loci (Fig. 1d, Supplementary Fig. 2a).",
+      "section": "Main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "last_checked": "2026-12-31",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-31"
     }
-  ]
+  ],
+  "references": ["pmid:29813047", "pmid:31634902"]
 }

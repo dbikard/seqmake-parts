@@ -45,7 +45,7 @@ cat:ParticipationShape a sh:NodeShape ;
 
 # A functional claim is self-describing: kind, confidence, verification
 # lifecycle (analysis_status + cross_checked), and a source it was derived from
-# (the nanopublication shape). usefulness is optional (scored once analysed).
+# (the nanopublication shape).
 cat:FunctionalClaimShape a sh:NodeShape ;
     sh:targetClass cat:FunctionalClaim ;
     sh:property [ sh:path cat:claimType ; sh:minCount 1 ] ;
@@ -55,8 +55,6 @@ cat:FunctionalClaimShape a sh:NodeShape ;
                   sh:in ( "pending" "verified" "sources-pending" "flagged" ) ] ;
     sh:property [ sh:path cat:crossChecked ; sh:minCount 1 ; sh:maxCount 1 ;
                   sh:datatype xsd:boolean ] ;
-    sh:property [ sh:path cat:usefulness ; sh:maxCount 1 ;
-                  sh:in ( "low" "medium" "high" ) ] ;
     sh:property [ sh:path <http://www.w3.org/ns/prov#wasDerivedFrom> ;
                   sh:minCount 1 ;
                   sh:message "a functional claim must cite a source" ] .

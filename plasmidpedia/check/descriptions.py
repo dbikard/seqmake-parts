@@ -9,11 +9,10 @@ record and how it compares, never the script or the steps that compared them.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 
 SHORTEST, LONGEST, SENTENCES, WORDS = 60, 360, 3, 32
 _ABBREVIATION = re.compile(r"\b(?:[A-Z]|sp|spp|subsp|var|cv|approx|vs|e\.g|i\.e|no|St)\.(?= )")
@@ -39,7 +38,7 @@ def workshop_talk(part: dict) -> list[str]:
     texts = [(k, prov.get(k)) for k in ("sequence_source", "closest_deposit")]
     texts += [(f"note of feature {i}", " ".join(f["qualifiers"].get("note") or [])) for i, f in enumerate(part.get("features") or [])]
     texts += [(f"claim {i} {k}", c.get(k)) for i, c in enumerate(part.get("functional_claims") or [])
-              for k in ("label", "comment", "usefulness_rationale")]
+              for k in ("label", "comment")]
     return [f"{where}: our own checking, not the public record: {m[0]!r}" for where, x in texts
             if isinstance(x, str) and (m := WORKSHOP.search(x))]
 
@@ -69,7 +68,7 @@ def main() -> int:
     for f in part_files():
         if slugs and f.stem not in slugs:
             continue
-        d = json.loads(f.read_text(encoding="utf-8"))
+        d = read_file(f)
         n += 1
         found = problems(d["features"][0]["qualifiers"]["label"][0], d.get("description") or "") + workshop_talk(d)
         bad += bool(found)

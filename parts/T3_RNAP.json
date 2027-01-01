@@ -1,123 +1,64 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "T3_RNAP",
-  "locus": "T3_RNAP",
-  "id": "T3_RNAP",
+  "name": "T3 RNAP",
+  "synonyms": ["T3 RNA polymerase"],
   "description": "RNA polymerase of phage T3, used to make RNA from a T3 promoter. It is specific: it starts at T3 promoters even when a T7 promoter is on the same plasmid. The T7 enzyme cannot stand in for it.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["in_vitro", "e_coli"],
+  "links": {
+    "cognate": ["PT3"]
   },
+  "genbank_type": "CDS",
+  "note": "Product of gene 1 of phage T3.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P07659"],
+  "molecule": "protein",
   "sequence": "MNIIENIEKNDFSEIELAAIPFNTLADHYGSALAKEQLALEHESYELGERRFLKMLERQAKAGEIADNAAAKPLLATLLPKLTTRIVEWLEEYASKKGRKPSAYAPLQLLKPEASAFITLKVILASLTSTNMTTIQAAAGMLGKAIEDEARFGRIRDLEAKHFKKHVEEQLNKRHGQVYKKAFMQVVEADMIGRGLLGGEAWSSWDKETTMHVGIRLIEMLIESTGLVELQRHNAGNAGSDHEALQLAQEYVDVLAKRAGALAGISPMFQPCVVPPKPWVAITGGGYWANGRRPLALVRTHSKKGLMRYEDVYMPEVYKAVNLAQNTAWKINKKVLAVVNEIVNWKNCPVADIPSLERQELPPKPDDIDTNEAALKEWKKAAAGIYRLDKARVSRRISLEFMLEQANKFASKKAIWFPYNMDWRGRVYAVPMFNPQGNDMTKGLLTLAKGKPIGEEGFYWLKIHGANCAGVDKVPFPERIAFIEKHVDDILACAKDPINNTWWAEQDSPFCFLAFCFEYAGVTHHGLSYNCSLPLAFDGSCSGIQHFSAMLRDEVGGRAVNLLPSETVQDIYGIVAQKVNEILKQDAINGTPNEMITVTDKDTGEISEKLKLGTSTLAQQWLAYGVTRSVTKRSVMTLAYGSKEFGFRQQVLDDTIQPAIDSGKGLMFTQPNQAAGYMAKLIWDAVSVTVVAAVEAMNWLKSAAKLLAAEVKDKKTKEILRHRCAVHWTTPDGFPVWQEYRKPLQKRLDMIFLGQFRLQPTINTLKDSGIDAHKQESGIAPNFVHSQDGSHLRMTVVYAHEKYGIESFALIHDSFGTIPADAGKLFKAVRETMVITYENNDVLADFYSQFADQLHETQLDKMPPLPKKGNLNLQDILKSDFAFA",
-  "references": [
-    {
-      "authors": "Morris CE, Klement JF, McAllister WT",
-      "title": "Cloning and expression of the bacteriophage T3 RNA polymerase gene.",
-      "journal": "Gene. 1986;41(2-3):193-200",
-      "pubmed_id": "3011596",
-      "comment": "doi:10.1016/0378-1119(86)90098-3"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 884,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "T3 RNAP"
-        ],
-        "synonym": [
-          "T3 RNA polymerase"
-        ],
-        "note": [
-          "Product of gene 1 of phage T3."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P07659"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "PT3"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "in_vitro",
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P07659 (RPOL_BPT3, RNA polymerase of phage T3), the whole 884 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P07659 (RPOL_BPT3, RNA polymerase of phage T3), the whole 884 aa.",
+  "statements": [
     {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "The enzyme starts at T3 promoters, not T7 promoters, on a plasmid that has both.",
+      "says": "The enzyme starts at T3 promoters, not T7 promoters, on a plasmid that has both.",
       "value": {
         "promoter": "T3"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3011596",
-        "doi": "10.1016/0378-1119(86)90098-3",
-        "quote": "RNA polymerase purified from these overproducing cells selectively initiates transcription from T3 promoter sequences as demonstrated by transcription of a dual promoter plasmid that carries both T3 and T7 promoters.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:3011596",
+      "quote": "RNA polymerase purified from these overproducing cells selectively initiates transcription from T3 promoter sequences as demonstrated by transcription of a dual promoter plasmid that carries both T3 and T7 promoters.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "decides which promoter to pair it with",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "no_swap",
       "type": "orthogonality",
-      "label": "A cloned T3 polymerase gene rescues T3 phage lacking its polymerase but not T7 phage, and the reverse also holds.",
+      "says": "A cloned T3 polymerase gene rescues T3 phage lacking its polymerase but not T7 phage, and the reverse also holds.",
       "value": {
         "orthogonal_to": "T7 RNA polymerase"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3011596",
-        "doi": "10.1016/0378-1119(86)90098-3",
-        "quote": "Cells that carry the T3 RNA polymerase gene can complement amber mutants of T3 that are defective in gene 1 but not gene 1 amber mutants of T7, and vice versa; this experiment demonstrates the specificity of these enzymes in vivo.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:3011596",
+      "quote": "Cells that carry the T3 RNA polymerase gene can complement amber mutants of T3 that are defective in gene 1 but not gene 1 amber mutants of T7, and vice versa; this experiment demonstrates the specificity of these enzymes in vivo.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "the two polymerases do not replace each other in a cell",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:3011596"],
+  "uniprot_import": {
+    "fetched": "2026-12-27",
+    "accession": "UniProt:P07659",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 119
+  },
   "uniprot_features": [
     {
       "type": "misc_feature",
@@ -146,13 +87,5 @@
       "description": "",
       "uniprot_type": "Active site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-27",
-    "accession": "UniProt:P07659",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 119
-  }
+  ]
 }

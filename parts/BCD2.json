@@ -1,216 +1,83 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "BCD2",
-  "locus": "BCD2",
-  "id": "BCD2",
+  "name": "BCD2",
+  "synonyms": ["BCD2 bicistronic design", "bicistronic design 2", "BCD2 bicistronic linker"],
   "description": "Translation start element for bacteria that gives strong expression with little influence from the gene placed behind it. Ribosomes first translate a short leader peptide whose stop codon overlaps the start codon of your gene. Put the ATG of your gene directly behind it, with no bases in between.",
-  "molecule_type": "DNA",
-  "part_type": "rbs_utr",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rbs_utr",
+  "hosts": ["e_coli", "pseudomonas", "corynebacterium", "bacteria"],
+  "links": {
+    "component": ["Shine-Dalgarno_sequence"]
   },
+  "genbank_type": "RBS",
+  "note": "85 bp placed directly before the start codon of the gene to be expressed. The leader ORF starts at the ATG at position 33 and encodes MKAIFVLKHLNHAKEVF; its TAA stop is completed by the first base of the downstream ATG (TAATG). AGGAG motifs lie at positions 21-25 (before the leader ATG) and 73-77 (in the leader). Translation of the leader is thought to unfold mRNA structure around the downstream start codon, making expression reliable across genes. Some records annotate BCD2 without its first two or last six bases (77 bp); the element is the same.",
+  "role": "SO:0000139",
+  "records": ["GenBank:KM234320"],
+  "papers": ["pmid:23474465"],
+  "molecule": "DNA",
   "sequence": "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCTA",
-  "references": [
-    {
-      "authors": "Mutalik VK, Guimaraes JC, Cambray G, Lam C, Christoffersen MJ, Mai QA, Tran AB, Paull M, Keasling JD, Arkin AP, Endy D",
-      "title": "Precise and reliable gene expression via standard transcription and translation initiation elements.",
-      "journal": "Nat Methods. 2013;10(4):354-60",
-      "pubmed_id": "23474465",
-      "comment": "doi:10.1038/nmeth.2404"
-    },
-    {
-      "authors": "Jang SH, Cha JW, Han NS, Jeong KJ",
-      "title": "Development of bicistronic expression system for the enhanced and reliable production of recombinant proteins in Leuconostoc citreum.",
-      "journal": "Sci Rep 2018;8(1):8852",
-      "pubmed_id": "29891982",
-      "comment": "doi:10.1038/s41598-018-27091-z"
-    },
-    {
-      "authors": "Campos-Magaña MA, Moreno-Paz S, Martin-Pascual M, Martins Dos Santos VA, Garcia-Morales L, Suarez-Diez M",
-      "title": "Combinatorial engineering pinpoints shikimate pathway bottlenecks in para-aminobenzoic acid production in Pseudomonas putida.",
-      "journal": "J Biol Eng. 2025;19(1):81",
-      "pubmed_id": "41029715",
-      "comment": "doi:10.1186/s13036-025-00553-5"
-    },
-    {
-      "authors": "Matamouros S, Tenhaef J, Bida A, Noack S, Bott M",
-      "title": "Rapid Identification of Superior Endogenous Signal Peptides for Heterologous Protein Secretion by Corynebacterium glutamicum Through Modular Cloning and Automation.",
-      "journal": "Microb Biotechnol. 2026;19(1):e70299",
-      "pubmed_id": "41543490",
-      "comment": "doi:10.1111/1751-7915.70299"
-    }
-  ],
+  "sequence_source": "KM234320 (Boolean integrase logic vector AND gate BCD-RFP, 2015) 605..689, identical over 85 bp; the earliest of about 50 exact GenBank deposits (2015 onward), among them the pBG vectors (KT192132) and pSEVA/pTn7 vectors.",
   "features": [
     {
-      "type": "RBS",
-      "start": 0,
-      "end": 85,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "BCD2"
-        ],
-        "synonym": [
-          "BCD2 bicistronic design",
-          "bicistronic design 2",
-          "BCD2 bicistronic linker"
-        ],
-        "note": [
-          "85 bp placed directly before the start codon of the gene to be expressed. The leader ORF starts at the ATG at position 33 and encodes MKAIFVLKHLNHAKEVF; its TAA stop is completed by the first base of the downstream ATG (TAATG). AGGAG motifs lie at positions 21-25 (before the leader ATG) and 73-77 (in the leader). Translation of the leader is thought to unfold mRNA structure around the downstream start codon, making expression reliable across genes. Some records annotate BCD2 without its first two or last six bases (77 bp); the element is the same."
-        ],
-        "db_xref": [
-          "SO:0000139",
-          "GenBank:KM234320"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "Shine-Dalgarno sequence"
-        ]
-      }
-    },
-    {
+      "name": "Shine-Dalgarno sequence",
       "type": "RBS",
       "start": 70,
       "end": 79,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Shine-Dalgarno sequence"
-        ],
-        "parent": [
-          "BCD2"
-        ],
-        "db_xref": [
-          "SO:0000139"
-        ],
-        "note": [
-          "The second Shine-Dalgarno sequence, inside the leader ORF, which initiates translation of the downstream gene."
-        ]
-      }
+      "note": "The second Shine-Dalgarno sequence, inside the leader ORF, which initiates translation of the downstream gene.",
+      "role": "SO:0000139"
     },
     {
+      "name": "leader Shine-Dalgarno",
       "type": "RBS",
       "start": 20,
       "end": 25,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "leader Shine-Dalgarno"
-        ],
-        "parent": [
-          "BCD2"
-        ],
-        "note": [
-          "The first Shine-Dalgarno sequence, which starts translation of the leader peptide."
-        ],
-        "db_xref": [
-          "SO:0000139"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "The first Shine-Dalgarno sequence, which starts translation of the leader peptide.",
+      "role": "SO:0000139",
+      "papers": ["pmid:29891982"]
     },
     {
+      "name": "leader peptide",
       "type": "misc_feature",
       "start": 32,
       "end": 85,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "leader peptide"
-        ],
-        "parent": [
-          "BCD2"
-        ],
-        "note": [
-          "Encodes the 17-residue leader peptide MKAIFVLKHLNHAKEVF. Its TAA stop codon is completed by the A of the ATG placed behind."
-        ],
-        "db_xref": [
-          "SO:0000236"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "Encodes the 17-residue leader peptide MKAIFVLKHLNHAKEVF. Its TAA stop codon is completed by the A of the ATG placed behind.",
+      "role": "SO:0000236",
+      "papers": ["pmid:29891982"]
     }
   ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "corynebacterium",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "KM234320 (Boolean integrase logic vector AND gate BCD-RFP, 2015) 605..689, identical over 85 bp; the earliest of about 50 exact GenBank deposits (2015 onward), among them the pBG vectors (KT192132) and pSEVA/pTn7 vectors."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "In Pseudomonas putida, BCD2 placed before the gene aroB raised the yield of the product made by its pathway, para-aminobenzoic acid.",
+      "says": "In Pseudomonas putida, BCD2 placed before the gene aroB raised the yield of the product made by its pathway, para-aminobenzoic acid.",
       "value": {
-        "hosts": [
-          "Pseudomonas putida KT2440"
-        ]
+        "hosts": ["Pseudomonas putida KT2440"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "41029715",
-        "doi": "10.1186/s13036-025-00553-5",
-        "quote": "controlling expression of aroB with BCD2 in strain S12-4 resulted in an increase of 78% in product titer normalized to culture density compared to S12",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:41029715",
+      "quote": "controlling expression of aroB with BCD2 in strain S12-4 resulted in an increase of 78% in product titer normalized to culture density compared to S12",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     },
     {
       "id": "works_in_corynebacterium",
       "type": "host_range",
-      "label": "BCD2 starts translation in Corynebacterium glutamicum, but there it was no stronger than BCD8 and BCD12, the weak and medium elements of E. coli.",
+      "says": "BCD2 starts translation in Corynebacterium glutamicum, but there it was no stronger than BCD8 and BCD12, the weak and medium elements of E. coli.",
       "value": {
-        "hosts": [
-          "Corynebacterium glutamicum"
-        ]
+        "hosts": ["Corynebacterium glutamicum"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "41543490",
-        "doi": "10.1111/1751-7915.70299",
-        "quote": "they all showed the same strength in C. glutamicum (Figure 3b)",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:41543490",
+      "quote": "they all showed the same strength in C. glutamicum (Figure 3b)",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     }
-  ]
+  ],
+  "references": ["pmid:23474465", "pmid:29891982", "pmid:41029715", "pmid:41543490"]
 }

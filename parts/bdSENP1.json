@@ -1,169 +1,70 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "bdSENP1",
-  "locus": "bdSENP1",
-  "id": "bdSENP1",
+  "name": "bdSENP1",
+  "synonyms": ["Brachypodium distachyon SENP1", "bdSENP1 protease"],
   "description": "Protease that removes the bdSUMO tag, cutting right after the tag. It works in the cold and in high salt, also on tagged proteins still bound to the column. This is the catalytic domain.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["e_coli", "plants"],
+  "links": {
+    "cognate": ["bdSUMO"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Residues 242-481 of the 481 aa protein, the catalytic domain.",
+  "role": "SO:0000417",
+  "records": ["UniProt:I1HF82", "NCBI:XP_003567671.1"],
+  "molecule": "protein",
   "sequence": "KEEVPEPFVPLTDEDEDNVRHALGGRKRSETLSVHEASNIVITREILQCLNDKEWLNDEVINLYLELLKERELREPNKFLKCHFFNTFFYKKLINGGYDYKSVRRWTTKRKLGYNLIDCDKIFVPIHKDVHWCLAVINIKEKKFQYLDSLGYMDMKALRILAKYLVDEVKDKSGKQIDVHAWKQEGVQNLPLQENGWDCGMFMLKYIDFYSRDMELVFGQKHMSYFRRRTAKEILDLKAG",
-  "references": [
-    {
-      "authors": "Frey S, Görlich D",
-      "title": "A new set of highly efficient, tag-cleaving proteases for purifying recombinant proteins.",
-      "journal": "J Chromatogr A. 2014;1337:95-105",
-      "pubmed_id": "24636565",
-      "comment": "doi:10.1016/j.chroma.2014.02.029"
-    },
-    {
-      "authors": "Frey S, Görlich D",
-      "title": "Purification of protein complexes of defined subunit stoichiometry using a set of orthogonal, tag-cleaving proteases.",
-      "journal": "J Chromatogr A. 2014;1337:106-15",
-      "pubmed_id": "24636567",
-      "comment": "doi:10.1016/j.chroma.2014.02.030"
-    },
-    {
-      "authors": "Islam MR, Choi S, Muthamilselvan T, Shin K, Hwang I",
-      "title": "In Vivo Removal of N-Terminal Fusion Domains From Recombinant Target Proteins Produced in Nicotiana benthamiana.",
-      "journal": "Front Plant Sci. 2020;11:440",
-      "pubmed_id": "32328082",
-      "comment": "doi:10.3389/fpls.2020.00440"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 240,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "bdSENP1"
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:I1HF82",
-          "NCBI:XP_003567671.1"
-        ],
-        "synonym": [
-          "Brachypodium distachyon SENP1",
-          "bdSENP1 protease"
-        ],
-        "cognate": [
-          "bdSUMO"
-        ],
-        "note": [
-          "Residues 242-481 of the 481 aa protein, the catalytic domain."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "plants"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI XP_003567671.1 (ubiquitin-like-specific protease ESD4, Brachypodium distachyon, 481 aa) residues 242..481, identical over 240 aa. These are the residues Islam et al. used as the catalytic region."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI XP_003567671.1 (ubiquitin-like-specific protease ESD4, Brachypodium distachyon, 481 aa) residues 242..481, identical over 240 aa. These are the residues Islam et al. used as the catalytic region.",
+  "statements": [
     {
       "id": "salt",
       "type": "conditions",
-      "label": "More active and far more salt tolerant than yeast Ulp1, it removes tags even in 1 M NaCl.",
+      "says": "More active and far more salt tolerant than yeast Ulp1, it removes tags even in 1 M NaCl.",
       "value": {
         "salt": "1 M NaCl"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "24636565",
-        "quote": "bdSENP1, is even more active and far more salt tolerant than its yeast ortholog scUlp1, allowing efficient tag removal also in high salt buffers containing, e.g. 1M NaCl",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.chroma.2014.02.029"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:24636565",
+      "quote": "bdSENP1, is even more active and far more salt tolerant than its yeast ortholog scUlp1, allowing efficient tag removal also in high salt buffers containing, e.g. 1M NaCl",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which buffer to use",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "on_column",
       "type": "conditions",
-      "label": "It is suited to cutting tags off on the column at 4 °C.",
+      "says": "It is suited to cutting tags off on the column at 4 °C.",
       "value": {
         "temperature": "4 °C"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "24636567",
-        "quote": "We introduce scAtg4 and xlUsp2 as very good and bdSENP1, bdNEDP1 as well as ssNEDP1 as ideal proteases for on-column cleavage at 4°C.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.chroma.2014.02.030"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:24636567",
+      "quote": "We introduce scAtg4 and xlUsp2 as very good and bdSENP1, bdNEDP1 as well as ssNEDP1 as ideal proteases for on-column cleavage at 4°C.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to use it",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "plants",
       "type": "application",
-      "label": "Made together with a bdSUMO fusion in Nicotiana benthamiana plants, it released the target protein in the leaf cells.",
+      "says": "Made together with a bdSUMO fusion in Nicotiana benthamiana plants, it released the target protein in the leaf cells.",
       "value": {
         "host": "Nicotiana benthamiana plants"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "32328082",
-        "quote": "bdSENP1 proteolytically removed the N-terminal domains together with the bdSUMO domain from the recombinant proteins in the ER",
-        "quote_source": "primary",
-        "section": "Conclusion",
-        "doi": "10.3389/fpls.2020.00440"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:32328082",
+      "quote": "bdSENP1 proteolytically removed the N-terminal domains together with the bdSUMO domain from the recombinant proteins in the ER",
+      "section": "Conclusion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "works in plants",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:24636565", "pmid:24636567", "pmid:32328082"]
 }

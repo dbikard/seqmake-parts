@@ -1,129 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "AAV1_cap",
-  "locus": "AAV1_cap",
-  "id": "AAV1_cap",
+  "name": "AAV1 cap",
+  "synonyms": ["AAV1 VP1", "AAV1 capsid protein", "cap1"],
   "description": "Capsid protein of adeno-associated virus 1, for packaging plasmids that make AAV1 vectors. In mice, AAV1 vectors delivered genes to muscle better than AAV2 vectors did, while AAV2 was better in the liver.",
-  "molecule_type": "protein",
-  "part_type": "viral_protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "viral_protein",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["AAV2_Rep78", "AAV2_Rep52"]
   },
+  "genbank_type": "CDS",
+  "note": "The sequence is that of VP1. The AAV6 capsid protein differs from it at six residues.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9WBP8", "NCBI:AAD27757.1"],
+  "molecule": "protein",
   "sequence": "MAADGYLPDWLEDNLSEGIREWWDLKPGAPKPKANQQKQDDGRGLVLPGYKYLGPFNGLDKGEPVNAADAAALEHDKAYDQQLKAGDNPYLRYNHADAEFQERLQEDTSFGGNLGRAVFQAKKRVLEPLGLVEEGAKTAPGKKRPVEQSPQEPDSSSGIGKTGQQPAKKRLNFGQTGDSESVPDPQPLGEPPATPAAVGPTTMASGGGAPMADNNEGADGVGNASGNWHCDSTWLGDRVITTSTRTWALPTYNNHLYKQISSASTGASNDNHYFGYSTPWGYFDFNRFHCHFSPRDWQRLINNNWGFRPKRLNFKLFNIQVKEVTTNDGVTTIANNLTSTVQVFSDSEYQLPYVLGSAHQGCLPPFPADVFMIPQYGYLTLNNGSQAVGRSSFYCLEYFPSQMLRTGNNFTFSYTFEEVPFHSSYAHSQSLDRLMNPLIDQYLYYLNRTQNQSGSAQNKDLLFSRGSPAGMSVQPKNWLPGPCYRQQRVSKTKTDNNNSNFTWTGASKYNLNGRESIINPGTAMASHKDDEDKFFPMSGVMIFGKESAGASNTALDNVMITDEEEIKATNPVATERFGTVAVNFQSSSTDPATGDVHAMGALPGMVWQDRDVYLQGPIWAKIPHTDGHFHPSPLMGGFGLKNPPPQILIKNTPVPANPPAEFSATKFASFITQYSTGQVSVEIEWELQKENSKRWNPEVQYTSNYAKSANVDFTVDNNGLYTEPRPIGTRYLTRPL",
-  "references": [
-    {
-      "authors": "Xiao W, Chirmule N, Berta SC, McCullough B, Gao G, Wilson JM",
-      "title": "Gene therapy vectors based on adeno-associated virus type 1.",
-      "journal": "J Virol. 1999;73(5):3994-4003",
-      "pubmed_id": "10196295",
-      "comment": "doi:10.1128/JVI.73.5.3994-4003.1999"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 736,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "AAV1 cap"
-        ],
-        "synonym": [
-          "AAV1 VP1",
-          "AAV1 capsid protein",
-          "cap1"
-        ],
-        "note": [
-          "The sequence is that of VP1. The AAV6 capsid protein differs from it at six residues."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q9WBP8",
-          "NCBI:AAD27757.1"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "AAV2 Rep78",
-          "AAV2 Rep52"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AF063497 (adeno-associated virus 1 genome; Xiao et al. 1999) CDS 2223..4433, protein AAD27757.1, identical over 736 aa; UniProt Q9WBP8 is this sequence."
-  },
-  "functional_claims": [
+  "sequence_source": "AF063497 (adeno-associated virus 1 genome; Xiao et al. 1999) CDS 2223..4433, protein AAD27757.1, identical over 736 aa; UniProt Q9WBP8 is this sequence.",
+  "statements": [
     {
       "id": "muscle",
       "type": "application",
-      "label": "In mice, AAV1-based vectors were more efficient than AAV2-based vectors in muscle; AAV2 was more efficient in liver.",
+      "says": "In mice, AAV1-based vectors were more efficient than AAV2-based vectors in muscle; AAV2 was more efficient in liver.",
       "value": {
         "species": "mouse",
         "better_than_AAV2_in": "muscle",
         "worse_than_AAV2_in": "liver"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "10196295",
-        "doi": "10.1128/JVI.73.5.3994-4003.1999",
-        "quote": "Both AAV-1- and AAV-2-based vectors transduced murine liver and muscle in vivo; AAV-1 was more efficient for muscle, while AAV-2 transduced liver more efficiently.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:10196295",
+      "quote": "Both AAV-1- and AAV-2-based vectors transduced murine liver and muscle in vivo; AAV-1 was more efficient for muscle, while AAV-2 transduced liver more efficiently.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Decides the choice of serotype",
-      "source_read": "abstract",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "neutralization",
       "type": "caveat",
-      "label": "After injection into mouse muscle, antibodies against an AAV1 or AAV2 vector blocked a second dose of the same serotype, but did not substantially cross-neutralize the other.",
+      "says": "After injection into mouse muscle, antibodies against an AAV1 or AAV2 vector blocked a second dose of the same serotype, but did not substantially cross-neutralize the other.",
       "value": {
         "species": "mouse",
         "route": "skeletal muscle"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "10196295",
-        "doi": "10.1128/JVI.73.5.3994-4003.1999",
-        "quote": "these responses prevented readministration of the same serotype but did not substantially cross-neutralize the other serotype",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:10196295",
+      "quote": "these responses prevented readministration of the same serotype but did not substantially cross-neutralize the other serotype",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Matters when a second dose is planned",
-      "source_read": "abstract",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:10196295"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q9WBP8",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 90
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -179,13 +117,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:Q9WBP8",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 90
-  }
+  ]
 }

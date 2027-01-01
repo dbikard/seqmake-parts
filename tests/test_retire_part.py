@@ -1,14 +1,14 @@
 import json
 
 from plasmidpedia.author.retire import retire
+from plasmidpedia.parts import read_part, write_part
 
 
 def _write(root, slug, label, syn=(), **links):
     d = root / "parts"
     d.mkdir(parents=True, exist_ok=True)
     q = {"label": [label], "synonym": list(syn), **{k: [v] for k, v in links.items()}}
-    (d / f"{slug}.json").write_text(json.dumps({"slug": slug, "sequence": "ACGT",
-                                                "features": [{"type": "promoter", "qualifiers": q}]}))
+    write_part({"slug": slug, "sequence": "ACGT", "features": [{"type": "promoter", "qualifiers": q}]}, root=root)
     (d / f"{slug}.gb").write_text("LOCUS")
     (d / f"{slug}.md").write_text(f"see [x]({slug}.md)" if slug == "C" else "")
 
@@ -21,7 +21,7 @@ def test_retire_folds_names_deletes_files_and_reports_links(tmp_path):
     (tmp_path / "data" / "retired.json").write_text("{}")
     left = retire("A", "a second record of B", "B", root=tmp_path, today="2026-12-03")
     assert not list(tmp_path.glob("parts/A.*"))
-    b = json.loads((tmp_path / "parts/B.json").read_text())
+    b = read_part("B", tmp_path)
     assert b["features"][0]["qualifiers"]["synonym"] == ["A old", "A-alt"]   # "taken" is C's name
     r = json.loads((tmp_path / "data" / "retired.json").read_text())
     assert r["A"] == {"name": "A old", "retired": "2026-12-03", "replaced_by": "B",

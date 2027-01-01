@@ -17,7 +17,7 @@ from jsonschema import Draft202012Validator
 
 from plasmidpedia.model import cited_papers, key_facts, replicons
 from plasmidpedia.model.ontology import so_for
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.paths import SCHEMA
 
 PART_SCHEMA = SCHEMA / "part.schema.json"
@@ -43,7 +43,7 @@ def _page_problems(f: Path, data: dict) -> list[str]:
     cites = any((c.get("source") or {}).keys() & {"pmid", "doi", "url"} for c in data.get("functional_claims") or [])
     return [f"{f.name}: a part with a written page {why}" for wrong, why in (
         (not text.strip(), "has an empty one"),
-        (not source and not prov.get("closest_deposit"), "needs a provenance.sequence_source"),
+        (not source and not prov.get("closest_deposit"), "needs a sequence_source"),
         (not any(r.get("title") or r.get("pubmed_id") for r in data.get("references") or []), "needs a reference"),
         (not cites and not re.search(r"PMID|doi", text), "cites no paper, neither there nor in a statement"),
     ) if wrong]
@@ -84,7 +84,6 @@ def _so_coverage_problems(name: str, data: dict) -> list[str]:
 
 
 _ANALYSIS_STATES = ("pending", "verified", "sources-pending", "flagged")
-_LEVELS = ("low", "medium", "high")
 
 
 def _claim_verification_problems(name: str, data: dict) -> list[str]:
@@ -98,8 +97,6 @@ def _claim_verification_problems(name: str, data: dict) -> list[str]:
       cites that source -- so the site's trust marker means a real verification happened.
     * ``sources-pending`` (the source could not be reached) must cite a source to fetch,
       and waits for somebody who has access to the paper.
-    * once a claim has been analysed (status != pending) it carries a ``usefulness``
-      score (low/medium/high) -- the cross-check pass always scores it.
 
     Applies to every part."""
     out: list[str] = []
@@ -134,11 +131,6 @@ def _claim_verification_problems(name: str, data: dict) -> list[str]:
             out.append(f"{name}: claim {cid!r} is 'sources-pending' but cites no source "
                        f"to fetch (pmid/doi/url)")
 
-        if status and status != "pending":
-            u = c.get("usefulness")
-            if u not in _LEVELS:
-                out.append(f"{name}: claim {cid!r} is analysed ({status}) but has no "
-                           f"valid usefulness score (low/medium/high; got {u!r})")
     return out
 
 
@@ -245,14 +237,37 @@ def _coordinate_problems(name: str, data: dict) -> list[str]:
     return out
 
 
+def _where(err) -> str:
+    place = "".join(f"[{x}]" if isinstance(x, int) else f".{x}" for x in err.absolute_path).lstrip(".")
+    return f"{place}: {err.message}" if place else err.message
+
+
+def _paper_problems(part: dict) -> list[str]:
+    """A paper that the part or a feature names is one of the part's references."""
+    references = part.get("references", [])
+    return [f"{x['name']!r} cites {p}, which is not in the references" for x in (part, *part.get("features", [])) for p in x.get("papers", [])
+            if (p not in references if isinstance(p, str) else p > len(references))]
+
+
+def _link_problems(part: dict, names: dict[str, str]) -> list[str]:
+    """A link is the slug of the other part, not its name."""
+    linked = [*part.get("links", {}).items(), *(("regulated_by", f["regulated_by"]) for f in part.get("features", []) if "regulated_by" in f)]
+    return [f"links.{kind}: write {names[x.lower()]!r}, the slug of {x!r}" for kind, to in linked for x in ([to] if isinstance(to, str) else to)
+            if x not in names.values() and x.lower() in names]
+
+
 def problems() -> list[str]:
+    names = {json.loads(f.read_text(encoding="utf-8")).get("name", "").lower(): f.stem for f in part_files()}
     validator = Draft202012Validator(json.loads(PART_SCHEMA.read_text(encoding="utf-8")))
     hosts = host_vocab()
     types = part_types()
     out: list[str] = []
     for f in part_files():
-        data = json.loads(f.read_text(encoding="utf-8"))
-        out += [f"{f.name}: {err.message}" for err in validator.iter_errors(data)]
+        part = json.loads(f.read_text(encoding="utf-8"))
+        if wrong := [_where(err) for err in validator.iter_errors(part)] or _paper_problems(part) + _link_problems(part, names):
+            out += [f"{f.name}: {x}" for x in wrong]
+            continue            # the other checks read the record, which needs a well-formed file
+        data = read_file(f)
         if data.get("slug") != f.stem:
             out.append(f"{f.name}: slug {data.get('slug')!r} is not the name of the file")
         out += _page_problems(f, data)
@@ -283,7 +298,7 @@ def main() -> None:
         sys.exit(1)
     print(f"part JSON validation passed ({n} files clean).")
     no_hosts = sorted(jf.stem for jf in part_files()
-                      if "hosts" not in json.loads(jf.read_text(encoding="utf-8")))
+                      if "hosts" not in read_file(jf))
     if no_hosts:
         # Optional field: reported, not failed (the site's Organism filter misses them).
         print(f"note: {len(no_hosts)} part(s) carry no 'hosts' "

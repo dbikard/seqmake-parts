@@ -1,94 +1,38 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "beta-catenin_human",
-  "locus": "beta-catenin_hum",
-  "id": "beta-catenin_hum",
+  "name": "beta-catenin (human)",
+  "synonyms": ["CTNNB1", "CTNNB1 (human)", "human beta-catenin", "catenin beta-1"],
   "description": "Protein of the Wnt pathway that enters the nucleus and turns on genes together with TCF factors. Many plasmids carry a point mutant, such as S33Y or S45Y, that stays active.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["BC2_tag"]
   },
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P35222"],
+  "molecule": "protein",
   "sequence": "MATQADLMELDMAMEPDRKAAVSHWQQQSYLDSGIHSGATTTAPSLSGKGNPEEEDVDTSQVLYEWEQGFSQSFTQEQVADIDGQYAMTRAQRVRAAMFPETLDEGMQIPSTQFDAAHPTNVQRLAEPSQMLKHAVVNLINYQDDAELATRAIPELTKLLNDEDQVVVNKAAVMVHQLSKKEASRHAIMRSPQMVSAIVRTMQNTNDVETARCTAGTLHNLSHHREGLLAIFKSGGIPALVKMLGSPVDSVLFYAITTLHNLLLHQEGAKMAVRLAGGLQKMVALLNKTNVKFLAITTDCLQILAYGNQESKLIILASGGPQALVNIMRTYTYEKLLWTTSRVLKVLSVCSSNKPAIVEAGGMQALGLHLTDPSQRLVQNCLWTLRNLSDAATKQEGMEGLLGTLVQLLGSDDINVVTCAAGILSNLTCNNYKNKMMVCQVGGIEALVRTVLRAGDREDITEPAICALRHLTSRHQEAEMAQNAVRLHYGLPVVVKLLHPPSHWPLIKATVGLIRNLALCPANHAPLREQGAIPRLVQLLVRAHQDTQRRTSMGGTQQQFVEGVRMEEIVEGCTGALHILARDVHNRIVIRGLNTIPLFVQLLYSPIENIQRVAAGVLCELAQDKEAAEAIEAEGATAPLTELLHSRNEGVATYAAAVLFRMSEDKPQDYKKRLSVELTSSLFRTEPMAWNETADLGLDIGAQGEPLGYRQDDPSYRSFHSGGYGQDALGMDPMMEHEMGGHHPGADYPVDGLPDLGHAQDLMDGLPPGDSNQLAWFDTDL",
-  "references": [
-    {
-      "authors": "Min Q, Molina L, Li J, Adebayo Michael AO, Russell JO, Preziosi ME, Singh S, Poddar M, Matz-Soja M, Ranganathan S, Bell AW, Gebhardt R, Gaunitz F, Yu J, Tao J, Monga SP",
-      "title": "β-Catenin and Yes-Associated Protein 1 Cooperate in Hepatoblastoma Pathogenesis.",
-      "journal": "Am J Pathol. 2019;189(5):1091-1104",
-      "pubmed_id": "30794807",
-      "comment": "doi:10.1016/j.ajpath.2019.02.002"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 781,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "beta-catenin (human)"
-        ],
-        "synonym": [
-          "CTNNB1",
-          "CTNNB1 (human)",
-          "human beta-catenin",
-          "catenin beta-1"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P35222"
-        ],
-        "component": [
-          "BC2 tag"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P35222 (CTNB1_HUMAN), the whole 781 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P35222 (CTNB1_HUMAN), the whole 781 aa.",
+  "statements": [
     {
       "id": "active_mutants",
       "type": "mechanism",
-      "label": "With active YAP1, the S33Y and S45Y mutants turn on Wnt signaling and cause liver tumors (hepatoblastoma) in mice.",
+      "says": "With active YAP1, the S33Y and S45Y mutants turn on Wnt signaling and cause liver tumors (hepatoblastoma) in mice.",
       "value": {
-        "mutants": [
-          "S33Y",
-          "S45Y"
-        ],
+        "mutants": ["S33Y", "S45Y"],
         "partner": "YAP1 S127A"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30794807",
-        "doi": "10.1016/j.ajpath.2019.02.002",
-        "quote": "Co-expression of S33Y/S45Y-β-catenin and S127A-YAP1 led to activation of Yap and Wnt signaling and development of HB, with 100% mortality by 13 to 14 weeks.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30794807",
+      "quote": "Co-expression of S33Y/S45Y-β-catenin and S127A-YAP1 led to activation of Yap and Wnt signaling and development of HB, with 100% mortality by 13 to 14 weeks.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells what the mutants on plasmids do",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:30794807"]
 }

@@ -1,160 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "H1_TO_promoter",
-  "locus": "H1_TO_promoter",
-  "id": "H1_TO_promoter",
+  "name": "H1/TO promoter",
+  "synonyms": ["H1-2O2 promoter", "H1TO promoter", "tet-inducible H1 promoter", "H1/tetO promoter"],
   "description": "Inducible version of the human H1 promoter for making shRNAs. Two tet operators next to its TATA box let the repressor TetR keep it off until doxycycline is added, so the cells must also express TetR.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["tetO2"],
+    "regulated_by": ["tetR"]
   },
+  "genbank_type": "promoter",
+  "note": "The 3' part of the human H1 RNA promoter (its first 48 bp match the H1 promoter) with one tetO2 operator just upstream of the TATA box and a second just downstream. Doxycycline-regulated H1 promoters for inducible siRNA expression were described by van de Wetering et al. 2003; which deposit of that design this form matches is not checked.",
+  "role": "SO:0000167",
+  "records": ["GenBank:KM519787"],
+  "papers": ["pmid:12776180"],
+  "molecule": "DNA",
   "sequence": "ATATTTGCATGTCGCTATGTGTTCTGGGAAATCACCATAAACGTGAAATCCCTATCAGTGATAGAGACTTATAAGTTCCCTATCAGTGATAGAGA",
-  "references": [
-    {
-      "authors": "van de Wetering M, Oving I, Muncan V, Pon Fong MT, Brantjes H, van Leenen D, Holstege FC, Brummelkamp TR, Agami R, Clevers H",
-      "title": "Specific inhibition of gene expression using a stably integrated, inducible small-interfering-RNA vector.",
-      "journal": "EMBO Rep. 2003;4(6):609-15",
-      "pubmed_id": "12776180",
-      "comment": "doi:10.1038/sj.embor.embor865"
-    },
-    {
-      "authors": "Henriksen JR, Løkke C, Hammerø M, Geerts D, Versteeg R, Flaegstad T, Einvik C",
-      "title": "Comparison of RNAi efficiency mediated by tetracycline-responsive H1 and U6 promoter variants in mammalian cell lines.",
-      "journal": "Nucleic Acids Res. 2007;35(9):e67",
-      "pubmed_id": "17426119",
-      "comment": "doi:10.1093/nar/gkm193"
-    }
-  ],
+  "sequence_source": "GenBank KM519787 (cloning vector pH1TO-hEF1a-TetR-2A-TagBFP-2A-Bla; 2014) 4609..4703, identical over 95 bp, the oldest exact deposit found; also KM519788 and MH777596/MH777597.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 95,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "H1/TO promoter"
-        ],
-        "synonym": [
-          "H1-2O2 promoter",
-          "H1TO promoter",
-          "tet-inducible H1 promoter",
-          "H1/tetO promoter"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:KM519787"
-        ],
-        "note": [
-          "The 3' part of the human H1 RNA promoter (its first 48 bp match the H1 promoter) with one tetO2 operator just upstream of the TATA box and a second just downstream. Doxycycline-regulated H1 promoters for inducible siRNA expression were described by van de Wetering et al. 2003; which deposit of that design this form matches is not checked."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "tetO2"
-        ],
-        "regulated_by": [
-          "TetR"
-        ]
-      }
-    },
-    {
+      "name": "TATA box",
       "type": "regulatory",
       "start": 69,
       "end": 73,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TATA box"
-        ],
-        "parent": [
-          "H1/TO promoter"
-        ],
-        "regulatory_class": [
-          "TATA_box"
-        ],
-        "note": [
-          "TATA box at the position of the H1 promoter's TATA box (X16612 345..348)."
-        ]
-      }
+      "regulatory_class": "TATA_box",
+      "note": "TATA box at the position of the H1 promoter's TATA box (X16612 345..348)."
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 48,
       "end": 67,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "H1/TO promoter"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 76,
       "end": 95,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "H1/TO promoter"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "role": "SO:0000057"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank KM519787 (cloning vector pH1TO-hEF1a-TetR-2A-TagBFP-2A-Bla; 2014) 4609..4703, identical over 95 bp, the oldest exact deposit found; also KM519788 and MH777596/MH777597."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Doxycycline switches on shRNA production from the H1 promoter with two tet operators, which TetR keeps off without it.",
+      "says": "Doxycycline switches on shRNA production from the H1 promoter with two tet operators, which TetR keeps off without it.",
       "value": {
         "inducer": "doxycycline",
         "concentration": "1 μg/ml",
         "repressor": "TetR",
         "mode": "de-repression"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17426119",
-        "doi": "10.1093/nar/gkm193",
-        "quote": "This inducible promoter shows tight shRNA repression in absence of dox in all tested cell lines (Figure 3). Addition of 1 μg/ml dox induces shRNA expression",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:17426119",
+      "quote": "This inducible promoter shows tight shRNA repression in absence of dox in all tested cell lines (Figure 3). Addition of 1 μg/ml dox induces shRNA expression",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:12776180", "pmid:17426119"]
 }

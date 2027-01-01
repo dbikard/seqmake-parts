@@ -1,171 +1,80 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Sfp",
-  "locus": "Sfp",
-  "id": "Sfp",
+  "name": "Sfp",
+  "synonyms": ["Sfp phosphopantetheinyl transferase", "Sfp synthase", "PPTase Sfp"],
   "description": "Enzyme from Bacillus subtilis that attaches a dye, biotin or other small molecule to a protein carrying the ybbR or S6 tag. The small molecule must be supplied as a coenzyme A conjugate. Labelling takes 15 to 30 minutes.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["ybbR_tag", "S6_tag"]
   },
+  "genbank_type": "CDS",
+  "note": "4'-phosphopantetheinyl transferase.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P39135"],
+  "molecule": "protein",
   "sequence": "MKIYGIYMDRPLSQEENERFMSFISPEKREKCRRFYHKEDAHRTLLGDVLVRSVISRQYQLDKSDIRFSTQEYGKPCIPDLPDAHFNISHSGRWVICAFDSQPIGIDIEKTKPISLEIAKRFFSKTEYSDLLAKDKDEQTDYFYHLWSMKESFIKQEGKGLSLPLDSFSVRLHQDGQVSIELPDSHSPCYIKTYEVDPGYKMAVCAAHPDFPEDITMVSYEELL",
-  "references": [
-    {
-      "authors": "Yin J, Straight PD, McLoughlin SM, Zhou Z, Lin AJ, Golan DE, Kelleher NL, Kolter R, Walsh CT",
-      "title": "Genetically encoded short peptide tag for versatile protein labeling by Sfp phosphopantetheinyl transferase.",
-      "journal": "Proc Natl Acad Sci U S A. 2005;102(44):15815-20",
-      "pubmed_id": "16236721",
-      "comment": "doi:10.1073/pnas.0507705102"
-    },
-    {
-      "authors": "Yin J, Lin AJ, Golan DE, Walsh CT",
-      "title": "Site-specific protein labeling by Sfp phosphopantetheinyl transferase.",
-      "journal": "Nat Protoc. 2006;1(1):280-5",
-      "pubmed_id": "17406245",
-      "comment": "doi:10.1038/nprot.2006.43"
-    },
-    {
-      "authors": "Zhou Z, Cironi P, Lin AJ, Xu Y, Hrvatin S, Golan DE, Silver PA, Walsh CT, Yin J",
-      "title": "Genetically encoded short peptide tags for orthogonal protein labeling by Sfp and AcpS phosphopantetheinyl transferases.",
-      "journal": "ACS Chem Biol. 2007;2(5):337-46",
-      "pubmed_id": "17465518",
-      "comment": "doi:10.1021/cb700054k"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 224,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Sfp"
-        ],
-        "synonym": [
-          "Sfp phosphopantetheinyl transferase",
-          "Sfp synthase",
-          "PPTase Sfp"
-        ],
-        "note": [
-          "4'-phosphopantetheinyl transferase."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P39135"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "cognate": [
-          "ybbR tag",
-          "S6 tag"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P39135 (SFP_BACSU, 4'-phosphopantetheinyl transferase of Bacillus subtilis), the whole 224 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P39135 (SFP_BACSU, 4'-phosphopantetheinyl transferase of Bacillus subtilis), the whole 224 aa.",
+  "statements": [
     {
       "id": "ybbr",
       "type": "application",
-      "label": "Sfp attaches small molecules given as coenzyme A conjugates to the ybbR tag, at either end of a protein or in a loop.",
+      "says": "Sfp attaches small molecules given as coenzyme A conjugates to the ybbR tag, at either end of a protein or in a loop.",
       "value": {
         "tag": "ybbR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "16236721",
-        "doi": "10.1073/pnas.0507705102",
-        "quote": "Here we demonstrate that the ybbR tag can be fused to the N or C termini of target proteins or inserted in a flexible loop in the middle of a target protein for site-specific protein labeling by Sfp.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:16236721",
+      "quote": "Here we demonstrate that the ybbR tag can be fused to the N or C termini of target proteins or inserted in a flexible loop in the middle of a target protein for site-specific protein labeling by Sfp.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Main use of the enzyme",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "time",
       "type": "conditions",
-      "label": "Labelling in lysates or on live cells takes 15 to 30 minutes.",
+      "says": "Labelling in lysates or on live cells takes 15 to 30 minutes.",
       "value": {
         "time": "15-30 min"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17406245",
-        "doi": "10.1038/nprot.2006.43",
-        "quote": "Labeling of the PCP- or the ybbR-tagged proteins in cell lysates or on cell surfaces should require only 15-30 min.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:17406245",
+      "quote": "Labeling of the PCP- or the ybbR-tagged proteins in cell lysates or on cell surfaces should require only 15-30 min.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "sets the length of the labelling step",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "s6",
       "type": "recognition_specificity",
-      "label": "Sfp labels the S6 tag 442 times more efficiently than the enzyme AcpS does.",
+      "says": "Sfp labels the S6 tag 442 times more efficiently than the enzyme AcpS does.",
       "value": {
         "tag": "S6"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17465518",
-        "doi": "10.1021/cb700054k",
-        "quote": "kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:17465518",
+      "quote": "kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "shows which tag suits this enzyme and that AcpS can be used beside it",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:16236721", "pmid:17406245", "pmid:17465518"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P39135",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 148
+  },
   "uniprot_features": [
     {
       "type": "binding",
@@ -194,13 +103,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P39135",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 148
-  }
+  ]
 }

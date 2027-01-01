@@ -5,7 +5,7 @@ from plasmidpedia.check.library import cited_only
 from plasmidpedia.check.references import differences
 
 REAL = {"title": "Complete sequence of pSC101.", "year": "1984", "authors": ["Bernardi", "Müller"], "doi": "10.1093/nar/12.24.9415"}
-REF = {"title": "Complete sequence of pSC101", "authors": "Bernardi A, Mueller B", "journal": "Nucleic Acids Res. (1984)", "comment": "doi:10.1093/nar/12.24.9415"}
+REF = {"title": "Complete sequence of pSC101", "authors": "Bernardi A, Mueller B", "journal": "Nucleic Acids Res. (1984)", "doi": "10.1093/nar/12.24.9415"}
 
 
 def test_a_correct_reference_passes():
@@ -16,7 +16,7 @@ def test_a_wrong_title_author_year_or_doi_is_told():
     assert "title" in differences({**REF, "title": "Random mutagenesis of the Pm promoter as a strategy"}, REAL)[0]
     assert "authors" in differences({**REF, "authors": "Bernardi A, Smith B"}, REAL)[0]
     assert "year" in differences({**REF, "journal": "Nucleic Acids Res. (1991)"}, REAL)[0]
-    assert differences({**REF, "comment": "doi:10.1234/wrong"}, REAL) == ["DOI 10.1234/wrong is 10.1093/nar/12.24.9415"]
+    assert differences({**REF, "doi": "10.1234/wrong"}, REAL) == ["DOI 10.1234/wrong is 10.1093/nar/12.24.9415"]
 
 
 def test_a_paper_that_only_a_claim_cites_is_told():

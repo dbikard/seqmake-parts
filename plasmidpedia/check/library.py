@@ -57,7 +57,7 @@ from Bio.Seq import Seq
 from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.model.promoter_boxes import predict
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, local_aligner, reverse_complement
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.paths import DATA, ROOT
 
 LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate", "related")
@@ -79,7 +79,7 @@ def load_parts(root: Path = ROOT) -> list[dict]:
     synonyms), type, sequence, features, links, and whether it is sourced and has a page."""
     out = []
     for jf in part_files(root):
-        d = json.loads(jf.read_text(encoding="utf-8"))
+        d = read_file(jf)
         feats = d["features"]
         main = next(f for f in feats if "parent" not in f["qualifiers"])
         q = main["qualifiers"]
@@ -385,10 +385,7 @@ def check_subfeatures(parts: list[dict]) -> list[str]:
         for f in p["features"]:
             par = (f["qualifiers"].get("parent") or [None])[0]
             if par is None:
-                if f is not p["main"]:
-                    out.append(f"[subfeature] {p['name']}: {(f['qualifiers'].get('label') or ['?'])[0]!r} names no parent, so it "
-                               f"counts as a second whole part: add \"parent\": [\"{p['name']}\"]")
-                continue
+                continue                # the part itself
             label = (f["qualifiers"].get("label") or ["?"])[0]
             if par not in spans:
                 out.append(f"[subfeature] {p['name']}: {label!r} names parent {par!r}, "

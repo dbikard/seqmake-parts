@@ -1,192 +1,78 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PpstS",
-  "locus": "PpstS",
-  "id": "PpstS",
+  "name": "PpstS",
+  "synonyms": ["pstS promoter", "phoS promoter"],
   "description": "E. coli promoter that switches on when phosphate runs out. The regulator PhoB of the cell activates it, so it is silent in phoB mutants.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["PhoB"]
   },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
   "sequence": "CTGTCATAAAACTGTCATATTCCTTACATATAACTGTCACCTGTTTGTCCTATTTTGCTTCTCG",
-  "references": [
-    {
-      "authors": "Makino K, Shinagawa H, Amemura M, Kimura S, Nakata A, Ishihama A",
-      "title": "Regulation of the phosphate regulon of Escherichia coli. Activation of pstS transcription by PhoB protein in vitro.",
-      "journal": "J Mol Biol. 1988;203(1):85-95",
-      "pubmed_id": "3054125",
-      "comment": "doi:10.1016/0022-2836(88)90093-9"
-    },
-    {
-      "authors": "Kimura S, Makino K, Shinagawa H, Amemura M, Nakata A",
-      "title": "Regulation of the phosphate regulon of Escherichia coli: characterization of the promoter of the pstS gene.",
-      "journal": "Mol Gen Genet. 1989;215(3):374-80",
-      "pubmed_id": "2651888",
-      "comment": "doi:10.1007/BF00427032"
-    }
-  ],
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(3911568..3911631), identical over 64 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 64,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PpstS"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U00096.3"
-        ],
-        "synonym": [
-          "pstS promoter",
-          "phoS promoter"
-        ],
-        "regulated_by": [
-          "PhoB"
-        ],
-        "note": [
-          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "pho box",
       "type": "protein_bind",
       "start": 22,
       "end": 41,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pho box"
-        ],
-        "parent": [
-          "PpstS"
-        ],
-        "note": [
-          "Binding site for PhoB."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "PhoB"
-        ],
-        "regulated_by": [
-          "PhoB"
-        ],
-        "evidence": [
-          "experimental"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:3054125"]
     },
     {
+      "name": "pho box",
       "type": "protein_bind",
       "start": 0,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pho box"
-        ],
-        "parent": [
-          "PpstS"
-        ],
-        "note": [
-          "Binding site for PhoB."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "PhoB"
-        ],
-        "regulated_by": [
-          "PhoB"
-        ],
-        "evidence": [
-          "experimental"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:3054125"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(3911568..3911631), identical over 64 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "starvation",
       "type": "inducer",
-      "label": "In Escherichia coli phosphate starvation switches it on, and PhoB is needed.",
+      "says": "In Escherichia coli phosphate starvation switches it on, and PhoB is needed.",
       "value": {
         "inducer": "phosphate starvation",
         "activator": "PhoB"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2651888",
-        "quote": "whose expression is induced by phosphate starvation and regulated positively by the PhoB protein",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/BF00427032"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2651888",
+      "quote": "whose expression is induced by phosphate starvation and regulated positively by the PhoB protein",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to switch it on",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "borders",
       "type": "sequence_feature",
-      "label": "The promoter consists of the two pho boxes and the -10 region.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "2651888",
-        "quote": "the pstS promoter was defined to include the two pho boxes and the -10 region",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/BF00427032"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The promoter consists of the two pho boxes and the -10 region.",
+      "paper": "pmid:2651888",
+      "quote": "the pstS promoter was defined to include the two pho boxes and the -10 region",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it must contain",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:3054125", "pmid:2651888"]
 }

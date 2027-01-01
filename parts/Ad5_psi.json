@@ -1,188 +1,79 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Ad5_psi",
-  "locus": "Ad5_psi",
-  "id": "Ad5_psi",
+  "name": "Ad5 psi",
+  "synonyms": ["Ad5 packaging signal", "adenovirus 5 packaging signal", "Ad5 Psi", "adenovirus packaging domain"],
   "description": "Packaging signal of human adenovirus type 5, which adenoviral vectors need so that their genome is packed into virus particles. It has to be on the vector DNA itself, next to the left ITR.",
-  "molecule_type": "DNA",
-  "part_type": "viral_element",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "viral_element",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["Ad5_ITR"]
   },
+  "genbank_type": "misc_feature",
+  "note": "Ad5 nucleotides 191-341, built of AT-rich A repeats. Gräble and Hearing 1990 map the packaging domain to Ad5 nucleotides 194-358; this form ends 17 bp short of that, at the end most vectors carry, and the boundary is not an experimentally defined one.",
+  "role": "SO:0000715",
+  "records": ["GenBank:X02996"],
+  "molecule": "DNA",
   "sequence": "GTGTACACAGGAAGTGACAATTTTCGCGCGGTTTTAGGCGGATGTTGTAGTAAATTTGGGCGTAACCGAGTAAGATTTGGCCATTTTCGCGGGAAAACTGAATAAGAGGAAGTGAAATCTGAATAATTTTGTGTTACTCATAGCGCGTAAT",
-  "references": [
-    {
-      "authors": "Hearing P, Samulski RJ, Wishart WL, Shenk T",
-      "title": "Identification of a repeated sequence element required for efficient encapsidation of the adenovirus type 5 chromosome.",
-      "journal": "J Virol. 1987;61(8):2555-8",
-      "pubmed_id": "3599182",
-      "comment": "doi:10.1128/JVI.61.8.2555-2558.1987"
-    },
-    {
-      "authors": "Gräble M, Hearing P",
-      "title": "Adenovirus type 5 packaging domain is composed of a repeated element that is functionally redundant.",
-      "journal": "J Virol. 1990;64(5):2047-56",
-      "pubmed_id": "2325200",
-      "comment": "doi:10.1128/JVI.64.5.2047-2056.1990"
-    }
-  ],
+  "sequence_source": "GenBank X02996 (adenovirus type 5, left 32% of the genome; 1985) 191..341, identical over 151 bp. M36423 (Ad5 packaging domain region; Gräble and Hearing 1990) carries the same 151 bp at 1..151, inside the span it annotates as the packaging domain (1..156); also M73260 and AC_000008 191..341.",
   "features": [
     {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 151,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Ad5 psi"
-        ],
-        "synonym": [
-          "Ad5 packaging signal",
-          "adenovirus 5 packaging signal",
-          "Ad5 Psi",
-          "adenovirus packaging domain"
-        ],
-        "db_xref": [
-          "SO:0000715",
-          "GenBank:X02996"
-        ],
-        "note": [
-          "Ad5 nucleotides 191-341, built of AT-rich A repeats. Gräble and Hearing 1990 map the packaging domain to Ad5 nucleotides 194-358; this form ends 17 bp short of that, at the end most vectors carry, and the boundary is not an experimentally defined one."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "Ad5 ITR"
-        ]
-      }
-    },
-    {
+      "name": "packaging repeat 1",
       "type": "repeat_region",
       "start": 48,
       "end": 61,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "packaging repeat 1"
-        ],
-        "parent": [
-          "Ad5 psi"
-        ],
-        "rpt_type": [
-          "direct"
-        ],
-        "db_xref": [
-          "SO:0000657"
-        ],
-        "note": [
-          "AGTAAATTTGGGC (Ad5 239..251), one of the two copies of the repeated element Hearing et al. 1987 identified as a key component of the packaging signal; one copy was sufficient for efficient packaging."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "rpt_type": ["direct"],
+      "note": "AGTAAATTTGGGC (Ad5 239..251), one of the two copies of the repeated element Hearing et al. 1987 identified as a key component of the packaging signal; one copy was sufficient for efficient packaging.",
+      "evidence": "experimental",
+      "role": "SO:0000657",
+      "papers": ["pmid:3599182"]
     },
     {
+      "name": "packaging repeat 2",
       "type": "repeat_region",
       "start": 68,
       "end": 82,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "packaging repeat 2"
-        ],
-        "parent": [
-          "Ad5 psi"
-        ],
-        "rpt_type": [
-          "direct"
-        ],
-        "db_xref": [
-          "SO:0000657"
-        ],
-        "note": [
-          "AGTAAGATTTGGCC (Ad5 259..272), one of the two copies of the repeated element Hearing et al. 1987 identified as a key component of the packaging signal; one copy was sufficient for efficient packaging."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "rpt_type": ["direct"],
+      "note": "AGTAAGATTTGGCC (Ad5 259..272), one of the two copies of the repeated element Hearing et al. 1987 identified as a key component of the packaging signal; one copy was sufficient for efficient packaging.",
+      "evidence": "experimental",
+      "role": "SO:0000657",
+      "papers": ["pmid:3599182"]
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank X02996 (adenovirus type 5, left 32% of the genome; 1985) 191..341, identical over 151 bp. M36423 (Ad5 packaging domain region; Gräble and Hearing 1990) carries the same 151 bp at 1..151, inside the span it annotates as the packaging domain (1..156); also M73260 and AC_000008 191..341."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "A repeated element (AGTAAATTTGGGC and AGTAAGATTTGGCC) is a key component of the Ad5 packaging signal; one copy suffices for efficient packaging.",
+      "says": "A repeated element (AGTAAATTTGGGC and AGTAAGATTTGGCC) is a key component of the Ad5 packaging signal; one copy suffices for efficient packaging.",
       "value": {
         "mechanism": "cis-acting DNA encapsidation signal; mutants lacking portions of it make nearly normal levels of viral DNA but fail to package it efficiently"
       },
+      "paper": "pmid:3599182",
+      "quote": "A series of mutant viruses carrying small deletions were produced and used to identify a repeated element (AGTAAATTTGGGC and AGTAAGATTTGGCC) as a key component of the packaging signal. One copy of the repeat was sufficient to signal efficient packaging.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "source": {
-        "pmid": "3599182",
-        "doi": "10.1128/JVI.61.8.2555-2558.1987",
-        "quote": "A series of mutant viruses carrying small deletions were produced and used to identify a repeated element (AGTAAATTTGGGC and AGTAAGATTTGGCC) as a key component of the packaging signal. One copy of the repeat was sufficient to signal efficient packaging.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-10"
-      },
-      "usefulness": "high",
-      "usefulness_rationale": "defines the functional repeat",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
-      "supersedes": null
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "structure",
       "type": "structure",
-      "label": "The Ad5 packaging domain, nucleotides 194-358, has at least five functionally redundant elements; this part ends at nucleotide 341, inside the domain.",
+      "says": "The Ad5 packaging domain, nucleotides 194-358, has at least five functionally redundant elements; this part ends at nucleotide 341, inside the domain.",
       "value": {
         "structure": "packaging domain nt 194-358 of Ad5 with at least five functionally redundant elements",
         "this_part": "Ad5 nt 191-341"
       },
+      "paper": "pmid:2325200",
+      "quote": "Our results demonstrate that the Ad5 packaging domain (nucleotides 194 to 358) is composed of at least five distinct elements that are functionally redundant.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "source": {
-        "pmid": "2325200",
-        "doi": "10.1128/JVI.64.5.2047-2056.1990",
-        "quote": "Our results demonstrate that the Ad5 packaging domain (nucleotides 194 to 358) is composed of at least five distinct elements that are functionally redundant.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-10"
-      },
-      "usefulness": "high",
-      "usefulness_rationale": "extent of the packaging domain",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
-      "supersedes": null
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:3599182", "pmid:2325200"]
 }

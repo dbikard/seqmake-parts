@@ -1,165 +1,73 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Gateway_attB1",
-  "locus": "Gateway_attB1",
-  "id": "Gateway_attB1",
+  "name": "Gateway attB1",
+  "synonyms": ["Gateway_attB1", "attB1", "Gateway attB1"],
   "description": "Gateway site at the start of an insert. Add four G and then this site to the 5' end of your forward PCR primer, and the BP reaction joins it to attP1 to give an entry clone. It is also what remains at the start of the insert in the final expression clone.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "gateway"
-  ],
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "recombination_site",
+  "subtypes": ["gateway"],
+  "hosts": ["in_vitro"],
+  "links": {
+    "cognate": ["Gateway_attP1"]
   },
+  "genbank_type": "protein_bind",
+  "note": "Gateway recombinational-cloning attB site, specificity 1; 25 bp minimal attachment site appended to a DNA fragment via the attB1 PCR primer tail. The BP reaction (lambda Int + IHF) recombines attB1 with attP1 to insert the fragment into a pDONR entry vector. Engineered lambda-derived site; canonical sequence per Hartley, Temple & Brasch 2000.",
+  "role": "SO:0000943",
+  "papers": ["pmid:11076863"],
+  "molecule": "DNA",
   "sequence": "ACAAGTTTGTACAAAAAAGCAGGCT",
-  "references": [
-    {
-      "authors": "Hartley JL, Temple GF, Brasch MA",
-      "title": "DNA cloning using in vitro site-specific recombination",
-      "journal": "Genome Res",
-      "pubmed_id": "11076863",
-      "comment": "doi:10.1101/gr.143000"
-    },
-    {
-      "authors": "Fu C, Wehr DR, Edwards J, Hauge B",
-      "title": "Rapid one-step recombinational cloning.",
-      "journal": "Nucleic Acids Res. 2008;36(9):e54",
-      "pubmed_id": "18424799",
-      "comment": "doi:10.1093/nar/gkn167"
-    },
-    {
-      "authors": "Perehinec TM, Qazi SN, Gaddipati SR, Salisbury V, Rees CE, Hill PJ",
-      "title": "Construction and evaluation of multisite recombinatorial (Gateway) cloning vectors for Gram-positive bacteria.",
-      "journal": "BMC Mol Biol. 2007;8:80",
-      "pubmed_id": "17880697",
-      "comment": "doi:10.1186/1471-2199-8-80"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 25,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Gateway attB1"
-        ],
-        "synonym": [
-          "Gateway_attB1",
-          "attB1",
-          "Gateway attB1"
-        ],
-        "note": [
-          "Gateway recombinational-cloning attB site, specificity 1; 25 bp minimal attachment site appended to a DNA fragment via the attB1 PCR primer tail. The BP reaction (lambda Int + IHF) recombines attB1 with attP1 to insert the fragment into a pDONR entry vector. Engineered lambda-derived site; canonical sequence per Hartley, Temple & Brasch 2000."
-        ],
-        "db_xref": [
-          "SO:0000943"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "Gateway attP1"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "in_vitro"
-  ],
-  "provenance": {
-    "sequence_source": "Gateway attB1 minimal recombination site as defined in Hartley, Temple & Brasch 2000 (PMID 11076863) and the Gateway cloning manual; engineered site (no natural deposit) - sequence from the defining publication",
-    "asserting_agent": "add-part"
-  },
-  "functional_claims": [
+  "sequence_source": "Gateway attB1 minimal recombination site as defined in Hartley, Temple & Brasch 2000 (PMID 11076863) and the Gateway cloning manual; engineered site (no natural deposit) - sequence from the defining publication",
+  "statements": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "In the BP reaction, Int and IHF recombine attB1 on a PCR product with attP1 in the donor vector, giving an entry clone with attL1.",
+      "says": "In the BP reaction, Int and IHF recombine attB1 on a PCR product with attP1 in the donor vector, giving an entry clone with attL1.",
       "value": {
         "reaction": "attB1 x attP1 -> attL1 + attR1",
         "reaction_name": "BP",
         "length_bp": 25
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18424799",
-        "quote": "In the BP reaction, the PCR product (or cloned gene) is flanked by the site-specific recombination sites attB1 and attB2, which recombine with the attP1 and attP2 sites in the donor vector. This recombination is mediated by an enzyme mixture consisting of Int and IHF proteins. The resultant product is an entry vector containing the cloned sequence flanked by new recombination sites attL1 and attL2.",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:18424799",
+      "quote": "In the BP reaction, the PCR product (or cloned gene) is flanked by the site-specific recombination sites attB1 and attB2, which recombine with the attP1 and attP2 sites in the donor vector. This recombination is mediated by an enzyme mixture consisting of Int and IHF proteins. The resultant product is an entry vector containing the cloned sequence flanked by new recombination sites attL1 and attL2.",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "low",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells the user which partner site and reaction the part needs",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "The Gateway variant attB1 recombines with attP1 but not with other attP variants.",
+      "says": "The Gateway variant attB1 recombines with attP1 but not with other attP variants.",
       "value": {
         "specificity": "1"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17880697",
-        "quote": "the variant attB1 will recombine with attP1 but not with other attP variants",
-        "quote_source": "primary",
-        "section": "background"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:17880697",
+      "quote": "the variant attB1 will recombine with attP1 but not with other attP variants",
+      "section": "background",
+      "read": "full_text",
       "confidence": "low",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "cognate pairing decides which sites can be combined",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "application",
       "type": "application",
-      "label": "attB1 can be added to a PCR product with a primer tail, GGGGACAAGTTTGTACAAAAAAGCAGGCT, placed 5' of the gene-specific bases.",
+      "says": "attB1 can be added to a PCR product with a primer tail, GGGGACAAGTTTGTACAAAAAAGCAGGCT, placed 5' of the gene-specific bases.",
       "value": {
         "primer_tail": "GGGGACAAGTTTGTACAAAAAAGCAGGCT"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17880697",
-        "quote": "GGGGACAAGTTTGTACAAAAAAGCAGGCTAGGAGGAATAAAAAATGAGTAAAGGCGAAGAAC",
-        "quote_source": "primary",
-        "section": "primer table (GFPopt attB1F)"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:17880697",
+      "quote": "GGGGACAAGTTTGTACAAAAAAGCAGGCTAGGAGGAATAAAAAATGAGTAAAGGCGAAGAAC",
+      "section": "primer table (GFPopt attB1F)",
+      "read": "full_text",
       "confidence": "low",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "states how the site is placed in a primer or vector",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:11076863", "pmid:18424799", "pmid:17880697"]
 }

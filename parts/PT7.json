@@ -1,125 +1,48 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PT7",
-  "locus": "PT7",
-  "id": "PT7",
+  "name": "PT7",
+  "synonyms": ["T7 promoter"],
   "description": "Promoter for the RNA polymerase of phage T7, used for very strong expression in E. coli or for making RNA in vitro. Express your gene in a strain that makes T7 RNA polymerase, such as BL21(DE3). T7lac is the version that LacI can repress.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear",
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli", "in_vitro"],
+  "links": {
+    "cognate": ["T7_RNAP"]
   },
+  "genbank_type": "promoter",
+  "note": "Positions -17 to +3 of the T7 phi10 promoter.",
+  "records": ["GenBank:V01146"],
+  "papers": ["pmid:6864790"],
+  "molecule": "DNA",
   "sequence": "TAATACGACTCACTATAGGG",
-  "references": [
-    {
-      "authors": "Dunn JJ, Studier FW",
-      "title": "Complete nucleotide sequence of bacteriophage T7 DNA and the locations of T7 genetic elements.",
-      "journal": "J Mol Biol. 1983;166(4):477-535",
-      "pubmed_id": "6864790",
-      "comment": "doi:10.1016/s0022-2836(83)80282-4"
-    },
-    {
-      "authors": "Studier FW, Moffatt BA",
-      "title": "Use of bacteriophage T7 RNA polymerase to direct selective high-level expression of cloned genes.",
-      "journal": "J Mol Biol. 1986;189(1):113-30",
-      "pubmed_id": "3537305",
-      "comment": "doi:10.1016/0022-2836(86)90385-2"
-    },
-    {
-      "authors": "Rosenberg AH, Lade BN, Chui DS, Lin SW, Dunn JJ, Studier FW",
-      "title": "Vectors for selective expression of cloned DNAs by T7 RNA polymerase.",
-      "journal": "Gene. 1987;56(1):125-35",
-      "pubmed_id": "3315856",
-      "comment": "doi:10.1016/0378-1119(87)90165-x"
-    }
-  ],
+  "sequence_source": "V01146 (bacteriophage T7 genome; Dunn & Studier 1983) 22887..22906, the phi10 promoter (annotated start 22904), identical over 20 bp. The same 20 bp also occur at the phi6.5, phi9, phi13 and other class III promoters of the genome.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 20,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PT7"
-        ],
-        "synonym": [
-          "T7 promoter"
-        ],
-        "db_xref": [
-          "GenBank:V01146"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "Positions -17 to +3 of the T7 phi10 promoter."
-        ],
-        "cognate": [
-          "T7 RNAP"
-        ]
-      }
-    },
-    {
+      "name": "+1",
       "type": "misc_feature",
       "start": 17,
       "end": 18,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1"
-        ],
-        "parent": [
-          "PT7"
-        ],
-        "note": [
-          "T7 transcription start site"
-        ]
-      }
+      "note": "T7 transcription start site"
     }
   ],
-  "hosts": [
-    "e_coli",
-    "in_vitro"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "V01146 (bacteriophage T7 genome; Dunn & Studier 1983) 22887..22906, the phi10 promoter (annotated start 22904), identical over 20 bp. The same 20 bp also occur at the phi6.5, phi9, phi13 and other class III promoters of the genome."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "needs_t7rnap",
       "type": "host_range",
-      "label": "T7 RNA polymerase reads this promoter and is highly selective for it. E. coli does not make that polymerase unless it is given the gene, for example as a copy in the chromosome.",
+      "says": "T7 RNA polymerase reads this promoter and is highly selective for it. E. coli does not make that polymerase unless it is given the gene, for example as a copy in the chromosome.",
       "value": {
-        "hosts": [
-          "Escherichia coli"
-        ],
+        "hosts": ["Escherichia coli"],
         "requires": "T7 RNA polymerase"
       },
+      "paper": "pmid:3537305",
+      "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli. [...] We have used two ways to deliver active T7 RNA polymerase to the cell; infection by a lambda derivative that carries gene 1, or induction of a chromosomal copy of gene 1 under control of the lacUV5 promoter.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "source": {
-        "pmid": "3537305",
-        "doi": "10.1016/0022-2836(86)90385-2",
-        "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli. [...] We have used two ways to deliver active T7 RNA polymerase to the cell; infection by a lambda derivative that carries gene 1, or induction of a chromosomal copy of gene 1 under control of the lacUV5 promoter.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-27"
-      },
-      "usefulness": "high",
-      "usefulness_rationale": "strain choice",
-      "source_read": "abstract",
-      "supersedes": null,
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:6864790", "pmid:3537305", "pmid:3315856"]
 }

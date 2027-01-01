@@ -22,12 +22,9 @@ graph, and `plasmidpedia/check/shapes.ttl` + the tests pin the same IRIs.
 
 ## Canonical record & build pipeline
 
-The authored source of truth for each part is `parts/<slug>.json` — a
-full-fidelity record (every GenBank feature + qualifier verbatim, all references,
-the sequence) plus the home for the functional-knowledge layer
-(`functional_claims` with their verification lifecycle / `provenance`). It is validated against
-`schema/part.schema.json`. The GenBank file, the catalog and the RDF are all
-built from it:
+Each part is written in `parts/<slug>.json`, in the form [`FORMAT.md`](../FORMAT.md) describes, and the papers it
+cites are described once in `data/papers.json`. `schema/part.schema.json` checks it. The GenBank file, the catalog
+and the RDF are all built from it:
 
 ```
 <slug>.json  ──►  <slug>.gb · catalog.json · catalog.ttl · catalog.jsonld
@@ -168,25 +165,19 @@ transposase, or an att site and its integrase. It is emitted on both.
 
 The richest knowledge lives in the `.md` prose, not the GenBank: PphlF's `.md`
 records ~80× fold repression, inducer = DAPG, the J23119 scaffold, the
-mechanism. These become typed claims in each part's canonical JSON
-(`functional_claims`), each carrying **source** (PMID/DOI), **extraction
-provenance** (method, asserting agent, source doc), **confidence**, **usefulness**,
-and a **verification lifecycle** — `analysis_status` (`pending` → `verified`, or
-`sources-pending` / `flagged`) with a `cross_checked` flag — plus a **supersedes**
-pointer for corrections. `plasmidpedia/build/rdf.py` projects them into
+mechanism. These become typed claims in each part's JSON (`statements`), each
+carrying its **source** (PMID/DOI), **who wrote it**, a **confidence** and a
+**status** (`pending` → `verified`, or `sources-pending` / `flagged`), plus a
+pointer from a corrected claim to the one that replaces it. `plasmidpedia/build/rdf.py` projects them into
 RDF in the **nanopublication shape** — each claim an assertion node with
-`prov:wasDerivedFrom` its source and `prov:wasGeneratedBy` its extraction
-activity — queryable alongside Layer 1 and SHACL-validated. They stay mutable in
+`prov:wasDerivedFrom` its source and `prov:wasGeneratedBy` whoever wrote it — queryable alongside Layer 1 and SHACL-validated. They stay mutable in
 git; nothing permanent is minted.
 
 A claim's **source is as granular as possible**: beyond a PMID/DOI it carries a
-verbatim `quote` (with `quote_source` = `primary` for the paper or `catalog-doc`
-for the curated `.md`) and a `figure` / `table` / `page` / `section` locator, so a
-reviewer can find the evidence rather than just the paper. These project to
-`cat:sourceQuote` / `cat:sourceFigure` / … on the claim. Figure-level locators
-into the primary PDFs are filled "when possible" — the exemplars quote the curated
-`.md` (the text actually read) and leave paper figure numbers for the
-review / PDF-extraction pass rather than guessing them.
+verbatim `quote` from the paper and a `figure` / `table` / `page` / `section`
+locator, so a reviewer can find the evidence rather than just the paper. These
+project to `cat:sourceQuote` / `cat:sourceFigure` / … on the claim. A figure
+number that nobody has seen is left out rather than guessed.
 
 Outside identifiers live in our own lists, not in each claim, so a number is looked up and corrected in one
 place: `schema/substances.json` (ChEBI) and `schema/hosts.json` (NCBI Taxonomy). An entry without a match has

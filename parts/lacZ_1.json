@@ -1,63 +1,29 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "lacZ_1",
-  "locus": "lacZ",
-  "id": "lacZ",
+  "name": "lacZ",
+  "synonyms": ["lacZ", "beta-galactosidase"],
   "description": "The complete beta-galactosidase of E. coli, a reporter that turns X-gal blue without help from the host strain. The short lacZα used for blue/white screening supplies only its first part and needs a special host.",
-  "molecule_type": "protein",
-  "part_type": "reporter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "reporter",
+  "hosts": ["any"],
+  "links": {
+    "component": ["lacZalpha"]
   },
+  "genbank_type": "CDS",
+  "note": "Works as a tetramer; hydrolyses beta-galactosides such as lactose. The length counts the first Met.",
+  "records": ["UniProt:P00722", "NCBI:AAA24053.1"],
+  "molecule": "protein",
   "sequence": "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVNSAFHLWCNGRWVGYGQDSRLPSEFDLSAFLRAGENRLAVMVLRWSDGSYLEDQDMWRMSGIFRDVSLLHKPTTQISDFHVATRFNDDFSRAVLEAEVQMCGELRDYLRVTVSLWQGETQVASGTAPFGGEIIDERGGYADRVTLRLNVENPKLWSAEIPNLYRAVVELHTADGTLIEAEACDVGFREVRIENGLLLLNGKPLLIRGVNRHEHHPLHGQVMDEQTMVQDILLMKQNNFNAVRCSHYPNHPLWYTLCDRYGLYVVDEANIETHGMVPMNRLTDDPRWLPAMSERVTRMVQRDRNHPSVIIWSLGNESGHGANHDALYRWIKSVDPSRPVQYEGGGADTTATDIICPMYARVDEDQPFPAVPKWSIKKWLSLPGETRPLILCEYAHAMGNSLGGFAKYWQAFRQYPRLQGGFVWDWVDQSLIKYDENGNPWSAYGGDFGDTPNDRQFCMNGLVFADRTPHPALTEAKHQQQFFQFRLSGQTIEVTSEYLFRHSDNELLHWMVALDGKPLASGEVPLDVAPQGKQLIELPELPQPESAGQLWLTVRVVQPNATAWSEAGHISAWQQWRLAENLSVTLPAASHAIPHLTTSEMDFCIELGNKRWQFNRQSGFLSQMWIGDKKQLLTPLRDQFTRAPLDNDIGVSEATRIDPNAWVERWKAAGHYQAEAALLQCTADTLADAVLITTAHAWQHQGKTLFISRKTYRIDGSGQMAITVDVEVASDTPHPARIGLNCQLAQVAERVNWLGLGPQENYPDRLTAACFDRWDLPLSDMYTPYVFPSENGLRCGTRELNYGPHQWRGDFQFNISRYSQQQLMETSHRHLLHAEEGTWLNIDGFHMGIGGDDSWSPSVSAEFQLSAGRYHYQLVWCQK",
-  "references": [
-    {
-      "authors": "Kalnins A, Otto K, Rüther U, Müller-Hill B",
-      "title": "Sequence of the lacZ gene of Escherichia coli.",
-      "journal": "EMBO J. 1983;2(4):593-7",
-      "pubmed_id": "6313347",
-      "comment": "doi:10.1002/j.1460-2075.1983.tb01468.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 1024,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacZ"
-        ],
-        "synonym": [
-          "lacZ",
-          "beta-galactosidase"
-        ],
-        "db_xref": [
-          "UniProt:P00722",
-          "NCBI:AAA24053.1"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "lacZα"
-        ],
-        "note": [
-          "Works as a tetramer; hydrolyses beta-galactosides such as lactose. The length counts the first Met."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "J01636 (E.coli lactose operon with lacI, lacZ, lacY and lacA genes; Kalnins et al. 1983) protein AAA24053.1, identical over 1024 aa. UniProt:P00722 has the same sequence; J01636 is the oldest deposit behind that entry."
+  "sequence_source": "J01636 (E.coli lactose operon with lacI, lacZ, lacY and lacA genes; Kalnins et al. 1983) protein AAA24053.1, identical over 1024 aa. UniProt:P00722 has the same sequence; J01636 is the oldest deposit behind that entry.",
+  "references": ["pmid:6313347"],
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:P00722",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 231
   },
-  "functional_claims": [],
   "uniprot_features": [
     {
       "type": "misc_feature",
@@ -221,13 +187,5 @@
       "description": "Important for ensuring that an appropriate proportion of lactose is converted to allolactose",
       "uniprot_type": "Site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-29",
-    "accession": "UniProt:P00722",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 231
-  }
+  ]
 }

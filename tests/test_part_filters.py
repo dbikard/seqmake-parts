@@ -20,7 +20,7 @@ def test_every_filter_belongs_to_a_type_and_has_values():
 def test_known_parts_state_what_their_sources_say():
     assert HAVE["pSC101_ori"]["copies"] == ["1 to 10"]
     assert HAVE["pUC_ori"]["copies"] == ["50 to 200", "Over 200"]          # two plasmids, two measurements
-    assert HAVE["loxP"]["enzyme"] == ["Cre"] and HAVE["PtetA"]["regulator"] == ["TetR"]
+    assert HAVE["loxP"]["enzyme"] == ["Cre"] and HAVE["PtetA"]["regulator"] == ["tetR"]
     assert "copies" not in HAVE.get("oriC_E_coli", {})
 
 

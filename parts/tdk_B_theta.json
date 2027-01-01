@@ -1,113 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "tdk_B_theta",
-  "locus": "tdk_B_theta",
-  "id": "tdk_B_theta",
+  "name": "tdk (Bacteroides thetaiotaomicron)",
+  "synonyms": ["BT_2275 thymidine kinase", "thymidine kinase (Bacteroides thetaiotaomicron)"],
   "description": "Counterselection marker for Bacteroides: thymidine kinase makes the drug FUdR toxic, so growth on FUdR selects cells that lost the gene. The strain must first lack its own tdk gene.",
-  "molecule_type": "protein",
-  "part_type": "marker",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "marker",
+  "hosts": ["bacteroides"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q8A5G4"],
+  "molecule": "protein",
   "sequence": "MVLFSEDHIQETRRRGRIEVICGSMFSGKTEELIRRMKRAKFARQRVEIFKPAIDTRYSEEDVVSHDSHSIASTPIDSSASILLFTSEIDVVGIDEAQFFDDGLIDVCRQLANNGIRVIIAGLDMDFKGNPFGPMPQLCAIADEVSKVHAICVKCGDLASFSHRTVKNDKQVLLGETAEYEPLCRECYLRARGEDGQKI",
-  "references": [
-    {
-      "authors": "Sakanaka M, Sugiyama Y, Nara M, Kitakata A, Kurihara S",
-      "title": "Functional analysis of arginine decarboxylase gene speA of Bacteroides dorei by markerless gene deletion.",
-      "journal": "FEMS Microbiol Lett. 2018;365(4)",
-      "pubmed_id": "29319802",
-      "comment": "doi:10.1093/femsle/fny003"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 199,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tdk (Bacteroides thetaiotaomicron)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q8A5G4"
-        ],
-        "synonym": [
-          "BT_2275 thymidine kinase",
-          "thymidine kinase (Bacteroides thetaiotaomicron)"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacteroides"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q8A5G4 (KITH_BACTN, thymidine kinase of Bacteroides thetaiotaomicron VPI-5482), identical over 199 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q8A5G4 (KITH_BACTN, thymidine kinase of Bacteroides thetaiotaomicron VPI-5482), identical over 199 aa.",
+  "statements": [
     {
       "id": "counterselection",
       "type": "application",
-      "label": "With a strain that lacks tdk, the gene serves as counterselection marker for markerless gene deletion in Bacteroides.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29319802",
-        "quote": "The combination of a thymidine kinase gene (tdk) deletion mutant and a counter-selection marker tdk, which has been applied in other Bacteroides species, was used for the markerless gene deletion.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1093/femsle/fny003"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "With a strain that lacks tdk, the gene serves as counterselection marker for markerless gene deletion in Bacteroides.",
+      "paper": "pmid:29319802",
+      "quote": "The combination of a thymidine kinase gene (tdk) deletion mutant and a counter-selection marker tdk, which has been applied in other Bacteroides species, was used for the markerless gene deletion.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for and which strain it needs",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "fudr",
       "type": "conditions",
-      "label": "Bacteroides dorei without tdk resists 5-fluoro-2'-deoxyuridine (FUdR).",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29319802",
-        "quote": "Deletion of tdk in B. dorei caused 5-fluoro-2΄-deoxyuridine resistance",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1093/femsle/fny003"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Bacteroides dorei without tdk resists 5-fluoro-2'-deoxyuridine (FUdR).",
+      "paper": "pmid:29319802",
+      "quote": "Deletion of tdk in B. dorei caused 5-fluoro-2΄-deoxyuridine resistance",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the drug to use",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:29319802"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q8A5G4",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 118
+  },
   "uniprot_features": [
     {
       "type": "misc_feature",
@@ -172,13 +113,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:Q8A5G4",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 118
-  }
+  ]
 }

@@ -1,98 +1,29 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "cI_ind1",
-  "locus": "cI_ind1",
-  "id": "cI_ind1",
+  "name": "cI ind1",
+  "synonyms": ["lambda cI ind1", "cI ind-", "lambda repressor ind1"],
   "description": "Lambda repressor that DNA damage cannot switch off. It is not heat-sensitive, unlike the cI857 forms. Check your plasmid if it is described as carrying cI857: at least one vector so described, pPL450, carries this form instead.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": "cI"
   },
+  "genbank_type": "CDS",
+  "note": "Wild-type cI with E118K (E117K without Met1). The pPL450 lambda-promoter vector deposit (AB248918) carries this protein although it annotates it as the temperature-sensitive CI857, and Love et al. 1996 describe those vectors as expressing cIts857; by sequence it lacks the cI857 change (A67).",
+  "records": ["NCBI:BAE79430.1"],
+  "molecule": "protein",
   "sequence": "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPKLRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG",
-  "references": [
-    {
-      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
-      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
-      "journal": "J Mol Biol. 1982;162:729-73",
-      "pubmed_id": "6221115",
-      "comment": "doi:10.1016/0022-2836(82)90546-0"
-    },
-    {
-      "authors": "Gimble FS, Sauer RT",
-      "title": "Mutations in bacteriophage lambda repressor that prevent RecA-mediated cleavage.",
-      "journal": "J Bacteriol. 1985;162:147-54",
-      "pubmed_id": "3156848",
-      "comment": "doi:10.1128/jb.162.1.147-154.1985"
-    },
-    {
-      "authors": "Love CA, Lilley PE, Dixon NE",
-      "title": "Stable high-copy-number bacteriophage lambda promoter vectors for overproduction of proteins in Escherichia coli.",
-      "journal": "Gene. 1996;176:49-53",
-      "pubmed_id": "8918231",
-      "comment": "doi:10.1016/0378-1119(96)00208-9"
-    }
-  ],
+  "sequence_source": "AB248918.1 (cloning vector pPL450; Love et al. 1996) CDS complement(2856..3569), protein BAE79430.1, identical over 237 aa (deposited 2006, annotated 'temperature-sensitive lambda-repressor' CI857).",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 237,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "cI ind1"
-        ],
-        "synonym": [
-          "lambda cI ind1",
-          "cI ind-",
-          "lambda repressor ind1"
-        ],
-        "db_xref": [
-          "NCBI:BAE79430.1"
-        ],
-        "variant_of": [
-          "cI"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "note": [
-          "Wild-type cI with E118K (E117K without Met1). The pPL450 lambda-promoter vector deposit (AB248918) carries this protein although it annotates it as the temperature-sensitive CI857, and Love et al. 1996 describe those vectors as expressing cIts857; by sequence it lacks the cI857 change (A67)."
-        ]
-      }
-    },
-    {
+      "name": "K118 (E in cI)",
       "type": "misc_feature",
       "start": 117,
       "end": 118,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "K118 (E in cI)"
-        ],
-        "parent": [
-          "cI ind1"
-        ],
-        "note": [
-          "E118K, the ind1 allele (E117K counting without the initiator Met), as J02459 annotates it: an ind- repressor, resistant to RecA-mediated cleavage, so DNA damage does not induce (Gimble & Sauer 1985 describe ind- mutants)."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
+      "note": "E118K, the ind1 allele (E117K counting without the initiator Met), as J02459 annotates it: an ind- repressor, resistant to RecA-mediated cleavage, so DNA damage does not induce (Gimble & Sauer 1985 describe ind- mutants).",
+      "papers": ["pmid:6221115", "pmid:3156848"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AB248918.1 (cloning vector pPL450; Love et al. 1996) CDS complement(2856..3569), protein BAE79430.1, identical over 237 aa (deposited 2006, annotated 'temperature-sensitive lambda-repressor' CI857)."
-  },
-  "functional_claims": []
+  "references": ["pmid:6221115", "pmid:3156848", "pmid:8918231"]
 }

@@ -1,91 +1,35 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "beta-globin_3_UTR_human",
-  "locus": "beta-globin_3_UT",
-  "id": "beta-globin_3_UT",
+  "name": "beta-globin 3' UTR (human)",
+  "synonyms": ["human beta-globin 3' UTR", "HBB 3' UTR", "hBg 3' UTR"],
   "description": "End of the human beta-globin mRNA, placed between a coding sequence and the poly(A) tail in templates for synthetic mRNA. Two copies in a row made the mRNA more stable and better translated.",
-  "molecule_type": "DNA",
-  "part_type": "rbs_utr",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rbs_utr",
+  "hosts": ["mammalian", "in_vitro"],
+  "links": {
+    "sub_region_of": ["human_beta-globin_polyA_signal"]
   },
+  "genbank_type": "misc_feature",
+  "note": "Starts with the first base after the HBB stop codon and includes the AATAAA signal.",
+  "role": "SO:0000205",
+  "records": ["NCBI:NM_000518.5"],
+  "molecule": "DNA",
   "sequence": "GCTCGCTTTCTTGCTGTCCAATTTCTATTAAAGGTTCCTTTGTTCCCTAAGTCCAACTACTAAACTGGGGGATATTATGAAGGGCCTTGAGCATCTGGATTCTGCCTAATAAAAAACATTTATTTTCATTGC",
-  "references": [
-    {
-      "authors": "Holtkamp S, Kreiter S, Selmi A, Simon P, Koslowski M, Huber C, Türeci O, Sahin U",
-      "title": "Modification of antigen-encoding RNA increases stability, translational efficacy, and T-cell stimulatory capacity of dendritic cells.",
-      "journal": "Blood. 2006;108(13):4009-17",
-      "pubmed_id": "16940422",
-      "comment": "doi:10.1182/blood-2006-04-015024"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 132,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "beta-globin 3' UTR (human)"
-        ],
-        "synonym": [
-          "human beta-globin 3' UTR",
-          "HBB 3' UTR",
-          "hBg 3' UTR"
-        ],
-        "note": [
-          "Starts with the first base after the HBB stop codon and includes the AATAAA signal."
-        ],
-        "db_xref": [
-          "SO:0000205",
-          "NCBI:NM_000518.5"
-        ],
-        "sub_region_of": [
-          "beta-globin polyA signal (human)"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian",
-    "in_vitro"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NM_000518.5 (human beta-globin mRNA) 495..626, identical over 132 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "NM_000518.5 (human beta-globin mRNA) 495..626, identical over 132 bp.",
+  "statements": [
     {
       "id": "stability",
       "type": "application",
-      "label": "In dendritic cells, two beta-globin 3' UTRs in a row before the poly(A) tail raised the stability and translation of in vitro-transcribed mRNA.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "16940422",
-        "quote": "2 sequential beta-globin 3' untranslated regions cloned head to tail between the coding region and the poly(A) tail each independently enhanced RNA stability and translational efficiency",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1182/blood-2006-04-015024"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In dendritic cells, two beta-globin 3' UTRs in a row before the poly(A) tail raised the stability and translation of in vitro-transcribed mRNA.",
+      "paper": "pmid:16940422",
+      "quote": "2 sequential beta-globin 3' untranslated regions cloned head to tail between the coding region and the poly(A) tail each independently enhanced RNA stability and translational efficiency",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:16940422"]
 }

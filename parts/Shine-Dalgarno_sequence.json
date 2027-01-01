@@ -1,163 +1,71 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Shine-Dalgarno_sequence",
-  "locus": "Shine-Dalgarno_s",
-  "id": "Shine-Dalgarno_s",
+  "name": "Shine-Dalgarno sequence",
+  "synonyms": ["SD sequence", "Shine-Dalgarno", "SD"],
   "description": "Consensus sequence that bacterial ribosomes recognize in an mRNA, a few bases before the start codon. It pairs with the end of the 16S ribosomal RNA. Natural ribosome binding sites usually contain part or all of it, and its core is AGGAGG.",
-  "molecule_type": "DNA",
-  "part_type": "rbs_utr",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "rbs_utr",
+  "hosts": ["e_coli", "bacteria"],
+  "genbank_type": "RBS",
+  "note": "Consensus TAAGGAGGT; pairs with the 3' end of 16S rRNA.",
+  "anchor": "start_codon:-19..-13",
+  "role": "SO:0000139",
+  "molecule": "DNA",
   "sequence": "TAAGGAGGT",
-  "references": [
-    {
-      "authors": "Chen H, Bjerknes M, Kumar R, Jay E",
-      "title": "Determination of the optimal aligned spacing between the Shine-Dalgarno sequence and the translation initiation codon of Escherichia coli mRNAs.",
-      "journal": "Nucleic Acids Res. 1994;22(23):4953-7",
-      "pubmed_id": "7528374",
-      "comment": "doi:10.1093/nar/22.23.4953"
-    },
-    {
-      "authors": "Shine J, Dalgarno L",
-      "title": "The 3'-terminal sequence of Escherichia coli 16S ribosomal RNA: complementarity to nonsense triplets and ribosome binding sites.",
-      "journal": "Proc Natl Acad Sci U S A. 1974;71(4):1342-6",
-      "pubmed_id": "4598299",
-      "comment": "doi:10.1073/pnas.71.4.1342"
-    },
-    {
-      "authors": "Steitz JA, Jakes K",
-      "title": "How ribosomes select initiator regions in mRNA: base pair formation between the 3' terminus of 16S rRNA and the mRNA during initiation of protein synthesis in Escherichia coli.",
-      "journal": "Proc Natl Acad Sci U S A. 1975;72(12):4734-8",
-      "pubmed_id": "1107998",
-      "comment": "doi:10.1073/pnas.72.12.4734"
-    }
-  ],
-  "features": [
-    {
-      "type": "RBS",
-      "start": 0,
-      "end": 9,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Shine-Dalgarno sequence"
-        ],
-        "synonym": [
-          "SD sequence",
-          "Shine-Dalgarno",
-          "SD"
-        ],
-        "note": [
-          "Consensus TAAGGAGGT; pairs with the 3' end of 16S rRNA."
-        ],
-        "db_xref": [
-          "SO:0000139"
-        ],
-        "anchor": [
-          "start_codon:-19..-13"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "Chen et al. 1994 (PMID 7528374), abstract: the Shine-Dalgarno polypurine domain UAAGGAGGU, written as DNA. A consensus, not bases taken from a deposited record."
-  },
-  "functional_claims": [
+  "sequence_source": "Chen et al. 1994 (PMID 7528374), abstract: the Shine-Dalgarno polypurine domain UAAGGAGGU, written as DNA. A consensus, not bases taken from a deposited record.",
+  "statements": [
     {
       "id": "origin",
       "type": "sequence_feature",
-      "label": "Consensus Shine-Dalgarno sequence UAAGGAGGU; prokaryotic ribosome binding sites usually contain part or all of it, just 5' to the initiation codon.",
+      "says": "Consensus Shine-Dalgarno sequence UAAGGAGGU; prokaryotic ribosome binding sites usually contain part or all of it, just 5' to the initiation codon.",
       "value": {
         "consensus": "UAAGGAGGU"
       },
+      "paper": "pmid:7528374",
+      "quote": "The prokaryotic mRNA ribosome binding site (RBS) usually contains part or all of a polypurine domain UAAGGAGGU known as the Shine-Dalgarno (SD) sequence found just 5' to the translation initiation codon.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "source": {
-        "pmid": "7528374",
-        "doi": "10.1093/nar/22.23.4953",
-        "quote": "The prokaryotic mRNA ribosome binding site (RBS) usually contains part or all of a polypurine domain UAAGGAGGU known as the Shine-Dalgarno (SD) sequence found just 5' to the translation initiation codon.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-08"
-      },
-      "usefulness": "low",
-      "usefulness_rationale": "restates the identity of the part",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
-      "supersedes": null
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "placement",
       "type": "placement",
-      "label": "In E. coli, two series of synthetic ribosome binding sites gave most protein at an aligned spacing of 5 nt, a measure tied to the distance from the 16S rRNA 3' end to the P-site.",
+      "says": "In E. coli, two series of synthetic ribosome binding sites gave most protein at an aligned spacing of 5 nt, a measure tied to the distance from the 16S rRNA 3' end to the P-site.",
       "value": {
         "optimal_aligned_spacing_nt": 5,
         "reporter": "chloramphenicol acetyltransferase",
         "host": "Escherichia coli"
       },
+      "paper": "pmid:7528374",
+      "quote": "Measurements of protein expression demonstrated an optimal aligned spacing of 5 nt for both series. Since aligned spacing corresponds naturally to the spacing between the 3'-end of the 16S rRNA and the P-site, we conclude that there is a unique optimal aligned SD-AUG spacing in the absence of other complicating issues.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "source": {
-        "pmid": "7528374",
-        "doi": "10.1093/nar/22.23.4953",
-        "quote": "Measurements of protein expression demonstrated an optimal aligned spacing of 5 nt for both series. Since aligned spacing corresponds naturally to the spacing between the 3'-end of the 16S rRNA and the P-site, we conclude that there is a unique optimal aligned SD-AUG spacing in the absence of other complicating issues.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-08"
-      },
-      "usefulness": "high",
-      "usefulness_rationale": "design rule: the spacing to the start codon that gives the most expression",
-      "supersedes": null,
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "mechanism__v2",
       "type": "mechanism",
-      "label": "An mRNA-rRNA complex from E. coli initiation complexes strongly supports base pairing of the 3' end of 16S rRNA with the polypurine stretch of initiator regions.",
+      "says": "An mRNA-rRNA complex from E. coli initiation complexes strongly supports base pairing of the 3' end of 16S rRNA with the polypurine stretch of initiator regions.",
       "value": {
         "mechanism": "mRNA-rRNA base pairing",
         "partner": "3' end of 16S rRNA",
         "organism": "Escherichia coli"
       },
+      "paper": "pmid:1107998",
+      "quote": "Detection of this mRNA-rRNA complex strongly supports the hypothesis that during the initiation step of protein biosynthesis the 3' end of 16S RNA base pairs with the polypurine stretch common to initiator regions in E. coli and bacteriophage mRNAs.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "source": {
-        "pmid": "1107998",
-        "quote": "Detection of this mRNA-rRNA complex strongly supports the hypothesis that during the initiation step of protein biosynthesis the 3' end of 16S RNA base pairs with the polypurine stretch common to initiator regions in E. coli and bacteriophage mRNAs.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-08"
-      },
-      "usefulness": "low",
-      "usefulness_rationale": "generic to the class",
-      "last_checked": "2026-12-22",
-      "supersedes": null,
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:7528374", "pmid:4598299", "pmid:1107998"]
 }

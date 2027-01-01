@@ -32,7 +32,7 @@ import json
 import sys
 
 from plasmidpedia.model.sequence import identity_over_shorter, kmers, reverse_complement
-from plasmidpedia.parts import part_files, read_part, read_parts
+from plasmidpedia.parts import part_files, read_file, read_part, read_parts
 
 
 def canon_kmers(seq: str, k: int = 16) -> set[str]:
@@ -137,7 +137,7 @@ def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0
     """The protein parts at least ``min_identity`` identical to the query over the shorter of the two."""
     qk, hits = kmers(query, 5), []
     for jf in part_files():
-        d = json.loads(jf.read_text(encoding="utf-8"))
+        d = read_file(jf)
         s = d["sequence"].upper()
         if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & kmers(s, 5):
             continue

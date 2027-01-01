@@ -1,169 +1,71 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PARS1",
-  "locus": "PARS1",
-  "id": "PARS1",
+  "name": "PARS1 (Pichia pastoris)",
+  "synonyms": ["PARS1"],
   "description": "Replication origin for the yeast Pichia pastoris (Komagataella). It lets a circular plasmid replicate on its own instead of integrating into the genome, and raises transformation efficiency. Keep selecting for the plasmid: it is lost without selection.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "origin",
+  "hosts": ["yeast"],
+  "genbank_type": "rep_origin",
+  "role": "SO:0000296",
+  "records": ["GenBank:M11199"],
+  "papers": ["pmid:3915774", "pmid:41028463", "pmid:24056257"],
+  "molecule": "DNA",
   "sequence": "TCGAGATAAGCTGGGGGAACATTCGCGAAAATGAAACAAGTCGGCTGTTATAGTATATTTATTATAATATTGAAAGATCTCAAAAGACTACTTATTTTTGAATGAACCAAGTATGAAATCAACCTATTTGGGGTTGACCAAAATAAGTAAATATTAATTGTCGA",
-  "hosts": [
-    "yeast"
-  ],
-  "references": [
-    {
-      "authors": "Cregg JM, Barringer KJ, Hessler AY, Madden KR",
-      "title": "Pichia pastoris as a host system for transformations.",
-      "journal": "Mol Cell Biol. 1985;5(12):3376-85",
-      "pubmed_id": "3915774",
-      "comment": "doi:10.1128/mcb.5.12.3376-3385.1985"
-    },
-    {
-      "authors": "Pichler C, Weiss F, Glieder A",
-      "title": "Autonomously Replicating Sequence-Bearing Plasmids Utilized in Pichia pastoris.",
-      "journal": "Methods Mol Biol. 2026;2697:191-203",
-      "pubmed_id": "41028463",
-      "comment": "doi:10.1007/978-1-0716-4779-0_12"
-    },
-    {
-      "authors": "Hobl B, Hock B, Schneck S, Fischer R, Mack M",
-      "title": "Bacteriophage T7 RNA polymerase-based expression in Pichia pastoris.",
-      "journal": "Protein Expr Purif. 2013;92(1):100-4",
-      "pubmed_id": "24056257",
-      "comment": "doi:10.1016/j.pep.2013.09.004"
-    },
-    {
-      "authors": "Piva LC, De Marco JL, Moraes LMP, Reis VCB, Torres FAG",
-      "title": "Construction and characterization of centromeric plasmids for Komagataella phaffii using a color-based plasmid stability assay.",
-      "journal": "PLoS One. 2020;15(7):e0235532",
-      "pubmed_id": "32614905",
-      "comment": "doi:10.1371/journal.pone.0235532"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 164,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PARS1 (Pichia pastoris)"
-        ],
-        "synonym": [
-          "PARS1"
-        ],
-        "db_xref": [
-          "SO:0000296",
-          "GenBank:M11199"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank M11199 (P. pastoris TaqI fragment; Cregg et al. 1985) 1..164, the whole record. The same 164 bp are in MW604246 (shuttle vector pPpT4_pHTX1-PARS1-hsCas9) 6832..6995 and OR763059 (shuttle vector pGS332) complement(62..225)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank M11199 (P. pastoris TaqI fragment; Cregg et al. 1985) 1..164, the whole record. The same 164 bp are in MW604246 (shuttle vector pPpT4_pHTX1-PARS1-hsCas9) 6832..6995 and OR763059 (shuttle vector pGS332) complement(62..225).",
+  "statements": [
     {
       "id": "autonomous_replication",
       "type": "function",
-      "label": "Plasmids with PARS1 transform P. pastoris at about 10^5 transformants per microgram and stay as autonomous elements.",
+      "says": "Plasmids with PARS1 transform P. pastoris at about 10^5 transformants per microgram and stay as autonomous elements.",
       "value": {
         "host": "Pichia pastoris"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3915774",
-        "doi": "10.1128/mcb.5.12.3376-3385.1985",
-        "quote": "Two fragments, PARS1 and PARS2, when present on plasmids increased transformation frequencies to 10(5)/micrograms and maintained the plasmids as autonomous elements in P. pastoris cells.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:3915774",
+      "quote": "Two fragments, PARS1 and PARS2, when present on plasmids increased transformation frequencies to 10(5)/micrograms and maintained the plasmids as autonomous elements in P. pastoris cells.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     },
     {
       "id": "needs_selection",
       "type": "caveat",
-      "label": "Episomal plasmids need constant selection to stay in K. phaffii (Pichia pastoris).",
+      "says": "Episomal plasmids need constant selection to stay in K. phaffii (Pichia pastoris).",
       "value": {
         "host": "Komagataella phaffii"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "41028463",
-        "doi": "10.1007/978-1-0716-4779-0_12",
-        "quote": "permanent selection pressure is required to maintain episomal plasmids in K. phaffii",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:41028463",
+      "quote": "permanent selection pressure is required to maintain episomal plasmids in K. phaffii",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     },
     {
       "id": "reverse_promoter",
       "type": "caveat",
-      "label": "The reverse complement of PARS1 has promoter activity in P. pastoris.",
+      "says": "The reverse complement of PARS1 has promoter activity in P. pastoris.",
       "value": {
         "host": "Pichia pastoris"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "24056257",
-        "doi": "10.1016/j.pep.2013.09.004",
-        "quote": "HCV-IRES and the reverse complement of PARS1 (PARS1rc) were both found to display significant promoter activity as shown by 5' RACE.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:24056257",
+      "quote": "HCV-IRES and the reverse complement of PARS1 (PARS1rc) were both found to display significant promoter activity as shown by 5' RACE.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     },
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "The PARS1 plasmid pPICH-ADE3 had about 30 copies per cell in Pichia pastoris (Komagataella phaffii).",
+      "says": "The PARS1 plasmid pPICH-ADE3 had about 30 copies per cell in Pichia pastoris (Komagataella phaffii).",
       "value": {
         "copies": "about 30",
         "unit": "per cell",
@@ -171,28 +73,15 @@
         "host": "Komagataella phaffii LA3",
         "condition": "YPD medium with zeocin, quantitative PCR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "32614905",
-        "doi": "10.1371/journal.pone.0235532",
-        "quote": "the strain transformed with centromeric plasmids carried less than one copy per cell, while the replicative plasmid was present at approximately 30 copies per cell.",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:32614905",
+      "quote": "the strain transformed with centromeric plasmids carried less than one copy per cell, while the replicative plasmid was present at approximately 30 copies per cell.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "how many copies a cell holds",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:3915774", "pmid:41028463", "pmid:24056257", "pmid:32614905"]
 }

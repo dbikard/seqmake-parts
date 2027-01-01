@@ -1,118 +1,48 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "P1_Twister_ribozyme",
-  "locus": "P1_Twister_ribozyme",
-  "id": "P1_Twister_ribozyme",
+  "name": "P1 Twister ribozyme",
+  "synonyms": ["Tornado 3' ribozyme", "Twister P1", "P1 Twister"],
   "description": "Self-cutting RNA placed behind an RNA of interest in the Tornado system, which makes circular RNA in mammalian cells. It needs the P3 Twister U2A ribozyme in front of the RNA. The cell's own ligase then joins the ends.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rna",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["P3_Twister_U2A_ribozyme"]
   },
+  "genbank_type": "misc_RNA",
+  "note": "Based on the rice Twister ribozyme Osa-1-4. The ends of the RNA must also pair with each other to be joined; those bases lie outside the two ribozymes, so copy them from a Tornado plasmid.",
+  "role": "SO:0000655",
+  "records": ["GenBank:MN052909"],
+  "molecule": "DNA",
   "sequence": "GCGTGGACTGTAGAACACTGCCAATGCCGGTCCCAAGCCCGGATAAAAGTGGAGGGTACAGTCCACGC",
-  "references": [
-    {
-      "authors": "Litke JL, Jaffrey SR",
-      "title": "Highly efficient expression of circular RNA aptamers in cells using autocatalytic transcripts.",
-      "journal": "Nat Biotechnol. 2019;37(6):667-675",
-      "pubmed_id": "30962542",
-      "comment": "doi:10.1038/s41587-019-0090-6"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_RNA",
-      "start": 0,
-      "end": 68,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "P1 Twister ribozyme"
-        ],
-        "db_xref": [
-          "SO:0000655",
-          "GenBank:MN052909"
-        ],
-        "synonym": [
-          "Tornado 3' ribozyme",
-          "Twister P1",
-          "P1 Twister"
-        ],
-        "cognate": [
-          "P3 Twister U2A ribozyme"
-        ],
-        "note": [
-          "Based on the rice Twister ribozyme Osa-1-4. The ends of the RNA must also pair with each other to be joined; those bases lie outside the two ribozymes, so copy them from a Tornado plasmid."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MN052909 (cloning vector pAV-U6+27-Tornado-F30-TAR Variant-1) 515..582, identical over 68 bp. Same bases in MN052908 514..581."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MN052909 (cloning vector pAV-U6+27-Tornado-F30-TAR Variant-1) 515..582, identical over 68 bp. Same bases in MN052908 514..581.",
+  "statements": [
     {
       "id": "circular_rna",
       "type": "mechanism",
-      "label": "Each ribozyme cuts itself and leaves a few of its bases on the RNA; the two ends are then joined into a circle in human cells, most likely by the cell's RNA ligase RtcB.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30962542",
-        "quote": "Incubation of the pre-racRNA with RtcB from E. coli resulted in a faster migrating band (Fig. 2b), consistent with a known property of circular RNAs",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1038/s41587-019-0090-6"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Each ribozyme cuts itself and leaves a few of its bases on the RNA; the two ends are then joined into a circle in human cells, most likely by the cell's RNA ligase RtcB.",
+      "paper": "pmid:30962542",
+      "quote": "Incubation of the pre-racRNA with RtcB from E. coli resulted in a faster migrating band (Fig. 2b), consistent with a known property of circular RNAs",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how the circle forms",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "pair",
       "type": "application",
-      "label": "Of the ribozyme pairs tested in mammalian cells, P3 Twister U2A in front and P1 Twister behind gave the most circular RNA, with no side products seen.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30962542",
-        "quote": "Transcripts containing a 5’ P3 Twister U2A and a 3’ P1 Twister showed the highest level of expression of a Broccoli-containing RNA with no detected side-products",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41587-019-0090-6"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Of the ribozyme pairs tested in mammalian cells, P3 Twister U2A in front and P1 Twister behind gave the most circular RNA, with no side products seen.",
+      "paper": "pmid:30962542",
+      "quote": "Transcripts containing a 5’ P3 Twister U2A and a 3’ P1 Twister showed the highest level of expression of a Broccoli-containing RNA with no detected side-products",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why the two are used together",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:30962542"]
 }

@@ -1,222 +1,93 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PcadBA",
-  "locus": "PcadBA",
-  "id": "PcadBA",
+  "name": "PcadBA",
+  "synonyms": ["cadBA promoter", "cad promoter (E. coli)", "Pcad"],
   "description": "E. coli promoter switched on by acid medium together with lysine. It needs the activator CadC, a membrane protein that E. coli has. The upstream DNA where H-NS binds to keep it off at neutral pH is not included, so it may leak.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["CadC"]
   },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
   "sequence": "TAAACATTAAATGTTTATCTTTTCATGATATCAACTTGCGATCCTGATGTGTTAATAAAAAACCTCAAGTTCTCACTTACAGAAACTTTTGTGTTATTTCACCTAATCTTTAGGATTAATCCTTTTTTCGTGAGTAATCTTATCGCCA",
-  "references": [
-    {
-      "authors": "Kuper C, Jung K",
-      "title": "CadC-mediated activation of the cadBA promoter in Escherichia coli.",
-      "journal": "J Mol Microbiol Biotechnol. 2005;10(1):26-39",
-      "pubmed_id": "16491024",
-      "comment": "doi:10.1159/000090346"
-    },
-    {
-      "authors": "Watson N, Dunyak DS, Rosey EL, Slonczewski JL, Olson ER",
-      "title": "Identification of elements involved in transcriptional regulation of the Escherichia coli cad operon by external pH.",
-      "journal": "J Bacteriol. 1992;174(2):530-40",
-      "pubmed_id": "1370290",
-      "comment": "doi:10.1128/jb.174.2.530-540.1992"
-    }
-  ],
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(4360106..4360253), identical over 148 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 148,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PcadBA"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U00096.3"
-        ],
-        "synonym": [
-          "cadBA promoter",
-          "cad promoter (E. coli)",
-          "Pcad"
-        ],
-        "regulated_by": [
-          "CadC"
-        ],
-        "note": [
-          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "CadC site",
       "type": "protein_bind",
       "start": 6,
       "end": 39,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CadC site"
-        ],
-        "parent": [
-          "PcadBA"
-        ],
-        "note": [
-          "Binding site for CadC."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "CadC"
-        ],
-        "regulated_by": [
-          "CadC"
-        ],
-        "evidence": [
-          "experimental"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Binding site for CadC.",
+      "bound_moiety": "CadC",
+      "regulated_by": ["CadC"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:16491024"]
     },
     {
+      "name": "CadC site",
       "type": "protein_bind",
       "start": 61,
       "end": 92,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CadC site"
-        ],
-        "parent": [
-          "PcadBA"
-        ],
-        "note": [
-          "Binding site for CadC."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "CadC"
-        ],
-        "regulated_by": [
-          "CadC"
-        ],
-        "evidence": [
-          "experimental"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Binding site for CadC.",
+      "bound_moiety": "CadC",
+      "regulated_by": ["CadC"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:16491024"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(4360106..4360253), identical over 148 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "acid",
       "type": "inducer",
-      "label": "In Escherichia coli acid pH and lysine in the medium switch it on, and lack of oxygen makes it stronger.",
+      "says": "In Escherichia coli acid pH and lysine in the medium switch it on, and lack of oxygen makes it stronger.",
       "value": {
-        "inducer": [
-          "low pH",
-          "lysine"
-        ]
+        "inducer": ["low pH", "lysine"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "16491024",
-        "quote": "cadBA is induced under conditions of acidic external pH and exogenous lysine; anoxic conditions raise the expression level up to 10 times",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1159/000090346"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:16491024",
+      "quote": "cadBA is induced under conditions of acidic external pH and exogenous lysine; anoxic conditions raise the expression level up to 10 times",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to switch it on",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "sites",
       "type": "sequence_feature",
-      "label": "Both CadC sites are needed.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "16491024",
-        "quote": "both sites, Cad1 and Cad2, are essential for activation of cadBA transcription",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1159/000090346"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Both CadC sites are needed.",
+      "paper": "pmid:16491024",
+      "quote": "both sites, Cad1 and Cad2, are essential for activation of cadBA transcription",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "do not shorten it",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In E. coli, CadC activates transcription of the cadBA operon from this promoter.",
+      "says": "In E. coli, CadC activates transcription of the cadBA operon from this promoter.",
       "value": {
         "activator": "CadC"
       },
-      "source": {
-        "pmid": "16491024",
-        "doi": "10.1159/000090346",
-        "quote": "Genetic analysis with promoter-lacZ fusions confirmed that both sites, Cad1 and Cad2, are essential for activation of cadBA transcription.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:16491024",
+      "quote": "Genetic analysis with promoter-lacZ fusions confirmed that both sites, Cad1 and Cad2, are essential for activation of cadBA transcription.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:16491024", "pmid:1370290"]
 }

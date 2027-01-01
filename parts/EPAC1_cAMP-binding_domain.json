@@ -1,153 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "EPAC1_cAMP-binding_domain",
-  "locus": "EPAC1_cAMP-bindi",
-  "id": "EPAC1_cAMP-binding_domain",
+  "name": "EPAC1 cAMP-binding domain (human)",
+  "synonyms": ["Epac1-camps cAMP-binding domain", "Epac1 CNBD", "EPAC1 cyclic nucleotide-binding domain"],
   "description": "Part of human EPAC1 that binds cyclic AMP, used to build cAMP sensors. Placed between two fluorescent proteins, as in Epac1-camps, it changes the energy transfer between them when cAMP binds.",
-  "molecule_type": "protein",
-  "part_type": "reporter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 157-316 in the older numbering of an 881-residue EPAC1. The yellow sensor Flamindo2 uses the same stretch of mouse EPAC1. ICUE sensors carry a much longer piece of EPAC1 that includes this domain.",
+  "role": "SO:0000417",
+  "records": ["UniProt:O95398"],
+  "molecule": "protein",
   "sequence": "EELAEAVALLSQRGPDALLTVALRKPPGQRTDEELDLIFEELLHIKAVAHLSNSVKRELAAVLLFEPHSKAGTVLFSQGDKGTSWYIIWKGSVNVVTHGKGLVTTLHEGDDFGQLALVNDAPRAATIILREDNCHFLRVDKQDFNRIIKDVEAKTMRLEE",
-  "references": [
-    {
-      "authors": "Gorshkov K, Zhang J",
-      "title": "Visualization of cyclic nucleotide dynamics in neurons.",
-      "journal": "Front Cell Neurosci. 2014;8:395",
-      "pubmed_id": "25538560",
-      "comment": "doi:10.3389/fncel.2014.00395"
-    },
-    {
-      "authors": "Nikolaev VO, Bünemann M, Hein L, Hannawacker A, Lohse MJ",
-      "title": "Novel single chain cAMP sensors for receptor-induced signal propagation.",
-      "journal": "J Biol Chem. 2004;279(36):37215-8",
-      "pubmed_id": "15231839",
-      "comment": "doi:10.1074/jbc.C400302200"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 160,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "EPAC1 cAMP-binding domain (human)"
-        ],
-        "synonym": [
-          "Epac1-camps cAMP-binding domain",
-          "Epac1 CNBD",
-          "EPAC1 cyclic nucleotide-binding domain"
-        ],
-        "note": [
-          "Residues 157-316 in the older numbering of an 881-residue EPAC1. The yellow sensor Flamindo2 uses the same stretch of mouse EPAC1. ICUE sensors carry a much longer piece of EPAC1 that includes this domain."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:O95398"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt O95398 (RPGF3_HUMAN) residues 199..358, identical over 160 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt O95398 (RPGF3_HUMAN) residues 199..358, identical over 160 aa.",
+  "statements": [
     {
       "id": "structure-1",
       "type": "structure",
-      "label": "Epac1-camps holds this domain between CFP and YFP.",
+      "says": "Epac1-camps holds this domain between CFP and YFP.",
       "value": {
         "residues": "157-316"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25538560",
-        "quote": "the cAMP binding domain of the Epac1 protein (Epac1157–316) was flanked by an N-terminal CFP and a C-terminal YFP",
-        "quote_source": "primary",
-        "section": "Review text",
-        "doi": "10.3389/fncel.2014.00395"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:25538560",
+      "quote": "the cAMP binding domain of the Epac1 protein (Epac1157–316) was flanked by an N-terminal CFP and a C-terminal YFP",
+      "section": "Review text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Gives the borders.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "mechanism-2",
       "type": "mechanism",
-      "label": "cAMP lowers the energy transfer from the cyan to the yellow protein in Epac1-camps.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "25538560",
-        "quote": "Both biosensors generated a decrease in the yellow to cyan emission ratio",
-        "quote_source": "primary",
-        "section": "Review text",
-        "doi": "10.3389/fncel.2014.00395"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "cAMP lowers the energy transfer from the cyan to the yellow protein in Epac1-camps.",
+      "paper": "pmid:25538560",
+      "quote": "Both biosensors generated a decrease in the yellow to cyan emission ratio",
+      "section": "Review text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says which way the signal goes.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "application-3",
       "type": "application",
-      "label": "Sensors with a single cAMP-binding domain show free cAMP in neurons and macrophages.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "15231839",
-        "quote": "these probes are comprised of only a single binding site lacking cooperativity, catalytic properties, and interactions with other proteins and thereby allow us to easily image free intracellular cAMP",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1074/jbc.C400302200"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Sensors with a single cAMP-binding domain show free cAMP in neurons and macrophages.",
+      "paper": "pmid:15231839",
+      "quote": "these probes are comprised of only a single binding site lacking cooperativity, catalytic properties, and interactions with other proteins and thereby allow us to easily image free intracellular cAMP",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the use in mammalian cells.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:25538560", "pmid:15231839"]
 }

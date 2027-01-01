@@ -1,151 +1,58 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ADAR1_deaminase_domain",
-  "locus": "ADAR1_deaminase_",
-  "id": "ADAR1_deaminase_domain",
+  "name": "ADAR1 deaminase domain (human)",
+  "synonyms": ["ADAR1-DD", "ADAR1DD", "ADAR1 catalytic domain"],
   "description": "Part of human ADAR1 that changes adenosine to inosine in double-stranded RNA, which cells read as guanosine. It needs help to find its target: fused to the MS2 coat protein, it is led there by a guide RNA with an MS2 hairpin.",
-  "molecule_type": "protein",
-  "part_type": "editing",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "editing",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 798-1226 of the long form p150, up to its end. The double-stranded RNA-binding domains of ADAR1 are not included.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P55265"],
+  "molecule": "protein",
   "sequence": "KAERMGFTEVTPVTGASLRRTMLLLSRSPEAQPKTLPLTGSTFHDQIAMLSHRCFNTLTNSFQPSLLGRKILAAIIMKKDSEDMGVVVSLGTGNRCVKGDSLSLKGETVNDCHAEIISRRGFIRFLYSELMKYNSQTAKDSIFEPAKGGEKLQIKKTVSFHLYISTAPCGDGALFDKSCSDRAMESTESRHYPVFENPKQGKLRTKVENGEGTIPVESSDIVPTWDGIRLGERLRTMSCSDKILRWNVLGLQGALLTHFLQPIYLKSVTLGYLFSQGHLTRAICCRVTRDGSAFEDGLRHPFIVNHPKVGRVSIYDSKRQSGKTKETSVNWCLADGYDLEILDGTRGTVDGPRNELSRVSKKNIFLLFKKLCSFRYRRDLLRLSYGEAKKAARDYETAKNYFKKGLKDMGYGNWISKPQEEKNFYLCPV",
-  "references": [
-    {
-      "authors": "Azad MTA, Bhakta S, Tsukahara T",
-      "title": "Site-directed RNA editing by adenosine deaminase acting on RNA for correction of the genetic code in gene therapy.",
-      "journal": "Gene Ther. 2017;24(12):779-786",
-      "pubmed_id": "28984845",
-      "comment": "doi:10.1038/gt.2017.90"
-    },
-    {
-      "authors": "Azad MTA, Qulsum U, Tsukahara T",
-      "title": "Examination of Factors Affecting Site-Directed RNA Editing by the MS2-ADAR1 Deaminase System.",
-      "journal": "Genes (Basel). 2023;14(8)",
-      "pubmed_id": "37628635",
-      "comment": "doi:10.3390/genes14081584"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 429,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ADAR1 deaminase domain (human)"
-        ],
-        "synonym": [
-          "ADAR1-DD",
-          "ADAR1DD",
-          "ADAR1 catalytic domain"
-        ],
-        "note": [
-          "Residues 798-1226 of the long form p150, up to its end. The double-stranded RNA-binding domains of ADAR1 are not included."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:P55265"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P55265 (DSRAD_HUMAN) residues 798..1226, identical over 429 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P55265 (DSRAD_HUMAN) residues 798..1226, identical over 429 aa.",
+  "statements": [
     {
       "id": "application-1",
       "type": "application",
-      "label": "In human HEK293 cells, guide RNAs led an MS2 coat protein fusion of this domain to a chosen adenosine.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "28984845",
-        "quote": "The guide RNAs directed the ADAR1 deaminase to the desired editing site, where it converted adenosine to inosine",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/gt.2017.90"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In human HEK293 cells, guide RNAs led an MS2 coat protein fusion of this domain to a chosen adenosine.",
+      "paper": "pmid:28984845",
+      "quote": "The guide RNAs directed the ADAR1 deaminase to the desired editing site, where it converted adenosine to inosine",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the use.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "caveat-2",
       "type": "caveat",
-      "label": "Fused to the MS2 coat protein in HEK293 cells, it also edited the reporter mRNA 50 bases downstream of the target, more so with more enzyme.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "37628635",
-        "quote": "At 500 and 1000 ng, off-target editing was detected 50 nt downstream of the target, with efficiencies of approximately 8.0% and 16.9%.",
-        "quote_source": "primary",
-        "section": "Results (Fig. 3)",
-        "doi": "10.3390/genes14081584"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Fused to the MS2 coat protein in HEK293 cells, it also edited the reporter mRNA 50 bases downstream of the target, more so with more enzyme.",
+      "paper": "pmid:37628635",
+      "quote": "At 500 and 1000 ng, off-target editing was detected 50 nt downstream of the target, with efficiencies of approximately 8.0% and 16.9%.",
+      "section": "Results (Fig. 3)",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Warns about nearby adenosines.",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "application-3",
       "type": "application",
-      "label": "In one study in human HEK293 cells, this domain fused to the MS2 coat protein edited 16.6% of a reporter mRNA with the best of six guide RNAs, and 7.5% with none.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "37628635",
-        "quote": "For the upstream guide RNAs, the editing efficiency was highest (16.6%) for the 21 nt guide RNA and lowest (12.7%) for the 19 nt upstream guide RNA.",
-        "quote_source": "primary",
-        "section": "Results (Fig. 1)",
-        "doi": "10.3390/genes14081584"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In one study in human HEK293 cells, this domain fused to the MS2 coat protein edited 16.6% of a reporter mRNA with the best of six guide RNAs, and 7.5% with none.",
+      "paper": "pmid:37628635",
+      "quote": "For the upstream guide RNAs, the editing efficiency was highest (16.6%) for the 21 nt guide RNA and lowest (12.7%) for the 19 nt upstream guide RNA.",
+      "section": "Results (Fig. 1)",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what to expect.",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:28984845", "pmid:37628635"]
 }

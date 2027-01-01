@@ -1,109 +1,40 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TetA_B_Tn10_complete",
-  "locus": "TetA_B_Tn10_comp",
-  "id": "TetA_B_Tn10_comp",
+  "name": "tetA(B) (complete Tn10)",
+  "synonyms": ["tetA (complete Tn10)"],
   "description": "Class B tetracycline resistance protein, a pump that exports the drug from the cell. It is the form in the complete sequence of transposon Tn10 and differs from the other tetA(B) here by four residues.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "resistance",
+  "hosts": ["e_coli", "bacteria"],
+  "marker": "TcR",
+  "links": {
+    "related": ["TetA_B"]
   },
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P02980", "NCBI:AAD50247.1"],
+  "molecule": "protein",
   "sequence": "MNSSTKIALVITLLDAMGIGLIMPVLPTLLREFIASEDIANHFGVLLALYALMQVIFAPWLGKMSDRFGRRPVLLLSLIGASLDYLLLAFSSALWMLYLGRLLSGITGATGAVAASVIADTTSASQRVKWFGWLGASFGLGLIAGPIIGGFAGEISPHSPFFIAALLNIVTFLVVMFWFRETKNTRDNTDTEVGVETQSNSVYITLFKTMPILLIIYFSAQLIGQIPATVWVLFTENRFGWNSMMVGFSLAGLGLLHSVFQAFVAGRIATKWGEKTAVLLGFIADSSAFAFLAFISEGWLVFPVLILLAGGGIALPALQGVMSIQTKSHQQGALQGLLVSLTNATGVIGPLLFAVIYNHSLPIWDGWIWIIGLAFYCIIILLSMTFMLTPQAQGSKQETSA",
-  "references": [
-    {
-      "authors": "Nguyen TT, Postle K, Bertrand KP",
-      "title": "Sequence homology between the tetracycline-resistance determinants of Tn10 and pBR322.",
-      "journal": "Gene. 1983;25(1):83-92",
-      "pubmed_id": "6319234",
-      "comment": "doi:10.1016/0378-1119(83)90170-1"
-    },
-    {
-      "authors": "Hillen W, Schollmeier K",
-      "title": "Nucleotide sequence of the Tn10 encoded tetracycline resistance gene.",
-      "journal": "Nucleic Acids Res. 1983;11(2):525-39",
-      "pubmed_id": "6298728",
-      "comment": "doi:10.1093/nar/11.2.525"
-    },
-    {
-      "authors": "Chalmers R, Sewitz S, Lipkow K, Crellin P",
-      "title": "Complete nucleotide sequence of Tn10.",
-      "journal": "J Bacteriol. 2000;182(10):2970-2",
-      "pubmed_id": "10781570",
-      "comment": "doi:10.1128/JB.182.10.2970-2972.2000"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 401,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetA(B) (complete Tn10)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P02980",
-          "NCBI:AAD50247.1"
-        ],
-        "synonym": [
-          "tetA (complete Tn10)"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "related": [
-          "tetA(B)"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P02980 (TCR2_ECOLX), the whole 401 aa. NCBI AAD50247.1 (coded by GenBank AF162223.1, the complete Tn10) is the same protein."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P02980 (TCR2_ECOLX), the whole 401 aa. NCBI AAD50247.1 (coded by GenBank AF162223.1, the complete Tn10) is the same protein.",
+  "statements": [
     {
       "id": "sufficient",
       "type": "selection_marker",
-      "label": "This one gene of Tn10 is enough for tetracycline resistance.",
+      "says": "This one gene of Tn10 is enough for tetracycline resistance.",
       "value": {
         "drug": "tetracycline"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6319234",
-        "doi": "10.1016/0378-1119(83)90170-1",
-        "quote": "a single Tn10 gene, the tetA gene, is sufficient to confer tetracycline resistance",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:6319234",
+      "quote": "a single Tn10 gene, the tetA gene, is sufficient to confer tetracycline resistance",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "nothing else is needed",
-      "source_read": "abstract",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
     }
   ],
-  "marker": "TcR",
-  "uniprot_features": [],
+  "references": ["pmid:6319234", "pmid:6298728", "pmid:10781570"],
   "uniprot_import": {
     "fetched": "2026-12-30",
     "accession": "UniProt:P02980",

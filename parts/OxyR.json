@@ -1,121 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "OxyR",
-  "locus": "OxyR",
-  "id": "OxyR",
+  "name": "OxyR",
+  "synonyms": ["oxyR", "hydrogen peroxide-inducible genes activator OxyR"],
   "description": "Regulator from E. coli that switches on promoters such as that of katG when hydrogen peroxide is there. Only its oxidized form activates them.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0ACQ4"],
+  "molecule": "protein",
   "sequence": "MNIRDLEYLVALAEHRHFRRAADSCHVSQPTLSGQIRKLEDELGVMLLERTSRKVLFTQAGMLLVDQARTVLREVKVLKEMASQQGETMSGPLHIGLIPTVGPYLLPHIIPMLHQTFPKLEMYLHEAQTHQLLAQLDSGKLDCVILALVKESEAFIEVPLFDEPMLLAIYEDHPWANRECVPMADLAGEKLLMLEDGHCLRDQAMGFCFEAGADEDTHFRATSLETLRNMVAAGSGITLLPALAVPPERKRDGVVYLPCIKPEPRRTIGLVYRPGSPLRSRYEQLAEAIRARMDGHFDKVLKQAV",
-  "references": [
-    {
-      "authors": "Kullik I, Toledano MB, Tartaglia LA, Storz G",
-      "title": "Mutational analysis of the redox-sensitive transcriptional regulator OxyR: regions important for oxidation and transcriptional activation.",
-      "journal": "J Bacteriol. 1995;177(5):1275-84",
-      "pubmed_id": "7868602",
-      "comment": "doi:10.1128/jb.177.5.1275-1284.1995"
-    },
-    {
-      "authors": "Belkin S, Smulski DR, Vollmer AC, Van Dyk TK, LaRossa RA",
-      "title": "Oxidative stress detection with Escherichia coli harboring a katG'::lux fusion.",
-      "journal": "Appl Environ Microbiol. 1996;62(7):2252-6",
-      "pubmed_id": "8779563",
-      "comment": "doi:10.1128/aem.62.7.2252-2256.1996"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 305,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "OxyR"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0ACQ4"
-        ],
-        "synonym": [
-          "oxyR",
-          "hydrogen peroxide-inducible genes activator OxyR"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P0ACQ4 (OXYR_ECOLI, E. coli K-12), identical over 305 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P0ACQ4 (OXYR_ECOLI, E. coli K-12), identical over 305 aa.",
+  "statements": [
     {
       "id": "oxidized",
       "type": "mechanism",
-      "label": "Only oxidized OxyR can switch on its target genes in Escherichia coli.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "7868602",
-        "quote": "only oxidized OxyR is able to activate transcription of its target genes",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.177.5.1275-1284.1995"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Only oxidized OxyR can switch on its target genes in Escherichia coli.",
+      "paper": "pmid:7868602",
+      "quote": "only oxidized OxyR is able to activate transcription of its target genes",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how it senses",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "needed",
       "type": "application",
-      "label": "Without oxyR, a katG biosensor in Escherichia coli no longer answers to hydrogen peroxide.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "8779563",
-        "quote": "An oxyR deletion abolished hydrogen peroxide-dependent induction, confirming that oxyR controlled katG'::lux luminescence.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/aem.62.7.2252-2256.1996"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Without oxyR, a katG biosensor in Escherichia coli no longer answers to hydrogen peroxide.",
+      "paper": "pmid:8779563",
+      "quote": "An oxyR deletion abolished hydrogen peroxide-dependent induction, confirming that oxyR controlled katG'::lux luminescence.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a biosensor needs it",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:7868602", "pmid:8779563"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0ACQ4",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 145
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -180,13 +113,5 @@
       "description": "Alternate",
       "uniprot_type": "Disulfide bond"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0ACQ4",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 145
-  }
+  ]
 }

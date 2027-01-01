@@ -1,274 +1,111 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PCymRC",
-  "locus": "PCymRC",
-  "id": "PCymRC",
+  "name": "PCymRC",
+  "synonyms": ["Pcym", "cumate-inducible promoter"],
   "description": "Synthetic bacterial promoter that you switch on with cumate. The repressor CymR keeps it off until cumate is added, so the cell must also make CymR. It was built in E. coli and has also been used in Burkholderia cenocepacia.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["CuO"],
+    "regulated_by": ["CymR"]
   },
+  "genbank_type": "promoter",
+  "note": "Sigma-70 core promoter with two cumate operators (CuO), one overlapping the -35 and one just after the +1.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MH101728"],
+  "papers": ["pmid:30478458"],
+  "molecule": "DNA",
   "sequence": "AACAAACAGACAATCTGGTCTGTTTGTATTATGGAAAATTTTTCTGTATAATAGATTCAACAAACAGACAATCTGGTCTGTTTGTATTAT",
-  "references": [
-    {
-      "authors": "Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA",
-      "title": "Escherichia coli \"Marionette\" strains with 12 highly optimized small-molecule sensors",
-      "journal": "Nat Chem Biol 15(2):196-204 (2018)",
-      "pubmed_id": "30478458",
-      "comment": "doi:10.1038/s41589-018-0168-3"
-    },
-    {
-      "authors": "Eaton RW",
-      "title": "p-Cymene catabolic pathway in Pseudomonas putida F1: cloning and characterization of DNA encoding conversion of p-cymene to p-cumate",
-      "journal": "J Bacteriol 179(10):3171-3180 (1997)",
-      "pubmed_id": "9150211",
-      "comment": "doi:10.1128/jb.179.10.3171-3180.1997"
-    },
-    {
-      "authors": "Tahir H, Karlic KI, Mwiti G, Scott NE",
-      "title": "Optimized cumate toolkit for tunable protein expression during in vitro and in vivo studies of Burkholderia cenocepacia.",
-      "journal": "Appl Environ Microbiol. 2026;92(7):e0053226",
-      "pubmed_id": "42262082",
-      "comment": "doi:10.1128/aem.00532-26"
-    }
-  ],
+  "sequence_source": "GenBank MH101728 (cloning vector pAJM.657; Meyer, Segall-Shapiro, Voigt 2018), bases 73-162, identical over 90 bp: the PCymRC promoter as annotated there, with the same positions of the -35, the -10, the operator and the +1.",
+  "annotation_note": "Boundaries, the two CuO/CymO operators, the -35, the -10 and the +1 follow the author annotation in GenBank MH101728.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 90,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PCymRC"
-        ],
-        "synonym": [
-          "Pcym",
-          "cumate-inducible promoter"
-        ],
-        "note": [
-          "Sigma-70 core promoter with two cumate operators (CuO), one overlapping the -35 and one just after the +1."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:MH101728"
-        ],
-        "regulated_by": [
-          "CymR"
-        ],
-        "component": [
-          "CuO"
-        ]
-      }
-    },
-    {
+      "name": "CuO",
       "type": "protein_bind",
       "start": 1,
       "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CuO"
-        ],
-        "parent": [
-          "PCymRC"
-        ],
-        "bound_moiety": [
-          "CymR"
-        ],
-        "note": [
-          "Cumate operator, as the catalog part CuO (26 bp: two 10 bp inverted repeats around a 6 bp spacer), overlapping the -35 by 4 bp. The deposit (MH101728) marks 32 bp here, the operator plus 1 bp before and 5 bp after."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "bound_moiety": "CymR",
+      "note": "Cumate operator, as the catalog part CuO (26 bp: two 10 bp inverted repeats around a 6 bp spacer), overlapping the -35 by 4 bp. The deposit (MH101728) marks 32 bp here, the operator plus 1 bp before and 5 bp after.",
+      "role": "SO:0000057",
+      "papers": ["pmid:30478458", "pmid:9150211"]
     },
     {
+      "name": "-35",
       "type": "regulatory",
       "start": 23,
       "end": 29,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-35"
-        ],
-        "parent": [
-          "PCymRC"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 box (TTGTAT; conserved TTG), matching the minus_35_signal annotated in GenBank MH101728; overlaps the 3' end of CuO_1, 17-bp spacer to the -10"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ]
-      }
+      "regulatory_class": "minus_35_signal",
+      "note": "-35 box (TTGTAT; conserved TTG), matching the minus_35_signal annotated in GenBank MH101728; overlaps the 3' end of CuO_1, 17-bp spacer to the -10",
+      "role": "SO:0000176",
+      "papers": ["pmid:30478458"]
     },
     {
+      "name": "-10",
       "type": "regulatory",
       "start": 46,
       "end": 52,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-10"
-        ],
-        "parent": [
-          "PCymRC"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 box (TATAAT, consensus), matching the minus_10_signal annotated in GenBank MH101728; 17-bp spacer from the -35"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ]
-      }
+      "regulatory_class": "minus_10_signal",
+      "note": "-10 box (TATAAT, consensus), matching the minus_10_signal annotated in GenBank MH101728; 17-bp spacer from the -35",
+      "role": "SO:0000175",
+      "papers": ["pmid:30478458"]
     },
     {
+      "name": "+1",
       "type": "misc_feature",
       "start": 58,
       "end": 59,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1"
-        ],
-        "parent": [
-          "PCymRC"
-        ],
-        "note": [
-          "Transcription start site (per the MH101728 annotation); one base before the second CuO"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ]
-      }
+      "note": "Transcription start site (per the MH101728 annotation); one base before the second CuO",
+      "role": "SO:0000315",
+      "papers": ["pmid:30478458"]
     },
     {
+      "name": "CuO",
       "type": "protein_bind",
       "start": 59,
       "end": 85,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CuO"
-        ],
-        "parent": [
-          "PCymRC"
-        ],
-        "bound_moiety": [
-          "CymR"
-        ],
-        "note": [
-          "Second copy of the cumate operator (catalog part CuO), starting 1 bp after the +1. The deposit (MH101728) marks 32 bp here, from the +1."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "bound_moiety": "CymR",
+      "note": "Second copy of the cumate operator (catalog part CuO), starting 1 bp after the +1. The deposit (MH101728) marks 32 bp here, from the +1.",
+      "role": "SO:0000057",
+      "papers": ["pmid:30478458", "pmid:9150211"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MH101728 (cloning vector pAJM.657; Meyer, Segall-Shapiro, Voigt 2018), bases 73-162, identical over 90 bp: the PCymRC promoter as annotated there, with the same positions of the -35, the -10, the operator and the +1.",
-    "annotation_note": "Boundaries, the two CuO/CymO operators, the -35, the -10 and the +1 follow the author annotation in GenBank MH101728."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "CymR represses the promoter, and cumate (p-cumate, p-isopropylbenzoate) relieves this: CymR leaves its operator CuO when cumate is present.",
+      "says": "CymR represses the promoter, and cumate (p-cumate, p-isopropylbenzoate) relieves this: CymR leaves its operator CuO when cumate is present.",
       "value": {
         "inducer": "cumate",
-        "inducer_synonyms": [
-          "cumate",
-          "p-isopropylbenzoate"
-        ],
+        "inducer_synonyms": ["cumate", "p-isopropylbenzoate"],
         "repressor": "CymR",
         "mode": "de-repression"
       },
-      "ontology": {
-        "inducer_chebi": null
-      },
-      "source": {
-        "pmid": "42262082",
-        "quote": "repression of cumate catabolism is mediated by the binding of CymR to a Cumate Operator (CuO) DNA sequence, which in the presence of cumate dissociates, allowing gene expression downstream of CuO",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:42262082",
+      "quote": "repression of cumate catabolism is mediated by the binding of CymR to a Cumate Operator (CuO) DNA sequence, which in the presence of cumate dissociates, allowing gene expression downstream of CuO",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the inducer is what the user adds",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "The cumate circuit with PCymRC was engineered in Escherichia coli and has also been used in Burkholderia cenocepacia.",
+      "says": "The cumate circuit with PCymRC was engineered in Escherichia coli and has also been used in Burkholderia cenocepacia.",
       "value": {
-        "hosts": [
-          "Escherichia coli",
-          "Burkholderia cenocepacia"
-        ]
+        "hosts": ["Escherichia coli", "Burkholderia cenocepacia"]
       },
-      "source": {
-        "pmid": "42262082",
-        "quote": "Meyer et al. engineered a synthetic cumate circuit, referred to here as PCymRC/CymRAM [...] we have generated an optimized cumate circuit (PCymRC/CymRGV) which allows the tight and tunable control of protein expression in B. cenocepacia",
-        "quote_source": "primary",
-        "section": "introduction; abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:42262082",
+      "quote": "Meyer et al. engineered a synthetic cumate circuit, referred to here as PCymRC/CymRAM [...] we have generated an optimized cumate circuit (PCymRC/CymRGV) which allows the tight and tunable control of protein expression in B. cenocepacia",
+      "section": "introduction; abstract",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "names the strains that carry the sensor array",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:30478458", "pmid:9150211", "pmid:42262082"]
 }

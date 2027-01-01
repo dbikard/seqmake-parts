@@ -1,106 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Tn7L",
-  "locus": "Tn7L",
-  "id": "Tn7L",
+  "name": "Tn7L",
+  "synonyms": ["Tn7 left end"],
   "description": "Left end of transposon Tn7. With the right end on the other side, it frames the DNA that Tn7 inserts at its target site. In the Bac-to-Bac system, that is how a gene moves from pFastBac into a baculovirus genome kept in E. coli.",
-  "molecule_type": "DNA",
-  "part_type": "transposon",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "transposon",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "cognate": ["Tn7R"]
   },
+  "genbank_type": "repeat_region",
+  "rpt_type": ["inverted", "terminal"],
+  "note": "About 150 bp at the left end are necessary for efficient transposition (Arciszewska et al. 1989).",
+  "role": "SO:0000420",
+  "papers": ["pmid:2544738"],
+  "molecule": "DNA",
   "sequence": "TGTGGGCGGACAAAATAGTTGGGAACTGGGAGGGGTGGAAATGGAGTTTTTAAGGATTATTTAGGGAAGAGTGACAAAATAGATGGGAACTGGGTGTAGCGTCGTAAGCTAATACGAAAATTAAAAATGACAAAATAGTTTGGAACTAGATTTCACTTATCTGGTT",
-  "references": [
-    {
-      "authors": "Arciszewska LK, Drake D, Craig NL",
-      "title": "Transposon Tn7. cis-Acting sequences in transposition and transposition immunity.",
-      "journal": "J Mol Biol. 1989;207(1):35-52",
-      "pubmed_id": "2544738",
-      "comment": "doi:10.1016/0022-2836(89)90439-7"
-    },
-    {
-      "authors": "Choi KH, Gaynor JB, White KG, Lopez C, Bosio CM, Karkhoff-Schweizer RR, Schweizer HP",
-      "title": "A Tn7-based broad-range bacterial cloning and expression system.",
-      "journal": "Nat Methods. 2005;2(6):443-8",
-      "pubmed_id": "15908923",
-      "comment": "doi:10.1038/nmeth765"
-    }
-  ],
-  "features": [
-    {
-      "type": "repeat_region",
-      "start": 0,
-      "end": 166,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Tn7L"
-        ],
-        "rpt_type": [
-          "inverted",
-          "terminal"
-        ],
-        "synonym": [
-          "Tn7 left end"
-        ],
-        "note": [
-          "About 150 bp at the left end are necessary for efficient transposition (Arciszewska et al. 1989)."
-        ],
-        "db_xref": [
-          "SO:0000420"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "Tn7R"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "KX117211.1 (E. coli transposon Tn7, complete) 143..308, identical over 166 bp; the form Tn7-based vectors carry."
-  },
-  "functional_claims": [
+  "sequence_source": "KX117211.1 (E. coli transposon Tn7, complete) 143..308, identical over 166 bp; the form Tn7-based vectors carry.",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "With a helper plasmid for the transposition genes, mini-Tn7 inserted at one site, downstream of glmS, in Pseudomonas aeruginosa, Pseudomonas putida and Yersinia pestis.",
+      "says": "With a helper plasmid for the transposition genes, mini-Tn7 inserted at one site, downstream of glmS, in Pseudomonas aeruginosa, Pseudomonas putida and Yersinia pestis.",
       "value": {
-        "hosts": [
-          "Pseudomonas aeruginosa",
-          "Pseudomonas putida",
-          "Yersinia pestis"
-        ]
+        "hosts": ["Pseudomonas aeruginosa", "Pseudomonas putida", "Yersinia pestis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15908923",
-        "doi": "10.1038/nmeth765",
-        "quote": "In bacteria with a single chromosome, including Pseudomonas aeruginosa, Pseudomonas putida and Yersinia pestis, and in the presence of a helper plasmid encoding the site-specific transposition pathway, site- and orientation-specific Tn7 insertions occurred at a single attTn7 site downstream of the glmS gene.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:15908923",
+      "quote": "In bacteria with a single chromosome, including Pseudomonas aeruginosa, Pseudomonas putida and Yersinia pestis, and in the presence of a helper plasmid encoding the site-specific transposition pathway, site- and orientation-specific Tn7 insertions occurred at a single attTn7 site downstream of the glmS gene.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says where the insert lands and what must be supplied",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:2544738", "pmid:15908923"]
 }

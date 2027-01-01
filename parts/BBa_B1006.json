@@ -1,129 +1,53 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "BBa_B1006",
-  "locus": "BBa_B1006",
-  "id": "BBa_B1006",
+  "name": "BBa_B1006 terminator",
+  "synonyms": ["BBa_B1006", "B1006", "B1006 terminator"],
   "description": "Short, strong synthetic transcription terminator for E. coli from the iGEM parts collection. In one design a single copy was not enough, and a second terminator, BBa_B1002, was added.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "A designed hairpin between an A tract and a T tract; not taken from a natural gene.",
+  "role": "SO:0000141",
+  "records": ["GenBank:KP897156"],
+  "molecule": "DNA",
   "sequence": "AAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT",
-  "references": [
-    {
-      "authors": "Kim J, Webb AM, Kershner JP, Blaskowski S, Copley SD",
-      "title": "A versatile and highly efficient method for scarless genome editing in Escherichia coli and Salmonella enterica.",
-      "journal": "BMC Biotechnol. 2014;14:84",
-      "pubmed_id": "25255806",
-      "comment": "doi:10.1186/1472-6750-14-84"
-    },
-    {
-      "authors": "Cambray G, Guimaraes JC, Mutalik VK, Lam C, Mai QA, Thimmaiah T, Carothers JM, Arkin AP, Endy D",
-      "title": "Measurement and modeling of intrinsic transcription terminators.",
-      "journal": "Nucleic Acids Res. 2013;41(9):5139-48",
-      "pubmed_id": "23511967",
-      "comment": "doi:10.1093/nar/gkt163"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 39,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "BBa_B1006 terminator"
-        ],
-        "synonym": [
-          "BBa_B1006",
-          "B1006",
-          "B1006 terminator"
-        ],
-        "note": [
-          "A designed hairpin between an A tract and a T tract; not taken from a natural gene."
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:KP897156"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "KP897156 (cloning vector pT2SC) 1208..1246, identical over 39 bp. Same bases in PP125221 (vector pHK210) 400..438."
-  },
-  "functional_claims": [
+  "sequence_source": "KP897156 (cloning vector pT2SC) 1208..1246, identical over 39 bp. Same bases in PP125221 (vector pHK210) 400..438.",
+  "statements": [
     {
       "id": "termination_efficiency-1",
       "type": "termination_efficiency",
-      "label": "A paper that used it in E. coli quotes 99% efficiency for it, yet one copy in front of a cleavage site was not enough.",
+      "says": "A paper that used it in E. coli quotes 99% efficiency for it, yet one copy in front of a cleavage site was not enough.",
       "value": {
         "efficiency": "99%",
         "note": "quoted from the iGEM catalog"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25255806",
-        "quote": "When only one terminator element (BBa_B1006, 99% efficiency) was present before the cleavage site, only a slight decrease in the number of colonies was observed after induction of I-SceI",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1186/1472-6750-14-84"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:25255806",
+      "quote": "When only one terminator element (BBa_B1006, 99% efficiency) was present before the cleavage site, only a slight decrease in the number of colonies was observed after induction of I-SceI",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Strength and its limit.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "termination_efficiency-2",
       "type": "termination_efficiency",
-      "label": "A variant of BBa_B1006 with ten U stopped about 99.4% of transcripts in E. coli.",
+      "says": "A variant of BBa_B1006 with ten U stopped about 99.4% of transcripts in E. coli.",
       "value": {
         "efficiency": "~99.4%",
         "form": "U10 variant"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23511967",
-        "quote": "‘BBa_B1006 U10’ (TE ∼99.4%)",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1093/nar/gkt163"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23511967",
+      "quote": "‘BBa_B1006 U10’ (TE ∼99.4%)",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Measured strength of a close relative.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:25255806", "pmid:23511967"]
 }

@@ -1,147 +1,58 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HIV-1_3prime_PPT_region_long_form",
-  "locus": "HIV-1_3prime_PPT_region_long_form",
-  "id": "HIV-1_3prime_PPT_region_long_form",
+  "name": "HIV-1 3' PPT region (long form)",
+  "synonyms": ["3' PPT with nef remnant (long form)"],
   "description": "Longer stretch of HIV-1 before the 3' LTR of some lentiviral vectors, ending in the polypurine tract. The vector needs the polypurine tract to be copied into DNA. The rest is a piece of the nef gene, cut at both ends, which makes no working Nef protein.",
-  "molecule_type": "DNA",
-  "part_type": "viral_element",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "viral_element",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": "HIV-1_3prime_PPT_region",
+    "component": ["HIV-1_3prime_PPT_region", "HIV-1_PPT"]
   },
+  "genbank_type": "misc_feature",
+  "note": "From the XhoI site inside nef to the end of the 3' polypurine tract; the 3' LTR follows.",
+  "role": "SO:0000435",
+  "molecule": "DNA",
   "sequence": "TCGAGACCTAGAAAAACATGGAGCAATCACAAGTAGCAATACAGCAGCTACCAATGCTGATTGTGCCTGGCTAGAAGCACAAGAGGAGGAGGAGGTGGGTTTTCCAGTCACACCTCAGGTACCTTTAAGACCAATGACTTACAAGGCAGCTGTAGATCTTAGCCACTTTTTAAAAGAAAAGGGGGGA",
-  "references": [
-    {
-      "authors": "Leander Johansen J, Dagø L, Tornøe J, Rosenblad C, Kusk P",
-      "title": "A new versatile and compact lentiviral vector.",
-      "journal": "Mol Biotechnol. 2005;29(1):47-56",
-      "pubmed_id": "15668519",
-      "comment": "doi:10.1385/mb:29:1:47"
-    },
-    {
-      "authors": "Charneau P, Alizon M, Clavel F",
-      "title": "A second origin of DNA plus-strand synthesis is required for optimal human immunodeficiency virus replication.",
-      "journal": "J Virol. 1992;66(5):2814-20",
-      "pubmed_id": "1560526",
-      "comment": "doi:10.1128/JVI.66.5.2814-2820.1992"
-    }
-  ],
+  "sequence_source": "AY468486 (lentiviral transfer vector pHsCXW; Leander Johansen et al. 2005) 3326..3512, identical over 187 bp, the oldest exact deposit found. Same bases in EF177827 (pFTMGW) 4225..4411 and EU048696 7666..7852.",
   "features": [
     {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 187,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HIV-1 3' PPT region (long form)"
-        ],
-        "db_xref": [
-          "SO:0000435"
-        ],
-        "synonym": [
-          "3' PPT with nef remnant (long form)"
-        ],
-        "variant_of": [
-          "HIV-1 3' PPT region"
-        ],
-        "component": [
-          "HIV-1 3' PPT region",
-          "HIV-1 PPT"
-        ],
-        "note": [
-          "From the XhoI site inside nef to the end of the 3' polypurine tract; the 3' LTR follows."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "HIV-1 3' PPT region",
       "type": "misc_feature",
       "start": 118,
       "end": 187,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HIV-1 3' PPT region"
-        ],
-        "parent": [
-          "HIV-1 3' PPT region (long form)"
-        ],
-        "note": [
-          "The short form of the element."
-        ],
-        "db_xref": [
-          "SO:0000435"
-        ]
-      }
+      "note": "The short form of the element.",
+      "role": "SO:0000435"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AY468486 (lentiviral transfer vector pHsCXW; Leander Johansen et al. 2005) 3326..3512, identical over 187 bp, the oldest exact deposit found. Same bases in EF177827 (pFTMGW) 4225..4411 and EU048696 7666..7852."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "plus_strand",
       "type": "mechanism",
-      "label": "Synthesis of the second DNA strand starts at the polypurine tracts.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "1560526",
-        "quote": "Our findings further demonstrate the role of PPTs as initiation sites for the synthesis of the retroviral DNA plus strand",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/JVI.66.5.2814-2820.1992"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Synthesis of the second DNA strand starts at the polypurine tracts.",
+      "paper": "pmid:1560526",
+      "quote": "Our findings further demonstrate the role of PPTs as initiation sites for the synthesis of the retroviral DNA plus strand",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why the piece must stay",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "vector_works",
       "type": "application",
-      "label": "A lentiviral vector that carries this piece transduces cultured cells and rat striatum as well as its parent vector.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "15668519",
-        "quote": "In both cultured cells and directly into the rat striatum, transduction with this lentivirus, based on the modified pHsCXW vector, was as efficient and durable as with the pHR vector-based virus.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1385/mb:29:1:47"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A lentiviral vector that carries this piece transduces cultured cells and rat striatum as well as its parent vector.",
+      "paper": "pmid:15668519",
+      "quote": "In both cultured cells and directly into the rat striatum, transduction with this lentivirus, based on the modified pHsCXW vector, was as efficient and durable as with the pHR vector-based virus.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "shown to work in a vector",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:15668519", "pmid:1560526"]
 }

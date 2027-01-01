@@ -1,133 +1,55 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "P_element_core_promoter_UASp",
-  "locus": "P_element_core_p",
-  "id": "P_element_core_p",
+  "name": "P element core promoter (UASp)",
+  "synonyms": ["UASp core promoter", "P transposase core promoter", "P-transposase promoter"],
   "description": "Core promoter of the Drosophila P element, which stands behind GAL4 binding sites in UASp vectors. There it needs a GAL4 driver. UASp works in the female germline, where the first GAL4 vectors failed.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["insect"],
+  "links": {
+    "related": ["P_element_5_end"]
   },
+  "genbank_type": "promoter",
+  "note": "The P element's transcription start and part of its untranslated leader are included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AY831681"],
+  "molecule": "DNA",
   "sequence": "AGCCGAAGCTTACCGAAGTATACACTTAAATTCAGTGCACGTTTGCTTGTTGAGAGGAAAGGTTGTGTGCGGACGAATTTTTTTTTGAAAACCGGTGATAGAGCCTGAACCAGAAAAGATAAAAGAAGGCTATACCAGTGGGAGTACACAAACAGAGTAAGTTTGAATAGTAAAAAAAATCATTTATGTAAACAATAACGTGACTGTGCGTTAGGTCCTGTTCATT",
-  "references": [
-    {
-      "authors": "Rørth P",
-      "title": "Gal4 in the Drosophila female germline.",
-      "journal": "Mech Dev. 1998;78(1-2):113-8",
-      "pubmed_id": "9858703",
-      "comment": "doi:10.1016/s0925-4773(98)00157-9"
-    },
-    {
-      "authors": "DeLuca SZ, Spradling AC",
-      "title": "Efficient Expression of Genes in the Drosophila Germline Using a UAS Promoter Free of Interference by Hsp70 piRNAs.",
-      "journal": "Genetics. 2018;209(2):381-387",
-      "pubmed_id": "29669732",
-      "comment": "doi:10.1534/genetics.118.300874"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 226,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "P element core promoter (UASp)"
-        ],
-        "synonym": [
-          "UASp core promoter",
-          "P transposase core promoter",
-          "P-transposase promoter"
-        ],
-        "note": [
-          "The P element's transcription start and part of its untranslated leader are included."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:AY831681"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "related": [
-          "P element 5' end"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "insect"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AY831681 (P-element transposon vector UASp) 457..682, identical over 226 bp: the transposase promoter that the record annotates, up to the KpnI site where the cloning site begins."
-  },
-  "functional_claims": [
+  "sequence_source": "AY831681 (P-element transposon vector UASp) 457..682, identical over 226 bp: the transposase promoter that the record annotates, up to the KpnI site where the cloning site begins.",
+  "statements": [
     {
       "id": "germline",
       "type": "host_range",
-      "label": "UASp, with this basal promoter and another 3' UTR, lets GAL4 work in the female germline.",
+      "says": "UASp, with this basal promoter and another 3' UTR, lets GAL4 work in the female germline.",
       "value": {
-        "hosts": [
-          "Drosophila"
-        ],
+        "hosts": ["Drosophila"],
         "tissue": "female germline"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9858703",
-        "quote": "To achieve germline expression, it was critical to change the basal promoter and 3'-UTR in the Gal4-responsive expression vector (generating UASp).",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/s0925-4773(98)00157-9"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-26"
-      },
+      "paper": "pmid:9858703",
+      "quote": "To achieve germline expression, it was critical to change the basal promoter and 3'-UTR in the Gal4-responsive expression vector (generating UASp).",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the reason to choose UASp",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "somatic",
       "type": "caveat",
-      "label": "UASp expression is generally lower than that of UASt in somatic tissues.",
+      "says": "UASp expression is generally lower than that of UASt in somatic tissues.",
       "value": {
         "tissue": "somatic"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "29669732",
-        "quote": "Consistent with previous reports, UASt drove significantly stronger expression than UASp in all somatic tissues examined, while UASp drove significantly stronger expression in the female germline",
-        "quote_source": "primary",
-        "section": "Results and Discussion",
-        "doi": "10.1534/genetics.118.300874"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-26"
-      },
+      "paper": "pmid:29669732",
+      "quote": "Consistent with previous reports, UASt drove significantly stronger expression than UASp in all somatic tissues examined, while UASp drove significantly stronger expression in the female germline",
+      "section": "Results and Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Decides between UASp and UASt.",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:9858703", "pmid:29669732"]
 }

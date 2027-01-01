@@ -1,125 +1,55 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "scFv-GCN4_SunTag",
-  "locus": "scFv-GCN4_SunTag",
-  "id": "scFv-GCN4_SunTag",
+  "name": "scFv-GCN4 (SunTag)",
+  "synonyms": ["scFv-GCN4", "SunTag scFv", "anti-GCN4 scFv"],
   "description": "Antibody fragment that binds the GCN4 peptides of the SunTag. Fused to GFP or an activation domain, it gathers up to 24 copies on one tagged protein. The SunTag array must be on the other protein, for example dCas9.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["G4S3_linker"],
+    "cognate": ["GCN4_v4_peptide"]
   },
+  "genbank_type": "CDS",
+  "note": "Light-chain variable domain, linker, heavy-chain variable domain; its bases are the first 247 codons of an scFv-sfGFP-VP64-GB1 fusion.",
+  "role": "SO:0000316",
+  "records": ["GenBank:MP985110"],
+  "molecule": "protein",
   "sequence": "MGPDIVMTQSPSSLSASVGDRVTITCRSSTGAVTTSNYASWVQEKPGKLFKGLIGGTNNRAPGVPSRFSGSLIGDKATLTISSLQPEDFATYFCALWYSNHWVFGQGTKVELKRGGGGSGGGGSGGGGSSGGGSEVKLLESGGGLVQPGGSLKLSCAVSGFSLTDYGVNWVRQAPGRGLEWIGVIWGDGITDYNSALKDRFIISKDNGKNTVYLQMSKVRSDDTALYYCVTGLFDYWGQGTLVTVSS",
-  "references": [
-    {
-      "authors": "Tanenbaum ME, Gilbert LA, Qi LS, Weissman JS, Vale RD",
-      "title": "A protein-tagging system for signal amplification in gene expression and fluorescence imaging.",
-      "journal": "Cell. 2014;159(3):635-46",
-      "pubmed_id": "25307933",
-      "comment": "doi:10.1016/j.cell.2014.09.039"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 247,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "scFv-GCN4 (SunTag)"
-        ],
-        "synonym": [
-          "scFv-GCN4",
-          "SunTag scFv",
-          "anti-GCN4 scFv"
-        ],
-        "note": [
-          "Light-chain variable domain, linker, heavy-chain variable domain; its bases are the first 247 codons of an scFv-sfGFP-VP64-GB1 fusion."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "GenBank:MP985110"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "GCN4 v4 peptide"
-        ],
-        "component": [
-          "(G4S)3 linker"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MP985110 (scFv-GCN4-sfGFP-VP64-GB1 sequence of patent WO2021058543) 1..741, translated, identical over 247 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MP985110 (scFv-GCN4-sfGFP-VP64-GB1 sequence of patent WO2021058543) 1..741, translated, identical over 247 aa.",
+  "statements": [
     {
       "id": "array",
       "type": "application",
-      "label": "The SunTag peptide array brings up to 24 copies of an antibody fusion to one protein.",
+      "says": "The SunTag peptide array brings up to 24 copies of an antibody fusion to one protein.",
       "value": {
         "copies": 24
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25307933",
-        "doi": "10.1016/j.cell.2014.09.039",
-        "quote": "We show that the SunTag can recruit up to 24 copies of GFP, thereby enabling long-term imaging of single protein molecules in living cells.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:25307933",
+      "quote": "We show that the SunTag can recruit up to 24 copies of GFP, thereby enabling long-term imaging of single protein molecules in living cells.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "how many copies can be gathered on one target",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "activation",
       "type": "application",
-      "label": "Recruiting many activation domains to a nuclease-deficient Cas9 through the SunTag strongly turns on endogenous genes.",
+      "says": "Recruiting many activation domains to a nuclease-deficient Cas9 through the SunTag strongly turns on endogenous genes.",
       "value": {
         "use": "gene activation"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25307933",
-        "doi": "10.1016/j.cell.2014.09.039",
-        "quote": "In contrast, strong activation (10–50-fold) was observed with all three CXCR4 sgRNAs using dCas9-SunTag_10x_v4_-VP64 (Figure 5B–C).",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:25307933",
+      "quote": "In contrast, strong activation (10–50-fold) was observed with all three CXCR4 sgRNAs using dCas9-SunTag_10x_v4_-VP64 (Figure 5B–C).",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "a main use of the part",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:25307933"]
 }

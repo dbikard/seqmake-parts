@@ -1,86 +1,26 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ori2",
-  "locus": "ori2",
-  "id": "ori2",
+  "name": "ori2",
+  "synonyms": ["ori2"],
   "description": "Origin of replication of the E. coli F plasmid, used in BACs to hold very large inserts at about one copy per cell. It works only with the initiator protein RepE, whose gene is not included here.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "origin",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["repE"]
   },
+  "genbank_type": "rep_origin",
+  "note": "Also called oriS. RepE binds its four iterons.",
+  "records": ["GenBank:AP001918"],
+  "papers": ["pmid:3949712"],
+  "molecule": "DNA",
   "sequence": "CTTCTTCTGAGGGCAATTTGTCACAGGGTTAAGGGCAATTTGTCACAGACAGGACTGTCATTTGAGGGTGATTTGTCACACTGAAAGGGCAATTTGTCACAACACCTTCTCTAGAACCAGCATGGATAAAGGCCTACAAGGCGCTCTAAAAAAGAAGATCTAAAAACTATAAAAAAAATAATTATAAAAATATCCCCGTGGATAAGTGGATAACCCCAAGGGAAGTTTTTTCAGGCATCGTGTGTAAGCAGAATATATAAGTGCTGTTCCCTGGTGCTTCCTCGCTCACTCGAGGGCTTCGCCCT",
-  "references": [
-    {
-      "authors": "Helsberg M, Eichenlaub R",
-      "title": "Twelve 43-base-pair repeats map in a cis-acting region essential for partition of plasmid mini-F.",
-      "journal": "J Bacteriol. 1986;165(3):1043-5",
-      "pubmed_id": "3949712",
-      "comment": "doi:10.1128/jb.165.3.1043-1045.1986"
-    },
-    {
-      "authors": "Kawasaki Y, Matsunaga F, Kano Y, Yura T, Wada C",
-      "title": "The localized melting of mini-F origin by the combined action of the mini-F initiator protein (RepE) and HU and DnaA of Escherichia coli.",
-      "journal": "Mol Gen Genet. 1996;253(1-2):42-9",
-      "pubmed_id": "9003285",
-      "comment": "doi:10.1007/s004380050294"
-    },
-    {
-      "authors": "Shizuya H, Birren B, Kim UJ, Mancino V, Slepak T, Tachiiri Y, Simon M",
-      "title": "Cloning and stable maintenance of 300-kilobase-pair fragments of human DNA in Escherichia coli using an F-factor-based vector.",
-      "journal": "Proc Natl Acad Sci U S A. 1992;89(18):8794-7",
-      "pubmed_id": "1528894",
-      "comment": "doi:10.1073/pnas.89.18.8794"
-    },
-    {
-      "authors": "Kline BC, Miller JR",
-      "title": "Detection of nonintegrated plasmid deoxyribonucleic acid in the folded chromosome of Escherichia coli: physiochemical approach to studying the unit of segregation.",
-      "journal": "J Bacteriol. 1975;121(1):165-72",
-      "pubmed_id": "1090568",
-      "comment": "doi:10.1128/jb.121.1.165-172.1975"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 305,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ori2"
-        ],
-        "synonym": [
-          "ori2"
-        ],
-        "db_xref": [
-          "GenBank:AP001918"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "Also called oriS. RepE binds its four iterons."
-        ],
-        "cognate": [
-          "repE"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "AP001918 (Escherichia coli K-12 plasmid F DNA, complete sequence; Helsberg et al. 1986) 48051..48355, reverse strand, identical over 305 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "AP001918 (Escherichia coli K-12 plasmid F DNA, complete sequence; Helsberg et al. 1986) 48051..48355, reverse strand, identical over 305 bp.",
+  "statements": [
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "The complete F plasmid was present at one or two copies per chromosome equivalent in E. coli.",
+      "says": "The complete F plasmid was present at one or two copies per chromosome equivalent in E. coli.",
       "value": {
         "copies": "1 or 2",
         "unit": "per chromosome",
@@ -88,58 +28,31 @@
         "host": "E. coli",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1090568",
-        "doi": "10.1128/jb.121.1.165-172.1975",
-        "quote": "In F plus bacteria, F plasmid is harbored at a level of one or two copies per chromosomal equivalent.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:1090568",
+      "quote": "In F plus bacteria, F plasmid is harbored at a level of one or two copies per chromosomal equivalent.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "needs_repe",
       "type": "mechanism",
-      "label": "Replication from ori2 needs the initiator protein RepE, which binds four repeats in the origin, and some proteins of the E. coli host.",
+      "says": "Replication from ori2 needs the initiator protein RepE, which binds four repeats in the origin, and some proteins of the E. coli host.",
       "value": {
         "requires": "RepE"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9003285",
-        "doi": "10.1007/s004380050294",
-        "quote": "Replication of mini-F plasmids requires the initiator protein RepE, which binds specifically to four iterons within the origin (ori2), as well as some host factors that are involved in chromosomal DNA replication.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:9003285",
+      "quote": "Replication of mini-F plasmids requires the initiator protein RepE, which binds specifically to four iterons within the origin (ori2), as well as some host factors that are involved in chromosomal DNA replication.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "which protein must be supplied",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:3949712", "pmid:9003285", "pmid:1528894", "pmid:1090568"]
 }

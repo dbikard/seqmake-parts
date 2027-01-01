@@ -1,216 +1,79 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Pxyl_tet_core_t24c",
-  "locus": "Pxyl_tet_core_t24c",
-  "id": "Pxyl_tet_core_t24c",
+  "name": "Pxyl/tet-CATAAT core",
+  "synonyms": ["Pxyl/tet core t24c", "Pxyl/tet t24c"],
   "description": "Promoter controlled by the repressor TetR and induced with anhydrotetracycline, used in CRISPRi vectors such as pFD152, where it is called Ptet. It is the short Pxyl/tet promoter with one base changed in its -10 box.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear",
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "variant_of": "Pxyl_tet_core",
+    "component": ["tetO1"],
+    "regulated_by": ["tetR"]
   },
+  "genbank_type": "promoter",
+  "note": "The first 29 bp of Pxyl/tet (the pRAB promoter, JN635500 4096..4124) with one change, T24C, which makes the -10 CATAAT instead of TATAAT; it carries Pxyl/tet's -35 and its spacer tet operator (tetO1) but not the downstream operator tetO2. Deposited in the CRISPRi vectors of Depardieu & Bikard (Addgene 124769 and 125546), which call it Ptet. Distinct from the native Tn10 tetA promoter (PtetA), with which it shares only its first 23 bp.",
+  "role": "SO:0000167",
+  "papers": ["pmid:31377338", "pmid:21921101"],
+  "molecule": "DNA",
   "sequence": "TTGACACTCTATCATTGATAGAGCATAAT",
-  "references": [
-    {
-      "authors": "Depardieu F, Bikard D",
-      "title": "Gene silencing with CRISPRi in bacteria and optimization of dCas9 expression levels.",
-      "journal": "Methods. 2020;172:61-75",
-      "pubmed_id": "31377338",
-      "comment": "doi:10.1016/j.ymeth.2019.07.024"
-    },
-    {
-      "authors": "Helle L, Kull M, Mayer S, Marincola G, Zelder ME, Goerke C, Wolz C, Bertram R",
-      "title": "Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus",
-      "journal": "Microbiology (Reading) 157(Pt 12):3314-3323",
-      "pubmed_id": "21921101",
-      "comment": "doi:10.1099/mic.0.052548-0"
-    },
-    {
-      "authors": "Meier I, Wray LV Jr, Hillen W",
-      "title": "Differential regulation of the Tn10-encoded tetracycline resistance genes tetA and tetR by the tandem tet operators O1 and O2",
-      "journal": "EMBO Journal 7(2):567-572",
-      "pubmed_id": "2835235",
-      "comment": "doi:10.1002/j.1460-2075.1988.tb02846.x"
-    },
-    {
-      "authors": "Bullwinkle TJ",
-      "title": "Using CRISPRi in Escherichia coli to emphasize experimental controls in a molecular microbiology laboratory.",
-      "journal": "J Microbiol Biol Educ. 2025;26(3):e0013525",
-      "pubmed_id": "40996284",
-      "comment": "doi:10.1128/jmbe.00135-25"
-    }
-  ],
+  "sequence_source": "Addgene 124769 (pFD116; Depardieu & Bikard 2020) 4644..4672, identical over 29 bp; also Addgene 125546 (pFD152) 4981..5009. Addgene 124769 names it 'Ptet'. No GenBank record carries this form; the published Pxyl/tet differs from it at position 24.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 29,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Pxyl/tet-CATAAT core"
-        ],
-        "synonym": [
-          "Pxyl/tet core t24c",
-          "Pxyl/tet t24c"
-        ],
-        "note": [
-          "The first 29 bp of Pxyl/tet (the pRAB promoter, JN635500 4096..4124) with one change, T24C, which makes the -10 CATAAT instead of TATAAT; it carries Pxyl/tet's -35 and its spacer tet operator (tetO1) but not the downstream operator tetO2. Deposited in the CRISPRi vectors of Depardieu & Bikard (Addgene 124769 and 125546), which call it Ptet. Distinct from the native Tn10 tetA promoter (PtetA), with which it shares only its first 23 bp."
-        ],
-        "variant_of": [
-          "Pxyl/tet core"
-        ],
-        "db_xref": [
-          "SO:0000167"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "component": [
-          "tetO1"
-        ],
-        "regulated_by": [
-          "tetR"
-        ]
-      }
-    },
-    {
+      "name": "-35",
       "type": "regulatory",
       "start": 0,
       "end": 6,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-35"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "The -35 hexamer TTGACA, as on Pxyl/tet."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "parent": [
-          "Pxyl/tet-CATAAT core"
-        ]
-      }
+      "regulatory_class": "minus_35_signal",
+      "note": "The -35 hexamer TTGACA, as on Pxyl/tet.",
+      "role": "SO:0000176",
+      "papers": ["pmid:21921101"]
     },
     {
+      "name": "tetO1 (Pxyl/tet-CATAAT core form)",
       "type": "protein_bind",
       "start": 5,
       "end": 24,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO1 (Pxyl/tet-CATAAT core form)"
-        ],
-        "note": [
-          "Tn10 tet operator O1 (catalog part tetO1, ACTCTATCATTGATAGAGT) with T19C, its last base, which is this part's T24C; in the -35/-10 spacer as on Pxyl/tet."
-        ],
-        "citation": [
-          "[2]",
-          "[3]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "parent": [
-          "Pxyl/tet-CATAAT core"
-        ]
-      }
+      "note": "Tn10 tet operator O1 (catalog part tetO1, ACTCTATCATTGATAGAGT) with T19C, its last base, which is this part's T24C; in the -35/-10 spacer as on Pxyl/tet.",
+      "role": "SO:0000057",
+      "papers": ["pmid:21921101", "pmid:2835235"]
     },
     {
+      "name": "-10",
       "type": "regulatory",
       "start": 23,
       "end": 29,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-10"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "The -10 hexamer CATAAT: Pxyl/tet's TATAAT with T24C, matching the consensus at 5 of 6 positions."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "parent": [
-          "Pxyl/tet-CATAAT core"
-        ]
-      }
+      "regulatory_class": "minus_10_signal",
+      "note": "The -10 hexamer CATAAT: Pxyl/tet's TATAAT with T24C, matching the consensus at 5 of 6 positions.",
+      "role": "SO:0000175",
+      "papers": ["pmid:21921101"]
     },
     {
+      "name": "base C24 (T in Pxyl/tet core)",
       "type": "misc_feature",
       "start": 23,
       "end": 24,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base C24 (T in Pxyl/tet core)"
-        ],
-        "parent": [
-          "Pxyl/tet-CATAAT core"
-        ],
-        "note": [
-          "C here, T in Pxyl/tet core."
-        ]
-      }
+      "note": "C here, T in Pxyl/tet core."
     }
   ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "Addgene 124769 (pFD116; Depardieu & Bikard 2020) 4644..4672, identical over 29 bp; also Addgene 125546 (pFD152) 4981..5009. Addgene 124769 names it 'Ptet'. No GenBank record carries this form; the published Pxyl/tet differs from it at position 24."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "In the CRISPRi plasmid pFD152, which carries this promoter, anhydrotetracycline induces dCas9.",
+      "says": "In the CRISPRi plasmid pFD152, which carries this promoter, anhydrotetracycline induces dCas9.",
       "value": {
         "inducer": "anhydrotetracycline",
         "host": "Escherichia coli"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "40996284",
-        "doi": "10.1128/jmbe.00135-25",
-        "quote": "An optimized CRISPRi system for use in E. coli is easily expressed from pFD152 using anhydrotetracycline (aTc) as an inducer of dCas9",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:40996284",
+      "quote": "An optimized CRISPRi system for use in E. coli is easily expressed from pFD152 using anhydrotetracycline (aTc) as an inducer of dCas9",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:31377338", "pmid:21921101", "pmid:2835235", "pmid:40996284"]
 }

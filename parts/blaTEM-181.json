@@ -1,78 +1,50 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "blaTEM-181",
-  "locus": "blaTEM-181",
-  "id": "blaTEM-181",
+  "name": "blaTEM-181",
+  "synonyms": ["TEM-181", "TEM-181 beta-lactamase"],
   "description": "Ampicillin resistance gene of many cloning vectors. It differs from the blaTEM-1 of pBR322 by one amino acid. The blaTEM-116 of pUC vectors has the same change and a second one.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "resistance",
+  "hosts": ["e_coli", "bacteria"],
+  "marker": "AmpR",
+  "links": {
+    "variant_of": "bla"
   },
+  "genbank_type": "CDS",
+  "note": "TEM-1 with A184V (Ambler numbering; residue 182 of the precursor). NCBI names this protein class A beta-lactamase TEM-181 (WP_000027060.1, identical).",
+  "residue_numbering": "1:+2,237:+3,250:+4",
+  "numbering_source": "Ambler numbering, the standard one for class A beta-lactamases (PMID 2039479). PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182.",
+  "role": "SO:0000316",
+  "records": ["NCBI:WP_000027060.1", "UniProt:P62593"],
+  "variant_rationale": "The common vector form with A184V (Ambler numbering) relative to TEM-1.",
+  "molecule": "protein",
   "sequence": "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW",
-  "references": [],
+  "sequence_source": "NCBI RefSeq WP_000027060.1 (class A beta-lactamase TEM-181), identical over 286 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 286,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "blaTEM-181"
-        ],
-        "synonym": [
-          "TEM-181",
-          "TEM-181 beta-lactamase"
-        ],
-        "note": [
-          "TEM-1 with A184V (Ambler numbering; residue 182 of the precursor). NCBI names this protein class A beta-lactamase TEM-181 (WP_000027060.1, identical)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:WP_000027060.1",
-          "UniProt:P62593"
-        ],
-        "variant_of": [
-          "blaTEM-1"
-        ],
-        "residue_numbering": [
-          "1:+2,237:+3,250:+4"
-        ],
-        "numbering_source": [
-          "Ambler numbering, the standard one for class A beta-lactamases (PMID 2039479). PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
-        ]
-      }
-    },
-    {
+      "name": "V184 (A in blaTEM-1)",
       "type": "misc_feature",
       "start": 181,
       "end": 182,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "V184 (A in blaTEM-1)"
-        ],
-        "parent": [
-          "blaTEM-181"
-        ],
-        "note": [
-          "Val here, Ala in blaTEM-1. Residue 182 of this part; the number in the name is the Ambler one, used for class A beta-lactamases."
-        ]
-      }
+      "note": "Val here, Ala in blaTEM-1. Residue 182 of this part; the number in the name is the Ambler one, used for class A beta-lactamases."
     }
   ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI RefSeq WP_000027060.1 (class A beta-lactamase TEM-181), identical over 286 aa."
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:P62593",
+    "status": "variant",
+    "identity": 0.9965,
+    "sequence_match": false,
+    "variants": [
+      {
+        "pos": 182,
+        "part": "V",
+        "uniprot": "A"
+      }
+    ],
+    "variant_rationale": "The common vector form with A184V (Ambler numbering) relative to TEM-1.",
+    "uniprot_entry_version": 157
   },
-  "functional_claims": [],
-  "marker": "AmpR",
-  "variant_rationale": "The common vector form with A184V (Ambler numbering) relative to TEM-1.",
   "uniprot_features": [
     {
       "type": "sig_peptide",
@@ -137,21 +109,5 @@
       "description": "",
       "uniprot_type": "Disulfide bond"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-29",
-    "accession": "UniProt:P62593",
-    "status": "variant",
-    "identity": 0.9965,
-    "sequence_match": false,
-    "variants": [
-      {
-        "pos": 182,
-        "part": "V",
-        "uniprot": "A"
-      }
-    ],
-    "variant_rationale": "The common vector form with A184V (Ambler numbering) relative to TEM-1.",
-    "uniprot_entry_version": 157
-  }
+  ]
 }

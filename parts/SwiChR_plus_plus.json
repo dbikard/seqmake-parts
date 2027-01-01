@@ -1,175 +1,71 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "SwiChR_plus_plus",
-  "locus": "SwiChR_plus_plus",
-  "id": "SwiChR_plus_plus",
+  "name": "SwiChR++",
+  "synonyms": ["iC++ C128A", "SwiChR++ chloride channel", "iC++CA"],
   "description": "Light-gated chloride channel that silences neurons and stays open long after a short pulse of blue light. Red light closes it. It is iC++ with one change, C128A.",
-  "molecule_type": "protein",
-  "part_type": "switch",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": "iC_plus_plus",
+    "related": ["C1C2", "ChIEF"]
   },
+  "genbank_type": "CDS",
+  "note": "iC++ with the change C128A (numbering of ChR2).",
+  "role": "SO:0000316",
+  "records": ["UniParc:UPI000BB28E0D"],
+  "molecule": "protein",
   "sequence": "MDYGGALSAVGLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWISFALSALCLMFYGYQTWKSTCGWENIYVATIQMIKFIIEYFHSFDEPAVIYSSNGNKTRWLRYASWLLTAPVILIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSRYGSNVGHTIIDLMSKQCWGLLGHYLRVLIHSHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
-  "references": [
-    {
-      "authors": "Berndt A, Lee SY, Wietek J, Ramakrishnan C, Steinberg EE, Rashid AJ, Kim H, Park S, Santoro A, Frankland PW, Iyer SM, Pak S, Ährlund-Richter S, Delp SL, Malenka RC, Josselyn SA, Carlén M, Hegemann P, Deisseroth K",
-      "title": "Structural foundations of optogenetics: Determinants of channelrhodopsin ion selectivity.",
-      "journal": "Proc Natl Acad Sci U S A. 2016;113(4):822-9",
-      "pubmed_id": "26699459",
-      "comment": "doi:10.1073/pnas.1523341113"
-    },
-    {
-      "authors": "Wietek J, Rodriguez-Rozada S, Tutas J, Tenedini F, Grimm C, Oertner TG, Soba P, Hegemann P, Wiegert JS",
-      "title": "Anion-conducting channelrhodopsins with tuned spectra and modified kinetics engineered for optogenetic manipulation of behavior.",
-      "journal": "Sci Rep. 2017;7(1):14957",
-      "pubmed_id": "29097684",
-      "comment": "doi:10.1038/s41598-017-14330-y"
-    }
-  ],
+  "sequence_source": "UniParc UPI000BB28E0D (SwiChR++ in patent records, among them MS790751), the whole 309 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 309,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SwiChR++"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniParc:UPI000BB28E0D"
-        ],
-        "synonym": [
-          "iC++ C128A",
-          "SwiChR++ chloride channel",
-          "iC++CA"
-        ],
-        "note": [
-          "iC++ with the change C128A (numbering of ChR2)."
-        ],
-        "variant_of": [
-          "iC++"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "related": [
-          "C1C2",
-          "ChIEF"
-        ]
-      }
-    },
-    {
+      "name": "A128 (C in iC++)",
       "type": "misc_feature",
       "start": 127,
       "end": 128,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "A128 (C in iC++)"
-        ],
-        "parent": [
-          "SwiChR++"
-        ],
-        "note": [
-          "Ala here, Cys in iC++."
-        ]
-      }
+      "note": "Ala here, Cys in iC++."
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniParc UPI000BB28E0D (SwiChR++ in patent records, among them MS790751), the whole 309 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "chloride",
       "type": "application",
-      "label": "iC++ and the bistable SwiChR++ are chloride channels that silence neurons, shown in freely moving animals.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "26699459",
-        "quote": "next-generation light-activated chloride channels (iC++) and a bistable variant (SwiChR++) with net photocurrents increased more than 15-fold under physiological conditions",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1073/pnas.1523341113"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "iC++ and the bistable SwiChR++ are chloride channels that silence neurons, shown in freely moving animals.",
+      "paper": "pmid:26699459",
+      "quote": "next-generation light-activated chloride channels (iC++) and a bistable variant (SwiChR++) with net photocurrents increased more than 15-fold under physiological conditions",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "bistable",
       "type": "mechanism",
-      "label": "The change C128A in iC++ keeps the channel open; red light speeds its closing.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29097684",
-        "quote": "introduction of the C128A mutation in iC++ produced a bi-stable eACR called SwiChR++ whose closing kinetics can be accelerated by red light",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41598-017-14330-y"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The change C128A in iC++ keeps the channel open; red light speeds its closing.",
+      "paper": "pmid:29097684",
+      "quote": "introduction of the C128A mutation in iC++ produced a bi-stable eACR called SwiChR++ whose closing kinetics can be accelerated by red light",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to turn it off",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "neurons",
       "type": "application",
-      "label": "iC++ and SwiChR++ have silenced neurons in living mice and rats.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29097684",
-        "quote": "These improved versions have been successfully used to silence neurons in mice or rats in vivo",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41598-017-14330-y"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "iC++ and SwiChR++ have silenced neurons in living mice and rats.",
+      "paper": "pmid:29097684",
+      "quote": "These improved versions have been successfully used to silence neurons in mice or rats in vivo",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "where it works",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:26699459", "pmid:29097684"]
 }

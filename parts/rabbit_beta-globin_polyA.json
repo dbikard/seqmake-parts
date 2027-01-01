@@ -1,80 +1,27 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "rabbit_beta-globin_polyA",
-  "locus": "rabbit_beta-globin_polyA",
-  "id": "rabbit_beta-globin_polyA",
+  "name": "beta-globin polyA signal (rabbit)",
+  "synonyms": ["rabbit beta-globin polyA signal", "rabbit beta-globin poly(A) signal", "rbGlob polyA"],
   "description": "Short poly(A) signal from the rabbit beta-globin gene, used to finish mRNAs in mammalian cells. The pCAGGS vectors carry a longer piece of the same gene end, which contains this one.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["mammalian"],
+  "genbank_type": "terminator",
+  "note": "From the AATAAA through the polyA site (V00882 1511). No paper defines this 56 bp extent; it is the form vectors carry.",
+  "role": "SO:0000141",
+  "molecule": "DNA",
   "sequence": "AATAAAGGAAATTTATTTTCATTGCAATAGTGTGTTGGAATTTTTTGTGTCTCTCA",
-  "references": [
-    {
-      "authors": "van Ooyen A, van den Berg J, Mantei N, Weissmann C",
-      "title": "Comparison of total sequence of a cloned rabbit beta-globin gene and its flanking regions with a homologous mouse sequence.",
-      "journal": "Science. 1979;206(4416):337-44",
-      "pubmed_id": "482942",
-      "comment": "doi:10.1126/science.482942"
-    }
-  ],
+  "sequence_source": "V00882 (rabbit beta-globin gene; van Ooyen et al. 1979) 1487..1542, identical over 56 bp; also J00659 1694..1749. The form vectors carry.",
   "features": [
     {
-      "type": "terminator",
-      "start": 0,
-      "end": 56,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "beta-globin polyA signal (rabbit)"
-        ],
-        "synonym": [
-          "rabbit beta-globin polyA signal",
-          "rabbit beta-globin poly(A) signal",
-          "rbGlob polyA"
-        ],
-        "note": [
-          "From the AATAAA through the polyA site (V00882 1511). No paper defines this 56 bp extent; it is the form vectors carry."
-        ],
-        "db_xref": [
-          "SO:0000141"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "AATAAA",
       "type": "regulatory",
       "start": 0,
       "end": 6,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "AATAAA"
-        ],
-        "parent": [
-          "beta-globin polyA signal (rabbit)"
-        ],
-        "note": [
-          "Polyadenylation signal AATAAA."
-        ],
-        "db_xref": [
-          "SO:0000551"
-        ],
-        "regulatory_class": [
-          "polyA_signal_sequence"
-        ]
-      }
+      "note": "Polyadenylation signal AATAAA.",
+      "regulatory_class": "polyA_signal_sequence",
+      "role": "SO:0000551"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "V00882 (rabbit beta-globin gene; van Ooyen et al. 1979) 1487..1542, identical over 56 bp; also J00659 1694..1749. The form vectors carry."
-  },
-  "functional_claims": []
+  "references": ["pmid:482942"]
 }

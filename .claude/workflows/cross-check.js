@@ -1,7 +1,7 @@
 export const meta = {
   name: 'cross-check',
-  description: 'Independently re-verify each functional_claim against its cited source; emit a fresh, skeptical verdict (confidence + status + uncertainty note). Earns the "verified" analysis_status (cross_checked) instead of asserting it.',
-  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') functional_claims to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python -m plasmidpedia apply-cross-check --verdicts <file> --write` — then regenerate + gate (`python -m plasmidpedia check`). Any unreachable source becomes analysis_status=sources-pending with a list of wanted papers entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching no-accessed PDFs.',
+  description: 'Independently re-verify each statement of a part against its cited source; emit a fresh, skeptical verdict (confidence + status + uncertainty note). Earns the "verified" status instead of asserting it.',
+  whenToUse: 'To turn "verified" into a status that is earned: run over a part\'s (or several parts\') statements to test whether each is actually supported by the primary source it cites. args = array of part slugs (defaults to a built-in sample). COMPLETE LOOP: after this returns, save the verdicts to a file and apply them autonomously — `python -m plasmidpedia apply-cross-check --verdicts <file> --write` — then regenerate + gate (`python -m plasmidpedia check`). Any unreachable source becomes status sources-pending with a list of wanted papers entry; fetch those via /open-requests -> /incoming, then re-run. No human input is needed except fetching no-accessed PDFs.',
   phases: [
     { title: 'Extract', detail: 'read each part, emit its claims blind to original confidence/status' },
     { title: 'Cross-check', detail: 'one independent verifier per claim' },
@@ -16,7 +16,7 @@ const slugs = (Array.isArray(raw) && raw.length && raw.every((s) => typeof s ===
   ? raw
   : DEFAULT_SLUGS
 
-// ---- Stage 1 schema: the stripped, agent-facing claim payload (NO confidence/usefulness/analysis_status/cross_checked) ----
+// ---- Stage 1 schema: the stripped, agent-facing claim payload (NO confidence or status) ----
 const CLAIMS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -41,12 +41,11 @@ const CLAIMS_SCHEMA = {
   },
 }
 
-// ---- Stage 2 schema: the independent verdict (three axes: evidence, usefulness, type) + correction ----
+// ---- Stage 2 schema: the independent verdict (evidence and type) + correction ----
 const VERDICT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['part', 'claim_id', 'claim_type', 'usefulness', 'usefulness_rationale',
-             'source_accessed', 'quote_check', 'verdict', 'evidence_strength', 'primary_support',
+  required: ['part', 'claim_id', 'claim_type', 'source_accessed', 'quote_check', 'verdict', 'evidence_strength', 'primary_support',
              'recommended_confidence', 'cross_checked', 'correction_action',
              'uncertainty_note', 'evidence_quote', 'reasoning'],
   properties: {
@@ -56,10 +55,6 @@ const VERDICT_SCHEMA = {
     claim_type: { type: 'string',
       description: 'the canonical claim_type this claim SHOULD have (re-type if the asserted type is generic/wrong, e.g. a "function"/"strength" mis-type)' },
     claim_type_changed: { type: 'boolean', description: 'true if claim_type differs from the asserted type' },
-    // --- USEFULNESS axis (orthogonal to confidence): how decision-relevant is the claim? ---
-    usefulness: { type: 'string', enum: ['high', 'medium', 'low'],
-      description: 'how much the claim helps a designer choose or operate this part — independent of whether it is true' },
-    usefulness_rationale: { type: 'string', description: 'one line: which datasheet slot it fills / or which anti-pattern makes it low (tautology, generic-to-class, historical, vague)' },
     // --- EVIDENCE axis ---
     source_accessed: { type: 'string',
       enum: ['full_text', 'abstract_only', 'metadata_only', 'inaccessible'],
@@ -88,11 +83,12 @@ const VERDICT_SCHEMA = {
   },
 }
 
-const LISTER_PROMPT = (slug) => `Read parts/${slug}.json. Return its "functional_claims"
-as a payload for downstream verification. For each claim emit ONLY: claim_id, claim_type (its "type"),
-claim_label (its "label"), claim_value (its "value"), and asserted_source (its "source" object verbatim —
-keep pmid/doi/url/quote/quote_source/figure/table/page/section).
-CRITICAL: DO NOT include the claim's "confidence", "usefulness", "analysis_status", or "cross_checked" —
+const LISTER_PROMPT = (slug) => `Read parts/${slug}.json. Return its "statements"
+as a payload for downstream verification. For each claim emit ONLY: claim_id (its "id"), claim_type (its "type"),
+claim_label (its "says"), claim_value (its "value"), and asserted_source: pmid or doi (from its "paper",
+"pmid:123" or "doi:10...") and, as they stand, url/quote/quote_source/figure/table/page/section. A quote
+without "quote_source" is from the paper itself: give quote_source "primary".
+CRITICAL: DO NOT include the claim's "confidence", "status" or "comment" —
 downstream verifiers must judge blind to what any prior pass already decided. Also set part="${slug}".
 Do not read the .md file.`
 
@@ -128,16 +124,7 @@ PROCEDURE:
    type this claim SHOULD have. Re-type generic/wrong types — a bare "function" or a "strength" that is really a
    detection-sensitivity claim must be corrected to the right canonical type. Set claim_type_changed accordingly.
 
-5. SCORE usefulness (high/medium/low) — INDEPENDENT of whether the claim is true. A claim is useful to the degree
-   it fills a datasheet slot a designer consults to CHOOSE or OPERATE this part:
-     + selection-relevant (would someone pick this part over an alternative because of it? comparative/discriminating)
-     + operationally actionable (a parameter you set/use: inducer+conc, Kd, dynamic-range fold, copy number, protease/site, host, conditions)
-     + specific/quantitative over vague; non-redundant with the part description & structured features; risk-reducing (caveats/failure modes are HIGH)
-   LOW-usefulness anti-patterns: tautological (restates the part's identity), generic-to-class ("is a fusion tag",
-   "used in E. coli"), historical/bibliographic ("the gene was sequenced in 1984"), unfalsifiable/vague ("is robust").
-   Put the deciding reason in usefulness_rationale.
-
-6. DECIDE evidence + AUTONOMOUS correction (no human will review — correct what you confidently can, annotate the rest):
+5. DECIDE evidence + AUTONOMOUS correction (no human will review — correct what you confidently can, annotate the rest):
    - cross_checked=true ONLY if verdict=confirmed AND primary_support=true AND you read the source; else false.
    - recommended_confidence: high only with strong primary support; medium if partial/indirect; low if weak or
      access-limited. If you could not access the source, keep low/medium and say so in uncertainty_note — never invent support.
@@ -152,7 +139,7 @@ PROCEDURE:
        * downgrade_comment — you suspect a problem but cannot confidently rewrite it: keep the claim, lower confidence,
                           and the uncertainty_note becomes the attached comment.
    - evidence_quote must be copied from the source YOU read ("" if none).
-Be terse and honest. A "disputed"/"unverifiable" verdict and a "low usefulness" score are successful, valuable results.`
+Be terse and honest. A "disputed"/"unverifiable" verdict is a successful, valuable result.`
 
 log(`cross-checking ${slugs.length} part(s): ${slugs.join(', ')}`)
 
@@ -177,13 +164,11 @@ return {
   parts: slugs,
   n_verdicts: verdicts.length,
   by_verdict: tally('verdict'),
-  by_usefulness: tally('usefulness'),
   by_recommended_confidence: tally('recommended_confidence'),
   by_correction_action: tally('correction_action'),
   by_quote_check: tally('quote_check'),
   cross_checked: verdicts.filter((v) => v.cross_checked).length,
   retyped: verdicts.filter((v) => v.claim_type_changed).length,
-  low_usefulness: verdicts.filter((v) => v.usefulness === 'low').length,
   corrections_proposed: verdicts.filter((v) => v.correction_action !== 'none').length,
   next_step: 'python -m plasmidpedia apply-cross-check --verdicts <verdicts.json> --write ; python -m plasmidpedia check',
   verdicts,

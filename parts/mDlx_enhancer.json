@@ -1,153 +1,59 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "mDlx_enhancer",
-  "locus": "mDlx_enhancer",
-  "id": "mDlx_enhancer",
+  "name": "mDlx enhancer",
+  "synonyms": ["mouse Dlx5/6 enhancer", "mI56i enhancer"],
   "description": "Enhancer from between the mouse genes Dlx5 and Dlx6, used in AAV vectors to limit expression to GABAergic interneurons of the forebrain. It needs a minimal promoter behind it. It does not work in the cerebellum, so use another promoter for Purkinje cells.",
-  "molecule_type": "DNA",
-  "part_type": "enhancer_insulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "enhancer_insulator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "regulatory_class": "enhancer",
+  "note": "From the DNA between the mouse genes Dlx5 and Dlx6.",
+  "role": "SO:0000165",
+  "records": ["GenBank:OQ348125.1"],
+  "molecule": "DNA",
   "sequence": "TATACACTCACAGTGGTTTGGCATATATTTGGTGAAATTTTTTAAGGAAAAATTAGTGTTGGTTTCGATATATGGTAGCTTTTTCTCTAACATAATTTGAATAATTCAGCAAAGCCCTACTACCAGCTGTACTTCTGCAGCCTCTTCCATTCTTTCCAGCATTATAATTTTGGTTAATTTTCAATTTTAGGTCCTACGTCTCTGCAATTTGTGTATGAATAACAGAATAATTTCCCTCTTTTGTTTCGCCTTTCCTGTTCCTGAATCTAAATAAAGATGGCTTTTTAGTATTAAAAGTGGAAGAAAATTACAGGTAATTATCTTTGACGGTAAAAACGCTGTAATCAGCGGGCTACATGAAAAATTACTCTAATTATGGCTGCATTTAAGAGAATGGAAAAAAACCTTCTTGTGGATAAAAACCTTAAATTGTCCCCAATGTCTGCTTCAAATTGGATGGCACTGCAGCTGGAGGCTTTGTTCAGAATTGATCCTGGGGAGCTACGAACC",
-  "references": [
-    {
-      "authors": "Dimidschstein J, Chen Q, Tremblay R, Rogers SL, Saldi GA, Guo L, Xu Q, Liu R, Lu C, Chu J, Grimley JS, Krostag AR, Kaykas A, Avery MC, Rashid MS, Baek M, Jacob AL, Smith GB, Wilson DE, Kosche G, Kruglikov I, Rusielewicz T, Kotak VC, Mowery TM, Anderson SA, Callaway EM, Dasen JS, Fitzpatrick D, Fossati V, Long MA, Noggle S, Reynolds JH, Sanes DH, Rudy B, Feng G, Fishell G",
-      "title": "A viral strategy for targeting and manipulating interneurons across vertebrate species.",
-      "journal": "Nat Neurosci. 2016;19(12):1743-1749",
-      "pubmed_id": "27798629",
-      "comment": "doi:10.1038/nn.4430"
-    },
-    {
-      "authors": "Hoshino C, Konno A, Hosoi N, Kaneko R, Mukai R, Nakai J, Hirai H",
-      "title": "GABAergic neuron-specific whole-brain transduction by AAV-PHP.B incorporated with a new GAD65 promoter.",
-      "journal": "Mol Brain. 2021;14(1):33",
-      "pubmed_id": "33588899",
-      "comment": "doi:10.1186/s13041-021-00746-1"
-    }
-  ],
-  "features": [
-    {
-      "type": "regulatory",
-      "start": 0,
-      "end": 510,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "mDlx enhancer"
-        ],
-        "db_xref": [
-          "SO:0000165",
-          "GenBank:OQ348125.1"
-        ],
-        "synonym": [
-          "mouse Dlx5/6 enhancer",
-          "mI56i enhancer"
-        ],
-        "regulatory_class": [
-          "enhancer"
-        ],
-        "note": [
-          "From the DNA between the mouse genes Dlx5 and Dlx6."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank OQ348125.1 (mDlx-NaVbeta1-myc vector) 159..668, identical over 510 bp, the span the record annotates as mouse Dlx. Same bases in the mouse genome, NC_000072.7 (chromosome 6, GRCm39) complement(6869468..6869977)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank OQ348125.1 (mDlx-NaVbeta1-myc vector) 159..668, identical over 510 bp, the span the record annotates as mouse Dlx. Same bases in the mouse genome, NC_000072.7 (chromosome 6, GRCm39) complement(6869468..6869977).",
+  "statements": [
     {
       "id": "interneurons",
       "type": "application",
-      "label": "In the forebrain, an AAV with this enhancer is expressed almost only in GABAergic interneurons, in mice and other species; in mouse spinal cord it was expressed in other cells.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27798629",
-        "quote": "Finally, in areas other than the telencephalon this virus showed reliable expression albeit in populations other than those expressing GABA.",
-        "quote_source": "primary",
-        "section": "Discussion",
-        "doi": "10.1038/nn.4430"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In the forebrain, an AAV with this enhancer is expressed almost only in GABAergic interneurons, in mice and other species; in mouse spinal cord it was expressed in other cells.",
+      "paper": "pmid:27798629",
+      "quote": "Finally, in areas other than the telencephalon this virus showed reliable expression albeit in populations other than those expressing GABA.",
+      "section": "Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "design",
       "type": "placement",
-      "label": "The enhancer stood in front of a minimal promoter in the AAV vector.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27798629",
-        "quote": "We inserted the mDlx enhancer in front of a minimal promoter in an AAV backbone",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1038/nn.4430"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The enhancer stood in front of a minimal promoter in the AAV vector.",
+      "paper": "pmid:27798629",
+      "quote": "We inserted the mDlx enhancer in front of a minimal promoter in an AAV backbone",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "it is no promoter by itself",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cerebellum",
       "type": "caveat",
-      "label": "In mice, expression stayed in the forebrain, while the mGAD65 promoter reached the whole brain.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "33588899",
-        "quote": "in contrast to the forebrain-restricted transduction by the mDlx enhancer",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1186/s13041-021-00746-1"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In mice, expression stayed in the forebrain, while the mGAD65 promoter reached the whole brain.",
+      "paper": "pmid:33588899",
+      "quote": "in contrast to the forebrain-restricted transduction by the mDlx enhancer",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "where it fails",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:27798629", "pmid:33588899"]
 }

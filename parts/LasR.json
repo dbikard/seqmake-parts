@@ -1,129 +1,62 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "LasR",
-  "locus": "LasR",
-  "id": "LasR",
+  "name": "LasR",
+  "synonyms": ["LasR activator"],
   "description": "Activator from Pseudomonas aeruginosa used in quorum-sensing circuits. When it binds the signal 3-oxo-C12-HSL, made by LasI or added to the culture, it turns on the lasI promoter. It works in E. coli too.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli", "pseudomonas"],
+  "genbank_type": "CDS",
+  "note": "The related LuxR did not raise expression from the lasI promoter with either signal (Seed et al. 1995).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P25084"],
+  "molecule": "protein",
   "sequence": "MALVDGFLELERSSGKLEWSAILQKMASDLGFSKILFGLLPKDSQDYENAFIVGNYPAAWREHYDRAGYARVDPTVSHCTQSVLPIFWEPSIYQTRKQHEFFEEASAAGLVYGLTMPLHGARGELGALSLSVEAENRAEANRFMESVLPTLWMLKDYALQSGAGLAFEHPVSKPVVLTSREKEVLQWCAIGKTSWEISVICNCSEANVNFHMGNIRRKFGVTSRRVAAIMAVNLGLITL",
-  "references": [
-    {
-      "authors": "Seed PC, Passador L, Iglewski BH",
-      "title": "Activation of the Pseudomonas aeruginosa lasI gene by LasR and the Pseudomonas autoinducer PAI: an autoinduction regulatory hierarchy.",
-      "journal": "J Bacteriol. 1995;177(3):654-9",
-      "pubmed_id": "7836299",
-      "comment": "doi:10.1128/jb.177.3.654-659.1995"
-    },
-    {
-      "authors": "Pearson JP, Gray KM, Passador L, Tucker KD, Eberhard A, Iglewski BH, Greenberg EP",
-      "title": "Structure of the autoinducer required for expression of Pseudomonas aeruginosa virulence genes.",
-      "journal": "Proc Natl Acad Sci U S A. 1994;91(1):197-201",
-      "pubmed_id": "8278364",
-      "comment": "doi:10.1073/pnas.91.1.197"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 239,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "LasR"
-        ],
-        "synonym": [
-          "LasR activator"
-        ],
-        "note": [
-          "The related LuxR did not raise expression from the lasI promoter with either signal (Seed et al. 1995)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P25084"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P25084 (LASR_PSEAE, transcriptional activator LasR of Pseudomonas aeruginosa), the whole 239 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P25084 (LASR_PSEAE, transcriptional activator LasR of Pseudomonas aeruginosa), the whole 239 aa.",
+  "statements": [
     {
       "id": "activation",
       "type": "regulation",
-      "label": "LasR and its signal are both needed for full expression from the lasI promoter in E. coli; together they raised it about 60-fold.",
+      "says": "LasR and its signal are both needed for full expression from the lasI promoter in E. coli; together they raised it about 60-fold.",
       "value": {
         "fold": 60,
         "needs": "3-oxo-C12-HSL"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7836299",
-        "doi": "10.1128/jb.177.3.654-659.1995",
-        "quote": "a lysogen in which lasR was supplied in trans and which was grown in the presence of exogenous PAI exhibited a 60-fold increase",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:7836299",
+      "quote": "a lysogen in which lasR was supplied in trans and which was grown in the presence of exogenous PAI exhibited a 60-fold increase",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Gives the size of the response and the need for the signal",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "signal",
       "type": "ligand",
-      "label": "LasR of Pseudomonas aeruginosa needs a diffusible signal, 3-oxo-N-(tetrahydro-2-oxo-3-furanyl)dodecanamide.",
+      "says": "LasR of Pseudomonas aeruginosa needs a diffusible signal, 3-oxo-N-(tetrahydro-2-oxo-3-furanyl)dodecanamide.",
       "value": {
         "ligand": "3-oxo-C12-HSL"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8278364",
-        "doi": "10.1073/pnas.91.1.197",
-        "quote": "A diffusible signal molecule, the P. aeruginosa autoinducer (PAI), produced by the bacterial cell and released into the growth medium, is required for activity of LasR.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8278364",
+      "quote": "A diffusible signal molecule, the P. aeruginosa autoinducer (PAI), produced by the bacterial cell and released into the growth medium, is required for activity of LasR.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "the signal to add to switch LasR on",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:7836299", "pmid:8278364"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P25084",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 178
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -233,13 +166,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P25084",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 178
-  }
+  ]
 }

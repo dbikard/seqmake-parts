@@ -1,197 +1,83 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Rad53_FHA1",
-  "locus": "Rad53_FHA1",
-  "id": "Rad53_FHA1",
+  "name": "Rad53 FHA1",
+  "synonyms": ["FHA1 domain", "FHA1", "Rad53 FHA1 domain"],
   "description": "Domain that binds a phosphorylated threonine, from the yeast protein Rad53. Kinase biosensors such as AKAR and AMPKAR carry it next to a substrate peptide: once phosphorylated, the peptide is bound and the FRET signal changes. It needs aspartate three residues after the threonine and does not bind phosphoserine.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "protein",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 22-162 of yeast Rad53, the piece used in AKAR3.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P22216"],
+  "molecule": "protein",
   "sequence": "KFSQEQIGENIVCRVICTTGQIPIRDLSADISQVLKEKRSIKKVWTFGRNPACDYHLGNISRLSNKHFQILLGEDGNLLLNDISTNGTWLNGQKVEKNSNQLLSQGDEITVGVGVESDILSLVIFINDKFKQCLEQNKVDR",
-  "references": [
-    {
-      "authors": "Liao H, Yuan C, Su MI, Yongkiettrakul S, Qin D, Li H, Byeon IJ, Pei D, Tsai MD",
-      "title": "Structure of the FHA1 domain of yeast Rad53 and identification of binding sites for both FHA1 and its target protein Rad9.",
-      "journal": "J Mol Biol. 2000;304(5):941-51",
-      "pubmed_id": "11124038",
-      "comment": "doi:10.1006/jmbi.2000.4291"
-    },
-    {
-      "authors": "Yuan C, Yongkiettrakul S, Byeon IJ, Zhou S, Tsai MD",
-      "title": "Solution structures of two FHA1-phosphothreonine peptide complexes provide insight into the structural basis of the ligand specificity of FHA1 from yeast Rad53.",
-      "journal": "J Mol Biol. 2001;314(3):563-75",
-      "pubmed_id": "11846567",
-      "comment": "doi:10.1006/jmbi.2001.5140"
-    },
-    {
-      "authors": "Tsou P, Zheng B, Hsu CH, Sasaki AT, Cantley LC",
-      "title": "A fluorescent reporter of AMPK activity and cellular energy stress.",
-      "journal": "Cell Metab. 2011;13(4):476-486",
-      "pubmed_id": "21459332",
-      "comment": "doi:10.1016/j.cmet.2011.03.006"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 141,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Rad53 FHA1"
-        ],
-        "synonym": [
-          "FHA1 domain",
-          "FHA1",
-          "Rad53 FHA1 domain"
-        ],
-        "note": [
-          "Residues 22-162 of yeast Rad53, the piece used in AKAR3."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:P22216"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P22216 (RAD53_YEAST, serine/threonine-protein kinase RAD53) residues 22..162, identical over 141 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P22216 (RAD53_YEAST, serine/threonine-protein kinase RAD53) residues 22..162, identical over 141 aa.",
+  "statements": [
     {
       "id": "motif",
       "type": "recognition_specificity",
-      "label": "FHA1 binds phosphothreonine only where aspartate stands three residues later.",
+      "says": "FHA1 binds phosphothreonine only where aspartate stands three residues later.",
       "value": {
         "motif": "pTXXD"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11124038",
-        "doi": "10.1006/jmbi.2000.4291",
-        "quote": "revealed an absolute requirement for Asp at the +3 position and a preference for Ala at the +2 position",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:11124038",
+      "quote": "revealed an absolute requirement for Asp at the +3 position and a preference for Ala at the +2 position",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to design the substrate peptide",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "no_pser",
       "type": "caveat",
-      "label": "It does not bind the same peptides with phosphoserine.",
+      "says": "It does not bind the same peptides with phosphoserine.",
       "value": {
         "not_bound": "phosphoserine"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11846567",
-        "doi": "10.1006/jmbi.2001.5140",
-        "quote": "It was also shown that FHA1 does not bind to the corresponding pS-peptides or a related pY-peptide.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:11846567",
+      "quote": "It was also shown that FHA1 does not bind to the corresponding pS-peptides or a related pY-peptide.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the substrate needs threonine",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "biosensor",
       "type": "application",
-      "label": "In the biosensor AMPKAR, FHA1 binds the phosphorylated substrate peptide and brings the two fluorescent proteins together.",
+      "says": "In the biosensor AMPKAR, FHA1 binds the phosphorylated substrate peptide and brings the two fluorescent proteins together.",
       "value": {
         "biosensor": "AMPKAR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21459332",
-        "doi": "10.1016/j.cmet.2011.03.006",
-        "quote": "Phosphorylation of the AMPK substrate within the reporter drives its binding to the FHA1 module",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21459332",
+      "quote": "Phosphorylation of the AMPK substrate within the reporter drives its binding to the FHA1 module",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its main use",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cells",
       "type": "host_range",
-      "label": "AMPKAR was used in monkey COS-7 cells.",
+      "says": "AMPKAR was used in monkey COS-7 cells.",
       "value": {
-        "hosts": [
-          "monkey COS-7 cells"
-        ]
+        "hosts": ["monkey COS-7 cells"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21459332",
-        "doi": "10.1016/j.cmet.2011.03.006",
-        "quote": "we expressed AMPKAR in COS-7 cells and monitored the FRET ratio change",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21459332",
+      "quote": "we expressed AMPKAR in COS-7 cells and monitored the FRET ratio change",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "where it works",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:11124038", "pmid:11846567", "pmid:21459332"]
 }

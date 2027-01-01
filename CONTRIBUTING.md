@@ -16,9 +16,10 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 
    | What you read | Where it lives |
    |---|---|
-   | description, feature note, claim, reference, names | `parts/<slug>.json` |
+   | names, description, features, statements | `parts/<slug>.json` |
    | the story ("Where it came from") | `stories/<key>.json` |
    | the longer page ("In detail") | `parts/<slug>.md` |
+   | authors, title and journal of a paper | `data/papers.json` |
 
    One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
    search for the number or the PMID too, and correct every copy, related parts included.
@@ -52,7 +53,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 
 ## Add a fact to a part we have
 
-A measured strength, a copy number, the colors of a fluorescent protein: one entry in the `functional_claims` of
+A measured strength, a copy number, the colors of a fluorescent protein: one entry in the `statements` of
 `parts/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
 
 1. Find a part that lacks the fact. For the facts that the parts list can filter by,
@@ -63,22 +64,18 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
    {
      "id": "spectra",
      "type": "fluorescence",
-     "label": "E2-Crimson has its excitation peak at 611 nm and its emission peak at 646 nm.",
+     "says": "E2-Crimson has its excitation peak at 611 nm and its emission peak at 646 nm.",
      "value": { "excitation_nm": 611, "emission_nm": 646 },
-     "source": {
-       "pmid": "19658435",
-       "doi": "10.1021/bi900870u",
-       "quote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
-       "quote_source": "primary"
-     },
-     "provenance": { "method": "manual", "agent": "<you, or your AI agent>", "date": "2027-01-01" },
+     "paper": "pmid:19658435",
+     "quote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
      "confidence": "high",
-     "analysis_status": "pending",
-     "cross_checked": false
+     "status": "pending",
+     "by": "<you, or your AI agent>"
    }
    ```
 
-3. [`FORMAT.md`](FORMAT.md) lists the kinds of statements (`type`) and which have a fixed `value`. `quote` is the paper's own
+3. List the paper in the part's `references` too, as `pmid:19658435`. `plasmidpedia build cited-papers --write` then fetches its title and
+   authors from PubMed. [`FORMAT.md`](FORMAT.md) lists the kinds of statements (`type`) and which have a fixed `value`. `quote` is the paper's own
    words. `pending` means that nobody has checked it a second time. If the paper gives two values and neither
    is the main one, or measured another form of the part, leave it and choose another part.
 
@@ -105,7 +102,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read [Is it a part?](AUTHORING.md#1-is-it-a-part) before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
-4. A statement on what it does (`functional_claims`) needs a paper and its own words: see
+4. A statement on what it does (`statements`) needs a paper and its own words: see
    [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/` and needs no `.md` page.
 5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit, and `plasmidpedia source-text --slug <slug>`
    shows what the page will say of the source. Then steps 5 to 7 above.

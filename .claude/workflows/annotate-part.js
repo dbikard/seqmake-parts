@@ -1,6 +1,6 @@
 export const meta = {
   name: 'annotate-part',
-  description: "Catalog-native research/verify engine for one or more RELATED DNA/protein parts. SOURCES the sequence (independent re-fetch + byte/alignment compare via python -m plasmidpedia find-source — never trusts memory), researches the literature ONCE over a related cluster, LOCATES sub-features (-35/-10/operator/RBS/domains) on the real sequence, adversarially VERIFIES coordinates (in JS) and citations, and SYNTHESIZES a part.schema.json-shaped proposal (features + references + provenance.sequence_source + nanopub-shaped functional_claims + a curated .md). PROPOSAL-ONLY: it never writes a part file — the /add-part command merges the proposal via python -m plasmidpedia merge-part (which protects reviewed claims). For a cluster it also returns a data/collections.json-ready block.",
+  description: "Catalog-native research/verify engine for one or more RELATED DNA/protein parts. SOURCES the sequence (independent re-fetch + byte/alignment compare via python -m plasmidpedia find-source — never trusts memory), researches the literature ONCE over a related cluster, LOCATES sub-features (-35/-10/operator/RBS/domains) on the real sequence, adversarially VERIFIES coordinates (in JS) and citations, and SYNTHESIZES a record-shaped proposal (features + references + provenance.sequence_source + nanopub-shaped functional_claims + a curated .md). PROPOSAL-ONLY: it never writes a part file — the /add-part command merges the proposal via python -m plasmidpedia merge-part (which protects reviewed claims). For a cluster it also returns a data/collections.json-ready block.",
   whenToUse: "When adding or improving a catalog part's sourcing + annotation + claims. Pass a single part (a slug string, or { name, sequence?, feature_type?, refs? }) OR a related cluster (an array of those, or { source, parts: [...] }) — clustering shares the Research phase so a common paper is researched once. Returns verified proposals; the caller merges + runs the gates.",
   phases: [
     { title: 'Resolve', detail: 'Load each part record (parts/<slug>.json) + catalog name inventory + localized cross-part sequence overlaps (one mechanical agent)', model: 'haiku' },
@@ -8,7 +8,7 @@ export const meta = {
     { title: 'Research', detail: 'ONE shared literature pass over the cluster (scout, early-stop)', model: 'sonnet' },
     { title: 'Locate', detail: 'Per part: map elements onto the real sequence (verify subsequences)', model: 'sonnet' },
     { title: 'Verify', detail: 'Per part: coordinates checked in JS; one agent adversarially checks citations', model: 'sonnet' },
-    { title: 'Synthesize', detail: 'Per part: a part.schema.json-shaped proposal (features + claims + provenance + .md) — Opus for parts needing judgment, Sonnet for clean+confident ones', model: 'opus' },
+    { title: 'Synthesize', detail: 'Per part: a record-shaped proposal (features + claims + provenance + .md) — Opus for parts needing judgment, Sonnet for clean+confident ones', model: 'opus' },
     { title: 'Verify recs', detail: 'Per part: one agent vets the curation recommendations; drop the refuted', model: 'sonnet' },
     { title: 'Collection', detail: 'Cluster only: curate family references + resource links for data/collections.json', model: 'sonnet' },
   ],
@@ -298,7 +298,7 @@ const VERIFY_SCHEMA = {
   required: ['results'],
 }
 
-// part.schema.json-shaped proposal. The command merges this via python -m plasmidpedia merge-part;
+// A proposal shaped like the program's record (plasmidpedia/model/part_format.py). The command merges this via python -m plasmidpedia merge-part;
 // features carry catalog qualifiers (label, db_xref SO term, parent, citation,
 // regulatory_class), and functional_claims carry the nanopub shape.
 const FINAL_SCHEMA = {
@@ -506,13 +506,14 @@ const resolveResult = await agent(
   `Resolve these catalog part slugs: ${JSON.stringify(names)}. Run this EXACT command from the repo root and return the JSON it prints as your structured output (do not invent values):\n\n` +
   '```\n' +
   `cd ${REPO} && python - <<'PYEOF'\n` +
-  `import json, glob, os\n` +
+  `import json, os\n` +
   `NAMES = ${JSON.stringify(names)}\n` +
   `from plasmidpedia.author import overlap as _co\n` +
+  `from plasmidpedia.parts import read_part, read_parts\n` +
   `def load(slug):\n` +
-  `    p = f'parts/{slug}.json'\n` +
-  `    if not os.path.exists(p): return None\n` +
-  `    d = json.load(open(p)); d['_has_md'] = os.path.exists(f'parts/{slug}.md'); return d\n` +
+  `    d = read_part(slug)\n` +
+  `    if not d: return None\n` +
+  `    d['_has_md'] = os.path.exists(f'parts/{slug}.md'); return d\n` +
   `def overlaps_for(d, nm):\n` +
   `    if d.get('molecule_type','DNA') == 'protein' or not d.get('sequence'):\n` +
   `        return []\n` +
@@ -542,8 +543,8 @@ const resolveResult = await agent(
   `                   for c in (d.get('features') or [])[1:]],\n` +
   `    })\n` +
   `allnames = set()\n` +
-  `for f in glob.glob('parts/*.json'):\n` +
-  `    d = json.load(open(f)); allnames.add(d.get('slug',''))\n` +
+  `for d in read_parts():\n` +
+  `    allnames.add(d.get('slug',''))\n` +
   `    allnames.update((d.get('features') or [{}])[0].get('qualifiers',{}).get('synonym', []))\n` +
   `print(json.dumps({'parts': out, 'catalog_names': sorted(n for n in allnames if n)}))\n` +
   `PYEOF\n` +
@@ -764,7 +765,7 @@ async function annotateOne(part) {
   }
   const verdicts = [{ check: 'deterministic-coordinates-JS', results: coordResults }, citationVerdict]
 
-  // ---- Synthesize the part.schema.json-shaped proposal ----
+  // ---- Synthesize the proposal ----
   // Adaptive tiering: Synthesis is the one Opus step. Reserve Opus for parts that actually
   // need judgment — any coordinate/citation verification failure, an unverified source, a
   // boundary question, or research that was not high-confidence + complete. A part where
@@ -788,7 +789,7 @@ async function annotateOne(part) {
     log(`[${part.name}] Synthesize on ${SYNTH_MODEL} (judgment needed: ${why})`)
   }
   const proposal = await agent(
-    `Synthesize a final, ready-to-review catalog proposal for the part "${part.name}" in part.schema.json shape.\n\n` +
+    `Synthesize a final, ready-to-review catalog proposal for the part "${part.name}" in the shape of the output schema.\n\n` +
     `Sequence (length ${seq.length}):\n${seq}\n\n` +
     `SOURCE phase verdict (authoritative — copy its sequence_source verbatim into provenance.sequence_source):\n${JSON.stringify(src, null, 2)}\n\n` +
     `Located children:\n${JSON.stringify(located.children, null, 2)}\n\n` +

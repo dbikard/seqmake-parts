@@ -1,204 +1,89 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CsVMV_promoter",
-  "locus": "CsVMV_promoter",
-  "id": "CsVMV_promoter",
+  "name": "CsVMV promoter",
+  "synonyms": ["cassava vein mosaic virus promoter", "CVMV promoter", "pCsVMV"],
   "description": "Promoter of cassava vein mosaic virus for expressing genes in plants, both dicots and monocots. In transgenic tobacco and rice it was active in all organs tested, most of all in vascular tissue, leaf mesophyll and root tips.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["plants"],
+  "genbank_type": "promoter",
+  "note": "Transcription starts at base 441 (nucleotide 7604 of U20341 in US patent 7601885), so the part runs from -440 to +73. That is the larger fragment tested by Verdaguer et al. 1996 (-443 to +72) less three bases upstream and with one more at the end; their patent listing also has G for C at base 490. Two vectors, EU223248 and KX880509, carry a longer version with bases 219-386 repeated. Vectors of one company have A at base 70, and the Golden Gate part pICSL12006 has A at 70 and T at 222.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U59751", "NCBI:NC_001648"],
+  "molecule": "DNA",
   "sequence": "GAAGGTAATTATCCAAGATGTAGCATCAAGAATCCAATGTTTACGGGAAAAACTATGGAAGTATTATGTGAGCTCAGCAAGAAGCAGATCAATATGCGGCACATATGCAACCTATGTTCAAAAATGAAGAATGTACAGATACAAGATCCTATACTGCCAGAATACGAAGAAGAATACGTAGAAATTGAAAAAGAAGAACCAGGCGAAGAAAAGAATCTTGAAGACGTAAGCACTGACGACAACAATGAAAAGAAGAAGATAAGGTCGGTGATTGTGAAAGAGACATAGAGGACACATGTAAGGTGGAAAATGTAAGGGCGGAAAGTAACCTTATCACAAAGGAATCTTATCCCCCACTACTTATCCTTTTATATTTTTCCGTGTCATTTTTGCCCTTGAGTTTTCCTATATAAGGAACCAAGTTCGGCATTTGTGAAAACAAGAAAAAATTTGGTGTAAGCTATTTTCTTTGAAGTACTGAGGATACAACTTCAGAGAAATTTGTAAGTTTGT",
-  "references": [
-    {
-      "authors": "Verdaguer B, de Kochko A, Beachy RN, Fauquet C",
-      "title": "Isolation and expression in transgenic tobacco and rice plants, of the cassava vein mosaic virus (CVMV) promoter.",
-      "journal": "Plant Mol Biol. 1996;31(6):1129-39",
-      "pubmed_id": "8914529",
-      "comment": "doi:10.1007/BF00040830"
-    },
-    {
-      "authors": "Verdaguer B, de Kochko A, Fux CI, Beachy RN, Fauquet C",
-      "title": "Functional organization of the cassava vein mosaic virus (CsVMV) promoter.",
-      "journal": "Plant Mol Biol. 1998;37(6):1055-67",
-      "pubmed_id": "9700077",
-      "comment": "doi:10.1023/a:1006004819398"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 513,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CsVMV promoter"
-        ],
-        "synonym": [
-          "cassava vein mosaic virus promoter",
-          "CVMV promoter",
-          "pCsVMV"
-        ],
-        "note": [
-          "Transcription starts at base 441 (nucleotide 7604 of U20341 in US patent 7601885), so the part runs from -440 to +73. That is the larger fragment tested by Verdaguer et al. 1996 (-443 to +72) less three bases upstream and with one more at the end; their patent listing also has G for C at base 490. Two vectors, EU223248 and KX880509, carry a longer version with bases 219-386 repeated. Vectors of one company have A at base 70, and the Golden Gate part pICSL12006 has A at 70 and T at 222."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U59751",
-          "NCBI:NC_001648"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "plants"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank U59751 (cassava vein mosaic virus, complete genome) 7165..7677, identical over 513 bp. Same bases in NC_001648 7165..7677, in the T-DNA vector pTMT01 (CS434496 2173..2685, reverse strand) and in the patent sequences CQ828123 10..522 and LP896985 4..516."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank U59751 (cassava vein mosaic virus, complete genome) 7165..7677, identical over 513 bp. Same bases in NC_001648 7165..7677, in the T-DNA vector pTMT01 (CS434496 2173..2685, reverse strand) and in the patent sequences CQ828123 10..522 and LP896985 4..516.",
+  "statements": [
     {
       "id": "expression_pattern",
       "type": "regulation",
-      "label": "In transgenic tobacco and rice, CsVMV promoter fragments were active in all organs tested, with the highest GUS activity in vascular elements, leaf mesophyll cells and root tips.",
+      "says": "In transgenic tobacco and rice, CsVMV promoter fragments were active in all organs tested, with the highest GUS activity in vascular elements, leaf mesophyll cells and root tips.",
       "value": {
-        "hosts": [
-          "tobacco",
-          "rice"
-        ],
+        "hosts": ["tobacco", "rice"],
         "pattern": "near constitutive",
-        "highest": [
-          "vascular elements",
-          "leaf mesophyll",
-          "root tips"
-        ],
+        "highest": ["vascular elements", "leaf mesophyll", "root tips"],
         "reporter": "GUS"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8914529",
-        "quote": "In both tobacco and rice plants, GUS activity was highest in vascular elements, in leaf mesophyll cells, and in root tips.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/BF00040830"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:8914529",
+      "quote": "In both tobacco and rice plants, GUS activity was highest in vascular elements, in leaf mesophyll cells, and in root tips.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "tells where the promoter is active",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "protoplasts",
       "type": "strength",
-      "label": "Both CsVMV promoter fragments tested gave high expression in protoplasts from cassava and tobacco cell suspensions.",
+      "says": "Both CsVMV promoter fragments tested gave high expression in protoplasts from cassava and tobacco cell suspensions.",
       "value": {
         "level": "strong",
         "host": "cassava and tobacco protoplasts"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8914529",
-        "quote": "Both promoter fragments were able to cause high levels of gene expression in protoplasts isolated from cassava and tobacco cell suspensions.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/BF00040830"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:8914529",
+      "quote": "Both promoter fragments were able to cause high levels of gene expression in protoplasts isolated from cassava and tobacco cell suspensions.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "supports use for transient expression",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "green_tissue_region",
       "type": "mechanism",
-      "label": "In tobacco, the region from -222 to -173 (bases 219-268 of the part), with an as1 element and a GATA motif, is needed for expression in green tissues and root tips.",
+      "says": "In tobacco, the region from -222 to -173 (bases 219-268 of the part), with an as1 element and a GATA motif, is needed for expression in green tissues and root tips.",
       "value": {
         "region": "-222 to -173",
-        "motifs": [
-          "as1",
-          "GATA"
-        ],
+        "motifs": ["as1", "GATA"],
         "host": "tobacco"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9700077",
-        "quote": "The region encompassing nucleotides -222 to -173 contains cis elements that control promoter expression in green tissues and root tips.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1023/a:1006004819398"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:9700077",
+      "quote": "The region encompassing nucleotides -222 to -173 contains cis elements that control promoter expression in green tissues and root tips.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "Shows a region that must not be removed.",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Described as a strong constitutive promoter in transgenic plants, though separate regions of it drive expression in different tissues.",
+      "says": "Described as a strong constitutive promoter in transgenic plants, though separate regions of it drive expression in different tissues.",
       "value": {
         "host": "plants"
       },
-      "source": {
-        "pmid": "9700077",
-        "doi": "10.1023/a:1006004819398",
-        "quote": "A promoter fragment isolated from CsVMV, comprising nucleotides -443 to +72, was previously shown to direct strong constitutive gene expression in transgenic plants. [...] We found that the promoter fragment is made up of different regions that confer distinct tissue-specific expression of the gene",
-        "section": "abstract",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:9700077",
+      "quote": "A promoter fragment isolated from CsVMV, comprising nucleotides -443 to +72, was previously shown to direct strong constitutive gene expression in transgenic plants. [...] We found that the promoter fragment is made up of different regions that confer distinct tissue-specific expression of the gene",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "abstract",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:8914529", "pmid:9700077"]
 }

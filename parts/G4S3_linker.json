@@ -1,133 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "G4S3_linker",
-  "locus": "G4S3_linker",
-  "id": "G4S3_linker",
+  "name": "(G4S)3 linker",
+  "synonyms": ["GGGGSGGGGSGGGGS", "(GGGGS)3 linker", "(Gly4Ser)3 linker", "3xG4S linker"],
   "description": "Flexible linker of 15 residues, placed between two fused proteins or protein domains. It is the usual link between the two variable domains of a single-chain antibody. Its DNA is often very repetitive, so give each repeat different codons to make synthesis and PCR easier.",
-  "molecule_type": "protein",
-  "part_type": "linker_cleavage",
-  "subtypes": [
-    "linker"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "linker_cleavage",
+  "subtypes": ["linker"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Three repeats of Gly-Gly-Gly-Gly-Ser. Longer linkers, with four or more repeats, contain it.",
+  "role": "SO:0000417",
+  "records": ["GenBank:MH225468"],
+  "molecule": "protein",
   "sequence": "GGGGSGGGGSGGGGS",
-  "references": [
-    {
-      "authors": "Huston JS, Tai MS, McCartney J, Keck P, Oppermann H",
-      "title": "Antigen recognition and targeted delivery by the single-chain Fv.",
-      "journal": "Cell Biophys. 1993;22(1-3):189-224",
-      "pubmed_id": "7889539",
-      "comment": "doi:10.1007/BF03033874"
-    },
-    {
-      "authors": "Huston JS, Levinson D, Mudgett-Hunter M, Tai MS, Novotný J, Margolies MN, Ridge RJ, Bruccoleri RE, Haber E, Crea R",
-      "title": "Protein engineering of antibody binding sites: recovery of specific activity in an anti-digoxin single-chain Fv analogue produced in Escherichia coli.",
-      "journal": "Proc Natl Acad Sci U S A. 1988;85(16):5879-83",
-      "pubmed_id": "3045807",
-      "comment": "doi:10.1073/pnas.85.16.5879"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 15,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "(G4S)3 linker"
-        ],
-        "synonym": [
-          "GGGGSGGGGSGGGGS",
-          "(GGGGS)3 linker",
-          "(Gly4Ser)3 linker",
-          "3xG4S linker"
-        ],
-        "note": [
-          "Three repeats of Gly-Gly-Gly-Gly-Ser. Longer linkers, with four or more repeats, contain it."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "GenBank:MH225468"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MH225468.1 (mammalian expression vector pEXPR1) 6166..6210, which encodes these 15 aa exactly. Same sequence in MT591674.1 4458..4502."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MH225468.1 (mammalian expression vector pEXPR1) 6166..6210, which encodes these 15 aa exactly. Same sequence in MT591674.1 4458..4502.",
+  "statements": [
     {
       "id": "scfv",
       "type": "application",
-      "label": "The 15-residue (Gly4Ser)3 linker is broadly useful for joining the variable domains of antibodies into a single chain.",
+      "says": "The 15-residue (Gly4Ser)3 linker is broadly useful for joining the variable domains of antibodies into a single chain.",
       "value": {
         "length_aa": 15,
         "use": "single-chain Fv"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7889539",
-        "doi": "10.1007/BF03033874",
-        "quote": "special emphasis is given to the (Gly4Ser)3 15-residue linker that has proven of broad utility for constructing Fv regions of antibodies and other members of the immunoglobulin superfamily",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:7889539",
+      "quote": "special emphasis is given to the (Gly4Ser)3 15-residue linker that has proven of broad utility for constructing Fv regions of antibodies and other members of the immunoglobulin superfamily",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its main use",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "ecoli_scfv",
       "type": "application",
-      "label": "A 15-residue linker joined the heavy and light variable domains of an antibody into a single-chain Fv made in E. coli.",
+      "says": "A 15-residue linker joined the heavy and light variable domains of an antibody into a single-chain Fv made in E. coli.",
       "value": {
         "length_aa": 15,
         "host": "E. coli"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3045807",
-        "doi": "10.1073/pnas.85.16.5879",
-        "quote": "This variable region fragment (Fv) analogue comprised the 26-10 heavy- and light-chain variable regions (VH and VL) connected by a 15-amino acid linker to form a single-chain Fv (sFv).",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:3045807",
+      "quote": "This variable region fragment (Fv) analogue comprised the 26-10 heavy- and light-chain variable regions (VH and VL) connected by a 15-amino acid linker to form a single-chain Fv (sFv).",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "an early single-chain antibody",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:7889539", "pmid:3045807"]
 }

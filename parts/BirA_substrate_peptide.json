@@ -1,146 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "BirA_substrate_peptide",
-  "locus": "BirA_substrate_peptide",
-  "id": "BirA_substrate_peptide",
+  "name": "BirA substrate peptide",
+  "synonyms": ["BSP", "BSP tag", "BirA substrate peptide tag", "LHHILDAQKMVWNHR"],
   "description": "Short tag to which the enzyme BirA attaches a single biotin. It is used on MHC proteins to make tetramers: once biotinylated, they assemble on streptavidin. It does the same job as the AviTag with a different sequence.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "labeling"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "tag",
+  "subtypes": ["labeling"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["birA"]
   },
+  "genbank_type": "protein_domain",
+  "note": "The only lysine, residue 9, is the biotin acceptor. The sequence differs from that of the AviTag.",
+  "role": "SO:0000417",
+  "records": ["PDB:2VJ3"],
+  "molecule": "protein",
   "sequence": "LHHILDAQKMVWNHR",
-  "references": [
-    {
-      "authors": "Schatz PJ",
-      "title": "Use of peptide libraries to map the substrate specificity of a peptide-modifying enzyme: a 13 residue consensus peptide specifies biotinylation in Escherichia coli.",
-      "journal": "Biotechnology (N Y). 1993;11(10):1138-43",
-      "pubmed_id": "7764094",
-      "comment": "doi:10.1038/nbt1093-1138"
-    },
-    {
-      "authors": "Alonso JA, Smith AR, Baker BM",
-      "title": "Tumor rejection properties of gp100(209)-specific T cells correlate with T cell receptor binding affinity towards the wild type rather than anchor-modified antigen.",
-      "journal": "Mol Immunol. 2021;135():365-372",
-      "pubmed_id": "33990005",
-      "comment": "doi:10.1016/j.molimm.2021.05.001"
-    },
-    {
-      "authors": "Glassman CR, Mathiharan YK, Jude KM, Su L, Panova O, Lupardus PJ, et al.",
-      "title": "Structural basis for IL-12 and IL-23 receptor sharing reveals a gateway for shaping actions on T versus NK cells.",
-      "journal": "Cell. 2021;184(4):983-999.e24",
-      "pubmed_id": "33606986",
-      "comment": "doi:10.1016/j.cell.2021.01.018"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 15,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "BirA substrate peptide"
-        ],
-        "synonym": [
-          "BSP",
-          "BSP tag",
-          "BirA substrate peptide tag",
-          "LHHILDAQKMVWNHR"
-        ],
-        "note": [
-          "The only lysine, residue 9, is the biotin acceptor. The sequence differs from that of the AviTag."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "PDB:2VJ3"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "cognate": [
-          "birA"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniParc UPI00017B5A81 (tagged human Notch-1 fragment, chain A of PDB 2VJ3) residues 121..135, identical over 15 aa; also in PDB 4CUD and encoded by the plasmid Addgene 47796."
-  },
-  "functional_claims": [
+  "sequence_source": "UniParc UPI00017B5A81 (tagged human Notch-1 fragment, chain A of PDB 2VJ3) residues 121..135, identical over 15 aa; also in PDB 4CUD and encoded by the plasmid Addgene 47796.",
+  "statements": [
     {
       "id": "tetramers",
       "type": "application",
-      "label": "HLA-A2 with this tag at the end of its heavy chain was biotinylated and assembled into tetramers on streptavidin.",
+      "says": "HLA-A2 with this tag at the end of its heavy chain was biotinylated and assembled into tetramers on streptavidin.",
       "value": {
         "use": "peptide-MHC tetramers",
         "partner": "streptavidin"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33990005",
-        "doi": "10.1016/j.molimm.2021.05.001",
-        "quote": "Monomeric peptide/HLA-A2 complexes with the heavy chain bearing a C-terminal BSP tag (LHHILDAQKMVWNHR) were generated and purified as described above. After purification, peptide/MHC was biotinylated",
-        "quote_source": "primary",
-        "section": "methods"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:33990005",
+      "quote": "Monomeric peptide/HLA-A2 complexes with the heavy chain bearing a C-terminal BSP tag (LHHILDAQKMVWNHR) were generated and purified as described above. After purification, peptide/MHC was biotinylated",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "A worked example with exactly this sequence.",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "in_vitro",
       "type": "application",
-      "label": "Human IL-12 and IL-23 carrying the tag on their shared p40 subunit were purified and then biotinylated in vitro.",
+      "says": "Human IL-12 and IL-23 carrying the tag on their shared p40 subunit were purified and then biotinylated in vitro.",
       "value": {
-        "proteins": [
-          "IL-12",
-          "IL-23"
-        ]
+        "proteins": ["IL-12", "IL-23"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33606986",
-        "doi": "10.1016/j.cell.2021.01.018",
-        "quote": "with an N-terminal GP64 signal peptide and C-terminal BirA substrate peptide (LHHILDAQKMVWNHR) and 6xHis tag. Similarly, IL-12 was expressed by co-infection of human p40 with human IL-12p35 (22-212) in pAcSG2 with an N-terminal GP64 signal sequence. Heterodimeric IL-12 and IL-23 were purified by Ni-NTA and biotinylated in vitro.",
-        "quote_source": "primary",
-        "section": "methods"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:33606986",
+      "quote": "with an N-terminal GP64 signal peptide and C-terminal BirA substrate peptide (LHHILDAQKMVWNHR) and 6xHis tag. Similarly, IL-12 was expressed by co-infection of human p40 with human IL-12p35 (22-212) in pAcSG2 with an N-terminal GP64 signal sequence. Heterodimeric IL-12 and IL-23 were purified by Ni-NTA and biotinylated in vitro.",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "A worked use of this exact tag",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:7764094", "pmid:33990005", "pmid:33606986"]
 }

@@ -89,7 +89,6 @@ def test_verified_status_must_be_earned():
     c = d["functional_claims"][0]
     c["analysis_status"] = "verified"
     c["cross_checked"] = True
-    c["usefulness"] = "high"
     c["source"] = {"pmid": "1", "quote": "q", "quote_source": "catalog-doc"}
     assert any("primary source" in p for p in _claim_verification_problems("X.json", d))
     # ...but a primary-sourced, quoted, cited, useful claim is accepted as verified.
@@ -100,16 +99,9 @@ def test_verified_status_must_be_earned():
     assert any("cross_checked" in p for p in _claim_verification_problems("X.json", d))
 
 
-def test_analysed_claim_needs_usefulness_and_sources_pending_needs_a_source():
-    # an analysed (non-pending) claim must carry a usefulness score.
-    d = _complete()
-    c = d["functional_claims"][0]
-    c["analysis_status"] = "flagged"  # cross_checked stays False -> agrees
-    assert any("usefulness" in p for p in _claim_verification_problems("X.json", d))
-    # sources-pending must cite a source to fetch.
+def test_sources_pending_needs_a_source():
     d2 = _complete()
     c2 = d2["functional_claims"][0]
     c2["analysis_status"] = "sources-pending"
-    c2["usefulness"] = "high"
     c2["source"] = {}
     assert any("sources-pending" in p for p in _claim_verification_problems("X.json", d2))

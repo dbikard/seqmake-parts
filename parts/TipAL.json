@@ -1,128 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TipAL",
-  "locus": "TipAL",
-  "id": "TipAL",
+  "name": "TipAL",
+  "synonyms": ["TipA", "tipA activator"],
   "description": "Activator that turns on the tipA promoter when thiostrepton is added, for expression in Streptomyces. Thiostrepton makes it bind the promoter better. It also turns on its own gene.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["streptomyces"],
+  "genbank_type": "CDS",
+  "note": "The same gene makes a shorter protein, TipAS, the C-terminal domain of TipAL, which also binds thiostrepton (Holmes et al. 1993).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0A4T9"],
+  "molecule": "protein",
   "sequence": "MSYSVGQVAGFAGVTVRTLHHYDDIGLLVPSERSHAGHRRYSDADLDRLQQILFYRELGFPLDEVAALLDDPAADPRAHLRRQHELLSARIGKLQKMAAAVEQAMEARSMGINLTPEEKFEVFGDFDPDQYEEEVRERWGNTDAYRQSKEKTASYTKEDWQRIQDEADELTRRFVALMDAGEPADSEGAMDAAEDHRQGIARNHYDCGYEMHTCLGEMYVSDERFTRNIDAAKPGLAAYMRDAILANAVRHTP",
-  "references": [
-    {
-      "authors": "Holmes DJ, Caso JL, Thompson CJ",
-      "title": "Autogenous transcriptional activation of a thiostrepton-induced gene in Streptomyces lividans.",
-      "journal": "EMBO J. 1993;12(8):3183-91",
-      "pubmed_id": "7688297",
-      "comment": "doi:10.1002/j.1460-2075.1993.tb05987.x"
-    },
-    {
-      "authors": "Murakami T, Holt TG, Thompson CJ",
-      "title": "Thiostrepton-induced gene expression in Streptomyces lividans.",
-      "journal": "J Bacteriol. 1989;171(3):1459-66",
-      "pubmed_id": "2537819",
-      "comment": "doi:10.1128/jb.171.3.1459-1466.1989"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 253,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TipAL"
-        ],
-        "synonym": [
-          "TipA",
-          "tipA activator"
-        ],
-        "note": [
-          "The same gene makes a shorter protein, TipAS, the C-terminal domain of TipAL, which also binds thiostrepton (Holmes et al. 1993)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0A4T9"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "streptomyces"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P0A4T9 (TIPA_STRLI, transcriptional activator TipA of Streptomyces lividans), the whole 253 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P0A4T9 (TIPA_STRLI, transcriptional activator TipA of Streptomyces lividans), the whole 253 aa.",
+  "statements": [
     {
       "id": "activation",
       "type": "regulation",
-      "label": "Thiostrepton increases the binding of TipAL to its promoter and switches on transcription; TipAL comes from Streptomyces lividans.",
+      "says": "Thiostrepton increases the binding of TipAL to its promoter and switches on transcription; TipAL comes from Streptomyces lividans.",
       "value": {
         "inducer": "thiostrepton"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7688297",
-        "doi": "10.1002/j.1460-2075.1993.tb05987.x",
-        "quote": "Thiostrepton enhanced binding of TipAL to the promoter and catalysed specific transcription in vitro.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:7688297",
+      "quote": "Thiostrepton enhanced binding of TipAL to the promoter and catalysed specific transcription in vitro.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Core behaviour of the part",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "range",
       "type": "dynamic_range",
-      "label": "Thiostrepton raises transcription from the tipA promoter at least 200-fold in Streptomyces lividans.",
+      "says": "Thiostrepton raises transcription from the tipA promoter at least 200-fold in Streptomyces lividans.",
       "value": {
         "fold": ">=200"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2537819",
-        "doi": "10.1128/jb.171.3.1459-1466.1989",
-        "quote": "Transcription of the tipA promoter was induced at least 200-fold by thiostrepton.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2537819",
+      "quote": "Transcription of the tipA promoter was induced at least 200-fold by thiostrepton.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "size of the induction",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:7688297", "pmid:2537819"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0A4T9",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 89
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -142,13 +75,5 @@
       "description": "H-T-H motif",
       "uniprot_type": "DNA binding"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0A4T9",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 89
-  }
+  ]
 }

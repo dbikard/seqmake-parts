@@ -1,123 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Gateway_attL1",
-  "locus": "Gateway_attL1",
-  "id": "Gateway_attL1",
+  "name": "Gateway attL1",
+  "synonyms": ["Gateway_attL1", "attL1"],
   "description": "The Gateway site on one side of the insert in an entry clone. In the LR reaction it recombines with attR1 of a destination vector, which moves the insert across and leaves attB1 beside it.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "gateway"
-  ],
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "recombination_site",
+  "subtypes": ["gateway"],
+  "hosts": ["in_vitro"],
+  "links": {
+    "cognate": ["Gateway_attR1"]
   },
+  "genbank_type": "protein_bind",
+  "note": "Gateway recombinational-cloning attL site, specificity 1; 100 bp entry-clone site. Positions 2-93 are attP1 positions 1-92 (the P' arm with its arm-type Int and IHF sites, and the common core), and positions 81-100 are attB1 positions 6-25. LR recombination (lambda Int + IHF + Xis) with attR1 gives attB1 + attP1. The Gateway inventors' patent listing (JP 2002537790 SEQ 7) gives attL1 over the same 100 bp with A at position 55 (GATAAG, as in attP2 and lambda attP), a rarer form.",
+  "role": "SO:0000944",
+  "records": ["GenBank:AB209878"],
+  "papers": ["pmid:11076863", "pmid:2528323", 3],
+  "molecule": "DNA",
   "sequence": "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGGCT",
-  "references": [
-    {
-      "authors": "Hartley JL, Temple GF, Brasch MA",
-      "title": "DNA cloning using in vitro site-specific recombination",
-      "journal": "Genome Res",
-      "pubmed_id": "11076863",
-      "comment": "doi:10.1101/gr.143000"
-    },
-    {
-      "authors": "Landy A",
-      "title": "Dynamic, structural, and regulatory aspects of lambda site-specific recombination",
-      "journal": "Annu Rev Biochem",
-      "pubmed_id": "2528323",
-      "comment": "doi:10.1146/annurev.bi.58.070189.004405"
-    },
-    {
-      "authors": "Hartley JL, Brasch MA, Temple GF, Cheo D (inventors); Invitrogen Corp",
-      "title": "Compositions and methods for use in recombinational cloning of nucleic acids",
-      "journal": "Patent JP 2002537790-A (2002)",
-      "pubmed_id": "",
-      "comment": "sequence listing in GenBank: BD263227 (attR1), BD263229 (attL1), BD263230 (attL2)"
-    },
-    {
-      "authors": "Fu C, Wehr DR, Edwards J, Hauge B",
-      "title": "Rapid one-step recombinational cloning.",
-      "journal": "Nucleic Acids Res. 2008;36(9):e54",
-      "pubmed_id": "18424799",
-      "comment": "doi:10.1093/nar/gkn167"
-    },
-    {
-      "authors": "Yoshimatsu S, Sone T, Nakajima M, Sato T, Okochi R, Ishikawa M, Nakamura M, Sasaki E, Shiozawa S, Okano H",
-      "title": "A versatile toolbox for knock-in gene targeting based on the Multisite Gateway technology.",
-      "journal": "PLoS One. 2019;14(8):e0221164",
-      "pubmed_id": "31454364",
-      "comment": "doi:10.1371/journal.pone.0221164"
-    }
-  ],
+  "sequence_source": "AB209878 (Homo sapiens ICAM2 cDNA clone in a Gateway entry vector, Kazusa DNA Research Institute, 2005) 37..136, identical over 100 bp; the earliest GenBank deposit carrying this attL1 exactly. The earliest exact vector deposit is EF411199 (cloning vector pBS-ENTR-TOPO, 2007) 569..668.",
   "features": [
     {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 100,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Gateway attL1"
-        ],
-        "synonym": [
-          "Gateway_attL1",
-          "attL1"
-        ],
-        "note": [
-          "Gateway recombinational-cloning attL site, specificity 1; 100 bp entry-clone site. Positions 2-93 are attP1 positions 1-92 (the P' arm with its arm-type Int and IHF sites, and the common core), and positions 81-100 are attB1 positions 6-25. LR recombination (lambda Int + IHF + Xis) with attR1 gives attB1 + attP1. The Gateway inventors' patent listing (JP 2002537790 SEQ 7) gives attL1 over the same 100 bp with A at position 55 (GATAAG, as in attP2 and lambda attP), a rarer form."
-        ],
-        "db_xref": [
-          "SO:0000944",
-          "GenBank:AB209878"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "cognate": [
-          "Gateway attR1"
-        ]
-      }
-    },
-    {
+      "name": "att core / 7 bp overlap (specificity 1)",
       "type": "misc_feature",
       "start": 80,
       "end": 95,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "att core / 7 bp overlap (specificity 1)"
-        ],
-        "parent": [
-          "Gateway attL1"
-        ],
-        "note": [
-          "Common-core crossover region (TTTGTACAAAAAAGC) carrying the specificity-1 7 bp overlap (GTACAAA); strand exchange by lambda Int occurs across this overlap, and its sequence makes the site recombine only with partners of specificity 1."
-        ],
-        "db_xref": [
-          "SO:0000342"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Common-core crossover region (TTTGTACAAAAAAGC) carrying the specificity-1 7 bp overlap (GTACAAA); strand exchange by lambda Int occurs across this overlap, and its sequence makes the site recombine only with partners of specificity 1.",
+      "role": "SO:0000342",
+      "papers": ["pmid:11076863"]
     }
   ],
-  "hosts": [
-    "in_vitro"
-  ],
-  "provenance": {
-    "sequence_source": "AB209878 (Homo sapiens ICAM2 cDNA clone in a Gateway entry vector, Kazusa DNA Research Institute, 2005) 37..136, identical over 100 bp; the earliest GenBank deposit carrying this attL1 exactly. The earliest exact vector deposit is EF411199 (cloning vector pBS-ENTR-TOPO, 2007) 569..668.",
-    "asserting_agent": "add-part"
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "In the LR reaction, Int, IHF and Xis recombine attL1 of an entry clone with attR1 of a destination vector, leaving attB1 beside the insert.",
+      "says": "In the LR reaction, Int, IHF and Xis recombine attL1 of an entry clone with attR1 of a destination vector, leaving attB1 beside the insert.",
       "value": {
         "recombinase": "lambda Int (tyrosine recombinase)",
         "host_factor": "IHF",
@@ -125,54 +41,42 @@
         "reaction": "attL1 x attR1 -> attB1 + attP1",
         "reaction_name": "LR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18424799",
-        "quote": "To transfer the insert into an expression vector, the attL1 and attL2 sites recombine with the attR1 and attR2 sites, generating the newly formed recombination sites attB1 and attB2. This reaction is mediated by an enzyme mixture containing Int, IHF and Xis.",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:18424799",
+      "quote": "To transfer the insert into an expression vector, the attL1 and attL2 sites recombine with the attR1 and attR2 sites, generating the newly formed recombination sites attB1 and attB2. This reaction is mediated by an enzyme mixture containing Int, IHF and Xis.",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "low",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells the user which partner site and reaction the part needs",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "attL1 is one of six Gateway attL variants; it recombines specifically with attR1 in the LR reaction.",
+      "says": "attL1 is one of six Gateway attL variants; it recombines specifically with attR1 in the LR reaction.",
       "value": {
         "specificity": "1"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "31454364",
-        "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:31454364",
+      "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "low",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "cognate pairing decides which sites can be combined",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
+  ],
+  "references": [
+    "pmid:11076863",
+    "pmid:2528323",
+    {
+      "authors": "Hartley JL, Brasch MA, Temple GF, Cheo D (inventors); Invitrogen Corp",
+      "title": "Compositions and methods for use in recombinational cloning of nucleic acids",
+      "journal": "Patent JP 2002537790-A (2002)",
+      "comment": "sequence listing in GenBank: BD263227 (attR1), BD263229 (attL1), BD263230 (attL2)"
+    },
+    "pmid:18424799",
+    "pmid:31454364"
   ]
 }

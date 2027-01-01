@@ -1,192 +1,74 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TVMV_protease",
-  "locus": "TVMV_protease",
-  "id": "TVMV_protease",
+  "name": "TVMV protease",
+  "synonyms": ["TVMVp", "tobacco vein mottling virus protease", "TVMV NIa protease"],
   "description": "Protease of tobacco vein mottling virus that cuts only at its own site, used to remove tags or to build protease circuits in cells. It does not cut the site of its relative TEV protease, so both can be used together.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["e_coli", "mammalian", "in_vitro"],
+  "links": {
+    "cognate": ["TVMV_site"]
   },
+  "genbank_type": "CDS",
+  "note": "Catalytic domain of the NIa protein, without a start codon.",
+  "role": "SO:0000316",
+  "records": ["GenBank:LY565868"],
+  "molecule": "protein",
   "sequence": "SKALLKGVRDFNPISACVCLLENSSDGHSERLFGIGFGPYIIANQHLFRRNNGELTIKTMHGEFKVKNSTQLQMKPVEGRDIIVIKMAKDFPPFPQKLKFRQPTIKDRVCMVSTNFQQKSVSSLVSESSHIVHKEDTSFWQHWITTKDGQCGSPLVSIIDGNILGIHSLTHTTNGSNYFVEFPEKFVATYLDAADGWCKNWKFNADKISWGSFTLVEDAPEDDFMAKKTVAAIMD",
-  "references": [
-    {
-      "authors": "Nallamsetty S, Kapust RB, Tözsér J, Cherry S, Tropea JE, Copeland TD, Waugh DS",
-      "title": "Efficient site-specific processing of fusion proteins by tobacco vein mottling virus protease in vivo and in vitro.",
-      "journal": "Protein Expr Purif. 2004;38(1):108-15",
-      "pubmed_id": "15477088",
-      "comment": "doi:10.1016/j.pep.2004.08.016"
-    },
-    {
-      "authors": "Gao XJ, Chong LS, Kim MS, Elowitz MB",
-      "title": "Programmable protein circuits in living cells.",
-      "journal": "Science. 2018;361(6408):1252-1258",
-      "pubmed_id": "30237357",
-      "comment": "doi:10.1126/science.aat5062"
-    },
-    {
-      "authors": "Fernandez-Rodriguez J, Voigt CA",
-      "title": "Post-translational control of genetic circuits using Potyvirus proteases.",
-      "journal": "Nucleic Acids Res. 2016;44(13):6493-502",
-      "pubmed_id": "27298256",
-      "comment": "doi:10.1093/nar/gkw537"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 235,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TVMV protease"
-        ],
-        "synonym": [
-          "TVMVp",
-          "tobacco vein mottling virus protease",
-          "TVMV NIa protease"
-        ],
-        "note": [
-          "Catalytic domain of the NIa protein, without a start codon."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "GenBank:LY565868"
-        ],
-        "cognate": [
-          "TVMV site"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "mammalian",
-    "in_vitro"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank LY565868.1 (patent sequence, TVMV protease) 5..709 translated, identical over 235 aa. UniProt P09814 (POLG_TVMV) residues 2002..2236 differs at one residue, W instead of C."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank LY565868.1 (patent sequence, TVMV protease) 5..709 translated, identical over 235 aa. UniProt P09814 (POLG_TVMV) residues 2002..2236 differs at one residue, W instead of C.",
+  "statements": [
     {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "TVMV protease cuts ETVRFQG/S and cleaves fusion proteins with high specificity in vitro and in vivo.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "15477088",
-        "quote": "The tobacco vein mottling virus (TVMV) protease is a close relative of TEV protease with a distinct sequence specificity (ETVRFQG/S)",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.pep.2004.08.016"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "TVMV protease cuts ETVRFQG/S and cleaves fusion proteins with high specificity in vitro and in vivo.",
+      "paper": "pmid:15477088",
+      "quote": "The tobacco vein mottling virus (TVMV) protease is a close relative of TEV protease with a distinct sequence specificity (ETVRFQG/S)",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "conditions",
       "type": "conditions",
-      "label": "It works best without NaCl and is only threefold slower at 200 mM.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "15477088",
-        "quote": "Its catalytic activity was greatest in the absence of NaCl, but diminished only threefold with increasing salt up to 200 mM",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.pep.2004.08.016"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "It works best without NaCl and is only threefold slower at 200 mM.",
+      "paper": "pmid:15477088",
+      "quote": "Its catalytic activity was greatest in the absence of NaCl, but diminished only threefold with increasing salt up to 200 mM",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "circuits",
       "type": "application",
-      "label": "In mammalian cells TVMV protease works in circuits with TEV protease and hepatitis C virus protease.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30237357",
-        "quote": "engineered viral proteases can function as composable protein components, which can together implement a broad variety of circuit-level functions in mammalian cells",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1126/science.aat5062"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In mammalian cells TVMV protease works in circuits with TEV protease and hepatitis C virus protease.",
+      "paper": "pmid:30237357",
+      "quote": "engineered viral proteases can function as composable protein components, which can together implement a broad variety of circuit-level functions in mammalian cells",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "orthogonal",
       "type": "orthogonality",
-      "label": "In E. coli, three protease and site pairs from potyviruses, TEV and TVMV among them, do not cut each other's sites.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27298256",
-        "quote": "Three protease:cleavage site pairs from Potyvirus are shown to be orthogonal and active in exposing degrons",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1093/nar/gkw537"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In E. coli, three protease and site pairs from potyviruses, TEV and TVMV among them, do not cut each other's sites.",
+      "paper": "pmid:27298256",
+      "quote": "Three protease:cleavage site pairs from Potyvirus are shown to be orthogonal and active in exposing degrons",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:15477088", "pmid:30237357", "pmid:27298256"]
 }

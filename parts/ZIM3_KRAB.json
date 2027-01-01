@@ -1,158 +1,68 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ZIM3_KRAB",
-  "locus": "ZIM3_KRAB",
-  "id": "ZIM3_KRAB",
+  "name": "ZIM3 KRAB",
+  "synonyms": ["KRAB (ZIM3)", "ZIM3 KRAB domain", "Zim3 KRAB"],
   "description": "Domain that shuts genes down strongly in human cells, for CRISPR interference. It is fused to dCas9, usually at the front, and represses the gene that the guide RNA finds. It comes from the human protein ZIM3 and represses better than the older KRAB domain of ZNF10 (KOX1).",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-100 of human ZIM3.",
+  "role": "SO:0000417",
+  "records": ["UniProt:Q96PE6"],
+  "molecule": "protein",
   "sequence": "MNNSQGRVTFEDVTVNFTQGEWQRLNPEQRNLYRDVMLENYSNLVSVGQGETTKPDVILRLEQGKEPWLEEEEVLGSGRAEKNGDIGGQIWKPKDVKESL",
-  "references": [
-    {
-      "authors": "Alerasool N, Segal D, Lee H, Taipale M",
-      "title": "An efficient KRAB domain for CRISPRi applications in human cells.",
-      "journal": "Nat Methods. 2020;17(11):1093-1096",
-      "pubmed_id": "33020655",
-      "comment": "doi:10.1038/s41592-020-0966-x"
-    },
-    {
-      "authors": "Replogle JM, Bonnar JL, Pogson AN, Liem CR, Maier NK, Ding Y, Russell BJ, Wang X, Leng K, Guna A, Norman TM, Pak RA, Ramos DM, Ward ME, Gilbert LA, Kampmann M, Weissman JS, Jost M",
-      "title": "Maximizing CRISPRi efficacy and accessibility with dual-sgRNA libraries and optimal effectors.",
-      "journal": "Elife. 2022;11",
-      "pubmed_id": "36576240",
-      "comment": "doi:10.7554/eLife.81856"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 100,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ZIM3 KRAB"
-        ],
-        "synonym": [
-          "KRAB (ZIM3)",
-          "ZIM3 KRAB domain",
-          "Zim3 KRAB"
-        ],
-        "note": [
-          "Residues 1-100 of human ZIM3."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:Q96PE6"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q96PE6 (ZIM3_HUMAN, zinc finger imprinted 3) residues 1..100, identical over 100 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q96PE6 (ZIM3_HUMAN, zinc finger imprinted 3) residues 1..100, identical over 100 aa.",
+  "statements": [
     {
       "id": "potency",
       "type": "domain_function",
-      "label": "Among 57 KRAB domains tested in human cells, that of ZIM3 was an exceptionally strong repressor.",
+      "says": "Among 57 KRAB domains tested in human cells, that of ZIM3 was an exceptionally strong repressor.",
       "value": {
         "domains_tested": 57
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33020655",
-        "doi": "10.1038/s41592-020-0966-x",
-        "quote": "We assayed 57 KRAB domains for their repressive potency and identified the ZIM3 KRAB domain as an exceptionally potent repressor.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:33020655",
+      "quote": "We assayed 57 KRAB domains for their repressive potency and identified the ZIM3 KRAB domain as an exceptionally potent repressor.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why it was chosen",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "crispri",
       "type": "application",
-      "label": "Fused to dCas9, it gave the best balance between strong knockdown and few unspecific effects among the CRISPRi proteins compared in human cells.",
+      "says": "Fused to dCas9, it gave the best balance between strong knockdown and few unspecific effects among the CRISPRi proteins compared in human cells.",
       "value": {
         "fusion": "Zim3-dCas9"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "36576240",
-        "doi": "10.7554/eLife.81856",
-        "quote": "We find that the recently published Zim3-dCas9 provides the best balance between strong on-target knockdown and minimal non-specific effects.",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:36576240",
+      "quote": "We find that the recently published Zim3-dCas9 provides the best balance between strong on-target knockdown and minimal non-specific effects.",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "choice of the CRISPRi protein",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "n_terminal",
       "type": "placement",
-      "label": "It is placed at the N-terminus of dCas9, which gave more activity than the C-terminus.",
+      "says": "It is placed at the N-terminus of dCas9, which gave more activity than the C-terminus.",
       "value": {
         "position": "N-terminus of dCas9",
         "linker": "6 aa GS"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "36576240",
-        "doi": "10.7554/eLife.81856",
-        "quote": "KRAB(ZIM3) was fused to the N-terminus of dCas9 with a 6-amino acid GS linker, which had produced the highest activity in a previous report, including when compared to C-terminal fusions",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:36576240",
+      "quote": "KRAB(ZIM3) was fused to the N-terminus of dCas9 with a 6-amino acid GS linker, which had produced the highest activity in a previous report, including when compared to C-terminal fusions",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "position in the fusion",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:33020655", "pmid:36576240"]
 }

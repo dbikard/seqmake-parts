@@ -1,166 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "tetRA_promoters_class_A",
-  "locus": "tetRA_promoters_",
-  "id": "tetRA_promoters_class_A",
+  "name": "tetR(A)/tetA(A) promoters",
+  "synonyms": ["RP4 tetA promoter", "RK2 tetA promoter", "class A tet promoters"],
   "description": "Control region of the class A tetracycline resistance genes of plasmid RP4, with two promoters pointing in opposite directions. One drives tetA(A), the other tetR(A). TetR(A) blocks them until tetracycline is present.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["TetR_A"]
   },
+  "genbank_type": "promoter",
+  "note": "The class A counterpart of the Tn10 control region tetR/tetA promoters; ends chosen to match it. The record places the -35 of tetA at 956-961 and its -10 at 979-985, and on the other strand the -35 of tetR at 985-990 and its -10 at 961-966.",
+  "role": "SO:0000167",
+  "records": ["GenBank:X75761"],
+  "molecule": "DNA",
   "sequence": "CTTGACACTTTATCACTGATAAACATAATATGTCCACCAACTTATCAGTGATAAAGAA",
-  "references": [
-    {
-      "authors": "Waters SH, Rogowsky P, Grinsted J, Altenbuchner J, Schmitt R",
-      "title": "The tetracycline resistance determinants of RP1 and Tn1721: nucleotide sequence analysis.",
-      "journal": "Nucleic Acids Res. 1983;11(17):6089-105",
-      "pubmed_id": "6310527",
-      "comment": "doi:10.1093/nar/11.17.6089"
-    },
-    {
-      "authors": "Jagdmann J, Andersson DI, Nicoloff H",
-      "title": "Low levels of tetracyclines select for a mutation that prevents the evolution of high-level resistance to tigecycline.",
-      "journal": "PLoS Biol. 2022;20(9):e3001808",
-      "pubmed_id": "36170241",
-      "comment": "doi:10.1371/journal.pbio.3001808"
-    },
-    {
-      "authors": "Klock G, Unger B, Gatz C, Hillen W, Altenbuchner J, Schmid K, Schmitt R",
-      "title": "Heterologous repressor-operator recognition among four classes of tetracycline resistance determinants.",
-      "journal": "J Bacteriol. 1985;161(1):326-32",
-      "pubmed_id": "3881391",
-      "comment": "doi:10.1128/jb.161.1.326-332.1985"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 58,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetR(A)/tetA(A) promoters"
-        ],
-        "synonym": [
-          "RP4 tetA promoter",
-          "RK2 tetA promoter",
-          "class A tet promoters"
-        ],
-        "note": [
-          "The class A counterpart of the Tn10 control region tetR/tetA promoters; ends chosen to match it. The record places the -35 of tetA at 956-961 and its -10 at 979-985, and on the other strand the -35 of tetR at 985-990 and its -10 at 961-966."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:X75761"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "regulated_by": [
-          "TetR(A)"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "X75761 (plasmid RP4 tetA and tetR genes) 955..1012, identical over 58 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "X75761 (plasmid RP4 tetA and tetR genes) 955..1012, identical over 58 bp.",
+  "statements": [
     {
       "id": "regulation-1",
       "type": "regulation",
-      "label": "TetR(A) binds the operator of tetA(A) and blocks its transcription; tetracycline releases it.",
+      "says": "TetR(A) binds the operator of tetA(A) and blocks its transcription; tetracycline releases it.",
       "value": {
         "repressor": "TetR(A)"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "36170241",
-        "quote": "Expression of tetA(A) is regulated by the transcriptional repressor TetR(A) that binds as a dimer to the operator site of tetA(A) and blocks transcription",
-        "quote_source": "primary",
-        "section": "Introduction",
-        "doi": "10.1371/journal.pbio.3001808"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:36170241",
+      "quote": "Expression of tetA(A) is regulated by the transcriptional repressor TetR(A) that binds as a dimer to the operator site of tetA(A) and blocks transcription",
+      "section": "Introduction",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what controls it.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "inducer-2",
       "type": "inducer",
-      "label": "In E. coli isolates, a deletion in TetR(A) weakened the induction of tetA(A) by tetracyclines, most of all by tigecycline.",
+      "says": "In E. coli isolates, a deletion in TetR(A) weakened the induction of tetA(A) by tetracyclines, most of all by tigecycline.",
       "value": {
         "inducer": "tetracycline"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "36170241",
-        "quote": "This mutation impaired induction of tetA(A) (encoding the TetA(A) efflux pump) in presence of tetracyclines, with the strongest effect observed for tigecycline",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1371/journal.pbio.3001808"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:36170241",
+      "quote": "This mutation impaired induction of tetA(A) (encoding the TetA(A) efflux pump) in presence of tetracyclines, with the strongest effect observed for tigecycline",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what induces it.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "orthogonality-3",
       "type": "orthogonality",
-      "label": "The class A and class B repressors each recognize the operators of all four tested tet classes, with different affinities.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "3881391",
-        "quote": "operator sequences of all four classes are recognized by both",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.161.1.326-332.1985"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The class A and class B repressors each recognize the operators of all four tested tet classes, with different affinities.",
+      "paper": "pmid:3881391",
+      "quote": "operator sequences of all four classes are recognized by both",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Warns of cross-talk with Tn10 tet systems.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:6310527", "pmid:36170241", "pmid:3881391"]
 }

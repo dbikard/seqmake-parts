@@ -1,130 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HSV_TK_promoter_pRL-TK",
-  "locus": "HSV_TK_promoter_pRL-TK",
-  "id": "HSV_TK_promoter_pRL-TK",
+  "name": "HSV TK promoter (pRL-TK form)",
+  "synonyms": ["HSV TK promoter (long)", "pRL-TK promoter"],
   "description": "Long form of the herpes simplex virus thymidine kinase promoter, as in the control reporter plasmids pRL-TK and psiCHECK-2. The three control signals mapped in this promoter all lie in its last part, which is the short HSV TK promoter.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": "HSV_TK_promoter",
+    "component": ["HSV_TK_promoter"]
   },
+  "genbank_type": "promoter",
+  "note": "It differs from the HSV-1 genome X14112 at three positions. Its 3' end is the 146 bp HSV TK promoter, which holds the three control signals McKnight and Kingsbury 1982 mapped within 105 nucleotides upstream of the transcription start.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AF025846"],
+  "molecule": "DNA",
   "sequence": "AAATGAGTCTTCGGACCTCGCGGGGGCCGCTTAAGCGGTGGTTAGGGTTTGTCTGACGCGGGGGGAGGGGGAAGGAACGAAACACTCTCATTCGGAGGCGGCTCGGGGTTTGGTCTTGGTGGCCACGGGCACGCAGAAGAGCGCCGCGATCCTCTTAAGCACCCCCCCGCCCTCCGTGGAGGCGGGGGTTTGGTCGGCGGGTGGTAACTGGCGGGCCGCTGACTCGGGCGGGTCGCGCGCCCCAGAGTGTGACCTTTTCGGTCTGCTCGCAGACCCCCGGGCGGCGCCGCCGCGGCGGCGACGGGCTCGCTGGGTCCTAGGCTCCATGGGGACCGTATACGTGGACAGGCTCTGGAGCATCCGCACGACTGCGGTGATATTACCGGAGACCTTCTGCGGGACGAGCCGGGTCACGCGGCTGACGCGGAGCGTCCGTTGGGCGACAAACACCAGGACGGGGCACAGGTACACTATCTTGTCACCCGGAGGCGCGAGGGACTGCAGGAGCTTCAGGGAGTGGCGCAGCTGCTTCATCCCCGTGGCCCGTTGCTCGCGTTTGCTGGCGGTGTCCCCGGAAGAAATATATTTGCATGTCTTTAGTTCTATGATGACACAAACCCCGCCCAGCGTCTTGTCATTGGCGAATTCGAACACGCAGATGCAGTCGGGGCGGCGCGGTCCCAGGTCCACTTCGCATATTAAGGTGACGCGTGTGGCCTCGAACACCGAGCGACCCTGCAGCGACCCGCTTAA",
-  "references": [
-    {
-      "authors": "McKnight SL, Kingsbury R",
-      "title": "Transcriptional control signals of a eukaryotic protein-coding gene.",
-      "journal": "Science. 1982;217(4557):316-24",
-      "pubmed_id": "6283634",
-      "comment": "doi:10.1126/science.6283634"
-    },
-    {
-      "authors": "Wagner MJ, Sharp JA, Summers WC",
-      "title": "Nucleotide sequence of the thymidine kinase gene of herpes simplex virus type 1.",
-      "journal": "Proc Natl Acad Sci U S A. 1981;78(3):1441-5",
-      "pubmed_id": "6262799",
-      "comment": "doi:10.1073/pnas.78.3.1441"
-    },
-    {
-      "authors": "Lungu-Mitea S, Lundqvist J",
-      "title": "Potentials and pitfalls of transient in vitro reporter bioassays: interference by vector geometry and cytotoxicity in recombinant zebrafish cell lines.",
-      "journal": "Arch Toxicol. 2020;94(8):2769-2784",
-      "pubmed_id": "32447522",
-      "comment": "doi:10.1007/s00204-020-02783-6"
-    }
-  ],
+  "sequence_source": "GenBank AF025846 (co-reporter vector pRL-TK; Promega) 7..759, annotated there as the HSV TK promoter, identical over 753 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 753,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HSV TK promoter (pRL-TK form)"
-        ],
-        "synonym": [
-          "HSV TK promoter (long)",
-          "pRL-TK promoter"
-        ],
-        "note": [
-          "It differs from the HSV-1 genome X14112 at three positions. Its 3' end is the 146 bp HSV TK promoter, which holds the three control signals McKnight and Kingsbury 1982 mapped within 105 nucleotides upstream of the transcription start."
-        ],
-        "variant_of": [
-          "HSV TK promoter"
-        ],
-        "component": [
-          "HSV TK promoter"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:AF025846"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    },
-    {
+      "name": "HSV TK promoter",
       "type": "promoter",
       "start": 607,
       "end": 753,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HSV TK promoter"
-        ],
-        "db_xref": [
-          "SO:0000167"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "parent": [
-          "HSV TK promoter (pRL-TK form)"
-        ]
-      }
+      "role": "SO:0000167",
+      "papers": ["pmid:6283634"]
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank AF025846 (co-reporter vector pRL-TK; Promega) 7..759, annotated there as the HSV TK promoter, identical over 753 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in zebrafish cell lines, though other factors may turn it up or down.",
+      "says": "Used as a constitutive promoter in zebrafish cell lines, though other factors may turn it up or down.",
       "value": {
         "host": "Danio rerio (cell lines)"
       },
-      "source": {
-        "pmid": "32447522",
-        "doi": "10.1007/s00204-020-02783-6",
-        "quote": "a specific constitutive promoter sequence (pRL-null: minimal promotor; pRL-TK: herpes simplex virus thymidine kinase promoter; pRL-SV40: simian virus 40 promotor; pRL-CMV: cytomegalovirus promotor) [...] Especially the TK-promoter element seems to be notorious for spurious up- and downregulation by secondary factors",
-        "section": "materials and methods; discussion",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:32447522",
+      "quote": "a specific constitutive promoter sequence (pRL-null: minimal promotor; pRL-TK: herpes simplex virus thymidine kinase promoter; pRL-SV40: simian virus 40 promotor; pRL-CMV: cytomegalovirus promotor) [...] Especially the TK-promoter element seems to be notorious for spurious up- and downregulation by secondary factors",
+      "section": "materials and methods; discussion",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:6283634", "pmid:6262799", "pmid:32447522"]
 }

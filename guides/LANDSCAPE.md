@@ -88,13 +88,12 @@ a provenance-tracked knowledge base of standard parts — with a few defining
 choices that distinguish it from everything in the table above:
 
 1. **Functional knowledge is the product, modeled as data.** Each part carries
-   typed `functional_claims` (inducer, repression/induction dynamic range,
+   typed `statements` (inducer, repression/induction dynamic range,
    strength class, host range, mechanism). Every claim is *self-describing*: it
    travels with its **source** (PMID/DOI plus a verbatim quote and a
-   figure/table/page locator), its **extraction provenance** (method, asserting
-   agent, source doc), a **confidence**, and whether a **second agent has checked
-   it against the source** (`pending`, `verified`, `flagged`), with a `supersedes`
-   pointer for corrections. This is the nanopublication idea applied to parts
+   figure/table/page locator), **who wrote it**, a **confidence**, and whether a **second agent has checked
+   it against the source** (`pending`, `verified`, `flagged`), with a
+   link from a corrected statement to the one that replaces it. This is the nanopublication idea applied to parts
    characterization — and it is the thing the incumbents leave in prose.
 
 2. **One canonical source, three FAIR projections.** The authored truth is a

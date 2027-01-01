@@ -52,7 +52,7 @@ GROUPS: dict[str, dict[str, tuple[str, str]]] = {
         "build catalog": ("build.catalog", "catalog.json, index.json, llms.txt"),
         "build rdf": ("build.rdf", "catalog.ttl, catalog.jsonld, vocabulary.ttl"),
         "build readme": ("build.readme", "the numbers in the README"),
-        "build cited-papers": ("build.cited_papers", "data/papers.json: the papers behind the facts on origins"),
+        "build cited-papers": ("build.cited_papers", "data/papers.json: every paper the catalog cites, from PubMed"),
         "build named-proteins": ("build.named_proteins", "data/named_proteins.json: published relatives of our fluorescent proteins"),
         "build logo": ("website.logo", "the logo"),
         "build swissprot": ("website.swissprot", "the Swiss-Prot files behind \"Find this protein\""),

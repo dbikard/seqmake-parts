@@ -24,8 +24,7 @@ def _rec(*claims):
 
 def _v(cid="c1", **kw):
     base = {"part": "P", "claim_id": cid, "claim_type": "mechanism",
-            "claim_type_changed": False, "usefulness": "high",
-            "usefulness_rationale": "fills a datasheet slot",
+            "claim_type_changed": False,
             "source_accessed": "full_text", "quote_check": "verbatim_in_primary",
             "verdict": "confirmed", "evidence_strength": "strong",
             "primary_support": True, "recommended_confidence": "high",
@@ -49,7 +48,6 @@ def test_confirmed_clean_claim_becomes_verified_and_earns_primary_quote():
     assert c["cross_checked"] is True
     assert c["source"]["quote_source"] == "primary"
     assert c["source"]["quote"] == "Q from paper"
-    assert c["usefulness"] == "high"
     assert c["last_checked"] == DATE
     # the result must satisfy the verified gate the validator enforces
     assert _claim_verification_problems("P", rec) == []

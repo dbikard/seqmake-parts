@@ -1,169 +1,79 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "arr-2",
-  "locus": "arr-2",
-  "id": "arr-2",
+  "name": "arr-2",
+  "synonyms": ["arr2", "ARR-2", "RifR", "Rparr-2", "rifampin ADP-ribosyltransferase", "rifampicin ADP-ribosyltransferase"],
   "description": "Rifampicin resistance gene, used to select bacteria for which few other markers work, such as Rickettsia. The enzyme inactivates rifampicin by attaching ADP-ribose to it.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "topology": "linear"
-  },
-  "sequence": "MVKDWIPISHDNYKQVQGPFYHGTKANLAIGDLLTTGFISHFEDGRILKHIYFSALMEPAVWGAELAMSLSGLEGRGYIYIVEPTGPFEDDPNLTNKKFPGNPTQSYRTCEPLRIVGVVEDWEGHPVELIRGMLDSLEDLKRRGLHVIED",
-  "references": [
-    {
-      "authors": "Tribuddharat C, Fennewald M",
-      "title": "Integron-mediated rifampin resistance in Pseudomonas aeruginosa.",
-      "journal": "Antimicrob Agents Chemother. 1999;43(4):960-2",
-      "pubmed_id": "10103210",
-      "comment": "doi:10.1128/AAC.43.4.960"
-    },
-    {
-      "authors": "Qin A, Tucker AM, Hines A, Wood DO",
-      "title": "Transposon mutagenesis of the obligate intracellular pathogen Rickettsia prowazekii.",
-      "journal": "Appl Environ Microbiol. 2004;70(5):2816-22",
-      "pubmed_id": "15128537",
-      "comment": "doi:10.1128/AEM.70.5.2816-2822.2004"
-    }
-  ],
+  "type": "resistance",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
   "marker": "RifR",
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 150,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "arr-2"
-        ],
-        "synonym": [
-          "arr2",
-          "ARR-2",
-          "RifR",
-          "Rparr-2",
-          "rifampin ADP-ribosyltransferase",
-          "rifampicin ADP-ribosyltransferase"
-        ],
-        "note": [
-          "Found in an integron of Pseudomonas aeruginosa. Rickettsia vectors carry it recoded for that host, as Rparr-2, with the same protein."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:O87490",
-          "NCBI:AAC64366.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein AAC64366.1 (ARR-2, CDS 4388..4840 of GenBank AF078527, Pseudomonas aeruginosa integron; Tribuddharat and Fennewald 1999), the whole 150 aa; UniProt O87490."
-  },
-  "functional_claims": [
+  "genbank_type": "CDS",
+  "note": "Found in an integron of Pseudomonas aeruginosa. Rickettsia vectors carry it recoded for that host, as Rparr-2, with the same protein.",
+  "role": "SO:0000316",
+  "records": ["UniProt:O87490", "NCBI:AAC64366.1"],
+  "molecule": "protein",
+  "sequence": "MVKDWIPISHDNYKQVQGPFYHGTKANLAIGDLLTTGFISHFEDGRILKHIYFSALMEPAVWGAELAMSLSGLEGRGYIYIVEPTGPFEDDPNLTNKKFPGNPTQSYRTCEPLRIVGVVEDWEGHPVELIRGMLDSLEDLKRRGLHVIED",
+  "sequence_source": "NCBI protein AAC64366.1 (ARR-2, CDS 4388..4840 of GenBank AF078527, Pseudomonas aeruginosa integron; Tribuddharat and Fennewald 1999), the whole 150 aa; UniProt O87490.",
+  "statements": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "The enzyme ADP-ribosylates rifampicin, which destroys its antibacterial activity.",
+      "says": "The enzyme ADP-ribosylates rifampicin, which destroys its antibacterial activity.",
       "value": {
         "drug": "rifampicin"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15128537",
-        "doi": "10.1128/AEM.70.5.2816-2822.2004",
-        "quote": "The arr-2 gene codes for an enzyme that ADP-ribosylates rifampin, thereby destroying its antibacterial activity.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:15128537",
+      "quote": "The arr-2 gene codes for an enzyme that ADP-ribosylates rifampin, thereby destroying its antibacterial activity.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "how the resistance works",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "rickettsia",
       "type": "selection_marker",
-      "label": "A copy with adapted codons was used to select Rickettsia prowazekii transformants with rifampicin.",
+      "says": "A copy with adapted codons was used to select Rickettsia prowazekii transformants with rifampicin.",
       "value": {
         "antibiotic": "rifampicin",
         "host": "Rickettsia prowazekii"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15128537",
-        "doi": "10.1128/AEM.70.5.2816-2822.2004",
-        "quote": "This R. prowazekii-adapted arr-2 gene (Rparr-2) was placed downstream of the strong rickettsial rpsL promoter (rpsL(P)), and the entire construct was inserted into the Epicentre EZ::TN transposome system.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:15128537",
+      "quote": "This R. prowazekii-adapted arr-2 gene (Rparr-2) was placed downstream of the strong rickettsial rpsL promoter (rpsL(P)), and the entire construct was inserted into the Epicentre EZ::TN transposome system.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "a host with few other markers",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "The gene was discovered as a cause of rifampicin resistance in Pseudomonas aeruginosa.",
+      "says": "The gene was discovered as a cause of rifampicin resistance in Pseudomonas aeruginosa.",
       "value": {
-        "hosts": [
-          "Pseudomonas aeruginosa"
-        ]
+        "hosts": ["Pseudomonas aeruginosa"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "10103210",
-        "doi": "10.1128/aac.43.4.960",
-        "quote": "A new rifampin resistance gene, arr-2, has been found in Pseudomonas aeruginosa.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:10103210",
+      "quote": "A new rifampin resistance gene, arr-2, has been found in Pseudomonas aeruginosa.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     }
   ],
+  "references": ["pmid:10103210", "pmid:15128537"],
+  "uniprot_import": {
+    "fetched": "2026-12-23",
+    "accession": "UniProt:O87490",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 83
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -174,13 +84,5 @@
       "description": "Rifampin ADP-ribosyltransferase",
       "uniprot_type": "Domain"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-23",
-    "accession": "UniProt:O87490",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 83
-  }
+  ]
 }

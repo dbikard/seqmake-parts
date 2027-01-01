@@ -1,133 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "MS2_stem_loop",
-  "locus": "MS2_stem_loop",
-  "id": "MS2_stem_loop",
+  "name": "MS2 stem loop",
+  "synonyms": ["MS2 hairpin", "MS2 binding site", "MS2 operator", "MS2 coat protein binding site", "MS2 SL"],
   "description": "RNA hairpin bound by the coat protein of phage MS2. Repeated several times in an RNA, it lets you image or capture that RNA with a coat protein fusion. This version has one base changed and binds about 50 times more tightly than the natural hairpin.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rna",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["MS2_coat_protein", "MS2_coat_protein_dlFG_V29I"]
   },
+  "genbank_type": "stem_loop",
+  "note": "MS2 operator hairpin, C variant: the MS2 replicase translational operator with C for U at position 11 (ACAUGAGGAUCACCCAUGU), which binds coat protein about 50 times more tightly than the wild type (ACAUGAGGAUUACCCAUGU, MS2 genome V00642 1746-1764).",
+  "role": "SO:0000313",
+  "records": ["GenBank:HI547769"],
+  "molecule": "DNA",
   "sequence": "ACATGAGGATCACCCATGT",
-  "references": [
-    {
-      "authors": "Lowary PT, Uhlenbeck OC",
-      "title": "An RNA mutation that increases the affinity of an RNA-protein interaction.",
-      "journal": "Nucleic Acids Res. 1987;15(24):10483-93",
-      "pubmed_id": "3697094",
-      "comment": "doi:10.1093/nar/15.24.10483"
-    },
-    {
-      "authors": "Bertrand E, Chartrand P, Schaefer M, Shenoy SM, Singer RH, Long RM",
-      "title": "Localization of ASH1 mRNA particles in living yeast.",
-      "journal": "Mol Cell. 1998;2(4):437-45",
-      "pubmed_id": "9809065",
-      "comment": "doi:10.1016/s1097-2765(00)80143-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "stem_loop",
-      "start": 0,
-      "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MS2 stem loop"
-        ],
-        "synonym": [
-          "MS2 hairpin",
-          "MS2 binding site",
-          "MS2 operator",
-          "MS2 coat protein binding site",
-          "MS2 SL"
-        ],
-        "db_xref": [
-          "SO:0000313",
-          "GenBank:HI547769"
-        ],
-        "note": [
-          "MS2 operator hairpin, C variant: the MS2 replicase translational operator with C for U at position 11 (ACAUGAGGAUCACCCAUGU), which binds coat protein about 50 times more tightly than the wild type (ACAUGAGGAUUACCCAUGU, MS2 genome V00642 1746-1764)."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "MS2 coat protein",
-          "MS2 coat protein dlFG V29I"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "HI547769 (patent sequence annotated 'MS2 binding sequence', 2010) 3..21, identical over 19 bp: the earliest nucleotide-database deposit of the C-variant MS2 operator hairpin; the same 19 nt are chain S of the MS2 capsid-operator crystal structure PDB 1ZDH. The wild-type hairpin (ACATGAGGATTACCCATGT) is in the MS2 genome V00642."
-  },
-  "functional_claims": [
+  "sequence_source": "HI547769 (patent sequence annotated 'MS2 binding sequence', 2010) 3..21, identical over 19 bp: the earliest nucleotide-database deposit of the C-variant MS2 operator hairpin; the same 19 nt are chain S of the MS2 capsid-operator crystal structure PDB 1ZDH. The wild-type hairpin (ACATGAGGATTACCCATGT) is in the MS2 genome V00642.",
+  "statements": [
     {
       "id": "c_variant_affinity",
       "type": "binding_affinity",
-      "label": "Replacing one of the two single-stranded uridines of the R17 operator hairpin with C raised the binding constant for R17 coat protein about 50-fold.",
+      "says": "Replacing one of the two single-stranded uridines of the R17 operator hairpin with C raised the binding constant for R17 coat protein about 50-fold.",
       "value": {
         "fold_over_wild_type": 50,
         "partner": "R17 coat protein"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3697094",
-        "doi": "10.1093/nar/15.24.10483",
-        "quote": "The introduction of a cytidine in place of one of the two single stranded uridines in the R17 replicase translational operator results in a much tighter binding to R17 coat protein. The complex containing the variant RNA is stable to gel electrophoresis and has a binding constant about 50 times greater than the one with wild type RNA.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:3697094",
+      "quote": "The introduction of a cytidine in place of one of the two single stranded uridines in the R17 replicase translational operator results in a much tighter binding to R17 coat protein. The complex containing the variant RNA is stable to gel electrophoresis and has a binding constant about 50 times greater than the one with wild type RNA.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why the C variant is used",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "rna_imaging",
       "type": "application",
-      "label": "A reporter mRNA carrying MS2-binding sites was followed in living yeast cells with a GFP-MS2 fusion protein.",
+      "says": "A reporter mRNA carrying MS2-binding sites was followed in living yeast cells with a GFP-MS2 fusion protein.",
       "value": {
         "application": "live-cell RNA imaging",
         "partner": "MS2 coat protein-GFP"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9809065",
-        "doi": "10.1016/s1097-2765(00)80143-4",
-        "quote": "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:9809065",
+      "quote": "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "names the use and the partner",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:3697094", "pmid:9809065"]
 }

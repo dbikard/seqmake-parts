@@ -67,7 +67,7 @@ report what is now verifiable. See
         the carrier feature), that is the canonical *redelimit-up* signal — flag it for a curation call,
         don't silently re-cut.
      3. Tell the human to re-run `/add-part <part>` (or do it) so the engine records that
-        `provenance.sequence_source`. Do not delete a carrier the human may still need.
+        `sequence_source`. Do not delete a carrier the human may still need.
 
    - **`standalone`** — a bare sequence (typically a featureless FASTA) meant to **BE a new part**.
      Identify the intended slug (filename) and run `/add-part <slug>`; the Source phase verifies + cites
@@ -83,7 +83,7 @@ report what is now verifiable. See
 ## Notes
 - Both stores are **gitignored**: `sourcing/papers/` (full-text PDFs, keyed by PMID/DOI) and
   `sourcing/sequences/` (non-refetchable carrier maps, keyed by name/accession). Only the citation /
-  `provenance.sequence_source` string + the part record are ever committed — never the source files.
+  `sequence_source` string + the part record are ever committed — never the source files.
 - `--move` (on both `python -m plasmidpedia papers add` and `python -m plasmidpedia sequences add`) removes the source from `incoming/` once it's
   safely stored, so the drop folder always reflects what's still unprocessed. A carrier the human may
   still need for an add-part re-run is preserved in the store, not deleted outright.

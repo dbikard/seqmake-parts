@@ -1,133 +1,63 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "KlLEU2",
-  "locus": "KlLEU2",
-  "id": "KlLEU2",
+  "name": "KlLEU2",
+  "synonyms": ["K. lactis LEU2", "Kluyveromyces lactis LEU2", "LEU2 (K. lactis)"],
   "description": "Yeast selection marker from Kluyveromyces lactis: it lets leu2 mutants of baker's yeast grow without leucine. A gene disruption cassette carries it between two loxP sites, so that Cre can remove it afterwards.",
-  "molecule_type": "protein",
-  "part_type": "marker",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "marker",
+  "hosts": ["s_cerevisiae", "yeast"],
+  "genbank_type": "CDS",
+  "note": "3-isopropylmalate dehydrogenase of Kluyveromyces lactis.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P23390", "GenBank:AF298792.1"],
+  "molecule": "protein",
   "sequence": "MSKNIVVLPGDHVGKEVTDEAIKVLNAIAEVRPEIKFNFQHHLIGGAAIDATGTPLPDEALEASKKADAVLLGAVGGPKWGTGAVRPEQGLLKIRKELGLYANLRPCNFASDSLLDLSPLKPEYAKGTDFVVVRELVGGIYFGERKEDEGDGVAWDSEKYSVPEVQRITRMAAFLALQQNPPLPIWSLDKANVLASSRLWRKTVEETIKTEFPQLTVQHQLIDSAAMILVKSPTKLNGVVITNNMFGDIISDEASVIPGSLGLLPSASLASLPDTNKAFGLYEPCHGSAPDLPANKVNPIATILSAAMMLKLSLDLVEEGRALEEAVRNVLDAGVRTGDLGGSNSTTEVGDAIAKAVKEILA",
-  "references": [
-    {
-      "authors": "Zhang YP, Chen XJ, Li YY, Fukuhara H",
-      "title": "LEU2 gene homolog in Kluyveromyces lactis.",
-      "journal": "Yeast. 1992;8(9):801-4",
-      "pubmed_id": "1441757",
-      "comment": "doi:10.1002/yea.320080914"
-    },
-    {
-      "authors": "Gueldener U, Heinisch J, Koehler GJ, Voss D, Hegemann JH",
-      "title": "A second set of loxP marker cassettes for Cre-mediated multiple gene knockouts in budding yeast.",
-      "journal": "Nucleic Acids Res. 2002;30(6):e23",
-      "pubmed_id": "11884642",
-      "comment": "doi:10.1093/nar/30.6.e23"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 362,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "KlLEU2"
-        ],
-        "synonym": [
-          "K. lactis LEU2",
-          "Kluyveromyces lactis LEU2",
-          "LEU2 (K. lactis)"
-        ],
-        "note": [
-          "3-isopropylmalate dehydrogenase of Kluyveromyces lactis."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P23390",
-          "GenBank:AF298792.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "s_cerevisiae",
-    "yeast"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P23390 (LEU3_KLULA, 3-isopropylmalate dehydrogenase), the whole 362 aa. GenBank AF298792.1 (PCR template vector pJJH727) complement(240..1328) encodes the same protein."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P23390 (LEU3_KLULA, 3-isopropylmalate dehydrogenase), the whole 362 aa. GenBank AF298792.1 (PCR template vector pJJH727) complement(240..1328) encodes the same protein.",
+  "statements": [
     {
       "id": "complements_leu2",
       "type": "selection_marker",
-      "label": "A K. lactis DNA fragment with this gene complements the leu2 mutation of S. cerevisiae.",
+      "says": "A K. lactis DNA fragment with this gene complements the leu2 mutation of S. cerevisiae.",
       "value": {
         "host": "S. cerevisiae leu2",
         "selects_for": "growth without leucine"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1441757",
-        "doi": "10.1002/yea.320080914",
-        "quote": "A DNA fragment that can complement the leu2 mutation of Saccharomyces cerevisiae was cloned from the genomic library of Kluyveromyces lactis",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:1441757",
+      "quote": "A DNA fragment that can complement the leu2 mutation of Saccharomyces cerevisiae was cloned from the genomic library of Kluyveromyces lactis",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says what the marker selects for and in which yeast",
-      "source_read": "abstract",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "loxp_cassette",
       "type": "application",
-      "label": "A loxP-flanked cassette with K. lactis LEU2 is used for gene disruption in S. cerevisiae, and Cre can then remove the marker.",
+      "says": "A loxP-flanked cassette with K. lactis LEU2 is used for gene disruption in S. cerevisiae, and Cre can then remove the marker.",
       "value": {
         "use": "gene disruption with marker removal",
         "recombinase": "Cre"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11884642",
-        "doi": "10.1093/nar/30.6.e23",
-        "quote": "Here we describe an additional set of four completely heterologous loxP-flanked marker cassettes carrying the genes URA3 and LEU2 from Kluyveromyces lactis [...] For marker rescue we have created three additional Cre expression vectors",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:11884642",
+      "quote": "Here we describe an additional set of four completely heterologous loxP-flanked marker cassettes carrying the genes URA3 and LEU2 from Kluyveromyces lactis [...] For marker rescue we have created three additional Cre expression vectors",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Marker removal is the reason to choose this cassette",
-      "source_read": "abstract",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:1441757", "pmid:11884642"],
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:P23390",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 148
+  },
   "uniprot_features": [
     {
       "type": "binding",
@@ -228,13 +158,5 @@
       "description": "Important for catalysis",
       "uniprot_type": "Site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-29",
-    "accession": "UniProt:P23390",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 148
-  }
+  ]
 }

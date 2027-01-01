@@ -32,7 +32,6 @@ import re
 import sys
 from pathlib import Path
 
-from plasmidpedia.model.genbank import SCHEMA_VERSION
 from plasmidpedia.model.ontology import TYPING_QUALIFIERS, so_for
 from plasmidpedia.model.sequence import reverse_complement
 from plasmidpedia.parts import part_file, read_part, write_part
@@ -129,10 +128,9 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
     if collections:
         q["collection"] = list(collections)
     data = {
-        "schema_version": SCHEMA_VERSION,
         "slug": slug,
-        "locus": slug[:16] or "part",
-        "id": slug[:16] or "part",
+        "locus": slug,
+        "id": slug,
         "description": note or name,
         "molecule_type": "protein" if is_protein else "DNA",
         **({"part_type": part_type} if part_type else {}),
@@ -148,7 +146,6 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
             "qualifiers": q,
         }],
         "provenance": {
-            "created_by": "add-part",
             "sequence_source": "FILL IN: cite the primary/registry source the sequence is from",
         },
         "functional_claims": [],

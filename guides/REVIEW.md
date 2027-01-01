@@ -1,7 +1,7 @@
 # Reviewing a part's page
 
 A part's page is its JSON text (`description`, the feature `note`s,
-`provenance.sequence_source`, `provenance.closest_deposit`) and, for a documented
+`sequence_source`, `closest_deposit`) and, for a documented
 part, its `.md`. Review checks that text against an agreed list of criteria and
 fixes it through a guarded tool. Any coding agent or person can do it: the
 contract is two files, and nothing here needs Claude.
@@ -32,7 +32,7 @@ Agreed (2026-12-03):
   still-true fact inside a history sentence is kept in the present tense ("the
   SpeI form is the part J23119 (SpeI)").
 - **`provenance-in-sequence-source`**: where the bases were taken from is stated
-  in `provenance.sequence_source`, only when true. A description or note never
+  in `sequence_source`, only when true. A description or note never
   says "extracted from ..."; if another deposit is the source the phrase is
   dropped, and a carrier worth naming goes in the `.md` Use section as an
   example carrier. Never a lab, a person or a lab-internal plasmid.

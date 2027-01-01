@@ -19,7 +19,7 @@ of a generated file, and the check rebuilds it from both.
 
 Part content is **lab-agnostic and tool-agnostic** — it describes what a part
 *is*. `plasmidpedia check content` enforces this over the canonical `parts/*.json`
-(including the `functional_claims` prose that lives only there), the generated
+(including the statements, which live only there), the generated
 `*.gb`, and the curated `*.md`, and it must pass before a push (it runs in CI and
 as a `pre-push` hook). A part record must not:
 

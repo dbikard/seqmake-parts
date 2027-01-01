@@ -1,268 +1,102 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "T7lac",
-  "locus": "T7lac",
-  "id": "T7lac",
+  "name": "T7lac",
+  "synonyms": ["PT7/lacO", "T7/lacO promoter", "T7 lac operator promoter"],
   "description": "The promoter of many pET vectors: a T7 promoter with a lac operator behind it. LacI sits on the operator and keeps expression low until you add IPTG; pET vectors with this promoter carry the lacI gene to make enough of it. It needs a strain that makes T7 RNA polymerase.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["PT7", "lacO"],
+    "cognate": ["T7_RNAP"],
+    "regulated_by": ["lacI"]
   },
+  "genbank_type": "promoter",
+  "note": "The phage T7 phi10 (class III) promoter followed, one base later, by the lac operator O1.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U04894"],
+  "papers": ["pmid:1902522", "pmid:2199796"],
+  "molecule": "DNA",
   "sequence": "GATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC",
-  "references": [
-    {
-      "authors": "Imburgio D, Rong M, Ma K, McAllister WT",
-      "title": "Studies of promoter recognition and start site selection by T7 RNA polymerase using a comprehensive collection of promoter variants.",
-      "journal": "Biochemistry. 2000;39(34):10419-30",
-      "pubmed_id": "10956032",
-      "comment": "doi:10.1021/bi000365w"
-    },
-    {
-      "authors": "J W Dubendorff, F W Studier",
-      "title": "Controlling basal expression in an inducible T7 expression system by blocking the target T7 promoter with lac repressor",
-      "journal": "Journal of Molecular Biology",
-      "pubmed_id": "1902522",
-      "comment": "doi:10.1016/0022-2836(91)90856-2"
-    },
-    {
-      "authors": "W Gilbert, A Maxam",
-      "title": "The nucleotide sequence of the lac operator",
-      "journal": "Proceedings of the National Academy of Sciences USA",
-      "pubmed_id": "4587255",
-      "comment": "doi:10.1073/pnas.70.12.3581"
-    },
-    {
-      "authors": "M Lewis, G Chang, N C Horton, M A Kercher, H C Pace, M A Schumacher, R G Brennan, P Lu",
-      "title": "Crystal structure of the lactose operon repressor and its complexes with DNA and inducer",
-      "journal": "Science",
-      "pubmed_id": "8638105",
-      "comment": "doi:10.1126/science.271.5253.1247"
-    },
-    {
-      "authors": "Studier FW, Rosenberg AH, Dunn JJ, Dubendorff JW",
-      "title": "Use of T7 RNA polymerase to direct expression of cloned genes.",
-      "journal": "Methods Enzymol. 1990;185:60-89",
-      "pubmed_id": "2199796",
-      "comment": "doi:10.1016/0076-6879(90)85008-c"
-    },
-    {
-      "authors": "Nakamura M, Akada R",
-      "title": "Blending of selected yeast extract and peptone for inducible and constitutive protein production in Escherichia coli using the pET system.",
-      "journal": "J Biosci Bioeng. 2024;138(6):548-556",
-      "pubmed_id": "39251381",
-      "comment": "doi:10.1016/j.jbiosc.2024.08.008"
-    }
-  ],
+  "sequence_source": "U04894 (cloning vector pKSM711, 1994) 1..62, identical over 62 bp; the oldest exact deposit (with its sister records U04893, U04895 and U04896, same date), and the form the pET-type T7lac vectors carry, from the G of the BglII site (AGATCT) to the end of the lac operator.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 62,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "T7lac"
-        ],
-        "synonym": [
-          "PT7/lacO",
-          "T7/lacO promoter",
-          "T7 lac operator promoter"
-        ],
-        "note": [
-          "The phage T7 phi10 (class III) promoter followed, one base later, by the lac operator O1."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U04894"
-        ],
-        "regulated_by": [
-          "LacI"
-        ],
-        "component": [
-          "PT7",
-          "lacO"
-        ],
-        "citation": [
-          "[2]",
-          "[5]"
-        ],
-        "cognate": [
-          "T7 RNAP"
-        ]
-      }
-    },
-    {
+      "name": "PT7",
       "type": "promoter",
       "start": 19,
       "end": 39,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PT7"
-        ],
-        "parent": [
-          "T7lac"
-        ],
-        "note": [
-          "The T7 phi10 promoter, the catalog part PT7 (20 bp); the T7lac design places the lac operator right after it."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000167"
-        ]
-      }
+      "note": "The T7 phi10 promoter, the catalog part PT7 (20 bp); the T7lac design places the lac operator right after it.",
+      "role": "SO:0000167",
+      "papers": ["pmid:10956032", "pmid:1902522"]
     },
     {
+      "name": "T7 RNAP binding domain",
       "type": "regulatory",
       "start": 19,
       "end": 32,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "T7 RNAP binding domain"
-        ],
-        "parent": [
-          "T7lac"
-        ],
-        "regulatory_class": [
-          "other"
-        ],
-        "note": [
-          "Upstream binding/recognition domain of the T7 promoter (TAATACGACTCAC, 13 bp, approx -17..-5)."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0005836"
-        ]
-      }
+      "regulatory_class": "other",
+      "note": "Upstream binding/recognition domain of the T7 promoter (TAATACGACTCAC, 13 bp, approx -17..-5).",
+      "role": "SO:0005836",
+      "papers": ["pmid:10956032"]
     },
     {
+      "name": "+1 transcription start",
       "type": "misc_feature",
       "start": 36,
       "end": 37,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1 transcription start"
-        ],
-        "parent": [
-          "T7lac"
-        ],
-        "note": [
-          "Transcription starts at +1, the first G here. T7 RNA polymerase must initiate with a purine and strongly prefers GTP to ATP."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ]
-      }
+      "note": "Transcription starts at +1, the first G here. T7 RNA polymerase must initiate with a purine and strongly prefers GTP to ATP.",
+      "role": "SO:0000315",
+      "papers": ["pmid:10956032"]
     },
     {
+      "name": "lacO",
       "type": "protein_bind",
       "start": 40,
       "end": 61,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacO"
-        ],
-        "parent": [
-          "T7lac"
-        ],
-        "note": [
-          "lac operator O1, as the catalog part lacO (21 bp, AATTGTGAGCGGATAACAATT). Its centre is 15 bp downstream of the RNA start; LacI bound here strongly represses transcription."
-        ],
-        "citation": [
-          "[2]",
-          "[3]",
-          "[4]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "lac operator O1, as the catalog part lacO (21 bp, AATTGTGAGCGGATAACAATT). Its centre is 15 bp downstream of the RNA start; LacI bound here strongly represses transcription.",
+      "role": "SO:0000057",
+      "papers": ["pmid:1902522", "pmid:4587255", "pmid:8638105"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "U04894 (cloning vector pKSM711, 1994) 1..62, identical over 62 bp; the oldest exact deposit (with its sister records U04893, U04895 and U04896, same date), and the form the pET-type T7lac vectors carry, from the G of the BglII site (AGATCT) to the end of the lac operator."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "In the pET system IPTG acts twice: it switches on the gene for T7 RNA polymerase and lifts the repression of T7lac.",
+      "says": "In the pET system IPTG acts twice: it switches on the gene for T7 RNA polymerase and lifts the repression of T7lac.",
       "value": {
         "inducer": "IPTG",
         "host": "Escherichia coli",
         "repressor": "LacI",
         "mode": "de-repression"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "39251381",
-        "doi": "10.1016/j.jbiosc.2024.08.008",
-        "quote": "isopropyl β-d-1-thiogalactopyranoside (IPTG) drives lacUV5 promoter to produce T7 RNA polymerase, simultaneously releasing the suppression of T7lac promoter.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:39251381",
+      "quote": "isopropyl β-d-1-thiogalactopyranoside (IPTG) drives lacUV5 promoter to produce T7 RNA polymerase, simultaneously releasing the suppression of T7lac promoter.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively.",
+      "says": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively.",
       "value": {
         "regulation": "inducible",
         "repressor": "LacI",
         "operator_centre": "+15",
         "note": "requires T7 RNA polymerase"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1902522",
-        "quote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer.",
-        "quote_source": "primary",
-        "section": "abstract (operator centre at +15 also computed on this part)"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "T7lac.md",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:1902522",
+      "quote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer.",
+      "section": "abstract (operator centre at +15 also computed on this part)",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "inducer, repressor and polymerase needed",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:10956032", "pmid:1902522", "pmid:4587255", "pmid:8638105", "pmid:2199796", "pmid:39251381"]
 }

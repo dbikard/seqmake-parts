@@ -1,113 +1,40 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "pWV01_ori",
-  "locus": "pWV01_ori",
-  "id": "pWV01_ori",
+  "name": "pWV01 ori",
+  "synonyms": ["pWV01 origin", "pGhost ori", "pWV01 origin of replication", "pWVO1 ori"],
   "description": "Broad-host-range origin of replication from a Lactococcus plasmid, used in the pGK12 and pG+host vectors. It needs the initiator protein RepA, whose gene is not included. It is not temperature-sensitive by itself: that comes from a mutant RepA.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "origin",
+  "hosts": ["e_coli", "bacillus", "lactic_acid_bacteria", "bacteria"],
+  "links": {
+    "cognate": ["repA", "repA_pWV01ts"],
+    "related": ["pSH71_ori"]
   },
+  "genbank_type": "rep_origin",
+  "note": "The plus origin was identified by its similarity to that of pLS1 (Leenhouts et al. 1991). The ends of the part are not defined by deletion experiments: it covers the same stretch as the pSH71 origin, up to repA. It differs from that origin by 4 bases and has two more, one of them a T in a run of T near the end; the two come from two natural plasmids. It holds the plus origin of rolling-circle replication and the small gene ORF C. pIMAY and the pSET vectors carry the 513 bp next to repA.",
+  "role": "SO:0000296",
+  "records": ["GenBank:X56954"],
+  "molecule": "DNA",
   "sequence": "AAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC",
-  "references": [
-    {
-      "authors": "Leenhouts KJ, Tolner B, Bron S, Kok J, Venema G, Seegers JF",
-      "title": "Nucleotide sequence and characterization of the broad-host-range lactococcal plasmid pWVO1.",
-      "journal": "Plasmid. 1991;26(1):55-66",
-      "pubmed_id": "1840693",
-      "comment": "doi:10.1016/0147-619x(91)90036-v"
-    },
-    {
-      "authors": "Kok J, van der Vossen JM, Venema G",
-      "title": "Construction of plasmid cloning vectors for lactic streptococci which also replicate in Bacillus subtilis and Escherichia coli.",
-      "journal": "Appl Environ Microbiol. 1984;48(4):726-31",
-      "pubmed_id": "6095756",
-      "comment": "doi:10.1128/aem.48.4.726-731.1984"
-    }
-  ],
+  "sequence_source": "GenBank X56954 (Lactococcus lactis plasmid pWV01; Leenhouts et al. 1991) 24..812, up to the start codon of repA, identical over 789 bp.",
   "features": [
     {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 789,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pWV01 ori"
-        ],
-        "synonym": [
-          "pWV01 origin",
-          "pGhost ori",
-          "pWV01 origin of replication",
-          "pWVO1 ori"
-        ],
-        "note": [
-          "The plus origin was identified by its similarity to that of pLS1 (Leenhouts et al. 1991). The ends of the part are not defined by deletion experiments: it covers the same stretch as the pSH71 origin, up to repA. It differs from that origin by 4 bases and has two more, one of them a T in a run of T near the end; the two come from two natural plasmids. It holds the plus origin of rolling-circle replication and the small gene ORF C. pIMAY and the pSET vectors carry the 513 bp next to repA."
-        ],
-        "db_xref": [
-          "SO:0000296",
-          "GenBank:X56954"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "related": [
-          "pSH71 ori"
-        ],
-        "cognate": [
-          "repA (pWV01)",
-          "repA (pWV01ts)"
-        ]
-      }
-    },
-    {
+      "name": "copG (ORF C)",
       "type": "CDS",
       "start": 561,
       "end": 723,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "copG (ORF C)"
-        ],
-        "parent": [
-          "pWV01 ori"
-        ],
-        "codon_start": [
-          "1"
-        ],
-        "transl_table": [
-          "11"
-        ],
-        "note": [
-          "Small protein (53 aa) assumed to regulate replication (ORF C)."
-        ],
-        "db_xref": [
-          "SO:0000316"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "codon_start": "1",
+      "transl_table": "11",
+      "note": "Small protein (53 aa) assumed to regulate replication (ORF C).",
+      "role": "SO:0000316",
+      "papers": ["pmid:1840693"]
     }
   ],
-  "hosts": [
-    "e_coli",
-    "bacillus",
-    "lactic_acid_bacteria",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank X56954 (Lactococcus lactis plasmid pWV01; Leenhouts et al. 1991) 24..812, up to the start codon of repA, identical over 789 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "pGK12 (pWV01 origin) had a copy number of 3 in Lactococcus lactis.",
+      "says": "pGK12 (pWV01 origin) had a copy number of 3 in Lactococcus lactis.",
       "value": {
         "copies": "3",
         "unit": "copies",
@@ -115,33 +42,19 @@
         "host": "Lactococcus lactis",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6095756",
-        "doi": "10.1128/aem.48.4.726-731.1984",
-        "quote": "pGK12 is stably maintained in S. lactis at a copy number of 3.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:6095756",
+      "quote": "pGK12 is stably maintained in S. lactis at a copy number of 3.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "copy_number_measured_2",
       "type": "copy_number",
-      "label": "pGK12 (pWV01 origin) had a copy number of about 5 in Bacillus subtilis.",
+      "says": "pGK12 (pWV01 origin) had a copy number of about 5 in Bacillus subtilis.",
       "value": {
         "copies": "about 5",
         "unit": "copies",
@@ -149,33 +62,19 @@
         "host": "Bacillus subtilis",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6095756",
-        "doi": "10.1128/aem.48.4.726-731.1984",
-        "quote": "It was stably maintained in B. subtilis at a copy number of approximately 5.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:6095756",
+      "quote": "It was stably maintained in B. subtilis at a copy number of approximately 5.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "copy_number_measured_3",
       "type": "copy_number",
-      "label": "pGK12 (pWV01 origin) had a copy number of about 60 in E. coli, far more than in Lactococcus lactis (3) or Bacillus subtilis (about 5).",
+      "says": "pGK12 (pWV01 origin) had a copy number of about 60 in E. coli, far more than in Lactococcus lactis (3) or Bacillus subtilis (about 5).",
       "value": {
         "copies": "about 60",
         "unit": "copies",
@@ -183,56 +82,32 @@
         "host": "E. coli",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6095756",
-        "doi": "10.1128/aem.48.4.726-731.1984",
-        "quote": "The copy number in E. coli was about 60.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:6095756",
+      "quote": "The copy number in E. coli was about 60.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "requires_repa",
       "type": "mechanism",
-      "label": "Replication needs RepA, which acts in trans.",
+      "says": "Replication needs RepA, which acts in trans.",
       "value": {
         "requires": "RepA",
         "in_trans": true
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1840693",
-        "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:1840693",
+      "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:1840693", "pmid:6095756"]
 }

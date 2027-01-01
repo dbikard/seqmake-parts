@@ -1,91 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "XylR_B_subtilis",
-  "locus": "XylR_B_subtilis",
-  "id": "XylR_B_subtilis",
+  "name": "XylR (B. subtilis)",
+  "synonyms": ["Xyl repressor (B. subtilis)"],
   "description": "Repressor that keeps the xylose promoter of Bacillus subtilis off until xylose is added. Vectors for Bacillus and for Xanthomonas citri carry its gene next to that promoter. The repressor of strain W23 is a close relative, not the same protein.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
-  "sequence": "MDIADQTFVKKVNQKLLLKEILKNSPISRAKLSEMTGLNKSTVSSQVNTLMKESMVFEIGQGQSSGGRRPVMLVFNKKAGYSVGIDVGVDYINGILTDLEGTIVLDQYRHLESNSPEITKDILIDMIHHFITQMPQSPYGFIGIGICVPGLIDKDQKIVFTPNSNWRDIDLKSSIQEKYNVSVFIENEANAGAYGEKLFGAAKNHDNIIYVSISTGIGIGVIINNHLYRGVSGFSGEMGHMTIDFNGPKCSCGNRGCWELYASEKALLKSLQTKEKKLSYQDIINLAHLNDIGTLNALQNFGFYLGIGLTNILNTFNPQAVILRNSIIESHPMVLNSMRSEVSSRVYSQLGNSYELLPSSLGQNAPALGMSSIVIDHFLDMITM",
-  "references": [
-    {
-      "authors": "Gärtner D, Geissendörfer M, Hillen W",
-      "title": "Expression of the Bacillus subtilis xyl operon is repressed at the level of transcription and is induced by xylose.",
-      "journal": "J Bacteriol. 1988;170(7):3102-9",
-      "pubmed_id": "2454911",
-      "comment": "doi:10.1128/jb.170.7.3102-3109.1988"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 384,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "XylR (B. subtilis)"
-        ],
-        "synonym": [
-          "Xyl repressor (B. subtilis)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P94490",
-          "NCBI:BDB04361.1"
-        ],
-        "note": [
-          "The gene starts with GTG, so some annotations begin the protein at Met35. Vectors encode Phe141, Ser182 and Leu198, where the UniProt entry of strain 168 has Leu, Pro and Val."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacillus"
-  ],
+  "type": "regulator",
+  "hosts": ["bacillus"],
+  "genbank_type": "CDS",
+  "note": "The gene starts with GTG, so some annotations begin the protein at Met35. Vectors encode Phe141, Ser182 and Leu198, where the UniProt entry of strain 168 has Leu, Pro and Val.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P94490", "NCBI:BDB04361.1"],
   "variant_rationale": "The form of the B. subtilis repressor that vectors encode; it differs from UniProt P94490 at three residues (L141F, P182S, V198L).",
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank LC648923 (cloning vector pSSbeta) protein BDB04361.1, the whole 384 aa. Encoded identically, from a GTG start, by FJ562210, FJ573043, GQ139362, GU988753, KJ619486 and PZ166000. UniProt P94490 (strain 168) differs at three residues."
-  },
-  "functional_claims": [
+  "molecule": "protein",
+  "sequence": "MDIADQTFVKKVNQKLLLKEILKNSPISRAKLSEMTGLNKSTVSSQVNTLMKESMVFEIGQGQSSGGRRPVMLVFNKKAGYSVGIDVGVDYINGILTDLEGTIVLDQYRHLESNSPEITKDILIDMIHHFITQMPQSPYGFIGIGICVPGLIDKDQKIVFTPNSNWRDIDLKSSIQEKYNVSVFIENEANAGAYGEKLFGAAKNHDNIIYVSISTGIGIGVIINNHLYRGVSGFSGEMGHMTIDFNGPKCSCGNRGCWELYASEKALLKSLQTKEKKLSYQDIINLAHLNDIGTLNALQNFGFYLGIGLTNILNTFNPQAVILRNSIIESHPMVLNSMRSEVSSRVYSQLGNSYELLPSSLGQNAPALGMSSIVIDHFLDMITM",
+  "sequence_source": "GenBank LC648923 (cloning vector pSSbeta) protein BDB04361.1, the whole 384 aa. Encoded identically, from a GTG start, by FJ562210, FJ573043, GQ139362, GU988753, KJ619486 and PZ166000. UniProt P94490 (strain 168) differs at three residues.",
+  "statements": [
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "In Bacillus subtilis 168 a soluble factor acting in trans keeps the xylose genes off when there is no xylose.",
+      "says": "In Bacillus subtilis 168 a soluble factor acting in trans keeps the xylose genes off when there is no xylose.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis 168"
-        ]
+        "hosts": ["Bacillus subtilis 168"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2454911",
-        "doi": "10.1128/jb.170.7.3102-3109.1988",
-        "quote": "This result indicates that repression in the absence of xylose is mediated in trans by a soluble factor which is expressed at a low level in B. subtilis 168.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:2454911",
+      "quote": "This result indicates that repression in the absence of xylose is mediated in trans by a soluble factor which is expressed at a low level in B. subtilis 168.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "explains the regulation, but the paper had not yet identified the protein",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:2454911"]
 }

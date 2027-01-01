@@ -3,8 +3,8 @@
 The cross-check engine (``.claude/workflows/cross-check.js``) re-verifies each
 ``functional_claim`` against its cited primary source and emits a verdict per claim
 (see its ``VERDICT_SCHEMA``). This tool executes those verdicts against the canonical
-part JSONs, turning ``analysis_status`` / ``cross_checked`` / ``confidence`` /
-``usefulness`` into *earned* state instead of asserted labels. See the trust model in
+part JSONs, turning ``analysis_status`` / ``cross_checked`` / ``confidence``
+into *earned* state instead of asserted labels. See the trust model in
 ``guides/CLAIM-MODEL.md``.
 
 Guardrails (git is the only undo; *never destroy, always supersede*):
@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 from plasmidpedia.author.merge_part import _fresh_id  # the one __vN claim-id convention
-from plasmidpedia.parts import part_file, write_part
+from plasmidpedia.parts import part_file, read_file, write_part
 from plasmidpedia.paths import ROOT
 
 UNREACHABLE = {"abstract_only", "metadata_only", "inaccessible"}
@@ -177,10 +177,6 @@ def _file_request(claim: dict, verdict: dict, *, write: bool, report: list) -> b
 # -------------------------------------------------------------------- core per-claim
 def _annotate_axes(claim: dict, verdict: dict, date: str) -> None:
     """The always-applied orthogonal axes + re-typing (independent of correction)."""
-    if verdict.get("usefulness"):
-        claim["usefulness"] = verdict["usefulness"]
-    if verdict.get("usefulness_rationale"):
-        claim["usefulness_rationale"] = verdict["usefulness_rationale"]
     if verdict.get("recommended_confidence"):
         claim["confidence"] = verdict["recommended_confidence"]
     if verdict.get("claim_type_changed") and verdict.get("claim_type"):
@@ -321,7 +317,7 @@ def main() -> None:
             summary["skipped"] += len(by_part[slug])
             report.append("  SKIP (part file not found)")
             continue
-        rec = json.loads(path.read_text(encoding="utf-8"))
+        rec = read_file(path)
         changed_any = False
         for v in by_part[slug]:
             outcome = apply_verdict(rec, v, date=args.date, write=args.write,

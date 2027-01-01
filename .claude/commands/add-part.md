@@ -55,8 +55,8 @@ feed it to the Source phase. Never make the contributor write JSON.
   features with **Sequence Ontology** terms; **carry all synonyms**; **protein/CDS parts
   defer biology to UniProt** (`python -m plasmidpedia uniprot`, no hand-authored
   residue features).
-- **Never clobber verified knowledge.** Merges are additive: a not-yet-`cross_checked`
-  claim may be overwritten, but a verified (`cross_checked`) claim is immutable (a
+- **Never clobber verified knowledge.** Merges are additive: a not yet verified
+  claim may be overwritten, but a `verified` claim is immutable (a
   differing proposal is appended as a flagged `<id>__v2` that supersedes it) and a
   curated `.md` is never touched. `python -m plasmidpedia merge-part` enforces this.
 
@@ -88,21 +88,22 @@ feed it to the Source phase. Never make the contributor write JSON.
      [ <specs> ] }` — the literature is researched once and a `data/collections.json`-ready
      block falls out.
 
-   The engine returns a `part.schema.json`-shaped **proposal** per part (sourced sequence
+   The engine returns a **proposal** per part, shaped like the record the program works with
+   (`plasmidpedia/model/part_format.py`; `merge-part` turns it into the file) (sourced sequence
    + `provenance.sequence_source`, located + verified sub-features, checked citations,
    drafted `functional_claims`, a curated `.md` draft, and curation `recommendations`).
    It writes nothing.
 
 3. **Merge / write per axis 1.**
-   - **new** → scaffold with `python -m plasmidpedia new` (which stamps the SO `db_xref` via
+   - **new** → scaffold with `python -m plasmidpedia new` (which writes the Sequence Ontology `role` via
      `plasmidpedia/model/ontology.py`), then apply the proposal's `features` / `references` /
-     `provenance.sequence_source` / `functional_claims`. Write the curated
+     `sequence_source` / `statements`. Write the curated
      `parts/<slug>.md` when the record
      clears the completeness bar (sourced provenance, SO-typed main feature, ≥1
-     reference, ≥1 functional_claim, non-empty `.md`); else leave the page out.
+     reference, ≥1 statement, non-empty `.md`); else leave the page out.
    - **existing** → write the proposal as a *proposed overlay* to
      `/tmp/<slug>.proposed.json` (only what you're contributing — typically
-     `functional_claims` with stable type-derived ids, new `references`, `provenance`;
+     statements with stable type-derived ids, new references, the sequence source;
      `features` only if deliberately re-annotating). **Dry-run** then persist:
      ```bash
      python -m plasmidpedia merge-part --into parts/<slug>.json --proposed /tmp/<slug>.proposed.json   # report

@@ -1,95 +1,44 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Oct4_mouse",
-  "locus": "Oct4_mouse",
-  "id": "Oct4_mouse",
+  "name": "Oct4 (mouse)",
+  "synonyms": ["Pou5f1 (mouse)", "mouse Oct4", "mouse Oct3/4"],
   "description": "Transcription factor of stem cells. It is one of the four proteins that together turn mouse fibroblasts into stem cells (iPS cells). The other three are Sox2, Klf4 and c-Myc.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Mouse OCT4 (POU5F1): isoform 1, 352 aa. Some plasmids carry it with P31S.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P20263"],
+  "molecule": "protein",
   "sequence": "MAGHLASDFAFSPPPGGGDGSAGLEPGWVDPRTWLSFQGPPGGPGIGPGSEVLGISPCPPAYEFCGGMAYCGPQVGLGLVPQVGVETLQPEGQAGARVESNSEGTSSEPCADRPNAVKLEKVEPTPEESQDMKALQKELEQFAKLLKQKRITLGYTQADVGLTLGVLFGKVFSQTTICRFEALQLSLKNMCKLRPLLEKWVEEADNNENLQEICKSETLVQARKRKRTSIENRVRWSLETMFLKCPKPSLQQITHIANQLGLEKDVVRVWFCNRRQKGKRSSIEYSQREEYEATGTPFPGGAVSFPLPPGPHFGTPGYGSPHFTTLYSVPFPEGEAFPSVPVTALGSPMHSN",
-  "references": [
-    {
-      "authors": "Takahashi K, Yamanaka S",
-      "title": "Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures by defined factors.",
-      "journal": "Cell. 2006;126(4):663-76",
-      "pubmed_id": "16904174",
-      "comment": "doi:10.1016/j.cell.2006.07.024"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 352,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Oct4 (mouse)"
-        ],
-        "synonym": [
-          "Pou5f1 (mouse)",
-          "mouse Oct4",
-          "mouse Oct3/4"
-        ],
-        "note": [
-          "Mouse OCT4 (POU5F1): isoform 1, 352 aa. Some plasmids carry it with P31S."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P20263"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein NP_038661.2, the whole 352 aa; identical to UniProt P20263."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI protein NP_038661.2, the whole 352 aa; identical to UniProt P20263.",
+  "statements": [
     {
       "id": "reprogramming",
       "type": "application",
-      "label": "Oct4, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells.",
+      "says": "Oct4, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells.",
       "value": {
-        "factors": [
-          "Oct3/4",
-          "Sox2",
-          "Klf4",
-          "c-Myc"
-        ]
+        "factors": ["Oct3/4", "Sox2", "Klf4", "c-Myc"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "16904174",
-        "doi": "10.1016/j.cell.2006.07.024",
-        "quote": "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:16904174",
+      "quote": "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions.",
+      "section": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the reason it is on plasmids",
-      "last_checked": "2026-12-22"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
   ],
+  "references": ["pmid:16904174"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P20263",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 223
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -181,13 +130,5 @@
       "description": "Phosphoserine; by MAPK8 and MAPK9",
       "uniprot_type": "Modified residue"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P20263",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 223
-  }
+  ]
 }

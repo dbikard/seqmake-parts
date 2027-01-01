@@ -1,121 +1,44 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "LacY",
-  "locus": "LacY",
-  "id": "LacY",
+  "name": "LacY",
+  "synonyms": ["lacY", "lactose permease", "lactose transporter LacY"],
   "description": "Transporter that brings lactose into E. coli. The mutant A177C also lets arabinose in, so in strains without the arabinose transporters every cell responds alike to an arabinose-induced promoter. The normal protein does not do this.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "protein",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P02920", "GenBank:MT012365"],
+  "molecule": "protein",
   "sequence": "MYYLKNTNFWMFGLFFFFYFFIMGAYFPFFPIWLHDINHISKSDTGIIFAAISLFSLLFQPLFGLLSDKLGLRKYLLWIITGMLVMFAPFFIFIFGPLLQYNILVGSIVGGIYLGFCFNAGAPAVEAFIEKVSRRSNFEFGRARMFGCVGWALCASIVGIMFTINNQFVFWLGSGCALILAVLLFFAKTDAPSSATVANAVGANHSAFSLKLALELFRQPKLWFLSLYVIGVSCTYDVFDQQFANFFTSFFATGEQGTRVFGYVTTMGELLNASIMFFAPLIINRIGGKNALLLAGTIMSVRIIGSSFATSALEVVILKTLHMFEVPFLLVGCFKYITSQFEVRFSATIYLVCFCFFKQLAMIFMSVLAGNMYESIGFQGAYLVLGLVALGFTLISVFTLSGPGPLSLLRRQVNEVA",
-  "references": [
-    {
-      "authors": "Li XT, Jun Y, Erickstad MJ, Brown SD, Parks A, Court DL, Jun S",
-      "title": "tCRISPRi: tunable and reversible, one-step control of gene expression.",
-      "journal": "Sci Rep. 2016;6:39076",
-      "pubmed_id": "27996021",
-      "comment": "doi:10.1038/srep39076"
-    },
-    {
-      "authors": "Morgan-Kiss RM, Wadler C, Cronan JE Jr",
-      "title": "Long-term and homogeneous regulation of the Escherichia coli araBAD promoter by use of a lactose transporter of relaxed specificity.",
-      "journal": "Proc Natl Acad Sci U S A. 2002;99(11):7373-7",
-      "pubmed_id": "12032290",
-      "comment": "doi:10.1073/pnas.122227599"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 417,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "LacY"
-        ],
-        "synonym": [
-          "lacY",
-          "lactose permease",
-          "lactose transporter LacY"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P02920",
-          "GenBank:MT012365"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P02920 (LACY_ECOLI), the whole 417 aa. Same protein coded in MT012365 (cloning vector pYFP-lacY)."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P02920 (LACY_ECOLI), the whole 417 aa. Same protein coded in MT012365 (cloning vector pYFP-lacY).",
+  "statements": [
     {
       "id": "sequence_variant-1",
       "type": "sequence_variant",
-      "label": "In E. coli, the mutant A177C lets arabinose diffuse into the cell.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27996021",
-        "quote": "a point mutation in the lactose transporter gene, lacY A177C, so that arabinose can freely diffuse into the cell through the mutated transporter",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1038/srep39076"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In E. coli, the mutant A177C lets arabinose diffuse into the cell.",
+      "paper": "pmid:27996021",
+      "quote": "a point mutation in the lactose transporter gene, lacY A177C, so that arabinose can freely diffuse into the cell through the mutated transporter",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what the mutant is for.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "application-2",
       "type": "application",
-      "label": "In E. coli without its own arabinose transport and breakdown, a mutant LacY gives even expression from the araBAD promoter.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "12032290",
-        "quote": "This mutant LacY protein performs facilitated diffusion of arabinose resulting in homogeneous expression of an unstable GFP",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1073/pnas.122227599"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In E. coli without its own arabinose transport and breakdown, a mutant LacY gives even expression from the araBAD promoter.",
+      "paper": "pmid:12032290",
+      "quote": "This mutant LacY protein performs facilitated diffusion of arabinose resulting in homogeneous expression of an unstable GFP",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the use.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:27996021", "pmid:12032290"]
 }

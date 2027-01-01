@@ -1,157 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "lacI",
-  "locus": "lacI",
-  "id": "lacI",
+  "name": "lacI",
+  "synonyms": ["lacI", "lac repressor"],
   "description": "The lac repressor, which keeps promoters with a lac operator switched off until you add IPTG. Expression plasmids for E. coli often carry it, and it also works in mammalian cells when expressed there.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli", "pseudomonas", "bacillus", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "The E. coli K-12 lac repressor, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it; allolactose is the natural inducer. The 1978 J01636 deposit (Farabaugh) reads S at residue 286 where these, and nearly every vector copy, read L.",
+  "records": ["UniProt:P03023", "NCBI:AAC73448.1", "GenBank:J01636"],
+  "papers": ["pmid:355891"],
+  "molecule": "protein",
   "sequence": "MKPVTLYDVAEYAGVSYQTVSRVVNQASHVSAKTREKVEAAMAELNYIPNRVAQQLAGKQSLLIGVATSSLALHAPSQIVAAIKSRADQLGASVVVSMVERSGVEACKAAVHNLLAQRVSGLIINYPLDDQDAIAVEAACTNVPALFLDVSDQTPINSIIFSHEDGTRLGVEHLVALGHQQIALLAGPLSSVSARLRLAGWHKYLTRNQIQPIAEREGDWSAMSGFQQTMQMLNEGIVPTAMLVANDQMALGAMRAITESGLRVGADISVVGYDDTEDSSCYIPPLTTIKQDFRLLGQTSVDRLLQLSQGQAVKGNQLLPVSLVKRKTTLAPNTQTASPRALADSLMQLARQVSRLESGQ",
-  "references": [
-    {
-      "authors": "Farabaugh PJ",
-      "title": "Sequence of the lacI gene.",
-      "journal": "Nature. 1978;274(5673):765-769",
-      "pubmed_id": "355891",
-      "comment": "doi:10.1038/274765a0"
-    },
-    {
-      "authors": "Gilbert W, Müller-Hill B",
-      "title": "Isolation of the lac repressor.",
-      "journal": "Proc Natl Acad Sci U S A. 1966;56(6):1891-8",
-      "pubmed_id": "16591435",
-      "comment": "doi:10.1073/pnas.56.6.1891"
-    },
-    {
-      "authors": "Brown M, Figge J, Hansen U, Wright C, Jeang KT, Khoury G, Livingston DM, Roberts TM",
-      "title": "lac repressor can regulate expression from a hybrid SV40 early promoter containing a lac operator in animal cells.",
-      "journal": "Cell. 1987;49(5):603-12",
-      "pubmed_id": "3034429",
-      "comment": "doi:10.1016/0092-8674(87)90536-8"
-    },
-    {
-      "authors": "Jensen LB, Ramos JL, Kaneva Z, Molin S",
-      "title": "A substrate-dependent biological containment system for Pseudomonas putida based on the Escherichia coli gef gene.",
-      "journal": "Appl Environ Microbiol. 1993;59(11):3713-7",
-      "pubmed_id": "8285679",
-      "comment": "doi:10.1128/aem.59.11.3713-3717.1993"
-    },
-    {
-      "authors": "Yansura DG, Henner DJ",
-      "title": "Use of the Escherichia coli lac repressor and operator to control gene expression in Bacillus subtilis.",
-      "journal": "Proc Natl Acad Sci U S A. 1984;81(2):439-43",
-      "pubmed_id": "6420789",
-      "comment": "doi:10.1073/pnas.81.2.439"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 360,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacI"
-        ],
-        "synonym": [
-          "lacI",
-          "lac repressor"
-        ],
-        "db_xref": [
-          "UniProt:P03023",
-          "NCBI:AAC73448.1",
-          "GenBank:J01636"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "The E. coli K-12 lac repressor, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it; allolactose is the natural inducer. The 1978 J01636 deposit (Farabaugh) reads S at residue 286 where these, and nearly every vector copy, read L."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacillus",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "UniProt P03023 (LACI_ECOLI, reviewed), identical over 360 aa; = U00096 (E. coli K-12 MG1655) lacI, protein AAC73448.1. The J01636 deposit (Farabaugh 1978, AAA24052.1) reads S286 instead of L286."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P03023 (LACI_ECOLI, reviewed), identical over 360 aa; = U00096 (E. coli K-12 MG1655) lacI, protein AAC73448.1. The J01636 deposit (Farabaugh 1978, AAA24052.1) reads S286 instead of L286.",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "In Pseudomonas putida, a Pm-lacI fusion with an activator of the XylS type made Lac repressor when m-methylbenzoate was added, which shut off a lac-controlled promoter.",
+      "says": "In Pseudomonas putida, a Pm-lacI fusion with an activator of the XylS type made Lac repressor when m-methylbenzoate was added, which shut off a lac-controlled promoter.",
       "value": {
-        "hosts": [
-          "Pseudomonas putida KT2440"
-        ]
+        "hosts": ["Pseudomonas putida KT2440"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8285679",
-        "doi": "10.1128/aem.59.11.3713-3717.1993",
-        "quote": "In the presence of a XylS effector, such as m-methylbenzoate, the LacI protein is synthesized, preventing the expression of the killing function.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:8285679",
+      "quote": "In the presence of a XylS effector, such as m-methylbenzoate, the LacI protein is synthesized, preventing the expression of the killing function.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "shows the part works in P. putida",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "Expressed from a promoter and ribosome-binding site that work in Bacillus subtilis, the Lac repressor controls genes carrying a lac operator there, and IPTG releases it.",
+      "says": "Expressed from a promoter and ribosome-binding site that work in Bacillus subtilis, the Lac repressor controls genes carrying a lac operator there, and IPTG releases it.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis"
-        ]
+        "hosts": ["Bacillus subtilis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6420789",
-        "doi": "10.1073/pnas.81.2.439",
-        "quote": "The E. coli lac repressor gene has been placed under the control of a promoter and ribosome-binding site that allows expression in Bacillus subtilis. When the penicillinase gene that contains the lac operator is expressed in B. subtilis on a plasmid that also produces the lac repressor, the expression of the penicillinase gene can be modulated by isopropyl beta-D-thiogalactoside (IPTG), an inducer of the lac operon in E. coli.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:6420789",
+      "quote": "The E. coli lac repressor gene has been placed under the control of a promoter and ribosome-binding site that allows expression in Bacillus subtilis. When the penicillinase gene that contains the lac operator is expressed in B. subtilis on a plasmid that also produces the lac repressor, the expression of the penicillinase gene can be modulated by isopropyl beta-D-thiogalactoside (IPTG), an inducer of the lac operon in E. coli.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says what is needed to use lac control in B. subtilis",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:355891", "pmid:16591435", "pmid:3034429", "pmid:8285679", "pmid:6420789"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P03023",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 216
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -171,13 +75,5 @@
       "description": "H-T-H motif",
       "uniprot_type": "DNA binding"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P03023",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 216
-  }
+  ]
 }

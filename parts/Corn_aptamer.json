@@ -1,122 +1,44 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Corn_aptamer",
-  "locus": "Corn_aptamer",
-  "id": "Corn_aptamer",
+  "name": "Corn aptamer",
+  "synonyms": ["Corn RNA aptamer", "Corn fluorogenic aptamer"],
   "description": "Short RNA that makes the dye DFHO fluoresce yellow, used to measure transcription in cells. It bleaches slowly. It works as a pair: two copies of the RNA hold one dye molecule, and the dye must be added.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "rna",
+  "hosts": ["mammalian", "in_vitro"],
+  "genbank_type": "misc_RNA",
+  "note": "Two copies of the RNA hold one dye molecule between them. In the published cell experiments it was expressed inside a tRNA scaffold, which helps it fold.",
+  "role": "SO:0000655",
+  "molecule": "DNA",
   "sequence": "CGAGGAAGGAGGTCTGAGGAGGTCACTG",
-  "references": [
-    {
-      "authors": "Song W, Filonov GS, Kim H, Hirsch M, Li X, Moon JD, Jaffrey SR",
-      "title": "Imaging RNA polymerase III transcription using a photostable RNA-fluorophore complex.",
-      "journal": "Nat Chem Biol. 2017;13(11):1187-1194",
-      "pubmed_id": "28945233",
-      "comment": "doi:10.1038/nchembio.2477"
-    },
-    {
-      "authors": "Warner KD, Sjekloća L, Song W, Filonov GS, Jaffrey SR, Ferré-D'Amaré AR",
-      "title": "A homodimer interface without base pairs in an RNA mimic of red fluorescent protein.",
-      "journal": "Nat Chem Biol. 2017;13(11):1195-1201",
-      "pubmed_id": "28945234",
-      "comment": "doi:10.1038/nchembio.2475"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_RNA",
-      "start": 0,
-      "end": 28,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Corn aptamer"
-        ],
-        "db_xref": [
-          "SO:0000655"
-        ],
-        "synonym": [
-          "Corn RNA aptamer",
-          "Corn fluorogenic aptamer"
-        ],
-        "note": [
-          "Two copies of the RNA hold one dye molecule between them. In the published cell experiments it was expressed inside a tRNA scaffold, which helps it fold."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian",
-    "in_vitro"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "PDB 6E84 chain A (Corn aptamer RNA) 5..32, identical over 28 bases, written as DNA."
-  },
-  "functional_claims": [
+  "sequence_source": "PDB 6E84 chain A (Corn aptamer RNA) 5..32, identical over 28 bases, written as DNA.",
+  "statements": [
     {
       "id": "photostable",
       "type": "detection",
-      "label": "It is very photostable, which allows transcription by RNA polymerase III to be measured in cells.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "28945233",
-        "quote": "However, Corn-DFHO exhibited remarkable photostability, with minimal loss of fluorescence seen after 10 s of irradiation.",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1038/nchembio.2477"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "It is very photostable, which allows transcription by RNA polymerase III to be measured in cells.",
+      "paper": "pmid:28945233",
+      "quote": "However, Corn-DFHO exhibited remarkable photostability, with minimal loss of fluorescence seen after 10 s of irradiation.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why to choose it",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "dimer",
       "type": "structure",
-      "label": "The working form is a dimer that holds one dye molecule between its two RNAs.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "28945234",
-        "quote": "Two molecules of Corn RNA bind a single DFHO molecule as a 2:1 quasisymmetric homodimer",
-        "quote_source": "primary",
-        "section": "Results, Overall structure of the Corn-DFHO complex",
-        "doi": "10.1038/nchembio.2475"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The working form is a dimer that holds one dye molecule between its two RNAs.",
+      "paper": "pmid:28945234",
+      "quote": "Two molecules of Corn RNA bind a single DFHO molecule as a 2:1 quasisymmetric homodimer",
+      "section": "Results, Overall structure of the Corn-DFHO complex",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "it brings two tagged RNAs together",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:28945233", "pmid:28945234"]
 }

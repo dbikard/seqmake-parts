@@ -35,7 +35,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.paths import ROOT
 from plasmidpedia.sources.files import now, sha256
 from plasmidpedia.sources.local_store import store_dir
@@ -392,7 +392,7 @@ def cmd_coverage(args) -> int:
             e["doi"] = doi
 
     for pf in part_files():
-        d = json.loads(pf.read_text())
+        d = read_file(pf)
         slug = d.get("slug", pf.stem)
         for ref in d.get("references", []):
             doi = None
@@ -578,7 +578,7 @@ def cmd_requests(args) -> int:
 
     if args.all:  # every paper a functional_claim cites that we don't yet hold
         for pf in part_files():
-            d = json.loads(pf.read_text())
+            d = read_file(pf)
             slug = d.get("slug", pf.stem)
             for cl in d.get("functional_claims", []):
                 s = cl.get("source", {})
