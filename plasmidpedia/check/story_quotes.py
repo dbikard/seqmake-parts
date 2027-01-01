@@ -8,7 +8,7 @@ and only reading the source tells which. Quotes that cite a web page or a databa
 counted, not checked. Needs the network, so CI does not run it.
 
 A quote that exists does not make a sentence true: the sentence can still drop a qualifier or
-add a cause. That check is a reader's (AUTHORING.md, "Part stories").
+add a cause. That check is a reader's (AUTHORING.md, "Tell where it came from: stories").
 """
 from __future__ import annotations
 

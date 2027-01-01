@@ -27,13 +27,10 @@ so that every credit can be checked.
 """
 from __future__ import annotations
 
-import argparse
-import datetime
 import json
 import re
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
 from plasmidpedia.paths import CONTRIBUTORS
 
 FOLDER = CONTRIBUTORS
@@ -124,37 +121,3 @@ def cite(people: list[dict]) -> str:
         rows.append(f"  - family-names: {family}" + (f"\n    given-names: {given}" if given else "")
                     + (f"\n    orcid: https://orcid.org/{p['orcid']}" if p.get("orcid") else ""))
     return "\n".join(rows)
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("check")
-    sub.add_parser("cite")
-    a = sub.add_parser("add")
-    for x in ("id", "said", "link"):
-        a.add_argument(f"--{x}", required=True)
-    a.add_argument("--part", action="append", default=[], help="repeat for several parts")
-    a.add_argument("--about", default="", help="for work on the website and not on a part: what of it, such as 'search'")
-    a.add_argument("--role", required=True, choices=ROLES, help="; ".join(f"{k}: they {v}" if k != "responsible" else f"{k}: the person {v}" for k, v in ROLES.items()))
-    for x in ("name", "orcid", "url", "agent"):
-        a.add_argument(f"--{x}", default="")
-    a.add_argument("--date", default=datetime.date.today().isoformat())
-    a = ap.parse_args()
-    people = load()
-    if a.cmd == "cite":
-        return print(cite(people))
-    if a.cmd == "add":
-        p = next((p for p in people if p["id"] == a.id), None)
-        if p is None:
-            p = {"id": a.id, "name": a.name, "work": []}
-            people.append(p)
-        p.update({k: getattr(a, k) for k in ("name", "orcid", "url") if getattr(a, k)})
-        p["work"].append({k: v for k, v in (("parts", a.part), ("about", a.about), ("said", a.said), ("role", a.role), ("agent", a.agent), ("date", a.date), ("link", a.link)) if v})
-    bad = problems(people, {f.stem for f in part_files()})
-    if bad:
-        raise SystemExit("\n".join(bad))
-    if a.cmd == "add":
-        FOLDER.mkdir(exist_ok=True)
-        (FOLDER / f"{p['id']}.json").write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"contributors: {len(people)} people, {sum(len(p['work']) for p in people)} contributions")

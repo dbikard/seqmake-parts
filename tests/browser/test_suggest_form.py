@@ -1,16 +1,12 @@
 """The suggestion form, used as a visitor does: what it sends, and what it keeps back."""
-import functools
-import http.server
 import json
 import re
-import threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_the_guide_the_agents_are_sent_to_exists():
@@ -20,28 +16,13 @@ def test_the_guide_the_agents_are_sent_to_exists():
 
 
 @pytest.fixture(scope="module")
-def page():
-    if not (SITE / "pyodide").exists() or not (SITE / "assets" / "suggest.js").exists():
-        pytest.skip("site not built (plasmidpedia site)")
-    sync_api = pytest.importorskip("playwright.sync_api")
-
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        ctx = browser.new_context(permissions=["clipboard-read", "clipboard-write"])
-        ctx.route("https://github.com/**", lambda r: r.fulfill(body="ok"))
-        pg = ctx.new_page()
-        pg.base = f"http://127.0.0.1:{srv.server_port}/"
-        yield pg
-        browser.close()
-    srv.shutdown()
+def page(address, browser):
+    ctx = browser.new_context(permissions=["clipboard-read", "clipboard-write"])
+    ctx.route("https://github.com/**", lambda r: r.fulfill(body="ok"))
+    pg = ctx.new_page()
+    pg.base = address
+    yield pg
+    ctx.close()
 
 
 def sent(page):
@@ -153,10 +134,10 @@ def test_a_picked_sub_feature_says_what_it_is(page):
     assert page.locator(".plist li > p").count() == 1 and "Every plasmid with the pUC origin has this base" in page.inner_text(".plist li > p")
 
 
-def test_a_difference_of_the_copy_is_marked_as_one(page):
+def test_a_difference_of_the_copy_is_marked_as_one(site, page):
     """Not "EMCV IRES (32insA)", which may be the name of the part: the title gives the part, a tag the difference."""
     ires = json.loads(next((ROOT / "parts").glob("*/EMCV_IRES.json")).read_text(encoding="utf-8"))["sequence"]
-    puc = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
+    puc = "".join((site / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
     other = {"A": "C", "C": "A", "G": "T", "T": "G"}[ires[300]]
     seq = f"{puc}{ires[:32]}A{ires[32:]}{puc[600:680]}{ires[:300]}{other}{ires[301:]}"
     page.goto(page.base + "annotate/")
@@ -178,10 +159,10 @@ def test_a_difference_of_the_copy_is_marked_as_one(page):
     assert re.fullmatch(r"Your copy has an extra A here, after base 32 of the reference sequence\. At [\d,]+ of your plasmid\.", told), told
 
 
-def test_a_shortened_part_says_how_much_of_it_is_left(page):
+def test_a_shortened_part_says_how_much_of_it_is_left(site, page):
     """"bom (1-100)" says nothing to who does not know that bom has 141 bases."""
     seq = lambda slug: json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"]
-    puc = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
+    puc = "".join((site / "annotate" / "example-pUC19.fasta").read_text(encoding="utf-8").splitlines()[1:])
     ires = seq("EMCV_IRES")
     text = f"{puc[:2400]}{ires[:32]}A{ires[32:400]}{puc[2400:]}"               # it cuts the resistance gene in two
     page.goto(page.base + "annotate/")
@@ -207,9 +188,9 @@ def test_a_shortened_part_says_how_much_of_it_is_left(page):
     assert f"EMCV IRES (1-{kept}" in Path(got.value.path()).read_text(encoding="utf-8")
 
 
-def test_every_page_has_a_link_to_report_a_mistake(page):
-    pages = [p for p in SITE.rglob("index.html") if "pyodide" not in p.parts]
-    without = [str(p.relative_to(SITE)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")
+def test_every_page_has_a_link_to_report_a_mistake(site, page):
+    pages = [p for p in site.rglob("index.html") if "pyodide" not in p.parts]
+    without = [str(p.relative_to(site)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")
                and "http-equiv" not in p.read_text(encoding="utf-8")]
     assert len(pages) > 1000 and not without, without[:5]
     page.goto(page.base + "parts/EGFP/")

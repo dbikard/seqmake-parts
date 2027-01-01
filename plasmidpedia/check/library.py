@@ -56,11 +56,10 @@ from plasmidpedia.parts import part_files
 from plasmidpedia.paths import DATA, ROOT
 
 from Bio.Seq import Seq
-from Bio.Align import PairwiseAligner, substitution_matrices
 
-from plasmidpedia.author.overlap import _rc
 from plasmidpedia.model.genbank import is_sourced
-from plasmidpedia.author.promoter_boxes import predict
+from plasmidpedia.model.promoter_boxes import predict
+from plasmidpedia.model.sequence import identity_over_shorter, kmers, local_aligner, reverse_complement
 
 LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate", "related")
 CODING = {"CDS", "gene", "protein_domain", "sig_peptide", "mat_peptide"}
@@ -141,7 +140,7 @@ def _declared(a: dict, b: dict) -> bool:
 def _copies(outer: dict, inner: dict) -> list[int]:
     """Start of every copy of ``inner`` in ``outer`` (both strands for DNA)."""
     so, si = outer["seq"], inner["seq"]
-    pats = {si} if inner["protein"] else {si, _rc(si)}
+    pats = {si} if inner["protein"] else {si, reverse_complement(si)}
     out = set()
     for pat in pats:
         i = so.find(pat)
@@ -161,45 +160,14 @@ def _child_declares(outer: dict, inner: dict, at: int) -> bool:
                for f in outer["features"])
 
 
-def _aligner(protein: bool) -> PairwiseAligner:
-    al = PairwiseAligner()
-    al.mode = "local"
-    if protein:
-        al.substitution_matrix = substitution_matrices.load("BLOSUM62")
-        al.open_gap_score, al.extend_gap_score = -11, -1
-    else:
-        al.match_score, al.mismatch_score = 1, -3
-        al.open_gap_score, al.extend_gap_score = -5, -2
-    return al
-
-
-def _kmers(s: str, k: int) -> set[str]:
-    return {s[i:i + k] for i in range(len(s) - k + 1)}
-
-
-def identity_over_shorter(a: str, b: str, protein: bool) -> float:
-    """Identities of the best local alignment (both strands for DNA) divided by
-    the length of the shorter sequence."""
-    short, long_ = sorted((a, b), key=len)
-    al = _aligner(protein)
-    best = 0
-    for s in ([short] if protein else [short, _rc(short)]):
-        try:
-            aln = al.align(s, long_)[0]
-        except (IndexError, OverflowError):
-            continue
-        best = max(best, aln.counts().identities)
-    return best / len(short)
-
-
 def _best_local(short: str, long_: str, protein: bool) -> tuple[float, float, float]:
     """Best local alignment of ``short`` against ``long_`` (both strands for DNA).
 
     Returns (fraction of the shorter part aligned, fraction of the longer part
     aligned, identity within the alignment)."""
-    al = _aligner(protein)
+    al = local_aligner(protein)
     best = (0.0, 0.0, 0.0)
-    for s in ([short] if protein else [short, _rc(short)]):
+    for s in ([short] if protein else [short, reverse_complement(short)]):
         try:
             x = al.align(s, long_)[0]
         except (IndexError, OverflowError):
@@ -240,9 +208,9 @@ def check_overlaps(parts: list[dict]) -> list[str]:
     variant_ancestry(parts)
     out = []
     k = {False: 12, True: 5}
-    kms = {id(p): _kmers(p["seq"], k[p["protein"]]) | (set() if p["protein"]
-           else _kmers(_rc(p["seq"]), 12)) for p in parts}
-    own = {id(p): _kmers(p["seq"], k[p["protein"]]) for p in parts}
+    kms = {id(p): kmers(p["seq"], k[p["protein"]]) | (set() if p["protein"]
+           else kmers(reverse_complement(p["seq"]), 12)) for p in parts}
+    own = {id(p): kmers(p["seq"], k[p["protein"]]) for p in parts}
     for a, b in combinations(parts, 2):
         if a["protein"] != b["protein"]:
             continue
@@ -289,7 +257,7 @@ def longest_orf(seq: str) -> int:
     strand, stop codon included (or running off the end of the sequence)."""
     stops = {"TAA", "TAG", "TGA"}
     best = 0
-    for s in (seq, _rc(seq)):
+    for s in (seq, reverse_complement(seq)):
         for frame in range(3):
             i = frame
             while i + 3 <= len(s):
@@ -320,8 +288,6 @@ def check_dna_shape(parts: list[dict]) -> list[str]:
 
 
 _PAIRS = {("G", "C"), ("C", "G"), ("A", "T"), ("T", "A"), ("G", "T"), ("T", "G")}
-_COMP = str.maketrans("ACGT", "TGCA")
-
 
 
 def u_tract_terminator(seq: str) -> bool:
@@ -351,7 +317,7 @@ def check_terminator_strand(parts: list[dict]) -> list[str]:
         if p["protein"] or p["type"] != "terminator" or p["slug"] in EXCEPTIONS["template_strand"]:
             continue
         seq = p["seq"]
-        if not u_tract_terminator(seq) and u_tract_terminator(seq.translate(_COMP)[::-1]):
+        if not u_tract_terminator(seq) and u_tract_terminator(reverse_complement(seq)):
             out.append(f"[strand] {p['name']} [terminator]: only its reverse complement has a "
                        "stem-loop followed by a T-run; store the transcribed strand")
     return out
@@ -396,7 +362,7 @@ def check_operators(parts: list[dict]) -> list[str]:
                 continue
             got = p["seq"][f["start"]:f["end"]]
             if f.get("strand") == -1:
-                got = got.translate(_COMP)[::-1]
+                got = reverse_complement(got)
             if op["protein"] and not p["protein"]:      # a gene in a DNA part: compare what it encodes
                 got = str(Seq(got[:len(got) // 3 * 3]).translate(table=11)).rstrip("*")
                 if op["seq"].startswith("M"):           # any start codon reads as Met
@@ -420,6 +386,9 @@ def check_subfeatures(parts: list[dict]) -> list[str]:
         for f in p["features"]:
             par = (f["qualifiers"].get("parent") or [None])[0]
             if par is None:
+                if f is not p["main"]:
+                    out.append(f"[subfeature] {p['name']}: {(f['qualifiers'].get('label') or ['?'])[0]!r} names no parent, so it "
+                               f"counts as a second whole part: add \"parent\": [\"{p['name']}\"]")
                 continue
             label = (f["qualifiers"].get("label") or ["?"])[0]
             if par not in spans:
@@ -481,7 +450,7 @@ def check_evidence(parts: list[dict]) -> list[str]:
                 s0 = f["start"] if f["strand"] == 1 else n - f["end"]
                 boxes.setdefault(f["strand"], {})[kind] = (s0, f["end"] - f["start"])
         for strand, got in boxes.items():
-            seq = p["seq"] if strand == 1 else _rc(p["seq"])
+            seq = p["seq"] if strand == 1 else reverse_complement(p["seq"])
             r, why = predict(seq, tss.get(strand))
             want = {} if r is None else {"minus_35_signal": (r.start35, 6),
                                          "minus_10_signal": (r.start10, 6)}
@@ -582,7 +551,7 @@ def check_retired(root: Path = ROOT) -> list[str]:
 def check_variants(root: Path = ROOT) -> list[str]:
     """Every change that makes a part a variant is annotated: undoing the annotated changes gives the
     original back (plasmidpedia/author/variants.py), and so does each difference recorded from UniProt."""
-    from plasmidpedia.author.variants import is_change, load, problem, reads_as_mutation
+    from plasmidpedia.model.variants import is_change, load, problem, reads_as_mutation
     out, parts = [], load(root)
     names = {str(n) for p in parts.values() for k in ("label", "synonym") for n in p["features"][0]["qualifiers"].get(k, [])}
     for slug, p in parts.items():

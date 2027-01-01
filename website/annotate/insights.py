@@ -2,7 +2,7 @@
 pieces of known parts, differences from the catalog's sequence, which DNA is
 still unexplained, and how the file's own annotation
 compares. Pure functions over an annotated SeqRecord: no network, no catalog
-access beyond the ``cards`` passed in (slug -> the facts of build_site.part_card).
+access beyond the ``cards`` passed in (slug -> the facts of annotate.part_card, in plasmidpedia/website).
 
 Every statement here is computed from the sequence and the annotation. What a
 part *is* or who made it comes from the sourced stories, never from this module.

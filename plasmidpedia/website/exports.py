@@ -1,5 +1,5 @@
 """The parts as feature libraries for other programs: SnapGene, Benchling, Geneious, ApE,
-pLannotate and the annotation engine. Called by website/site.py, which puts them in site/downloads/; never committed.
+pLannotate and the annotation engine. Called by plasmidpedia/website/site.py, which puts them in site/downloads/; never committed.
 
     python plasmidpedia/website/exports.py <folder>
 
@@ -16,6 +16,7 @@ import struct
 import zipfile
 from pathlib import Path
 
+from plasmidpedia.model.addresses import PART_IRI
 from plasmidpedia.parts import part_files
 from plasmidpedia.paths import ASSETS, PAGES, PARTS
 from xml.sax.saxutils import escape, quoteattr
@@ -86,7 +87,7 @@ rm plasmidpedia/protein.yml
 
 def _feature(p, start: int, end: int) -> SeqFeature:
     return SeqFeature(SimpleLocation(start, end, None if p.get("aa") else 1), type=p["type"],
-                      qualifiers={"label": [p["name"]], "note": [p["about"], f"https://w3id.org/seqmake/parts/part/{p['slug']}"]})
+                      qualifiers={"label": [p["name"]], "note": [p["about"], PART_IRI + p["slug"]]})
 
 
 def genbank(ps, protein: bool) -> str:
@@ -115,7 +116,7 @@ def snapgene(ps) -> bytes:
             f'allowSegmentOverlaps="0" consecutiveTranslationNumbering="1"{found}>'
             f'<Segment range="{n + 1}-{n + len(dna)}" color="{p["color"].lower()}" type="standard"{" translated=" + chr(34) + "1" + chr(34) if p["protein"] else ""}/>'
             + ('<Q name="codon_start"><V int="1"/></Q><Q name="transl_table"><V int="1"/></Q>' + text("translation", p["seq"]) if p["protein"] else "")
-            + text("note", f"{p['about']} https://w3id.org/seqmake/parts/part/{p['slug']}") + "</Feature>")
+            + text("note", f"{p['about']} {PART_IRI}{p['slug']}") + "</Feature>")
         seq.append(dna + "N" * 20)
         n += len(dna) + 20
     xml = f'<?xml version="1.0"?><Features nextValidID="{len(ps)}">{"".join(features)}</Features>'

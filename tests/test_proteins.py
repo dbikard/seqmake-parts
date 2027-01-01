@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "website" / "annotate")]
+sys.path[:0] = [str(ROOT / "website" / "annotate")]
 from plasmidpedia.website import swissprot
 import proteins  # noqa: E402
 

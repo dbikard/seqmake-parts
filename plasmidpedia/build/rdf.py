@@ -17,6 +17,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, VOID, XSD
 
 from plasmidpedia.model import key_facts
+from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
 from plasmidpedia.model import replicons
 from plasmidpedia.model import vocabulary
 from plasmidpedia.build.catalog import (
@@ -36,10 +37,10 @@ PROV = Namespace("http://www.w3.org/ns/prov#")
 # These IRIs are the catalog's permanent names; w3id.org/seqmake/parts -> the current
 # GitHub Pages site, so the hosting (and repo name) can change without breaking
 # any IRI that has been published or cited.
-BASE = Namespace("https://w3id.org/seqmake/parts/")
-PART = Namespace("https://w3id.org/seqmake/parts/part/")
-COLL = Namespace("https://w3id.org/seqmake/parts/collection/")
-CAT = Namespace("https://w3id.org/seqmake/parts/ns#")
+BASE = Namespace(f"{BASE_IRI}/")
+PART = Namespace(PART_IRI)
+COLL = Namespace(f"{BASE_IRI}/collection/")
+CAT = Namespace(f"{BASE_IRI}/ns#")
 PUBMED = Namespace("https://identifiers.org/pubmed:")
 SO_NS = Namespace("https://identifiers.org/SO:")
 LICENSE = URIRef("https://creativecommons.org/licenses/by/4.0/")
@@ -208,7 +209,7 @@ def _operator_feature(part: dict) -> URIRef | None:
 def effect(slug: str, names: set[str]) -> str | None:
     """Whether the protein with these names represses or activates the part, when a statement of the part says so."""
     said = {k for c in read_part(slug).get("functional_claims", []) if not c.get("superseded_by")
-            for k in ("repressor", "activator") if str((c.get("value") or {}).get(k, "")).lower() in {n.lower() for n in names}}
+            for k in ("repressor", "activator") if {str(x).lower() for x in key_facts.as_list((c.get("value") or {}).get(k))} & {n.lower() for n in names}}
     return said.pop() if len(said) == 1 else None
 
 

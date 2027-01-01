@@ -3,7 +3,7 @@
 <!-- Written by plasmidpedia/build/format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.6.0.
+the files, so it always matches them. This is version 1.7.0.
 
 - One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
@@ -123,6 +123,15 @@ Every statement also has a `source`:
 
 For these kinds of statements `value` always has the same fields, so parts can be compared.
 
+
+### `regulation`
+
+Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal).
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `repressor` | text or list of texts |  | The protein that turns it down, named as in regulated_by. |
+| `activator` | text or list of texts |  | The protein that turns it up, named as in regulated_by; one protein can be both. |
 
 ### `inducer`
 
@@ -437,6 +446,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.7.0 | 2027-01-01 | the value of a regulation statement names the repressor or the activator |
 | 1.6.0 | 2027-01-01 | stories.json holds the stories of parts; in index.json a part with one has has_story. |
 | 1.5.0 | 2027-01-01 | Tags, linkers and recombination sites say their kind in subtypes. Seven collections of parts by use are gone: subtypes replaces them. |
 | 1.4.0 | 2026-12-30 | Compatibility is written in data/replicons.json only, never on a part. The papers cited there and for copy numbers are described once, in papers.json. |

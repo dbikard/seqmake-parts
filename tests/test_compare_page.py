@@ -1,6 +1,6 @@
-"""plasmidpedia/check/annotation_page.py tells where two results of the annotation page differ."""
+"""plasmidpedia/website/compare_annotations.py tells where two results of the annotation page differ."""
 
-from plasmidpedia.check.annotation_page import differences
+from plasmidpedia.website.compare_annotations import differences
 
 
 def test_the_same_twice_is_no_difference():

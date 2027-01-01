@@ -23,7 +23,7 @@ Layout (all under ``sourcing/sequences/``, gitignored):
 Commands:
     classify <file>                             print role (carrier | standalone) + summary
     add <file> --name pDONR221 [--accession ..] [--move]   deposit a carrier map
-    resolve --name pDONR221 [--json]            print local path (source_finder reads this)
+    resolve --name pDONR221 [--json]            print local path (find-source reads this)
     list                                        what's in the store
     reindex                                     rebuild index.json from disk
 """
@@ -143,7 +143,7 @@ def cmd_classify(args) -> int:
     out = {"role": role, "name": p["name"], "length": p["length"],
            "topology": p["topology"], "n_features": p["n_features"], "fmt": p["fmt"],
            "hint": ("byte-verify an existing part against this carrier (do NOT /add-part it); "
-                    "use source_finder --carrier" if role == "carrier"
+                    "use plasmidpedia find-source --carrier-name" if role == "carrier"
                     else "a bare sequence meant to be a new part -> /add-part")}
     print(json.dumps(out, indent=2))
     return 0

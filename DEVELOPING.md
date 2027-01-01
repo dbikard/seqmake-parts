@@ -36,13 +36,15 @@ website/                    ─────────────────�
 |---|---|
 | `parts.py`, `paths.py` | where the parts and the folders are; nothing else looks for files by itself |
 | `cli.py` | the list of commands |
-| `model/` | what a part is: types and ontologies, key facts, how residues are numbered, compatibility of origins |
+| `model/` | what a part is: types and ontologies, variants, key facts, how residues are numbered, compatibility of origins |
+| `sources/` | looking things up: GenBank, UniProt, PubMed, Addgene, your own library of papers |
 | `check/` | the checks. `everything.py` is the one to run |
+| `author/` | help to write, change or retire a part |
 | `build/` | the generated files: GenBank, catalog, RDF, `FORMAT.md` |
 | `website/` | the website. `site.py` puts the pages together; `layout.py` is their common frame |
-| `author/` | help to write, change or retire a part |
-| `sources/` | looking things up: GenBank, UniProt, Addgene, your own library of papers |
 | `maintain/` | releases, and new versions of the engine |
+
+The order matters: a package uses only those above it in this table (`tests/test_architecture.py`).
 
 | `website/` | What is in it |
 |---|---|
@@ -106,7 +108,7 @@ plasmidpedia check --fast            # the same without the tests: enough when o
 pytest -q tests/annotate_page/test_naming.py -k fusion    # one file, or a few tests
 ```
 
-The tests that open a browser also need `python -m playwright install chromium` and the built site; without them they are
+The tests that open a browser (`tests/browser/`) also need `python -m playwright install chromium` and the built site; without them they are
 skipped here, but GitHub runs them. A fault that is fixed gets a test that fails without the fix.
 
 To see what a change does to the annotation page, put some plasmids in a folder (GenBank files of public ones will do) and

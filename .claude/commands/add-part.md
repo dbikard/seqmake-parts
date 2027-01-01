@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Workflo
 
 You add or improve parts in this DNA parts catalog by driving the **annotate-part**
 research/verify engine (`.claude/workflows/annotate-part.js`) and then merging its
-proposal safely. The SOP and record rules are in @AUTHORING.md (record format:
+proposal safely. The rules are in @AUTHORING.md (record format:
 @schema/part.schema.json). The engine is **proposal-only** and is the single
 research/verify path — there is **no** verification-skipping quick path; the engine
 scales down on its own (no Locate without sub-feature geometry, no cluster sharing for a
@@ -48,7 +48,7 @@ feed it to the Source phase. Never make the contributor write JSON.
   genetics), not consensus — else they stay provisional with a lower `confidence`. If the
   grounding paper is inaccessible, **ask the contributor for it** (same `sourcing/incoming/`
   drop) before settling for a provisional boundary.
-- **Granularity follows usage** (AUTHORING step 4): a functional sub-region becomes its
+- **Granularity follows usage** (AUTHORING, *Is it a part?*): a functional sub-region becomes its
   own part only when it is **used standalone**; splitting is **additive** (keep the
   composite), the sub-part is named `<base>_<element>` and cross-linked. See step 4 below.
 - Keep prose **lab- and tool-agnostic** (`python -m plasmidpedia check content` enforces this); type
@@ -68,9 +68,9 @@ feed it to the Source phase. Never make the contributor write JSON.
    Result → **new | candidate | validated** (drives the write/merge policy). Note
    structure — DNA-with-geometry / a related cluster / protein-CDS — which only selects
    *which engine machinery fires*, never whether verification runs. Apply AUTHORING's
-   *What a part is* (functional coherence ∧ standalone use): **(a) coherence** — is this
+   *Is it a part?* (functional coherence ∧ standalone use): **(a) coherence** — is this
    span one coherent function, or a chimeric/mis-trimmed/mislabeled record? An unexpected
-   cross-part homology (`catalog_overlap` localizes it) or vector/restriction-site context
+   cross-part homology (`plasmidpedia overlap` shows where) or vector/restriction-site context
    is a **bad-record** signal — never dismiss it; flag for re-sourcing, don't annotate
    as-is. **(b) granularity** — is the span its own part, a **sub-feature** of a larger
    part, or a member of a **composite** that should be minted (e.g. a tandem
@@ -131,13 +131,11 @@ feed it to the Source phase. Never make the contributor write JSON.
 5. **Run every check and make it pass:** `python -m plasmidpedia check`. A failure of the content check goes
    **back to the engine** (re-synthesis), not into hand-edited prose.
 
-6. **Auto-apply or escalate** (see @AUTHORING.md → *Autonomy — auto-apply vs human
-   review*). Once the gates pass, classify each part:
+6. **Auto-apply or escalate** (see @AUTHORING.md, *What needs a person's decision*). Once the gates pass, classify each part:
    - **Auto-apply** when the change is additive + source-verified + `ready_to_apply` + a
      clean `merge_part` report (no `flagged_superseding`, no `flags`) + **no** structural
      recommendation (`redelimit` / `split` / `merge` / `new_part`-extract / `rename`).
-     Then **commit it without asking** and **finalize per step 7**, reporting a one-line
-     summary of what landed.
+     Then **commit it on a branch without asking** and go to step 7.
    - **Escalate to me** when ANY hard signal is present — an **unverified / blocked
      source**, a **verification failure**, a `flagged_superseding` / sequence-or-provenance
      conflict, a **structural/identity/boundary** recommendation, or a gate that
@@ -149,8 +147,9 @@ feed it to the Source phase. Never make the contributor write JSON.
 
 7. **Finalize — commit and open the pull request.** Stage the canonical `<slug>.json`(s),
    the curated `.md`, and the regenerated artifacts (`catalog.json`, `index.json`,
-   `llms.txt`, the `.gb`s), and commit with a clear message. Then open the PR with
-   `gh`, **detecting the contributor's situation** — don't assume push access to the
+   `llms.txt`, the `.gb`s), and commit with a clear message. Show the
+   contributor the change and the words of its sources, and wait for their yes: a push and a pull request are public and in
+   their name. Then open the PR with `gh`, **detecting the contributor's situation** — don't assume push access to the
    upstream `plasmidpedia/plasmidpedia.github.io`:
    - **No upstream write access (the common case — an outside contributor):** they cloned
      with `gh repo fork … --clone`, so `origin` is *their fork* and `upstream` is the
@@ -161,8 +160,8 @@ feed it to the Source phase. Never make the contributor write JSON.
      gh pr create --repo plasmidpedia/plasmidpedia.github.io --fill   # gh routes the cross-fork PR from the fork branch
      ```
      If no fork/remote is set up yet, create one first: `gh repo fork plasmidpedia/plasmidpedia.github.io --remote`.
-   - **Upstream write access (a maintainer):** commit on a branch and `gh pr create`, or
-     push to `main` where the repo policy permits.
+   - **Upstream write access (a maintainer):** commit on a branch and `gh pr create`. Nothing is pushed to
+     `main` directly.
    Report the PR URL. The PR description should summarize the sourced sequence + cited
    claims so a reviewer can check provenance at a glance. **Never** force a push or open a
    PR when step 6 escalated (unverified source / verify failure / reviewed-claim conflict /

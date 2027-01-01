@@ -28,7 +28,7 @@ def tracked_md() -> list[Path]:
             capture_output=True, text=True, check=True).stdout
         return [ROOT / line for line in out.splitlines() if line]
     except Exception:  # not a git checkout — fall back to a filtered walk
-        skip = (str(ROOT / "docs"), str(SITE), str(ROOT / ".git"))
+        skip = (str(SITE), str(ROOT / ".git"))
         return [p for p in ROOT.rglob("*.md") if not str(p).startswith(skip)]
 
 

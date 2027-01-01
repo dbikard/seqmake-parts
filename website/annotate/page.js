@@ -7,7 +7,7 @@
   const status = $("status");
   let busy = false, again = false, ready = false, lastId = 0, dlUrl = null, worker = null;
   let input = null;         // {name, bytes, circular}: the plasmid being looked at
-  let cards = {};           // slug -> build_site.part_card
+  let cards = {};           // slug -> part_card in plasmidpedia/website/annotate.py
   let shown = null;         // the result on the page
 
   const range = (o) => `${num(o.start)}–${num(o.end)}`;

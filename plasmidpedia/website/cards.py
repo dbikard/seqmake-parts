@@ -2,7 +2,7 @@
 the sign and color of that type. A post, a chat or a mail that links to a part shows it.
 
 The text is sized for a phone, where a card is about a quarter of its drawn width.
-Run after website/site.py; needs playwright and its chromium. Writes site/parts/<slug>/card.png.
+Run after plasmidpedia/website/site.py; needs playwright and its chromium. Writes site/parts/<slug>/card.png.
 
     plasmidpedia site --cards [slug ...]
 """

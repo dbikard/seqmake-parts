@@ -2,9 +2,9 @@
 
 They are made by plasmidpedia/website/swissprot.py from a Swiss-Prot release, once for each release, and kept as one tar file on
 their own branch of this repository, not in main: 50 MB that never change. The tar must match the sha256 below. Downloads
-are cached in ``~/.cache/seqmake-parts-proteins`` (or $PROTEINS_CACHE).
+are cached in ``~/.cache/plasmidpedia`` (or $PROTEINS_CACHE).
 
-Usage:  plasmidpedia site [--site site]
+``plasmidpedia site`` runs it.
 """
 from __future__ import annotations
 

@@ -21,7 +21,7 @@ from plasmidpedia.parts import part_files
 from plasmidpedia.paths import ROOT
 
 from plasmidpedia.model.genbank import is_sourced
-from plasmidpedia.check.sources import accessions
+from plasmidpedia.sources.records import accessions
 
 README = ROOT / "README.md"
 # A database deposit: an accession, or a named registry/database entry.

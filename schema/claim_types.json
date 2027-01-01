@@ -20,7 +20,11 @@
   },
 
   "claim_types": {
-    "regulation":        {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal)."},
+    "regulation":        {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "Overall control logic of a regulatory region (inducible/repressible/constitutive; the TF and signal).",
+      "value": {"type": "object", "properties": {
+        "repressor": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "the protein that turns it down, named as in regulated_by"},
+        "activator": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "the protein that turns it up, named as in regulated_by; one protein can be both"}
+      }} },
     "inducer":           {"section": "regulation_control", "datasheet_slot": true,  "applies_to": ["promoter", "operator"], "description": "The small-molecule/signal that activates or de-represses, ideally with effective concentration.",
       "value": {"type": "object", "required": ["inducer"], "properties": {
         "inducer": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "as named in schema/substances.json, a list when there are several"},

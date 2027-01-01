@@ -8,6 +8,7 @@ counted as "not stated".
     plasmidpedia facts                    # how many parts of each type state each fact
     plasmidpedia facts --missing          # the names of the facts
     plasmidpedia facts --missing color    # the parts that do not state one
+    plasmidpedia facts --fewest           # the parts with the fewest statements of any kind
 """
 from __future__ import annotations
 
@@ -135,7 +136,13 @@ def main() -> int:
     parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--missing", nargs="?", const="", metavar="FACT", help="list the parts that do not state this fact")
-    wanted, have = ap.parse_args().missing, facts(parts)
+    ap.add_argument("--fewest", action="store_true", help="list the parts with the fewest statements of any kind")
+    args = ap.parse_args()
+    if args.fewest:
+        said = sorted((len(p.get("functional_claims") or []), p["slug"]) for p in parts)
+        print("\n".join(f"{n:3}  {slug}" for n, slug in said[:60]))
+        return 0
+    wanted, have = args.missing, facts(parts)
     known = {fid: label for filters in FILTERS.values() for fid, label, _ in filters}
     if wanted is not None and wanted not in known:
         print("facts: " + ", ".join(f"{fid} ({label})" for fid, label in known.items()))

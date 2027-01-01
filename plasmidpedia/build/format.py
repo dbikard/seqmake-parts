@@ -17,10 +17,10 @@ import json
 from plasmidpedia.paths import ROOT, SCHEMA
 
 from plasmidpedia.model import key_facts
+from plasmidpedia.model.addresses import SITE_URL
 
 FORMAT = SCHEMA / "format.json"
 OUT = ROOT / "FORMAT.md"
-SITE_URL = "https://plasmidpedia.github.io"
 
 
 def _load(name: str) -> dict:

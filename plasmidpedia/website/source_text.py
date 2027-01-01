@@ -13,8 +13,8 @@ of the part. Whatever is not used is still in the text under "Details".
 
 Usage::
 
-    plasmidpedia check source-text                 # counts, and the texts with no short sentence
-    plasmidpedia check source-text --slug ColE1    # what the page of one part shows
+    plasmidpedia source-text                 # counts, and the texts with no short sentence
+    plasmidpedia source-text --slug ColE1    # what the page of one part shows
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from plasmidpedia.parts import part_files
 
 from plasmidpedia.check.descriptions import sentences
-from plasmidpedia.check.sources import IGEM, NUC, PROT, UNIPARC, UNIPROT, stated_strand
+from plasmidpedia.sources.records import IGEM, NUC, PROT, UNIPARC, UNIPROT, stated_strand
 
 
 _DB = re.compile(r"(?:GenBank|NCBI(?: RefSeq)?(?: protein)?|UniProt(?:KB)?|UniParc|Addgene(?: plasmid)?|"

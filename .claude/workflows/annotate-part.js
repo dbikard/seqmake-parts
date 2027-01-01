@@ -151,7 +151,7 @@ const SOURCE_SCHEMA = {
   type: 'object',
   properties: {
     kind: { type: 'string', enum: ['dna', 'protein'] },
-    verified: { type: 'boolean', description: 'true ONLY if an independent re-fetch matched the stored sequence (DNA: a 100%/exact source_finder hit; protein: a UniProt status of exact/canonical)' },
+    verified: { type: 'boolean', description: 'true ONLY if an independent re-fetch matched the stored sequence (DNA: a 100%/exact find-source hit; protein: a UniProt status of exact/canonical)' },
     sequence_source: { type: 'string', description: 'the citation string to store in provenance.sequence_source (accession + what it is + identity); empty if unverified' },
     accession: { type: 'string', description: 'the chosen source accession (e.g. "J01749", "UniProt:P62593")' },
     identity_pct: { type: 'number' },
@@ -506,13 +506,9 @@ const resolveResult = await agent(
   `Resolve these catalog part slugs: ${JSON.stringify(names)}. Run this EXACT command from the repo root and return the JSON it prints as your structured output (do not invent values):\n\n` +
   '```\n' +
   `cd ${REPO} && python - <<'PYEOF'\n` +
-  `import json, glob, os, sys\n` +
+  `import json, glob, os\n` +
   `NAMES = ${JSON.stringify(names)}\n` +
-  `sys.path.insert(0, 'tools')\n` +
-  `try:\n` +
-  `    import catalog_overlap as _co\n` +
-  `except Exception:\n` +
-  `    _co = None\n` +
+  `from plasmidpedia.author import overlap as _co\n` +
   `def load(slug):\n` +
   `    for st in ('validated','candidate'):\n` +
   `        p = f'parts/{st}/{slug}.json'\n` +
@@ -520,18 +516,15 @@ const resolveResult = await agent(
   `            d = json.load(open(p)); d['_status'] = st; d['_has_md'] = os.path.exists(f'parts/{st}/{slug}.md'); return d\n` +
   `    return None\n` +
   `def overlaps_for(d, nm):\n` +
-  `    if _co is None or d.get('molecule_type','DNA') == 'protein' or not d.get('sequence'):\n` +
+  `    if d.get('molecule_type','DNA') == 'protein' or not d.get('sequence'):\n` +
   `        return []\n` +
   `    rows = []\n` +
-  `    try:\n` +
-  `        for h in _co.scan(d['sequence'].upper(), exclude=d.get('slug', nm))[:6]:\n` +
-  `            bm = dict(h.get('best_match') or {})\n` +
-  `            if bm.get('subseq') and len(bm['subseq']) > 60: bm['subseq'] = bm['subseq'][:60] + '...'\n` +
-  `            row = {k2: h[k2] for k2 in ('slug','status','len','relation','est_overlap_bp','shared_kmers','q_frac','exact') if k2 in h}\n` +
-  `            if bm: row['best_match'] = bm\n` +
-  `            rows.append(row)\n` +
-  `    except Exception:\n` +
-  `        return []\n` +
+  `    for h in _co.scan(d['sequence'].upper(), exclude=d.get('slug', nm))[:6]:\n` +
+  `        bm = dict(h.get('best_match') or {})\n` +
+  `        if bm.get('subseq') and len(bm['subseq']) > 60: bm['subseq'] = bm['subseq'][:60] + '...'\n` +
+  `        row = {k2: h[k2] for k2 in ('slug','status','len','relation','est_overlap_bp','shared_kmers','q_frac','exact') if k2 in h}\n` +
+  `        if bm: row['best_match'] = bm\n` +
+  `        rows.append(row)\n` +
   `    return rows\n` +
   `out = []\n` +
   `for nm in NAMES:\n` +
@@ -619,7 +612,7 @@ async function sourceOne(part) {
     `Interpret the JSON it prints:\n` +
     `- PROTEIN: the "protein" block gives the UniProt/NCBI accession + match status. verified=true if the status is exact/canonical (or identity 100). sequence_source = its "sequence_source" string. location="n/a".\n` +
     `- DNA: "dna_sources.recommended" is the oldest reputable 100% deposit (accession + date + title). verified=true ONLY if there is a full-length 100% perfect hit (n_perfect>0 and the recommended deposit covers the whole part). Build sequence_source like "pBR322 (J01749), <what region>, 100% over ${part.sequence.length} bp". If "divergence_vs_refs" is present, read each ref's "location": exact -> cite it; "edge" -> set boundary_question=true (a boundary needs experimental grounding, not a sequence call); "internal" -> set variant_suggestion (a labelled sibling, pUC_ori-style); honor any top-level "flag" (likely-non-canonical).\n` +
-    `- If source_finder finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with python -m plasmidpedia papers request (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
+    `- If find-source finds NO 100% deposit, or a needed record is access-blocked (no-access/login/403/405): do NOT invent a source. Note the need with python -m plasmidpedia papers request (what it unblocks, barrier), set blocked=true and verified=false, and list it under "unresolved".\n` +
     `\nCANDIDATE RECORDS MAY BE LOW QUALITY — do NOT trust the stored sequence as a clean, correctly-delimited instance of the part. Migrated/auto-collected records are frequently CHIMERIC or VECTOR fragments (carrying backbone, a multiple-cloning site, restriction sites, or a foreign terminator/origin), MIS-TRIMMED (extra flanking sequence, wrong length), on the WRONG STRAND, or MISLABELED (a different element entirely). Confirm the ENTIRE stored sequence maps to the cited deposit, not just a sub-span: set full_length_match accordingly, and if any internal segment fails to align — or you find embedded cloning/restriction sites or a foreign element — record it in quality_flags and set verified=false (a sequence only partly genuine is NOT verified).\n` +
     `\nUNEXPECTED HOMOLOGY — INVESTIGATE, NEVER DISMISS. The Resolve step localized this part's sequence overlaps with other catalog parts (below). An EXACT match of ~16 bp or more does NOT occur by chance (4^16 ≈ 4e9), so every overlap is real homology that must be EXPLAINED — never written off as coincidental or "benign". For each, load the other part (parts/<status>/<slug>.json) and decide which it is: a legitimately RECURRING biological element (a common terminator/origin/promoter/RBS motif that appears in several parts → implicates="shared_biological_element"); evidence THIS record is mis-trimmed / chimeric / mislabeled (→ "this_part" + a quality_flag); or evidence the OTHER part is the bad record, e.g. it embeds a copy of an element it should not contain (→ "other_part" — a curation note; do NOT edit the other part here). Emit one homology_finding per overlap. Localize with EXACT matching on BOTH strands and trust the best_match span the Resolve step already computed; do NOT re-derive with difflib/fuzzy diff on DNA (its autojunk heuristic silently fails on a 4-letter alphabet).\n` +
     `\nResolve-computed overlaps for ${part.name} (each with a localized best_match: bp, strand, positions):\n${JSON.stringify(part.overlaps || [], null, 2)}\n` +
@@ -814,7 +807,7 @@ async function annotateOne(part) {
     `- references: dedupe; full bib (pmid, doi, authors, title, journal, year) for every cited PMID.\n` +
     `- confidence: high ONLY if the sequence is source-verified AND coordinates+citations verified. ready_to_apply=true only when every kept child verified cleanly and the sequence is verified.\n` +
     `- report_markdown: a tight, factual .md — one-line summary then ## Origin, ## Properties, ## Use, ## References (PMID/DOI links). It MUST be lab- and tool-AGNOSTIC: never name a specific lab, kit, vendor, plasmid-prep brand, or software; describe the biology and cite papers. (python -m plasmidpedia check content enforces this and will reject violations.)\n` +
-    `- recommendations: critically assess the PART ITSELF — rename (non-standard name); redelimit (boundaries; only on experimental grounding — else a 'note' that it is provisional); split (ATOMICITY: the part bundles >1 SO functional class, e.g. a promoter AND an RBS — divide into atomic parts); compose (kind:"compose"); new_part; metadata/note. The governing principle (AUTHORING "What a part is"): a part is functionally COHERENT ∧ USED AS A UNIT, and the catalog holds every granularity that independently passes both, ADDITIVELY and cross-linked — so granularity runs in BOTH directions:\n` +
+    `- recommendations: critically assess the PART ITSELF — rename (non-standard name); redelimit (boundaries; only on experimental grounding — else a 'note' that it is provisional); split (ATOMICITY: the part bundles >1 SO functional class, e.g. a promoter AND an RBS — divide into atomic parts); compose (kind:"compose"); new_part; metadata/note. The governing principle (AUTHORING "Is it a part?"): a part is functionally COHERENT ∧ USED AS A UNIT, and the catalog holds every granularity that independently passes both, ADDITIVELY and cross-linked — so granularity runs in BOTH directions:\n` +
     `    • GRANULARITY DOWN (split/extract via new_part): if a functional sub-region is COMMONLY USED ALONE (its own registry/standard ID, or literature/constructs deploying just it, or a recognized minimal/standard form — ideally ≥2 independent contexts), recommend minting it as "<slug>_<element>" while KEEPING this composite; both coexist and are cross-linked (composite lists its component, the sub-part is sub_region_of the composite). For new_part: a missing related part — a canonical variant, a cognate partner, OR such a standalone-used sub-region.\n` +
     `    • GRANULARITY UP (compose/merge): if this part plus an ADJACENT SAME-FUNCTIONAL-CLASS part are commonly deployed together AS ONE UNIT (e.g. a tandem T1+T2 double terminator used as one terminator, ≥2 independent contexts), recommend kind:"compose" to mint the composite "<wholeName>" while KEEPING the atoms, cross-linked the same way. The composite's sequence MUST be sourced FRESH from the native/canonical deposit (state the accession + the span) — NEVER assembled by concatenating member parts (that inherits member errors and drops the native junction). Only same-class ensembles compose; mixing SO classes never composes.\n` +
     `    Both directions need standalone-use EVIDENCE (cite it) and the boundary still needs experimental grounding (else provisional); default to the form already attested when usage is unproven. (A deterministic post-check drops any new_part already in the catalog.) Honest confidence; empty if well-curated.\n` +

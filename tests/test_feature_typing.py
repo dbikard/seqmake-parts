@@ -1,7 +1,7 @@
 """Feature typing: GenBank key + INSDC typing qualifier -> Sequence Ontology term.
 
 The schema accepts the INSDC vocabularies (/regulatory_class, /rpt_type,
-/mobile_element_type) on the keys that take them, and tools/so_terms.so_for
+/mobile_element_type) on the keys that take them, and ``so_for``
 derives the matching SO accession from the qualifier.
 """
 import json
@@ -43,7 +43,7 @@ def _valid(*features):
     return VALIDATOR.is_valid(_part(*features))
 
 
-# --- the schema and so_terms carry the same vocabularies --------------------
+# --- the schema and the ontology module carry the same vocabularies --------------------
 
 def test_schema_regulatory_classes_are_insdc_and_all_mapped():
     schema_classes = _QUALS["regulatory_class"]["items"]["enum"]

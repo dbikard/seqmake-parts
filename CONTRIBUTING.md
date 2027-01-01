@@ -40,7 +40,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
 5. **Run the checks.** `plasmidpedia check` rebuilds the generated files, then checks everything (a few
-   minutes; `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
+   minutes, on half of your processors; `-j 2` uses fewer, `--fast` leaves out the tests). If you changed a name or a sequence, run `plasmidpedia changes record` first.
    Commit your change with the rebuilt files. Tests that need a browser are skipped here; they run on the pull request.
 6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
@@ -56,7 +56,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 `parts/<status>/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
 
 1. Find a part that lacks the fact. For the facts that the parts list can filter by,
-   `plasmidpedia facts --missing` names them, and `--missing color` lists the parts without that one.
+   `plasmidpedia facts --missing` names them, `--missing color` lists the parts without that one, and `--fewest` those with the fewest statements of any kind.
 2. Open the paper that measured it, and add the entry:
 
    ```json
@@ -88,21 +88,27 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 
 1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
    parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
-2. Find the deposit its bases come from (GenBank, UniProt), then
-   `plasmidpedia new --help`; `--from` takes the bases from the deposit and records the source:
-   `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
-   is stored as its protein). A sequence that is only in the PDB or a paper goes in with `--sequence`, and
+2. Find the deposit its bases come from (GenBank, UniProt), and a part of the same kind in the catalog. Then
+
+   ```bash
+   plasmidpedia new --name "dif (E. coli)" --like cer --from "U00096.3:1590750..1590777:-" --pmid 11114887
+   ```
+
+   `--like` files the part as the similar one is filed. `--from` takes the bases from the deposit and records the source:
+   `ACCESSION:start..end` for DNA (`:-` at the end for the other strand), `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein
+   (a coding part is stored as its protein). Replace each `FILL IN` it leaves. A sequence that is only in the PDB or a paper goes in with `--sequence`, and
    `sequence_source` says which record or figure; look for a GenBank record that holds it too. Leave out what
    belongs to one construct: a tag, a linker, residues of the vector. If it is nearly identical to a part we have, add `--variant-of <that part>`.
 3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
    for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
    they show where the part begins and ends and which form is common. Neither is required. If several forms
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
-   rules on names, variants and overlaps; read "The model" before you choose the ends. If the records or
+   rules on names, variants and overlaps; read [Is it a part?](AUTHORING.md#1-is-it-a-part) before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
 4. A statement on what it does (`functional_claims`) needs a paper and its own words: see
    [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/candidate/` and needs no `.md` page.
-5. Then steps 5 to 7 above.
+5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit, and `plasmidpedia source-text --slug <slug>`
+   shows what the page will say of the source. Then steps 5 to 7 above.
 
 ## For AI agents
 

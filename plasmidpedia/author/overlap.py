@@ -31,19 +31,13 @@ import argparse
 import json
 import sys
 
+from plasmidpedia.model.sequence import identity_over_shorter, kmers, reverse_complement
 from plasmidpedia.parts import part_files, read_part, read_parts
-
-_COMP = str.maketrans("ACGT", "TGCA")
-
-
-def _rc(s: str) -> str:
-    return s.translate(_COMP)[::-1]
-
 
 def canon_kmers(seq: str, k: int = 16) -> set[str]:
     """Strand-independent k-mer set (each k-mer canonicalized to min(self, revcomp))."""
     s = seq.upper()
-    return {min(s[i:i + k], _rc(s[i:i + k])) for i in range(len(s) - k + 1)}
+    return {min(s[i:i + k], reverse_complement(s[i:i + k])) for i in range(len(s) - k + 1)}
 
 
 def localize(query: str, subject: str, k: int = 16) -> dict | None:
@@ -63,7 +57,7 @@ def localize(query: str, subject: str, k: int = 16) -> dict | None:
     if len(q) < k:
         return None
     best: dict | None = None
-    for oriented, strand in ((subject.upper(), 1), (_rc(subject.upper()), -1)):
+    for oriented, strand in ((subject.upper(), 1), (reverse_complement(subject.upper()), -1)):
         if len(oriented) < k:
             continue
         idx: dict[str, list[int]] = {}
@@ -94,12 +88,12 @@ def localize(query: str, subject: str, k: int = 16) -> dict | None:
 def containment(query: str, subject: str) -> str | None:
     """Exact, strand-aware containment relation of query vs subject (or None)."""
     q, s = query.upper(), subject.upper()
-    qr = _rc(q)
+    qr = reverse_complement(q)
     if q == s or qr == s:
         return "identical"
     if q in s or qr in s:
         return "contained_by"          # the whole query sits inside subject
-    if s in q or _rc(s) in q:
+    if s in q or reverse_complement(s) in q:
         return "contains"              # the whole subject sits inside query
     return None
 
@@ -140,12 +134,11 @@ def relation(query: str, subject: str, k: int = 16, min_overlap: int = 30) -> di
 
 def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0.7) -> list[dict]:
     """The protein parts at least ``min_identity`` identical to the query over the shorter of the two."""
-    from plasmidpedia.check.library import _kmers, identity_over_shorter
-    qk, hits = _kmers(query, 5), []
+    qk, hits = kmers(query, 5), []
     for jf in part_files():
         d = json.loads(jf.read_text(encoding="utf-8"))
         s = d["sequence"].upper()
-        if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & _kmers(s, 5):
+        if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & kmers(s, 5):
             continue
         if (same := identity_over_shorter(query, s, True)) >= min_identity:
             hits.append({"slug": d["slug"], "status": jf.parent.name, "len": len(s), "identity": round(same, 3)})

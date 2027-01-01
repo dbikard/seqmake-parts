@@ -28,8 +28,9 @@ def test_ncbi_params_adds_tool_and_key(monkeypatch):
 def test_requests_name_neither_the_project_nor_its_owner(monkeypatch):
     monkeypatch.delenv("CATALOG_CLIENT", raising=False)
     assert http_headers() == {"User-Agent": client_name()}
-    tools = Path(__file__).resolve().parent.parent / "tools"
-    for f in tools.glob("*.py"):
+    files = list((Path(__file__).resolve().parent.parent / "plasmidpedia").rglob("*.py"))
+    assert len(files) > 50
+    for f in files:
         for line in f.read_text(encoding="utf-8").splitlines():
             if "User-Agent" in line or line.startswith("TOOL ="):
                 assert "seqmake" not in line and "github.com" not in line, f"{f.name}: {line}"
