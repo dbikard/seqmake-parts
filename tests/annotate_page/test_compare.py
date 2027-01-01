@@ -8,6 +8,8 @@ import pytest
 
 from helpers import EXAMPLE, PUC19, ROOT, _amp, _annotate, _changed, _coded, _file, _filler, _open, _part, _protein, engine
 
+from plasmidpedia.parts import read_part
+
 
 @engine
 def test_the_files_own_features_are_compared_and_kept(page):
@@ -101,7 +103,7 @@ def test_a_gene_of_the_file_is_not_a_domain_on_the_other_strand(page):
     from Bio.SeqRecord import SeqRecord
     from Bio.Data.CodonTable import standard_dna_table
     codon = {aa: c for c, aa in sorted(standard_dna_table.forward_table.items())}
-    protein = json.loads(next(ROOT.glob("parts/*/cas9.json")).read_text(encoding="utf-8"))["sequence"]
+    protein = read_part("cas9")["sequence"]
     a = 200 + 3 * 179
     rec = SeqRecord(Seq(PUC19[:200] + "".join(codon[x] for x in protein) + "TAA" + PUC19[200:]), id="mine", name="mine",
                     annotations={"molecule_type": "DNA", "topology": "circular"})

@@ -6,6 +6,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 
+from plasmidpedia.parts import read_parts
 from plasmidpedia.build.catalog import build_agent_index
 from plasmidpedia.website.browse import hosts_list
 from plasmidpedia.website.annotate import annotate_hosts
@@ -76,8 +77,7 @@ def test_the_annotation_page_reads_a_bacterial_group_as_bacteria():
 
 def test_manifest_and_index_carry_hosts():
     parts = {p["slug"]: p for p in MANIFEST["parts"]}
-    for f in ROOT.glob("parts/*/*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))
+    for d in read_parts():
         assert parts[d["slug"]]["hosts"] == d.get("hosts", []), d["slug"]
     assert [h["id"] for h in MANIFEST["hosts"]] == list(VOCAB)
     index = build_agent_index(MANIFEST)

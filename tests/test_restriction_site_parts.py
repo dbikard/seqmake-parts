@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from plasmidpedia.parts import part_files
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE_PART = re.compile(r"^(MCS\b|BioBrick (prefix|suffix)$)", re.I)
 
@@ -19,7 +21,7 @@ def _main(path):
 
 def test_mcs_and_biobrick_parts_carry_restriction_site_term():
     missing = []
-    for p in sorted(ROOT.glob("parts/*/*.json")):
+    for p in part_files():
         d, q = _main(p)
         if d.get("molecule_type") == "protein":
             continue
@@ -29,6 +31,6 @@ def test_mcs_and_biobrick_parts_carry_restriction_site_term():
 
 
 def test_the_guarded_parts_exist():
-    labels = {_main(p)[1]["label"][0] for p in ROOT.glob("parts/*/*.json")}
+    labels = {_main(p)[1]["label"][0] for p in part_files()}
     assert {"BioBrick prefix", "BioBrick suffix"} <= labels
     assert any(l.startswith("MCS") for l in labels)

@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 from plasmidpedia.model.addresses import PART_IRI
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import read_parts
 from plasmidpedia.paths import ASSETS, PAGES, PARTS
 from xml.sax.saxutils import escape, quoteattr
 
@@ -37,8 +37,7 @@ def parts() -> list[dict]:
     """Every part long enough to be looked for: slug, name, type, color, description, sequence."""
     signs = json.loads((PAGES / "type_signs.json").read_text(encoding="utf-8"))
     out = []
-    for f in part_files():
-        p = json.loads(f.read_text(encoding="utf-8"))
+    for p in read_parts():
         protein, seq = p["molecule_type"] == "protein", p["sequence"].upper().rstrip("*")
         if len(seq) >= (MIN_PROTEIN if protein else MIN_DNA):
             main = p["features"][0]

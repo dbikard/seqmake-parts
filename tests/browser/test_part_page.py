@@ -75,7 +75,7 @@ def test_every_base_of_every_line_is_in_view(page, slug, width):
     page.wait_for_function(f"({ROWS})().rows.length > 0", timeout=60000)
     page.wait_for_timeout(900)
     seen = page.evaluate(ROWS)
-    record = json.loads(next(ROOT.glob(f"parts/*/{slug}.json")).read_text(encoding="utf-8"))
+    record = read_part(slug)
     assert "".join(r["text"] for r in seen["rows"]).upper() == record["sequence"].upper()
     assert max(r["over"] for r in seen["rows"]) <= 0.5
     assert seen["wide"] <= 0

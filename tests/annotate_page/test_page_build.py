@@ -12,6 +12,7 @@ import zipfile
 
 import pytest
 
+from plasmidpedia.parts import part_files
 from plasmidpedia import paths
 from plasmidpedia.website import annotate, layout
 from plasmidpedia.website.fetch_pyodide import closure
@@ -298,7 +299,7 @@ def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
 
 def test_page_notes_name_parts_and_sources_that_exist():
     notes = json.loads((ROOT / "data" / "page_notes.json").read_text(encoding="utf-8"))
-    slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    slugs = {f.stem for f in part_files()}
     assert set(notes["forms"]) <= slugs
 
 

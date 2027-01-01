@@ -23,11 +23,10 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import json
 import re
 
 from plasmidpedia.model.sequence import reverse_complement
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import read_parts
 from plasmidpedia.sources.records import accessions, fetch, stated_strand
 from plasmidpedia.sources.web import load_env
 
@@ -88,8 +87,7 @@ def main() -> int:
     from plasmidpedia.model.genbank import is_sourced
 
     n = fails = warns = 0
-    for jf in part_files():
-        data = json.loads(jf.read_text(encoding="utf-8"))
+    for data in read_parts():
         if a.slug and data["slug"] not in a.slug:
             continue
         if not is_sourced(data):

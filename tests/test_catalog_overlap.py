@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 
+from plasmidpedia.parts import read_part
 from plasmidpedia.author.overlap import canon_kmers, containment, localize, relation, scan
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,14 +64,14 @@ def test_relation_none_when_unrelated():
 
 
 def test_relation_near_identical_real_data():
-    cole1 = json.loads((ROOT / "parts/validated/ColE1_589.json").read_text())["sequence"]   # same 589 bp span
-    puc = json.loads((ROOT / "parts/candidate/pUC_ori_589.json").read_text())["sequence"]
+    cole1 = read_part("ColE1_589")["sequence"]   # same 589 bp span
+    puc = read_part("pUC_ori_589")["sequence"]
     r = relation(puc, cole1, k=16)
     assert r and r["relation"] == "near_identical" and r["q_frac"] > 0.9
 
 
 def test_scan_surfaces_sibling_in_real_catalog():
-    puc = json.loads((ROOT / "parts/candidate/pUC_ori_589.json").read_text())["sequence"]
+    puc = read_part("pUC_ori_589")["sequence"]
     hits = scan(puc, exclude="pUC_ori_589")
     cole1 = next((h for h in hits if h["slug"] == "ColE1_589"), None)
     assert cole1 is not None and cole1["relation"] == "near_identical"

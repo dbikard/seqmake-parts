@@ -1,13 +1,13 @@
 """/residue_numbering says how the literature counts a protein's residues: "start[-end]:offset", counted from 1 in our own
 sequence; published number = position + offset. A wrong offset misnames every change, so it must agree with the part's marks."""
-import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.parts import read_parts
 from plasmidpedia.model.residue_numbering import explained, published, ranges, scheme
 
-PARTS = [json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "parts").glob("*/*.json")]
+PARTS = list(read_parts())
 NUMBERED = {p["slug"]: p for p in PARTS if p["features"][0]["qualifiers"].get("residue_numbering")}
 
 

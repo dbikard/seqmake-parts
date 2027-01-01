@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from plasmidpedia.parts import read_part
+
 ROOT = Path(__file__).resolve().parents[2]
 
 SEQUENCE = """() => {
@@ -172,7 +174,7 @@ def test_a_part_goes_by_its_own_name_on_the_map_and_in_the_list(viewer):
     import json
     import random
     code = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
-    prot = list(json.loads(next((ROOT / "parts").glob("*/mCherry.json")).read_text())["sequence"].rstrip("*"))
+    prot = list(read_part("mCherry")["sequence"].rstrip("*"))
     name = "Fast-FT"
     changes = json.loads((ROOT / "data" / "named_proteins.json").read_text(encoding="utf-8"))["proteins"][name]["changes"]
     for c in changes:
@@ -196,9 +198,8 @@ def test_a_part_goes_by_its_own_name_on_the_map_and_in_the_list(viewer):
 def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_sub_feature(viewer):
     """On PX459 nothing said that Cas9, T2A and pac are one protein, the SpCas9 card showed no domains, a click on the
     fusion opened nothing, and the core of the lac promoter had a card beside the lac promoter's own."""
-    import json
     import random
-    seq = lambda slug: json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"].upper()
+    seq = lambda slug: read_part(slug)["sequence"].upper()
     codon = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
     coding = lambda slug: "".join(codon[x] for x in seq(slug).rstrip("*"))
     rnd = random.Random(2)

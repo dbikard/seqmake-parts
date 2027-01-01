@@ -1,16 +1,17 @@
 """The search box takes a sequence as well as a name: it says which part it is, which parts hold it, or annotates it."""
-import json
 import random
 from pathlib import Path
 
 import pytest
+
+from plasmidpedia.parts import read_part
 
 ROOT = Path(__file__).resolve().parents[2]
 FLIP = str.maketrans("ACGT", "TGCA")
 
 
 def seq(slug):
-    return json.loads(next((ROOT / "parts").glob(f"*/{slug}.json")).read_text(encoding="utf-8"))["sequence"]
+    return read_part(slug)["sequence"]
 
 
 def pad(n, seed=1):

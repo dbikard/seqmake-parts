@@ -5,11 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+from plasmidpedia.parts import read_parts
 from plasmidpedia.model.part_types import chip_label
 from plasmidpedia.check.schema import _part_type_problems, part_types
 
 VOCAB = part_types()
-PARTS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "parts").glob("*/*.json"))]
+PARTS = list(read_parts())
 
 
 def _record(key, part_type, **qualifiers):

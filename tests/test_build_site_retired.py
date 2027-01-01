@@ -1,6 +1,7 @@
 """a retired part's permanent IRI still resolves to a page."""
 
 
+from plasmidpedia.parts import part_files
 from plasmidpedia.website.browse import retired_page
 
 ENTRY = {"slug": "Pold", "name": "Pold", "retired": "2026-11-30", "replaced_by": "Pa",
@@ -23,7 +24,7 @@ def test_every_former_slug_leads_to_a_part():
     import json
     from plasmidpedia.paths import ROOT
     from plasmidpedia.website.browse import renamed_slugs
-    parts = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    parts = {f.stem for f in part_files()}
     retired = set(json.loads((ROOT / "data" / "retired.json").read_text(encoding="utf-8")))
     gone = {old: new for old, new in renamed_slugs().items() if new not in parts | retired}
     assert gone == {}

@@ -7,6 +7,7 @@ from pathlib import Path
 from Bio import SeqIO
 
 
+from plasmidpedia.parts import part_files, read_part
 from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
 from plasmidpedia.check.schema import problems
 
@@ -109,14 +110,14 @@ def test_all_json_valid_against_schema():
 def test_camv_polya_parts_read_towards_the_polyadenylation_signal():
     """pCAMBIA carries the element on the bottom strand, beside a leftward hygromycin gene."""
     for slug in ("CaMV_polyA_signal", "CaMV_polyA_signal_177"):
-        seq = json.loads((ROOT / "parts" / "candidate" / f"{slug}.json").read_text(encoding="utf-8"))["sequence"].upper()
+        seq = read_part(slug)["sequence"].upper()
         assert "AATAAA" in seq
 
 
 def test_a_resistance_is_told_in_the_gb():
     """seqmake bundles the .gb files only, and reads a plasmid's resistances from them."""
     import json
-    for f in sorted((ROOT / "parts").glob("*/*.json")):
+    for f in part_files():
         d = json.loads(f.read_text(encoding="utf-8"))
         assert (f'/marker="{d["marker"]}"' if d.get("marker") else "") in f.with_suffix(".gb").read_text(encoding="utf-8"), f.stem
         if d.get("part_type") == "resistance" and not d.get("marker"):

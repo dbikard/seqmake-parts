@@ -5,7 +5,9 @@ import re
 
 import pytest
 
-from helpers import ROOT, _annotate, _changed, _coded, _filler, _open, _orfs, _part, _protein, _turned, engine
+from helpers import _annotate, _changed, _coded, _filler, _open, _orfs, _part, _protein, _turned, engine
+
+from plasmidpedia.parts import read_part
 
 
 @engine
@@ -76,7 +78,7 @@ def test_a_broken_gene_is_not_called_another_form_in_one_frame(page):
 
 @engine
 def test_a_frame_does_not_start_inside_its_promoter(page):
-    cmv = json.loads(next((ROOT / "parts").glob("*/CMV_pcDNA3_form.json")).read_text())["sequence"].upper()
+    cmv = read_part("CMV_pcDNA3_form")["sequence"].upper()
     for gap in ("GCTAGCCACC", "GCTAGCCACCG", "GCTAGCCACCGC"):
         r = _annotate(page, _filler(300, 411) + cmv + gap + _open(300, 9) + "TAA" + _filler(300, 412))
         assert max(g["orf_aa"] for g in r["insights"]["unexplained"]) <= 301

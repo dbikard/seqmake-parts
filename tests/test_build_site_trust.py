@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from plasmidpedia.parts import part_files
 from plasmidpedia.website import annotate, browse, claims, part_page
 
 CLAIM = {"label": "x", "type": "mechanism", "analysis_status": "pending",
@@ -60,7 +61,7 @@ def test_a_sentence_does_not_end_at_an_abbreviation():
 
 def test_no_description_stops_mid_sentence():
     import re
-    for f in ROOT.glob("parts/*/*.json"):
+    for f in part_files():
         d = json.loads(f.read_text(encoding="utf-8"))["description"].strip()
         assert len(d.split()) >= 4 and not re.search(r"(\bet al\.|\be\.g\.|\bi\.e\.|\.\.\.|…)$", d), f.stem
         assert d.count("(") == d.count(")"), f.stem

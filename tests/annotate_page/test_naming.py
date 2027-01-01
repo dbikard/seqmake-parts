@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+from plasmidpedia.parts import read_part
 from plasmidpedia.website import annotate, stories
 from helpers import EXAMPLE, ROOT, WAITS, _amp, _annotate, _changed, _coded, _filler, _part, _protein, _turned, engine
 
@@ -276,7 +277,7 @@ def test_names_are_compared_word_by_word(page):
 
 def test_the_protein_of_the_worm_gfp_has_its_name():
     named = json.loads((ROOT / "data" / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
-    part = json.loads(next(ROOT.glob("parts/*/GFP_Fire_introns.json")).read_text())
+    part = read_part("GFP_Fire_introns")
     exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
     from Bio.Seq import Seq
     assert str(Seq(exons).translate()).rstrip("*") == _changed(named["part"], *named["changes"]).rstrip("*")
