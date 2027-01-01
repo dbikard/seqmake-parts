@@ -12,7 +12,7 @@ everything else, and GitHub Pages serves the result.
 ```
 written by people and their agents        plasmidpedia build           plasmidpedia site
 
-parts/<status>/<slug>.json  ───────►  <slug>.gb
+parts/<slug>.json  ────────────────►  <slug>.gb
 stories/  data/  schema/    ───────►  catalog.json, index.json, llms.txt ──┬──►  site/
 contributors/               ───────►  catalog.ttl, catalog.jsonld  ────────┤
 website/                    ───────────────────────────────────────────────┘

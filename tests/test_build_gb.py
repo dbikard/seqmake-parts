@@ -35,7 +35,7 @@ def test_write_gb_matches_text(tmp_path):
     data = _sample()
     out = tmp_path / "Ptest.gb"
     write_gb_from_json(data, out)
-    assert out.read_text(encoding="utf-8") == gb_text_from_json(data)
+    assert out.read_text(encoding="utf-8") == gb_text_from_json(data, documented=False)
 
 
 def test_generated_gb_is_parseable_and_faithful(tmp_path):

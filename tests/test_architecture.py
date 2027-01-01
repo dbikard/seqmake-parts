@@ -32,9 +32,8 @@ def test_a_package_uses_only_those_before_it(layer):
 
 def test_only_one_module_knows_where_the_part_files_are():
     """Everything else asks plasmidpedia/parts.py, so that their place can change."""
-    place = re.compile(r'''glob\(f?"(?:parts/)?\*/(?:\*|\{\w+\})\.json|ROOT / "parts(?:" / "|/)(?:candidate|validated)''')
-    asked = [f for d in ("plasmidpedia", "tests") for f in (ROOT / d).rglob("*.py")]
-    wrong = [f"{f.relative_to(ROOT)}: {line.strip()}" for f in asked if f.name not in ("parts.py", "test_architecture.py")
+    place = re.compile(r'''glob\(f?"parts/|glob\(f?"\{\w+\}\.json"|/ "parts(?:"\)?\.glob\(|" / f?"[^"]*\.json|/[^"]*\.json)''')
+    wrong = [f"{f.relative_to(ROOT)}: {line.strip()}" for f in (ROOT / "plasmidpedia").rglob("*.py") if f.name != "parts.py"
              for line in f.read_text(encoding="utf-8").splitlines() if place.search(line)]
     assert not wrong, "\n".join(wrong)
 

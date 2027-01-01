@@ -6,9 +6,8 @@ For people who add many parts, merge the work of others, or make a release. For 
 
 ## Where a part goes
 
-A new part goes in `parts/candidate/`. When it also gets a longer text, `<slug>.md` (Origin, Properties, Use, References), all its
-files move to `parts/validated/`. The folder says only that: it does not say how far the part was checked. Each statement says that
-for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
+Every part is in `parts/`: `<slug>.json`, the `<slug>.gb` built from it and, for some, a longer text `<slug>.md` (Origin, Properties,
+Use, References). How far a part was checked is not one grade: each statement says it for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
 
 ## Merging a change
 
@@ -19,7 +18,7 @@ of a generated file, and the check rebuilds it from both.
 ## What a part may not mention
 
 Part content is **lab-agnostic and tool-agnostic** — it describes what a part
-*is*. `plasmidpedia check content` enforces this over the canonical `parts/**/*.json`
+*is*. `plasmidpedia check content` enforces this over the canonical `parts/*.json`
 (including the `functional_claims` prose that lives only there), the generated
 `*.gb`, and the curated `*.md`, and it must pass before a push (it runs in CI and
 as a `pre-push` hook). A part record must not:

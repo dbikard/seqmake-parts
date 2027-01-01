@@ -58,14 +58,14 @@ feed it to the Source phase. Never make the contributor write JSON.
 - **Never clobber verified knowledge.** Merges are additive: a not-yet-`cross_checked`
   claim may be overwritten, but a verified (`cross_checked`) claim is immutable (a
   differing proposal is appended as a flagged `<id>__v2` that supersedes it) and a
-  validated `.md` is never touched. `python -m plasmidpedia merge-part` enforces this.
+  curated `.md` is never touched. `python -m plasmidpedia merge-part` enforces this.
 
 ## Procedure
 
 1. **Classify (dedup → axis 1; structure → axis 2; coherence+granularity → axis 3).**
    Search `catalog.json` / `parts/` for the slug + synonyms and run
    `python -m plasmidpedia overlap --slug <slug>` (or `--seq`) to catch sequence overlap.
-   Result → **new | candidate | validated** (drives the write/merge policy). Note
+   Result → **new | existing** (drives the write/merge policy). Note
    structure — DNA-with-geometry / a related cluster / protein-CDS — which only selects
    *which engine machinery fires*, never whether verification runs. Apply AUTHORING's
    *Is it a part?* (functional coherence ∧ standalone use): **(a) coherence** — is this
@@ -97,19 +97,19 @@ feed it to the Source phase. Never make the contributor write JSON.
    - **new** → scaffold with `python -m plasmidpedia new` (which stamps the SO `db_xref` via
      `plasmidpedia/model/ontology.py`), then apply the proposal's `features` / `references` /
      `provenance.sequence_source` / `functional_claims`. Write the curated
-     `parts/validated/<slug>.md` and place the `.json` in `validated/` when the record
+     `parts/<slug>.md` when the record
      clears the completeness bar (sourced provenance, SO-typed main feature, ≥1
-     reference, ≥1 functional_claim, non-empty `.md`); else leave it a **candidate**.
-   - **candidate / validated** → write the proposal as a *proposed overlay* to
+     reference, ≥1 functional_claim, non-empty `.md`); else leave the page out.
+   - **existing** → write the proposal as a *proposed overlay* to
      `/tmp/<slug>.proposed.json` (only what you're contributing — typically
      `functional_claims` with stable type-derived ids, new `references`, `provenance`;
      `features` only if deliberately re-annotating). **Dry-run** then persist:
      ```bash
-     python -m plasmidpedia merge-part --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json   # report
-     python -m plasmidpedia merge-part --into parts/<status>/<slug>.json --proposed /tmp/<slug>.proposed.json --write
+     python -m plasmidpedia merge-part --into parts/<slug>.json --proposed /tmp/<slug>.proposed.json   # report
+     python -m plasmidpedia merge-part --into parts/<slug>.json --proposed /tmp/<slug>.proposed.json --write
      ```
      Read the report; surface every `flagged_superseding`. A **sequence mismatch is a
-     hard error** — fix the sourcing, don't force it. Never touch a validated `.md`.
+     hard error** — fix the sourcing, don't force it. Never touch a curated `.md`.
    - **coding parts:** run `python -m plasmidpedia uniprot <slug>` after writing.
 
 4. **Act on curation recommendations.** The engine's *verified* recommendations

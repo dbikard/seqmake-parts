@@ -8,7 +8,7 @@ export const meta = {
   ],
 }
 
-// args = array of validated-part slugs to cross-check. Defaults to a diverse sample.
+// args = array of part slugs to cross-check. Defaults to a diverse sample.
 const DEFAULT_SLUGS = ['tetR_tetA_promoters', 'MBP', '6xHis', 'FLAG', 'T7lac', 'PtetA']
 let raw = args
 if (typeof raw === 'string') { try { raw = JSON.parse(raw) } catch (e) { raw = null } }
@@ -88,7 +88,7 @@ const VERDICT_SCHEMA = {
   },
 }
 
-const LISTER_PROMPT = (slug) => `Read parts/validated/${slug}.json, or parts/candidate/${slug}.json if it is not there. Return its "functional_claims"
+const LISTER_PROMPT = (slug) => `Read parts/${slug}.json. Return its "functional_claims"
 as a payload for downstream verification. For each claim emit ONLY: claim_id, claim_type (its "type"),
 claim_label (its "label"), claim_value (its "value"), and asserted_source (its "source" object verbatim —
 keep pmid/doi/url/quote/quote_source/figure/table/page/section).
@@ -122,7 +122,7 @@ PROCEDURE:
    paper is in the local store, INSPECT the figure: find its page in the .txt, then
      python -m plasmidpedia papers render --pmid <pmid> --doi <doi> --pages <page>
    and Read the resulting PNG (or Read the PDF path from \`resolve --pdf\` at that page range). For a
-   structural/sequence claim you may also re-derive from the part's sequence (read parts/*/${slug}.json
+   structural/sequence claim you may also re-derive from the part's sequence (read parts/${slug}.json
    for the sequence only).
 4. TYPE the claim. Read schema/claim_types.json (the controlled vocabulary). Set claim_type to the canonical
    type this claim SHOULD have. Re-type generic/wrong types — a bare "function" or a "strength" that is really a

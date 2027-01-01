@@ -1,7 +1,7 @@
 # Reviewing a part's page
 
 A part's page is its JSON text (`description`, the feature `note`s,
-`provenance.sequence_source`, `provenance.closest_deposit`) and, for a validated
+`provenance.sequence_source`, `provenance.closest_deposit`) and, for a documented
 part, its `.md`. Review checks that text against an agreed list of criteria and
 fixes it through a guarded tool. Any coding agent or person can do it: the
 contract is two files, and nothing here needs Claude.
@@ -119,8 +119,8 @@ it too. To reject one, delete it and bump the version.
 
 > You review one part page of the DNA parts catalog against
 > `schema/review_criteria.json` (read every criterion, agreed and proposed).
-> Read `parts/<status>/<slug>.json` (not the sequence) and, if it exists,
-> `parts/validated/<slug>.md`, and run `plasmidpedia check text --part <slug>`
+> Read `parts/<slug>.json` (not the sequence) and, if it exists,
+> `parts/<slug>.md`, and run `plasmidpedia check text --part <slug>`
 > for the mechanical findings. Judge each criterion from the page and, where a
 > criterion needs it, the records it cites (the `sequence_source` accession, the
 > PMIDs). For each failure emit a finding as in

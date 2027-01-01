@@ -7,27 +7,27 @@ PROMOTER = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"  # 46 bp, no long OR
 OPERATOR = "AATTGTGAGCGGATAACAATT"                             # 21 bp
 
 
-def _part(slug, seq, ftype="promoter", status="candidate", synonyms=(), children=(),
+def _part(slug, seq, ftype="promoter", documented=False, synonyms=(), children=(),
           protein=False, refs=False, **links):
     q = {"label": [slug], "synonym": list(synonyms), **{k: [v] for k, v in links.items()}}
     feats = [{"type": ftype, "start": 0, "end": len(seq), "strand": 1, "qualifiers": q}]
     feats += [{"type": (c[4] if len(c) > 4 else "protein_bind"), "start": c[1], "end": c[2], "strand": 1,
                "qualifiers": {"label": [c[0]], "parent": [c[3] or slug]}}
               for c in children]
-    return status, {"slug": slug, "molecule_type": "protein" if protein else "DNA",
+    return documented, {"slug": slug, "molecule_type": "protein" if protein else "DNA",
                     "sequence": seq, "features": feats,
                     "references": [{"title": "t"}] if refs else []}
 
 
 def _catalog(tmp_path, *parts, manifest=True):
-    for status, d in parts:
-        (tmp_path / "parts" / status).mkdir(parents=True, exist_ok=True)
-        (tmp_path / "parts" / status / f"{d['slug']}.json").write_text(json.dumps(d))
-        if status == "validated":
-            (tmp_path / "parts" / status / f"{d['slug']}.md").write_text("A page.")
-    rows = [{"slug": d["slug"], "name": d["slug"], "status": st,
+    for documented, d in parts:
+        (tmp_path / "parts").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "parts" / f"{d['slug']}.json").write_text(json.dumps(d))
+        if documented:
+            (tmp_path / "parts" / f"{d['slug']}.md").write_text("A page.")
+    rows = [{"slug": d["slug"], "name": d["slug"],
              "synonyms": d["features"][0]["qualifiers"]["synonym"],
-             "sourced": bool(d["references"])} for st, d in parts]
+             "sourced": bool(d["references"])} for _, d in parts]
     for f in ("catalog.json", "index.json"):
         (tmp_path / f).write_text(json.dumps({"parts": rows if manifest else rows[1:]}))
     return findings(tmp_path)
@@ -129,14 +129,14 @@ def test_orf_short_and_subfeature_fail(tmp_path):
 
 
 def test_every_piece_of_a_part_says_what_it_is_in(tmp_path):
-    status, d = _part("Pa", PROMOTER, children=[("-10", 40, 50, None)])
+    documented, d = _part("Pa", PROMOTER, children=[("-10", 40, 50, None)])
     del d["features"][1]["qualifiers"]["parent"]
-    out = _catalog(tmp_path, (status, d))
+    out = _catalog(tmp_path, (documented, d))
     assert len(out) == 1 and "names no parent" in out[0]
 
 
 def test_manifest_and_status_fail(tmp_path):
-    out = _catalog(tmp_path, _part("Pa", PROMOTER, status="validated"),
+    out = _catalog(tmp_path, _part("Pa", PROMOTER, documented=True),
                    _part("Pb", OPERATOR + "GGCC"), manifest=False)
     assert _kinds(out) == ["[manifest]", "[status]"]
 
@@ -147,13 +147,13 @@ def test_predicted_boxes_must_be_what_the_criteria_give(tmp_path):
     seq = "GGATCCAAATAAAAAACTAGTTTGACAAATAACTCTATCAATGATATAATGTCAAC"   # 56 bp
 
     def promoter(boxes, label_suffix=" (predicted)", ev="predicted"):
-        status, d = _part("Ptest", seq)
+        documented, d = _part("Ptest", seq)
         for lab, start, kind in boxes:
             d["features"].append({"type": "regulatory", "start": start, "end": start + 6,
                                   "strand": 1, "qualifiers": {
                                       "label": [lab + label_suffix], "parent": ["Ptest"],
                                       "regulatory_class": [kind], "evidence": [ev]}})
-        return status, d
+        return documented, d
 
     good = [("-35", 21, "minus_35_signal"), ("-10", 44, "minus_10_signal")]
     assert _catalog(tmp_path, promoter(good)) == []
@@ -162,9 +162,9 @@ def test_predicted_boxes_must_be_what_the_criteria_give(tmp_path):
     assert _kinds(_catalog(tmp_path / "b", promoter(good, label_suffix=""))) == ["[evidence]"]
     assert _kinds(_catalog(tmp_path / "c", promoter(good, ev="experimental"))) == ["[evidence]"]
     weak = "A" * 21 + "TTGTCC" + seq[27:44] + "TAGAGT" + seq[50:]          # 3/6 and 4/6
-    status, d = promoter(good)
+    documented, d = promoter(good)
     d["sequence"] = weak
-    assert _kinds(_catalog(tmp_path / "d", (status, d))) == ["[evidence]"]
+    assert _kinds(_catalog(tmp_path / "d", (documented, d))) == ["[evidence]"]
 
 
 def _retired(tmp_path, entries):
@@ -199,11 +199,11 @@ def test_retired_entry_needs_a_reason_and_an_iso_date(tmp_path):
 
 
 def test_a_vendor_map_is_not_a_sequence_source(tmp_path):
-    status, d = _part("Pa", PROMOTER, refs=True)  # refs: the fixture manifest says sourced
+    documented, d = _part("Pa", PROMOTER, refs=True)  # refs: the fixture manifest says sourced
     d["provenance"] = {"sequence_source": "pDONR221 (SnapGene map), positions 1-46"}
-    assert _kinds(_catalog(tmp_path, (status, d))) == ["[source]"]
+    assert _kinds(_catalog(tmp_path, (documented, d))) == ["[source]"]
     d["provenance"] = {"sequence_source": "J01830 1546..1591"}
-    assert _catalog(tmp_path, (status, d)) == []
+    assert _catalog(tmp_path, (documented, d)) == []
 
 
 def test_a_name_must_not_read_as_a_change_token():
@@ -241,18 +241,18 @@ O1 = "ACTCTATCATTGATAGAGT"
 
 
 def _operator_part(slug="tetO1", seq=O1):
-    status, d = _part(slug, seq, ftype="protein_bind")
+    documented, d = _part(slug, seq, ftype="protein_bind")
     d["features"][0]["qualifiers"]["db_xref"] = ["SO:0000057"]
-    return status, d
+    return documented, d
 
 
 def _promoter_with(label, start, seq, component=True, strand=1, ftype="protein_bind"):
-    status, d = _part("Pop", seq)
+    documented, d = _part("Pop", seq)
     d["features"].append({"type": ftype, "start": start, "end": start + 19, "strand": strand,
                           "qualifiers": {"label": [label], "parent": ["Pop"]}})
     if component:
         d["features"][0]["qualifiers"]["component"] = ["tetO1"]
-    return status, d
+    return documented, d
 
 
 def test_an_operator_subfeature_must_copy_its_canonical_part(tmp_path):

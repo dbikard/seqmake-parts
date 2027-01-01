@@ -2,7 +2,7 @@
 
 The deterministic first step of the authoring workflow (see ``AUTHORING.md``):
 given a name, feature type and a sequence sourced from a cited reference, it
-writes ``parts/<status>/<slug>.json`` with the boilerplate filled in correctly
+writes ``parts/<slug>.json`` with the boilerplate filled in correctly
 (schema version, slug/locus, molecule type, the main feature with its Sequence
 Ontology ``db_xref``). The author then adds sub-features, references, and
 functional_claims, and — to validate the part — a sibling ``<slug>.md``.

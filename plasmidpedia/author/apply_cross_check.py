@@ -316,7 +316,7 @@ def main() -> None:
 
     for slug in sorted(by_part):
         path = part_file(slug)
-        report.append(f"\n{slug}  ({path.parent.name if path else 'NOT FOUND'})")
+        report.append(f"\n{slug}  ({'found' if path else 'NOT FOUND'})")
         if path is None:
             summary["skipped"] += len(by_part[slug])
             report.append("  SKIP (part file not found)")

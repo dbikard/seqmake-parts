@@ -175,22 +175,21 @@ def is_sourced(data: dict) -> bool:
     return bool(src and "FILL IN" not in src)
 
 
-def gb_text_from_json(data: dict, status: str | None = None) -> str:
+def gb_text_from_json(data: dict, documented: bool | None = None) -> str:
     """The GenBank text for a part-JSON dict (with the catalog SOURCE convention).
 
     Stamps the part's permanent catalog IRI into the record COMMENT so the
     downloadable .gb is self-identifying. The IRI is derived from the slug (so it
-    is not stored in the JSON spine, only projected here). With ``status`` (the
-    part's directory, ``validated`` or ``candidate``) a second COMMENT line
-    carries the curation status and whether the sequence is sourced, e.g.
-    ``Catalog status: candidate, unsourced``, so a consumer of the .gb alone
-    can tell a curated part from a bare candidate."""
+    is not stored in the JSON spine, only projected here). With ``documented``
+    (whether the part has a longer page) a second COMMENT line says so, and
+    whether the sequence is sourced, in the fixed words other programs read:
+    ``Catalog status: validated, sourced`` has a page, ``candidate`` has none."""
     rec = json_to_record(data)
     slug = data.get("slug") or rec.id or rec.name
     if slug:
         lines = [f"Permanent catalog identifier: {PART_IRI}{slug}"]
-        if status:
-            lines.append(f"Catalog status: {status}, "
+        if documented is not None:
+            lines.append(f"Catalog status: {'validated' if documented else 'candidate'}, "
                          f"{'sourced' if is_sourced(data) else 'unsourced'}")
         rec.annotations["comment"] = "\n".join(lines)
     buf = io.StringIO()
@@ -199,6 +198,5 @@ def gb_text_from_json(data: dict, status: str | None = None) -> str:
 
 
 def write_gb_from_json(data: dict, path: Path) -> None:
-    """Write the .gb; the status is the part's directory (validated/candidate)."""
-    status = path.parent.name if path.parent.name in ("validated", "candidate") else None
-    path.write_text(gb_text_from_json(data, status), encoding="utf-8")
+    """Write the .gb of a part; its longer page, if any, stands beside it."""
+    path.write_text(gb_text_from_json(data, path.with_suffix(".md").exists()), encoding="utf-8")

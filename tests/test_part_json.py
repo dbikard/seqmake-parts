@@ -11,7 +11,7 @@ from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
 from plasmidpedia.parts import as_written, part_files, read_part
 
 ROOT = Path(__file__).resolve().parent.parent
-GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "**" / "*.gb"), recursive=True))
+GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "*.gb")))
 
 
 def test_every_part_has_canonical_json():
@@ -30,7 +30,7 @@ def test_json_round_trips_to_committed_gb():
     mismatched = []
     for gb in GB_FILES:
         data = json.loads(Path(gb).with_suffix(".json").read_text(encoding="utf-8"))
-        if gb_text_from_json(data, Path(gb).parent.name) != Path(gb).read_text(encoding="utf-8"):
+        if gb_text_from_json(data, Path(gb).with_suffix(".md").exists()) != Path(gb).read_text(encoding="utf-8"):
             mismatched.append(gb)
     assert not mismatched, f"JSON->.gb drift: {mismatched[:5]}"
 
@@ -45,7 +45,7 @@ def test_record_json_record_is_faithful():
             encoding="utf-8")).get("provenance", {})
         buf = io.StringIO(); SeqIO.write([rec], buf, "genbank")
         # the regenerated text matches a plain SeqIO write (modulo SOURCE dot)
-        assert gb_text_from_json(data, Path(gb).parent.name) == buf.getvalue().replace(
+        assert gb_text_from_json(data, Path(gb).with_suffix(".md").exists()) == buf.getvalue().replace(
             "SOURCE      \n", "SOURCE      .\n")
 
 

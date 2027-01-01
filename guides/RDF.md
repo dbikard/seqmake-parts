@@ -22,7 +22,7 @@ graph, and `plasmidpedia/check/shapes.ttl` + the tests pin the same IRIs.
 
 ## Canonical record & build pipeline
 
-The authored source of truth for each part is `parts/<status>/<slug>.json` — a
+The authored source of truth for each part is `parts/<slug>.json` — a
 full-fidelity record (every GenBank feature + qualifier verbatim, all references,
 the sequence) plus the home for the functional-knowledge layer
 (`functional_claims` with their verification lifecycle / `provenance`). It is validated against
@@ -98,7 +98,7 @@ when there is one. Its IRI resolves to a page saying the same.
 | Synonyms | `skos:altLabel` |
 | Citations | `dcterms:references` → PubMed/DOI URI |
 | Collections | `sbol:Collection` + `sbol:member` |
-| Curation status, slug, source accession | `cat:curationStatus`, `cat:slug`, `cat:sourceAccession` |
+| Slug, source accession | `cat:slug`, `cat:sourceAccession` |
 
 The exact IRIs are written in `plasmidpedia/build/rdf.py` from the
 official **pySBOL3** constants (e.g. `sbol3.SBO_DNA`, `sbol3.IUPAC_DNA_ENCODING`,
@@ -145,7 +145,7 @@ transposase, or an att site and its integrase. It is emitted on both.
     sbol:hasSequence :PphlF_sequence ;
     sbol:hasFeature :PphlF_feature_2 , :PphlF_sub_PhlF ;
     sbol:hasInteraction :PphlF_interaction_PhlF ;
-    cat:curationStatus "validated" ; cat:regulatedBy :PhlF ;
+    cat:regulatedBy :PhlF ;
     dcterms:references pubmed:24316737 , pubmed:27034378 .
 
 :PphlF_sequence a sbol:Sequence ;

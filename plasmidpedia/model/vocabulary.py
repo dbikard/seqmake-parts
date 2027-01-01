@@ -16,7 +16,6 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "slug": ("value", "slug", "The part's name in links and file names."),
     "partType": ("value", "part type", "The one plain word a part is filed under, from schema/part_types.json."),
     "subtype": ("value", "subtype", "A narrower kind the part belongs to, from the list of its part type in schema/part_types.json."),
-    "curationStatus": ("value", "curation status", "'validated' when the part has a page written at length, 'candidate' otherwise."),
     "documented": ("value", "documented", "Whether the part has a page written at length."),
     "retired": ("value", "retired on", "The day a part was withdrawn."),
     "sourceAccession": ("value", "source accession", "The public record a sequence comes from, as database:accession."),

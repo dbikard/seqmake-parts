@@ -142,7 +142,7 @@ def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0
         if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & kmers(s, 5):
             continue
         if (same := identity_over_shorter(query, s, True)) >= min_identity:
-            hits.append({"slug": d["slug"], "status": jf.parent.name, "len": len(s), "identity": round(same, 3)})
+            hits.append({"slug": d["slug"], "len": len(s), "identity": round(same, 3)})
     return sorted(hits, key=lambda h: -h["identity"])
 
 

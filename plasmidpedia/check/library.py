@@ -2,7 +2,7 @@
 
 The catalog is a *matching library*: a tool that annotates plasmids names every
 span that matches a part. A defect in the library therefore becomes a wrong
-name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
+name on many plasmids. This gate checks, over the canonical ``parts/*.json``:
 
   names       every name and synonym belongs to one part (case-insensitive);
   duplicate   no two parts are identical or >= 98% identical over the shorter
@@ -25,7 +25,7 @@ name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
               (that every feature lies inside the part's own sequence is checked
               by ``check/schema.py``, which CI runs just before this);
   manifest    ``catalog.json`` and ``index.json`` list exactly the part files,
-              with the same name, synonyms, status and ``sourced`` flag;
+              with the same name, synonyms and ``sourced`` flag;
   evidence    a sub-feature's ``evidence`` is ``experimental`` (and cites a
               source) or ``predicted``; a predicted -35/-10 pair is exactly the
               one ``author/promoter_boxes.py`` derives from the part's sequence, and
@@ -409,8 +409,7 @@ def check_manifest(parts: list[dict], root: Path = ROOT) -> list[str]:
             out.append(f"[manifest] {fname}: {slug} {where}")
         for slug in sorted(set(want) & set(listed)):
             p, e = want[slug], listed[slug]
-            for key, val in (("name", p["name"]), ("synonyms", p["synonyms"]),
-                             ("status", "validated" if p["documented"] else "candidate"), ("sourced", p["sourced"])):
+            for key, val in (("name", p["name"]), ("synonyms", p["synonyms"]), ("sourced", p["sourced"])):
                 if e.get(key, [] if key == "synonyms" else None) != val:
                     out.append(f"[manifest] {fname}: {slug} {key} {e.get(key)!r} != part file {val!r}")
     return out

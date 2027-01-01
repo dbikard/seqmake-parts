@@ -26,8 +26,8 @@ def _rec(slug="GAL1"):
             "provenance": {"sequence_source": SOURCE}, "functional_claims": []}
 
 
-def _catalog(tmp_path, status="validated", md=MD):
-    d = tmp_path / "parts" / status
+def _catalog(tmp_path, md=MD):
+    d = tmp_path / "parts"
     d.mkdir(parents=True)
     (d / "GAL1.json").write_text(json.dumps(_rec(), indent=2) + "\n", encoding="utf-8")
     if md is not None:

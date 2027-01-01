@@ -67,7 +67,7 @@ def parts_at(ref: str | None) -> tuple[dict[str, dict], dict]:
         rf = DATA / "retired.json"
         return parts, (json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {})
     paths = [p for p in _git("ls-tree", "-r", "--name-only", ref, "--", "parts").splitlines()
-             if p.endswith(".json") and p.count("/") == 2]
+             if p.endswith(".json")]
     retired = [f for f in RETIRED if _git("ls-tree", "--name-only", ref, "--", f)][:1]
     want = paths + retired
     blobs = _cat(ref, want)

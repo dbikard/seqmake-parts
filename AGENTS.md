@@ -32,7 +32,7 @@ GitHub runs the same `plasmidpedia check` on a pull request, and also the tests 
   `component`, `sub_region_of`).
 - **Every feature has a Sequence Ontology term**, and every statement a `type` from `schema/claim_types.json`.
 - **Text says what the part is now**, never how the record changed ([criteria for text](guides/REVIEW.md)).
-- **You edit the JSON** (`parts/<status>/<slug>.json`) and the texts. Everything else is generated: rebuild it and commit it with
+- **You edit the JSON** (`parts/<slug>.json`) and the texts. Everything else is generated: rebuild it and commit it with
   your change. A renamed, changed or retired part is also recorded: `plasmidpedia changes record`.
 - **A person answers for your work.** Nothing is pushed or posted in their name before they have seen it.
 

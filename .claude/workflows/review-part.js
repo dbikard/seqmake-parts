@@ -38,8 +38,8 @@ const REVIEW_PROMPT = (slug) => `You review one part page of a public DNA parts 
 schema/review_criteria.json: every criterion, agreed and proposed, with its fields, rule and examples.
 
 PART: ${slug}
-1. Read parts/validated/${slug}.json or parts/candidate/${slug}.json (skip the "sequence" value; use
-   python -c to get its length if a criterion needs it) and parts/validated/${slug}.md if it exists.
+1. Read parts/${slug}.json (skip the "sequence" value; use
+   python -c to get its length if a criterion needs it) and parts/${slug}.md if it exists.
 2. Run: python -m plasmidpedia check text --part ${slug}   (the mechanical findings; confirm or discard each).
 3. Judge every criterion from the page itself and, where a criterion needs it, the records it cites
    (the sequence_source accession, cited PMIDs). Check lengths and coordinates the text states against the

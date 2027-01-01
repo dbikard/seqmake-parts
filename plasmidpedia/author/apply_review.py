@@ -19,9 +19,9 @@ else. It refuses a finding when:
   agreed criterion forbids;
 * after the edit, anything outside those text fields differs: the sequence, the
   slug, a name or synonym, a feature's type or coordinates, the references, the
-  claims, the status (the file never moves). This check runs on every edited
+  claims, the file name. This check runs on every edited
   record, so a bug in this tool cannot rename, re-sequence or re-delimit a part
-  (standing rule: no rename, sequence change or candidate/validated move unless a
+  (standing rule: no rename, or sequence change unless a
   gate requires it or the owner says so).
 
 Dry run by default: prints a unified diff of every file it would change and a

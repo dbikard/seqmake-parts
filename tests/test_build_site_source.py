@@ -38,7 +38,7 @@ def test_report_url_names_the_part():
     assert q["title"] == ["[J23119] "]
 
 
-PART = {"slug": "Px", "name": "Px", "feature_type": "promoter", "status": "candidate",
+PART = {"slug": "Px", "name": "Px", "feature_type": "promoter", 
         "kind": "dna", "length": 30, "part_type": "promoter"}
 
 

@@ -16,9 +16,9 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 
    | What you read | Where it lives |
    |---|---|
-   | description, feature note, claim, reference, names | `parts/<status>/<slug>.json` |
+   | description, feature note, claim, reference, names | `parts/<slug>.json` |
    | the story ("Where it came from") | `stories/<key>.json` |
-   | the longer page ("In detail") | `parts/validated/<slug>.md` |
+   | the longer page ("In detail") | `parts/<slug>.md` |
 
    One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
    search for the number or the PMID too, and correct every copy, related parts included.
@@ -53,7 +53,7 @@ and the [open tasks](https://github.com/plasmidpedia/plasmidpedia.github.io/labe
 ## Add a fact to a part we have
 
 A measured strength, a copy number, the colors of a fluorescent protein: one entry in the `functional_claims` of
-`parts/<status>/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
+`parts/<slug>.json`. Steps 1, 3 and 5 to 7 above, with this in between:
 
 1. Find a part that lacks the fact. For the facts that the parts list can filter by,
    `plasmidpedia facts --missing` names them, `--missing color` lists the parts without that one, and `--fewest` those with the fewest statements of any kind.
@@ -86,7 +86,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
 
 [A worked example](https://plasmidpedia.github.io/contribute/example/) shows these steps on one small promoter.
 
-1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
+1. Look for it first: `grep -il "<name>" parts/*.json`. It may be there under another name, and its
    parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
 2. Find the deposit its bases come from (GenBank, UniProt), and a part of the same kind in the catalog. Then
 
@@ -106,7 +106,7 @@ A measured strength, a copy number, the colors of a fluorescent protein: one ent
    rules on names, variants and overlaps; read [Is it a part?](AUTHORING.md#1-is-it-a-part) before you choose the ends. If the records or
    papers disagree on an end, follow a deposit and name the others in the feature's note.
 4. A statement on what it does (`functional_claims`) needs a paper and its own words: see
-   [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/candidate/` and needs no `.md` page.
+   [Add a fact](#add-a-fact-to-a-part-we-have). A new part goes in `parts/` and needs no `.md` page.
 5. `plasmidpedia check sources --slug <slug>` looks for your bases in the deposit, and `plasmidpedia source-text --slug <slug>`
    shows what the page will say of the source. Then steps 5 to 7 above.
 
