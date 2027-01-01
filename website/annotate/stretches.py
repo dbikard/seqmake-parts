@@ -11,7 +11,30 @@ from record import (
     MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _called, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
     bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
 from compare import _SKIP_OWN
-from genes import gaps
+
+
+def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
+    """Stretches of at least MIN_GAP_BP that no catalog feature covers, 0-based
+    half-open; on a circular record a gap over the origin has end > n."""
+    n = len(rec.seq)
+    mask = coverage_mask([f for f in [*rec.features, *own]
+                          if f.location is not None and f.type not in ("source", "CDS_unknown")
+                          and "fusion" not in f.qualifiers.get("source", [])], n)
+    runs, i = [], 0
+    while i < n:
+        if mask[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and not mask[j]:
+            j += 1
+        runs.append([i, j])
+        i = j
+    if rec.annotations.get("topology") == "circular" and len(runs) > 1 \
+            and runs[0][0] == 0 and runs[-1][1] == n:
+        first = runs.pop(0)
+        runs[-1][1] = n + first[1]
+    return [(a, b) for a, b in runs if b - a >= least]
 
 
 def repeat_unit(seq: str) -> tuple[str, int] | None:

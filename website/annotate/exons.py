@@ -1,5 +1,4 @@
-"""Genes that are not one plain copy: with introns, in two parts, circularly permuted, cut short
-or starting elsewhere. The map is corrected and, where it helps, a finding says so."""
+"""Genes with introns: their exons are found, and the gene is drawn from its start to its end."""
 from __future__ import annotations
 
 import re
@@ -9,32 +8,9 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    PHAGE_GENE, glows, _called, MAX_INTRON_BP, MIN_GAP_BP, PART_IRI, _cells, _join, _names, _overlap, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
+    MAX_INTRON_BP, PART_IRI, PHAGE_GENE, _called, _cells, _join, _names, _overlap, _set_span, _size, _translate, bounds, finding, glows,
+    is_piece_of_part, rename, slug_of, top_parts)
 from naming import colour
-
-
-def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
-    """Stretches of at least MIN_GAP_BP that no catalog feature covers, 0-based
-    half-open; on a circular record a gap over the origin has end > n."""
-    n = len(rec.seq)
-    mask = coverage_mask([f for f in [*rec.features, *own]
-                          if f.location is not None and f.type not in ("source", "CDS_unknown")
-                          and "fusion" not in f.qualifiers.get("source", [])], n)
-    runs, i = [], 0
-    while i < n:
-        if mask[i]:
-            i += 1
-            continue
-        j = i
-        while j < n and not mask[j]:
-            j += 1
-        runs.append([i, j])
-        i = j
-    if rec.annotations.get("topology") == "circular" and len(runs) > 1 \
-            and runs[0][0] == 0 and runs[-1][1] == n:
-        first = runs.pop(0)
-        runs[-1][1] = n + first[1]
-    return [(a, b) for a, b in runs if b - a >= least]
 
 
 def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
@@ -222,116 +198,135 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
     """A gene written with several introns, as worm vectors have it: exon after exon of one
     protein, from its start to its end, on one strand. The pieces become the gene."""
     n, out = len(rec.seq), []
-    text = {1: str(rec.seq).upper(), -1: str(rec.seq.reverse_complement()).upper()}
+    strands = {1: str(rec.seq).upper(), -1: str(rec.seq.reverse_complement()).upper()}
     if rec.annotations.get("topology") == "circular":
-        text = {k: v + v[:6000] for k, v in text.items()}
+        strands = {k: v + v[:6000] for k, v in strands.items()}
     for f in list(top_parts(rec)):
         slug, st = slug_of(f), f.location.strand
-        c, own = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
-        span = piece_range(str(f.qualifiers["label"][0]))
-        if span is None and c.get("feature_type") == "CDS" and len(own) >= 100 and not is_minor(f):
-            head = str(f.extract(rec.seq)[:42].translate())         # called whole, though it starts in other sequence
-            if sum(x != y for x, y in zip(head[1:14], own[1:14])) >= 5:
-                span = (43, 3 * len(own))
-        if c.get("feature_type") != "CDS" or len(own) < 100 or not span or not any(f is g for g in rec.features):
+        protein = (seqs.get(slug) or ("", ""))[1]
+        if cards.get(slug, {}).get("feature_type") != "CDS" or len(protein) < 100 or not any(f is g for g in rec.features):
             continue
-        s, e = bounds(f, n)
-        start = (s - 1 if st == 1 else n - e) - (span[0] - 1)
-        if span[0] > 9:                 # the start lies upstream, before an intron
-            at = s - 1 if st == 1 else n - e
-            reach = text[st][max(0, at - 1500):at + 30]
-            heads = {q[:8] for _, q in seqs.values() if q and own[14:34] in q[:60]}
-            hits = [k + 3 * i for k in range(3) for t in [str(Seq(reach[k:len(reach) - (len(reach) - k) % 3]).translate())] for h in heads if (i := t.rfind(h)) >= 0]
-            if not hits:
-                continue
-            start = max(0, at - 1500) + max(hits)
-        if start < 0:
+        start = _start_of_chain(f, n, strands[st], protein, seqs)
+        if start is None:
             continue
-        ring = text[st][start:start + 3 * len(own) + 3000]
-        reads = [str(Seq(ring[k:len(ring) - (len(ring) - k) % 3]).translate()) for k in range(3)]
-        family = [slug] + [k for k, (_, q) in seqs.items() if k != slug and q and (q[4:24] == own[4:24] or own[14:34] in q[:60]) and abs(len(q.rstrip("*")) - len(own)) < 12]
-        best = None
-        for name in family:
-            q = seqs[name][1].rstrip("*")
-            done, at, exons, same = 1, 0, [], 0
-            while done < len(q) - 2:
-                hit = None
-                for skip in range(0, 3):                    # up to two residues lie across the splice sites
-                    word = q[done + skip:done + skip + 7]
-                    if len(word) < min(7, len(q) - done - skip) or len(word) < 3:
-                        break
-                    for k in range(3):
-                        i = reads[k].find(word, max(0, (at - k) // 3))
-                        if i >= 0 and k + 3 * i - at <= 1100 and (hit is None or k + 3 * i < hit[0]):
-                            hit = (k + 3 * i, k, i, skip)
-                    if hit:
-                        break
-                if hit is None:
-                    break
-                x, k, i, skip = hit
-                r, j = done + skip, 0
-                miss = 0
-                while r + j < len(q) and i + j < len(reads[k]):
-                    if reads[k][i + j] != q[r + j]:
-                        if reads[k][i + j + 1:i + j + 5] != q[r + j + 1:r + j + 5] or r + j + 5 > len(q):
-                            break
-                        miss += 1                           # a changed residue inside an exon
-                    j += 1
-                exons.append((x, x + 3 * j))
-                same += j - miss
-                done, at = r + j, x + 3 * j
-            def spliced(x, y):          # GT...AG, and no reading frame through it
-                gap = ring[x:y]
-                return y - x >= 40 and "GT" in ring[max(0, x - 6):x + 8] and "AG" in ring[y - 8:y + 6] \
-                    and (len(gap) % 3 or "*" in str(Seq(gap).translate()) or bool(re.search("TTT[CT]AG", ring[y - 12:y + 6])))
-            if not all(spliced(u[1], v[0]) for u, v in zip(exons, exons[1:])):
-                continue
-            if len(exons) > 1 and done >= len(q) - 2 and (best is None or same > best[0]):
-                if read := _joined(ring, exons, q):
-                    best = (same, name, exons, len(q), read)
-        if not best or best[0] < 0.95 * best[3]:
+        ring = strands[st][start:start + 3 * len(protein) + 3000]
+        family = [slug] + [k for k, (_, q) in seqs.items() if k != slug and q and (q[4:24] == protein[4:24] or protein[14:34] in q[:60]) and abs(len(q) - len(protein)) < 12]
+        chains = [(*found, name) for name in family if (found := _exons_of(ring, seqs[name][1]))]
+        if not chains:
             continue
-        same, name, exons, size, read = best
+        same, exons, read, closest = max(chains, key=lambda x: x[0])
+        if same < 0.95 * len(read):
+            continue
         # the residues at the joints count as well: they may hold the chromophore
-        near = [(sum(x != y for x, y in zip(read[1:], v[1].rstrip("*")[1:])) + (20 if colour(v[1]) and colour(v[1]) != colour(read) else 0), o != name, o)
-                for o, v in seqs.items() if v[1] and len(v[1].rstrip("*")) == len(read) and cards.get(o, {}).get("feature_type") == "CDS"]
-        miss, _, name = min(near, default=(99, 0, name))
+        miss, _, name = min(((sum(x != y for x, y in zip(read[1:], q[1:])) + (20 if colour(q) and colour(q) != colour(read) else 0), o != closest, o)
+                             for o, (_, q) in seqs.items() if len(q) == len(read) and cards.get(o, {}).get("feature_type") == "CDS"), default=(99, 0, closest))
         if miss > 0.05 * len(read) or _cells(cards[name]) == ["bacteria"] and cards[name].get("marker") or re.match(PHAGE_GENE, name):
             continue
-        q = seqs[name][1].rstrip("*")
-        changed = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, read), 1) if x != y and i > 1]
-        lo, hi = start, start + exons[-1][1]
-        # a gap that holds another gene is an insert, not an intron (mCherry cloned into lacZα)
         gaps = [(start + u[1], start + v[0]) for u, v in zip(exons, exons[1:])]
-        if any(cards.get(slug_of(g), {}).get("feature_type") != "intron" and _size(g) >= 90 and slug_of(g) != name and any(
-                sum(min(y, q + k) - max(x, p + k) for k in (0, n) if min(y, q + k) > max(x, p + k)) >= 0.9 * _size(g)
-                for x, y in gaps for p, q in [(bounds(g, n)[0] - 1, bounds(g, n)[0] - 1 + _size(g)) if st == 1 else (n - bounds(g, n)[1], n - bounds(g, n)[1] + _size(g))])
-               for g in top_parts(rec) if not is_piece_of_part(g, cards)):
-            continue
-        lo, hi = (lo, hi) if st == 1 else (n - hi, n - lo)
-        # the same protein as another part but for its first residues (mTagBFP2, which starts in another way than TagBFP)
-        twin = next((o for o, v in seqs.items() if changed and v[1] and o != name and abs(len(v[1].rstrip("*")) - len(read)) <= 12
-                     and cards.get(o, {}).get("feature_type") == "CDS" and v[1].rstrip("*")[-len(read) + 14:] == read[14:]), None)
-        if twin:
-            name, changed = twin, []
-        card = cards[name]
-        others = [g for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding") and is_piece_of_part(g, cards)]
-        f.qualifiers = {"label": [f"{card.get('name', name)} (with introns)"], "db_xref": [PART_IRI + name]}
-        f.type = "gene"
-        _set_span(f, lo, hi, n)
-        # a published relative of the part, to the residue, goes by its own name
-        kin = next(((r[0], r[2], " ".join(r[3:])) for r in card.get("relatives") or [] if changed and sorted(r[1].split()) == sorted(changed)), None)
-        if kin:
-            f.qualifiers["label"] = [f"{kin[0]} (with introns)"]
-        gone = [g for g in others if _overlap(f, g) >= 0.9 * _size(g)]
-        names = {str(g.qualifiers["label"][0]) for g in gone}
-        rec.features = [g for g in rec.features if not any(g is x for x in gone) and not names & set(map(str, g.qualifiers.get("parent", [])))]
-        a, b = bounds(f, n)
-        out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": name, "start": a, "end": b, "score": 50,
-                    "title": f"{kin[0] if kin else _names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
-                    "text": f"Its {len(exons)} exons, joined, encode the {'' if twin else 'whole '}protein" + (" but for its first residues" if twin else "") + (
-                        f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
+        if any(_lies_in(g, gaps, st, n) for g in top_parts(rec) if not is_piece_of_part(g, cards)
+               and cards.get(slug_of(g), {}).get("feature_type") != "intron" and _size(g) >= 90 and slug_of(g) != name):
+            continue                    # a gap that holds another gene is an insert, not an intron (mCherry cloned into lacZα)
+        lo, hi = start, start + exons[-1][1]
+        out.append(_draw_chain(rec, cards, seqs, f, name, read, len(exons), *((lo, hi) if st == 1 else (n - hi, n - lo))))
     return out
+
+
+def _start_of_chain(f, n: int, strand: str, protein: str, seqs: dict) -> int | None:
+    """Where the gene of this exon starts, from 0 on its strand: here, or upstream before an intron."""
+    span = piece_range(str(f.qualifiers["label"][0]))
+    s, e = bounds(f, n)
+    at = s - 1 if f.location.strand == 1 else n - e
+    if span is None and not is_minor(f):
+        head = strand[at:at + 42]       # called whole, though it starts in other sequence
+        if sum(x != y for x, y in zip(str(Seq(head).translate())[1:14], protein[1:14])) >= 5:
+            span = (43, 3 * len(protein))
+    if not span:
+        return None
+    if span[0] <= 9:
+        return at - (span[0] - 1) if at >= span[0] - 1 else None
+    from_ = max(0, at - 1500)
+    reach = strand[from_:at + 30]
+    heads = {q[:8] for _, q in seqs.values() if q and protein[14:34] in q[:60]}
+    hits = [k + 3 * i for k in range(3) for t in [_read(reach, k)] for h in heads if (i := t.rfind(h)) >= 0]
+    return from_ + max(hits) if hits else None
+
+
+def _read(dna: str, frame: int = 0) -> str:
+    return str(Seq(dna[frame:len(dna) - (len(dna) - frame) % 3]).translate())
+
+
+def _exons_of(ring: str, protein: str) -> tuple[int, list[tuple[int, int]], str] | None:
+    """Exon after exon of a protein on ``ring``, which begins with its start codon: (residues that are its own,
+    where the exons lie, the protein as read). None when it does not reach the end, or a gap is no intron."""
+    reads = [_read(ring, k) for k in range(3)]
+    done, at, exons, same = 1, 0, [], 0
+    while done < len(protein) - 2:
+        if not (hit := _next_exon(reads, protein, done, at)):
+            break
+        x, frame, i, r = hit
+        j = miss = 0
+        while r + j < len(protein) and i + j < len(reads[frame]):
+            if reads[frame][i + j] != protein[r + j]:
+                if reads[frame][i + j + 1:i + j + 5] != protein[r + j + 1:r + j + 5] or r + j + 5 > len(protein):
+                    break
+                miss += 1               # a changed residue inside an exon
+            j += 1
+        exons.append((x, x + 3 * j))
+        same += j - miss
+        done, at = r + j, x + 3 * j
+    if len(exons) < 2 or done < len(protein) - 2 or not all(_is_intron(ring, u[1], v[0]) for u, v in zip(exons, exons[1:])):
+        return None
+    read = _joined(ring, exons, protein)
+    return (same, exons, read) if read else None
+
+
+def _next_exon(reads: list[str], protein: str, done: int, at: int) -> tuple[int, int, int, int] | None:
+    """Where the protein goes on behind residue ``done`` and base ``at``: (base, frame, place in that frame, residue).
+    Up to two residues lie across the splice sites."""
+    for r in range(done, done + 3):
+        word = protein[r:r + 7]
+        if len(word) < min(7, len(protein) - r) or len(word) < 3:
+            return None
+        found = [(k + 3 * i, k, i, r) for k in range(3) if (i := reads[k].find(word, max(0, (at - k) // 3))) >= 0 and k + 3 * i - at <= 1100]
+        if found:
+            return min(found)
+    return None
+
+
+def _is_intron(ring: str, x: int, y: int) -> bool:
+    """GT...AG, and no reading frame through it."""
+    return y - x >= 40 and "GT" in ring[max(0, x - 6):x + 8] and "AG" in ring[y - 8:y + 6] \
+        and bool((y - x) % 3 or "*" in _read(ring[x:y]) or re.search("TTT[CT]AG", ring[y - 12:y + 6]))
+
+
+def _lies_in(g, gaps: list, strand: int, n: int) -> bool:
+    """Nine tenths of a part lie in one of the gaps, which are counted along the strand."""
+    s, e = bounds(g, n)
+    p = s - 1 if strand == 1 else n - e
+    return any(sum(max(0, min(y, p + _size(g) + k) - max(x, p + k)) for k in (0, n)) >= 0.9 * _size(g) for x, y in gaps)
+
+
+def _draw_chain(rec, cards: dict, seqs: dict, f, name: str, read: str, n_exons: int, lo: int, hi: int) -> dict:
+    """The exon ``f`` becomes the gene, from ``lo`` to ``hi``, and the other exons go. Gives the finding."""
+    changed = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(seqs[name][1], read), 1) if x != y and i > 1]
+    # the same protein as another part but for its first residues (mTagBFP2, which starts in another way than TagBFP)
+    twin = next((o for o, (_, q) in seqs.items() if changed and q and o != name and abs(len(q) - len(read)) <= 12
+                 and cards.get(o, {}).get("feature_type") == "CDS" and q[-len(read) + 14:] == read[14:]), None)
+    if twin:
+        name, changed = twin, []
+    card = cards[name]
+    # a published relative of the part, to the residue, goes by its own name
+    kin = next(((r[0], r[2], " ".join(r[3:])) for r in card.get("relatives") or [] if changed and sorted(r[1].split()) == sorted(changed)), None)
+    others = [g for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding") and is_piece_of_part(g, cards)]
+    f.qualifiers = {"label": [f"{kin[0] if kin else card.get('name', name)} (with introns)"], "db_xref": [PART_IRI + name]}
+    f.type = "gene"
+    _set_span(f, lo, hi, len(rec.seq))
+    gone = [g for g in others if _overlap(f, g) >= 0.9 * _size(g)]
+    names = {str(g.qualifiers["label"][0]) for g in gone}
+    rec.features = [g for g in rec.features if not any(g is x for x in gone) and not names & set(map(str, g.qualifiers.get("parent", [])))]
+    text = f"Its {n_exons} exons, joined, encode the {'' if twin else 'whole '}protein" + " but for its first residues" * bool(twin) + (
+        f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")
+    return finding("spliced", name, *bounds(f, len(rec.seq)), f"{kin[0] if kin else _names(card, name)} with {n_exons - 1} intron{'s' if n_exons > 2 else ''}", text, 50, minor=True)
 
 
 def _open_between(rec, f, g) -> bool:

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 
-
 from seqmake.annotate.label_format import MAX_INLINE_CHANGES, WORN, canonical_library_name, change_tokens, piece_range
 
 from record import (
@@ -77,6 +76,24 @@ def full_names(rec, cards: dict) -> None:
         new = _front(rec, f, cards) + new
         if new != raw:
             set_label(rec, f, new)
+
+
+def link_to_named_part(rec, cards: dict, seqs: dict) -> None:
+    """A piece that the engine names after the part it is, but links to a longer one that holds it."""
+    named = {c.get("name"): s for s, c in cards.items()}
+    for f in top_parts(rec):
+        base, span, slug = re.sub(r" \(\d+-\d+\).*$", "", _label(f)), piece_range(_label(f)), slug_of(f)
+        to = named.get(base)
+        if span and to and to != slug and str(f.extract(rec.seq)).upper() == (seqs.get(to) or ("",))[0].partition("|")[0].upper()[span[0] - 1:span[1]]:
+            f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+
+
+def short_fusion_names(rec) -> None:
+    """"...(4 dropped)..." in the name of a long fusion reads as if something were lost."""
+    for f in rec.features:
+        for k in ("label", "parent"):
+            if f.qualifiers.get(k):
+                f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
 
 
 def counted_changes(rec, seqs: dict) -> None:

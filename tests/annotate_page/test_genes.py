@@ -55,7 +55,7 @@ def test_a_broken_resistance_gene_is_flagged_and_not_reported_as_carried(page):
 @pytest.mark.parametrize("flip", [False, True])
 @pytest.mark.parametrize("turn", [0, 500, 1300])
 def test_the_second_exon_of_a_gene_is_found(flip, turn):
-    from genes import split_gene
+    from exons import split_gene
     from Bio.Seq import Seq
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord

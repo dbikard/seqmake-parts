@@ -9,7 +9,7 @@ from Bio.Seq import Seq
 from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
-from genes import first_exon, split_gene
+from exons import first_exon, split_gene
 from record import (
     _covered, _covered_by, _frame_before, _join, _names, _overlap, _overlap_span, _pct, _runs_in, _size, _stops_after, _translate, bounds, coverage_mask,
     finding, glows, is_piece_of_part, MIN_PIECE_BP, slug_of, top_parts)
