@@ -38,5 +38,4 @@ find out what is meant. Never ask for JSON. @AUTHORING.md holds every rule, and 
    (`gh repo fork --remote`). Say what the part is, where its sequence comes from and what each statement rests on. Give the
    address of the pull request.
 
-Papers that could not be opened are in `wanted_papers`. Put each on the list (`plasmidpedia papers request --pmid <number>
---unblocks <slug>/<statement>`) and say that somebody with access can file a copy with `/incoming`; it stays on their computer.
+Papers that could not be opened are in `wanted_papers`: name them, with the statement each would settle.

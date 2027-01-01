@@ -85,7 +85,7 @@ a patent. A map from a vendor or a lab (SnapGene, Benchling) is not one.
 - A deposit that matches nearly goes in `closest_deposit`, with the differences. The part is then not sourced.
 - A designed part that no record can hold alone (a tag, a consensus site) says so in `sequence_source`.
 - `plasmidpedia check sources --slug <slug>` fetches the records again and looks for the sequence in them. Run it: it needs the network, so the automatic checks do not.
-- If you cannot open a source, do not guess. Note it with `plasmidpedia papers request` and stop there.
+- If you cannot open a source, do not guess. Say which one, and stop there.
 - Papers are read, cited and quoted briefly. No PDF, full text or figure goes into the repository or to anybody else.
 
 **When the bases differ from the record:** a difference inside the sequence is either a mistake in the part (correct it) or another form (see

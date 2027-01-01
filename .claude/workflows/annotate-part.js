@@ -116,7 +116,7 @@ const research = await agent(
   '- facts somebody needs to choose or use the part. schema/statement_types.json lists the kinds, and "datasheet_slot" marks those that count most;\n' +
   '- the functional elements inside a DNA part (boxes, operators, start of transcription, hairpins), and the experiment that gives their ends. Not for a protein: its domains come from UniProt;\n' +
   '- where it comes from, its usual name and synonyms, its closest variants and the partners it needs.\n' +
-  `Look first whether we hold a paper: ${RUN} papers resolve --json --pmid <number>. A fact read in an abstract only is marked so. Papers you needed and could not open go in "not_opened".`,
+  `A paper may be on this computer already: ${RUN} papers resolve --json --pmid <number>. A fact read in an abstract only is marked so. Papers you needed and could not open go in "not_opened".`,
   { schema: RESEARCH, label: 'research', phase: 'Research' },
 )
 if (!research) return { error: 'the literature search ended without an answer' }

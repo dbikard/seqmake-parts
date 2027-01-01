@@ -51,5 +51,4 @@ plasmidpedia apply-cross-check --verdicts <file> --write
 plasmidpedia check
 ```
 
-A paper that could not be opened goes on a list, `plasmidpedia papers requests`. Somebody who has access to it files their
-copy with `plasmidpedia papers add`, on their own computer only, and the statement is read again.
+When the paper could not be opened, the statement stays `sources-pending` until somebody who can read it checks it.
