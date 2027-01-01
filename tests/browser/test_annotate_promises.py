@@ -115,6 +115,8 @@ def site_copy(tmp_path_factory, site, serve, browser):
     for d in ("annotate", "assets", "pyodide", "contribute"):
         shutil.copytree(site / d, root / d)
     shutil.copy(site / "index.html", root / "index.html")
+    for f in root.rglob("*"):
+        f.touch()           # as just published: the browser keeps an old file on its own, which hid what the page does not keep
     return root, browser, serve(root)
 
 
@@ -131,7 +133,12 @@ def test_it_still_works_offline_after_a_new_version_is_published(site_copy):
     sw.write_text(re.sub(r'"annotate-[0-9a-f]+"', '"annotate-000000000000"', sw.read_text()))
     page.reload()
     page.wait_for_function(READY, timeout=90000)
-    page.wait_for_function("caches.keys().then((k) => k.includes('annotate-000000000000') && k.length === 2)", timeout=20000)
+    for _ in range(100):                # until the files of the version before are gone
+        kept = page.evaluate("caches.keys()")
+        if "annotate-000000000000" in kept and len(kept) == 2:
+            break
+        page.wait_for_timeout(200)
+    assert len(kept) == 2
     ctx.set_offline(True)
     page.reload()
     page.wait_for_function(READY, timeout=90000)

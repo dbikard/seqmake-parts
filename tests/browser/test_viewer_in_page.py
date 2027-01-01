@@ -231,7 +231,7 @@ def test_a_fusion_has_a_card_with_its_parts_below_and_a_part_inside_a_part_is_a_
     page.wait_for_function(opened, arg="SpCas9", timeout=5000)
     page.wait_for_timeout(500)
     assert drawn.locator("svg text", has_text="HNH").count()
-    from seqmake.annotate.genbank_types import ROLE_COLORS
+    from seqmake.annotate.feature_types import ROLE_COLORS
     color = ROLE_COLORS["editing"]
     bands = drawn.locator(f'svg path[fill="{color}" i]')
     assert bands.count(), "SpCas9 is not drawn in the color of its card"
