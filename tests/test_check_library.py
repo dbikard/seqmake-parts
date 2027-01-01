@@ -2,6 +2,7 @@
 import json
 
 from plasmidpedia.check.library import change_token, findings, longest_orf
+from plasmidpedia.parts import write_part
 
 PROMOTER = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"  # 46 bp, no long ORF
 OPERATOR = "AATTGTGAGCGGATAACAATT"                             # 21 bp
@@ -21,8 +22,7 @@ def _part(slug, seq, ftype="promoter", documented=False, synonyms=(), children=(
 
 def _catalog(tmp_path, *parts, manifest=True):
     for documented, d in parts:
-        (tmp_path / "parts").mkdir(parents=True, exist_ok=True)
-        (tmp_path / "parts" / f"{d['slug']}.json").write_text(json.dumps(d))
+        write_part(d, root=tmp_path)
         if documented:
             (tmp_path / "parts" / f"{d['slug']}.md").write_text("A page.")
     rows = [{"slug": d["slug"], "name": d["slug"],
@@ -126,13 +126,6 @@ def test_orf_short_and_subfeature_fail(tmp_path):
                    _part("Pa", PROMOTER, children=[("-10", 40, 50, None), ("x", 0, 5, "Pz")]))
     assert _kinds(out) == ["[orf]", "[short]", "[subfeature]"]
     assert _catalog(tmp_path / "x", _part("cds", gene, ftype="CDS")) == []
-
-
-def test_every_piece_of_a_part_says_what_it_is_in(tmp_path):
-    documented, d = _part("Pa", PROMOTER, children=[("-10", 40, 50, None)])
-    del d["features"][1]["qualifiers"]["parent"]
-    out = _catalog(tmp_path, (documented, d))
-    assert len(out) == 1 and "names no parent" in out[0]
 
 
 def test_manifest_and_status_fail(tmp_path):

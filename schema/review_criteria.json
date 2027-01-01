@@ -4,9 +4,10 @@
   "about": "Criteria for reviewing a part's page: its JSON text fields and its .md. A reviewer decides each one from the page and the sources it cites. 'agreed' criteria are settled rules: plasmidpedia check text flags them and plasmidpedia apply-review applies fixes for them. 'proposed' criteria await the owner's decision: reviewers may report them, but plasmidpedia apply-review refuses their fixes unless --include-proposed is passed. See guides/REVIEW.md.",
   "fields": {
     "description": "the record's one-line 'description'",
-    "features[i].note": "a 'note' qualifier of feature i (features[0] is the main feature)",
-    "provenance.sequence_source": "where the part's bases come from",
-    "provenance.closest_deposit": "the nearest deposit of an unsourced part, with its differences",
+    "note": "the part's own note, shown on a map",
+    "features[i].note": "the note of feature i of the file, counted from 0",
+    "sequence_source": "where the part's bases come from",
+    "closest_deposit": "the nearest deposit of an unsourced part, with its differences",
     "md": "the curated parts/<slug>.md; 'md#<Heading>' narrows to one section"
   },
   "severities": {
@@ -26,9 +27,10 @@
       "agreed": "2026-12-03, catalog owner",
       "fields": [
         "description",
+        "note",
         "features[i].note",
-        "provenance.sequence_source",
-        "provenance.closest_deposit",
+        "sequence_source",
+        "closest_deposit",
         "md"
       ],
       "rule": "A part's text describes what the part is and where its bases come from, as of now. It never states how the part or its record changed: earlier lengths, bases, names, boundaries, strands, which parts were split off, merged in or retired, or when. That history lives in git and changes.json. A still-true fact carried by a history sentence is kept, rewritten in the present tense (another part that exists now is named as such).",
@@ -59,10 +61,11 @@
       "agreed": "2026-12-03, catalog owner",
       "fields": [
         "description",
+        "note",
         "features[i].note",
         "md"
       ],
-      "rule": "Where the bases were taken from ('extracted from', 'taken from', 'excised from' a plasmid or record) is stated in provenance.sequence_source, and only when it is true. The description and the notes do not say it. If the part is sourced from another deposit, the phrase is dropped; a plasmid worth naming as context is an example carrier, which the .md Use section may name without implying the bases came from it. An .md Origin section may restate the deposit that sequence_source names, never another one. Public Addgene and GenBank plasmids may be named; a lab, a person or a lab-internal plasmid never.",
+      "rule": "Where the bases were taken from ('extracted from', 'taken from', 'excised from' a plasmid or record) is stated in sequence_source, and only when it is true. The description and the notes do not say it. If the part is sourced from another deposit, the phrase is dropped; a plasmid worth naming as context is an example carrier, which the .md Use section may name without implying the bases came from it. An .md Origin section may restate the deposit that sequence_source names, never another one. Public Addgene and GenBank plasmids may be named; a lab, a person or a lab-internal plasmid never.",
       "fail_examples": [
         "note: 'Extracted from pYES2 (Addgene 244550), GAL1 promoter feature (442 bp).' while sequence_source cites K02115",
         "note: 'Extracted from pcDNA3.1(+) (Addgene 255272): CMV enhancer (1-380) + CMV core promoter (381-584).'"
@@ -124,9 +127,10 @@
       "since": "1.0.0",
       "fields": [
         "description",
+        "note",
         "features[i].note",
-        "provenance.sequence_source",
-        "provenance.closest_deposit",
+        "sequence_source",
+        "closest_deposit",
         "md"
       ],
       "rule": "Every length, coordinate, base, name and accession the text states agrees with the record: the sequence length, the features' spans and labels, the synonyms and the deposit cited in sequence_source. Where they disagree, the reviewer says which is wrong; only a wrong text is fixed here.",
@@ -147,7 +151,7 @@
       "status": "proposed",
       "since": "1.0.0",
       "fields": [
-        "provenance.sequence_source"
+        "sequence_source"
       ],
       "rule": "sequence_source names the deposit the bases come from (accession, or paper with figure/table/supplement), the span in its coordinates, the strand when it is the reverse one, and how well the part matches it ('identical over N bp'). An engineered part its record cannot contain says so and names where its sequence is defined.",
       "basis": "AUTHORING.md, 'Where does the sequence come from?'.",
@@ -168,9 +172,10 @@
       "since": "1.0.0",
       "fields": [
         "description",
+        "note",
         "features[i].note",
-        "provenance.sequence_source",
-        "provenance.closest_deposit",
+        "sequence_source",
+        "closest_deposit",
         "md"
       ],
       "rule": "The text never names or points to a lab, a person (other than as the authors of a cited work), a lab's plasmid collection or a lab-internal plasmid.",
@@ -193,9 +198,10 @@
       "since": "1.0.0",
       "fields": [
         "description",
+        "note",
         "features[i].note",
-        "provenance.sequence_source",
-        "provenance.closest_deposit",
+        "sequence_source",
+        "closest_deposit",
         "md"
       ],
       "rule": "The text states facts about the part and its sources, not the steps of curating it: no fetch or check dates, tool or script names, query engines or 'independently fetched and compared'. Facts that came out of those steps stay ('the oldest of 495 exact deposits').",
@@ -235,6 +241,7 @@
       "status": "proposed",
       "since": "1.0.0",
       "fields": [
+        "note",
         "features[i].note",
         "md"
       ],
@@ -256,6 +263,7 @@
       "since": "1.0.0",
       "fields": [
         "description",
+        "note",
         "features[i].note",
         "md"
       ],
@@ -276,6 +284,7 @@
       "status": "proposed",
       "since": "1.0.0",
       "fields": [
+        "note",
         "features[i].note"
       ],
       "rule": "The main feature's note is what a plasmid map shows on hover: one to three sentences on what the part is and its extent. Extended discussion (variants, open questions, mechanism) goes in the .md of a validated part.",

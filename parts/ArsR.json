@@ -1,121 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ArsR",
-  "locus": "ArsR",
-  "id": "ArsR",
+  "name": "ArsR (E. coli)",
+  "synonyms": ["arsR (E. coli)", "ArsR arsenic repressor (E. coli)"],
   "description": "Repressor from the chromosome of E. coli that lets go of the ars promoter when arsenite is there. With that promoter it makes an arsenic sensor.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P37309"],
+  "molecule": "protein",
   "sequence": "MSFLLPIQLFKILADETRLGIVLLLSELGELCVCDLCTALDQSQPKISRHLALLRESGLLLDRKQGKWVHYRLSPHIPAWAAKIIDEAWRCEQEKVQAIVRNLARQNCSGDSKNICS",
-  "references": [
-    {
-      "authors": "Xu C, Shi W, Rosen BP",
-      "title": "The chromosomal arsR gene of Escherichia coli encodes a trans-acting metalloregulatory protein.",
-      "journal": "J Biol Chem. 1996;271(5):2427-32",
-      "pubmed_id": "8576202",
-      "comment": "doi:10.1074/jbc.271.5.2427"
-    },
-    {
-      "authors": "Chen SY, Zhang Y, Li R, Wang B, Ye BC",
-      "title": "De Novo Design of the ArsR Regulated P(ars) Promoter Enables a Highly Sensitive Whole-Cell Biosensor for Arsenic Contamination.",
-      "journal": "Anal Chem. 2022;94(20):7210-7218",
-      "pubmed_id": "35537205",
-      "comment": "doi:10.1021/acs.analchem.2c00055"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 117,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ArsR (E. coli)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P37309"
-        ],
-        "synonym": [
-          "arsR (E. coli)",
-          "ArsR arsenic repressor (E. coli)"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P37309 (ARSR_ECOLI, E. coli K-12), identical over 117 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P37309 (ARSR_ECOLI, E. coli K-12), identical over 117 aa.",
+  "statements": [
     {
       "id": "repressor",
       "type": "mechanism",
-      "label": "ArsR of Escherichia coli represses the chromosomal ars operon.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "8576202",
-        "quote": "ArsR is a trans-acting repressor that regulates expression of the chromosomal ars operon",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1074/jbc.271.5.2427"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "ArsR of Escherichia coli represses the chromosomal ars operon.",
+      "paper": "pmid:8576202",
+      "quote": "ArsR is a trans-acting repressor that regulates expression of the chromosomal ars operon",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it does",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "sensor",
       "type": "application",
-      "label": "ArsR from Escherichia coli MG1655, expressed from a separate promoter, was the sensing protein of an arsenic biosensor in E. coli, paired with the natural ars promoter or redesigned versions of it.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "35537205",
-        "quote": "The sensor circuit (Figure 1A) has a constitutive promoter PJ109 that drives constant expression of the arsenic receptor ArsR.",
-        "quote_source": "primary",
-        "section": "Results and discussion (sensor design)",
-        "doi": "10.1021/acs.analchem.2c00055"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "ArsR from Escherichia coli MG1655, expressed from a separate promoter, was the sensing protein of an arsenic biosensor in E. coli, paired with the natural ars promoter or redesigned versions of it.",
+      "paper": "pmid:35537205",
+      "quote": "The sensor circuit (Figure 1A) has a constitutive promoter PJ109 that drives constant expression of the arsenic receptor ArsR.",
+      "section": "Results and discussion (sensor design)",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is used for",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
   ],
+  "references": ["pmid:8576202", "pmid:35537205"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P37309",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 166
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -135,13 +68,5 @@
       "description": "H-T-H motif",
       "uniprot_type": "DNA binding"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P37309",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 166
-  }
+  ]
 }

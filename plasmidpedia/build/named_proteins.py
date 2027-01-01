@@ -11,7 +11,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-from plasmidpedia.parts import part_files, read_parts
+from plasmidpedia.parts import part_files, read_file, read_parts
 from plasmidpedia.paths import DATA
 
 API = "https://www.fpbase.org/api/proteins/?format=json"
@@ -61,7 +61,7 @@ def part_names() -> set[str]:
     """Every name and synonym of a part, in small letters."""
     out = set()
     for f in part_files():
-        q = json.loads(f.read_text(encoding="utf-8"))["features"][0]["qualifiers"]
+        q = read_file(f)["features"][0]["qualifiers"]
         out |= {str(n).lower() for n in (*q.get("label", []), *q.get("synonym", []))}
     return out
 

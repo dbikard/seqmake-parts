@@ -1,121 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CueR",
-  "locus": "CueR",
-  "id": "CueR",
+  "name": "CueR",
+  "synonyms": ["cueR", "copper efflux regulator CueR"],
   "description": "Activator from E. coli that switches on the copA promoter when copper is there. Silver works as signal too.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0A9G4"],
+  "molecule": "protein",
   "sequence": "MNISDVAKITGLTSKAIRFYEEKGLVTPPMRSENGYRTYTQQHLNELTLLRQARQVGFNLEESGELVNLFNDPQRHSADVKRRTLEKVAEIERHIEELQSMRDQLLALANACPGDDSADCPIIENLSGCCHHRAG",
-  "references": [
-    {
-      "authors": "Stoyanov JV, Hobman JL, Brown NL",
-      "title": "CueR (YbbI) of Escherichia coli is a MerR family regulator controlling expression of the copper exporter CopA.",
-      "journal": "Mol Microbiol. 2001;39(2):502-11",
-      "pubmed_id": "11136469",
-      "comment": "doi:10.1046/j.1365-2958.2001.02264.x"
-    },
-    {
-      "authors": "Outten FW, Outten CE, Hale J, O'Halloran TV",
-      "title": "Transcriptional activation of an Escherichia coli copper efflux regulon by the chromosomal MerR homologue, cueR.",
-      "journal": "J Biol Chem. 2000;275(40):31024-9",
-      "pubmed_id": "10915804",
-      "comment": "doi:10.1074/jbc.M006508200"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 135,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CueR"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0A9G4"
-        ],
-        "synonym": [
-          "cueR",
-          "copper efflux regulator CueR"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P0A9G4 (CUER_ECOLI, E. coli K-12), identical over 135 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P0A9G4 (CUER_ECOLI, E. coli K-12), identical over 135 aa.",
+  "statements": [
     {
       "id": "needed",
       "type": "mechanism",
-      "label": "Without cueR, Escherichia coli does not express copA.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "11136469",
-        "quote": "disruption of cueR caused loss of copA expression and that copA gene expression was regulated by cueR and by copper or silver ions",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1046/j.1365-2958.2001.02264.x"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Without cueR, Escherichia coli does not express copA.",
+      "paper": "pmid:11136469",
+      "quote": "disruption of cueR caused loss of copA expression and that copA gene expression was regulated by cueR and by copper or silver ions",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it does",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "regulon",
       "type": "regulation",
-      "label": "It controls copA and cueO (then called yacK) in answer to copper.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "10915804",
-        "quote": "both copA and yacK are regulated in a copper-responsive manner by the MerR homologue, ybbI",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1074/jbc.M006508200"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "It controls copA and cueO (then called yacK) in answer to copper.",
+      "paper": "pmid:10915804",
+      "quote": "both copA and yacK are regulated in a copper-responsive manner by the MerR homologue, ybbI",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its targets",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:11136469", "pmid:10915804"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0A9G4",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 146
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -153,13 +86,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0A9G4",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 146
-  }
+  ]
 }

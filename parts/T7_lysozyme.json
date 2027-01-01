@@ -1,168 +1,78 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "T7_lysozyme",
-  "locus": "T7_lysozyme",
-  "id": "T7_lysozyme",
+  "name": "T7 lysozyme",
+  "synonyms": ["T7 endolysin", "T7 gp3.5", "LysS"],
   "description": "Phage T7 enzyme that binds T7 RNA polymerase and holds it back. Plasmids such as pLysS and pLysE make it to lower expression from T7 promoters before induction. It also cuts the bacterial cell wall.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "protein",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Product of T7 gene 3.5, an amidase.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P00806"],
+  "molecule": "protein",
   "sequence": "MARVQFKQRESTDAIFVHCSATKPSQNVGVREIRQWHKEQGWLDVGYHFIIKRDGTVEAGRDEMAVGSHAKGYNHNSIGVCLVGGIDDKGKFDANFTPAQMQSLRSLLVTLLAKYEGAVLRAHHEVAPKACPSFDLKRWWEKNELVTSDRG",
-  "references": [
-    {
-      "authors": "Moffatt BA, Studier FW",
-      "title": "T7 lysozyme inhibits transcription by T7 RNA polymerase.",
-      "journal": "Cell. 1987;49(2):221-7",
-      "pubmed_id": "3568126",
-      "comment": "doi:10.1016/0092-8674(87)90563-0"
-    },
-    {
-      "authors": "Zhang X, Studier FW",
-      "title": "Mechanism of inhibition of bacteriophage T7 RNA polymerase by T7 lysozyme.",
-      "journal": "J Mol Biol. 1997;269(1):10-27",
-      "pubmed_id": "9192997",
-      "comment": "doi:10.1006/jmbi.1997.1016"
-    },
-    {
-      "authors": "Studier FW",
-      "title": "Use of bacteriophage T7 lysozyme to improve an inducible T7 expression system.",
-      "journal": "J Mol Biol. 1991;219(1):37-44",
-      "pubmed_id": "2023259",
-      "comment": "doi:10.1016/0022-2836(91)90855-z"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 151,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "T7 lysozyme"
-        ],
-        "synonym": [
-          "T7 endolysin",
-          "T7 gp3.5",
-          "LysS"
-        ],
-        "note": [
-          "Product of T7 gene 3.5, an amidase."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P00806"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P00806 (ENLYS_BPT7, endolysin of phage T7), the whole 151 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P00806 (ENLYS_BPT7, endolysin of phage T7), the whole 151 aa.",
+  "statements": [
     {
       "id": "inhibition",
       "type": "mechanism",
-      "label": "T7 lysozyme forms a complex with T7 RNA polymerase and inhibits transcription; it also cuts a bond in the cell wall.",
+      "says": "T7 lysozyme forms a complex with T7 RNA polymerase and inhibits transcription; it also cuts a bond in the cell wall.",
       "value": {
         "target": "T7 RNA polymerase"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3568126",
-        "doi": "10.1016/0092-8674(87)90563-0",
-        "quote": "We now find that T7 lysozyme, which is known to cut a bond in the peptidoglycan layer of the cell wall, forms a specific complex with T7 RNA polymerase and inhibits transcription.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:3568126",
+      "quote": "We now find that T7 lysozyme, which is known to cut a bond in the peptidoglycan layer of the cell wall, forms a specific complex with T7 RNA polymerase and inhibits transcription.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Main reason to use the part",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "stage",
       "type": "mechanism",
-      "label": "It blocks the polymerase at the start; an enzyme that has already made about 15 nucleotides resists it.",
+      "says": "It blocks the polymerase at the start; an enzyme that has already made about 15 nucleotides resists it.",
       "value": {
         "resistant_after": "15 nt"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9192997",
-        "doi": "10.1006/jmbi.1997.1016",
-        "quote": "Extension of stalled transcription complexes suggested that a transcribing polymerase becomes resistant to lysozyme inhibition after synthesis of an RNA chain as short as 15 nucleotides.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:9192997",
+      "quote": "Extension of stalled transcription complexes suggested that a transcribing polymerase becomes resistant to lysozyme inhibition after synthesis of an RNA chain as short as 15 nucleotides.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "explains why it limits new transcripts but not running ones",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "plys",
       "type": "application",
-      "label": "pLysS makes low levels, enough to stabilize many target plasmids while keeping high expression; pLysE makes more and lowers the induced level.",
+      "says": "pLysS makes low levels, enough to stabilize many target plasmids while keeping high expression; pLysE makes more and lowers the induced level.",
       "value": {
         "low": "pLysS",
         "high": "pLysE"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2023259",
-        "doi": "10.1016/0022-2836(91)90855-z",
-        "quote": "Low levels of T7 lysozyme supplied by plasmids pLysS or pLysL, which are compatible with the pET vectors for expressing genes from a T7 promoter, are sufficient to stabilize many target plasmids and yet allow high levels of target protein to be produced upon induction of T7 RNA polymerase.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2023259",
+      "quote": "Low levels of T7 lysozyme supplied by plasmids pLysS or pLysL, which are compatible with the pET vectors for expressing genes from a T7 promoter, are sufficient to stabilize many target plasmids and yet allow high levels of target protein to be produced upon induction of T7 RNA polymerase.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Helps choose between pLysS and pLysE",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:3568126", "pmid:9192997", "pmid:2023259"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P00806",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 152
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -218,13 +128,5 @@
       "description": "Important for catalytic activity",
       "uniprot_type": "Site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P00806",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 152
-  }
+  ]
 }

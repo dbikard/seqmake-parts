@@ -1,145 +1,58 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HIV-1_cPPT_CTS_long_form",
-  "locus": "HIV-1_cPPT_CTS_l",
-  "id": "HIV-1_cPPT_CTS_l",
+  "name": "HIV-1 cPPT/CTS (long form)",
+  "synonyms": ["cPPT/CTS (long form)"],
   "description": "HIV-1 element that raises gene transfer by lentiviral vectors, with more of its natural flanks than the short form. Many lentiviral vectors carry this form.",
-  "molecule_type": "DNA",
-  "part_type": "viral_element",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "viral_element",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": "HIV-1_cPPT_CTS",
+    "component": ["HIV-1_cPPT_CTS", "HIV-1_PPT"]
   },
+  "genbank_type": "misc_feature",
+  "role": "SO:0000435",
+  "records": ["GenBank:K03455"],
+  "molecule": "DNA",
   "sequence": "ACAAATGGCAGTATTCATCCACAATTTTAAAAGAAAAGGGGGGATTGGGGGGTACAGTGCAGGGGAAAGAATAGTAGACATAATAGCAACAGACATACAAACTAAAGAATTACAAAAACAAATTACAAAAATTCAAAATTTTCGGGTTTATTACAGGGACAGCAGA",
-  "references": [
-    {
-      "authors": "Follenzi A, Ailles LE, Bakovic S, Geuna M, Naldini L",
-      "title": "Gene transfer by lentiviral vectors is limited by nuclear translocation and rescued by HIV-1 pol sequences.",
-      "journal": "Nat Genet. 2000;25(2):217-22",
-      "pubmed_id": "10835641",
-      "comment": "doi:10.1038/76095"
-    },
-    {
-      "authors": "Zennou V, Petit C, Guetard D, Nerhbass U, Montagnier L, Charneau P",
-      "title": "HIV-1 genome nuclear import is mediated by a central DNA flap.",
-      "journal": "Cell. 2000;101(2):173-85",
-      "pubmed_id": "10786833",
-      "comment": "doi:10.1016/S0092-8674(00)80828-4"
-    }
-  ],
+  "sequence_source": "K03455 (HIV-1 HXB2 genome) 4757..4922, identical over 166 bp.",
   "features": [
     {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 166,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HIV-1 cPPT/CTS (long form)"
-        ],
-        "synonym": [
-          "cPPT/CTS (long form)"
-        ],
-        "db_xref": [
-          "SO:0000435",
-          "GenBank:K03455"
-        ],
-        "variant_of": [
-          "HIV-1 cPPT/CTS"
-        ],
-        "component": [
-          "HIV-1 cPPT/CTS",
-          "HIV-1 PPT"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "HIV-1 cPPT/CTS",
       "type": "misc_feature",
       "start": 24,
       "end": 142,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HIV-1 cPPT/CTS"
-        ],
-        "parent": [
-          "HIV-1 cPPT/CTS (long form)"
-        ],
-        "db_xref": [
-          "SO:0000435"
-        ],
-        "note": [
-          "The short form of the element."
-        ]
-      }
+      "note": "The short form of the element.",
+      "role": "SO:0000435"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "K03455 (HIV-1 HXB2 genome) 4757..4922, identical over 166 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "transduction",
       "type": "application",
-      "label": "Putting this pol sequence back into lentiviral vectors made them transduce several types of human primary cells much more efficiently.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "10835641",
-        "quote": "The new vector transduced to a much higher efficiency several types of human primary cells, when both growing and growth-arrested",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/76095"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Putting this pol sequence back into lentiviral vectors made them transduce several types of human primary cells much more efficiently.",
+      "paper": "pmid:10835641",
+      "quote": "The new vector transduced to a much higher efficiency several types of human primary cells, when both growing and growth-arrested",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "nuclear_import",
       "type": "mechanism",
-      "label": "HIV-1 vectors without the central DNA flap import their DNA poorly into the nucleus; putting the flap sequence back restores it.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "10786833",
-        "quote": "HIV-1 vectors devoid of DNA flap exhibit a strong defect of nuclear import, which can be corrected to wild-type levels by reinsertion of the DNA flap sequence.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/S0092-8674(00)80828-4"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "HIV-1 vectors without the central DNA flap import their DNA poorly into the nucleus; putting the flap sequence back restores it.",
+      "paper": "pmid:10786833",
+      "quote": "HIV-1 vectors devoid of DNA flap exhibit a strong defect of nuclear import, which can be corrected to wild-type levels by reinsertion of the DNA flap sequence.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:10835641", "pmid:10786833"]
 }

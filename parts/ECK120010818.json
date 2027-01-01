@@ -1,104 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ECK120010818",
-  "locus": "ECK120010818",
-  "id": "ECK120010818",
+  "name": "ECK120010818",
+  "synonyms": ["ECK120010818", "Terminator ECK120010818"],
   "description": "Natural transcription terminator from the E. coli genome, found downstream of the RNase P RNA gene rnpB. In one gene circuit it was placed in reverse after a second terminator, ECK120033736, and the pair completely blocked antisense transcription.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "Lies about 210 bp downstream of rnpB. It holds a perfect 12 bp stem with a TTCG loop.",
+  "records": ["GenBank:U00096"],
+  "papers": ["pmid:9278503", "pmid:23727987"],
+  "molecule": "DNA",
   "sequence": "GTCAGTTTCACCTGTTTTACGTAAAAACCCGCTTCGGCGGGTTTTTACTTTTGG",
-  "references": [
-    {
-      "authors": "Blattner FR, Plunkett G 3rd, Bloch CA, Perna NT, Burland V, Riley M, Collado-Vides J, Glasner JD, Rode CK, Mayhew GF, Gregor J, Davis NW, Kirkpatrick HA, Goeden MA, Rose DJ, Mau B, Shao Y",
-      "title": "The complete genome sequence of Escherichia coli K-12.",
-      "journal": "Science. 1997;277(5331):1453-1462",
-      "pubmed_id": "9278503",
-      "comment": "doi:10.1126/science.277.5331.1453"
-    },
-    {
-      "authors": "Chen YJ, Liu P, Nielsen AA, Brophy JA, Clancy K, Peterson T, Voigt CA",
-      "title": "Characterization of 582 natural and synthetic terminators and quantification of their design constraints.",
-      "journal": "Nat Methods. 2013;10(7):659-664",
-      "pubmed_id": "23727987",
-      "comment": "doi:10.1038/nmeth.2515"
-    },
-    {
-      "authors": "Gorochowski TE, Espah Borujeni A, Park Y, Nielsen AA, Zhang J, Der BS, Gordon DB, Voigt CA",
-      "title": "Genetic circuit characterization and debugging using RNA-seq.",
-      "journal": "Mol Syst Biol. 2017;13(11):952",
-      "pubmed_id": "29122925",
-      "comment": "doi:10.15252/msb.20167461"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 54,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ECK120010818"
-        ],
-        "synonym": [
-          "ECK120010818",
-          "Terminator ECK120010818"
-        ],
-        "db_xref": [
-          "GenBank:U00096"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "Lies about 210 bp downstream of rnpB. It holds a perfect 12 bp stem with a TTCG loop."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "U00096 (Escherichia coli K-12 MG1655 genome; Blattner et al. 1997) 3269949..3270002, reverse strand, identical over 54 bp; identical to the published sequence of Chen et al. 2013 (PMID 23727987, Supplementary Table 2, natural terminators)."
-  },
-  "functional_claims": [
+  "sequence_source": "U00096 (Escherichia coli K-12 MG1655 genome; Blattner et al. 1997) 3269949..3270002, reverse strand, identical over 54 bp; identical to the published sequence of Chen et al. 2013 (PMID 23727987, Supplementary Table 2, natural terminators).",
+  "statements": [
     {
       "id": "terminator_strength",
       "type": "termination_efficiency",
-      "label": "Average terminator strength 148 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
+      "says": "Average terminator strength 148 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
       "value": {
         "TS": "148.3 ± 74.4 (s.d.)",
         "reference": "reporter without terminator, TS = 1"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23727987",
-        "quote": "ECK120010818; Average Strength 148.25518627763236; Standard Deviation of Strength 74.39308270221089",
-        "quote_source": "primary",
-        "section": "Supplementary Table 2",
-        "doi": "10.1038/nmeth.2515"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:23727987",
+      "quote": "ECK120010818; Average Strength 148.25518627763236; Standard Deviation of Strength 74.39308270221089",
+      "section": "Supplementary Table 2",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "lets you compare terminators of the library",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     }
-  ]
+  ],
+  "references": ["pmid:9278503", "pmid:23727987", "pmid:29122925"]
 }

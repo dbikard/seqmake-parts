@@ -1,137 +1,55 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PP7_stem_loop",
-  "locus": "PP7_stem_loop",
-  "id": "PP7_stem_loop",
+  "name": "PP7 stem loop",
+  "synonyms": ["PP7 hairpin", "PP7 binding site", "PP7 aptamer", "PP7 coat protein binding site", "PP7 SL"],
   "description": "RNA hairpin bound by the coat protein of phage PP7. Put into an RNA, often in several copies, it lets you image that RNA or recruit proteins to it with a coat protein fusion. Together with the MS2 hairpin it labels two RNAs at once.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rna",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["PP7_coat_protein"]
   },
+  "genbank_type": "stem_loop",
+  "note": "A designed form of the PP7 replicase operator hairpin: a 5 bp and a 4 bp stem separated by a bulged A on the 5' side, with the loop AUAUGG. The hairpin of the phage genome (NC_001628 1840..1864) is TAAGGAGTTTATATGGAAACCCTTA; it has the same bulge and loop with other stem bases. Arrays on plasmids mix hairpins with different stems, so that the repeats are not identical; this is the stem found most often.",
+  "role": "SO:0000313",
+  "molecule": "DNA",
   "sequence": "GGAGCAGACGATATGGCGTCGCTCC",
-  "references": [
-    {
-      "authors": "Lim F, Peabody DS",
-      "title": "RNA recognition site of PP7 coat protein.",
-      "journal": "Nucleic Acids Res. 2002;30(19):4138-44",
-      "pubmed_id": "12364592",
-      "comment": "doi:10.1093/nar/gkf552"
-    },
-    {
-      "authors": "Chao JA, Patskovsky Y, Almo SC, Singer RH",
-      "title": "Structural basis for the coevolution of a viral RNA-protein complex.",
-      "journal": "Nat Struct Mol Biol. 2008;15(1):103-5",
-      "pubmed_id": "18066080",
-      "comment": "doi:10.1038/nsmb1327"
-    },
-    {
-      "authors": "Hocine S, Raymond P, Zenklusen D, Chao JA, Singer RH",
-      "title": "Single-molecule analysis of gene expression using two-color RNA labeling in live yeast.",
-      "journal": "Nat Methods. 2013;10(2):119-21",
-      "pubmed_id": "23263691",
-      "comment": "doi:10.1038/nmeth.2305"
-    }
-  ],
-  "features": [
-    {
-      "type": "stem_loop",
-      "start": 0,
-      "end": 25,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PP7 stem loop"
-        ],
-        "synonym": [
-          "PP7 hairpin",
-          "PP7 binding site",
-          "PP7 aptamer",
-          "PP7 coat protein binding site",
-          "PP7 SL"
-        ],
-        "note": [
-          "A designed form of the PP7 replicase operator hairpin: a 5 bp and a 4 bp stem separated by a bulged A on the 5' side, with the loop AUAUGG. The hairpin of the phage genome (NC_001628 1840..1864) is TAAGGAGTTTATATGGAAACCCTTA; it has the same bulge and loop with other stem bases. Arrays on plasmids mix hairpins with different stems, so that the repeats are not identical; this is the stem found most often."
-        ],
-        "db_xref": [
-          "SO:0000313"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "cognate": [
-          "PP7 coat protein"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "Addgene 75392 8308..8332, identical over 25 bp; also Addgene 128608 5636..5660. A designed variant of the hairpin of phage PP7."
-  },
-  "functional_claims": [
+  "sequence_source": "Addgene 75392 8308..8332, identical over 25 bp; also Addgene 128608 5636..5660. A designed variant of the hairpin of phage PP7.",
+  "statements": [
     {
       "id": "structure",
       "type": "mechanism",
-      "label": "Tight binding of PP7 coat protein is favored by an 8 bp hairpin with a bulged purine on the 5' side, 4 bp from a 6 nt loop of sequence Pu-U-A-G/U-G-Pu.",
+      "says": "Tight binding of PP7 coat protein is favored by an 8 bp hairpin with a bulged purine on the 5' side, 4 bp from a 6 nt loop of sequence Pu-U-A-G/U-G-Pu.",
       "value": {
         "loop": "Pu-U-A-G/U-G-Pu",
         "stem_bp": 8,
         "bulge": "purine, 5' side"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "12364592",
-        "quote": "tight binding to PP7 coat protein is favored by the existence of an 8 bp hairpin with a bulged purine on its 5' side separated by 4 bp from a 6 nt loop having the sequence Pu-U-A-G/U-G-Pu",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:12364592",
+      "quote": "tight binding to PP7 coat protein is favored by the existence of an 8 bp hairpin with a bulged purine on its 5' side separated by 4 bp from a 6 nt loop having the sequence Pu-U-A-G/U-G-Pu",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant"
     },
     {
       "id": "two_color",
       "type": "application",
-      "label": "MS2 and PP7 hairpins together label two RNAs in different colors in live yeast.",
+      "says": "MS2 and PP7 hairpins together label two RNAs in different colors in live yeast.",
       "value": {
         "application": "two-color RNA imaging",
         "partner": "MS2 stem loop"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23263691",
-        "quote": "We demonstrate a two-color imaging system with single-molecule resolution using MS2 and PP7 RNA labeling.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:23263691",
+      "quote": "We demonstrate a two-color imaging system with single-molecule resolution using MS2 and PP7 RNA labeling.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "source_read": "full_text",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
     }
-  ]
+  ],
+  "references": ["pmid:12364592", "pmid:18066080", "pmid:23263691"]
 }

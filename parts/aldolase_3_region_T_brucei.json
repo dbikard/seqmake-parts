@@ -1,155 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "aldolase_3_region_T_brucei",
-  "locus": "aldolase_3_region_T_brucei",
-  "id": "aldolase_3_region_T_brucei",
+  "name": "aldolase 3' region (T. brucei)",
+  "synonyms": ["aldolase 3' UTR (T. brucei)", "aldolase 3' intergenic region (T. brucei)"],
   "description": "DNA behind the aldolase gene of Trypanosoma brucei, placed behind a gene to be expressed in this parasite. It makes the end of the messenger RNA. The next gene needs its own splice site in front.",
-  "molecule_type": "DNA",
-  "part_type": "rbs_utr",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "rbs_utr",
+  "genbank_type": "misc_feature",
+  "role": "SO:0000205",
+  "records": ["GenBank:MH936667"],
+  "molecule": "DNA",
   "sequence": "TGCCCATTTAGTTGGCTTTTCCCTTGTCTCGTGTCTTTTCCGTGGAAAGGTTCCCGGAGTAATCTGATGGCACAGCAGGGAGGTGCGCCTGCAGGTTGGTTAGGAAGGGGGGATGATGTAAAAGAAGAAAATGGGGGGATATCTTATGTTTAAGAGGATAAATAATGTGAAGGGGCTTTATATGCTTGCTTGGTTGTCTCGTTGGTGCATGGGGAATCTGCATGTTTGCTTTGGAGCACGCGTGGTACATCAATGGGATCATATCTTGCTGCCTCCCGCAGTCACCGTGCGGAGCTGCCGGTGCCCCGTTTCTCATAGGCGTGTGCACCTTCCGTCTGAGACCTGTAAATGGTTAAAAAGGAATATATAATTACCTTTTGAAAAGTGGTAAAAAACGAATATATGTTTTTTTTTGGTTTTAATACGCTCTTTTGTGTGTATGAGAGGAATAAATAAGTGTGTGTGTGTGTGTGTGTTGTTGTTGTTGAAAAAATGAAGGACACGAAAGCGCTCATTAGGGGTGGGGATACACCAGGCATAATTATCCGAAAATATTTTGGTGCACCAAATAAGTGAACATACTGACGAAATCAAAGAGTTGGAGGATGGATAGGGAGGCCTCATTGGCAGTGGTAAATTGATTTGACTTGAATATGATACCCTCTTACTGTTTCATTGCCACTACAAGTTGGTTTCCTTCC",
-  "references": [
-    {
-      "authors": "Niemirowicz GT, Cazzulo JJ, Álvarez VE, Bouvier LA",
-      "title": "Simplified inducible system for Trypanosoma brucei.",
-      "journal": "PLoS One. 2018;13(10):e0205527",
-      "pubmed_id": "30308039",
-      "comment": "doi:10.1371/journal.pone.0205527"
-    },
-    {
-      "authors": "Dean S, Sunter J, Wheeler RJ, Hodkinson I, Gluenz E, Gull K",
-      "title": "A toolkit enabling efficient, scalable and reproducible gene tagging in trypanosomatids.",
-      "journal": "Open Biol. 2015;5(1):140197",
-      "pubmed_id": "25567099",
-      "comment": "doi:10.1098/rsob.140197"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_feature",
-      "start": 0,
-      "end": 701,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "aldolase 3' region (T. brucei)"
-        ],
-        "synonym": [
-          "aldolase 3' UTR (T. brucei)",
-          "aldolase 3' intergenic region (T. brucei)"
-        ],
-        "db_xref": [
-          "SO:0000205",
-          "GenBank:MH936667"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MH936667 (vector pTbFIX) 1194..1894, the span its authors annotate as aldolase 3 prime intergenic, identical over 701 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MH936667 (vector pTbFIX) 1194..1894, the span its authors annotate as aldolase 3 prime intergenic, identical over 701 bp.",
+  "statements": [
     {
       "id": "processing",
       "type": "mechanism",
-      "label": "In trypanosomes, sequences between genes direct both the splicing of the next gene and the polyadenylation of the gene before.",
+      "says": "In trypanosomes, sequences between genes direct both the splicing of the next gene and the polyadenylation of the gene before.",
       "value": {
-        "steps": [
-          "trans-splicing",
-          "polyadenylation"
-        ]
+        "steps": ["trans-splicing", "polyadenylation"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30308039",
-        "doi": "10.1371/journal.pone.0205527",
-        "quote": "this processing is also responsible in a concerted manner for the polyadenylation of the upstream coding sequence",
-        "quote_source": "primary",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30308039",
+      "quote": "this processing is also responsible in a concerted manner for the polyadenylation of the upstream coding sequence",
+      "section": "introduction",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why each gene needs one",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "gfp",
       "type": "application",
-      "label": "In the vector pTbFIX, which has it behind GFP, doxycycline induced GFP about 250-fold in procyclic Trypanosoma brucei and about 170- to 400-fold, depending on the clone, in bloodstream forms.",
+      "says": "In the vector pTbFIX, which has it behind GFP, doxycycline induced GFP about 250-fold in procyclic Trypanosoma brucei and about 170- to 400-fold, depending on the clone, in bloodstream forms.",
       "value": {
         "plasmid": "pTbFIX",
         "organism": "Trypanosoma brucei"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30308039",
-        "doi": "10.1371/journal.pone.0205527",
-        "quote": "However, at this point differences between the clones were already noticed with fold induction levels ranging ~170 (clone A3) and ~400 (clone D2).",
-        "quote_source": "primary",
-        "section": "Results, GFP expression in BSF"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30308039",
+      "quote": "However, at this point differences between the clones were already noticed with fold induction levels ranging ~170 (clone A3) and ~400 (clone D2).",
+      "section": "Results, GFP expression in BSF",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "shown to work in the parasite",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "ppot",
       "type": "application",
-      "label": "The gene tagging plasmid pPOTv4 has an aldolase 3' untranslated region behind its blasticidin resistance gene.",
+      "says": "The gene tagging plasmid pPOTv4 has an aldolase 3' untranslated region behind its blasticidin resistance gene.",
       "value": {
         "plasmid": "pPOTv4",
         "organism": "Trypanosoma brucei"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25567099",
-        "doi": "10.1098/rsob.140197",
-        "quote": "blasticidin S deaminase (bsr) gene, aldolase 3′ UTR",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:25567099",
+      "quote": "blasticidin S deaminase (bsr) gene, aldolase 3′ UTR",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "use in tagging",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:30308039", "pmid:25567099"]
 }

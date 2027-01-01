@@ -1,117 +1,38 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "polyhedrin_promoter",
-  "locus": "polyhedrin_promoter",
-  "id": "polyhedrin_promoter",
+  "name": "polyhedrin promoter",
+  "synonyms": ["PH promoter", "AcMNPV polyhedrin promoter", "Ppolh"],
   "description": "Promoter used in baculovirus expression vectors: it drives your gene in insect cells, very late in infection. It comes from the polyhedrin gene of the virus AcMNPV.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["insect"],
+  "genbank_type": "promoter",
+  "note": "The 92 bp immediately upstream of the polyhedrin ATG (Rankin et al. 1988). Eight base pairs around the transcription start (-51 to -44) are its major determinant; 69 nt upstream of the ATG suffice for maximal activity (Possee & Howard 1987).",
+  "role": "SO:0000167",
+  "molecule": "DNA",
   "sequence": "ATCATGGAGATAATTAAAATGATAACCATCTCGCAAATAAATAAGTATTTTACTGTTTTCGTAACAGTTTTGTAATAAAAAAACCTATAAAT",
-  "references": [
-    {
-      "authors": "Rankin C, Ooi BG, Miller LK",
-      "title": "Eight base pairs encompassing the transcriptional start point are the major determinant for baculovirus polyhedrin gene expression.",
-      "journal": "Gene. 1988;70(1):39-49",
-      "pubmed_id": "3071492",
-      "comment": "doi:10.1016/0378-1119(88)90102-3"
-    },
-    {
-      "authors": "Possee RD, Howard SC",
-      "title": "Analysis of the polyhedrin gene promoter of the Autographa californica nuclear polyhedrosis virus.",
-      "journal": "Nucleic Acids Res. 1987;15(24):10233-48",
-      "pubmed_id": "3320964",
-      "comment": "doi:10.1093/nar/15.24.10233"
-    }
-  ],
+  "sequence_source": "NC_001623 (Autographa californica nucleopolyhedrovirus genome) 4428..4519, identical over 92 bp, directly upstream of the polyhedrin start codon (4520); also L22858. The form vectors carry.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 92,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "polyhedrin promoter"
-        ],
-        "synonym": [
-          "PH promoter",
-          "AcMNPV polyhedrin promoter",
-          "Ppolh"
-        ],
-        "note": [
-          "The 92 bp immediately upstream of the polyhedrin ATG (Rankin et al. 1988). Eight base pairs around the transcription start (-51 to -44) are its major determinant; 69 nt upstream of the ATG suffice for maximal activity (Possee & Howard 1987)."
-        ],
-        "db_xref": [
-          "SO:0000167"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "late promoter core",
       "type": "regulatory",
       "start": 41,
       "end": 49,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "late promoter core"
-        ],
-        "parent": [
-          "polyhedrin promoter"
-        ],
-        "note": [
-          "TAAGTATT, nt -51 to -44 from the ATG: mutations here reduce expression 1000-fold (Rankin et al. 1988)."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "regulatory_class": [
-          "promoter"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "note": "TAAGTATT, nt -51 to -44 from the ATG: mutations here reduce expression 1000-fold (Rankin et al. 1988).",
+      "regulatory_class": "promoter",
+      "evidence": "experimental",
+      "papers": ["pmid:3071492"]
     },
     {
+      "name": "+1",
       "type": "misc_feature",
       "start": 42,
       "end": 43,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1"
-        ],
-        "parent": [
-          "polyhedrin promoter"
-        ],
-        "note": [
-          "Transcription start, nt -50 from the ATG (Rankin et al. 1988)."
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "note": "Transcription start, nt -50 from the ATG (Rankin et al. 1988).",
+      "evidence": "experimental",
+      "role": "SO:0000315",
+      "papers": ["pmid:3071492"]
     }
   ],
-  "hosts": [
-    "insect"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NC_001623 (Autographa californica nucleopolyhedrovirus genome) 4428..4519, identical over 92 bp, directly upstream of the polyhedrin start codon (4520); also L22858. The form vectors carry."
-  },
-  "functional_claims": []
+  "references": ["pmid:3071492", "pmid:3320964"]
 }

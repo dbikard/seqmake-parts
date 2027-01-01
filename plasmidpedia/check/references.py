@@ -1,9 +1,9 @@
-"""Compare every reference with the paper it points at: title, authors, year and DOI.
+"""Compare every paper in ``data/papers.json`` with the record it points at: title, authors, year and DOI.
 
-    plasmidpedia check references              # report the references that differ
-    plasmidpedia check references --write      # correct those with a PubMed number, and add the cited papers that are missing
+    plasmidpedia check references              # report the papers that differ
+    plasmidpedia check references --write      # correct those with a PubMed number, and list on each part the papers its statements cite
 
-A reference with a PubMed number is compared with PubMed, one with only a DOI with
+A paper with a PubMed number is compared with PubMed, one with only a DOI with
 Crossref. A wrong author list on a right paper is easy to write and hard to see.
 Needs the network, so CI does not run it. Uses NCBI_API_KEY if it is set.
 """
@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import difflib
-import json
 import os
 import re
 import time
@@ -20,7 +19,10 @@ import unicodedata
 import requests
 
 from plasmidpedia.check.library import cited_only
-from plasmidpedia.parts import part_files, write_part
+from plasmidpedia.model import cited_papers
+from plasmidpedia.model.part_format import paper, paper_id
+from plasmidpedia.parts import read_parts, write_papers, write_part
+from plasmidpedia.sources.crossref import work
 from plasmidpedia.sources.pubmed import fetch_references
 
 
@@ -60,16 +62,9 @@ def pubmed(ids: list[str]) -> dict[str, dict]:
     return out
 
 
-def doi_of(ref: dict) -> str:
-    found = re.search(r"10\.\d{4,9}/[^\s,]+", ref.get("comment") or "")      # an old Wiley DOI has a ";" in it
-    return found[0].rstrip(".;").lower() if found else ""
-
-
 def crossref(doi: str) -> dict | None:
-    r = requests.get(f"https://api.crossref.org/works/{doi}", timeout=30)
-    if r.status_code != 200:
+    if not (m := work(doi)):
         return None
-    m = r.json()["message"]
     return {"title": (m.get("title") or [""])[0], "year": str(m["issued"]["date-parts"][0][0] or ""),
             "authors": [a.get("family") or a.get("name", "") for a in m.get("author") or []]}
 
@@ -86,8 +81,8 @@ def differences(ref: dict, real: dict) -> list[str]:
     years = re.findall(r"\(((?:19|20)\d\d)\)", ref.get("journal") or "")
     if years and real["year"].isdigit() and all(abs(int(y) - int(real["year"])) > 1 for y in years):
         out.append(f"year {years[-1]} is {real['year']}")
-    if real.get("doi") and doi_of(ref) and doi_of(ref) != real["doi"]:
-        out.append(f"DOI {doi_of(ref)} is {real['doi']}")
+    if real.get("doi") and ref.get("doi") and ref["doi"] != real["doi"]:
+        out.append(f"DOI {ref['doi']} is {real['doi']}")
     return out
 
 
@@ -96,43 +91,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("parts", nargs="*", help="slugs (default: every part)")
     ap.add_argument("--write", action="store_true", help="replace what differs with PubMed's record")
     args = ap.parse_args(argv)
-    files = [f for f in part_files() if not args.parts or f.stem in args.parts]
-    parts = {f: json.loads(f.read_text(encoding="utf-8")) for f in files}
-    refs = [(f, i, r) for f, p in parts.items() for i, r in enumerate(p.get("references") or [])]
-    records = pubmed(sorted({str(r["pubmed_id"]) for _, _, r in refs if r.get("pubmed_id")}))
-    dois: dict[str, dict | None] = {}
-    bad = none = 0
-    fixed = set()
-    for f, i, r in refs:
-        pmid = str(r.get("pubmed_id") or "")
-        doi = doi_of(r)
-        if pmid:
-            real = records.get(pmid)
-        elif doi:
-            if doi not in dois:
-                dois[doi] = crossref(doi)
-            real = dois[doi]
-        else:
-            none += 1
-            continue
-        why = differences(r, real) if real else ["no such record"]
+    parts = [p for p in read_parts() if not args.parts or p["slug"] in args.parts]
+    papers = cited_papers.load()
+    cited = {key for p in parts for r in p["references"] if (key := paper_id(r)) in papers} if args.parts else set(papers)
+    records = pubmed(sorted(k[5:] for k in cited if k.startswith("pmid:")))
+    bad = 0
+    for key in sorted(cited):
+        kind, _, number = key.partition(":")
+        real = records.get(number) if kind == "pmid" else crossref(number)
+        why = differences(papers[key], real) if real else ["no such record"]
         if not why:
             continue
         bad += 1
-        print(f"{f.stem}: {'PMID ' + pmid if pmid else doi}: " + "; ".join(why))
-        if args.write and pmid and real:
-            new = fetch_references([pmid])[0]
-            parts[f]["references"][i] = {**r, **{k: new[k] for k in ("authors", "title", "journal") if new.get(k)},
-                                         **({"comment": new["comment"]} if new.get("comment") else {})}
-            fixed.add(f)
-    if args.write and (wanted := {f: cited_only(p) for f, p in parts.items() if cited_only(p)}):
-        ids = sorted({i for missing in wanted.values() for i in missing})
-        new = {str(r["pubmed_id"]): r for i in range(0, len(ids), 100) for r in fetch_references(ids[i:i + 100])}
-        for f, missing in wanted.items():
-            parts[f]["references"] += [new[i] for i in missing if i in new]
-            fixed.add(f)
-    for f in fixed:
-        write_part(parts[f], f)
-    print(f"{len(refs)} references, {bad} differ" + (f", {len(fixed)} parts corrected" if args.write else "")
-          + f"; {none} have neither a PubMed number nor a DOI")
+        print(f"{key}: " + "; ".join(why))
+        if args.write and kind == "pmid" and real:
+            papers[key] = {**papers[key], **paper(fetch_references([number])[0])}
+    if args.write:
+        write_papers(papers)
+    added = [p for p in parts if cited_only(p)] if args.write else []
+    for p in added:
+        p["references"] += fetch_references(cited_only(p))
+        write_part(p)
+    print(f"{len(cited)} papers, {bad} differ" + (f"; {len(added)} parts now list what their statements cite" if args.write else ""))
     return 1 if bad and not args.write else 0

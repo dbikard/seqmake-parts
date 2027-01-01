@@ -1,97 +1,45 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HIV-1_Tat",
-  "locus": "HIV-1_Tat",
-  "id": "HIV-1_Tat",
+  "name": "HIV-1 Tat",
+  "synonyms": ["HIV-1 tat", "tat (HIV-1)", "Tat"],
   "description": "HIV-1 protein that activates transcription from the viral LTR. Second-generation packaging plasmids such as psPAX2 supply it. Third-generation transfer vectors, which have a constitutive promoter in place of the 5' U3 region, do not need it.",
-  "molecule_type": "protein",
-  "part_type": "viral_protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "viral_protein",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "The two-exon, 86-residue Tat of pNL4-3. In psPAX2 and pCMV-dR8.2 dvpr the gene keeps its intron, so its first 72 residues and its last 14 lie apart; those plasmids have Pro at residue 77, where pNL4-3 has Ser.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q900A7", "NCBI:AAK08486.1"],
+  "molecule": "protein",
   "sequence": "MEPVDPRLEPWKHPGSQPKTACTNCYCKKCCFHCQVCFMTKALGISYGRKKRRQRRRAHQNSQTHQASLSKQPTSQSRGDPTGPKE",
-  "references": [
-    {
-      "authors": "Adachi A, Gendelman HE, Koenig S, Folks T, Willey R, Rabson A, Martin MA",
-      "title": "Production of acquired immunodeficiency syndrome-associated retrovirus in human and nonhuman cells transfected with an infectious molecular clone.",
-      "journal": "J Virol. 1986;59(2):284-91",
-      "pubmed_id": "3016298",
-      "comment": "doi:10.1128/JVI.59.2.284-291.1986"
-    },
-    {
-      "authors": "Dull T, Zufferey R, Kelly M, Mandel RJ, Nguyen M, Trono D, Naldini L",
-      "title": "A third-generation lentivirus vector with a conditional packaging system.",
-      "journal": "J Virol. 1998;72(11):8463-71",
-      "pubmed_id": "9765382",
-      "comment": "doi:10.1128/JVI.72.11.8463-8471.1998"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 86,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HIV-1 Tat"
-        ],
-        "synonym": [
-          "HIV-1 tat",
-          "tat (HIV-1)",
-          "Tat"
-        ],
-        "note": [
-          "The two-exon, 86-residue Tat of pNL4-3. In psPAX2 and pCMV-dR8.2 dvpr the gene keeps its intron, so its first 72 residues and its last 14 lie apart; those plasmids have Pro at residue 77, where pNL4-3 has Ser."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q900A7",
-          "NCBI:AAK08486.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AF324493 (HIV-1 vector pNL4-3; Adachi et al. 1986) CDS join(5830..6044,8369..8414), protein AAK08486.1, identical over 86 aa. The packaging plasmids psPAX2 and pCMV-dR8.2 dvpr differ from it at one residue, S77P."
-  },
-  "functional_claims": [
+  "sequence_source": "AF324493 (HIV-1 vector pNL4-3; Adachi et al. 1986) CDS join(5830..6044,8369..8414), protein AAK08486.1, identical over 86 aa. The packaging plasmids psPAX2 and pCMV-dR8.2 dvpr differ from it at one residue, S77P.",
+  "statements": [
     {
       "id": "dispensable",
       "type": "application",
-      "label": "Tat is not needed when the transfer vector has a constitutive promoter upstream of the transcript.",
+      "says": "Tat is not needed when the transfer vector has a constitutive promoter upstream of the transcript.",
       "value": {
         "dispensable_when": "chimeric 5' LTR with a constitutive promoter"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9765382",
-        "quote": "We now demonstrate that the requirement for the tat gene can be offset by placing constitutive promoters upstream of the vector transcript.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:9765382",
+      "quote": "We now demonstrate that the requirement for the tat gene can be offset by placing constitutive promoters upstream of the vector transcript.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "source_read": "abstract",
-      "last_checked": "2026-12-22"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
   ],
+  "references": ["pmid:3016298", "pmid:9765382"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q900A7",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 117
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -228,13 +176,5 @@
       "description": "Asymmetric dimethylarginine; by host PRMT6",
       "uniprot_type": "Modified residue"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:Q900A7",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 117
-  }
+  ]
 }

@@ -1,165 +1,65 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "trpL_terminator",
-  "locus": "trpL_terminator",
-  "id": "trpL_terminator",
+  "name": "trpL terminator (E. coli)",
+  "synonyms": ["trp terminator", "trp attenuator", "trpL attenuator", "trp a terminator"],
   "description": "Short transcription terminator from the start of the E. coli tryptophan operon, where it is known as the trp attenuator. Vectors use it to stop transcription in E. coli. It works without the Rho protein.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "The hairpin and the eight T that follow it. Vectors differ in the bases on either side.",
+  "role": "SO:0000141",
+  "records": ["GenBank:U00096"],
+  "molecule": "DNA",
   "sequence": "AGCCCGCCTAATGAGCGGGCTTTTTTTT",
-  "references": [
-    {
-      "authors": "Stauffer GV, Zurawski G, Yanofsky C",
-      "title": "Single base-pair alterations in the Escherichia coli trp operon leader region that relieve transcription termination at the trp attenuator.",
-      "journal": "Proc Natl Acad Sci U S A. 1978;75(10):4833-7",
-      "pubmed_id": "368800",
-      "comment": "doi:10.1073/pnas.75.10.4833"
-    },
-    {
-      "authors": "Cambray G, Guimaraes JC, Mutalik VK, Lam C, Mai QA, Thimmaiah T, Carothers JM, Arkin AP, Endy D",
-      "title": "Measurement and modeling of intrinsic transcription terminators.",
-      "journal": "Nucleic Acids Res. 2013;41(9):5139-48",
-      "pubmed_id": "23511967",
-      "comment": "doi:10.1093/nar/gkt163"
-    },
-    {
-      "authors": "Reynolds R, Chamberlin MJ",
-      "title": "Parameters affecting transcription termination by Escherichia coli RNA. II. Construction and analysis of hybrid terminators.",
-      "journal": "J Mol Biol. 1992;224(1):53-63",
-      "pubmed_id": "1372366",
-      "comment": "doi:10.1016/0022-2836(92)90575-5"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 28,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "trpL terminator (E. coli)"
-        ],
-        "synonym": [
-          "trp terminator",
-          "trp attenuator",
-          "trpL attenuator",
-          "trp a terminator"
-        ],
-        "note": [
-          "The hairpin and the eight T that follow it. Vectors differ in the bases on either side."
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:U00096"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "U00096.3 (E. coli K-12 MG1655 genome) complement(1322968..1322995), identical over 28 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "U00096.3 (E. coli K-12 MG1655 genome) complement(1322968..1322995), identical over 28 bp.",
+  "statements": [
     {
       "id": "termination_efficiency-1",
       "type": "termination_efficiency",
-      "label": "In vitro, 5% of transcripts read through the natural trp attenuator; single base changes in the hairpin raised this to 46-76%.",
+      "says": "In vitro, 5% of transcripts read through the natural trp attenuator; single base changes in the hairpin raised this to 46-76%.",
       "value": {
         "readthrough": "5%",
         "condition": "in vitro"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "368800",
-        "quote": "Whereas the frequency of readthrough transcription beyond the termination site is 5% with the wild-type DNA template, it is 46-76% when mutant DNAs are used as templates.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1073/pnas.75.10.4833"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:368800",
+      "quote": "Whereas the frequency of readthrough transcription beyond the termination site is 5% with the wild-type DNA template, it is 46-76% when mutant DNAs are used as templates.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Strength, and how sensitive it is to mutations.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "termination_efficiency-2",
       "type": "termination_efficiency",
-      "label": "A minimal trp terminator stopped about 90% of transcripts in E. coli.",
+      "says": "A minimal trp terminator stopped about 90% of transcripts in E. coli.",
       "value": {
         "efficiency": "~90%",
         "condition": "E. coli, in vivo"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23511967",
-        "quote": "‘trp[min]’ (TE ∼90%)",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1093/nar/gkt163"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23511967",
+      "quote": "‘trp[min]’ (TE ∼90%)",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Strength in cells.",
-      "source_read": "full_text"
+      "status": "pending",
+      "by": "add-part"
     },
     {
       "id": "caveat-3",
       "type": "caveat",
-      "label": "Its efficiency in vitro drops when the bases before and after the hairpin are replaced.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "1372366",
-        "quote": "replacement of trpatt+ sequences upstream and downstream from the RNA-terminator hairpin with the comparable T7Te sequences reduces %T dramatically",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/0022-2836(92)90575-5"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Its efficiency in vitro drops when the bases before and after the hairpin are replaced.",
+      "paper": "pmid:1372366",
+      "quote": "replacement of trpatt+ sequences upstream and downstream from the RNA-terminator hairpin with the comparable T7Te sequences reduces %T dramatically",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Neighboring sequence matters.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:368800", "pmid:23511967", "pmid:1372366"]
 }

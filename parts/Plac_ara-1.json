@@ -1,204 +1,85 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Plac_ara-1",
-  "locus": "Plac_ara-1",
-  "id": "Plac_ara-1",
+  "name": "Plac/ara-1",
+  "synonyms": ["Plac/ara-1 promoter", "Placara-1", "lac/ara-1 promoter", "lac/ara hybrid promoter"],
   "description": "Synthetic E. coli promoter controlled by both IPTG and arabinose. Together the two inducers change its activity up to 1800-fold. The cell must supply both regulators, LacI and AraC.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear",
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["araI1", "lacO", "lacOsym"],
+    "regulated_by": ["lacI", "araC"]
   },
+  "genbank_type": "promoter",
+  "note": "Sequence from Lutz & Bujard 1997 (Nucleic Acids Res 25:1203, PMID 9092630), Figure 1. lac/ara hybrid core: araI1 upstream, hybrid -35 (TTTACA) / -10 (TATGAT), downstream lac operator; AraC- and LacI-controlled (arabinose + IPTG).",
+  "records": ["GenBank:U66313"],
+  "papers": ["pmid:9092630"],
+  "molecule": "DNA",
   "sequence": "CATAGCATTTTTATCCATAAGATTAGCGGATCCTAAGCTTTACAATTGTGAGCGCTCACAATTATGATAGATTCAATTGTGAGCGGATAACAATTTCACACA",
-  "references": [
-    {
-      "authors": "Lutz R, Bujard H",
-      "title": "Independent and tight regulation of transcriptional units in Escherichia coli via the LacR/O, the TetR/O and AraC/I1-I2 regulatory elements.",
-      "journal": "Nucleic Acids Res. 1997;25(6):1203-10",
-      "pubmed_id": "9092630",
-      "comment": "doi:10.1093/nar/25.6.1203"
-    },
-    {
-      "authors": "Stricker J, Cookson S, Bennett MR, Mather WH, Tsimring LS, Hasty J",
-      "title": "A fast, robust and tunable synthetic gene oscillator.",
-      "journal": "Nature. 2008;456(7221):516-9",
-      "pubmed_id": "18971928",
-      "comment": "doi:10.1038/nature07389"
-    }
-  ],
+  "sequence_source": "U66313 (Expression vector pUHS*2Plac/ara-1 MCS1, complete sequence; Lutz et al. 1997) 398..499, identical over 102 bp; the oldest of 2 exact deposits.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 102,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Plac/ara-1"
-        ],
-        "synonym": [
-          "Plac/ara-1 promoter",
-          "Placara-1",
-          "lac/ara-1 promoter",
-          "lac/ara hybrid promoter"
-        ],
-        "note": [
-          "Sequence from Lutz & Bujard 1997 (Nucleic Acids Res 25:1203, PMID 9092630), Figure 1. lac/ara hybrid core: araI1 upstream, hybrid -35 (TTTACA) / -10 (TATGAT), downstream lac operator; AraC- and LacI-controlled (arabinose + IPTG)."
-        ],
-        "db_xref": [
-          "GenBank:U66313"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "araI1",
-          "lacO",
-          "lacOsym"
-        ],
-        "regulated_by": [
-          "lacI",
-          "araC"
-        ]
-      }
-    },
-    {
+      "name": "araI1",
       "type": "protein_bind",
       "start": 2,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araI1"
-        ],
-        "parent": [
-          "Plac/ara-1"
-        ],
-        "note": [
-          "AraC half-site I1, as the catalog part araI1 (17 bp). It is followed, 4 bp on, by only the first 11 bp of araI2 (TAGCGGATCCT, bases 24-34) before the junction, so araI2 itself is not present."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "AraC half-site I1, as the catalog part araI1 (17 bp). It is followed, 4 bp on, by only the first 11 bp of araI2 (TAGCGGATCCT, bases 24-34) before the junction, so araI2 itself is not present.",
+      "role": "SO:0000057"
     },
     {
+      "name": "lacOsym",
       "type": "protein_bind",
       "start": 43,
       "end": 63,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacOsym"
-        ],
-        "parent": [
-          "Plac/ara-1"
-        ],
-        "note": [
-          "Symmetric lac operator, as the catalog part lacOsym (20 bp)."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Symmetric lac operator, as the catalog part lacOsym (20 bp).",
+      "role": "SO:0000057"
     },
     {
+      "name": "lacO",
       "type": "protein_bind",
       "start": 74,
       "end": 95,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacO"
-        ],
-        "parent": [
-          "Plac/ara-1"
-        ],
-        "note": [
-          "lac operator O1, as the catalog part lacO (21 bp)."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "lac operator O1, as the catalog part lacO (21 bp).",
+      "role": "SO:0000057"
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "U66313 (Expression vector pUHS*2Plac/ara-1 MCS1, complete sequence; Lutz et al. 1997) 398..499, identical over 102 bp; the oldest of 2 exact deposits."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "IPTG and arabinose together control its activity over an 1800-fold range.",
+      "says": "IPTG and arabinose together control its activity over an 1800-fold range.",
       "value": {
-        "inducer": [
-          "IPTG",
-          "arabinose"
-        ],
+        "inducer": ["IPTG", "arabinose"],
         "host": "Escherichia coli",
-        "regulators": [
-          "LacI",
-          "AraC"
-        ],
+        "regulators": ["LacI", "AraC"],
         "fold": "1800"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9092630",
-        "doi": "10.1093/nar/25.6.1203",
-        "quote": "whereas with IPTG and arabinose the activity of Plac/ara-1 may be controlled 1800-fold.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:9092630",
+      "quote": "whereas with IPTG and arabinose the activity of Plac/ara-1 may be controlled 1800-fold.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In E. coli, AraC activates this promoter when arabinose is present, and LacI represses it when IPTG is absent.",
+      "says": "In E. coli, AraC activates this promoter when arabinose is present, and LacI represses it when IPTG is absent.",
       "value": {
         "activator": "araC",
         "repressor": "lacI"
       },
-      "source": {
-        "pmid": "18971928",
-        "doi": "10.1038/nature07389",
-        "quote": "It is activated by the AraC protein in the presence of arabinose and repressed by the LacI protein in the absence of IPTG.",
-        "quote_source": "primary",
-        "section": "Main text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:18971928",
+      "quote": "It is activated by the AraC protein in the presence of arabinose and repressed by the LacI protein in the absence of IPTG.",
+      "section": "Main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "full_text",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:9092630", "pmid:18971928"]
 }

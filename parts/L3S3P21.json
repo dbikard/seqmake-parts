@@ -1,88 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "L3S3P21",
-  "locus": "L3S3P21",
-  "id": "L3S3P21",
+  "name": "L3S3P21",
+  "synonyms": ["L3S3P21 terminator"],
   "description": "Synthetic transcription terminator for E. coli, from a published library of 582 natural and synthetic terminators. It has the same two ends as L3S3P22 but a different hairpin.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "Stem-loop AAGGCCTCCCTAACGGGGGGCCTT followed by a run of T. It shares its first 16 and last 25 bases with L3S3P22.",
+  "role": "SO:0000141",
+  "records": ["GenBank:MT012365"],
+  "molecule": "DNA",
   "sequence": "CCAATTATTGAAGGCCTCCCTAACGGGGGGCCTTTTTTTGTTTCTGGTCTCCC",
-  "references": [
-    {
-      "authors": "Chen YJ, Liu P, Nielsen AA, Brophy JA, Clancy K, Peterson T, Voigt CA",
-      "title": "Characterization of 582 natural and synthetic terminators and quantification of their design constraints.",
-      "journal": "Nat Methods. 2013;10(7):659-64",
-      "pubmed_id": "23727987",
-      "comment": "doi:10.1038/nmeth.2515"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 53,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "L3S3P21"
-        ],
-        "synonym": [
-          "L3S3P21 terminator"
-        ],
-        "note": [
-          "Stem-loop AAGGCCTCCCTAACGGGGGGCCTT followed by a run of T. It shares its first 16 and last 25 bases with L3S3P22."
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:MT012365"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MT012365 (cloning vector pYFP-lacY) 1..53, annotated there as L3S3P21; an engineered terminator of the library of Chen et al. 2013."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MT012365 (cloning vector pYFP-lacY) 1..53, annotated there as L3S3P21; an engineered terminator of the library of Chen et al. 2013.",
+  "statements": [
     {
       "id": "terminator_strength",
       "type": "termination_efficiency",
-      "label": "Average terminator strength 247 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
+      "says": "Average terminator strength 247 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
       "value": {
         "TS": "246.6 ± 21.0 (s.d.)",
         "reference": "reporter without terminator, TS = 1"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23727987",
-        "quote": "L3S3P21; Average Strength 246.59273130501884; Standard Deviation of Strength 21.006133075294567",
-        "quote_source": "primary",
-        "section": "Supplementary Table 3",
-        "doi": "10.1038/nmeth.2515"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:23727987",
+      "quote": "L3S3P21; Average Strength 246.59273130501884; Standard Deviation of Strength 21.006133075294567",
+      "section": "Supplementary Table 3",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "lets you compare terminators of the library",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     }
-  ]
+  ],
+  "references": ["pmid:23727987"]
 }

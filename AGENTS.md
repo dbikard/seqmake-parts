@@ -22,17 +22,17 @@ GitHub runs the same `plasmidpedia check` on a pull request, and also the tests 
 
 ## What may not be broken
 
-- **A sequence comes from a public record that you opened**, never from memory. `provenance.sequence_source` names it, with
+- **A sequence comes from a public record that you opened**, never from memory. `sequence_source` names it, with
   the positions; `plasmidpedia check sources` fetches it again and compares. If the closest record differs, say so in
-  `provenance.closest_deposit`: the part is then not sourced.
+  `closest_deposit`: the part is then not sourced.
 - **A statement says no more than its source.** It carries the source's own words. If you could not read the paper, its
-  `analysis_status` is `sources-pending`; a statement you wrote is never `verified` by you
+  `status` is `sources-pending`; a statement you wrote is never `verified` by you
   ([how statements are checked](guides/CLAIM-MODEL.md)). In doubt, leave it out.
 - **One name, one part.** A part that contains another one, or nearly equals it, declares the link (`variant_of`,
   `component`, `sub_region_of`).
 - **Every feature has a Sequence Ontology term**, and every statement a `type` from `schema/claim_types.json`.
 - **Text says what the part is now**, never how the record changed ([criteria for text](guides/REVIEW.md)).
-- **You edit the JSON** (`parts/<slug>.json`) and the texts. Everything else is generated: rebuild it and commit it with
+- **You edit the JSON** (`parts/<slug>.json`, field by field in [`FORMAT.md`](FORMAT.md)) and the texts. Everything else is generated: rebuild it and commit it with
   your change. A renamed, changed or retired part is also recorded: `plasmidpedia changes record`.
 - **A person answers for your work.** Nothing is pushed or posted in their name before they have seen it.
 

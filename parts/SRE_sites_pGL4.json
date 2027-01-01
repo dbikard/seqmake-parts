@@ -1,315 +1,144 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "SRE_sites_pGL4",
-  "locus": "SRE_sites_pGL4",
-  "id": "SRE_sites_pGL4",
+  "name": "SRE sites (pGL4.33)",
+  "synonyms": ["serum response element", "serum response elements", "5xSRE"],
   "description": "Five serum response elements, which switch a reporter on through the MAPK/ERK pathway. Serum, growth factors and phorbol esters activate them, so cells are starved of serum before the test. The SRF sites of pGL4.34 are a mutant form for RhoA signalling.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:FJ773212"],
+  "molecule": "DNA",
   "sequence": "AGGATGTCCATATTAGGACATCTAGGATGTCCATATTAGGACATCTAGGATGTCCATATTAGGACATCTAGGATGTCCATATTAGGACATCTAGGATGTCCATATTAGGACATCT",
-  "references": [
-    {
-      "authors": "Cheng Z, Garvin D, Paguio A, Stecha P, Wood K, Fan F",
-      "title": "Luciferase Reporter Assay System for Deciphering GPCR Pathways.",
-      "journal": "Curr Chem Genomics. 2010;4:84-91",
-      "pubmed_id": "21331312",
-      "comment": "doi:10.2174/1875397301004010084"
-    }
-  ],
+  "sequence_source": "FJ773212 (reporter vector pGL4.33[luc2P/SRE/Hygro]) 33..147, identical over 115 bp.",
   "features": [
     {
-      "type": "regulatory",
-      "start": 0,
-      "end": 115,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SRE sites (pGL4.33)"
-        ],
-        "synonym": [
-          "serum response element",
-          "serum response elements",
-          "5xSRE"
-        ],
-        "note": [
-          "The insert between the cloning sites of the vector."
-        ],
-        "db_xref": [
-          "SO:0002205",
-          "GenBank:FJ773212"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ]
-      }
-    },
-    {
+      "name": "CArG box (SRE) 1",
       "type": "regulatory",
       "start": 7,
       "end": 17,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CArG box (SRE) 1"
-        ],
-        "parent": [
-          "SRE sites (pGL4.33)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "CArG box (SRE) 2",
       "type": "regulatory",
       "start": 30,
       "end": 40,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CArG box (SRE) 2"
-        ],
-        "parent": [
-          "SRE sites (pGL4.33)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "CArG box (SRE) 3",
       "type": "regulatory",
       "start": 53,
       "end": 63,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CArG box (SRE) 3"
-        ],
-        "parent": [
-          "SRE sites (pGL4.33)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "CArG box (SRE) 4",
       "type": "regulatory",
       "start": 76,
       "end": 86,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CArG box (SRE) 4"
-        ],
-        "parent": [
-          "SRE sites (pGL4.33)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     },
     {
+      "name": "CArG box (SRE) 5",
       "type": "regulatory",
       "start": 99,
       "end": 109,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CArG box (SRE) 5"
-        ],
-        "parent": [
-          "SRE sites (pGL4.33)"
-        ],
-        "regulatory_class": [
-          "response_element"
-        ],
-        "db_xref": [
-          "SO:0002205"
-        ]
-      }
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "FJ773212 (reporter vector pGL4.33[luc2P/SRE/Hygro]) 33..147, identical over 115 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Serum together with the phorbol ester PMA was used to switch on the reporter.",
+      "says": "Serum together with the phorbol ester PMA was used to switch on the reporter.",
       "value": {
-        "inducer": [
-          "serum",
-          "phorbol 12-myristate 13-acetate"
-        ],
+        "inducer": ["serum", "phorbol 12-myristate 13-acetate"],
         "host": "human",
         "cells": "HEK293"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21331312",
-        "doi": "10.2174/1875397301004010084",
-        "quote": "we first used serum plus PMA to stimulate SRE reporter, and used serum alone to simulate SRF-RE reporter.",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:21331312",
+      "quote": "we first used serum plus PMA to stimulate SRE reporter, and used serum alone to simulate SRF-RE reporter.",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "copies",
       "type": "sequence_feature",
-      "label": "The element was made as five copies of the SRE.",
+      "says": "The element was made as five copies of the SRE.",
       "value": {
         "copies": 5
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21331312",
-        "quote": "The DNA sequences of five copies of the SRE or SRF-RE were synthesized",
-        "quote_source": "primary",
-        "section": "methods",
-        "doi": "10.2174/1875397301004010084"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21331312",
+      "quote": "The DNA sequences of five copies of the SRE or SRF-RE were synthesized",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "medium",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "mapk",
       "type": "regulation",
-      "label": "The SRE responds to the ERK/MAPK pathway through ternary complex factors (TCF); the SRF-RE lacks their binding site.",
+      "says": "The SRE responds to the ERK/MAPK pathway through ternary complex factors (TCF); the SRF-RE lacks their binding site.",
       "value": {
         "pathway": "ERK/MAPK"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21331312",
-        "quote": "SRE is known to respond to ternary complex factor (TCF)-dependent ERK/MAPK pathway, while SRF-RE, a mutant form of SRE lacking TCF binding domain, is newly designed to respond to SRF-dependent and TCF-independent pathway such as RhoA activation",
-        "quote_source": "primary",
-        "section": "results",
-        "doi": "10.2174/1875397301004010084"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21331312",
+      "quote": "SRE is known to respond to ternary complex factor (TCF)-dependent ERK/MAPK pathway, while SRF-RE, a mutant form of SRE lacking TCF binding domain, is newly designed to respond to SRF-dependent and TCF-independent pathway such as RhoA activation",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "high",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "serum",
       "type": "conditions",
-      "label": "Cells were moved to serum-starving medium before the SRE and SRF-RE reporter assays.",
+      "says": "Cells were moved to serum-starving medium before the SRE and SRF-RE reporter assays.",
       "value": {
         "condition": "serum starvation before the assay"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21331312",
-        "quote": "The cells were changed to serum-starving medium 4-6 hours after transfection and assayed 20 hours later for SRE- or SRF-RE- reporter assay",
-        "quote_source": "primary",
-        "section": "methods",
-        "doi": "10.2174/1875397301004010084"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21331312",
+      "quote": "The cells were changed to serum-starving medium 4-6 hours after transfection and assayed 20 hours later for SRE- or SRF-RE- reporter assay",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "high",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "hek293",
       "type": "host_range",
-      "label": "The reporter was used in human HEK293 cells to follow MAPK/ERK signalling.",
+      "says": "The reporter was used in human HEK293 cells to follow MAPK/ERK signalling.",
       "value": {
-        "hosts": [
-          "human HEK293 cells"
-        ]
+        "hosts": ["human HEK293 cells"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21331312",
-        "quote": "We showed that we can decipher G protein activation profiles for exogenous m3 muscarinic receptor and endogenous β2-adrenergic receptors in HEK293 cells by using these four reporter assays.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.2174/1875397301004010084"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21331312",
+      "quote": "We showed that we can decipher G protein activation profiles for exogenous m3 muscarinic receptor and endogenous β2-adrenergic receptors in HEK293 cells by using these four reporter assays.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "medium",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:21331312"]
 }

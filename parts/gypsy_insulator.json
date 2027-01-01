@@ -1,111 +1,37 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "gypsy_insulator",
-  "locus": "gypsy_insulator",
-  "id": "gypsy_insulator",
+  "name": "gypsy insulator",
+  "synonyms": ["Su(Hw) insulator", "gypsy Su(Hw) insulator", "Su(Hw) binding region", "Su(Hw)BR", "gypsy element insulator"],
   "description": "Insulator from the Drosophila gypsy element, placed on both sides of a transgene to shield it from its surroundings in the fly genome. When the protein Su(Hw) binds it, enhancers on the far side can no longer act on the promoter.",
-  "molecule_type": "DNA",
-  "part_type": "enhancer_insulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "enhancer_insulator",
+  "hosts": ["insect"],
+  "genbank_type": "regulatory",
+  "note": "The Su(Hw) binding region of the gypsy 5' untranslated region: twelve copies of the binding motif (core TGCATA), ending just before the first gypsy open reading frame.",
+  "regulatory_class": "insulator",
+  "role": "SO:0000627",
+  "records": ["GenBank:M12927"],
+  "molecule": "DNA",
   "sequence": "TGGCCACGTAATAAGTGTGCGTTGAATTTATTCGCAAAAACATTGCATATTTTCGGCAAAGTAAAATTTTGTTGCATACCTTATCAAAAAATAAGTGCTGCATACTTTTTAGAGAAACCAAATAATTTTTTATTGCATACCCGTTTTTAATAAAATACATTGCATACCCTCTTTTAATAAAAAATATTGCATACTTTGACGAAACAAATTTTCGTTGCATACCCAATAAAAGATTATTATATTGCATACCCGTTTTTAATAAAATACATTGCATACCCTCTTTTAATAAAAAATATTGCATACGTTGACGAAACAAATTTTCGTTGCATACCCAATAAAAGATTATTATATTGCATACCTTTTCTTGCCATACCATTTAGCCGATCAATTGTGCTCGGCAACAGTATATTTGTGGTGTGCCAACCAACAAC",
-  "references": [
-    {
-      "authors": "Marlor RL, Parkhurst SM, Corces VG",
-      "title": "The Drosophila melanogaster gypsy transposable element encodes putative gene products homologous to retroviral proteins.",
-      "journal": "Mol Cell Biol. 1986;6(4):1129-34",
-      "pubmed_id": "3023871",
-      "comment": "doi:10.1128/mcb.6.4.1129-1134.1986"
-    },
-    {
-      "authors": "Geyer PK, Corces VG",
-      "title": "DNA position-specific repression of transcription by a Drosophila zinc finger protein.",
-      "journal": "Genes Dev. 1992;6(10):1865-73",
-      "pubmed_id": "1327958",
-      "comment": "doi:10.1101/gad.6.10.1865"
-    },
-    {
-      "authors": "Smith PA, Corces VG",
-      "title": "The suppressor of Hairy-wing binding region is required for gypsy mutagenesis.",
-      "journal": "Mol Gen Genet. 1992;233(1-2):65-70",
-      "pubmed_id": "1318501",
-      "comment": "doi:10.1007/BF00587562"
-    }
-  ],
-  "features": [
-    {
-      "type": "regulatory",
-      "start": 0,
-      "end": 431,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "gypsy insulator"
-        ],
-        "synonym": [
-          "Su(Hw) insulator",
-          "gypsy Su(Hw) insulator",
-          "Su(Hw) binding region",
-          "Su(Hw)BR",
-          "gypsy element insulator"
-        ],
-        "db_xref": [
-          "SO:0000627",
-          "GenBank:M12927"
-        ],
-        "note": [
-          "The Su(Hw) binding region of the gypsy 5' untranslated region: twelve copies of the binding motif (core TGCATA), ending just before the first gypsy open reading frame."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "regulatory_class": [
-          "insulator"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "insect"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank M12927 (D. melanogaster gypsy transposable element, f1 allele; Marlor et al. 1986), bases 647-1077, identical over 431 bp; the same bases are AF033821 410-840 and are carried by vectors such as pWALIUM10 (GU931388, 2010) 5230-5660."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank M12927 (D. melanogaster gypsy transposable element, f1 allele; Marlor et al. 1986), bases 647-1077, identical over 431 bp; the same bases are AF033821 410-840 and are carried by vectors such as pWALIUM10 (GU931388, 2010) 5230-5660.",
+  "statements": [
     {
       "id": "enhancer_blocking",
       "type": "mechanism",
-      "label": "A 430 bp gypsy fragment with the Su(Hw)-binding region, put at -700 bp of yellow, reproduces the y2 phenotype: mutant only in tissues whose enhancers lie upstream of the insertion.",
+      "says": "A 430 bp gypsy fragment with the Su(Hw)-binding region, put at -700 bp of yellow, reproduces the y2 phenotype: mutant only in tissues whose enhancers lie upstream of the insertion.",
       "value": {
         "binding_protein": "Su(Hw)",
         "fragment_bp": 430
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1327958",
-        "doi": "10.1101/gad.6.10.1865",
-        "quote": "Mutant tissues are those in which yellow expression is controlled by enhancers located upstream from the insertion site, but all other structures whose enhancers are downstream of the insertion site are normally pigmented. This observation can be reproduced by inserting just a 430-bp fragment containing the suppressor of Hairy-wing [su(Hw)]-binding region of gypsy into the same position where this element is inserted in y2",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-10"
-      },
+      "paper": "pmid:1327958",
+      "quote": "Mutant tissues are those in which yellow expression is controlled by enhancers located upstream from the insertion site, but all other structures whose enhancers are downstream of the insertion site are normally pigmented. This observation can be reproduced by inserting just a 430-bp fragment containing the suppressor of Hairy-wing [su(Hw)]-binding region of gypsy into the same position where this element is inserted in y2",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "states what the insulator does and how it must be placed",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:3023871", "pmid:1327958", "pmid:1318501"]
 }

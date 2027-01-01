@@ -1,65 +1,23 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "RSF1010_RepF",
-  "locus": "RSF1010_RepF",
-  "id": "RSF1010_RepF",
+  "name": "RSF1010 RepF",
+  "synonyms": ["RepF (RSF1010)", "F-repressor (RSF1010)"],
   "description": "Small repressor of the broad-host-range plasmid RSF1010. It holds down the promoter of its own operon, which also makes the replication proteins RepA and RepC.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "replication",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Another small gene of unknown function, called E, lies just before repF.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AAA26449.1", "UniProt:Q52350", "GenBank:M28829"],
+  "molecule": "protein",
   "sequence": "MKDQKDKQTGDLLASPDAVRQARYAERMKAKGMRQRKFWLTDDEYEALRECLEELRAAQGGGSDPASA",
-  "references": [
-    {
-      "authors": "Katashkina JI, Kuvaeva TM, Andreeva IG, Skorokhodova AY, Biryukova IV, Tokmakova IL, Golubeva LI, Mashko SV",
-      "title": "Construction of stably maintained non-mobilizable derivatives of RSF1010 lacking all known elements essential for mobilization.",
-      "journal": "BMC Biotechnol. 2007;7:80",
-      "pubmed_id": "18028554",
-      "comment": "doi:10.1186/1472-6750-7-80"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 68,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RSF1010 RepF"
-        ],
-        "synonym": [
-          "RepF (RSF1010)",
-          "F-repressor (RSF1010)"
-        ],
-        "note": [
-          "Another small gene of unknown function, called E, lies just before repF."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AAA26449.1",
-          "UniProt:Q52350",
-          "GenBank:M28829"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI AAA26449.1 (repressor protein F; encoded by GenBank M28829 5654..5860), the whole 68 aa. Same sequence in UniProt Q52350."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI AAA26449.1 (repressor protein F; encoded by GenBank M28829 5654..5860), the whole 68 aa. Same sequence in UniProt Q52350.",
+  "statements": [
     {
       "id": "copies",
       "type": "copy_number",
-      "label": "In E. coli, RSF1010 has about 12 copies per cell.",
+      "says": "In E. coli, RSF1010 has about 12 copies per cell.",
       "value": {
         "copies": "about 12",
         "unit": "per cell",
@@ -67,86 +25,44 @@
         "host": "E. coli",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18028554",
-        "doi": "10.1186/1472-6750-7-80",
-        "quote": "in E. coli, RSF1010 is present at a copy number of 12 per cell",
-        "quote_source": "primary",
-        "section": "background"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:18028554",
+      "quote": "in E. coli, RSF1010 is present at a copy number of 12 per cell",
+      "section": "background",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "what the operon it controls keeps up",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "autoregulation",
       "type": "regulation",
-      "label": "RepF represses the promoter P4, which drives its own gene together with repA and repC.",
+      "says": "RepF represses the promoter P4, which drives its own gene together with repA and repC.",
       "value": {
         "promoter": "P4"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18028554",
-        "doi": "10.1186/1472-6750-7-80",
-        "quote": "The P4 promoter providing transcription of (E-F-repA-repC)-operon, is under the auto-regulated control of the F-repressor, whose gene is located in the same operon",
-        "quote_source": "primary",
-        "section": "background"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:18028554",
+      "quote": "The P4 promoter providing transcription of (E-F-repA-repC)-operon, is under the auto-regulated control of the F-repressor, whose gene is located in the same operon",
+      "section": "background",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its function",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "dispensable",
       "type": "caveat",
-      "label": "The plasmid still replicates without the promoter P4, because other promoters upstream also read repA and repC.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "18028554",
-        "doi": "10.1186/1472-6750-7-80",
-        "quote": "transcription of repB (repB') – (E-F-repA-repC)-operon from the P1/P3 promoters is sufficient for the plasmid replication",
-        "quote_source": "primary",
-        "section": "background"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The plasmid still replicates without the promoter P4, because other promoters upstream also read repA and repC.",
+      "paper": "pmid:18028554",
+      "quote": "transcription of repB (repB') – (E-F-repA-repC)-operon from the P1/P3 promoters is sufficient for the plasmid replication",
+      "section": "background",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "what can be deleted",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:18028554"]
 }

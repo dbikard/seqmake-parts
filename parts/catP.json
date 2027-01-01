@@ -1,105 +1,45 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "catP",
-  "locus": "catP",
-  "id": "catP",
+  "name": "catP",
   "description": "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. In Clostridium it is often selected with the related drug thiamphenicol. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "resistance",
+  "hosts": ["e_coli", "clostridia"],
+  "marker": "CmR",
+  "genbank_type": "CDS",
+  "note": "Chloramphenicol acetyltransferase of plasmid pIP401. Under half of its residues are identical to those of the Tn9 enzyme (CmR).",
+  "records": ["UniProt:P26826", "NCBI:AAA23213.1"],
+  "papers": ["pmid:2541053"],
+  "molecule": "protein",
   "sequence": "MVFEKIDKNSWNRKEYFDHYFASVPCTYSMTVKVDITQIKEKGMKLYPAMLYYIAMIVNRHSEFRTAINQDGELGIYDEMIPSYTIFHNDTETFSSLWTECKSDFKSFLADYESDTQRYGNNHRMEGKPNAPENIFNVSMIPWSTFDGFNLNLQKGYDYLIPIFTMGKYYKEDNKIILPLAIQVHHAVCDGFHICRFVNELQELINS",
-  "references": [
-    {
-      "authors": "Steffen C, Matzura H",
-      "title": "Nucleotide sequence analysis and expression studies of a chloramphenicol-acetyltransferase-coding gene from Clostridium perfringens.",
-      "journal": "Gene. 1989;75(2):349-54",
-      "pubmed_id": "2541053",
-      "comment": "doi:10.1016/0378-1119(89)90282-5"
-    },
-    {
-      "authors": "Heap JT, Pennington OJ, Cartman ST, Minton NP",
-      "title": "A modular system for Clostridium shuttle plasmids.",
-      "journal": "J Microbiol Methods. 2009;78(1):79-85",
-      "pubmed_id": "19445976",
-      "comment": "doi:10.1016/j.mimet.2009.05.004"
-    },
-    {
-      "authors": "Sloan J, Warner TA, Scott PT, Bannam TL, Berryman DI, Rood JI",
-      "title": "Construction of a sequenced Clostridium perfringens-Escherichia coli shuttle plasmid.",
-      "journal": "Plasmid. 1992;27(3):207-19",
-      "pubmed_id": "1513878",
-      "comment": "doi:10.1016/0147-619x(92)90023-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 207,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "catP"
-        ],
-        "synonym": [],
-        "db_xref": [
-          "UniProt:P26826",
-          "NCBI:AAA23213.1"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "Chloramphenicol acetyltransferase of plasmid pIP401. Under half of its residues are identical to those of the Tn9 enzyme (CmR)."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "clostridia"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "M74769 (Clostridium perfringens chloramphenicol-resistance protein (CAT) gene, complete cds; Steffen et al. 1989) protein AAA23213.1, identical over 207 aa. UniProt:P26826 has the same sequence; M74769 is the oldest deposit behind that entry."
-  },
-  "functional_claims": [
+  "sequence_source": "M74769 (Clostridium perfringens chloramphenicol-resistance protein (CAT) gene, complete cds; Steffen et al. 1989) protein AAA23213.1, identical over 207 aa. UniProt:P26826 has the same sequence; M74769 is the oldest deposit behind that entry.",
+  "statements": [
     {
       "id": "works_in_clostridia",
       "type": "host_range",
-      "label": "On the shuttle vector pJIR418, catP gives chloramphenicol resistance that can be selected in Clostridium perfringens and in E. coli.",
+      "says": "On the shuttle vector pJIR418, catP gives chloramphenicol resistance that can be selected in Clostridium perfringens and in E. coli.",
       "value": {
-        "hosts": [
-          "Clostridium perfringens"
-        ]
+        "hosts": ["Clostridium perfringens"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1513878",
-        "doi": "10.1016/0147-619x(92)90023-4",
-        "quote": "Both chloramphenicol and erythromycin resistance can be selected in C. perfringens and E. coli since pJIR418 carries the C. perfringens catP and ermBP genes.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:1513878",
+      "quote": "Both chloramphenicol and erythromycin resistance can be selected in C. perfringens and E. coli since pJIR418 carries the C. perfringens catP and ermBP genes.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Host and drug for selection",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:2541053", "pmid:19445976", "pmid:1513878"],
+  "uniprot_import": {
+    "fetched": "2026-12-01",
+    "accession": "UniProt:P26826",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 100
+  },
   "uniprot_features": [
     {
       "type": "misc_feature",
@@ -110,14 +50,5 @@
       "description": "Proton acceptor",
       "uniprot_type": "Active site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-01",
-    "accession": "UniProt:P26826",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 100
-  },
-  "marker": "CmR"
+  ]
 }

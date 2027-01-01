@@ -1,125 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CETN1_human",
-  "locus": "CETN1_human",
-  "id": "CETN1_human",
+  "name": "Centrin-1 (human)",
+  "synonyms": ["CETN1", "centrin-1", "centrin 1", "caltractin isoform 2"],
   "description": "Human protein of the centrioles, close to centrin-2. Fused to a fluorescent protein, centrin shows centrioles and centrosomes in living cells.",
-  "molecule_type": "protein",
-  "part_type": "localization",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q12798"],
+  "molecule": "protein",
   "sequence": "MASGFKKPSAASTGQKRKVAPKPELTEDQKQEVREAFDLFDVDGSGTIDAKELKVAMRALGFEPRKEEMKKMISEVDREGTGKISFNDFLAVMTQKMSEKDTKEEILKAFRLFDDDETGKISFKNLKRVANELGENLTDEELQEMIDEADRDGDGEVNEEEFLRIMKKTSLY",
-  "references": [
-    {
-      "authors": "Errabolu R, Sanders MA, Salisbury JL",
-      "title": "Cloning of a cDNA encoding human centrin, an EF-hand protein of centrosomes and mitotic spindle poles.",
-      "journal": "J Cell Sci. 1994;107(1):9-16",
-      "pubmed_id": "8175926",
-      "comment": "doi:10.1242/jcs.107.1.9"
-    },
-    {
-      "authors": "Piel M, Meyer P, Khodjakov A, Rieder CL, Bornens M",
-      "title": "The respective contributions of the mother and daughter centrioles to centrosome activity and behavior in vertebrate cells.",
-      "journal": "J Cell Biol. 2000;149(2):317-30",
-      "pubmed_id": "10769025",
-      "comment": "doi:10.1083/jcb.149.2.317"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 172,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Centrin-1 (human)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q12798"
-        ],
-        "synonym": [
-          "CETN1",
-          "centrin-1",
-          "centrin 1",
-          "caltractin isoform 2"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q12798 (CETN1_HUMAN), the whole 172 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q12798 (CETN1_HUMAN), the whole 172 aa.",
+  "statements": [
     {
       "id": "centrosome",
       "type": "application",
-      "label": "In HeLa cells, centrin staining marks the centrosome, and the region of the spindle poles in mitosis.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "8175926",
-        "doi": "10.1242/jcs.107.1.9",
-        "quote": "centrin is localized at the centrosome of interphase cells and that it redistributes to the region of the spindle poles during mitosis",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-30"
-      },
+      "says": "In HeLa cells, centrin staining marks the centrosome, and the region of the spindle poles in mitosis.",
+      "paper": "pmid:8175926",
+      "quote": "centrin is localized at the centrosome of interphase cells and that it redistributes to the region of the spindle poles during mitosis",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it marks",
-      "source_read": "abstract",
-      "last_checked": "2026-12-30",
-      "superseded_by": null
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
     },
     {
       "id": "gfp-centrin",
       "type": "application",
-      "label": "GFP-labeled centrin gathers in both centrioles and makes them visible in living cells. The paper does not say which centrin it used.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "10769025",
-        "doi": "10.1083/jcb.149.2.317",
-        "quote": "This fusion protein becomes concentrated in the lumen of both centrioles, making them clearly visible in the living cell.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-30"
-      },
+      "says": "GFP-labeled centrin gathers in both centrioles and makes them visible in living cells. The paper does not say which centrin it used.",
+      "paper": "pmid:10769025",
+      "quote": "This fusion protein becomes concentrated in the lumen of both centrioles, making them clearly visible in the living cell.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "use as a marker; the abstract does not say which human centrin",
-      "source_read": "full_text",
-      "last_checked": "2026-12-30",
-      "superseded_by": null
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
     }
   ],
+  "references": ["pmid:8175926", "pmid:10769025"],
+  "uniprot_import": {
+    "fetched": "2026-12-30",
+    "accession": "UniProt:Q12798",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 200
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -247,13 +176,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-30",
-    "accession": "UniProt:Q12798",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 200
-  }
+  ]
 }

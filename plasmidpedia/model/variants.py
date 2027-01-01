@@ -16,11 +16,10 @@ Not annotated: a form that is only longer or shorter, and a variant too differen
 """
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.paths import ROOT
 
 MAX_GAP, MIN_IDENTITY, MIN_SHARED = 12, 0.75, 0.25
@@ -133,7 +132,7 @@ def unexplained(original: str, variant: str, features: list[dict]) -> str | None
 def load(root: Path = ROOT) -> dict[str, dict]:
     parts = {}
     for f in part_files(root):
-        parts[f.stem] = {**json.loads(f.read_text(encoding="utf-8")), "_file": f}
+        parts[f.stem] = {**read_file(f), "_file": f}
     return parts
 
 

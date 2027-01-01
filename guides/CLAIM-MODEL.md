@@ -1,71 +1,41 @@
-# Claim model — confidence, usefulness, type, and autonomous correction
+# How statements are checked
 
-Decided direction for how `functional_claims` are scored, typed, and self-corrected.
+What a part does is a list of `statements` in its file. Each says one thing, names the paper it comes from and carries the
+paper's own words. This page says how a statement is checked and corrected. [`FORMAT.md`](../FORMAT.md) lists its fields.
 
-## The axes
+## What a check decides
 
-The cross-check agent scores three independent things:
-
-| Axis | Question | Values |
+| Field | Question | Values |
 |---|---|---|
-| **confidence** | How well-supported by the cited primary source? | low / medium / high |
-| **usefulness** | How much does it help a designer choose/operate this part? | low / medium / high |
-| **claim_type** | What *kind* of assertion is it? | controlled vocabulary (`schema/claim_types.json`) |
+| `confidence` | How well does the cited primary source support it? | low / medium / high |
+| `type` | What *kind* of statement is it? | the list in `schema/claim_types.json` |
+| `status` | How far has it been checked? | below |
 
-A claim carries `cross_checked` + `confidence` + `usefulness` + an optional `comment`, plus the verification
-**lifecycle** below. There is no expert stamp.
+There is no expert stamp.
 
-These axes are genuinely orthogonal: a claim can be **true-but-useless** (`"MBP is a maltose-binding
-protein"` — certain, zero information) or **useful-but-shaky** (a quantitative caveat from one paper).
-Folding usefulness into confidence would destroy both signals.
-
-## Verification lifecycle — `analysis_status`
-
-`cross_checked` is a boolean, but a claim's *state* needs four values — crucially one for "a pass ran
-but couldn't reach the source yet", which is distinct from "verified false" and from "not looked at".
-Every claim carries `analysis_status` (with `cross_checked` = `analysis_status == "verified"`) and a
-`last_checked` date:
-
-| `analysis_status` | Meaning | Set by |
+| `status` | Meaning | Set by |
 |---|---|---|
-| `pending` | authored, source was reachable, **not yet independently cross-checked** | annotate-part (fresh claim) |
-| `verified` | cross-checked against the **primary** source and supported (earns the trust marker) | cross-check |
-| `sources-pending` | a pass needed the primary source but **couldn't open it** → noted with `plasmidpedia papers request` | annotate-part **or** cross-check |
-| `flagged` | source was read but the claim is partially-supported, downgraded, or superseded (see `comment` / `supersedes`) | cross-check |
+| `pending` | written from a source that could be read, **not read a second time yet** | whoever writes it |
+| `verified` | a second reader opened the **primary** source and found that it says so | cross-check |
+| `sources-pending` | the primary source **could not be opened** → noted with `plasmidpedia papers request` | the writer **or** the cross-check |
+| `flagged` | the source was read and supports it only in part, or another statement replaces it (`comment`, `replaced_by`) | cross-check |
 
-`sources-pending` is **shared by both engines** — a freshly authored claim whose primary paper
-annotate-part couldn't read, and a claim cross-check couldn't reach, are the same state and unblock by
-the same `/open-requests` → `/incoming` → re-run loop. The request is filed through `plasmidpedia papers
-request` (store-aware + self-pruning), so the **only** human step in the whole pipeline is reading a
-paper that is not freely available.
+`checked` is the date of the last check and `read` says how much of the source it could read. A `sources-pending`
+statement waits for a person with access to the paper: `/open-requests` → `/incoming` → the check runs again.
 
-## Usefulness — anchored in the part datasheet
+## What is worth stating
 
-A claim is **useful to the degree it fills a datasheet slot a designer consults to choose or operate the
-part** (the "datasheet" framing: Canton, Labno & Endy 2008, *Refinement and standardization of synthetic
-biological parts and devices*, Nat Biotechnol 26:787). Criteria:
+Write what somebody needs to choose or use the part: an inducer and its concentration, a copy number, a host where it was
+shown to work, a limit or a way it fails. Leave out what repeats the name of the part ("MBP is a maltose-binding protein"),
+what holds for the whole class ("is a fusion tag"), what is only history, and what cannot be tested ("is robust").
 
-- **Selection-relevant** — would someone pick this part over an alternative *because of* it? (comparative/discriminating)
-- **Operationally actionable** — a parameter you set or use (inducer + concentration, Kd, dynamic-range fold, copy number, protease/site, host, conditions)
-- **Specific / quantitative** over vague
-- **Non-redundant** with the part's own description and structured `features`/`uniprot_features`
-- **Risk-reducing** — caveats and failure modes are **high** usefulness
-
-**Low-usefulness anti-patterns** (the checker flags/deprecates these): **tautological** (restates the
-part's identity), **generic-to-class** ("is a fusion tag", "used in E. coli"), **historical/bibliographic**
-("sequenced in 1984"), **unfalsifiable/vague** ("is robust").
-
-Scored `{high, medium, low}` + a one-line `usefulness_rationale`, mirroring `confidence` + comment.
-Routing: low-usefulness **and** low-confidence → deprecate-with-comment; high-usefulness **but** unverified
-→ prioritise for the paper-store fetch (`plasmidpedia papers coverage`).
-
-## Claim ontology — a controlled, decision-oriented vocabulary
+## The kinds of statements
 
 `schema/claim_types.json` is a **flat controlled vocabulary**, organized by the **datasheet
 section** a designer consults and tagged with the **part classes** each type applies to. Sections:
 Regulation & control · Performance · Interaction & affinity · Processing & modification · Composition &
 structure · Context & deployment · Selection & replication · Caveats & limitations · Identity & origin.
-`datasheet_slot: true` marks types that fill an operational parameter — a structural prior for usefulness.
+`datasheet_slot: true` marks types that fill an operational parameter.
 
 - **Enforced now:** `plasmidpedia check schema` rejects any claim `type` not in the vocabulary. Older names of a type are
   registered as its `alias`.
@@ -80,8 +50,8 @@ The cross-check agent **corrects what it confidently can and annotates the rest*
 the guardrail is *never destroy, always supersede*, and *converge across passes* rather than be right once.
 
 Three properties keep it safe:
-1. **Corrections supersede, never overwrite.** A content correction writes a *new* claim that `supersedes`
-   the old (old retained, flagged). Nothing is lost; the change is auditable in the data, not just in git.
+1. **Corrections supersede, never overwrite.** A content correction writes a *new* claim, and the
+   old one stays, flagged, with `replaced_by`. Nothing is lost; the change is auditable in the data, not just in git.
 2. **Every correction carries its own primary quote** (gated by `shapes.ttl`), so it is itself a checkable
    claim — the *next* pass re-verifies it. The system self-heals over passes.
 3. **Autonomy bounded by change kind**, via `correction_action`:
@@ -96,8 +66,8 @@ Three properties keep it safe:
 The cross-check engine (`.claude/workflows/cross-check.js`) emits `correction_action` + `proposed_change`
 per claim. The **applier** (`plasmidpedia apply-cross-check`) executes them against the part JSONs:
 `fix_metadata` upgrades a self-referential quote to the verbatim primary one and re-points wrong
-citations; `supersede` writes the corrected `<id>__v2` (carrying its own primary quote, `supersedes` the
-old) and flags the old as `superseded_by`; `downgrade_comment` lowers confidence + attaches the note; an
+citations; `supersede` writes the corrected `<id>__v2` with its own primary quote, flags the
+old one and names the new one in its `replaced_by`; `downgrade_comment` lowers confidence + attaches the note; an
 unreachable source routes to `sources-pending` + a filed request. A supersede whose correction can't be
 parsed cleanly **falls back to `downgrade_comment`** rather than write a guess. Dry-run by default;
 `--write` applies, then the caller regenerates artifacts + runs the gates (`plasmidpedia check`).

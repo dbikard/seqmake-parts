@@ -1,128 +1,53 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "attC_aadA1",
-  "locus": "attC_aadA1",
-  "id": "attC_aadA1",
+  "name": "attC (aadA1)",
+  "synonyms": ["attC aadA1", "aadA1 59-base element", "59-be (aadA1)", "aadA1 attC site"],
   "description": "Recombination site of the aadA1 resistance cassette from integrons. An integron integrase such as IntI1 joins it to another att site and so moves the cassette. The integrase has to be supplied.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "recombination_site",
+  "hosts": ["bacteria"],
+  "genbank_type": "protein_bind",
+  "role": "SO:0000410",
+  "records": ["GenBank:AF071413"],
+  "molecule": "DNA",
   "sequence": "GTCTAACAATTCGTTCAAGCCGACGCCGCTTCGCGGCGCGGCTTAACTCAAGCGTTAGAT",
-  "references": [
-    {
-      "authors": "Francia MV, Zabala JC, de la Cruz F, García Lobo JM",
-      "title": "The IntI1 integron integrase preferentially binds single-stranded DNA of the attC site.",
-      "journal": "J Bacteriol. 1999;181(21):6844-9",
-      "pubmed_id": "10542191",
-      "comment": "doi:10.1128/JB.181.21.6844-6849.1999"
-    },
-    {
-      "authors": "Vit C, Richard E, Fournes F, Whiteway C, Eyer X, Lapaillerie D, Parissi V, Mazel D, Loot C",
-      "title": "Cassette recruitment in the chromosomal Integron of Vibrio cholerae.",
-      "journal": "Nucleic Acids Res. 2021;49(10):5654-5670",
-      "pubmed_id": "34048565",
-      "comment": "doi:10.1093/nar/gkab412"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 60,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "attC (aadA1)"
-        ],
-        "synonym": [
-          "attC aadA1",
-          "aadA1 59-base element",
-          "59-be (aadA1)",
-          "aadA1 attC site"
-        ],
-        "db_xref": [
-          "SO:0000410",
-          "GenBank:AF071413"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank AF071413 (transposon Tn21) 6197..6256, identical over 60 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank AF071413 (transposon Tn21) 6197..6256, identical over 60 bp.",
+  "statements": [
     {
       "id": "binding",
       "type": "recognition_specificity",
-      "label": "The integrase IntI1 binds this site only as single-stranded DNA, and only its bottom strand.",
+      "says": "The integrase IntI1 binds this site only as single-stranded DNA, and only its bottom strand.",
       "value": {
         "integrase": "IntI1",
         "strand": "bottom"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "10542191",
-        "doi": "10.1128/JB.181.21.6844-6849.1999",
-        "quote": "Binding was strand specific, since only the bottom DNA strand was bound",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:10542191",
+      "quote": "Binding was strand specific, since only the bottom DNA strand was bound",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how it is recognised",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cholerae",
       "type": "application",
-      "label": "On a plasmid in Vibrio cholerae, it recombined with the attC site of aadA7 through the integrase IntIA.",
+      "says": "On a plasmid in Vibrio cholerae, it recombined with the attC site of aadA7 through the integrase IntIA.",
       "value": {
         "host": "Vibrio cholerae",
         "integrase": "IntIA",
         "partner": "attC aadA7"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "34048565",
-        "doi": "10.1093/nar/gkab412",
-        "quote": "transformed with a plasmid carrying the attCaadA1 site (from the aadA1 gene cassette found in MIs). We obtained a significant rate of recombination",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:34048565",
+      "quote": "transformed with a plasmid carrying the attCaadA1 site (from the aadA1 gene cassette found in MIs). We obtained a significant rate of recombination",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "works on a plasmid",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:10542191", "pmid:34048565"]
 }

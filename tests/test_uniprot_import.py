@@ -12,7 +12,7 @@ from plasmidpedia.author.uniprot import (
     parse_uniparc_databases,
     variant_disposition,
 )
-from plasmidpedia.parts import read_parts
+from plasmidpedia.parts import read_file, read_parts, write_part
 
 
 def test_parse_uniparc_returns_the_exact_uniparc_ids():
@@ -82,7 +82,6 @@ def test_intentional_variant_is_kept():
 
 
 def _variant_part(tmp_path):
-    import json
     canon = "MKVLAT" * 30                      # 180 aa "UniProt" sequence
     part = list(canon)
     part[10], part[50] = "D", "E"              # a 2-substitution variant
@@ -90,20 +89,19 @@ def _variant_part(tmp_path):
             "features": [{"type": "CDS", "start": 0, "end": 180, "strand": 1,
                           "qualifiers": {"label": ["x"], "db_xref": ["UniProt:P99999"]}}]}
     path = tmp_path / "x.json"
-    path.write_text(json.dumps(data))
+    write_part(data, path)
     entry = {"sequence": {"value": canon}, "features": [], "entryAudit": {"entryVersion": 1}}
     return path, canon, "".join(part), entry
 
 
 def test_import_part_keeps_a_variant_sequence_by_default(tmp_path, monkeypatch):
-    import json
 
     from plasmidpedia.author import uniprot as iuf
     path, canon, part, entry = _variant_part(tmp_path)
     monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
     monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
     msg = iuf.import_part(path)
-    data = json.loads(path.read_text())
+    data = read_file(path)
     assert "VARIANT (not normalized)" in msg
     assert data["sequence"] == part                      # untouched
     assert data["uniprot_import"]["status"] == "variant_unreviewed"
@@ -112,14 +110,13 @@ def test_import_part_keeps_a_variant_sequence_by_default(tmp_path, monkeypatch):
 
 
 def test_import_part_normalizes_only_with_the_flag(tmp_path, monkeypatch):
-    import json
 
     from plasmidpedia.author import uniprot as iuf
     path, canon, part, entry = _variant_part(tmp_path)
     monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
     monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
     iuf.import_part(path, allow_normalize=True)
-    data = json.loads(path.read_text())
+    data = read_file(path)
     assert data["sequence"] == canon
     assert data["uniprot_import"]["status"] == "normalized_to_canonical"
 

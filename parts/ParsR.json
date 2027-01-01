@@ -1,162 +1,66 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ParsR",
-  "locus": "ParsR",
-  "id": "ParsR",
+  "name": "ParsR",
+  "synonyms": ["ars promoter (E. coli)", "arsR promoter", "Pars"],
   "description": "E. coli promoter switched on by arsenite, used in arsenic biosensors. The repressor ArsR, which E. coli has, holds it off until arsenite is there.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["ArsR"]
   },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
   "sequence": "CATTCGTTAAGTCATATATGTTTTTGACTTATCCGCTTCGAAGAGAGACACTACCTGCAAC",
-  "references": [
-    {
-      "authors": "Xu C, Shi W, Rosen BP",
-      "title": "The chromosomal arsR gene of Escherichia coli encodes a trans-acting metalloregulatory protein.",
-      "journal": "J Biol Chem. 1996;271(5):2427-32",
-      "pubmed_id": "8576202",
-      "comment": "doi:10.1074/jbc.271.5.2427"
-    },
-    {
-      "authors": "Cai J, DuBow MS",
-      "title": "Expression of the Escherichia coli chromosomal ars operon.",
-      "journal": "Can J Microbiol. 1996;42(7):662-71",
-      "pubmed_id": "8764681",
-      "comment": "doi:10.1139/m96-091"
-    }
-  ],
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 3648452..3648512, identical over 61 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 61,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ParsR"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U00096.3"
-        ],
-        "synonym": [
-          "ars promoter (E. coli)",
-          "arsR promoter",
-          "Pars"
-        ],
-        "regulated_by": [
-          "ArsR"
-        ],
-        "note": [
-          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "ArsR site",
       "type": "protein_bind",
       "start": 7,
       "end": 31,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ArsR site"
-        ],
-        "parent": [
-          "ParsR"
-        ],
-        "note": [
-          "Binding site for ArsR.",
-          "Core of the ArsR site; the protein covers 33 bases."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "ArsR"
-        ],
-        "regulated_by": [
-          "ArsR"
-        ],
-        "evidence": [
-          "experimental"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Binding site for ArsR. Core of the ArsR site; the protein covers 33 bases.",
+      "bound_moiety": "ArsR",
+      "regulated_by": ["ArsR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:8576202"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 3648452..3648512, identical over 61 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "induction",
       "type": "inducer",
-      "label": "In Escherichia coli arsenite switches the operon on quickly, and ArsR holds it off.",
+      "says": "In Escherichia coli arsenite switches the operon on quickly, and ArsR holds it off.",
       "value": {
         "inducer": "sodium arsenite",
         "repressor": "ArsR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8764681",
-        "quote": "the operon was rapidly induced by sodium arsenite and negatively regulated by the trans-acting arsR gene product",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1139/m96-091"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8764681",
+      "quote": "the operon was rapidly induced by sodium arsenite and negatively regulated by the trans-acting arsR gene product",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the inducer",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "site",
       "type": "sequence_feature",
-      "label": "ArsR covers 33 bases of the promoter, the -35 box included.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "8576202",
-        "quote": "The specific binding site, as determined by DNase I footprint analysis, spans 33 nucleotides in the promoter region, including the putative -35 promoter element.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1074/jbc.271.5.2427"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "ArsR covers 33 bases of the promoter, the -35 box included.",
+      "paper": "pmid:8576202",
+      "quote": "The specific binding site, as determined by DNase I footprint analysis, spans 33 nucleotides in the promoter region, including the putative -35 promoter element.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how it is blocked",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:8576202", "pmid:8764681"]
 }

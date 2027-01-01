@@ -1,154 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Dronpa",
-  "locus": "Dronpa",
-  "id": "Dronpa",
+  "name": "Dronpa",
   "description": "Green fluorescent protein that light switches off and on again. Strong blue light (488 nm) both excites it and darkens it, and weak violet light (405 nm) brings it back. It is a monomer, used to highlight a protein in the cell and follow where it goes.",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "fluorescent",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Engineered from a coral protein of the family Pectiniidae.",
+  "role": "SO:0000316",
+  "records": ["NCBI:BAD72874.1", "GenBank:AB180726.1"],
+  "molecule": "protein",
   "sequence": "MSVIKPDMKIKLRMEGAVNGHPFAIEGVGLGKPFEGKQSMDLKVKEGGPLPFAYDILTTVFCYGNRVFAKYPENIVDYFKQSFPEGYSWERSMNYEDGGICNATNDITLDGDCYIYEIRFDGVNFPANGPVMQKRTVKWEPSTEKLYVRDGVLKGDVNMALSLEGGGHYRCDFKTTYKAKKVVQLPDYHFVDHHIEIKSHDKDYSNVNLHEHAEAHSELPRQAK",
-  "references": [
-    {
-      "authors": "Ando R, Mizuno H, Miyawaki A",
-      "title": "Regulated fast nucleocytoplasmic shuttling observed by reversible protein highlighting.",
-      "journal": "Science. 2004;306(5700):1370-3",
-      "pubmed_id": "15550670",
-      "comment": "doi:10.1126/science.1102506"
-    },
-    {
-      "authors": "Habuchi S, Ando R, Dedecker P, Verheijen W, Mizuno H, Miyawaki A, Hofkens J",
-      "title": "Reversible single-molecule photoswitching in the GFP-like fluorescent protein Dronpa.",
-      "journal": "Proc Natl Acad Sci U S A. 2005;102(27):9511-6",
-      "pubmed_id": "15972810",
-      "comment": "doi:10.1073/pnas.0500489102"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 224,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Dronpa"
-        ],
-        "note": [
-          "Engineered from a coral protein of the family Pectiniidae."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:BAD72874.1",
-          "GenBank:AB180726.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank AB180726.1 (Dronpa) 1..672, protein BAD72874.1, the whole 224 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank AB180726.1 (Dronpa) 1..672, protein BAD72874.1, the whole 224 aa.",
+  "statements": [
     {
       "id": "switching",
       "type": "biophysics",
-      "label": "Light of 488 nm dims Dronpa, and weak light of 405 nm brings it back.",
+      "says": "Light of 488 nm dims Dronpa, and weak light of 405 nm brings it back.",
       "value": {
         "off_nm": 488,
         "on_nm": 405
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15972810",
-        "doi": "10.1073/pnas.0500489102",
-        "quote": "intense irradiation at 488 nm changes Dronpa to a dim protonated form, but even weak irradiation at 405 nm restores it to the bright deprotonated form",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:15972810",
+      "quote": "intense irradiation at 488 nm changes Dronpa to a dim protonated form, but even weak irradiation at 405 nm restores it to the bright deprotonated form",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the lasers to use",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cycles",
       "type": "biophysics",
-      "label": "Single molecules can be switched more than 100 times.",
+      "says": "Single molecules can be switched more than 100 times.",
       "value": {
         "cycles": ">100"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15972810",
-        "doi": "10.1073/pnas.0500489102",
-        "quote": "Such reversible photoswitching could be repeated >100 times.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:15972810",
+      "quote": "Such reversible photoswitching could be repeated >100 times.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "how long it lasts",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "highlighting",
       "type": "application",
-      "label": "In cells, a protein fused to it can be highlighted, erased and highlighted again.",
+      "says": "In cells, a protein fused to it can be highlighted, erased and highlighted again.",
       "value": {
         "use": "reversible highlighting"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15550670",
-        "doi": "10.1126/science.1102506",
-        "quote": "Because of its photochromic properties, the protein could be highlighted, erased, and highlighted again in a nondestructive manner, allowing direct observation of regulated fast nucleocytoplasmic shuttling of key signaling molecules.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:15550670",
+      "quote": "Because of its photochromic properties, the protein could be highlighted, erased, and highlighted again in a nondestructive manner, allowing direct observation of regulated fast nucleocytoplasmic shuttling of key signaling molecules.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its use",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:15550670", "pmid:15972810"]
 }

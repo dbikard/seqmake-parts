@@ -1,98 +1,26 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "RSF1010_oriV",
-  "locus": "RSF1010_oriV",
-  "id": "RSF1010_oriV",
+  "name": "RSF1010 oriV",
+  "synonyms": ["RSF1010 oriV"],
   "description": "Origin of replication of RSF1010, a broad-host-range plasmid that can live in bacteria as different as E. coli, Pseudomonas and Streptomyces. It works only when the plasmid's own replication proteins, RepA, RepB' and RepC, are supplied.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "origin",
+  "hosts": ["e_coli", "pseudomonas", "cyanobacteria", "bacteria"],
+  "links": {
+    "cognate": ["RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"]
   },
+  "genbank_type": "rep_origin",
+  "note": "From an IncQ plasmid. RepC binds the origin, RepA is the helicase and RepB' the primase.",
+  "records": ["GenBank:M28829"],
+  "papers": ["pmid:2653965"],
+  "molecule": "DNA",
   "sequence": "GGCTGCACACGCGCCCCCACCCTTCGGGTAGGGGGAAAGGCCGCTAAAGCGGCTAAAAGCGCTCCAGCGTATTTCTGCGGGGTTTGGTGTGGGGTTTAGCGGGCTTTGCCCGCCTTTCCCCCTGCCGCGCAGCGGTGGGGCGGTGTGTAGCCTAGCGCAGCGAATAGACCAGCTATCCGGCCTCTGGCCGGGCATATTGGGCAAGGGCAGCAGCGCCCCACAAGGGCGCTGATAACCGCGCCTAGTGGATTATTCTTAGATAATCATGGATGGATTTTTCCAACACCCCGCCAGCCCCCGCCCCTGCTGGGTTTGCAGGTTTGGGGGCGTGACAGTTATTGCAGGGGTTCGTGACAGTTATTGCAGGGGGGCGTGACAGTTATTGCAGGGGTTCG",
-  "references": [
-    {
-      "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
-      "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
-      "journal": "Gene. 1989;75(2):271-288",
-      "pubmed_id": "2653965",
-      "comment": "doi:10.1016/0378-1119(89)90273-4"
-    },
-    {
-      "authors": "Tanaka K, Kino K, Taguchi Y, Miao DM, Honda Y, Sakai H, Komano T, Bagdasarian M",
-      "title": "Functional difference between the two oppositely oriented priming signals essential for the initiation of the broad host-range plasmid RSF1010 DNA replication.",
-      "journal": "Nucleic Acids Res. 1994;22(5):767-72",
-      "pubmed_id": "8139916",
-      "comment": "doi:10.1093/nar/22.5.767"
-    },
-    {
-      "authors": "Nagahari K, Sakaguchi K",
-      "title": "RSF1010 plasmid as a potentially useful vector in Pseudomonas species.",
-      "journal": "J Bacteriol. 1978;133(3):1527-9",
-      "pubmed_id": "417070",
-      "comment": "doi:10.1128/jb.133.3.1527-1529.1978"
-    },
-    {
-      "authors": "Taton A, Unglaub F, Wright NE, Zeng WY, Paz-Yepes J, Brahamsha B, Palenik B, Peterson TC, Haerizadeh F, Golden SS, Golden JW",
-      "title": "Broad-host-range vector system for synthetic biology and biotechnology in cyanobacteria.",
-      "journal": "Nucleic Acids Res. 2014;42(17):e136",
-      "pubmed_id": "25074377",
-      "comment": "doi:10.1093/nar/gku673"
-    },
-    {
-      "authors": "Honda Y, Sakai H, Hiasa H, Tanaka K, Komano T, Bagdasarian M",
-      "title": "Functional division and reconstruction of a plasmid replication origin: molecular dissection of the oriV of the broad-host-range plasmid RSF1010.",
-      "journal": "Proc Natl Acad Sci U S A. 1991;88(1):179-83",
-      "pubmed_id": "1986363",
-      "comment": "doi:10.1073/pnas.88.1.179"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 395,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RSF1010 oriV"
-        ],
-        "synonym": [
-          "RSF1010 oriV"
-        ],
-        "db_xref": [
-          "GenBank:M28829"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "From an IncQ plasmid. RepC binds the origin, RepA is the helicase and RepB' the primase."
-        ],
-        "cognate": [
-          "RSF1010 RepA",
-          "RSF1010 RepB",
-          "RepC (RSF1010)"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "cyanobacteria",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "M28829 (plasmid RSF1010, complete sequence; Scholz et al. 1989) 2346..2740, reverse strand, identical over 395 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "M28829 (plasmid RSF1010, complete sequence; Scholz et al. 1989) 2346..2740, reverse strand, identical over 395 bp.",
+  "statements": [
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "The complete plasmid RSF1010 had 43 copies per chromosome equivalent in Pseudomonas putida.",
+      "says": "The complete plasmid RSF1010 had 43 copies per chromosome equivalent in Pseudomonas putida.",
       "value": {
         "copies": "43",
         "unit": "per chromosome",
@@ -100,92 +28,47 @@
         "host": "Pseudomonas putida",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "417070",
-        "doi": "10.1128/jb.133.3.1527-1529.1978",
-        "quote": "The number of copies of RSF1010 was 43 per chromosome equivalent in P. putida cells.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:417070",
+      "quote": "The number of copies of RSF1010 was 43 per chromosome equivalent in P. putida cells.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "works_in_cyanobacteria",
       "type": "host_range",
-      "label": "Shuttle plasmids with the RSF1010 replicon were conjugated into three cyanobacteria: Anabaena, Leptolyngbya and Synechocystis.",
+      "says": "Shuttle plasmids with the RSF1010 replicon were conjugated into three cyanobacteria: Anabaena, Leptolyngbya and Synechocystis.",
       "value": {
-        "hosts": [
-          "Anabaena sp. PCC 7120",
-          "Leptolyngbya sp. BL0902",
-          "Synechocystis sp. PCC 6803"
-        ]
+        "hosts": ["Anabaena sp. PCC 7120", "Leptolyngbya sp. BL0902", "Synechocystis sp. PCC 6803"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25074377",
-        "doi": "10.1093/nar/gku673",
-        "quote": "Both the WT and the mobAY25F mutant were successfully conjugated into these three strains.",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:25074377",
+      "quote": "Both the WT and the mobAY25F mutant were successfully conjugated into these three strains.",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "Tells a cyanobacteria user which strains accepted an RSF1010 plasmid.",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "needs_rep_proteins",
       "type": "mechanism",
-      "label": "This origin needs three proteins of RSF1010: RepA, RepC and the primase RepB'.",
+      "says": "This origin needs three proteins of RSF1010: RepA, RepC and the primase RepB'.",
       "value": {
         "requires": "RepA, RepB' and RepC of RSF1010"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1986363",
-        "doi": "10.1073/pnas.88.1.179",
-        "quote": "If both ssiA and ssiB sites of RSF1010 were replaced by primosome assembly sites, protein RepB' was no longer essential for the replication at this origin, whereas proteins RepA and RepC of RSF1010 were still required.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:1986363",
+      "quote": "If both ssiA and ssiB sites of RSF1010 were replaced by primosome assembly sites, protein RepB' was no longer essential for the replication at this origin, whereas proteins RepA and RepC of RSF1010 were still required.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "which protein must be supplied",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:2653965", "pmid:8139916", "pmid:417070", "pmid:25074377", "pmid:1986363"]
 }

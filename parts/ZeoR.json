@@ -1,128 +1,42 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ZeoR",
-  "locus": "ZeoR",
-  "id": "ZeoR",
+  "name": "ble-Sh",
+  "synonyms": ["Sh ble", "BleoR", "ble", "bleomycin resistance protein", "ZeoR"],
   "description": "Resistance marker for Zeocin, phleomycin and bleomycin that works in both bacteria and mammalian cells. The protein holds on to the drug so that it can no longer cut DNA.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "resistance",
+  "hosts": ["e_coli", "yeast", "mammalian", "insect"],
+  "marker": "ZeoR",
+  "genbank_type": "CDS",
+  "note": "Sh ble, the bleomycin-binding protein of the actinomycete Streptoalloteichus hindustanus; binds the drug reversibly, two molecules per dimer.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P17493"],
+  "papers": ["pmid:2450783", "pmid:15640151"],
+  "molecule": "protein",
   "sequence": "MAKLTSAVPVLTARDVAGAVEFWTDRLGFSRDFVEDDFAGVVRDDVTLFISAVQDQVVPDNTLAWVWVRGLDELYAEWSEVVSTNFRDASGPAMTEIGEQPWGREFALRDPAGNCVHFVAEEQD",
-  "references": [
-    {
-      "authors": "Gatignol A, Durand H, Tiraby G",
-      "title": "Bleomycin resistance conferred by a drug-binding protein",
-      "journal": "FEBS Lett 1988;230(1-2):171-175",
-      "pubmed_id": "2450783",
-      "comment": "doi:10.1016/0014-5793(88)80665-3"
-    },
-    {
-      "authors": "Brouns SJJ, Wu H, Akerboom J, Turnbull AP, de Vos WM, van der Oost J",
-      "title": "Engineering a selectable marker for hyperthermophiles",
-      "journal": "J Biol Chem 2005;280(12):11422-11431",
-      "pubmed_id": "15640151",
-      "comment": "doi:10.1074/jbc.M413623200"
-    },
-    {
-      "authors": "Dumas P, Bergdoll M, Cagnon C, Masson JM",
-      "title": "Crystal structure and site-directed mutagenesis of a bleomycin resistance protein and their significance for drug sequestering",
-      "journal": "EMBO J 1994;13(11):2483-2492",
-      "pubmed_id": "7516875",
-      "comment": "doi:10.1002/j.1460-2075.1994.tb06535.x"
-    },
-    {
-      "authors": "Mulsant P, Gatignol A, Dalens M, Tiraby G",
-      "title": "Phleomycin resistance as a dominant selectable marker in CHO cells.",
-      "journal": "Somat Cell Mol Genet. 1988;14(3):243-52",
-      "pubmed_id": "2453083",
-      "comment": "doi:10.1007/BF01534585"
-    },
-    {
-      "authors": "Kasai Y, Harayama S",
-      "title": "Construction of Marker-Free Transgenic Strains of Chlamydomonas reinhardtii Using a Cre/loxP-Mediated Recombinase System.",
-      "journal": "PLoS One. 2016;11(8):e0161733",
-      "pubmed_id": "27564988",
-      "comment": "doi:10.1371/journal.pone.0161733"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 124,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ble-Sh"
-        ],
-        "synonym": [
-          "Sh ble",
-          "BleoR",
-          "ble",
-          "bleomycin resistance protein",
-          "ZeoR"
-        ],
-        "note": [
-          "Sh ble, the bleomycin-binding protein of the actinomycete Streptoalloteichus hindustanus; binds the drug reversibly, two molecules per dimer."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P17493"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "yeast",
-    "mammalian",
-    "insect"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "protein_features": "deferred to UniProt/InterPro/AlphaFold (see source_accession)",
-    "sequence_source": "UniProt:P17493 (BLE_STRHI, Bleomycin resistance protein, Streptoalloteichus hindustanus; Swiss-Prot reviewed, 124 aa), identical over 124 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt:P17493 (BLE_STRHI, Bleomycin resistance protein, Streptoalloteichus hindustanus; Swiss-Prot reviewed, 124 aa), identical over 124 aa.",
+  "statements": [
     {
       "id": "function__v2",
       "type": "selection_marker",
-      "label": "Confers bleomycin resistance by sequestration: the Ble protein binds the drug reversibly, one to one, so it can no longer cut DNA.",
+      "says": "Confers bleomycin resistance by sequestration: the Ble protein binds the drug reversibly, one to one, so it can no longer cut DNA.",
       "value": {
         "function": "antibiotic resistance",
         "resists": "bleomycin",
         "stoichiometry": "1:1",
         "binding": "reversible"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2450783",
-        "quote": "The protein binds reversibly in a one to one ratio to bleomycin which can no longer cleave DNA.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ZeoR.md",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:2450783",
+      "quote": "The protein binds reversibly in a one to one ratio to bleomycin which can no longer cleave DNA.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the selectable phenotype",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
   ],
+  "references": ["pmid:2450783", "pmid:15640151", "pmid:7516875", "pmid:2453083", "pmid:27564988"],
   "uniprot_import": {
     "fetched": "2026-12-01",
     "accession": "UniProt:P17493",
@@ -130,6 +44,5 @@
     "identity": 1.0,
     "sequence_match": true,
     "uniprot_entry_version": 93
-  },
-  "marker": "ZeoR"
+  }
 }

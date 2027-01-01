@@ -1,207 +1,82 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Twin_Strep_tag_GGGS3_linker",
-  "locus": "Twin_Strep_tag_GGGS3_linker",
-  "id": "Twin_Strep_tag_GGGS3_linker",
+  "name": "Twin Strep tag (GGGS linker)",
+  "synonyms": ["Twin-Strep-tag (GGGS linker)"],
   "description": "Two copies of Strep-tag II joined by a linker of three GGGS repeats, for purification on Strep-Tactin. The common Twin-Strep-tag has a slightly different linker of the same length. Both copies are the same peptide, and biotin or desthiobiotin releases the protein.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "purification"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "Twin_Strep_tag",
+    "component": ["Strep_tag"],
+    "cognate": ["streptavidin", "core_streptavidin"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Two Strep-tag II copies joined by three GGGS repeats, where Twin Strep tag has GGGSGGGSGGSA. It also lacks the Ser-Ala in front of the first copy.",
+  "role": "SO:0000417",
+  "molecule": "protein",
   "sequence": "WSHPQFEKGGGSGGGSGGGSWSHPQFEK",
-  "references": [
-    {
-      "authors": "Schmidt TG, Batz L, Bonet L, Carl U, Holzapfel G, Kiem K, Matulewicz K, Niermeier D, Schuchardt I, Stanar K",
-      "title": "Development of the Twin-Strep-tag® and its application for purification of recombinant proteins from cell culture supernatants.",
-      "journal": "Protein Expr Purif. 2013;92(1):54-61",
-      "pubmed_id": "24012791",
-      "comment": "doi:10.1016/j.pep.2013.08.021"
-    },
-    {
-      "authors": "Jerlström-Hultqvist J, Stadelmann B, Birkestedt S, Hellman U, Svärd SG",
-      "title": "Plasmid vectors for proteomic analyses in Giardia: purification of virulence factors and analysis of the proteasome.",
-      "journal": "Eukaryot Cell. 2012;11(7):864-73",
-      "pubmed_id": "22611020",
-      "comment": "doi:10.1128/EC.00092-12"
-    }
-  ],
+  "sequence_source": "JQ772531 (cloning vector AN, 2012) 3242..3325, translated, identical over 28 aa. Same residues in JQ768106 5935..6018 and JX971625 (pTK251) 6683..6766.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 28,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Twin Strep tag (GGGS linker)"
-        ],
-        "db_xref": [
-          "SO:0000417"
-        ],
-        "synonym": [
-          "Twin-Strep-tag (GGGS linker)"
-        ],
-        "variant_of": [
-          "Twin Strep tag"
-        ],
-        "component": [
-          "Strep tag II"
-        ],
-        "cognate": [
-          "streptavidin",
-          "core streptavidin"
-        ],
-        "note": [
-          "Two Strep-tag II copies joined by three GGGS repeats, where Twin Strep tag has GGGSGGGSGGSA. It also lacks the Ser-Ala in front of the first copy."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "Strep-tag II",
       "type": "protein_domain",
       "start": 0,
       "end": 8,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Strep-tag II"
-        ],
-        "parent": [
-          "Twin Strep tag (GGGS linker)"
-        ],
-        "note": [
-          "WSHPQFEK, the first copy."
-        ],
-        "db_xref": [
-          "SO:0000417"
-        ]
-      }
+      "note": "WSHPQFEK, the first copy.",
+      "role": "SO:0000417"
     },
     {
+      "name": "Strep-tag II",
       "type": "protein_domain",
       "start": 20,
       "end": 28,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Strep-tag II"
-        ],
-        "parent": [
-          "Twin Strep tag (GGGS linker)"
-        ],
-        "note": [
-          "WSHPQFEK, the second copy."
-        ],
-        "db_xref": [
-          "SO:0000417"
-        ]
-      }
+      "note": "WSHPQFEK, the second copy.",
+      "role": "SO:0000417"
     },
     {
+      "name": "G19 (S in Twin Strep tag)",
       "type": "misc_feature",
       "start": 18,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "G19 (S in Twin Strep tag)"
-        ],
-        "parent": [
-          "Twin Strep tag (GGGS linker)"
-        ],
-        "note": [
-          "Gly here, Ser in Twin Strep tag."
-        ]
-      }
+      "note": "Gly here, Ser in Twin Strep tag."
     },
     {
+      "name": "S20 (A in Twin Strep tag)",
       "type": "misc_feature",
       "start": 19,
       "end": 20,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "S20 (A in Twin Strep tag)"
-        ],
-        "parent": [
-          "Twin Strep tag (GGGS linker)"
-        ],
-        "note": [
-          "Ser here, Ala in Twin Strep tag."
-        ]
-      }
+      "note": "Ser here, Ala in Twin Strep tag."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "JQ772531 (cloning vector AN, 2012) 3242..3325, translated, identical over 28 aa. Same residues in JQ768106 5935..6018 and JX971625 (pTK251) 6683..6766."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "avidity",
       "type": "mechanism",
-      "label": "Two Strep-tag II copies on one protein bind Strep-Tactin together and let go more slowly; a competitor still elutes the protein.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "24012791",
-        "quote": "Twin-Strep-tag binds by one order of magnitude tighter to Strep-Tactin as compared to Strep-tagII. The affinity increase is generated by a reduction of the off-rate.",
-        "quote_source": "primary",
-        "section": "Higher affinity but still reversible: Binding and washing; Table 1",
-        "doi": "10.1016/j.pep.2013.08.021"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Two Strep-tag II copies on one protein bind Strep-Tactin together and let go more slowly; a competitor still elutes the protein.",
+      "paper": "pmid:24012791",
+      "quote": "Twin-Strep-tag binds by one order of magnitude tighter to Strep-Tactin as compared to Strep-tagII. The affinity increase is generated by a reduction of the off-rate.",
+      "section": "Higher affinity but still reversible: Binding and washing; Table 1",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why to use two copies",
-      "source_read": "full_text",
-      "last_checked": "2026-12-31"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-31"
     },
     {
       "id": "giardia",
       "type": "application",
-      "label": "A tandem tag of this kind, with a FLAG tag, purified the 26S proteasome of Giardia by StrepTactin affinity chromatography.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "22611020",
-        "quote": "Moreover, we describe the tagging, purification by StrepTactin affinity chromatography, and compositional analysis by mass spectrometry of the G. intestinalis 26S proteasome by employing the Strep II-FLAG-tandem affinity purification (SF-TAP) tag.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/EC.00092-12"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A tandem tag of this kind, with a FLAG tag, purified the 26S proteasome of Giardia by StrepTactin affinity chromatography.",
+      "paper": "pmid:22611020",
+      "quote": "Moreover, we describe the tagging, purification by StrepTactin affinity chromatography, and compositional analysis by mass spectrometry of the G. intestinalis 26S proteasome by employing the Strep II-FLAG-tandem affinity purification (SF-TAP) tag.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "shown in cells",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:24012791", "pmid:22611020"]
 }

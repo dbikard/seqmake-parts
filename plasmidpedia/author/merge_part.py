@@ -24,7 +24,7 @@ Policy (trust model: guides/CLAIM-MODEL.md):
 * ``sequence`` must match (a mismatch is a hard ``MergeError`` -- the Source phase,
   not a merge, changes sequences).
 * ``provenance.sequence_source`` is never silently overwritten (a differing value is
-  parked under ``sequence_source_proposed`` and flagged).
+  reported and flagged).
 * ``references`` are unioned; ``features`` are kept by default
   (``replace_features=True`` to apply).
 
@@ -37,7 +37,7 @@ import json
 import sys
 from pathlib import Path
 
-from plasmidpedia.parts import write_part
+from plasmidpedia.parts import as_record, read_file, write_part
 
 
 class MergeError(ValueError):
@@ -178,14 +178,13 @@ def _merge_references(existing: dict, proposed: dict, report: dict) -> list[dict
 
 
 def _merge_provenance(existing: dict, proposed: dict, report: dict) -> dict:
-    """New keys are added; a stored ``sequence_source`` stays, and another one is kept beside it."""
+    """New keys are added; a stored ``sequence_source`` stays, and another one is reported."""
     prov = dict(existing.get("provenance") or {})
     for key, val in (proposed.get("provenance") or {}).items():
         if key not in prov:
             prov[key] = val
         elif key == "sequence_source" and prov[key] and prov[key] != val:
-            prov["sequence_source_proposed"] = val
-            report["flags"].append(f"provenance.sequence_source differs (kept {prov[key]!r}, proposed {val!r}); recorded under sequence_source_proposed")
+            report["flags"].append(f"provenance.sequence_source differs (kept {prov[key]!r}, proposed {val!r})")
     return prov
 
 
@@ -196,7 +195,7 @@ def main() -> None:
     ap.add_argument("--into", required=True,
                     help="the existing parts/<slug>.json to merge into")
     ap.add_argument("--proposed", required=True,
-                    help="the workflow's proposed record JSON")
+                    help="the proposed part: the workflow's record, or the form of a part file")
     ap.add_argument("--replace-features", action="store_true",
                     help="apply the proposed features (default: keep existing)")
     ap.add_argument("--write", action="store_true",
@@ -204,8 +203,10 @@ def main() -> None:
     args = ap.parse_args()
 
     into = Path(args.into)
-    existing = json.loads(into.read_text(encoding="utf-8"))
+    existing = read_file(into)
     proposed = json.loads(Path(args.proposed).read_text(encoding="utf-8"))
+    if "format" in proposed:
+        proposed = as_record(proposed)
     try:
         merged, report = merge_records(existing, proposed,
                                        replace_features=args.replace_features)

@@ -1,119 +1,53 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "T3Te",
-  "locus": "T3Te",
-  "id": "T3Te",
+  "name": "T3Te",
+  "synonyms": ["T3Te terminator", "T3 early terminator", "phage T3 early terminator"],
   "description": "Short transcription terminator from phage T3 that stops the E. coli RNA polymerase efficiently in cells. With purified polymerase in vitro it works poorly. It is a close relative of T7Te, the matching terminator of phage T7.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "Bacteriophage T3 early terminator: GC-rich stem-loop followed by a U-rich tract; M35171 annotates the termination signal at 85-106. Related to T7Te (an AC added to the loop and a G-to-U change in the tail). The loop of T3Te has 6 bases.",
+  "role": "SO:0000141",
+  "records": ["GenBank:M35171"],
+  "molecule": "DNA",
   "sequence": "GGCTCACCTTCACGGGTGGGCCTTTCTTCG",
-  "references": [
-    {
-      "authors": "Briat JF, Bollag G, Kearney CA, Molineux I, Chamberlin MJ",
-      "title": "Tau factor from Escherichia coli mediates accurate and efficient termination of transcription at the bacteriophage T3 early termination site in vitro.",
-      "journal": "J Mol Biol. 1987;198(1):43-9",
-      "pubmed_id": "3323530",
-      "comment": "doi:10.1016/0022-2836(87)90456-6"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 30,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "T3Te"
-        ],
-        "synonym": [
-          "T3Te terminator",
-          "T3 early terminator",
-          "phage T3 early terminator"
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:M35171"
-        ],
-        "note": [
-          "Bacteriophage T3 early terminator: GC-rich stem-loop followed by a U-rich tract; M35171 annotates the termination signal at 85-106. Related to T7Te (an AC added to the loop and a G-to-U change in the tail). The loop of T3Te has 6 bases."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "M35171 (bacteriophage T3 early terminator region; Briat et al. 1987) 85..114, identical over 30 bp; also in the T3 genome records X05031 (2109..2138), X17255 and AJ318471 (7646..7675)."
-  },
-  "functional_claims": [
+  "sequence_source": "M35171 (bacteriophage T3 early terminator region; Briat et al. 1987) 85..114, identical over 30 bp; also in the T3 genome records X05031 (2109..2138), X17255 and AJ318471 (7646..7675).",
+  "statements": [
     {
       "id": "termination",
       "type": "termination_efficiency",
-      "label": "T3Te is a rho-independent terminator that is highly efficient in vivo but used poorly in vitro by purified E. coli RNA polymerase.",
+      "says": "T3Te is a rho-independent terminator that is highly efficient in vivo but used poorly in vitro by purified E. coli RNA polymerase.",
       "value": {
         "rho": "independent",
         "in_vivo": "highly efficient",
         "in_vitro": "poor with RNA polymerase alone"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3323530",
-        "doi": "10.1016/0022-2836(87)90456-6",
-        "quote": "Previous studies of the properties of T3Te have shown that this site is rho independent and is highly efficient for termination in vivo, but is used poorly in vitro during transcription with purified Escherichia coli RNA polymerase.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:3323530",
+      "quote": "Previous studies of the properties of T3Te have shown that this site is rho independent and is highly efficient for termination in vivo, but is used poorly in vitro during transcription with purified Escherichia coli RNA polymerase.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says the terminator works in cells but not in simple in vitro transcription",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "tau",
       "type": "conditions",
-      "label": "In vitro, T3Te becomes an efficient termination site in the presence of preparations of E. coli tau factor.",
+      "says": "In vitro, T3Te becomes an efficient termination site in the presence of preparations of E. coli tau factor.",
       "value": {
         "factor": "tau"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3323530",
-        "doi": "10.1016/0022-2836(87)90456-6",
-        "quote": "However, T3Te becomes an efficient termination site in vitro in the presence of preparations of tau factor.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part"
-      },
+      "paper": "pmid:3323530",
+      "quote": "However, T3Te becomes an efficient termination site in vitro in the presence of preparations of tau factor.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a requirement for in vitro use",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:3323530"]
 }

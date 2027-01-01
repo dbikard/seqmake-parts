@@ -1,112 +1,35 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ARS1",
-  "locus": "ARS1",
-  "id": "ARS1",
+  "name": "ARS1",
+  "synonyms": ["S. cerevisiae ARS1", "ARS1 (S. cerevisiae)", "autonomously replicating sequence 1", "ARS416"],
   "description": "Origin of replication from a chromosome of baker's yeast, which lets a plasmid replicate on its own in Saccharomyces cerevisiae. Without a centromere most plasmid copies stay in the mother cell at division, so few cells of a culture keep the plasmid. YCp50 and related vectors therefore pair it with a centromere.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "origin",
+  "hosts": ["s_cerevisiae"],
+  "genbank_type": "rep_origin",
+  "note": "Chromosomal origin ARS416, next to TRP1; a piece of the TRP1-ARS1 EcoRI fragment. It contains the minimal ARS1 origin: the A element (ARS consensus sequence) and elements B1-B3 (Marahrens & Stillman 1992).",
+  "role": "SO:0000296",
+  "records": ["GenBank:V01341", "GenBank:X70276"],
+  "papers": ["pmid:388229", "pmid:6248420", "pmid:1536007"],
+  "molecule": "DNA",
   "sequence": "TTGATGAGGCAACGCTAATTATCAACATATAGATTGTTATCTATCTGCATGAACACGAAATCTTTACTTGACGACTTGAGGCTGATGGTGTTTATGCAAAGAAACCACTGTGTTTAATATGTGTCACTGTTTGATATTACTGTCAGCGTAGAAGATAATAGTAAAAGCGGTTAATAAGTGTATTTGAGATAAGTGTGATAAAGTTTTTACAGCGAAAAGACGATAAATACAAGAAAATGATTACGAGGATACGGAGAGAGGTATGTACATGTGTATTTATATACTAAGCTGCCGGCGGTTGTTTGCAAGACCGAGAAAAGGCTAGCAAGAATCGGGTCATTGTAGCGTATGCGCCTGTGAACATTCTCTTCAACAAGTTTGATTCCATTGCGGTGAAATGGTAAAAGTCAACCCCCTGCGATGTATATTTTCCTGTACAATCAATCAAAAAGCCAAATGATTTAGCATTATCTTTACATCTTGTTATTTTACAGATTTTATGTTTAGATCTTTTATGCTTGCTTTTCAAAAGGCCTGCAGGCAAGTGCACAAACAATACTTAAATAAATACTACTCAGTAATAACCTATTTCTTAGCATTTTTGACGAAATTTGCTATTTTGTTAGAGTCTTTTACACCATTTGTCTCCACACCTCCGCTTACATCAACACCAATAACGCCATTTAATCTAAGCGCATCACCAACATTTTCTGGCGTCAGTCCACCAGCTAACATAAAATGTAAG",
-  "references": [
-    {
-      "authors": "Stinchcomb DT, Struhl K, Davis RW",
-      "title": "Isolation and characterisation of a yeast chromosomal replicator.",
-      "journal": "Nature. 1979;282(5734):39-43",
-      "pubmed_id": "388229",
-      "comment": "doi:10.1038/282039a0"
-    },
-    {
-      "authors": "Tschumper G, Carbon J",
-      "title": "Sequence of a yeast DNA fragment containing a chromosomal replicator and the TRP1 gene.",
-      "journal": "Gene. 1980;10(2):157-66",
-      "pubmed_id": "6248420",
-      "comment": "doi:10.1016/0378-1119(80)90133-x"
-    },
-    {
-      "authors": "Marahrens Y, Stillman B",
-      "title": "A yeast chromosomal origin of DNA replication defined by multiple functional elements.",
-      "journal": "Science. 1992;255(5046):817-23",
-      "pubmed_id": "1536007",
-      "comment": "doi:10.1126/science.1536007"
-    },
-    {
-      "authors": "Zakian VA, Scott JF",
-      "title": "Construction, replication, and chromatin structure of TRP1 RI circle, a multiple-copy synthetic plasmid derived from Saccharomyces cerevisiae chromosomal DNA.",
-      "journal": "Mol Cell Biol. 1982;2(3):221-32",
-      "pubmed_id": "6287231",
-      "comment": "doi:10.1128/mcb.2.3.221-232.1982"
-    }
-  ],
+  "sequence_source": "GenBank V01341 (yeast TRP1 gene, the 1.45 kb TRP1-ARS1 EcoRI fragment; Tschumper & Carbon 1980) 618..1362, minus strand, identical over 745 bp, the oldest deposit; also X70276 (YCp50) 4912..5656, the record's ARS1, and S288C chromosome IV (NC_001136.10) 462357..463101, minus strand. 57 public synthetic-construct records carry it exactly (NCBI BLAST, 2026-12-10).",
   "features": [
     {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 745,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ARS1"
-        ],
-        "synonym": [
-          "S. cerevisiae ARS1",
-          "ARS1 (S. cerevisiae)",
-          "autonomously replicating sequence 1",
-          "ARS416"
-        ],
-        "db_xref": [
-          "SO:0000296",
-          "GenBank:V01341",
-          "GenBank:X70276"
-        ],
-        "note": [
-          "Chromosomal origin ARS416, next to TRP1; a piece of the TRP1-ARS1 EcoRI fragment. It contains the minimal ARS1 origin: the A element (ARS consensus sequence) and elements B1-B3 (Marahrens & Stillman 1992)."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    },
-    {
+      "name": "ARS consensus sequence",
       "type": "misc_feature",
       "start": 495,
       "end": 506,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ARS consensus sequence"
-        ],
-        "parent": [
-          "ARS1"
-        ],
-        "note": [
-          "Match to the 11 bp ARS consensus sequence, in the essential element A."
-        ],
-        "db_xref": [
-          "SO:0002004"
-        ],
-        "citation": [
-          "[3]"
-        ]
-      }
+      "note": "Match to the 11 bp ARS consensus sequence, in the essential element A.",
+      "role": "SO:0002004",
+      "papers": ["pmid:1536007"]
     }
   ],
-  "hosts": [
-    "s_cerevisiae"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank V01341 (yeast TRP1 gene, the 1.45 kb TRP1-ARS1 EcoRI fragment; Tschumper & Carbon 1980) 618..1362, minus strand, identical over 745 bp, the oldest deposit; also X70276 (YCp50) 4912..5656, the record's ARS1, and S288C chromosome IV (NC_001136.10) 462357..463101, minus strand. 57 public synthetic-construct records carry it exactly (NCBI BLAST, 2026-12-10)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "TRP1 RI circle, a 1,453 bp plasmid made only of the yeast TRP1 gene and ARS1, had 100 to 200 copies per cell.",
+      "says": "TRP1 RI circle, a 1,453 bp plasmid made only of the yeast TRP1 gene and ARS1, had 100 to 200 copies per cell.",
       "value": {
         "copies": "100 to 200",
         "unit": "per cell",
@@ -114,28 +37,15 @@
         "host": "Saccharomyces cerevisiae",
         "condition": ""
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6287231",
-        "doi": "10.1128/mcb.2.3.221-232.1982",
-        "quote": "TRP1 RI Circle contains both the TRP1 gene and a sequence called ARS1. This plasmid is found in 100 to 200 copies per cell and is relatively stable during both mitotic and meiotic cell cycles.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:6287231",
+      "quote": "TRP1 RI Circle contains both the TRP1 gene and a sequence called ARS1. This plasmid is found in 100 to 200 copies per cell and is relatively stable during both mitotic and meiotic cell cycles.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "how many copies a cell holds",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:388229", "pmid:6248420", "pmid:1536007", "pmid:6287231"]
 }

@@ -1,120 +1,46 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "H1_promoter",
-  "locus": "H1_promoter",
-  "id": "H1_promoter",
+  "name": "H1 promoter",
+  "synonyms": ["H1", "human H1 promoter", "H1 RNA promoter", "RPPH1 promoter"],
   "description": "Human promoter used to make short RNAs such as shRNAs in mammalian cells, as in the pSUPER vectors. It is read by RNA polymerase III, like the U6 promoter.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "From the H1 RNA gene (RPPH1, the RNA subunit of RNase P); ends 8 bp before the transcription start. Baer et al. 1990 showed the gene is transcribed by RNA polymerase III; the 5' end of this form is not an experimentally mapped promoter boundary.",
+  "role": "SO:0000167",
+  "records": ["GenBank:X16612"],
+  "molecule": "DNA",
   "sequence": "GAACGCTGACGTCATCAACCCGCTCCAAGGAATCGCGGGCCCAGTGTCACTAGGCGGGAACACCCAGCGCGCGTGCGCCCTGGCAGGAAGATGGCTGTGAGGGACAGGGGAGTGGCGCCCTGCAATATTTGCATGTCGCTATGTGTTCTGGGAAATCACCATAAACGTGAAATGTCTTTGGATTTGGGAATCTTATAAGTTCTGTATGAGACCAC",
-  "references": [
-    {
-      "authors": "Baer M, Nilsen TW, Costigan C, Altman S",
-      "title": "Structure and transcription of a human gene for H1 RNA, the RNA component of human RNase P.",
-      "journal": "Nucleic Acids Res. 1990;18(1):97-103",
-      "pubmed_id": "2308839",
-      "comment": "doi:10.1093/nar/18.1.97"
-    },
-    {
-      "authors": "Brummelkamp TR, Bernards R, Agami R",
-      "title": "A system for stable expression of short interfering RNAs in mammalian cells.",
-      "journal": "Science. 2002;296(5567):550-3",
-      "pubmed_id": "11910072",
-      "comment": "doi:10.1126/science.1068999"
-    }
-  ],
+  "sequence_source": "GenBank X16612 (human gene for H1 RNA; Baer et al. 1990) 152..366, identical over 215 bp, the oldest exact deposit; it ends 8 bp before the primary transcript start the record annotates (375). Also in the human chromosome 14 clone AL355075 and in siRNA vector records (AY640625 and others).",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 215,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "H1 promoter"
-        ],
-        "synonym": [
-          "H1",
-          "human H1 promoter",
-          "H1 RNA promoter",
-          "RPPH1 promoter"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:X16612"
-        ],
-        "note": [
-          "From the H1 RNA gene (RPPH1, the RNA subunit of RNase P); ends 8 bp before the transcription start. Baer et al. 1990 showed the gene is transcribed by RNA polymerase III; the 5' end of this form is not an experimentally mapped promoter boundary."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "TATA box",
       "type": "regulatory",
       "start": 193,
       "end": 197,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TATA box"
-        ],
-        "parent": [
-          "H1 promoter"
-        ],
-        "regulatory_class": [
-          "TATA_box"
-        ],
-        "note": [
-          "TATA box (X16612 345..348, as the record annotates it)."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "regulatory_class": "TATA_box",
+      "note": "TATA box (X16612 345..348, as the record annotates it).",
+      "papers": ["pmid:2308839"]
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank X16612 (human gene for H1 RNA; Baer et al. 1990) 152..366, identical over 215 bp, the oldest exact deposit; it ends 8 bp before the primary transcript start the record annotates (375). Also in the human chromosome 14 clone AL355075 and in siRNA vector records (AY640625 and others)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "pol3",
       "type": "mechanism",
-      "label": "In vitro transcription of a genomic clone showed that the human H1 RNA gene is transcribed by RNA polymerase III.",
+      "says": "In vitro transcription of a genomic clone showed that the human H1 RNA gene is transcribed by RNA polymerase III.",
       "value": {
         "mechanism": "RNA polymerase III promoter"
       },
+      "paper": "pmid:2308839",
+      "quote": "The transcription in vitro of the genomic clone shows that the gene is functional and is transcribed by RNA polymerase III.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "source": {
-        "pmid": "2308839",
-        "doi": "10.1093/nar/18.1.97",
-        "quote": "The transcription in vitro of the genomic clone shows that the gene is functional and is transcribed by RNA polymerase III.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "cross_checked": true,
-      "analysis_status": "verified",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-10"
-      },
-      "usefulness": "medium",
-      "usefulness_rationale": "polymerase type decides which transcripts can be made",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
-      "supersedes": null
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:2308839", "pmid:11910072"]
 }

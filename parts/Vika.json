@@ -1,157 +1,64 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Vika",
-  "locus": "Vika",
-  "id": "Vika",
+  "name": "Vika recombinase",
+  "synonyms": ["Vika"],
   "description": "Recombinase from a phage remnant of Vibrio coralliilyticus that acts on vox sites the way Cre acts on loxP. It works in E. coli, mammalian cells and mice. It leaves loxP, rox and VloxP sites alone.",
-  "molecule_type": "protein",
-  "part_type": "recombinase",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombinase",
+  "hosts": ["e_coli", "mammalian"],
+  "links": {
+    "cognate": ["vox"]
   },
+  "genbank_type": "CDS",
+  "note": "Tyrosine recombinase of a degenerate phage in the genome of Vibrio coralliilyticus.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ZP_05884863.1"],
+  "molecule": "protein",
   "sequence": "MTDLTPFPPLEHLEPDEFADLVRKAIKRDPQAGAHPAIQSAISHFQDEFVRRQGEWQPATLQRLRNAWNVFVRWCTHQGIPALPARHQDVERYLIERRNELHRNTLKVHLWAIGKTHVISGLPNPCAHRYVKAQMAQITHQKVRERERIEQAPAFRESDLDRLTELWSATRSVTQQRDLMIVSLAYETLLRKNNLEQMKVGDIEFCQDGSALITIPFSKTNHSGRDDVRWISPQVANQVHAYLQLPNIDADPQCFLLQRVKRSGKALNPESHNTLNGHHPVSEKLISRVFERAWRALNHETGPRYTGHSARVGAAQDLLQEGYSTLQVMQAGGWSSEKMVLRYGRHLHAHTSAMAQKRRQR",
-  "references": [
-    {
-      "authors": "Karimova M, Abi-Ghanem J, Berger N, Surendranath V, Pisabarro MT, Buchholz F",
-      "title": "Vika/vox, a novel efficient and specific Cre/loxP-like site-specific recombination system.",
-      "journal": "Nucleic Acids Res. 2013;41(2):e37",
-      "pubmed_id": "23143104",
-      "comment": "doi:10.1093/nar/gks1037"
-    },
-    {
-      "authors": "Karimova M, Baker O, Camgoz A, Naumann R, Buchholz F, Anastassiadis K",
-      "title": "A single reporter mouse line for Vika, Flp, Dre, and Cre-recombination.",
-      "journal": "Sci Rep. 2018;8(1):14453",
-      "pubmed_id": "30262904",
-      "comment": "doi:10.1038/s41598-018-32802-7"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 361,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Vika recombinase"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:ZP_05884863.1"
-        ],
-        "synonym": [
-          "Vika"
-        ],
-        "cognate": [
-          "vox"
-        ],
-        "note": [
-          "Tyrosine recombinase of a degenerate phage in the genome of Vibrio coralliilyticus."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniParc UPI0001B943AF, the whole 361 aa; the protein ZP_05884863.1 of Vibrio coralliilyticus ATCC BAA-450."
-  },
-  "functional_claims": [
+  "sequence_source": "UniParc UPI0001B943AF, the whole 361 aa; the protein ZP_05884863.1 of Vibrio coralliilyticus ATCC BAA-450.",
+  "statements": [
     {
       "id": "specific",
       "type": "recognition_specificity",
-      "label": "Vika recombines vox sites but not loxP, rox or VloxP, the sites of Cre, Dre and VCre, as tested in E. coli.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "23143104",
-        "quote": "In contrast, no green cells were observed with the reporters for loxP and VloxP (Figure 6B), demonstrating Vika’s specificity also in mammalian cells.",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1093/nar/gks1037"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Vika recombines vox sites but not loxP, rox or VloxP, the sites of Cre, Dre and VCre, as tested in E. coli.",
+      "paper": "pmid:23143104",
+      "quote": "In contrast, no green cells were observed with the reporters for loxP and VloxP (Figure 6B), demonstrating Vika’s specificity also in mammalian cells.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "can be combined with Cre, FLP and Dre",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "mice",
       "type": "application",
-      "label": "Vika recombines vox sites in mice with high efficacy and specificity.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30262904",
-        "quote": "Hence, Vika is highly specific for recombining vox-sites and does not act on the target sites of other recombinases in vivo.",
-        "quote_source": "primary",
-        "section": "Results, Generation and analysis of MuX mice",
-        "doi": "10.1038/s41598-018-32802-7"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Vika recombines vox sites in mice with high efficacy and specificity.",
+      "paper": "pmid:30262904",
+      "quote": "Hence, Vika is highly specific for recombining vox-sites and does not act on the target sites of other recombinases in vivo.",
+      "section": "Results, Generation and analysis of MuX mice",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "use in mice",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "ecoli",
       "type": "host_range",
-      "label": "Vika was tested in E. coli carrying a plasmid with a recombination target site.",
+      "says": "Vika was tested in E. coli carrying a plasmid with a recombination target site.",
       "value": {
-        "hosts": [
-          "Escherichia coli"
-        ]
+        "hosts": ["Escherichia coli"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23143104",
-        "quote": "Host plasmids were electroporated into E. coli DH5α.",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1093/nar/gks1037"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23143104",
+      "quote": "Host plasmids were electroporated into E. coli DH5α.",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "use in bacteria",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:23143104", "pmid:30262904"]
 }

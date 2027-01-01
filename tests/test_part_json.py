@@ -8,7 +8,7 @@ from Bio import SeqIO
 
 from plasmidpedia.check.schema import problems
 from plasmidpedia.model.genbank import gb_text_from_json, record_to_json
-from plasmidpedia.parts import as_written, part_files, read_part
+from plasmidpedia.parts import as_written, part_files, read_file, read_part
 
 ROOT = Path(__file__).resolve().parent.parent
 GB_FILES = sorted(glob.glob(str(ROOT / "parts" / "*.gb")))
@@ -26,10 +26,9 @@ def test_every_part_file_is_written_alike():
 def test_json_round_trips_to_committed_gb():
     """JSON -> .gb reproduces the committed .gb byte-for-byte (the .gb is a
     generated projection of the JSON spine)."""
-    import json
     mismatched = []
     for gb in GB_FILES:
-        data = json.loads(Path(gb).with_suffix(".json").read_text(encoding="utf-8"))
+        data = read_file(Path(gb).with_suffix(".json"))
         if gb_text_from_json(data, Path(gb).with_suffix(".md").exists()) != Path(gb).read_text(encoding="utf-8"):
             mismatched.append(gb)
     assert not mismatched, f"JSON->.gb drift: {mismatched[:5]}"
@@ -41,8 +40,7 @@ def test_record_json_record_is_faithful():
         rec = SeqIO.read(gb, "genbank")
         data = record_to_json(rec, Path(gb).stem)
         # provenance is not in the .gb; the status line reads it from the JSON
-        data["provenance"] = json.loads(Path(gb).with_suffix(".json").read_text(
-            encoding="utf-8")).get("provenance", {})
+        data["provenance"] = read_file(Path(gb).with_suffix(".json")).get("provenance", {})
         buf = io.StringIO(); SeqIO.write([rec], buf, "genbank")
         # the regenerated text matches a plain SeqIO write (modulo SOURCE dot)
         assert gb_text_from_json(data, Path(gb).with_suffix(".md").exists()) == buf.getvalue().replace(
@@ -119,7 +117,6 @@ def test_camv_polya_parts_read_towards_the_polyadenylation_signal():
 
 def test_a_resistance_is_told_in_the_gb():
     """seqmake bundles the .gb files only, and reads a plasmid's resistances from them."""
-    import json
     for f in part_files():
         d = json.loads(f.read_text(encoding="utf-8"))
         assert (f'/marker="{d["marker"]}"' if d.get("marker") else "") in f.with_suffix(".gb").read_text(encoding="utf-8"), f.stem

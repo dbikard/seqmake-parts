@@ -1,242 +1,94 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TRE_promoter",
-  "locus": "TRE_promoter",
-  "id": "TRE_promoter",
+  "name": "TRE promoter",
+  "synonyms": ["TRE", "PhCMV*-1", "tetO7-CMVmin promoter", "tetracycline response element promoter"],
   "description": "The original tetracycline-controlled promoter for mammalian cells. It needs an activator: with tTA (Tet-Off) doxycycline turns it off, with rtTA (Tet-On) doxycycline turns it on. Later versions such as TRE-Tight leak less.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["tetO2", "CMV_minimal_promoter"],
+    "regulated_by": ["tTA", "tTA-Advanced", "rtTA", "rtTA-Advanced", "rtTA3", "TetOn3G"]
   },
+  "genbank_type": "promoter",
+  "note": "TRE, the tetracycline-responsive promoter of Gossen & Bujard 1992: seven tandem tet operators (the tetO2 sequence, in 42 bp repeats) upstream of a minimal CMV promoter. The transactivator tTA (Tet-Off), or rtTA (Tet-On) with doxycycline, binds the operators and activates it.",
+  "role": "SO:0000167",
+  "records": ["GenBank:DQ520290"],
+  "papers": ["pmid:1319065"],
+  "molecule": "DNA",
   "sequence": "TCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGCTCGGTACCCGGGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAG",
-  "references": [
-    {
-      "authors": "Gossen M, Bujard H",
-      "title": "Tight control of gene expression in mammalian cells by tetracycline-responsive promoters.",
-      "journal": "Proc Natl Acad Sci U S A. 1992;89(12):5547-51",
-      "pubmed_id": "1319065",
-      "comment": "doi:10.1073/pnas.89.12.5547"
-    },
-    {
-      "authors": "Gossen M, Freundlieb S, Bender G, Müller G, Hillen W, Bujard H",
-      "title": "Transcriptional activation by tetracyclines in mammalian cells.",
-      "journal": "Science. 1995;268(5218):1766-9",
-      "pubmed_id": "7792603",
-      "comment": "doi:10.1126/science.7792603"
-    }
-  ],
+  "sequence_source": "DQ520290 (mammalian expression vector pNBio, Kulman et al.; 2007, the oldest exact GenBank deposit) 15..374, identical over 360 bp.",
+  "closest_deposit": "U89931 (cloning vector pTRE, Gossen & Bujard, 1997) 15..373: one base of the part missing (position 304, in the minimal CMV promoter).",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 360,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TRE promoter"
-        ],
-        "synonym": [
-          "TRE",
-          "PhCMV*-1",
-          "tetO7-CMVmin promoter",
-          "tetracycline response element promoter"
-        ],
-        "note": [
-          "TRE, the tetracycline-responsive promoter of Gossen & Bujard 1992: seven tandem tet operators (the tetO2 sequence, in 42 bp repeats) upstream of a minimal CMV promoter. The transactivator tTA (Tet-Off), or rtTA (Tet-On) with doxycycline, binds the operators and activates it."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:DQ520290"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "tetO2",
-          "minimal CMV promoter"
-        ],
-        "regulated_by": [
-          "tTA",
-          "tTA-Advanced",
-          "rtTA",
-          "rtTA-Advanced",
-          "rtTA3",
-          "Tet-On 3G"
-        ]
-      }
-    },
-    {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 0,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 1 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 1 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 42,
       "end": 61,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 2 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 2 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 84,
       "end": 103,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 3 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 3 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 126,
       "end": 145,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 4 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 4 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 168,
       "end": 187,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 5 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 5 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 210,
       "end": 229,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 6 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 6 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "tetO2",
       "type": "protein_bind",
       "start": 252,
       "end": 271,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "tetO2"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 7 of the 7 in the tetracycline response element."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 7 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
     },
     {
+      "name": "minimal CMV promoter",
       "type": "promoter",
       "start": 303,
       "end": 360,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "minimal CMV promoter"
-        ],
-        "parent": [
-          "TRE promoter"
-        ],
-        "note": [
-          "The minimal promoter behind the tet operators, identical to the catalog part."
-        ]
-      }
+      "note": "The minimal promoter behind the tet operators, identical to the catalog part."
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "DQ520290 (mammalian expression vector pNBio, Kulman et al.; 2007, the oldest exact GenBank deposit) 15..374, identical over 360 bp.",
-    "closest_deposit": "U89931 (cloning vector pTRE, Gossen & Bujard, 1997) 15..373: one base of the part missing (position 304, in the minimal CMV promoter)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "In human cells that make the activator rtTA (Tet-On), doxycycline switches it on; with tTA (Tet-Off) it is the other way round.",
+      "says": "In human cells that make the activator rtTA (Tet-On), doxycycline switches it on; with tTA (Tet-Off) it is the other way round.",
       "value": {
         "inducer": "doxycycline",
         "host": "human",
@@ -245,28 +97,15 @@
         "mode": "activation",
         "fold": "more than 1000"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7792603",
-        "doi": "10.1126/science.7792603",
-        "quote": "Thus, addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:7792603",
+      "quote": "Thus, addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:1319065", "pmid:7792603"]
 }

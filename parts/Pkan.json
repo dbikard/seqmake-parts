@@ -1,102 +1,34 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Pkan",
-  "locus": "Pkan",
-  "id": "Pkan",
+  "name": "Pkan",
+  "synonyms": ["Pkan", "PKan", "kanamycin promoter", "Km promoter"],
   "description": "The promoter that drives kanamycin resistance in cassettes derived from transposon Tn903. It belongs to the aph gene of that transposon; the kanamycin resistance gene of Tn5 has a different promoter, Pneo.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "genbank_type": "promoter",
+  "note": "The 99 bp of Tn903 directly upstream of the aph start codon.",
+  "role": "SO:0000167",
+  "records": ["GenBank:V00359"],
+  "molecule": "DNA",
   "sequence": "GTGTCTCAAAATCTCTGATGTTACATTGCACAAGATAAAAATATATCATCATGAACAATAAAACTGTCTGCTTACATAAACAGTAATACAAGGGGTGTT",
-  "references": [
-    {
-      "authors": "Oka A, Sugisaki H, Takanami M",
-      "title": "Nucleotide sequence of the kanamycin resistance transposon Tn903.",
-      "journal": "J Mol Biol. 1981;147(2):217-226",
-      "pubmed_id": "6270337",
-      "comment": "doi:10.1016/0022-2836(81)90438-1"
-    },
-    {
-      "authors": "Martínez-García E, Calles B, Arévalo-Rodríguez M, de Lorenzo V",
-      "title": "pBAM1: an all-synthetic genetic tool for analysis and construction of complex bacterial phenotypes.",
-      "journal": "BMC Microbiol. 2011;11:38",
-      "pubmed_id": "21342504",
-      "comment": "doi:10.1186/1471-2180-11-38"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 99,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Pkan"
-        ],
-        "synonym": [
-          "Pkan",
-          "PKan",
-          "kanamycin promoter",
-          "Km promoter"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:V00359"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "The 99 bp of Tn903 directly upstream of the aph start codon."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "V00359 (transposon Tn903; Oka et al. 1981) 1063..1161, identical over 99 bp, ending directly before the aph start codon (CDS 1162..1977); the oldest exact deposit (V00621, Tn903, same date; then the pACYC177 and pUC4K records X06402 and X06404, 1988). In Tn903 the two bases upstream are TT; vectors that carry the cassette place a different junction there. HQ908071 (pBAM1; Martinez-Garcia et al. 2011) 3266..3364 carries it identically."
-  },
-  "functional_claims": [
+  "sequence_source": "V00359 (transposon Tn903; Oka et al. 1981) 1063..1161, identical over 99 bp, ending directly before the aph start codon (CDS 1162..1977); the oldest exact deposit (V00621, Tn903, same date; then the pACYC177 and pUC4K records X06402 and X06404, 1988). In Tn903 the two bases upstream are TT; vectors that carry the cassette place a different junction there. HQ908071 (pBAM1; Martinez-Garcia et al. 2011) 3266..3364 carries it identically.",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "The 81 bp of this promoter next to the start codon express the Tn903 kanamycin resistance gene in Pseudomonas putida well enough to select insertions.",
+      "says": "The 81 bp of this promoter next to the start codon express the Tn903 kanamycin resistance gene in Pseudomonas putida well enough to select insertions.",
       "value": {
-        "hosts": [
-          "Pseudomonas putida KT2440"
-        ]
+        "hosts": ["Pseudomonas putida KT2440"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21342504",
-        "doi": "10.1186/1471-2180-11-38",
-        "quote": "The resistance gene was expressed through its natural, broad host range promoter, which spans 81 bp upstream of the start codon of the neo gene At the times indicated, the cells on the filters were resuspended and plated onto M9-citrate agar with Km for removal of the donors and selection of P. putida clones bearing insertions of the mini-Tn5 element.",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:21342504",
+      "quote": "The resistance gene was expressed through its natural, broad host range promoter, which spans 81 bp upstream of the start codon of the neo gene At the times indicated, the cells on the filters were resuspended and plated onto M9-citrate agar with Km for removal of the donors and selection of P. putida clones bearing insertions of the mini-Tn5 element.",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the promoter works outside E. coli",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:6270337", "pmid:21342504"]
 }

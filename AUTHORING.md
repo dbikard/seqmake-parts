@@ -79,10 +79,10 @@ dismiss an unexpected match of 16 bases or more: it often shows that one of the 
 **A source is a public record that anyone can fetch again**: a database deposit, a paper (text, figure, supplement), a patent, or a UniParc
 entry. A map from a vendor or a lab (SnapGene, Benchling) is not one.
 
-- `provenance.sequence_source` names the record **the bases were taken from**. References about the element do not make a part sourced.
-- Take each form from the earliest public deposit that carries it exactly, and add it to `db_xref` as `GenBank:<accession>`. `plasmidpedia find-source --slug <slug>` searches for it and
+- `sequence_source` names the record **the bases were taken from**. References about the element do not make a part sourced.
+- Take each form from the earliest public deposit that carries it exactly, and add it to `records` as `GenBank:<accession>`. `plasmidpedia find-source --slug <slug>` searches for it and
   compares the part with the records you name.
-- A deposit that matches nearly goes in `provenance.closest_deposit`, with the differences. The part is then not sourced.
+- A deposit that matches nearly goes in `closest_deposit`, with the differences. The part is then not sourced.
 - A designed part that no record can hold alone (a tag, a consensus site) says so in `sequence_source`.
 - `plasmidpedia check sources --slug <slug>` fetches the records again and looks for the sequence in them. Run it: it needs the network, so the automatic checks do not.
 - If you cannot open a source, do not guess. Note it with `plasmidpedia papers request` and stop there.
@@ -105,7 +105,7 @@ Two or three records are enough.
 
 ### Proteins
 
-A coding part is stored as its protein, starting with `M`, with its `UniProt:` (or `NCBI:`) accession in `db_xref`. If its sequence is not
+A coding part is stored as its protein, starting with `M`, with its `UniProt:` (or `NCBI:`) accession in `records`. If its sequence is not
 that of the entry, `plasmidpedia uniprot <slug>` decides in this order, and never changes the sequence by itself:
 
 1. `variant_rationale` says why the part differs (dCas9): kept.
@@ -123,9 +123,9 @@ that of the entry, `plasmidpedia uniprot <slug>` decides in this order, and neve
 - A name must not end like a change to a part: `(t24c)`, `(1-280)`, `(Δ...)`, `(modified)`, `[...]`, `% len`, `+12aa`. `(pBR322)` is fine.
 - **A resistance gene is named after the gene, not the phenotype**: the symbol of NCBI's Reference Gene Catalog (`blaTEM-116`,
   `aph(3')-IIa`), else the UniProt gene name (`pac`). What it resists goes in `marker` (`AmpR`), which is shown in brackets.
-- Put every other name it goes by in `synonym`: literature, registry numbers, abbreviations. A generic one (`AmpR`) goes to the main part of its family.
+- Put every other name it goes by in `synonyms`: literature, registry numbers, abbreviations. A generic one (`AmpR`) goes to the main part of its family.
 
-**Type and kind.** `part_type` is the word a bench scientist would use, one for each part, from `schema/part_types.json`. Tags, linkers and
+**Type and kind.** `type` is the word a bench scientist would use, one for each part, from `schema/part_types.json`. Tags, linkers and
 recombination sites also have `subtypes`, as many as fit.
 
 **Hosts.** `hosts` lists every group of organisms the part is **used in**, from `schema/hosts.json`; `any` stands alone. Where the gene comes
@@ -133,15 +133,15 @@ from is no evidence of where it is used. A bacterial group other than `e_coli` n
 `bacteria` is added for a part with a broad range, or shown in a bacterium that has no entry of its own. A new group needs four parts with evidence.
 
 **Sequence Ontology.** `plasmidpedia new` writes the term. Choose the class, not a finer one: a ribosome binding site is `SO:0000139`. The
-feature `type` is a GenBank key, with the word it requires:
+GenBank key (`genbank_type` of the part, `type` of a feature inside it) sometimes requires another word:
 
-| `type` | also needs |
+| GenBank key | also needs |
 |---|---|
 | `regulatory` | `regulatory_class`: `enhancer`, `insulator`, `polyA_signal_sequence`, `minus_35_signal`..., or `other` with a note |
 | `repeat_region` | `rpt_type`: `inverted`, `direct`, `long_terminal_repeat`; `inverted` and `terminal` for an AAV ITR |
 | `mobile_element` | `mobile_element_type`: `transposon:<name>`, `insertion sequence:<name>`, `integron`, `other:<name>` |
 
-When no key fits, use `misc_feature` with the most exact term as `db_xref`: an IRES `SO:0000243`, a packaging signal `SO:0000715`, the RRE
+When no key fits, use `misc_feature` with the most exact term as `role`: an IRES `SO:0000243`, a packaging signal `SO:0000715`, the RRE
 `SO:0000388`, a cPPT `SO:0000435`. Anything made of restriction sites carries `SO:0001954`, which tells the annotation engine to accept it
 only without gaps. A term that is new here is added to `plasmidpedia/model/ontology.py` and to the type's list in `schema/part_types.json`,
 after looking it up on EBI OLS.
@@ -150,7 +150,7 @@ after looking it up on EBI OLS.
 
 ## 4. Annotate what is inside
 
-A feature inside the part names it in `parent`, has a `label`, a place (`start` counts from 0, `end` is not included) and a source.
+A feature inside the part has a `name`, a `type`, a place (`start` counts from 0, `end` is not included) and the `papers` it rests on. If it lies in another feature, `inside` names that one.
 
 ### Where things begin and end
 
@@ -160,7 +160,7 @@ annotation of an independent deposit. Do not shorten or lengthen a part on seque
 
 ### Evidence for a sub-feature
 
-A -35, a -10, a start or an operator carries `evidence="experimental"` and cites the source of its position, or `evidence="predicted"`. A
+A -35, a -10, a start or an operator has `"evidence": "experimental"` and cites the source of its position, or `"evidence": "predicted"`. A
 predicted box is allowed only if `plasmidpedia promoter-boxes` finds exactly one reading (spacing and start after Harley and Reynolds 1987):
 
 1. a -35 and a -10 hexamer, 16 to 18 bases apart;
@@ -170,7 +170,7 @@ predicted box is allowed only if `plasmidpedia promoter-boxes` finds exactly one
 5. no other reading on the strand that scores as well;
 6. no source that contradicts it.
 
-Its label ends in `(predicted)`. If one of these fails, draw no box and leave the candidates to the note.
+Its name ends in `(predicted)`. If one of these fails, draw no box and leave the candidates to the note.
 
 ### Proteins: take the marks from UniProt
 
@@ -181,7 +181,7 @@ Do not write domains, active sites or binding residues by hand. `plasmidpedia un
   (RuvC) are named once under `groups`, and get one color.
 - If UniProt only says "substrate", name it in `schema/protein_substrates.json`, or the mark is left out.
 
-**If papers number the residues differently** (Ambler numbering of TEM; GFP without the valine after Met1), the main feature says so once.
+**If papers number the residues differently** (Ambler numbering of TEM; GFP without the valine after Met1), the part says so once.
 `residue_numbering` is a list of `start[-end]:offset`, counted from 1 in the part: published number = position + offset, as in
 `1:+2,237:+3,250:+4`. `numbering_source` says who counts so, and its first words name the scheme for the reader. The part's own marks then
 carry the papers' numbers. Differences in a visitor's copy are always counted from the start.
@@ -191,7 +191,7 @@ carry the papers' numbers. Differences in a visitor's copy are always counted fr
 A `variant_of` another part carries one `misc_feature` for each change, written by `plasmidpedia variants --write` and proved by the
 library check: undoing them gives the original back.
 
-- The label says what is there, then what the original has: `V184 (A in blaTEM-1)`, `base T148 (C in ColE1)`, `extra GCC (not in X)`,
+- The name says what is there, then what the original has: `V184 (A in blaTEM-1)`, `base T148 (C in ColE1)`, `extra GCC (not in X)`,
   `lacks TATA (present in X)`. Never `A184V`: that is how a difference in a visitor's own copy is written.
 - A change known by a name carries it, and the note says what it means to somebody who finds it on a plasmid, if a source shows it.
 - The link runs from the derived form to its original, whichever is more common.
@@ -205,7 +205,7 @@ and its note says which bases differ.
 
 ## 5. Link it to other parts
 
-Each link is a qualifier on the main feature with the name of the other part. Write it on one side; both pages show it.
+Each link is a field of `links` with the slug of the other part. Write it on one side; both pages show it.
 
 | Link | When |
 |---|---|
@@ -221,8 +221,8 @@ DNA part has at least 20 bases. `plasmidpedia check library` tests this. A justi
 
 ## 6. Say what it does
 
-Each entry of `functional_claims` is one statement with its `source`: PMID or DOI, and the source's own words in `quote`. How statements are
-scored and checked: [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md). A new one is `pending` until a second reader has opened the source.
+Each entry of `statements` is one sentence (`says`) with its `paper`, `pmid:` or `doi:`, and the paper's own words in `quote`. How statements are
+checked: [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md). A new one is `pending` until a second reader has opened the source.
 
 - Quote the primary paper. What a review says needs the paper behind it (`sources-pending` until then).
 - **Say no more than the source.** Usual faults: one host told as "bacteria"; a test tube told as a cell; "3 times stronger" without saying than

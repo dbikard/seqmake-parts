@@ -1,123 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "mStayGold_E138D",
-  "locus": "mStayGold_E138D",
-  "id": "mStayGold_E138D",
+  "name": "mStayGold E138D",
   "description": "Monomeric form of StayGold for fusions to other proteins, made by the change E138D. It keeps the brightness and photostability of StayGold. It is not the same protein as mStayGold(J).",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "StayGold"
   },
+  "genbank_type": "CDS",
+  "note": "The mStayGold of Ivorra-Molla et al. 2024.",
+  "role": "SO:0000316",
+  "records": ["NCBI:BFF46927.1", "GenBank:LC797985"],
+  "variant_rationale": "An engineered monomer used for its own property.",
+  "molecule": "protein",
   "sequence": "MVSTPFKFQLKGTINGKSFTVEGEGEGNSHEGSHKGKYVCTSGKLPMSWAALGTSFGYGMKYYTKYPSGLKNWFHEVMPEGFTYDRHIQYKGDGSIHAKHQHFMKNGTYHNIVEFTGQDFKENSPVLTGDMNVSLPNDVQHIPRDDGVECPVTLLYPLLSDKSKCVEAHQNTICKPLHNQPAPDVPYHWIRKQYTQSKDDTEERDHICQSETLEAHL",
-  "references": [
-    {
-      "authors": "Ivorra-Molla E, Akhuli D, McAndrew MBL, Scott W, Kumar L, Palani S, Mishima M, Crow A, Balasubramanian MK",
-      "title": "A monomeric StayGold fluorescent protein.",
-      "journal": "Nat Biotechnol. 2024;42(9):1368-1371",
-      "pubmed_id": "38081970",
-      "comment": "doi:10.1038/s41587-023-02018-w"
-    }
-  ],
+  "sequence_source": "NCBI BFF46927.1 (GenBank LC797985, gene for fluorescent protein mStayGold E138D), the whole 217 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 217,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "mStayGold E138D"
-        ],
-        "note": [
-          "The mStayGold of Ivorra-Molla et al. 2024."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:BFF46927.1",
-          "GenBank:LC797985"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "variant_of": [
-          "StayGold"
-        ]
-      }
-    },
-    {
+      "name": "V2 (A in StayGold)",
       "type": "misc_feature",
       "start": 1,
       "end": 2,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "V2 (A in StayGold)"
-        ],
-        "parent": [
-          "mStayGold E138D"
-        ],
-        "note": [
-          "Val here, Ala in StayGold."
-        ]
-      }
+      "note": "Val here, Ala in StayGold."
     },
     {
+      "name": "D138 (E in StayGold)",
       "type": "misc_feature",
       "start": 137,
       "end": 138,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "D138 (E in StayGold)"
-        ],
-        "parent": [
-          "mStayGold E138D"
-        ],
-        "note": [
-          "Asp here, Glu in StayGold."
-        ]
-      }
+      "note": "Asp here, Glu in StayGold."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI BFF46927.1 (GenBank LC797985, gene for fluorescent protein mStayGold E138D), the whole 217 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "monomer",
       "type": "biophysics",
-      "label": "The E138D mutant is more than 99% monomer.",
+      "says": "The E138D mutant is more than 99% monomer.",
       "value": {
         "oligomer": "monomer"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "38081970",
-        "quote": "the E138D mutant is more than 99% monomer, while the original StayGold is ~98% dimer",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1038/s41587-023-02018-w"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-26"
-      },
+      "paper": "pmid:38081970",
+      "quote": "the E138D mutant is more than 99% monomer, while the original StayGold is ~98% dimer",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Decides its use in fusions",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
-  "variant_rationale": "An engineered monomer used for its own property."
+  "references": ["pmid:38081970"]
 }

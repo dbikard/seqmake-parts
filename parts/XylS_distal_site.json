@@ -1,113 +1,38 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "XylS_distal_site",
-  "locus": "XylS_distal_site",
-  "id": "XylS_distal_site",
+  "name": "XylS distal site",
+  "synonyms": ["Pm XylS distal site", "XylS site A1B1"],
   "description": "The outer of the two binding sites for XylS in the Pm promoter, further from the start of transcription. XylS switches Pm on once a benzoate compound has activated it. XylS fills the other site, the proximal one, first.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "operator",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "regulated_by": ["XylS"]
   },
+  "genbank_type": "protein_bind",
+  "note": "XylS distal site: the upstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -70/-56: box A (TGCA) and box B (GGATA) separated by 6 bp, the 5'-TGCA-N6-GGNTA-3' repeat that one XylS monomer binds. It lies 6 bp upstream of the proximal site; XylS binds the proximal site first (Domínguez-Cuevas et al. 2010).",
+  "role": "SO:0000057",
+  "records": ["GenBank:X01103"],
+  "molecule": "DNA",
   "sequence": "TGCAAGAAGCGGATA",
-  "references": [
-    {
-      "authors": "Domínguez-Cuevas P, Ramos JL, Marqués S",
-      "title": "Sequential XylS-CTD binding to the Pm promoter induces DNA bending prior to activation.",
-      "journal": "J Bacteriol. 2010;192(11):2682-2690",
-      "pubmed_id": "20363935",
-      "comment": "doi:10.1128/JB.00165-10"
-    },
-    {
-      "authors": "González-Pérez MM, Marqués S, Domínguez-Cuevas P, Ramos JL",
-      "title": "XylS activator and RNA polymerase binding sites at the Pm promoter overlap.",
-      "journal": "FEBS Lett. 2002;519(1-3):117-122",
-      "pubmed_id": "12023029",
-      "comment": "doi:10.1016/s0014-5793(02)02730-8"
-    },
-    {
-      "authors": "Kaldalu N, Mandel T, Ustav M",
-      "title": "TOL plasmid transcription factor XylS binds specifically to the Pm operator sequence.",
-      "journal": "Mol Microbiol. 1996;20(3):569-579",
-      "pubmed_id": "8736536",
-      "comment": "doi:10.1046/j.1365-2958.1996.5381060.x"
-    },
-    {
-      "authors": "Mermod N, Lehrbach PR, Reineke W, Timmis KN",
-      "title": "Transcription of the TOL plasmid toluate catabolic pathway operon of Pseudomonas putida is determined by a pair of co-ordinately and positively regulated overlapping promoters.",
-      "journal": "EMBO J. 1984;3(11):2461-2466",
-      "pubmed_id": "6096122",
-      "comment": "doi:10.1002/j.1460-2075.1984.tb02156.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 15,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "XylS distal site"
-        ],
-        "synonym": [
-          "Pm XylS distal site",
-          "XylS site A1B1"
-        ],
-        "note": [
-          "XylS distal site: the upstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -70/-56: box A (TGCA) and box B (GGATA) separated by 6 bp, the 5'-TGCA-N6-GGNTA-3' repeat that one XylS monomer binds. It lies 6 bp upstream of the proximal site; XylS binds the proximal site first (Domínguez-Cuevas et al. 2010)."
-        ],
-        "db_xref": [
-          "SO:0000057",
-          "GenBank:X01103"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]",
-          "[4]"
-        ],
-        "regulated_by": [
-          "XylS"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "X01103 (TOL plasmid pWW0 meta-operon promoter region; Mermod et al. 1984) 376..390, identical over 15 bp; the A1B1 site of Domínguez-Cuevas et al. 2010, Fig. 1."
-  },
-  "functional_claims": [
+  "sequence_source": "X01103 (TOL plasmid pWW0 meta-operon promoter region; Mermod et al. 1984) 376..390, identical over 15 bp; the A1B1 site of Domínguez-Cuevas et al. 2010, Fig. 1.",
+  "statements": [
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "XylS activates the Pm promoter of the Pseudomonas putida TOL plasmid, and needs the pair of repeats to which this site belongs.",
+      "says": "XylS activates the Pm promoter of the Pseudomonas putida TOL plasmid, and needs the pair of repeats to which this site belongs.",
       "value": {
         "activator": "XylS"
       },
-      "source": {
-        "pmid": "8736536",
-        "doi": "10.1046/j.1365-2958.1996.5381060.x",
-        "quote": "XylS, an AraC family transcription factor, positively regulates transcription of Pseudomonas putida TOL plasmid meta operon from the Pm promoter. A tandem of 15 bp homologous direct repeats, separated by 6 bp and overlapping with the -35 hexamer of the promoter, is required for the activation of Pm by XylS in vivo.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:8736536",
+      "quote": "XylS, an AraC family transcription factor, positively regulates transcription of Pseudomonas putida TOL plasmid meta operon from the Pm promoter. A tandem of 15 bp homologous direct repeats, separated by 6 bp and overlapping with the -35 hexamer of the promoter, is required for the activation of Pm by XylS in vivo.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:20363935", "pmid:12023029", "pmid:8736536", "pmid:6096122"]
 }

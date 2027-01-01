@@ -1,129 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "NisK",
-  "locus": "NisK",
-  "id": "NisK",
+  "name": "NisK",
+  "synonyms": ["NisK sensor kinase"],
   "description": "Sensor that detects nisin outside the cell and passes the signal to NisR, which turns on the nisA promoter. Both proteins are needed for the nisin-controlled expression system. Lactococcus lactis NZ3900 makes both.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["lactic_acid_bacteria", "streptococcus", "bacillus"],
+  "genbank_type": "CDS",
+  "note": "Sensor histidine kinase of the nisin gene cluster of Lactococcus lactis.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P42707"],
+  "molecule": "protein",
   "sequence": "MGKKYSMRRRIWQAVIEIIIGTCLLILLLLGLTFFLRQIGQISGSETIRLSLDSDNLTISDIERDMKHYPYDYIIFDNDTSKILGGHYVKSDVPSFVASKQSSHNITEGEITYTYSSNKHFSVVLRQNSMPEFTNHTLRSISYNQFTYLFFFLGEIILIIFSVYHLIREFSKNFQAVQKIALKMGEITTFPEQEESKIIEFDQVLNNLYSKSKELAFLIEAERHEKHDLSFQVAALSHDVKTPLTVLKGNIELLEMTEVNEQQADFIESMKNSLTVFDKYFNTMISYTKLLNDENDYKATISLEDFLIDLSVELEELSTTYQVDYQLVKKTDLTTFYGNTLALSRALINIFVNACQYAKEGEKIVSLSIYDDEKYLYFEIWNNGHPFSEQAKKNAGKLFFTEDTGRSGKHYGIGLSFAQGVALKHQGNLILSNPQKGGAEVILKIKK",
-  "references": [
-    {
-      "authors": "Eichenbaum Z, Federle MJ, Marra D, de Vos WM, Kuipers OP, Kleerebezem M, Scott JR",
-      "title": "Use of the lactococcal nisA promoter to regulate gene expression in gram-positive bacteria: comparison of induction level and promoter strength.",
-      "journal": "Appl Environ Microbiol. 1998;64(8):2763-9",
-      "pubmed_id": "9687428",
-      "comment": "doi:10.1128/AEM.64.8.2763-2769.1998"
-    },
-    {
-      "authors": "de Ruyter PG, Kuipers OP, Beerthuyzen MM, van Alen-Boerrigter I, de Vos WM",
-      "title": "Functional analysis of promoters in the nisin gene cluster of Lactococcus lactis.",
-      "journal": "J Bacteriol. 1996;178(12):3434-9",
-      "pubmed_id": "8655538",
-      "comment": "doi:10.1128/jb.178.12.3434-3439.1996"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 447,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "NisK"
-        ],
-        "synonym": [
-          "NisK sensor kinase"
-        ],
-        "note": [
-          "Sensor histidine kinase of the nisin gene cluster of Lactococcus lactis."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P42707"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "lactic_acid_bacteria",
-    "streptococcus",
-    "bacillus"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P42707 (NISK_LACLL, nisin biosynthesis sensor protein of Lactococcus lactis), the whole 447 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P42707 (NISK_LACLL, nisin biosynthesis sensor protein of Lactococcus lactis), the whole 447 aa.",
+  "statements": [
     {
       "id": "induction",
       "type": "regulation",
-      "label": "The nisA promoter needs both NisR and NisK, a two-component system that responds to nisin outside the cell; it works in Streptococcus, Enterococcus and Bacillus subtilis.",
+      "says": "The nisA promoter needs both NisR and NisK, a two-component system that responds to nisin outside the cell; it works in Streptococcus, Enterococcus and Bacillus subtilis.",
       "value": {
         "inducer": "nisin"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9687428",
-        "doi": "10.1128/AEM.64.8.2763-2769.1998",
-        "quote": "nisA promoter activity was dependent on the proteins NisR and NisK, which constitute a two-component signal transduction system that responds to the extracellular inducer nisin.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:9687428",
+      "quote": "nisA promoter activity was dependent on the proteins NisR and NisK, which constitute a two-component signal transduction system that responds to the extracellular inducer nisin.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "both proteins must be supplied, and it lists hosts",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "strain",
       "type": "application",
-      "label": "Lactococcus lactis NZ3900 carries single copies of nisR and nisK and responds to nisin.",
+      "says": "Lactococcus lactis NZ3900 carries single copies of nisR and nisK and responds to nisin.",
       "value": {
         "strain": "NZ3900"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8655538",
-        "doi": "10.1128/jb.178.12.3434-3439.1996",
-        "quote": "A similar regulation was found in L. lactis NZ3900, which contains a single copy of the nisR and nisK genes but no other genes of the nisin gene cluster.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8655538",
+      "quote": "A similar regulation was found in L. lactis NZ3900, which contains a single copy of the nisR and nisK genes but no other genes of the nisin gene cluster.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Names a ready strain for the nisin-controlled system.",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:9687428", "pmid:8655538"],
+  "uniprot_import": {
+    "fetched": "2026-12-27",
+    "accession": "UniProt:P42707",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 123
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -143,13 +75,5 @@
       "description": "Phosphohistidine; by autocatalysis",
       "uniprot_type": "Modified residue"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-27",
-    "accession": "UniProt:P42707",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 123
-  }
+  ]
 }

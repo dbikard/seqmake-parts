@@ -1,100 +1,37 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "lacO3",
-  "locus": "lacO3",
-  "id": "lacO3",
+  "name": "lacO3",
+  "synonyms": ["lacO3", "Lac O3 operator", "Lac O3"],
   "description": "A secondary binding site for the lac repressor in the E. coli lac operon, at the end of the lacI gene. It binds the repressor weakly, but helps by letting one repressor hold it and the main operator together, which loops the DNA.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "operator",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["lacI"]
   },
+  "genbank_type": "protein_bind",
+  "records": ["GenBank:J01636"],
+  "papers": ["pmid:355891"],
+  "molecule": "DNA",
   "sequence": "GGCAGTGAGCGCAACGCAATT",
-  "references": [
-    {
-      "authors": "Farabaugh PJ",
-      "title": "Sequence of the lacI gene.",
-      "journal": "Nature. 1978;274(5673):765-769",
-      "pubmed_id": "355891",
-      "comment": "doi:10.1038/274765a0"
-    },
-    {
-      "authors": "Oehler S, Eismann ER, Krämer H, Müller-Hill B",
-      "title": "The three operators of the lac operon cooperate in repression.",
-      "journal": "EMBO J. 1990;9(4):973-9",
-      "pubmed_id": "2182324",
-      "comment": "doi:10.1002/j.1460-2075.1990.tb08199.x"
-    },
-    {
-      "authors": "Romanuka J, Folkers GE, Biris N, Tishchenko E, Wienk H, Bonvin AM, Kaptein R, Boelens R",
-      "title": "Specificity and affinity of Lac repressor for the auxiliary operators O2 and O3 are explained by the structures of their protein-DNA complexes.",
-      "journal": "J Mol Biol. 2009;390(3):478-89",
-      "pubmed_id": "19450607",
-      "comment": "doi:10.1016/j.jmb.2009.05.022"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 21,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacO3"
-        ],
-        "synonym": [
-          "lacO3",
-          "Lac O3 operator",
-          "Lac O3"
-        ],
-        "db_xref": [
-          "GenBank:J01636"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "regulated_by": [
-          "lacI"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "J01636 (E. coli lac operon) 1154..1174, at the 3' end of lacI (Farabaugh 1978, bases 49-1161), identical over 21 bp; also in MG1655 (U00096), reverse strand."
-  },
-  "functional_claims": [
+  "sequence_source": "J01636 (E. coli lac operon) 1154..1174, at the 3' end of lacI (Farabaugh 1978, bases 49-1161), identical over 21 bp; also in MG1655 (U00096), reverse strand.",
+  "statements": [
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In E. coli, this auxiliary site helps LacI repress the lac operon: without it, repression drops about 2- to 3-fold.",
+      "says": "In E. coli, this auxiliary site helps LacI repress the lac operon: without it, repression drops about 2- to 3-fold.",
       "value": {
         "repressor": "lacI"
       },
-      "source": {
-        "pmid": "2182324",
-        "doi": "10.1002/j.1460-2075.1990.tb08199.x",
-        "quote": "Absence of just one 'pseudo-operator' O2 or O3 decreases repression by wild-type tetrameric Lac repressor approximately 2- to 3-fold",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:2182324",
+      "quote": "Absence of just one 'pseudo-operator' O2 or O3 decreases repression by wild-type tetrameric Lac repressor approximately 2- to 3-fold",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:355891", "pmid:2182324", "pmid:19450607"]
 }

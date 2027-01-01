@@ -1,160 +1,60 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "rop",
-  "locus": "rop",
-  "id": "rop",
+  "name": "rop",
+  "synonyms": ["rom", "Rop/Rom", "ColE1 Rop", "RNA one modulator"],
   "description": "Small protein that lowers the copy number of ColE1-type plasmids such as pBR322, mainly when cells grow slowly. It helps a small antisense RNA block the start of replication. In slow-growing cells, pBR322 without it has at least twice as many copies.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "replication",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["ColE1", "ColE1_589"]
   },
+  "genbank_type": "CDS",
+  "note": "Rop (Rom) of ColE1/pMB1: homodimeric four-helix bundle that enhances RNA I-RNA II pairing to repress primer formation.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03051"],
+  "papers": ["pmid:6183660", "pmid:6207935"],
+  "molecule": "protein",
   "sequence": "MTKQEKTALNMARFIRSQTLTLLEKLNELDADEQADICESLHDHADELYRSCLARFGDDGENL",
-  "references": [
-    {
-      "authors": "Cesareni G, Muesing MA, Polisky B",
-      "title": "Control of ColE1 DNA replication: the rop gene product negatively affects transcription from the replication primer promoter",
-      "journal": "Proc Natl Acad Sci U S A 79(20):6313-6317 (1982)",
-      "pubmed_id": "6183660",
-      "comment": "doi:10.1073/pnas.79.20.6313"
-    },
-    {
-      "authors": "Tomizawa J, Som T",
-      "title": "Control of ColE1 plasmid replication: enhancement of binding of RNA I to the primer transcript by the Rom protein",
-      "journal": "Cell 38(3):871-878 (1984)",
-      "pubmed_id": "6207935",
-      "comment": "doi:10.1016/0092-8674(84)90282-4"
-    },
-    {
-      "authors": "Atlung T, Christensen BB, Hansen FG",
-      "title": "Role of the rom protein in copy number control of plasmid pBR322 at different growth rates in Escherichia coli K-12.",
-      "journal": "Plasmid. 1999;41(2):110-9",
-      "pubmed_id": "10087214",
-      "comment": "doi:10.1006/plas.1998.1386"
-    },
-    {
-      "authors": "Lin-Chao S, Chen WT, Wong TT",
-      "title": "High copy number of the pUC plasmid results from a Rom/Rop-suppressible point mutation in RNA II.",
-      "journal": "Mol Microbiol. 1992;6(22):3385-93",
-      "pubmed_id": "1283002",
-      "comment": "doi:10.1111/j.1365-2958.1992.tb02206.x"
-    },
-    {
-      "authors": "Banner DW, Kokkinidis M, Tsernoglou D",
-      "title": "Structure of the ColE1 rop protein at 1.7 A resolution.",
-      "journal": "J Mol Biol. 1987;196(3):657-75",
-      "pubmed_id": "3681971",
-      "comment": "doi:10.1016/0022-2836(87)90039-8"
-    },
-    {
-      "authors": "Twigg AJ, Sherratt D",
-      "title": "Trans-complementable copy-number mutants of plasmid ColE1.",
-      "journal": "Nature. 1980;283(5743):216-8",
-      "pubmed_id": "7350544",
-      "comment": "doi:10.1038/283216a0"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 63,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "rop"
-        ],
-        "synonym": [
-          "rom",
-          "Rop/Rom",
-          "ColE1 Rop",
-          "RNA one modulator"
-        ],
-        "note": [
-          "Rop (Rom) of ColE1/pMB1: homodimeric four-helix bundle that enhances RNA I-RNA II pairing to repress primer formation."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P03051"
-        ],
-        "cognate": [
-          "ColE1",
-          "ColE1 (589 bp form)"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "sequence_source": "UniProt P03051 (Rop/Rom, ColE1/pMB1 copy-number repressor), identical over 63 aa. The rop gene lies just downstream of the ColE1/pMB1 replication origin (present e.g. in pBR322, GenBank J01749)."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P03051 (Rop/Rom, ColE1/pMB1 copy-number repressor), identical over 63 aa. The rop gene lies just downstream of the ColE1/pMB1 replication origin (present e.g. in pBR322, GenBank J01749).",
+  "statements": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Rop (Rom) enhances binding of RNA I to the RNA II primer precursor, inhibiting primer formation and thereby repressing initiation of plasmid replication.",
+      "says": "Rop (Rom) enhances binding of RNA I to the RNA II primer precursor, inhibiting primer formation and thereby repressing initiation of plasmid replication.",
       "value": {
         "target": "RNA I / RNA II",
         "action": "enhances RNA I-RNA II pairing",
         "effect": "represses primer formation"
       },
-      "source": {
-        "pmid": "6207935",
-        "quote": "The Rom protein, a plasmid-specified 63 amino acid protein, enhances the inhibitory effect of RNA I on primer formation by enhancing the binding of RNA I to RNA II.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:6207935",
+      "quote": "The Rom protein, a plasmid-specified 63 amino acid protein, enhances the inhibitory effect of RNA I on primer formation by enhancing the binding of RNA I to RNA II.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "explains why deleting rop raises copy number",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "copy_number__v2",
       "type": "origin",
-      "label": "The name rop stands for \"repressor of primer\": in 1982 its product was proposed to act on the start of transcription of the primer RNA.",
+      "says": "The name rop stands for \"repressor of primer\": in 1982 its product was proposed to act on the start of transcription of the primer RNA.",
       "value": {
         "role": "negative regulator",
         "cognate_origin": "ColE1/pMB1"
       },
-      "source": {
-        "pmid": "6183660",
-        "quote": "a trans-acting plasmid gene product, which we have designated rop (for repressor of primer) ... We propose that this polypeptide is the rop gene product and that it regulates plasmid DNA replication by modulating the initiation of transcription of the primer RNA precursor.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:6183660",
+      "quote": "a trans-acting plasmid gene product, which we have designated rop (for repressor of primer) ... We propose that this polypeptide is the rop gene product and that it regulates plasmid DNA replication by modulating the initiation of transcription of the primer RNA precursor.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "explains why vectors without rop have more copies",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:6183660", "pmid:6207935", "pmid:10087214", "pmid:1283002", "pmid:3681971", "pmid:7350544"],
   "uniprot_import": {
     "fetched": "2026-12-01",
     "accession": "UniProt:P03051",

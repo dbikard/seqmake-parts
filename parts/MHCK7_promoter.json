@@ -1,63 +1,23 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "MHCK7_promoter",
-  "locus": "MHCK7_promoter",
-  "id": "MHCK7_promoter",
+  "name": "MHCK7 promoter",
+  "synonyms": ["MHCK7", "MHCK7 regulatory cassette"],
   "description": "Muscle-specific promoter for AAV vectors, made from mouse muscle creatine kinase and alpha-myosin heavy chain sequences. It is active in both skeletal and heart muscle, with low expression in liver, lung and spleen.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "Built from enhancer and promoter regions of the two mouse genes. The paper gives 770 bp; some patent records have one C fewer near the end.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MP205541"],
+  "molecule": "DNA",
   "sequence": "CCTTCAGATTAAAAATAACTGAGGTAAGGGCCTGGGTAGGGGAGGTGGTGTGAGACGCTCCTGTCTCTCCTCTATCTGCCCATCGGCCCTTTGGGGAGGAGGAATGTGCCCAAGGACTAAAAAAAGGCCATGGAGCCAGAGGGGCGAGGGCAACAGACCTTTCATGGGCAAACCTTGGGGCCCTGCTGTCTAGCATGCCCCACTACGGGTCTAGGCTGCCCATGTAAGGAGGCAAGGCCTGGGGACACCCGAGATGCCTGGTTATAATTAACCCAGACATGTGGCTGCCCCCCCCCCCCCAACACCTGCTGCCTCTAAAAATAACCCTGTCCCTGGTGGATCCCCTGCATGCGAAGATCTTCGAACAAGGCTGTGGGGGACTGAGGGCAGGCTGTAACAGGCTTGGGGGCCAGGGCTTATACGTGCCTGGGACTCCCAAAGTATTACTGTTCCATGTTCCCGGCGAAGGGCCAGCTGTCCCCCGCCAGCTAGACTCAGCACTTAGTTTAGGAACCAGTGAGCAAGTCAGCCCTTGGGGCAGCCCATACAAGGCCATGGGGCTGGGCAAGCTGCACGCCTGGGTCCGGGGTGGGCACGGTGCCCGGGCAACGAGCTGAAAGCTCATCTGCTCTCAGGGGCCCCTCCCTGGGGACAGCCCCTCCTGGCTAGTCACACCCTGTAGGCTCCTCTATATAACCCAGGGGCACAGGGGCTGCCCTCATTCTACCACCACCTCCACAGCACAGACAGACACTCAGGAGCCAGCCAGCC",
-  "references": [
-    {
-      "authors": "Salva MZ, Himeda CL, Tai PW, Nishiuchi E, Gregorevic P, Allen JM, Finn EE, Nguyen QG, Blankinship MJ, Meuse L, Chamberlain JS, Hauschka SD",
-      "title": "Design of tissue-specific regulatory cassettes for high-level rAAV-mediated expression in skeletal and cardiac muscle.",
-      "journal": "Mol Ther. 2007;15(2):320-9",
-      "pubmed_id": "17235310",
-      "comment": "doi:10.1038/sj.mt.6300027"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 771,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MHCK7 promoter"
-        ],
-        "synonym": [
-          "MHCK7",
-          "MHCK7 regulatory cassette"
-        ],
-        "note": [
-          "Built from enhancer and promoter regions of the two mouse genes. The paper gives 770 bp; some patent records have one C fewer near the end."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:MP205541"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "MP205541 (sequence 33 of patent WO2019081935) 1..771, identical over 771 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "MP205541 (sequence 33 of patent WO2019081935) 1..771, identical over 771 bp.",
+  "statements": [
     {
       "id": "strength-1",
       "type": "strength",
-      "label": "In mice given AAV6, MHCK7 gave expression comparable to the CMV and RSV promoters in skeletal and heart muscle, and low expression in liver, lung and spleen.",
+      "says": "In mice given AAV6, MHCK7 gave expression comparable to the CMV and RSV promoters in skeletal and heart muscle, and low expression in liver, lung and spleen.",
       "value": {
         "compared_with": [
           {
@@ -71,59 +31,32 @@
         ],
         "host": "mouse skeletal and heart muscle"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17235310",
-        "quote": "directs high-level expression comparable to cytomegalovirus and Rous sarcoma virus promoters in fast and slow skeletal and cardiac muscle, and low expression in the liver, lung, and spleen following systemic rAAV6 delivery in mice",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/sj.mt.6300027"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:17235310",
+      "quote": "directs high-level expression comparable to cytomegalovirus and Rous sarcoma virus promoters in fast and slow skeletal and cardiac muscle, and low expression in the liver, lung, and spleen following systemic rAAV6 delivery in mice",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Strength and tissue range.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "sequence_variant-2",
       "type": "sequence_variant",
-      "label": "Compared with the earlier cassette CK6, MHCK7 is about 400 times more active in the heart.",
+      "says": "Compared with the earlier cassette CK6, MHCK7 is about 400 times more active in the heart.",
       "value": {
         "fold_heart": "~400",
         "reference": "CK6"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "17235310",
-        "quote": "MHCK7 activity is approximately 400-, approximately 50-, and approximately 10-fold higher in cardiac, diaphragm, and soleus muscles, respectively",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/sj.mt.6300027"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:17235310",
+      "quote": "MHCK7 activity is approximately 400-, approximately 50-, and approximately 10-fold higher in cardiac, diaphragm, and soleus muscles, respectively",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Helps to choose between muscle promoters.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:17235310"]
 }

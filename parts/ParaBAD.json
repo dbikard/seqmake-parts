@@ -1,327 +1,130 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ParaBAD",
-  "locus": "ParaBAD",
-  "id": "ParaBAD",
+  "name": "ParaBAD",
+  "synonyms": ["araBAD promoter"],
   "description": "Arabinose-inducible promoter from E. coli: more arabinose gives more expression, and glucose shuts it down. It needs the regulator AraC, whose gene is not included here, so check that your plasmid or strain supplies it.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear",
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["araO2", "araI1", "araI2"],
+    "regulated_by": ["araC"]
   },
+  "genbank_type": "promoter",
+  "note": "Promoter region of the araBAD operon with the AraC sites araO2, araI1 and araI2.",
+  "records": ["GenBank:J01641"],
+  "papers": ["pmid:357433"],
+  "molecule": "DNA",
   "sequence": "AAGAAACCAATTGTCCATATTGCATCAGACATTGCCGTCACTGCGTCTTTTACTGGCTCTTCTCGCTAACCAAACCGGTAACCCCGCTTATTAAAAGCATTCTGTAACAAAGCGGGACCAAAGCCATGACAAAAACGCGTAACAAAAGTGTCTATAATCACGGCAGAAAAGTCCACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCAT",
-  "references": [
-    {
-      "authors": "Smith BR, Schleif R",
-      "title": "Nucleotide sequence of the L-arabinose regulatory region of Escherichia coli K12.",
-      "journal": "J Biol Chem. 1978;253(19):6931-6933",
-      "pubmed_id": "357433",
-      "comment": "doi:10.1016/s0021-9258(17)38009-2"
-    },
-    {
-      "authors": "Ogden S, Haggerty D, Stoner CM, Kolodrubetz D, Schleif R",
-      "title": "The Escherichia coli L-arabinose operon: binding sites of the regulatory proteins and a mechanism of positive and negative regulation.",
-      "journal": "Proc Natl Acad Sci USA. 1980;77(6):3346-3350",
-      "pubmed_id": "6251457",
-      "comment": "doi:10.1073/pnas.77.6.3346"
-    },
-    {
-      "authors": "Saviola B, Seabold RR, Schleif RF",
-      "title": "DNA bending by AraC: a negative mutant.",
-      "journal": "J Bacteriol. 1998;180(16):4227-4232",
-      "pubmed_id": "9696773",
-      "comment": "doi:10.1128/JB.180.16.4227-4232.1998"
-    },
-    {
-      "authors": "Niland P, Hühne R, Müller-Hill B",
-      "title": "How AraC interacts specifically with its target DNAs.",
-      "journal": "J Mol Biol. 1996;264(4):667-674",
-      "pubmed_id": "8980677",
-      "comment": "doi:10.1006/jmbi.1996.0668"
-    },
-    {
-      "authors": "Dhiman A, Schleif R",
-      "title": "Recognition of overlapping nucleotides by AraC and the sigma subunit of RNA polymerase.",
-      "journal": "J Bacteriol. 2000;182(18):5076-5081",
-      "pubmed_id": "10960090",
-      "comment": "doi:10.1128/JB.182.18.5076-5081.2000"
-    },
-    {
-      "authors": "Hendrickson W, Schleif R",
-      "title": "A dimer of AraC protein contacts three adjacent major groove regions of the araI DNA site.",
-      "journal": "Proc Natl Acad Sci USA. 1985;82(10):3129-3133",
-      "pubmed_id": "3858809",
-      "comment": "doi:10.1073/pnas.82.10.3129"
-    },
-    {
-      "authors": "Guzman LM, Belin D, Carson MJ, Beckwith J",
-      "title": "Tight regulation, modulation, and high-level expression by vectors containing the arabinose PBAD promoter.",
-      "journal": "J Bacteriol. 1995;177(14):4121-30",
-      "pubmed_id": "7608087",
-      "comment": "doi:10.1128/jb.177.14.4121-4130.1995"
-    },
-    {
-      "authors": "Lobell RB, Schleif RF",
-      "title": "DNA looping and unlooping by AraC protein.",
-      "journal": "Science. 1990;250(4980):528-32",
-      "pubmed_id": "2237403",
-      "comment": "doi:10.1126/science.2237403"
-    }
-  ],
+  "sequence_source": "J01641 (E. coli araBAD promoter region and araC), positions 1004-1288, 100% over 285 bp",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 285,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ParaBAD"
-        ],
-        "synonym": [
-          "araBAD promoter"
-        ],
-        "regulated_by": [
-          "AraC"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "db_xref": [
-          "GenBank:J01641"
-        ],
-        "component": [
-          "araO2",
-          "araI1",
-          "araI2"
-        ],
-        "note": [
-          "Promoter region of the araBAD operon with the AraC sites araO2, araI1 and araI2."
-        ]
-      }
-    },
-    {
+      "name": "araO2",
       "type": "protein_bind",
       "start": 2,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araO2"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "AraC operator O2, as the catalog part araO2 (17 bp single half-site)."
-        ],
-        "citation": [
-          "[3]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "AraC operator O2, as the catalog part araO2 (17 bp single half-site).",
+      "role": "SO:0000057",
+      "papers": ["pmid:9696773"]
     },
     {
+      "name": "Pc",
       "type": "promoter",
       "start": 124,
       "end": 153,
       "strand": -1,
-      "qualifiers": {
-        "label": [
-          "Pc"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "Pc, the divergent araC promoter, on the strand opposite pBAD: araC is complement(99..977) in J01641, so Pc reads leftward from this region."
-        ]
-      }
+      "note": "Pc, the divergent araC promoter, on the strand opposite pBAD: araC is complement(99..977) in J01641, so Pc reads leftward from this region."
     },
     {
+      "name": "araO1 (footprint)",
       "type": "protein_bind",
       "start": 141,
       "end": 180,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araO1 (footprint)"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "The araC protein-fucose binding site araO1 as footprinted by Ogden et al. 1980 (DNase I, -106 to -144 from the pBAD start); no open source gives its two half-sites, so the footprint is drawn, not the operator. Positions assume the pBAD start one base after the part (read from Ogden et al. Fig. 1, about one base)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ]
-      }
+      "note": "The araC protein-fucose binding site araO1 as footprinted by Ogden et al. 1980 (DNase I, -106 to -144 from the pBAD start); no open source gives its two half-sites, so the footprint is drawn, not the operator. Positions assume the pBAD start one base after the part (read from Ogden et al. Fig. 1, about one base).",
+      "role": "SO:0000410",
+      "papers": ["pmid:6251457"]
     },
     {
+      "name": "CAP (footprint)",
       "type": "protein_bind",
       "start": 178,
       "end": 208,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CAP (footprint)"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "The cyclic AMP receptor protein site for pBAD as footprinted by Ogden et al. 1980 (DNase I, -78 to -107 from the pBAD start); no source gives its exact recognised sequence. Positions assume the pBAD start one base after the part (about one base)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ]
-      }
+      "note": "The cyclic AMP receptor protein site for pBAD as footprinted by Ogden et al. 1980 (DNase I, -78 to -107 from the pBAD start); no source gives its exact recognised sequence. Positions assume the pBAD start one base after the part (about one base).",
+      "role": "SO:0000410",
+      "papers": ["pmid:6251457"]
     },
     {
+      "name": "araI1",
       "type": "protein_bind",
       "start": 213,
       "end": 230,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araI1"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "AraC half-site I1, as the catalog part araI1 (17 bp; Niland et al. 1996)."
-        ],
-        "citation": [
-          "[4]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "AraC half-site I1, as the catalog part araI1 (17 bp; Niland et al. 1996).",
+      "role": "SO:0000057",
+      "papers": ["pmid:8980677"]
     },
     {
+      "name": "araI2",
       "type": "protein_bind",
       "start": 234,
       "end": 251,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araI2"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "note": [
-          "AraC half-site I2, as the catalog part araI2 (17 bp; Dhiman & Schleif 2000), 4 bp after araI1; it overlaps the pBAD -35 region."
-        ],
-        "citation": [
-          "[5]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "AraC half-site I2, as the catalog part araI2 (17 bp; Dhiman & Schleif 2000), 4 bp after araI1; it overlaps the pBAD -35 region.",
+      "role": "SO:0000057",
+      "papers": ["pmid:10960090"]
     },
     {
+      "name": "pBAD",
       "type": "regulatory",
       "start": 249,
       "end": 277,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pBAD"
-        ],
-        "parent": [
-          "ParaBAD"
-        ],
-        "regulatory_class": [
-          "promoter"
-        ],
-        "note": [
-          "sigma70 -35/-10 core promoter"
-        ]
-      }
+      "regulatory_class": "promoter",
+      "note": "sigma70 -35/-10 core promoter"
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "J01641 (E. coli araBAD promoter region and araC), positions 1004-1288, 100% over 285 bp"
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Arabinose induces it and the dose sets the level, while glucose represses it.",
+      "says": "Arabinose induces it and the dose sets the level, while glucose represses it.",
       "value": {
         "inducer": "arabinose",
         "host": "Escherichia coli",
         "regulator": "AraC"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7608087",
-        "doi": "10.1128/jb.177.14.4121-4130.1995",
-        "quote": "phoA expression can be modulated over a wide range of inducer (arabinose) concentrations and reduced to extremely low levels by the presence of glucose, which represses expression.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:7608087",
+      "quote": "phoA expression can be modulated over a wide range of inducer (arabinose) concentrations and reduced to extremely low levels by the presence of glucose, which represses expression.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In E. coli, AraC is both the activator and the repressor of this promoter: it induces transcription with arabinose and represses it without.",
+      "says": "In E. coli, AraC is both the activator and the repressor of this promoter: it induces transcription with arabinose and represses it without.",
       "value": {
         "activator": "AraC",
         "repressor": "AraC"
       },
-      "source": {
-        "pmid": "2237403",
-        "doi": "10.1126/science.2237403",
-        "quote": "Expression of the L-arabinose BAD operon in Escherichia coli is regulated by AraC protein which acts both positively in the presence of arabinose to induce transcription and negatively in the absence of arabinose to repress transcription.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:2237403",
+      "quote": "Expression of the L-arabinose BAD operon in Escherichia coli is regulated by AraC protein which acts both positively in the presence of arabinose to induce transcription and negatively in the absence of arabinose to repress transcription.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
+  ],
+  "references": [
+    "pmid:357433",
+    "pmid:6251457",
+    "pmid:9696773",
+    "pmid:8980677",
+    "pmid:10960090",
+    "pmid:3858809",
+    "pmid:7608087",
+    "pmid:2237403"
   ]
 }

@@ -1,67 +1,26 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TEFin_promoter_Y_lipolytica",
-  "locus": "TEFin_promoter_Y_lipolytica",
-  "id": "TEFin_promoter_Y_lipolytica",
+  "name": "TEFin promoter (Y. lipolytica)",
+  "synonyms": ["YlTEFin promoter", "TEFin", "TEF intron promoter (Y. lipolytica)"],
   "description": "TEF1 promoter of the yeast Yarrowia lipolytica with the first intron of its gene, which raised expression 17-fold over the promoter alone. It brings its own start codon, so your gene must follow in frame behind the intron.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["yeast"],
+  "links": {
+    "component": ["TEF1_promoter_Y_lipolytica"]
   },
+  "genbank_type": "promoter",
+  "note": "From 406 bases before the start codon of the TEF1 gene to the end of its first intron. The first exon holds only the start codon, at bases 407-409; the intron follows at once.",
+  "role": "SO:0000167",
+  "records": ["GenBank:CP017555"],
+  "molecule": "DNA",
   "sequence": "AGAGACCGGGTTGGCGGCGTATTTGTGTCCCAAAAAACAGCCCCAATTGCCCCAATTGACCCCAAATTGACCCAGTAGCGGGCCCAACCCCGGCGAGAGCCCCCTTCACCCCACATATCAAACCTCCCCCGGTTCCCACACTTGCCGTTAAGGGCGTAGGGTACTGCAGTCTGGAATCTACGCTTGTTCAGACTTTGTACTAGTTTCTTTGTCTGGCCATCCGGGTAACCCATGCCGGACGCAAAATAGACTACTGAAAATTTTTTTGCTTTGTGGTTGGGACTTTAGCCAAGGGTATAAAAGACCACCGTCCCCGAATTACCTTTCCTCTTCTTTTCTCTCTCTCCTTGTCAACTCACACCCGAAATCGTTAAGCATTTCCTTCTGAGTATAAGAATCATTCAAAATGGTGAGTTTCAGAGGCAGCAGCAATTGCCACGGGCTTTGAGCACACGGCCGGGTGTGGTCCCATTCCCATCGACACAAGACGCCACGTCATCCGACCAGCACTTTTTGCAGTACTAACCGCAG",
-  "references": [
-    {
-      "authors": "Tai M, Stephanopoulos G",
-      "title": "Engineering the push and pull of lipid biosynthesis in oleaginous yeast Yarrowia lipolytica for biofuel production.",
-      "journal": "Metab Eng. 2013;15:1-9",
-      "pubmed_id": "23026119",
-      "comment": "doi:10.1016/j.ymben.2012.08.007"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 531,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TEFin promoter (Y. lipolytica)"
-        ],
-        "synonym": [
-          "YlTEFin promoter",
-          "TEFin",
-          "TEF intron promoter (Y. lipolytica)"
-        ],
-        "note": [
-          "From 406 bases before the start codon of the TEF1 gene to the end of its first intron. The first exon holds only the start codon, at bases 407-409; the intron follows at once."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:CP017555"
-        ],
-        "component": [
-          "TEF1 promoter (Y. lipolytica)"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "yeast"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank CP017555 (Y. lipolytica W29 chromosome 1C) complement(1264237..1264767), identical over 531 bp. The E150 genome (CR382129) differs at 1 position: T for A at 108."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank CP017555 (Y. lipolytica W29 chromosome 1C) complement(1264237..1264767), identical over 531 bp. The E150 genome (CR382129) differs at 1 position: T for A at 108.",
+  "statements": [
     {
       "id": "strength",
       "type": "strength",
-      "label": "With the intron, the TEF promoter gave 17 times more expression in Yarrowia lipolytica than without it.",
+      "says": "With the intron, the TEF promoter gave 17 times more expression in Yarrowia lipolytica than without it.",
       "value": {
         "compared_with": [
           {
@@ -71,27 +30,14 @@
         ],
         "host": "Yarrowia lipolytica"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23026119",
-        "quote": "We first established an expression platform for high expression using an intron-containing translation elongation factor-1alpha (TEF) promoter and showed that this expression system is capable of increasing gene expression 17-fold over the intronless TEF promoter.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.ymben.2012.08.007"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23026119",
+      "quote": "We first established an expression platform for high expression using an intron-containing translation elongation factor-1alpha (TEF) promoter and showed that this expression system is capable of increasing gene expression 17-fold over the intronless TEF promoter.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why to choose it",
-      "source_read": "abstract"
+      "status": "pending",
+      "by": "add-part"
     }
-  ]
+  ],
+  "references": ["pmid:23026119"]
 }

@@ -1,87 +1,31 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TEV_site_ENLYFQS",
-  "locus": "TEV_site_ENLYFQS",
-  "id": "TEV_site_ENLYFQS",
+  "name": "TEV site (ENLYFQS)",
+  "synonyms": ["ENLYFQS", "ENLYFQ-S"],
   "description": "Cutting site for TEV protease, used to remove a tag from a protein. This form, ending in serine, occurs in the virus itself; the usual engineered form ends in glycine. The protease cuts just before the serine, which stays on the released protein.",
-  "molecule_type": "protein",
-  "part_type": "linker_cleavage",
-  "subtypes": [
-    "protease_site"
-  ],
-  "hosts": [
-    "any"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "linker_cleavage",
+  "subtypes": ["protease_site"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "TEV_site",
+    "cognate": ["TEV_protease_S219V"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Ser at P1'; TEV (NIa) protease cleaves between Gln and Ser (ENLYFQ|S).",
+  "role": "SO:0000417",
+  "records": ["UniProt:P04517"],
+  "molecule": "protein",
   "sequence": "ENLYFQS",
-  "references": [
-    {
-      "authors": "Carrington JC, Dougherty WG",
-      "title": "A viral cleavage site cassette: identification of amino acid sequences required for tobacco etch virus polyprotein processing.",
-      "journal": "Proc Natl Acad Sci U S A. 1988;85(10):3391-5",
-      "pubmed_id": "3285343",
-      "comment": "doi:10.1073/pnas.85.10.3391"
-    },
-    {
-      "authors": "Kapust RB, Tözsér J, Copeland TD, Waugh DS",
-      "title": "The P1' specificity of tobacco etch virus protease.",
-      "journal": "Biochem Biophys Res Commun. 2002;294(5):949-55",
-      "pubmed_id": "12074568",
-      "comment": "doi:10.1016/S0006-291X(02)00574-0"
-    }
-  ],
+  "sequence_source": "UniProt:P04517 (tobacco etch virus genome polyprotein) residues 2786..2792, identical over 7 aa: a native NIa protease cleavage site with Ser at P1'.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 7,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TEV site (ENLYFQS)"
-        ],
-        "synonym": [
-          "ENLYFQS",
-          "ENLYFQ-S"
-        ],
-        "note": [
-          "Ser at P1'; TEV (NIa) protease cleaves between Gln and Ser (ENLYFQ|S)."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:P04517"
-        ],
-        "variant_of": [
-          "TEV site"
-        ],
-        "cognate": [
-          "TEV protease S219V"
-        ]
-      }
-    },
-    {
+      "name": "S7 (G in TEV site)",
       "type": "misc_feature",
       "start": 6,
       "end": 7,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "S7 (G in TEV site)"
-        ],
-        "parent": [
-          "TEV site (ENLYFQS)"
-        ],
-        "note": [
-          "Ser here, Gly in TEV site."
-        ]
-      }
+      "note": "Ser here, Gly in TEV site."
     }
   ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt:P04517 (tobacco etch virus genome polyprotein) residues 2786..2792, identical over 7 aa: a native NIa protease cleavage site with Ser at P1'."
-  },
-  "functional_claims": []
+  "references": ["pmid:3285343", "pmid:12074568"]
 }

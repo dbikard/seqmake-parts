@@ -1,126 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "OLLAS_tag",
-  "locus": "OLLAS_tag",
-  "id": "OLLAS_tag",
+  "name": "OLLAS tag",
+  "synonyms": ["OLLAS", "OLLAS epitope", "OLLAS-tag", "SGFANELGPRLMGK"],
   "description": "Epitope tag recognised by the rat antibody OLLA-2 (L2). It works at either end of a protein or inside it. On Western blots, OLLA-2 detected it with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 detected their own tags.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "epitope"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "tag",
+  "subtypes": ["epitope"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Sequence SGFANELGPRLMGK, the E. coli OmpF Linker and mouse Langerin fusion Sequence that gives the tag its name.",
+  "role": "SO:0000417",
+  "records": ["NCBI:ABV21334.1", "GenBank:EF635488.1"],
+  "molecule": "protein",
   "sequence": "SGFANELGPRLMGK",
-  "references": [
-    {
-      "authors": "Park SH, Cheong C, Idoyaga J, Kim JY, Choi JH, Do Y, Lee H, Jo JH, Oh YS, Im W, Steinman RM, Park CG",
-      "title": "Generation and application of new rat monoclonal antibodies against synthetic FLAG and OLLAS tags for improved immunodetection.",
-      "journal": "J Immunol Methods. 2008;331(1-2):27-38",
-      "pubmed_id": "18054954",
-      "comment": "doi:10.1016/j.jim.2007.10.012"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 14,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "OLLAS tag"
-        ],
-        "synonym": [
-          "OLLAS",
-          "OLLAS epitope",
-          "OLLAS-tag",
-          "SGFANELGPRLMGK"
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "NCBI:ABV21334.1",
-          "GenBank:EF635488.1"
-        ],
-        "note": [
-          "Sequence SGFANELGPRLMGK, the E. coli OmpF Linker and mouse Langerin fusion Sequence that gives the tag its name."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein ABV21334.1 (OLLAS epitope-tagged ovalbumin, CDS of GenBank EF635488.1; Park et al. 2008, the authors' deposit), residues 3-16 (SGFANELGPRLMGK), identical over 14 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI protein ABV21334.1 (OLLAS epitope-tagged ovalbumin, CDS of GenBank EF635488.1; Park et al. 2008, the authors' deposit), residues 3-16 (SGFANELGPRLMGK), identical over 14 aa.",
+  "statements": [
     {
       "id": "epitope_definition",
       "type": "antibody_recognition",
-      "label": "The epitope of rat mAb L2 (OLLA-2) is the 14-residue sequence SGFANELGPRLMGK, joining the OmpF-derived linker and mouse Langerin.",
+      "says": "The epitope of rat mAb L2 (OLLA-2) is the 14-residue sequence SGFANELGPRLMGK, joining the OmpF-derived linker and mouse Langerin.",
       "value": {
         "antibody": "OLLA-2 (rat mAb L2)",
         "epitope": "SGFANELGPRLMGK"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18054954",
-        "doi": "10.1016/j.jim.2007.10.012",
-        "quote": "For mAb L2, we found its epitope to be a 14 amino acid sequence SGFANELGPRLMGK which consisted of both sequences from the OmpF derived linker and mouse Langerin.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-10"
-      },
+      "paper": "pmid:18054954",
+      "quote": "For mAb L2, we found its epitope to be a 14 amino acid sequence SGFANELGPRLMGK which consisted of both sequences from the OmpF derived linker and mouse Langerin.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "antibody and epitope",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "sensitivity",
       "type": "detection",
-      "label": "In Western blots, OLLA-2 recognised OLLAS-tagged proteins with at least 100-fold more sensitivity than the anti-FLAG M2 and anti-V5 antibodies recognised theirs.",
+      "says": "In Western blots, OLLA-2 recognised OLLAS-tagged proteins with at least 100-fold more sensitivity than the anti-FLAG M2 and anti-V5 antibodies recognised theirs.",
       "value": {
         "comparators": "anti-FLAG M2, anti-V5",
         "fold": ">=100"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18054954",
-        "doi": "10.1016/j.jim.2007.10.012",
-        "quote": "MAb OLLA-2 recognized OLLAS tagged proteins with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 mAbs in Western blot analyses.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-10"
-      },
+      "paper": "pmid:18054954",
+      "quote": "MAb OLLA-2 recognized OLLAS tagged proteins with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 mAbs in Western blot analyses.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "sensitivity against common tags",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:18054954"]
 }

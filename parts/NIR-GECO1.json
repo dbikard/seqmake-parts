@@ -1,175 +1,78 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "NIR-GECO1",
-  "locus": "NIR-GECO1",
-  "id": "NIR-GECO1",
+  "name": "NIR-GECO1",
+  "synonyms": ["NIR-GECO1 calcium indicator"],
   "description": "Near-infrared calcium sensor that leaves the visible colors free for other tools. It gets darker, not brighter, when calcium rises. It needs biliverdin, which cells make from heme; adding some makes it brighter.",
-  "molecule_type": "protein",
-  "part_type": "reporter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Calmodulin and its binding peptide RS20 inserted into the near-infrared protein mIFP.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AZS54277.1", "GenBank:MK134690"],
+  "molecule": "protein",
   "sequence": "MSVPLTTSAFGHAFLANCEREQIHLAGSIQPHGILLAVKEPDNVVIQASINAAEFLNTNFVVGRPLRDLGGDLPLQILPHLNGPLHLAPMTLRCTVGSPPRRVDCTIHRPSNGGLIVELEPATKATNIAPALVGALHRITSSSSLMGLCDETATIFREITGFDRVMVMRLGALDDLTEEQIAEIKEAFSLFDKDGDGTITTKELGTVFRSLGQNPTEAELQDMINEVDADGDGTFDFPEFLTMMARKMNDSDSEEEIREAFRVFDKDGNGYIGAAELRHVMTDLGEKLTDEEVDEMIRVADNDGDGQVNYEEFVQMMTAKGGGGSVDSSRRKWNKAGHAVRAIGRLSSRRHDLLSECRRADLEAFLGNRYPASTIPQIARRLYELNRVRLLVDVNYTPVPLQPRISPLNGRDLDMSLSCLRSMSPIHQKYMQDMGVGATLVCSLMVSGRLWGLIVCHHYEPRFVPSHIRAAGEALAETCANRIATLESFAQSQSK",
-  "references": [
-    {
-      "authors": "Qian Y, Piatkevich KD, Mc Larney B, Abdelfattah AS, Mehta S, Murdock MH, Gottschalk S, Molina RS, Zhang W, Chen Y, Wu J, Drobizhev M, Hughes TE, Zhang J, Schreiter ER, Shoham S, Razansky D, Boyden ES, Campbell RE",
-      "title": "A genetically encoded near-infrared fluorescent calcium ion indicator.",
-      "journal": "Nat Methods. 2019;16(2):171-174",
-      "pubmed_id": "30664778",
-      "comment": "doi:10.1038/s41592-018-0294-6"
-    },
-    {
-      "authors": "Qian Y, Cosio DMO, Piatkevich KD, Aufmkolk S, Su WC, Celiker OT, Schohl A, Murdock MH, Aggarwal A, Chang YF, Wiseman PW, Ruthazer ES, Boyden ES, Campbell RE",
-      "title": "Improved genetically encoded near-infrared fluorescent calcium ion indicators for in vivo imaging.",
-      "journal": "PLoS Biol. 2020;18(11):e3000965",
-      "pubmed_id": "33232322",
-      "comment": "doi:10.1371/journal.pbio.3000965"
-    }
-  ],
+  "sequence_source": "NCBI AZS54277.1 (NIR-GECO1 of GenBank MK134690; deposited by its authors), the whole 495 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 495,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "NIR-GECO1"
-        ],
-        "synonym": [
-          "NIR-GECO1 calcium indicator"
-        ],
-        "note": [
-          "Calmodulin and its binding peptide RS20 inserted into the near-infrared protein mIFP."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AZS54277.1",
-          "GenBank:MK134690"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "calmodulin",
       "type": "misc_feature",
       "start": 174,
       "end": 320,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "calmodulin"
-        ],
-        "parent": [
-          "NIR-GECO1"
-        ],
-        "note": [
-          "Calmodulin with the changes made to tune the sensor."
-        ]
-      }
+      "note": "Calmodulin with the changes made to tune the sensor."
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI AZS54277.1 (NIR-GECO1 of GenBank MK134690; deposited by its authors), the whole 495 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inverse",
       "type": "dynamic_range",
-      "label": "Its fluorescence falls by 90% when it binds calcium.",
+      "says": "Its fluorescence falls by 90% when it binds calcium.",
       "value": {
         "direction": "decrease",
         "change_percent": 90
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30664778",
-        "doi": "10.1038/s41592-018-0294-6",
-        "quote": "undergoes a 90% decrease in fluorescence intensity upon binding Ca2+",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30664778",
+      "quote": "undergoes a 90% decrease in fluorescence intensity upon binding Ca2+",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the signal is upside down",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "biliverdin",
       "type": "conditions",
-      "label": "In cultured neurons, added biliverdin made it about five times brighter.",
+      "says": "In cultured neurons, added biliverdin made it about five times brighter.",
       "value": {
         "cofactor": "biliverdin",
         "fold": 5
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30664778",
-        "doi": "10.1038/s41592-018-0294-6",
-        "quote": "Administration of 25 μM exogenous BV for 3 h resulted in ~5-fold increase in the NIR-GECO1 baseline fluorescence",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30664778",
+      "quote": "Administration of 25 μM exogenous BV for 3 h resulted in ~5-fold increase in the NIR-GECO1 baseline fluorescence",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how to get more signal",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "neurons",
       "type": "application",
-      "label": "NIR-GECO1 reports calcium in cultured mammalian cells and in mouse brain slices, by getting dimmer as calcium rises.",
+      "says": "NIR-GECO1 reports calcium in cultured mammalian cells and in mouse brain slices, by getting dimmer as calcium rises.",
       "value": {
         "host": "mammalian"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30664778",
-        "doi": "10.1038/s41592-018-0294-6",
-        "quote": "NIR-GECO1 does provide a robust inverse response to Ca^2+^ concentration changes in cultured cells, primary neurons, and in acute slices, roughly on par with GCaMP3.",
-        "quote_source": "primary",
-        "section": "Discussion (main text)"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30664778",
+      "quote": "NIR-GECO1 does provide a robust inverse response to Ca^2+^ concentration changes in cultured cells, primary neurons, and in acute slices, roughly on par with GCaMP3.",
+      "section": "Discussion (main text)",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "where it works",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:30664778", "pmid:33232322"]
 }

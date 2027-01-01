@@ -1,270 +1,101 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PSV40_T270",
-  "locus": "PSV40_T270",
-  "id": "PSV40_T270",
+  "name": "PSV40 (T270)",
   "description": "SV40 early promoter and enhancer for expression in mammalian cells, in the form carried by the Promega pGL4 vectors and many others. It differs from the viral sequence, PSV40, by a single base in the origin of replication. It contains the SV40 origin, so the plasmid also replicates in cells that make SV40 large T antigen, such as COS and 293T.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": "PSV40",
+    "component": ["SV40_ori_pcDNA3", "SV40_ori_core"]
   },
+  "genbank_type": "promoter",
+  "note": "T at position 270, in the origin region, where the SV40 genome has G.",
+  "records": ["GenBank:AY864928"],
+  "papers": ["pmid:185508", "pmid:32447522"],
+  "molecule": "DNA",
   "sequence": "GTGTGTCAGTTAGGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCAGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCATAGTCCCGCCCCTAACTCCGCCCATCCCGCCCCTAACTCCGCCCAGTTCCGCCCATTCTCCGCCCCATGGCTGACTAATTTTTTTTATTTATGCAGAGGCCGAGGCCGCCTCTGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA",
-  "references": [
-    {
-      "authors": "Weissman SM, Subramanian KN, Dhar R, Zain B, Pan J",
-      "title": "SV40 DNA sequences as an example of the structure of genes functioning in animal cell nuclei.",
-      "journal": "Med Pediatr Oncol. 1976;2(3):259-63",
-      "pubmed_id": "185508",
-      "comment": "doi:10.1002/mpo.2950020306"
-    },
-    {
-      "authors": "Moreau P, Hen R, Wasylyk B, Everett R, Gaub MP, Chambon P",
-      "title": "The SV40 72 base repair repeat has a striking effect on gene expression both in SV40 and other chimeric recombinants.",
-      "journal": "Nucleic Acids Res. 1981;9:6047-68",
-      "pubmed_id": "6273820",
-      "comment": "doi:10.1093/nar/9.22.6047"
-    },
-    {
-      "authors": "Dynan WS, Tjian R",
-      "title": "The promoter-specific transcription factor Sp1 binds to upstream sequences in the SV40 early promoter.",
-      "journal": "Cell. 1983;35:79-87",
-      "pubmed_id": "6313230",
-      "comment": "doi:10.1016/0092-8674(83)90210-6"
-    },
-    {
-      "authors": "Hay RT, DePamphilis ML",
-      "title": "Initiation of SV40 DNA replication in vivo: location and structure of 5' ends of DNA synthesized in the ori region.",
-      "journal": "Cell. 1982;28:767-79",
-      "pubmed_id": "6178514",
-      "comment": "doi:10.1016/0092-8674(82)90056-3"
-    },
-    {
-      "authors": "Lungu-Mitea S, Lundqvist J",
-      "title": "Potentials and pitfalls of transient in vitro reporter bioassays: interference by vector geometry and cytotoxicity in recombinant zebrafish cell lines.",
-      "journal": "Arch Toxicol. 2020;94(8):2769-2784",
-      "pubmed_id": "32447522",
-      "comment": "doi:10.1007/s00204-020-02783-6"
-    }
-  ],
+  "sequence_source": "AY864928 (luciferase reporter vector pGL4.14[luc2/Hygro]; Promega, submitted 2004) 2139..2468, identical over 330 bp: the oldest of over 500 exact GenBank vector deposits. No SV40 genome record holds it: J02400 has G at position 270 (the part PSV40).",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 330,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PSV40 (T270)"
-        ],
-        "db_xref": [
-          "GenBank:AY864928"
-        ],
-        "citation": [
-          "[1]",
-          "[5]"
-        ],
-        "variant_of": [
-          "PSV40"
-        ],
-        "note": [
-          "T at position 270, in the origin region, where the SV40 genome has G."
-        ],
-        "component": [
-          "SV40 ori (pcDNA3)",
-          "SV40 ori (core)"
-        ]
-      }
-    },
-    {
+      "name": "72 bp repeat",
       "type": "regulatory",
       "start": 13,
       "end": 85,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "72 bp repeat"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "SV40 72 bp repeat (enhancer), J02400 complement(179..250); sequences within the 72 bp repeat are crucial for T-antigen expression and act independently of orientation (Moreau et al. 1981)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "regulatory_class": [
-          "enhancer"
-        ]
-      }
+      "note": "SV40 72 bp repeat (enhancer), J02400 complement(179..250); sequences within the 72 bp repeat are crucial for T-antigen expression and act independently of orientation (Moreau et al. 1981).",
+      "regulatory_class": "enhancer",
+      "papers": ["pmid:6273820"]
     },
     {
+      "name": "72 bp repeat",
       "type": "regulatory",
       "start": 85,
       "end": 157,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "72 bp repeat"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "Second, identical copy of the 72 bp repeat, J02400 complement(107..178)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "regulatory_class": [
-          "enhancer"
-        ]
-      }
+      "note": "Second, identical copy of the 72 bp repeat, J02400 complement(107..178).",
+      "regulatory_class": "enhancer",
+      "papers": ["pmid:6273820"]
     },
     {
+      "name": "21 bp repeat",
       "type": "protein_bind",
       "start": 160,
       "end": 181,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "21 bp repeat"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "21 bp repeat III (GC boxes bound by Sp1), J02400 complement(83..103); Sp1 activation 'requires sequences within tandem 21 bp repeats located 70-110 bp upstream of the transcription initiation sites' (Dynan & Tjian 1983)."
-        ],
-        "citation": [
-          "[3]"
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ]
-      }
+      "note": "21 bp repeat III (GC boxes bound by Sp1), J02400 complement(83..103); Sp1 activation 'requires sequences within tandem 21 bp repeats located 70-110 bp upstream of the transcription initiation sites' (Dynan & Tjian 1983).",
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
     },
     {
+      "name": "SV40 ori (pcDNA3)",
       "type": "rep_origin",
       "start": 180,
       "end": 316,
       "strand": -1,
-      "qualifiers": {
-        "label": [
-          "SV40 ori (pcDNA3)"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "The SV40 origin of replication (core and auxiliary region): the SV40 ori (pcDNA3) part, on the other strand; its A at position 47 is the T at position 270 here; bidirectional replication starts at J02400 5210-5211 (Hay & DePamphilis 1982)."
-        ],
-        "citation": [
-          "[4]"
-        ]
-      }
+      "note": "The SV40 origin of replication (core and auxiliary region): the SV40 ori (pcDNA3) part, on the other strand; its A at position 47 is the T at position 270 here; bidirectional replication starts at J02400 5210-5211 (Hay & DePamphilis 1982).",
+      "papers": ["pmid:6178514"]
     },
     {
+      "name": "21 bp repeat",
       "type": "protein_bind",
       "start": 181,
       "end": 202,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "21 bp repeat"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "21 bp repeat II, J02400 complement(62..82)."
-        ],
-        "citation": [
-          "[3]"
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ]
-      }
+      "note": "21 bp repeat II, J02400 complement(62..82).",
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
     },
     {
+      "name": "21 bp repeat",
       "type": "protein_bind",
       "start": 203,
       "end": 224,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "21 bp repeat"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "21 bp repeat I, J02400 complement(40..60)."
-        ],
-        "citation": [
-          "[3]"
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ]
-      }
+      "note": "21 bp repeat I, J02400 complement(40..60).",
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
     },
     {
+      "name": "base T270 (G in PSV40)",
       "type": "misc_feature",
       "start": 269,
       "end": 270,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base T270 (G in PSV40)"
-        ],
-        "parent": [
-          "PSV40 (T270)"
-        ],
-        "note": [
-          "T here, G in PSV40."
-        ]
-      }
+      "note": "T here, G in PSV40."
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AY864928 (luciferase reporter vector pGL4.14[luc2/Hygro]; Promega, submitted 2004) 2139..2468, identical over 330 bp: the oldest of over 500 exact GenBank vector deposits. No SV40 genome record holds it: J02400 has G at position 270 (the part PSV40)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in zebrafish cell lines.",
+      "says": "Used as a constitutive promoter in zebrafish cell lines.",
       "value": {
         "host": "Danio rerio (cell lines)"
       },
-      "source": {
-        "pmid": "32447522",
-        "doi": "10.1007/s00204-020-02783-6",
-        "quote": "a specific constitutive promotor sequence (pGL4.70: minimal promoter; pGL4.74: herpes simplex virus thymidine kinase promoter; pGL4.73: simian virus 40 promoter",
-        "section": "materials and methods",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:32447522",
+      "quote": "a specific constitutive promotor sequence (pGL4.70: minimal promoter; pGL4.74: herpes simplex virus thymidine kinase promoter; pGL4.73: simian virus 40 promoter",
+      "section": "materials and methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:185508", "pmid:6273820", "pmid:6313230", "pmid:6178514", "pmid:32447522"]
 }

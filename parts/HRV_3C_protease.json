@@ -1,132 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HRV_3C_protease",
-  "locus": "HRV_3C_protease",
-  "id": "HRV_3C_protease",
+  "name": "HRV 3C protease",
+  "synonyms": ["human rhinovirus 3C protease", "3C protease (HRV14)"],
   "description": "Protease of human rhinovirus 14 that removes purification tags at an HRV 3C site, cutting between Q and G of LEVLFQ/GP. It works well at 4 °C. PreScission protease is this enzyme fused to GST.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["e_coli", "in_vitro"],
+  "links": {
+    "cognate": ["HRV3C_site"]
   },
+  "genbank_type": "CDS",
+  "note": "Protease 3C, residues 1538-1719 of the viral polyprotein; the start codon is not included. Its active-site cysteine is Cys-146.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03303"],
+  "molecule": "protein",
   "sequence": "GPNTEFALSLLRKNIMTITTSKGEFTGLGIHDRVCVIPTHAQPGDDVLVNGQKIRVKDKYKLVDPENINLELTVLTLDRNEKFRDIRGFISEDLEGVDATLVVHSNNFTNTILEVGPVTMAGLINLSSTPTNRMIRYDYATKTGQCGGVLCATGKIFGIHVGGNGRQGFSAQLKKQYFVEKQ",
-  "references": [
-    {
-      "authors": "Abdelkader EH, Otting G",
-      "title": "NT*-HRV3CP: An optimized construct of human rhinovirus 14 3C protease for high-yield expression and fast affinity-tag cleavage.",
-      "journal": "J Biotechnol. 2021;325:145-151",
-      "pubmed_id": "33166527",
-      "comment": "doi:10.1016/j.jbiotec.2020.11.005"
-    },
-    {
-      "authors": "Cordingley MG, Register RB, Callahan PL, Garsky VM, Colonno RJ",
-      "title": "Cleavage of small peptides in vitro by human rhinovirus 14 3C protease expressed in Escherichia coli.",
-      "journal": "J Virol. 1989;63(12):5037-45",
-      "pubmed_id": "2555540",
-      "comment": "doi:10.1128/JVI.63.12.5037-5045.1989"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 182,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HRV 3C protease"
-        ],
-        "synonym": [
-          "human rhinovirus 3C protease",
-          "3C protease (HRV14)"
-        ],
-        "note": [
-          "Protease 3C, residues 1538-1719 of the viral polyprotein; the start codon is not included. Its active-site cysteine is Cys-146."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P03303"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "HRV 3C site"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "in_vitro"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P03303 (POLG_HRV14, genome polyprotein of human rhinovirus 14) residues 1538..1719, identical over 182 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P03303 (POLG_HRV14, genome polyprotein of human rhinovirus 14) residues 1538..1719, identical over 182 aa.",
+  "statements": [
     {
       "id": "cleavage",
       "type": "tag_removal",
-      "label": "The protease removes affinity tags with high specificity for LEVLFQ/GX and is very active at low temperature.",
+      "says": "The protease removes affinity tags with high specificity for LEVLFQ/GX and is very active at low temperature.",
       "value": {
         "site": "LEVLFQ/GX"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33166527",
-        "doi": "10.1016/j.jbiotec.2020.11.005",
-        "quote": "is a cysteine protease of particular interest for affinity tag removal from fusion proteins due to its stringent recognition sequence specificity (LEVLFQ/GX) and superior activity at low temperature",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:33166527",
+      "quote": "is a cysteine protease of particular interest for affinity tag removal from fusion proteins due to its stringent recognition sequence specificity (LEVLFQ/GX) and superior activity at low temperature",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "specificity and work in the cold are why it is chosen",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "active_site",
       "type": "structure",
-      "label": "Changing the active-site Cys-146 to alanine stops the protease from processing its precursor.",
+      "says": "Changing the active-site Cys-146 to alanine stops the protease from processing its precursor.",
       "value": {
         "residue": "C146"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2555540",
-        "doi": "10.1128/JVI.63.12.5037-5045.1989",
-        "quote": "Mutation of the putative active-site Cys-146 residue to an alanine resulted in the synthesis of unprocessed precursor molecules.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2555540",
+      "quote": "Mutation of the putative active-site Cys-146 residue to an alanine resulted in the synthesis of unprocessed precursor molecules.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "gives an inactive control and the catalytic residue",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:33166527", "pmid:2555540"],
   "uniprot_import": {
     "accession": "UniProt:P03303",
     "fetched": "2026-12-27",

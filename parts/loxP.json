@@ -1,133 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "loxP",
-  "locus": "loxP",
-  "id": "loxP",
+  "name": "loxP",
+  "synonyms": ["lox P", "loxP site"],
   "description": "The site recognised by Cre recombinase, from phage P1. Two sites pointing the same way let Cre delete the DNA between them; two pointing at each other let it flip that DNA. Cre needs no other protein to do this.",
-  "molecule_type": "DNA",
-  "part_type": "recombination_site",
-  "subtypes": [
-    "recombinase_site"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombination_site",
+  "subtypes": ["recombinase_site"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["Cre"]
   },
+  "genbank_type": "protein_bind",
+  "note": "Two 13 bp inverted repeats around an 8 bp spacer. Cre needs 'only 34 bp of sequence to bind' (Hoess et al. 1984).",
+  "role": "SO:0000346",
+  "molecule": "DNA",
   "sequence": "ATAACTTCGTATAATGTATGCTATACGAAGTTAT",
-  "references": [
-    {
-      "authors": "Hoess R, Abremski K, Sternberg N",
-      "title": "The nature of the interaction of the P1 recombinase Cre with the recombining site loxP.",
-      "journal": "Cold Spring Harb Symp Quant Biol. 1984;49:761-8",
-      "pubmed_id": "6335689",
-      "comment": "doi:10.1101/sqb.1984.049.01.086"
-    },
-    {
-      "authors": "Hoess RH, Ziese M, Sternberg N",
-      "title": "P1 site-specific recombination: nucleotide sequence of the recombining sites.",
-      "journal": "Proc Natl Acad Sci U S A. 1982;79(11):3398-402",
-      "pubmed_id": "6954485",
-      "comment": "doi:10.1073/pnas.79.11.3398"
-    }
-  ],
+  "sequence_source": "M10145 (bacteriophage P1 loxP fragment) 24..57, identical over 34 bp; the record annotates the 5' inverted repeat 24..36, spacer and 3' inverted repeat 45..57. The form vectors carry.",
   "features": [
     {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 34,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "loxP"
-        ],
-        "synonym": [
-          "lox P",
-          "loxP site"
-        ],
-        "note": [
-          "Two 13 bp inverted repeats around an 8 bp spacer. Cre needs 'only 34 bp of sequence to bind' (Hoess et al. 1984)."
-        ],
-        "db_xref": [
-          "SO:0000346"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "Cre"
-        ]
-      }
-    },
-    {
+      "name": "inverted repeat",
       "type": "repeat_region",
       "start": 0,
       "end": 13,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "inverted repeat"
-        ],
-        "parent": [
-          "loxP"
-        ],
-        "rpt_type": [
-          "inverted"
-        ],
-        "note": [
-          "13 bp inverted repeat (Cre binding)."
-        ],
-        "db_xref": [
-          "SO:0000294"
-        ]
-      }
+      "rpt_type": ["inverted"],
+      "note": "13 bp inverted repeat (Cre binding).",
+      "role": "SO:0000294"
     },
     {
+      "name": "spacer",
       "type": "misc_feature",
       "start": 13,
       "end": 21,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "spacer"
-        ],
-        "parent": [
-          "loxP"
-        ],
-        "note": [
-          "8 bp asymmetric spacer, where strand exchange occurs and which sets the site's orientation."
-        ]
-      }
+      "note": "8 bp asymmetric spacer, where strand exchange occurs and which sets the site's orientation."
     },
     {
+      "name": "inverted repeat",
       "type": "repeat_region",
       "start": 21,
       "end": 34,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "inverted repeat"
-        ],
-        "parent": [
-          "loxP"
-        ],
-        "rpt_type": [
-          "inverted"
-        ],
-        "note": [
-          "13 bp inverted repeat (Cre binding)."
-        ],
-        "db_xref": [
-          "SO:0000294"
-        ]
-      }
+      "rpt_type": ["inverted"],
+      "note": "13 bp inverted repeat (Cre binding).",
+      "role": "SO:0000294"
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "M10145 (bacteriophage P1 loxP fragment) 24..57, identical over 34 bp; the record annotates the 5' inverted repeat 24..36, spacer and 3' inverted repeat 45..57. The form vectors carry."
-  },
-  "functional_claims": []
+  "references": ["pmid:6335689", "pmid:6954485"]
 }

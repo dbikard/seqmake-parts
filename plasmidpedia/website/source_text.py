@@ -19,12 +19,11 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from dataclasses import dataclass
 
 from plasmidpedia.check.descriptions import sentences
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.sources.records import IGEM, NUC, PROT, UNIPARC, UNIPROT, stated_strand
 
 _DB = re.compile(r"(?:GenBank|NCBI(?: RefSeq)?(?: protein)?|UniProt(?:KB)?|UniParc|Addgene(?: plasmid)?|"
@@ -332,7 +331,7 @@ def main() -> int:
     a = ap.parse_args()
     n = short = complete = rows = 0
     for f in part_files():
-        d = json.loads(f.read_text(encoding="utf-8"))
+        d = read_file(f)
         text = str((d.get("provenance") or {}).get("sequence_source") or "")
         if not text or (a.slug and d["slug"] not in a.slug):
             continue

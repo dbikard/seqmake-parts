@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.author import apply_review
 from plasmidpedia.check import text as rt
+from plasmidpedia.parts import read_file, write_part
 
 NOTE = ("Yeast GAL1 promoter. Extracted from pYES2 (Addgene 244550), GAL1 promoter "
         "feature (442 bp).")
@@ -17,7 +18,7 @@ MD = ("Summary paragraph.\n\n## Origin\nFrom yeast. Until 2026-11 the part was 4
 
 
 def _rec(slug="GAL1"):
-    return {"schema_version": "1.0", "slug": slug, "locus": slug, "id": slug,
+    return {"slug": slug, "locus": slug, "id": slug,
             "description": "GAL1.", "molecule_type": "DNA", "sequence": "ACGT" * 10,
             "references": [{"pubmed_id": "111"}],
             "features": [{"type": "promoter", "start": 0, "end": 40, "strand": 1,
@@ -29,7 +30,7 @@ def _rec(slug="GAL1"):
 def _catalog(tmp_path, md=MD):
     d = tmp_path / "parts"
     d.mkdir(parents=True)
-    (d / "GAL1.json").write_text(json.dumps(_rec(), indent=2) + "\n", encoding="utf-8")
+    write_part(_rec(), d / "GAL1.json")
     if md is not None:
         (d / "GAL1.md").write_text(md, encoding="utf-8")
     return d
@@ -43,7 +44,7 @@ def _findings(tmp_path, *fs):
 
 def _f(**kw):
     base = {"part": "GAL1", "criterion": "no-change-history",
-            "field": "provenance.sequence_source",
+            "field": "sequence_source",
             "current": " The part read T at position 9 until 2026-11, a form in neither source.",
             "proposed": "", "rationale": "history"}
     base.update(kw)
@@ -80,11 +81,11 @@ def test_criteria_fail_examples_trip_the_precheck_patterns():
 def test_precheck_flags_history_extracted_and_bare_description():
     out = rt.check_part(_rec(), MD)
     crit = {(f["criterion"], f["field"]) for f in out}
-    assert ("no-change-history", "provenance.sequence_source") in crit
+    assert ("no-change-history", "sequence_source") in crit
     assert ("no-change-history", "md#Origin") in crit
-    assert ("provenance-in-sequence-source", "features[0].note") in crit
+    assert ("provenance-in-sequence-source", "note") in crit
     assert ("description-for-a-reader", "description") in crit
-    hist = [f for f in out if f["field"] == "provenance.sequence_source"
+    hist = [f for f in out if f["field"] == "sequence_source"
             and f["criterion"] == "no-change-history"]
     assert hist[0]["current"] == ("The part read T at position 9 until 2026-11, "
                                   "a form in neither source.")
@@ -126,12 +127,12 @@ def test_apply_write_edits_only_the_text(tmp_path):
     d = _catalog(tmp_path)
     fs = _findings(
         tmp_path, _f(),
-        _f(criterion="provenance-in-sequence-source", field="features[0].note",
+        _f(criterion="provenance-in-sequence-source", field="note",
            current=" Extracted from pYES2 (Addgene 244550), GAL1 promoter feature (442 bp).",
            proposed=""),
         _f(field="md#Origin", current=" Until 2026-11 the part was 450 bp.", proposed=""))
     assert _run(tmp_path, fs, "--write") == 0
-    rec = json.loads((d / "GAL1.json").read_text())
+    rec = read_file(d / "GAL1.json")
     assert rec["provenance"]["sequence_source"] == (
         "K02115 (GAL1-GAL10; Johnston et al. 1984) 368..809, identical over 442 bp.")
     assert rec["features"][0]["qualifiers"]["note"] == ["Yeast GAL1 promoter."]
@@ -142,15 +143,14 @@ def test_apply_write_edits_only_the_text(tmp_path):
 def test_apply_refuses_ambiguous_or_missing_current(tmp_path):
     d = _catalog(tmp_path)
     before = (d / "GAL1.json").read_text()
-    fs = _findings(tmp_path, _f(current="not there"), _f(field="features[0].note", current="GAL1"))
+    fs = _findings(tmp_path, _f(current="not there"), _f(field="note", current="GAL1"))
     assert _run(tmp_path, fs, "--write") == 1
     assert (d / "GAL1.json").read_text() == before
 
 
 def test_apply_refuses_non_text_fields(tmp_path):
     _catalog(tmp_path)
-    for field in ("sequence", "slug", "features[0].label", "features[0].synonym",
-                  "provenance.migrated_from"):
+    for field in ("sequence", "slug", "name", "synonyms", "references"):
         assert _run(tmp_path, _findings(tmp_path, _f(field=field, current="A"))) == 1
 
 
@@ -164,7 +164,7 @@ def test_apply_refuses_dropping_an_accession_or_identity(tmp_path):
 
 def test_apply_refuses_a_fix_that_introduces_a_forbidden_phrase(tmp_path):
     _catalog(tmp_path)
-    f = _f(criterion="no-change-history", field="features[0].note",
+    f = _f(criterion="no-change-history", field="note",
            current="Yeast GAL1 promoter.", proposed="Yeast GAL1 promoter, renamed in 2026.")
     assert _run(tmp_path, _findings(tmp_path, f)) == 1
 
@@ -185,12 +185,12 @@ def test_apply_skips_proposed_criteria_and_report_only(tmp_path):
     assert _run(tmp_path, fs, "--write") == 0
     assert (d / "GAL1.json").read_text() == before
     assert _run(tmp_path, fs, "--write", "--include-proposed") == 0
-    assert json.loads((d / "GAL1.json").read_text())["description"] == "The yeast GAL1 promoter."
+    assert read_file(d / "GAL1.json")["description"] == "The yeast GAL1 promoter."
 
 
 def test_apply_holds_review_criteria_without_accept_review(tmp_path):
     d = _catalog(tmp_path)
-    f = _f(criterion="text-matches-record", field="features[0].note",
+    f = _f(criterion="text-matches-record", field="note",
            current="(442 bp)", proposed="(440 bp)")
     fs = _findings(tmp_path, f)
     assert _run(tmp_path, fs, "--write", "--include-proposed") == 0

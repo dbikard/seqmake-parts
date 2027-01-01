@@ -1,85 +1,30 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "exo",
-  "locus": "exo",
-  "id": "exo",
+  "name": "exo",
+  "synonyms": ["exo", "exonuclease"],
   "description": "One of the three phage lambda proteins behind recombineering in E. coli. It chews one strand of linear double-stranded DNA from the 5' end, leaving the single-stranded ends that Bet binds and pairs with the target.",
-  "molecule_type": "protein",
-  "part_type": "recombinase",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "recombinase",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["bet", "gam"]
   },
+  "genbank_type": "CDS",
+  "note": "5'-to-3' DNA exonuclease that leaves 3' single-stranded ends; used with Bet and Gam to recombine linear DNA into the E. coli chromosome or plasmids.",
+  "records": ["UniProt:P03697", "NCBI:AAA96569.1"],
+  "papers": ["pmid:6221115"],
+  "molecule": "protein",
   "sequence": "MTPDIILQRTGIDVRAVEQGDDAWHKLRLGVITASEVHNVIAKPRSGKKWPDMKMSYFHTLLAEVCTGVAPEVNAKALAWGKQYENDARTLFEFTSGVNVTESPIIYRDESMRTACSPDGLCSDGNGLELKCPFTSRDFMKFRLGGFEAIKSAYMAQVQYSMWVTRKNAWYFANYDPRMKREGLHYVVIERDEKYMASFDEIVPEFIEKMDEALAEIGFVFGEQWR",
-  "references": [
-    {
-      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
-      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
-      "journal": "J Mol Biol. 1982;162(4):729-73",
-      "pubmed_id": "6221115",
-      "comment": "doi:10.1016/0022-2836(82)90546-0"
-    },
-    {
-      "authors": "Kovall R, Matthews BW",
-      "title": "Toroidal structure of lambda-exonuclease.",
-      "journal": "Science. 1997;277(5333):1824-7",
-      "pubmed_id": "9295273",
-      "comment": "doi:10.1126/science.277.5333.1824"
-    },
-    {
-      "authors": "Karakousis G, Ye N, Li Z, Chiu SK, Reddy G, Radding CM",
-      "title": "The beta protein of phage lambda binds preferentially to an intermediate in DNA renaturation.",
-      "journal": "J Mol Biol. 1998;276(4):721-31",
-      "pubmed_id": "9500924",
-      "comment": "doi:10.1006/jmbi.1997.1573"
-    },
-    {
-      "authors": "Yu D, Ellis HM, Lee EC, Jenkins NA, Copeland NG, Court DL",
-      "title": "An efficient recombination system for chromosome engineering in Escherichia coli.",
-      "journal": "Proc Natl Acad Sci U S A. 2000;97(11):5978-83",
-      "pubmed_id": "10811905",
-      "comment": "doi:10.1073/pnas.100127597"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 226,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "exo"
-        ],
-        "synonym": [
-          "exo",
-          "exonuclease"
-        ],
-        "db_xref": [
-          "UniProt:P03697",
-          "NCBI:AAA96569.1"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "5'-to-3' DNA exonuclease that leaves 3' single-stranded ends; used with Bet and Gam to recombine linear DNA into the E. coli chromosome or plasmids."
-        ],
-        "cognate": [
-          "bet",
-          "gam"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "J02459 (Escherichia phage Lambda, complete genome; Sanger et al. 1982) protein AAA96569.1, identical over 226 aa. UniProt:P03697 has the same sequence; J02459 is the oldest deposit behind that entry."
+  "sequence_source": "J02459 (Escherichia phage Lambda, complete genome; Sanger et al. 1982) protein AAA96569.1, identical over 226 aa. UniProt:P03697 has the same sequence; J02459 is the oldest deposit behind that entry.",
+  "references": ["pmid:6221115", "pmid:9295273", "pmid:9500924", "pmid:10811905"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P03697",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 134
   },
-  "functional_claims": [],
   "uniprot_features": [
     {
       "type": "binding",
@@ -99,13 +44,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P03697",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 134
-  }
+  ]
 }

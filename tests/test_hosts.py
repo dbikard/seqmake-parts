@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator
 
 from plasmidpedia.build.catalog import build_agent_index
 from plasmidpedia.check.schema import _host_problems, host_vocab
-from plasmidpedia.parts import read_parts
+from plasmidpedia.parts import as_written, read_parts
 from plasmidpedia.website.annotate import annotate_hosts
 from plasmidpedia.website.browse import hosts_list
 
@@ -33,7 +33,7 @@ def test_broader_groups_exist_and_do_not_loop():
 
 
 def _record(**extra):
-    return {"schema_version": "1.0", "slug": "x", "locus": "x", "id": "x", "description": "",
+    return {"slug": "x", "locus": "x", "id": "x", "description": "An x.", "part_type": "promoter",
             "molecule_type": "DNA", "sequence": "ACGT",
             "features": [{"type": "promoter", "start": 0, "end": 4, "strand": 1,
                           "qualifiers": {"label": ["x"]}}], **extra}
@@ -41,11 +41,12 @@ def _record(**extra):
 
 def test_schema_accepts_a_record_with_or_without_hosts_and_rejects_unknown_values():
     v = Draft202012Validator(SCHEMA)
-    assert not list(v.iter_errors(_record()))
-    assert not list(v.iter_errors(_record(hosts=["e_coli", "bacteria"])))
-    assert list(v.iter_errors(_record(hosts=["martian"])))
-    assert list(v.iter_errors(_record(hosts=[])))
-    assert list(v.iter_errors(_record(hosts=["e_coli", "e_coli"])))
+    file = lambda **extra: json.loads(as_written(_record(**extra)))  # noqa: E731
+    assert not list(v.iter_errors(file()))
+    assert not list(v.iter_errors(file(hosts=["e_coli", "bacteria"])))
+    assert list(v.iter_errors(file(hosts=["martian"])))
+    assert list(v.iter_errors({**file(), "hosts": []}))
+    assert list(v.iter_errors(file(hosts=["e_coli", "e_coli"])))
 
 
 def test_validation_problems():

@@ -13,18 +13,18 @@ from jsonschema import Draft202012Validator
 from plasmidpedia.author.new_part import build_skeleton
 from plasmidpedia.model.genbank import gb_text_from_json
 from plasmidpedia.model.ontology import INSDC_REGULATORY_CLASSES, SO_BY_MOBILE, SO_BY_REG, SO_BY_RPT, SO_NAMES, so_for
-from plasmidpedia.parts import read_parts
+from plasmidpedia.parts import as_written, read_parts
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
 VALIDATOR = Draft202012Validator(SCHEMA)
-_QUALS = SCHEMA["properties"]["features"]["items"]["properties"]["qualifiers"]["properties"]
+_QUALS = SCHEMA["properties"]["features"]["items"]["properties"]
 
 
 def _part(*features):
     return {
-        "schema_version": "1.0", "slug": "Tx", "locus": "Tx", "id": "Tx",
-        "description": "t", "molecule_type": "DNA",
+        "slug": "Tx", "locus": "Tx", "id": "Tx",
+        "description": "t", "part_type": "promoter", "molecule_type": "DNA",
         "locus_annotations": {"topology": "linear"},
         "sequence": "ACGT" * 30, "references": [],
         "features": [{"type": "misc_feature", "start": 0, "end": 120, "strand": 1,
@@ -39,13 +39,13 @@ def _sub(ftype, **quals):
 
 
 def _valid(*features):
-    return VALIDATOR.is_valid(_part(*features))
+    return VALIDATOR.is_valid(json.loads(as_written(_part(*features))))
 
 
 # --- the schema and the ontology module carry the same vocabularies --------------------
 
 def test_schema_regulatory_classes_are_insdc_and_all_mapped():
-    schema_classes = _QUALS["regulatory_class"]["items"]["enum"]
+    schema_classes = _QUALS["regulatory_class"]["enum"]
     assert set(schema_classes) == set(INSDC_REGULATORY_CLASSES)
     for cls in (
         "attenuator", "CAAT_signal", "DNase_I_hypersensitive_site", "enhancer",
@@ -66,7 +66,7 @@ def test_schema_rpt_types_are_all_mapped():
 
 def test_schema_mobile_element_types_are_all_mapped():
     import re
-    pat = re.compile(_QUALS["mobile_element_type"]["items"]["pattern"])
+    pat = re.compile(_QUALS["mobile_element_type"]["pattern"])
     for t in SO_BY_MOBILE:
         assert pat.match(f"{t}:X"), t
 
@@ -174,15 +174,15 @@ def test_gb_carries_qualifier_derived_so():
 
 
 def test_new_part_stamps_typing_qualifier():
-    data = build_skeleton("AAV ITR test", "repeat_region", "ACGT" * 10,
+    data = build_skeleton("AAV ITR test", "repeat_region", "ACGT" * 10, part_type="viral_element",
                           typing={"rpt_type": ["inverted", "terminal"]})
-    assert VALIDATOR.is_valid(data)
+    assert VALIDATOR.is_valid(json.loads(as_written(data)))
     q = data["features"][0]["qualifiers"]
     assert q["rpt_type"] == ["inverted", "terminal"]
     assert q["db_xref"] == ["SO:0000481"]
-    data = build_skeleton("Enh test", "regulatory", "ACGT" * 10,
+    data = build_skeleton("Enh test", "regulatory", "ACGT" * 10, part_type="enhancer_insulator",
                           typing={"regulatory_class": ["enhancer"]})
-    assert VALIDATOR.is_valid(data)
+    assert VALIDATOR.is_valid(json.loads(as_written(data)))
     assert data["features"][0]["qualifiers"]["db_xref"] == ["SO:0000165"]
 
 

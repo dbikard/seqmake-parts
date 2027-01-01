@@ -1,91 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "IL-2_signal_peptide_human",
-  "locus": "IL-2_signal_pept",
-  "id": "IL-2_signal_pept",
+  "name": "IL-2 signal peptide (human)",
+  "synonyms": ["IL-2 signal sequence", "IL2 signal peptide", "IL2ss", "interleukin-2 signal peptide"],
   "description": "Signal peptide of human interleukin-2. Placed at the front of a protein, it makes mammalian cells secrete it. Changed versions with a more basic and more hydrophobic sequence gave about three times more secretion.",
-  "molecule_type": "protein",
-  "part_type": "localization",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "The signal peptide that UniProt annotates.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P60568"],
+  "molecule": "protein",
   "sequence": "MYRMQLLSCIALSLALVTNS",
-  "references": [
-    {
-      "authors": "Zhang L, Leng Q, Mixson AJ",
-      "title": "Alteration in the IL-2 signal peptide affects secretion of proteins in vitro and in vivo.",
-      "journal": "J Gene Med. 2005;7(3):354-65",
-      "pubmed_id": "15619290",
-      "comment": "doi:10.1002/jgm.677"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 20,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "IL-2 signal peptide (human)"
-        ],
-        "synonym": [
-          "IL-2 signal sequence",
-          "IL2 signal peptide",
-          "IL2ss",
-          "interleukin-2 signal peptide"
-        ],
-        "note": [
-          "The signal peptide that UniProt annotates."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "UniProt:P60568"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P60568 (IL2_HUMAN, human interleukin-2) residues 1..20, identical over 20 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P60568 (IL2_HUMAN, human interleukin-2) residues 1..20, identical over 20 aa.",
+  "statements": [
     {
       "id": "secretion",
       "type": "expression_yield",
-      "label": "A more basic and more hydrophobic IL-2 signal peptide raised secretion of two proteins about 2.5- and 3.5-fold.",
+      "says": "A more basic and more hydrophobic IL-2 signal peptide raised secretion of two proteins about 2.5- and 3.5-fold.",
       "value": {
         "fold": "2.5-3.5",
         "cells": "MDA-MB-435"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15619290",
-        "quote": "Increasing both the basicity and hydrophobicity of the signal peptide augmented the secretion of AP and endostatin by approximately 2.5- and 3.5-fold, respectively, from MDA-MB-435 cells in vitro.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1002/jgm.677"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-26"
-      },
+      "paper": "pmid:15619290",
+      "quote": "Increasing both the basicity and hydrophobicity of the signal peptide augmented the secretion of AP and endostatin by approximately 2.5- and 3.5-fold, respectively, from MDA-MB-435 cells in vitro.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Points to a better version for secretion.",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:15619290"]
 }

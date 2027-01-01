@@ -1,197 +1,72 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Himar1_inverted_repeat",
-  "locus": "Himar1_inverted_",
-  "id": "Himar1_inverted_",
+  "name": "Himar1 inverted repeat",
+  "synonyms": ["Himar1 ITR", "mariner inverted repeat", "Himar1 IR", "mariner IR"],
   "description": "End of the Himar1 mariner transposon, recognised and cut by its transposase. Bacterial mini-transposons carry one at each end of the DNA to be inserted. Insertion takes place at the two bases TA.",
-  "molecule_type": "DNA",
-  "part_type": "transposon",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "transposon",
+  "hosts": ["e_coli", "pseudomonas", "clostridia", "streptococcus", "bacteria"],
+  "links": {
+    "cognate": ["Himar1_transposase"]
   },
+  "genbank_type": "repeat_region",
+  "rpt_type": ["inverted", "terminal"],
+  "note": "Himar1 transposase binds the inverted terminal repeats of its transposon and cleaves at the element termini (Lampe et al. 1996). In AY115560 the two ends are 1801..1827 and complement(4032..4058), annotated as inverted repeats. A form with A at position 10 (ACAGGTTGGATGATAAGTCCCCGGTCT), which creates an MmeI site (TCCAAC on the other strand) used for transposon-insertion sequencing, occurs on some mariner vectors. Mini-transposons usually carry it next to the TA of the target site.",
+  "role": "SO:0000481",
+  "records": ["GenBank:AY115560"],
+  "papers": ["pmid:8895590", "pmid:12383515"],
+  "molecule": "DNA",
   "sequence": "ACAGGTTGGCTGATAAGTCCCCGGTCT",
-  "references": [
-    {
-      "authors": "Lampe DJ, Churchill ME, Robertson HM",
-      "title": "A purified mariner transposase is sufficient to mediate transposition in vitro.",
-      "journal": "EMBO J. 1996;15(19):5470-9",
-      "pubmed_id": "8895590",
-      "comment": "PMC452289"
-    },
-    {
-      "authors": "Chiang SL, Rubin EJ",
-      "title": "Construction of a mariner-based transposon for epitope-tagging and genomic targeting.",
-      "journal": "Gene. 2002;296(1-2):179-85",
-      "pubmed_id": "12383515",
-      "comment": "doi:10.1016/s0378-1119(02)00856-9"
-    },
-    {
-      "authors": "Schinner S, Engelhardt F, Preusse M, Thöming JG, Tomasch J, Häussler S",
-      "title": "Genetic determinants of Pseudomonas aeruginosa fitness during biofilm growth.",
-      "journal": "Biofilm. 2020;2:100023",
-      "pubmed_id": "33447809",
-      "comment": "doi:10.1016/j.bioflm.2020.100023"
-    },
-    {
-      "authors": "Zhang Y, Grosse-Honebrink A, Minton NP",
-      "title": "A universal mariner transposon system for forward genetic studies in the genus Clostridium.",
-      "journal": "PLoS One. 2015;10(4):e0122411",
-      "pubmed_id": "25836262",
-      "comment": "doi:10.1371/journal.pone.0122411"
-    },
-    {
-      "authors": "Liu R, Zhang P, Su Y, Lin H, Zhang H, Yu L, Ma Z, Fan H",
-      "title": "A novel suicide shuttle plasmid for Streptococcus suis serotype 2 and Streptococcus equi ssp. zooepidemicus gene mutation.",
-      "journal": "Sci Rep. 2016;6:27133",
-      "pubmed_id": "27256117",
-      "comment": "doi:10.1038/srep27133"
-    }
-  ],
-  "features": [
-    {
-      "type": "repeat_region",
-      "start": 0,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Himar1 inverted repeat"
-        ],
-        "synonym": [
-          "Himar1 ITR",
-          "mariner inverted repeat",
-          "Himar1 IR",
-          "mariner IR"
-        ],
-        "rpt_type": [
-          "inverted",
-          "terminal"
-        ],
-        "db_xref": [
-          "SO:0000481",
-          "GenBank:AY115560"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "Himar1 transposase binds the inverted terminal repeats of its transposon and cleaves at the element termini (Lampe et al. 1996). In AY115560 the two ends are 1801..1827 and complement(4032..4058), annotated as inverted repeats. A form with A at position 10 (ACAGGTTGGATGATAAGTCCCCGGTCT), which creates an MmeI site (TCCAAC on the other strand) used for transposon-insertion sequencing, occurs on some mariner vectors. Mini-transposons usually carry it next to the TA of the target site."
-        ],
-        "cognate": [
-          "Himar1 transposase"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "clostridia",
-    "streptococcus",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "AY115560 (transposon delivery vector pSC189, Chiang & Rubin 2002) 1801..1827, the left inverted repeat of the mariner transposon, identical over 27 bp; the right repeat is complement(4032..4058)."
-  },
-  "functional_claims": [
+  "sequence_source": "AY115560 (transposon delivery vector pSC189, Chiang & Rubin 2002) 1801..1827, the left inverted repeat of the mariner transposon, identical over 27 bp; the right repeat is complement(4032..4058).",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "A Himar1 transposon with the C9 transposase, delivered on pBT20, makes insertion libraries in Pseudomonas aeruginosa.",
+      "says": "A Himar1 transposon with the C9 transposase, delivered on pBT20, makes insertion libraries in Pseudomonas aeruginosa.",
       "value": {
-        "hosts": [
-          "Pseudomonas aeruginosa"
-        ]
+        "hosts": ["Pseudomonas aeruginosa"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33447809",
-        "doi": "10.1016/j.bioflm.2020.100023",
-        "quote": "harboring pBT20, which encodes the mariner Himar1 C9 transposon, followed by selection for P. aeruginosa cells",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:33447809",
+      "quote": "harboring pBT20, which encodes the mariner Himar1 C9 transposon, followed by selection for P. aeruginosa cells",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     },
     {
       "id": "works_in_clostridia",
       "type": "host_range",
-      "label": "With the Himar1 C9 transposase, a mini-transposon inserts at random in Clostridium acetobutylicum and Clostridium sporogenes.",
+      "says": "With the Himar1 C9 transposase, a mini-transposon inserts at random in Clostridium acetobutylicum and Clostridium sporogenes.",
       "value": {
-        "hosts": [
-          "Clostridium acetobutylicum",
-          "Clostridium sporogenes"
-        ]
+        "hosts": ["Clostridium acetobutylicum", "Clostridium sporogenes"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25836262",
-        "doi": "10.1371/journal.pone.0122411",
-        "quote": "The system has been exemplified in both Clostridium acetobutylicum and Clostridium sporogenes, where transposon insertion has been shown to be entirely random.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:25836262",
+      "quote": "The system has been exemplified in both Clostridium acetobutylicum and Clostridium sporogenes, where transposon insertion has been shown to be entirely random.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     },
     {
       "id": "works_in_streptococcus",
       "type": "host_range",
-      "label": "Plasmid pMar4s, with a Himar1 transposon and the C9 transposase, makes insertion libraries in Streptococcus suis and Streptococcus equi.",
+      "says": "Plasmid pMar4s, with a Himar1 transposon and the C9 transposase, makes insertion libraries in Streptococcus suis and Streptococcus equi.",
       "value": {
-        "hosts": [
-          "Streptococcus suis serotype 2"
-        ]
+        "hosts": ["Streptococcus suis serotype 2"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27256117",
-        "doi": "10.1038/srep27133",
-        "quote": "The SS2 and SEZ mutant libraries were successfully constructed using the pMar4s plasmid.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-24"
-      },
+      "paper": "pmid:27256117",
+      "quote": "The SS2 and SEZ mutant libraries were successfully constructed using the pMar4s plasmid.",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which bacterium the part has been shown to work",
-      "last_checked": "2026-12-24",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
     }
-  ]
+  ],
+  "references": ["pmid:8895590", "pmid:12383515", "pmid:33447809", "pmid:25836262", "pmid:27256117"]
 }

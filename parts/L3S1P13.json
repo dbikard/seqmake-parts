@@ -1,135 +1,51 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "L3S1P13",
-  "locus": "L3S1P13",
-  "id": "L3S1P13",
+  "name": "L3S1P13",
+  "synonyms": ["L3S1P13"],
   "description": "Synthetic transcription terminator for E. coli, from a published library of 582 terminators. It was among the three best of ten retested for use in Streptomyces. It differs from L3S1P22 only in the middle of the hairpin.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli", "streptomyces"],
+  "genbank_type": "terminator",
+  "note": "The first 16 and last 23 bp are the same as in L3S1P22.",
+  "records": ["GenBank:KX353595"],
+  "papers": ["pmid:27298256", "pmid:23727987"],
+  "molecule": "DNA",
   "sequence": "GACGAACAATAAGGCCTCCCTAACGGGGGGCCTTTTTTATTGATAACAAAA",
-  "references": [
-    {
-      "authors": "Fernandez-Rodriguez J, Voigt CA",
-      "title": "Post-translational control of genetic circuits using Potyvirus proteases.",
-      "journal": "Nucleic Acids Res. 2016;44(13):6493-502",
-      "pubmed_id": "27298256",
-      "comment": "doi:10.1093/nar/gkw537"
-    },
-    {
-      "authors": "Chen YJ, Liu P, Nielsen AA, Brophy JA, Clancy K, Peterson T, Voigt CA",
-      "title": "Characterization of 582 natural and synthetic terminators and quantification of their design constraints.",
-      "journal": "Nat Methods. 2013;10(7):659-664",
-      "pubmed_id": "23727987",
-      "comment": "doi:10.1038/nmeth.2515"
-    },
-    {
-      "authors": "Bai C, van Wezel GP",
-      "title": "CUBIC: A Versatile Cumate-Based Inducible CRISPRi System in Streptomyces.",
-      "journal": "ACS Synth Biol. 2023;12(10):3143-3147",
-      "pubmed_id": "37801665",
-      "comment": "doi:10.1021/acssynbio.3c00464"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 51,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "L3S1P13"
-        ],
-        "synonym": [
-          "L3S1P13"
-        ],
-        "db_xref": [
-          "GenBank:KX353595"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "The first 16 and last 23 bp are the same as in L3S1P22."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "streptomyces"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "KX353595 (synthetic plasmid ptevF-PhlF; Fernandez-Rodriguez & Voigt 2016) 3581..3631, identical over 51 bp; the oldest of 25 exact deposits. Identical to the published design, Chen et al. 2013 (PMID 23727987), Supplementary Table 3 (synthetic terminators)."
-  },
-  "functional_claims": [
+  "sequence_source": "KX353595 (synthetic plasmid ptevF-PhlF; Fernandez-Rodriguez & Voigt 2016) 3581..3631, identical over 51 bp; the oldest of 25 exact deposits. Identical to the published design, Chen et al. 2013 (PMID 23727987), Supplementary Table 3 (synthetic terminators).",
+  "statements": [
     {
       "id": "terminator_strength",
       "type": "termination_efficiency",
-      "label": "Average terminator strength 178 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
+      "says": "Average terminator strength 178 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
       "value": {
         "TS": "177.9 ± 55.2 (s.d.)",
         "reference": "reporter without terminator, TS = 1"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23727987",
-        "quote": "L3S1P13; Average Strength 177.9386656894575; Standard Deviation of Strength 55.15781181893115",
-        "quote_source": "primary",
-        "section": "Supplementary Table 3",
-        "doi": "10.1038/nmeth.2515"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:23727987",
+      "quote": "L3S1P13; Average Strength 177.9386656894575; Standard Deviation of Strength 55.15781181893115",
+      "section": "Supplementary Table 3",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "lets you compare terminators of the library",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     },
     {
       "id": "works_in_streptomyces",
       "type": "host_range",
-      "label": "Among the three best of ten synthetic terminators retested by one laboratory, which then used it in multigene constructs built for Streptomyces.",
+      "says": "Among the three best of ten synthetic terminators retested by one laboratory, which then used it in multigene constructs built for Streptomyces.",
       "value": {
-        "hosts": [
-          "Streptomyces"
-        ]
+        "hosts": ["Streptomyces"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "37801665",
-        "doi": "10.1021/acssynbio.3c00464",
-        "quote": "Terminators L3S1P13, L3S1P47, and L3S2P21 exhibited the best performance and were employed further for multigene constructs (Figure S2).",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:37801665",
+      "quote": "Terminators L3S1P13, L3S1P47, and L3S2P21 exhibited the best performance and were employed further for multigene constructs (Figure S2).",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "helps choose a terminator for Streptomyces constructs",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:27298256", "pmid:23727987", "pmid:37801665"]
 }

@@ -1,134 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Dre",
-  "locus": "Dre",
-  "id": "Dre",
+  "name": "Dre",
+  "synonyms": ["Dre recombinase", "D6 recombinase"],
   "description": "Recombinase that acts on rox sites the way Cre acts on loxP sites, in E. coli, mammalian cells and mice. It leaves loxP sites alone, and Cre leaves rox sites alone, so both can be used in one animal.",
-  "molecule_type": "protein",
-  "part_type": "recombinase",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombinase",
+  "hosts": ["e_coli", "mammalian"],
+  "links": {
+    "cognate": ["rox"]
   },
+  "genbank_type": "CDS",
+  "note": "Tyrosine recombinase of the P1-related phage D6.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AAV84949.1"],
+  "molecule": "protein",
   "sequence": "MSELIISGSSGGFLRNIGKEYQEAAENFMRFMNDQGAYAPNTLRDLRLVFHSWARWCHARQLAWFPISPEMAREYFLQLHDADLASTTIDKHYAMLNMLLSHCGLPPLSDDKSVSLAMRRIRREAATEKGERTGQAIPLRWDDLKLLDVLLSRSERLVDLRNRAFLFVAYNTLMRMSEISRIRVGDLDQTGDTVTLHISHTKTITTAAGLDKVLSRRTTAVLNDWLDVSGLREHPDAVLFPPIHRSNKARITTTPLTAPAMEKIFSDAWVLLNKRDATPNKGRYRTWTGHSARVGAAIDMAEKQVSMVEIMQEGTWKKPETLMRYLRRGGVSVGANSRLMDS",
-  "references": [
-    {
-      "authors": "Sauer B, McDermott J",
-      "title": "DNA recombination with a heterospecific Cre homolog identified from comparison of the pac-c1 regions of P1-related phages.",
-      "journal": "Nucleic Acids Res. 2004;32(20):6086-95",
-      "pubmed_id": "15550568",
-      "comment": "doi:10.1093/nar/gkh941"
-    },
-    {
-      "authors": "Anastassiadis K, Fu J, Patsch C, Hu S, Weidlich S, Duerschke K, Buchholz F, Edenhofer F, Stewart AF",
-      "title": "Dre recombinase, like Cre, is a highly efficient site-specific recombinase in E. coli, mammalian cells and mice.",
-      "journal": "Dis Model Mech. 2009;2(9-10):508-15",
-      "pubmed_id": "19692579",
-      "comment": "doi:10.1242/dmm.003087"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 342,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Dre"
-        ],
-        "synonym": [
-          "Dre recombinase",
-          "D6 recombinase"
-        ],
-        "note": [
-          "Tyrosine recombinase of the P1-related phage D6."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AAV84949.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "rox"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI AAV84949.1 (tyrosine recombinase of phage D6), the whole 342 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI AAV84949.1 (tyrosine recombinase of phage D6), the whole 342 aa.",
+  "statements": [
     {
       "id": "specificity",
       "type": "orthogonality",
-      "label": "Dre does not recombine lox sites and Cre does not recombine rox sites.",
+      "says": "Dre does not recombine lox sites and Cre does not recombine rox sites.",
       "value": {
         "orthogonal_to": "Cre"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "15550568",
-        "doi": "10.1093/nar/gkh941",
-        "quote": "Cre and Dre are heterospecific: Cre did not catalyze recombination at rox sites and Dre did not catalyze recombination at lox sites.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:15550568",
+      "quote": "Cre and Dre are heterospecific: Cre did not catalyze recombination at rox sites and Dre did not catalyze recombination at lox sites.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "allows both recombinases in one cell",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "mice",
       "type": "application",
-      "label": "Dre is an efficient recombinase in E. coli, mammalian cells and mice.",
+      "says": "Dre is an efficient recombinase in E. coli, mammalian cells and mice.",
       "value": {
-        "hosts": [
-          "E. coli",
-          "mammalian cells",
-          "mouse"
-        ]
+        "hosts": ["E. coli", "mammalian cells", "mouse"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "19692579",
-        "doi": "10.1242/dmm.003087",
-        "quote": "Dre recombinase, like Cre, is a highly efficient site-specific recombinase in E. coli, mammalian cells and mice.",
-        "quote_source": "primary",
-        "section": "title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:19692579",
+      "quote": "Dre recombinase, like Cre, is a highly efficient site-specific recombinase in E. coli, mammalian cells and mice.",
+      "section": "title",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "States where the enzyme works.",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:15550568", "pmid:19692579"]
 }

@@ -1,165 +1,75 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "pMG160_Rep",
-  "locus": "pMG160_Rep",
-  "id": "pMG160_Rep",
+  "name": "pMG160 Rep",
+  "synonyms": ["RepA (pMG160)"],
   "description": "Replication protein of plasmid pMG160 from Rhodobacter blasticus, which shuttle vectors for Rhodobacter and Paracoccus use. It is needed together with the origin next to its gene.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "replication",
+  "hosts": ["bacteria"],
+  "links": {
+    "cognate": ["pMG160_replicon"]
   },
+  "genbank_type": "CDS",
+  "note": "Encoded by ORF3 of pMG160.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q8GI69", "GenBank:AB082959"],
+  "molecule": "protein",
   "sequence": "MTKTTQIAADRAYDEAKTVLPAEVARGVYMRNAPSLAALKLMHLLIGKAGGRMAEPIRHEIRLSDIRKIDGMKNHDRASLTPLFAELSAAVLTHDDPEKMVVTIGGLLDFARIDYRHEVSNDLLVSWYFGGAFREMAEKSCHWAILDRQTVFALSSKYSILLFQHIASLVNLDHVASKTFTVAELRAVLGVPHGKMERWNDVNRFALTPAIAEINQTSRLILTATPNKIGRTVASVTITWAEKPPEGKQEAKRELDRPKVGREARRNGSAETVARAFPSSGSIEFDDHWKALKRAAGCNMDNTMIAEKFRAWCASKGLSLDGRNIEQAFSNFCATVGKV",
-  "references": [
-    {
-      "authors": "Inui M, Nakata K, Roh JH, Vertès AA, Yukawa H",
-      "title": "Isolation and molecular characterization of pMG160, a mobilizable cryptic plasmid from Rhodobacter blasticus.",
-      "journal": "Appl Environ Microbiol. 2003;69(2):725-33",
-      "pubmed_id": "12570988",
-      "comment": "doi:10.1128/AEM.69.2.725-733.2003"
-    },
-    {
-      "authors": "Ind AC, Porter SL, Brown MT, Byles ED, de Beyer JA, Godfrey SA, Armitage JP",
-      "title": "Inducible-expression plasmid for Rhodobacter sphaeroides and Paracoccus denitrificans.",
-      "journal": "Appl Environ Microbiol. 2009;75(20):6613-5",
-      "pubmed_id": "19684165",
-      "comment": "doi:10.1128/AEM.01587-09"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 339,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pMG160 Rep"
-        ],
-        "synonym": [
-          "RepA (pMG160)"
-        ],
-        "note": [
-          "Encoded by ORF3 of pMG160."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q8GI69",
-          "GenBank:AB082959"
-        ],
-        "cognate": [
-          "pMG160 replicon"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q8GI69 (Rep protein of plasmid pMG160, Rhodobacter blasticus), the whole 339 aa; encoded by GenBank AB082959 2136..3155."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q8GI69 (Rep protein of plasmid pMG160, Rhodobacter blasticus), the whole 339 aa; encoded by GenBank AB082959 2136..3155.",
+  "statements": [
     {
       "id": "role",
       "type": "function",
-      "label": "ORF3 of pMG160 encodes a likely initiator of replication, and mutations confirmed its role.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "12570988",
-        "quote": "ORF3 encodes a putative rep gene initiator of plasmid replication. The functions of these sequences were demonstrated by deletion mapping, frameshift analysis, and analysis of point mutations",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/AEM.69.2.725-733.2003"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "ORF3 of pMG160 encodes a likely initiator of replication, and mutations confirmed its role.",
+      "paper": "pmid:12570988",
+      "quote": "ORF3 encodes a putative rep gene initiator of plasmid replication. The functions of these sequences were demonstrated by deletion mapping, frameshift analysis, and analysis of point mutations",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "hosts",
       "type": "host_range",
-      "label": "pMG160 replicates in Rhodobacter sphaeroides, R. capsulatus and Rhodopseudomonas palustris, but not in Rhodospirillum rubrum or Bradyrhizobium.",
+      "says": "pMG160 replicates in Rhodobacter sphaeroides, R. capsulatus and Rhodopseudomonas palustris, but not in Rhodospirillum rubrum or Bradyrhizobium.",
       "value": {
-        "hosts": [
-          "Rhodobacter sphaeroides",
-          "Rhodobacter capsulatus",
-          "Rhodopseudomonas palustris"
-        ],
-        "not_in": [
-          "Rhodospirillum rubrum",
-          "Bradyrhizobium"
-        ]
+        "hosts": ["Rhodobacter sphaeroides", "Rhodobacter capsulatus", "Rhodopseudomonas palustris"],
+        "not_in": ["Rhodospirillum rubrum", "Bradyrhizobium"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "12570988",
-        "quote": "was mobilizable by the conjugative strain Escherichia coli S17.1 into Rhodobacter sphaeroides, Rhodobacter capsulatus, and Rhodopseudomonas palustris. It replicated in the latter strains but not in Rhodospirillum rubrum, Rhodocyclus gelatinosus, or Bradyrhizobium species",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/AEM.69.2.725-733.2003"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:12570988",
+      "quote": "was mobilizable by the conjugative strain Escherichia coli S17.1 into Rhodobacter sphaeroides, Rhodobacter capsulatus, and Rhodopseudomonas palustris. It replicated in the latter strains but not in Rhodospirillum rubrum, Rhodocyclus gelatinosus, or Bradyrhizobium species",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "pind4",
       "type": "application",
-      "label": "The vector pIND4 uses this replicon in Rhodobacter sphaeroides and Paracoccus denitrificans.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "19684165",
-        "quote": "which allows graduated levels of protein expression in the alphaproteobacteria Rhodobacter sphaeroides and Paracoccus denitrificans. pIND4 confers kanamycin resistance and combines the stable replicon of pMG160",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/AEM.01587-09"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The vector pIND4 uses this replicon in Rhodobacter sphaeroides and Paracoccus denitrificans.",
+      "paper": "pmid:19684165",
+      "quote": "which allows graduated levels of protein expression in the alphaproteobacteria Rhodobacter sphaeroides and Paracoccus denitrificans. pIND4 confers kanamycin resistance and combines the stable replicon of pMG160",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:12570988", "pmid:19684165"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q8GI69",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 66
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -170,13 +80,5 @@
       "description": "Initiator Rep protein WH1",
       "uniprot_type": "Domain"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:Q8GI69",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 66
-  }
+  ]
 }

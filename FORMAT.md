@@ -3,14 +3,17 @@
 <!-- Written by plasmidpedia/build/format.py from schema/. Do not edit. -->
 
 Every part is one JSON file, and everything else is made from it. This page is written from the schema that checks
-the files, so it always matches them. This is version 1.7.0.
+the files, so it always matches them. This is version 2.0.0.
 
-- One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`
+- One part: `https://plasmidpedia.github.io/parts/files/<slug>.json`, such as [PphlF.json](https://plasmidpedia.github.io/parts/files/PphlF.json)
 - All parts: [catalog.json](https://plasmidpedia.github.io/catalog.json), or the short list [index.json](https://plasmidpedia.github.io/index.json)
 - As RDF: [catalog.ttl](https://plasmidpedia.github.io/catalog.ttl)
 - Compatibility of plasmid origins: [data/replicons.json](https://plasmidpedia.github.io/replicons.json), and the papers it cites: [papers.json](https://plasmidpedia.github.io/papers.json)
 - Where parts came from: [stories.json](https://plasmidpedia.github.io/stories.json), each story once with the parts it is about (`applies_to`)
 - The schema: [part.schema.json](https://plasmidpedia.github.io/schema/part.schema.json)
+
+A part says each thing once, and leaves out what has its usual value: a strand of 1, a linear molecule. `catalog.json` holds the same
+facts in the form of a GenBank entry, with the name and links of each part written out.
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
 [changes.json](https://plasmidpedia.github.io/changes.json).
@@ -19,105 +22,116 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
-| `schema_version` | text | always | The major form of the record. It changes only when a file written for the old form can no longer be read. |
+| `format` | text | always | The form of this file. It changes only when a program that reads the old one must be adapted. |
 | `slug` | text | always | The part's name in links and file names, and the one to store. The rare renames are in changes.json. |
-| `locus` | text | always | The name on the first line of the GenBank file. |
-| `id` | text | always | The name in the GenBank file, sometimes shortened. The name to show is the 'label' of the first feature. |
+| `name` | text | always | Its name, as shown on a map. |
+| `synonyms` | list of texts |  | Other names. |
 | `description` | text | always | What the part is and what it is used for, in at most three sentences for a person at the bench. |
-| `molecule_type` | one of `DNA`, `RNA`, `protein` | always | What the letters of the sequence stand for. |
-| `locus_annotations` | group |  | What the first line of the GenBank file carries: topology, division, date. |
-| `sequence` | text | always | The bases, or the amino acids of a protein part. |
-| `references` | list |  | The papers the part rests on. A feature cites them by their place in this list. |
-| `features` | list | always | The part itself first, then what lies inside it, such as the -35 and -10 boxes of a promoter. |
-| `provenance` | group |  | Where the sequence comes from: 'sequence_source' names the public record and the positions in it, 'closest_deposit' the nearest record when none is identical. |
-| `functional_claims` | list |  | Statements about what the part does, each with its source and how it was checked. |
-| `part_type` | text |  | The one plain word the part is filed under (see the list below). Every part has one. |
+| `type` | text | always | The one plain word the part is filed under (see the list below). Every part has one. |
 | `subtypes` | list of texts |  | The narrower kinds the part belongs to, for the types that have them (see the list below), such as 'purification' for a tag. |
 | `hosts` | list of texts |  | The organisms the part is meant to work in (see the list below). |
 | `marker` | text |  | For a resistance gene, the short name of the resistance it gives, such as 'AmpR'. |
+| `links` | group |  | Other parts it has to do with (see below). |
+| `genbank_type` | text | always | The GenBank feature key of the part as a whole. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'role' (plasmidpedia/model/ontology.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'. |
+| `note` | text |  | What there is to know about it, as a map shows it. |
+| `papers` | list of texts |  | The references that are about the part as a whole, when not all of them are. |
+| `regulatory_class` | text |  | On a 'regulatory' feature, always: what kind it is, in the INSDC's words. |
+| `rpt_type` | list of texts |  | On a repeat: what kind it is, in the INSDC's words, in lower case; there can be several. |
+| `mobile_element_type` | text |  | On a 'mobile_element', always: what kind it is, in the INSDC's words, with its name: 'transposon:Tn10'. |
+| `bound_moiety` | text |  | What binds there. |
+| `role` | text |  | Its Sequence Ontology term. Left out, it follows from the GenBank feature type. |
+| `records` | list of texts |  | Its numbers in other databases, such as 'GenBank:J01641' or 'UniProt:P0A9E0'. |
+| `collection` | text |  | The family it belongs to, from data/collections.json. |
+| `residue_numbering` | text |  | How papers count the residues of this protein. |
+| `numbering_source` | text |  | Where that way of counting comes from. |
+| `anchor` | text |  | For a cloning site: what its ends are tied to. |
 | `variant_rationale` | text |  | For a protein part that differs from its UniProt entry on purpose: why. |
-| `uniprot_features` | list |  | What UniProt or a paper says lies inside a protein part: domains, active sites, binding sites. Positions count residues from 0, the end is not included. |
+| `molecule` | one of `DNA`, `RNA`, `protein` | always | What the letters of the sequence stand for. |
+| `strand` | one of `1`, `-1` |  | -1 for the other strand; left out otherwise. |
+| `topology` | one of `circular` |  | 'circular' for a circular molecule; left out otherwise. |
+| `sequence` | text | always | The bases, or the amino acids of a protein part. |
+| `sequence_source` | text |  | The public record the sequence was taken from, and the positions in it. |
+| `closest_deposit` | text |  | The nearest public record when none is identical, and how it differs. |
+| `derived_from` | text |  | For a sequence changed on purpose: what it was made from. |
+| `annotation_note` | text |  | How the features were placed, when that needs saying. |
+| `features` | list |  | What lies inside the part, such as the -35 and -10 boxes of a promoter. |
+| `statements` | list |  | What the part does, each statement with its source and how it was checked. |
+| `references` | list of texts |  | The papers it rests on: 'pmid:8980677', or 'doi:10...'. Their titles and authors are in data/papers.json. What has no number, such as a patent, is described here. |
 | `uniprot_import` | group |  | Which UniProt entry and release these come from. |
+| `uniprot_features` | list |  | What UniProt or a paper says lies inside a protein part: domains, active sites, binding sites. Positions count residues from 0, the end is not included. |
 
 ## Its features
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
-| `type` | text | always | The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'db_xref' (plasmidpedia/model/ontology.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'. |
+| `name` | text | always | Its name. |
+| `synonyms` | list of texts |  | Other names. |
+| `type` | text | always | The GenBank feature key, plus 'protein_domain' of our own. Together with 'regulatory_class', 'rpt_type' or 'mobile_element_type' it gives the Sequence Ontology term in 'role' (plasmidpedia/model/ontology.py). Promoter boxes, enhancers and polyA signals are 'regulatory', LTRs 'repeat_region', transposons 'mobile_element'. |
 | `start` | whole number | always | First position, counted from 0. |
-| `end` | whole number | always | Position after the last one, counted from 0: start 0 and end 6 are the first six bases. |
-| `strand` | one of `1`, `-1` | always | 1, or -1 for the other strand. |
-| `qualifiers` | group | always | Name and details (see below). Each is a list of texts. |
+| `end` | whole number | always | The position after its last one, counted from 0: start 0 and end 6 are the first six bases. |
+| `strand` | one of `1`, `-1` |  | -1 for the other strand; left out otherwise. |
+| `inside` | text |  | The feature it lies in, by name, when that is not the part itself. |
+| `note` | text |  | What there is to know about it. |
+| `papers` | list of texts |  | The papers it rests on, each also in 'references'. A reference without a number is given by its place in that list, the first is 1. |
+| `evidence` | one of `experimental`, `predicted` |  | 'experimental' when an experiment located it, 'predicted' when a rule did. |
+| `regulatory_class` | text |  | On a 'regulatory' feature, always: what kind it is, in the INSDC's words. |
+| `rpt_type` | list of texts |  | On a repeat: what kind it is, in the INSDC's words, in lower case; there can be several. |
+| `mobile_element_type` | text |  | On a 'mobile_element', always: what kind it is, in the INSDC's words, with its name: 'transposon:Tn10'. |
+| `bound_moiety` | text |  | What binds there. |
+| `regulated_by` | list of texts |  | What controls it: the slug of a part, or a name when it is not in the catalog. |
+| `role` | text |  | Its Sequence Ontology term. Left out, it follows from the GenBank feature type. |
+| `records` | list of texts |  | Its numbers in other databases, such as 'GenBank:J01641'. |
+| `codon_start` | text |  | GenBank's own field, for a coding sequence. |
+| `transl_table` | text |  | GenBank's own field: the genetic code. |
 
-The `qualifiers` of a feature:
+## Its links to other parts
 
-| Field | Holds |  | Meaning |
-| --- | --- | --- | --- |
-| `label` | list of texts |  | Its name. |
-| `synonym` | list of texts |  | Other names. |
-| `note` | list of texts |  | What there is to know about it. |
-| `parent` | list of texts |  | The feature it lies in, by name. |
-| `citation` | list of texts |  | The references it rests on, by their place in the list: '[1]' is the first. |
-| `db_xref` | list of texts |  | Its Sequence Ontology term and its numbers in other databases. |
-| `evidence` | list of texts |  | 'experimental' when an experiment located it. |
-| `variant_of` | list of texts |  | On the first feature: the part this one was made from, by name. |
-| `component` | list of texts |  | On the first feature: parts it is made of, by name. |
-| `sub_region_of` | list of texts |  | On the first feature: the longer part it is a piece of, by name. |
-| `cognate` | list of texts |  | Parts it works with, by name, such as an origin and its replication protein. |
-| `regulated_by` | list of texts |  | What controls it, by name. |
-| `bound_moiety` | list of texts |  | What binds there. |
-| `regulatory_class` | list of texts |  | What kind of regulatory feature it is, in the INSDC's words. Always on a 'regulatory' feature. |
-| `rpt_type` | list of texts |  | What kind of repeat it is, in the INSDC's words, in lower case; there can be several. |
-| `mobile_element_type` | list of texts |  | What kind of mobile element it is, in the INSDC's words, with its name: 'transposon:Tn10'. |
-
-## Its references
+In `links`, each by the slug of the other part.
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
-| `authors` | text |  | Authors, last name and initials. |
-| `title` | text |  | Title of the paper. |
-| `journal` | text |  | Journal, year, volume and pages. |
-| `pubmed_id` | text |  | PubMed number. |
-| `medline_id` | text |  | Old MEDLINE number. |
-| `consrtm` | text |  | Consortium, when it signs the paper. |
-| `comment` | text |  | The DOI, written 'doi:10.…'. |
+| `variant_of` | text or list of texts |  | The part this one was made from. |
+| `sub_region_of` | list of texts |  | The longer part it is a piece of. |
+| `component` | list of texts |  | Parts it is made of. |
+| `cognate` | list of texts |  | Parts it works with, such as an origin and its replication protein. |
+| `related` | list of texts |  | Parts to compare it with. |
+| `regulated_by` | list of texts |  | What controls it: the slug of a part, or a name when it is not in the catalog. |
 
 ## Its statements
-
-The entries of `functional_claims`.
 
 | Field | Holds |  | Meaning |
 | --- | --- | --- | --- |
 | `id` | text | always | Its name within the part. It never changes. |
 | `type` | text | always | What kind of statement it is, from schema/claim_types.json. |
-| `label` | text | always | The statement, as a sentence. |
-| `value` | group |  | The same as data. Copy number, inducer and fluorescence have a fixed form (below); in other kinds of statements it is free. |
-| `ontology` | group |  | Empty: outside numbers are kept in schema/substances.json and schema/hosts.json. |
-| `provenance` | group | always | Who or what wrote it, and when: 'method' ('manual', or 'ai-extraction' by an AI agent), 'agent' (their name), 'date', and 'from' ('primary' when read in the paper itself). |
-| `confidence` | one of `low`, `medium`, `high` | always | How well the source supports it. |
-| `usefulness` | one of `low`, `medium`, `high` |  | How much it helps somebody choose or use the part. |
-| `usefulness_rationale` | text |  | Why, in one line. |
-| `analysis_status` | one of `pending`, `verified`, `sources-pending`, `flagged` | always | 'verified': a second reader confirmed it in the source. 'pending': not yet read a second time. 'sources-pending': the second reader could not get the paper. 'flagged': only partly supported, or replaced. |
-| `cross_checked` | true or false | always | True when 'analysis_status' is 'verified'. |
-| `last_checked` | text |  | Date of the last check. |
-| `source_read` | one of `full_text`, `abstract`, `none` |  | How much of the source the last check could read: 'full_text', 'abstract' or 'none'. |
-| `comment` | text |  | What the check found. |
-| `supersedes` | text |  | The statement this one replaces. |
-| `superseded_by` | text |  | The statement that replaces this one. Leave out statements that have it. |
-
-Every statement also has a `source`:
-
-| Field | Holds |  | Meaning |
-| --- | --- | --- | --- |
-| `pmid` | text |  | PubMed number. |
-| `doi` | text |  | DOI, without https://doi.org/. |
+| `says` | text | always | The statement, as a sentence. |
+| `value` | group |  | The same as data. Some kinds of statements have a fixed form (below); in the others it is free. |
+| `paper` | text |  | The paper it comes from: 'pmid:8980677', or 'doi:10...' when PubMed does not have it. Also in 'references'. |
 | `url` | text |  | Address of the source, when it has no PubMed number or DOI. |
 | `quote` | text |  | The passage, word for word. |
-| `quote_source` | text |  | 'primary' when it was read in the paper itself, 'catalog-doc' when in our own page text. |
+| `quote_source` | one of `review`, `catalog-doc` |  | Left out when the quote was read in the paper itself. 'review': in a review that cites it. 'catalog-doc': it is our own wording. |
+| `section` | text |  | The section, such as Results. |
 | `figure` | text |  | The figure, such as 'Fig 3B'. |
 | `table` | text |  | The table. |
 | `page` | text |  | The page. |
-| `section` | text |  | The section, such as Results. |
+| `read` | one of `full_text`, `abstract`, `none` |  | How much of the source the last check could read: 'full_text', 'abstract' or 'none'. |
+| `confidence` | one of `low`, `medium`, `high` | always | How well the source supports it. |
+| `status` | one of `pending`, `verified`, `sources-pending`, `flagged` | always | 'verified': a second reader confirmed it in the source. 'pending': not yet read a second time. 'sources-pending': the second reader could not get the paper. 'flagged': only partly supported, or replaced. |
+| `by` | text |  | Who or what wrote it. |
+| `checked` | text |  | Date of the last check. |
+| `comment` | text |  | What the check found. |
+| `replaced_by` | text |  | The statement that replaces this one. Leave out statements that have it. |
+
+## Its references
+
+A paper is `pmid:` or `doi:` and its number. The list [papers.json](https://plasmidpedia.github.io/papers.json) gives the authors, title and journal of each. In the
+file of a part that the website offers, `papers` holds them too. What has no number, such as a patent, is described in the part itself:
+
+| Field | Holds |  | Meaning |
+| --- | --- | --- | --- |
+| `authors` | text |  | Authors, last name and initials. |
+| `title` | text | always | Title of the paper. |
+| `journal` | text |  | Journal, year, volume and pages. |
+| `comment` | text |  | The DOI, written 'doi:10.…'. |
 
 ## Facts with a fixed form
 
@@ -438,7 +452,7 @@ Inducers and antibiotics, with their numbers in ChEBI.
 | `incompatibility_group` | Replicon incompatibility/compatibility group. |
 | `caveat` | Failure mode, interference, context-dependence, or scar a user must plan around. |
 | `origin` | Provenance/derivation of the sequence. Useful only when it discriminates the part. |
-| `function` | GENERIC fallback. Discouraged — re-type to a specific claim_type; a bare 'function' claim is usually low-usefulness or mis-typed. |
+| `function` | GENERIC fallback. Discouraged — re-type to a specific claim_type; a bare 'function' claim usually says too little or has the wrong type. |
 
 ## Changes of the format
 
@@ -446,6 +460,7 @@ The first number goes up when a program that reads the files must be adapted, th
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 2.0.0 | 2027-01-01 | a part file has a new, shorter form: name, links, statements and papers are fields of their own, and links go by slug. data/papers.json describes each paper once. Statements have no usefulness score any more. catalog.json keeps its form |
 | 1.7.0 | 2027-01-01 | the value of a regulation statement names the repressor or the activator |
 | 1.6.0 | 2027-01-01 | stories.json holds the stories of parts; in index.json a part with one has has_story. |
 | 1.5.0 | 2027-01-01 | Tags, linkers and recombination sites say their kind in subtypes. Seven collections of parts by use are gone: subtypes replaces them. |

@@ -1,126 +1,48 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "OLEO1_gene",
-  "locus": "OLEO1_gene",
-  "id": "OLEO1_gene",
+  "name": "OLEO1 gene without stop codon (Arabidopsis)",
+  "synonyms": ["OLE1 gene (Arabidopsis)", "AtOLE1 genomic", "OLE1 (FAST marker)"],
   "description": "Oleosin gene of Arabidopsis with its intron, fused to the front of a fluorescent protein in the FAST seed markers. The fusion sits on the oil bodies, so transgenic seeds glow. It has no stop codon of its own.",
-  "molecule_type": "DNA",
-  "part_type": "marker",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "marker",
+  "hosts": ["plants"],
+  "links": {
+    "cognate": ["OLEO1_promoter"]
   },
+  "genbank_type": "gene",
+  "note": "The oleosin gene At4g25140 from its start codon to the last codon, with its intron and without the stop codon.",
+  "role": "SO:0000704",
+  "records": ["GenBank:LC189566"],
+  "molecule": "DNA",
   "sequence": "ATGGCGGATACAGCTAGAGGAACCCATCACGATATCATCGGCAGAGACCAGTACCCGATGATGGGCCGAGACCGAGACCAGTACCAGATGTCCGGACGAGGATCTGACTACTCCAAGTCTAGGCAGATTGCTAAAGCTGCAACTGCTGTCACAGCTGGTGGTTCCCTCCTTGTTCTCTCCAGCCTTACCCTTGTTGGAACTGTCATAGCTTTGACTGTTGCAACACCTCTGCTCGTTATCTTCAGCCCAATCCTTGTCCCGGCTCTCATCACAGTTGCACTCCTCATCACCGGTTTTCTTTCCTCTGGAGGGTTTGGCATTGCCGCTATAACCGTTTTCTCTTGGATTTACAAGTAAGCACACATTTATCATCTTACTTCATAATTTTGTGCAATATGTGCATGCATGTGTTGAGCCAGTAGCTTTGGATCAATTTTTTTGGTCGAATAACAAATGTAACAATAAGAAATTGCAAATTCTAGGGAACATTTGGTTAACTAAATACGAAATTTGACCTAGCTAGCTTGAATGTGTCTGTGTATATCATCTATATAGGTAAAATGCTTGGTATGATACCTATTGATTGTGAATAGGTACGCAACGGGAGAGCACCCACAGGGATCAGACAAGTTGGACAGTGCAAGGATGAAGTTGGGAAGCAAAGCTCAGGATCTGAAAGACAGAGCTCAGTACTACGGACAGCAACATACTGGTGGGGAACATGACCGTGACCGTACTCGTGGTGGCCAGCACACTACT",
-  "references": [
-    {
-      "authors": "Shimada TL, Shimada T, Hara-Nishimura I",
-      "title": "A rapid and non-destructive screenable marker, FAST, for identifying transformed seeds of Arabidopsis thaliana.",
-      "journal": "Plant J. 2010;61(3):519-28",
-      "pubmed_id": "19891705",
-      "comment": "doi:10.1111/j.1365-313X.2009.04060.x"
-    },
-    {
-      "authors": "Tsutsui H, Higashiyama T",
-      "title": "pKAMA-ITACHI Vectors for Highly Efficient CRISPR/Cas9-Mediated Gene Knockout in Arabidopsis thaliana.",
-      "journal": "Plant Cell Physiol. 2017;58(1):46-56",
-      "pubmed_id": "27856772",
-      "comment": "doi:10.1093/pcp/pcw191"
-    }
-  ],
-  "features": [
-    {
-      "type": "gene",
-      "start": 0,
-      "end": 759,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "OLEO1 gene without stop codon (Arabidopsis)"
-        ],
-        "db_xref": [
-          "SO:0000704",
-          "GenBank:LC189566"
-        ],
-        "synonym": [
-          "OLE1 gene (Arabidopsis)",
-          "AtOLE1 genomic",
-          "OLE1 (FAST marker)"
-        ],
-        "cognate": [
-          "OLEO1 promoter (Arabidopsis)"
-        ],
-        "note": [
-          "The oleosin gene At4g25140 from its start codon to the last codon, with its intron and without the stop codon."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "plants"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank LC189566 (CRISPR/Cas9 vector pKI1.1R; Tsutsui and Higashiyama 2017) 8259..9017, within the OLE1-TagRFP cassette, identical over 759 bp. Same bases in LC318430 1678..2436 and MN832866 3353..4111."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank LC189566 (CRISPR/Cas9 vector pKI1.1R; Tsutsui and Higashiyama 2017) 8259..9017, within the OLE1-TagRFP cassette, identical over 759 bp. Same bases in LC318430 1678..2436 and MN832866 3353..4111.",
+  "statements": [
     {
       "id": "fast",
       "type": "application",
-      "label": "FAST fuses GFP or RFP to an oil body protein of seeds, so that transformed Arabidopsis seeds can be told by their fluorescence.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "19891705",
-        "quote": "The FAST marker harbors a fusion gene encoding either GFP or RFP with an oil body membrane protein that is prominent in seeds.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1111/j.1365-313X.2009.04060.x"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "FAST fuses GFP or RFP to an oil body protein of seeds, so that transformed Arabidopsis seeds can be told by their fluorescence.",
+      "paper": "pmid:19891705",
+      "quote": "The FAST marker harbors a fusion gene encoding either GFP or RFP with an oil body membrane protein that is prominent in seeds.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cas9free",
       "type": "application",
-      "label": "In a CRISPR vector for Arabidopsis plants, seeds without the red fluorescence are those that lost Cas9.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27856772",
-        "quote": "We selected seeds without red fluorescence (Cas9-free seeds) under a fluorescence stereomicroscope and sowed them after allyl alcohol treatment.",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1093/pcp/pcw191"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In a CRISPR vector for Arabidopsis plants, seeds without the red fluorescence are those that lost Cas9.",
+      "paper": "pmid:27856772",
+      "quote": "We selected seeds without red fluorescence (Cas9-free seeds) under a fluorescence stereomicroscope and sowed them after allyl alcohol treatment.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "common use",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:19891705", "pmid:27856772"]
 }

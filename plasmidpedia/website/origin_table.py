@@ -102,7 +102,7 @@ def measurements(replicon: dict, parts: dict, measured, papers: dict) -> str:
 
 
 def body(data: dict, parts: dict, hosts: dict, measured) -> str:
-    R, papers = data["replicons"], cited_papers.load()
+    R, papers = data["replicons"], cited_papers.by_pubmed_number()
 
     def link(r: str) -> str:
         first = next((s for s in R[r]["parts"] if s in parts), None)

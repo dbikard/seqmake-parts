@@ -1,174 +1,72 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "J23119_SpeI",
-  "locus": "J23119_SpeI",
-  "id": "J23119_SpeI",
+  "name": "J23119 (SpeI)",
+  "synonyms": ["J23119(SpeI) promoter", "J23119 SpeI form"],
   "description": "Vector form of the constitutive E. coli promoter J23119, from the Anderson collection. An SpeI site replaces the NheI site at its end. NheI still cuts it, at a second site inside the promoter.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": "J23119"
   },
+  "genbank_type": "promoter",
+  "collection": "anderson-promoters",
+  "note": "The last six bases GCTAGC read ACTAGT, two changes (G30A, C35T) from iGEM BBa_J23119; found in over 160 GenBank deposits.",
+  "records": ["GenBank:MH319949"],
+  "molecule": "DNA",
   "sequence": "TTGACAGCTAGCTCAGTCCTAGGTATAATACTAGT",
-  "references": [
-    {
-      "authors": "Yan Q, Fong SS",
-      "title": "Study of in vitro transcriptional binding effects and noise using constitutive promoters combined with UP element sequences in Escherichia coli.",
-      "journal": "J Biol Eng. 2017;11:33",
-      "pubmed_id": "29118850",
-      "comment": "doi:10.1186/s13036-017-0075-2"
-    }
-  ],
+  "sequence_source": "MH319949 (cloning vector pcas9-sgRNA; unpublished deposit, 2018) 6654..6688, identical over 35 bp; the oldest of 162 exact deposits. This is the SpeI form of J23119: it differs from iGEM BBa_J23119 at two of its last six bases (ACTAGT, a SpeI site, where BBa_J23119 reads GCTAGC).",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 35,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "J23119 (SpeI)"
-        ],
-        "synonym": [
-          "J23119(SpeI) promoter",
-          "J23119 SpeI form"
-        ],
-        "collection": [
-          "anderson-promoters"
-        ],
-        "db_xref": [
-          "GenBank:MH319949"
-        ],
-        "variant_of": [
-          "J23119"
-        ],
-        "note": [
-          "The last six bases GCTAGC read ACTAGT, two changes (G30A, C35T) from iGEM BBa_J23119; found in over 160 GenBank deposits."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "-35",
       "type": "regulatory",
       "start": 0,
       "end": 6,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-35"
-        ],
-        "parent": [
-          "J23119 (SpeI)"
-        ],
-        "note": [
-          "The -35 box, with the consensus sequence TTGACA."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ]
-      }
+      "note": "The -35 box, with the consensus sequence TTGACA.",
+      "regulatory_class": "minus_35_signal",
+      "role": "SO:0000176"
     },
     {
+      "name": "-10",
       "type": "regulatory",
       "start": 23,
       "end": 29,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-10"
-        ],
-        "parent": [
-          "J23119 (SpeI)"
-        ],
-        "note": [
-          "The -10 box, with the consensus sequence TATAAT."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ]
-      }
+      "note": "The -10 box, with the consensus sequence TATAAT.",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175"
     },
     {
+      "name": "base A30 (G in J23119)",
       "type": "misc_feature",
       "start": 29,
       "end": 30,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base A30 (G in J23119)"
-        ],
-        "parent": [
-          "J23119 (SpeI)"
-        ],
-        "note": [
-          "A here, G in J23119."
-        ]
-      }
+      "note": "A here, G in J23119."
     },
     {
+      "name": "base T35 (C in J23119)",
       "type": "misc_feature",
       "start": 34,
       "end": 35,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "base T35 (C in J23119)"
-        ],
-        "parent": [
-          "J23119 (SpeI)"
-        ],
-        "note": [
-          "T here, C in J23119."
-        ]
-      }
+      "note": "T here, C in J23119."
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "MH319949 (cloning vector pcas9-sgRNA; unpublished deposit, 2018) 6654..6688, identical over 35 bp; the oldest of 162 exact deposits. This is the SpeI form of J23119: it differs from iGEM BBa_J23119 at two of its last six bases (ACTAGT, a SpeI site, where BBa_J23119 reads GCTAGC)."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "The SpeI form of J23119, a promoter from a library of constitutive promoters for E. coli.",
+      "says": "The SpeI form of J23119, a promoter from a library of constitutive promoters for E. coli.",
       "value": {
         "host": "Escherichia coli"
       },
-      "source": {
-        "pmid": "29118850",
-        "doi": "10.1186/s13036-017-0075-2",
-        "quote": "A library of 19 constitutive promoters in Escherichia coli (BBa_J23100-BBa_J23119) from the Registry of Standard Biological Parts",
-        "section": "materials and methods",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:29118850",
+      "quote": "A library of 19 constitutive promoters in Escherichia coli (BBa_J23100-BBa_J23119) from the Registry of Standard Biological Parts",
+      "section": "materials and methods",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:29118850"]
 }

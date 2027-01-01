@@ -1,182 +1,81 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Myc_pCMV-Myc",
-  "locus": "Myc_pCMV-Myc",
-  "id": "Myc_pCMV-Myc",
+  "name": "Myc tag (pCMV-Myc)",
+  "synonyms": ["MQKLISEEDL", "pCMV-Myc tag"],
   "description": "Myc epitope tag as the pCMV-Myc vectors put it at the start of a protein. Methionine stands where the usual tag has glutamate. Antibody 9E10 should still bind, as it needs only the last eight residues.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "epitope"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "tag",
+  "subtypes": ["epitope"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "Myc"
   },
+  "genbank_type": "protein_domain",
+  "note": "In the vector the protein starts MASMQKLISEEDL; the first three residues are not part of the tag.",
+  "role": "SO:0000417",
+  "molecule": "protein",
   "sequence": "MQKLISEEDL",
-  "references": [
-    {
-      "authors": "Hilpert K, Hansen G, Wessner H, Küttner G, Welfle K, Seifert M, Höhne W",
-      "title": "Anti-c-myc antibody 9E10: epitope key positions and variability characterized using peptide spot synthesis on cellulose.",
-      "journal": "Protein Eng. 2001;14(10):803-6",
-      "pubmed_id": "11739900",
-      "comment": "doi:10.1093/protein/14.10.803"
-    },
-    {
-      "authors": "Peng Z, Zhou F, Wang X, Li Y, Zhu Z, Wang Y, He L",
-      "title": "A double-stranded RNA fish reovirus activates cGAS-STING signaling and evades antiviral immunity through autophagy-mediated degradation.",
-      "journal": "Cell Commun Signal. 2026;24(1)",
-      "pubmed_id": "43229215",
-      "comment": "doi:10.1186/s12964-026-03240-0"
-    }
-  ],
+  "sequence_source": "GenBank OF139824 (pCMV Myc vector, from patent KR 1020210020826) 838..867, translated, identical over 10 aa.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 10,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Myc tag (pCMV-Myc)"
-        ],
-        "synonym": [
-          "MQKLISEEDL",
-          "pCMV-Myc tag"
-        ],
-        "note": [
-          "In the vector the protein starts MASMQKLISEEDL; the first three residues are not part of the tag."
-        ],
-        "db_xref": [
-          "SO:0000417"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "variant_of": [
-          "Myc"
-        ]
-      }
-    },
-    {
+      "name": "M1 (E in Myc)",
       "type": "misc_feature",
       "start": 0,
       "end": 1,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "M1 (E in Myc)"
-        ],
-        "parent": [
-          "Myc tag (pCMV-Myc)"
-        ],
-        "db_xref": [
-          "SO:0001060"
-        ],
-        "note": [
-          "Glutamate of the usual tag replaced by methionine."
-        ]
-      }
+      "note": "Glutamate of the usual tag replaced by methionine.",
+      "role": "SO:0001060"
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank OF139824 (pCMV Myc vector, from patent KR 1020210020826) 838..867, translated, identical over 10 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "epitope",
       "type": "antibody_recognition",
-      "label": "Antibody 9E10 gives a strong signal with KLISEEDL, the last eight residues, which this form keeps unchanged.",
+      "says": "Antibody 9E10 gives a strong signal with KLISEEDL, the last eight residues, which this form keeps unchanged.",
       "value": {
         "antibody": "9E10",
         "minimal_binding_peptide": "KLISEEDL"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11739900",
-        "quote": "The key amino acids of this interaction are the core residues LISE. The shortest peptide with a strong binding signal is KLISEEDL.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1093/protein/14.10.803"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:11739900",
+      "quote": "The key amino acids of this interaction are the core residues LISE. The shortest peptide with a strong binding signal is KLISEEDL.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "high",
-      "supersedes": null,
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "short_tags",
       "type": "detection",
-      "label": "scFv antibody fragments with the shortest possible Myc tags were detected on Western blots and in ELISA about as well as with the original tag.",
+      "says": "scFv antibody fragments with the shortest possible Myc tags were detected on Western blots and in ELISA about as well as with the original tag.",
       "value": {
-        "assays": [
-          "Western blot",
-          "ELISA"
-        ]
+        "assays": ["Western blot", "ELISA"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11739900",
-        "quote": "scFv constructs with the shortest possible myc-tags were successfully detected by Western blot and ELISA, giving a signal comparable to that of the original myc-tag.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1093/protein/14.10.803"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:11739900",
+      "quote": "scFv constructs with the shortest possible myc-tags were successfully detected by Western blot and ELISA, giving a signal comparable to that of the original myc-tag.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "high",
-      "supersedes": null,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "vector",
       "type": "application",
-      "label": "The pCMV-Myc vector was used to make Myc-tagged proteins, here three immune genes of grass carp.",
+      "says": "The pCMV-Myc vector was used to make Myc-tagged proteins, here three immune genes of grass carp.",
       "value": {
         "use": "Myc-tagged expression"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "43229215",
-        "quote": "were amplified by PCR and cloned into the pCMV-Myc vector (Beyotime, D2672) to generate Myc-tagged expression plasmids.",
-        "quote_source": "primary",
-        "section": "methods",
-        "doi": "10.1186/s12964-026-03240-0"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:43229215",
+      "quote": "were amplified by PCR and cloned into the pCMV-Myc vector (Beyotime, D2672) to generate Myc-tagged expression plasmids.",
+      "section": "methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "usefulness": "medium",
-      "supersedes": null,
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:11739900", "pmid:43229215"]
 }

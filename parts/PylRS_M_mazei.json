@@ -1,133 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PylRS_M_mazei",
-  "locus": "PylRS_M_mazei",
-  "id": "PylRS_M_mazei",
+  "name": "PylRS (M. mazei)",
+  "synonyms": ["pyrrolysyl-tRNA synthetase (M. mazei)", "MmPylRS"],
   "description": "Synthetase that loads the amber suppressor tRNA-Pyl with lysine derivatives, to put an unnatural amino acid where a gene has UAG. You must add the amino acid. The natural form shown here accepts Boc-lysine; others need an engineered mutant.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["e_coli", "mammalian"],
+  "links": {
+    "cognate": ["tRNA-Pyl"]
   },
+  "genbank_type": "CDS",
+  "note": "Pyrrolysyl-tRNA synthetase of Methanosarcina mazei.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q8PWY1"],
+  "molecule": "protein",
   "sequence": "MDKKPLNTLISATGLWMSRTGTIHKIKHHEVSRSKIYIEMACGDHLVVNNSRSSRTARALRHHKYRKTCKRCRVSDEDLNKFLTKANEDQTSVKVKVVSAPTRTKKAMPKSVARAPKPLENTEAAQAQPSGSKFSPAIPVSTQESVSVPASVSTSISSISTGATASALVKGNTNPITSMSAPVQASAPALTKSQTDRLEVLLNPKDEISLNSGKPFRELESELLSRRKKDLQQIYAEERENYLGKLEREITRFFVDRGFLEIKSPILIPLEYIERMGIDNDTELSKQIFRVDKNFCLRPMLAPNLYNYLRKLDRALPDPIKIFEIGPCYRKESDGKEHLEEFTMLNFCQMGSGCTRENLESIITDFLNHLGIDFKIVGDSCMVYGDTLDVMHGDLELSSAVVGPIPLDREWGIDKPWIGAGFGLERLLKVKHDFKNIKRAARSESYYNGISTNL",
-  "references": [
-    {
-      "authors": "Mukai T, Kobayashi T, Hino N, Yanagisawa T, Sakamoto K, Yokoyama S",
-      "title": "Adding l-lysine derivatives to the genetic code of mammalian cells with engineered pyrrolysyl-tRNA synthetases.",
-      "journal": "Biochem Biophys Res Commun. 2008;371(4):818-22",
-      "pubmed_id": "18471995",
-      "comment": "doi:10.1016/j.bbrc.2008.04.164"
-    },
-    {
-      "authors": "Kobayashi T, Yanagisawa T, Sakamoto K, Yokoyama S",
-      "title": "Recognition of non-alpha-amino substrates by pyrrolysyl-tRNA synthetase.",
-      "journal": "J Mol Biol. 2009;385(5):1352-60",
-      "pubmed_id": "19100747",
-      "comment": "doi:10.1016/j.jmb.2008.11.059"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 454,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PylRS (M. mazei)"
-        ],
-        "synonym": [
-          "pyrrolysyl-tRNA synthetase (M. mazei)",
-          "MmPylRS"
-        ],
-        "note": [
-          "Pyrrolysyl-tRNA synthetase of Methanosarcina mazei."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q8PWY1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "tRNA-Pyl"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q8PWY1 (PYLS_METMA, pyrrolysine--tRNA ligase of Methanosarcina mazei), the whole 454 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q8PWY1 (PYLS_METMA, pyrrolysine--tRNA ligase of Methanosarcina mazei), the whole 454 aa.",
+  "statements": [
     {
       "id": "mammalian",
       "type": "application",
-      "label": "The wild-type enzyme and tRNA-Pyl put Boc-lysine at an amber codon in mammalian cells.",
+      "says": "The wild-type enzyme and tRNA-Pyl put Boc-lysine at an amber codon in mammalian cells.",
       "value": {
         "amino_acid": "Boc-lysine"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18471995",
-        "doi": "10.1016/j.bbrc.2008.04.164",
-        "quote": "When tRNA(Pyl) was expressed from a gene cluster under the control of the U6 promoter, the wild-type PylRS-tRNA(Pyl) pair facilitated the most efficient incorporation of a pyrrolysine analog, N(epsilon)-tert-butyloxycarbonyl-l-lysine (Boc-lysine), into proteins at the amber position.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:18471995",
+      "quote": "When tRNA(Pyl) was expressed from a gene cluster under the control of the U6 promoter, the wild-type PylRS-tRNA(Pyl) pair facilitated the most efficient incorporation of a pyrrolysine analog, N(epsilon)-tert-butyloxycarbonyl-l-lysine (Boc-lysine), into proteins at the amber position.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "says that the natural enzyme is enough for Boc-lysine",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "orthogonal",
       "type": "orthogonality",
-      "label": "The enzyme and its tRNA do not interact with the synthetases and tRNAs of E. coli.",
+      "says": "The enzyme and its tRNA do not interact with the synthetases and tRNAs of E. coli.",
       "value": {
         "host": "E. coli"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "19100747",
-        "doi": "10.1016/j.jmb.2008.11.059",
-        "quote": "The PylRS-tRNA(Pyl) pair interacts with none of the endogenous aaRS-tRNA pairs in Escherichia coli, and thus can be used as a novel aaRS-tRNA pair for genetic code expansion.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:19100747",
+      "quote": "The PylRS-tRNA(Pyl) pair interacts with none of the endogenous aaRS-tRNA pairs in Escherichia coli, and thus can be used as a novel aaRS-tRNA pair for genetic code expansion.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "The reason the enzyme can be used in E. coli.",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:18471995", "pmid:19100747"],
   "uniprot_import": {
     "fetched": "2026-12-27",
     "accession": "UniProt:Q8PWY1",

@@ -1,117 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "LSSmGFP",
-  "locus": "LSSmGFP",
-  "id": "LSSmGFP",
+  "name": "LSSmGFP",
+  "synonyms": ["large Stokes shift monomeric GFP"],
   "description": "Monomeric green fluorescent protein that is excited by violet light at 400 nm, not by blue light, and emits at 510 nm. It still glows during purification in 6 M guanidinium, but loses much of its fluorescence there overnight.",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "Hyperfolder YFP with T43S, G65S, L68Q, H77N, K140N, Y203I and V206K.",
+  "role": "SO:0000316",
+  "records": ["NCBI:UZP65126.1", "GenBank:OP373689.1"],
+  "molecule": "protein",
   "sequence": "MVSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLSLKLISTTGKLPVPWPTLVTTLSYGQMVFARYPDNMKQHDFFKSAMPEGYVQERTISFEDDGYYKTRAEVKFEGDTLVNRIVLKGIDFKEDGNILGHNLEYNFNSHNVYITADKQKNGIKANFKIRHNVEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSIQSKLSKDPNEKRDHMVLKERVTAAGITHDMNELYK",
-  "references": [
-    {
-      "authors": "Campbell BC, Paez-Segala MG, Looger LL, Petsko GA, Liu CF",
-      "title": "Chemically stable fluorescent proteins for advanced microscopy.",
-      "journal": "Nat Methods. 2022;19(12):1612-1621",
-      "pubmed_id": "36344833",
-      "comment": "doi:10.1038/s41592-022-01660-7"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 239,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "LSSmGFP"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:UZP65126.1",
-          "GenBank:OP373689.1"
-        ],
-        "note": [
-          "Hyperfolder YFP with T43S, G65S, L68Q, H77N, K140N, Y203I and V206K."
-        ],
-        "synonym": [
-          "large Stokes shift monomeric GFP"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI UZP65126.1 (coded by GenBank OP373689.1), the whole 239 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI UZP65126.1 (coded by GenBank OP373689.1), the whole 239 aa.",
+  "statements": [
     {
       "id": "spectra",
       "type": "fluorescence",
-      "label": "Excitation 400 nm and emission 510 nm.",
+      "says": "Excitation 400 nm and emission 510 nm.",
       "value": {
         "excitation_nm": 400,
         "emission_nm": 510
       },
-      "ontology": {},
-      "source": {
-        "pmid": "36344833",
-        "doi": "10.1038/s41592-022-01660-7",
-        "quote": "LSSmGFP\t400\t510\t0.48\t36,900\t18",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:36344833",
+      "quote": "LSSmGFP\t400\t510\t0.48\t36,900\t18",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "choice of laser and filters",
-      "source_read": "full_text",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
     },
     {
       "id": "blue-light",
       "type": "detection",
-      "label": "Blue light at 470 nm does not excite it.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "36344833",
-        "doi": "10.1038/s41592-022-01660-7",
-        "quote": "LSSmGFP is not excited by 470 nm",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-30"
-      },
+      "says": "Blue light at 470 nm does not excite it.",
+      "paper": "pmid:36344833",
+      "quote": "LSSmGFP is not excited by 470 nm",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "keeps it apart from ordinary GFP",
-      "source_read": "full_text",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:36344833"]
 }

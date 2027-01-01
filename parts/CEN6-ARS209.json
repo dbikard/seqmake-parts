@@ -1,82 +1,24 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CEN6-ARS209",
-  "locus": "CEN6-ARS209",
-  "id": "CEN6-ARS209",
+  "name": "CEN6-ARS209",
+  "synonyms": ["CEN6-ARS209", "yeast centromere/ARS", "CEN6 ARS209", "S. cerevisiae CEN6-ARS209", "CEN6-ARSH4", "CEN6/ARSH4"],
   "description": "Keeps a plasmid at low copy number in baker's yeast. It joins an origin of replication (ARS) to a centromere, so the plasmid is shared out at cell division like a small chromosome. The pRS313 to pRS316 shuttle vectors carry it.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "origin",
+  "hosts": ["s_cerevisiae"],
+  "genbank_type": "rep_origin",
+  "note": "The chromosome VI centromere CEN6 joined to ARS209, the histone H4 origin that vector papers call ARSH4.",
+  "role": "SO:0000436",
+  "records": ["GenBank:U03439"],
+  "papers": ["pmid:2659436"],
+  "molecule": "DNA",
   "sequence": "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC",
-  "references": [
-    {
-      "authors": "Sikorski RS, Hieter P",
-      "title": "A system of shuttle vectors and yeast host strains designed for efficient manipulation of DNA in Saccharomyces cerevisiae.",
-      "journal": "Genetics. 1989;122(1):19-27",
-      "pubmed_id": "2659436",
-      "comment": "doi:10.1093/genetics/122.1.19"
-    },
-    {
-      "authors": "Frazer LN, O'Keefe RT",
-      "title": "A new series of yeast shuttle vectors for the recovery and identification of multiple plasmids from Saccharomyces cerevisiae.",
-      "journal": "Yeast. 2007;24(9):777-89",
-      "pubmed_id": "17597491",
-      "comment": "doi:10.1002/yea.1509"
-    },
-    {
-      "authors": "Karim AS, Curran KA, Alper HS",
-      "title": "Characterization of plasmid burden and copy number in Saccharomyces cerevisiae for optimization of metabolic engineering applications.",
-      "journal": "FEMS Yeast Res. 2013;13(1):107-16",
-      "pubmed_id": "23107142",
-      "comment": "doi:10.1111/1567-1364.12016"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 510,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CEN6-ARS209"
-        ],
-        "synonym": [
-          "CEN6-ARS209",
-          "yeast centromere/ARS",
-          "CEN6 ARS209",
-          "S. cerevisiae CEN6-ARS209",
-          "CEN6-ARSH4",
-          "CEN6/ARSH4"
-        ],
-        "db_xref": [
-          "SO:0000436",
-          "GenBank:U03439"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "The chromosome VI centromere CEN6 joined to ARS209, the histone H4 origin that vector papers call ARSH4."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "s_cerevisiae"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "U03439 (yeast centromere vector pRS313; Sikorski and Hieter 1989, deposited 1993) 4389..4898, identical over 510 bp; the other pRS centromere vectors (pRS314, pRS315, pRS316, pRS413-pRS416) carry it identically."
-  },
-  "functional_claims": [
+  "sequence_source": "U03439 (yeast centromere vector pRS313; Sikorski and Hieter 1989, deposited 1993) 4389..4898, identical over 510 bp; the other pRS centromere vectors (pRS314, pRS315, pRS316, pRS413-pRS416) carry it identically.",
+  "statements": [
     {
       "id": "copy_number_haploid",
       "type": "copy_number",
-      "label": "Plasmids p413 to p416, which carry this element, had 2 to 5 copies per cell in haploid baker's yeast.",
+      "says": "Plasmids p413 to p416, which carry this element, had 2 to 5 copies per cell in haploid baker's yeast.",
       "value": {
         "copies": "2 to 5",
         "unit": "per cell",
@@ -84,33 +26,19 @@
         "host": "Saccharomyces cerevisiae BY4741 trp1Δ (haploid)",
         "condition": "complete synthetic medium, quantitative PCR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23107142",
-        "doi": "10.1111/1567-1364.12016",
-        "quote": "In the BY4741 haploid strain, the low-copy, CEN6/ARSH4 plasmids ranged from 2 to 5 copies per cell and the high copy 2μ plasmids with auxotrophic markers had a wide range of 14 to 34 copies per cell (Fig. 3a).",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:23107142",
+      "quote": "In the BY4741 haploid strain, the low-copy, CEN6/ARSH4 plasmids ranged from 2 to 5 copies per cell and the high copy 2μ plasmids with auxotrophic markers had a wide range of 14 to 34 copies per cell (Fig. 3a).",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "how many copies a cell holds",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "copy_number_diploid",
       "type": "copy_number",
-      "label": "In diploid baker's yeast such plasmids had 4 to 8 copies per cell.",
+      "says": "In diploid baker's yeast such plasmids had 4 to 8 copies per cell.",
       "value": {
         "copies": "4 to 8",
         "unit": "per cell",
@@ -118,28 +46,15 @@
         "host": "Saccharomyces cerevisiae BY4743 (diploid)",
         "condition": "complete synthetic medium, quantitative PCR"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23107142",
-        "doi": "10.1111/1567-1364.12016",
-        "quote": "In this strain, the low-copy, CEN6/ARSH4 plasmids ranged from 4 to 8 copies per cell and the high copy 2μ plasmids with auxotrophic markers ranged from 28 to 58 copies per cell (Fig. 3b).",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:23107142",
+      "quote": "In this strain, the low-copy, CEN6/ARSH4 plasmids ranged from 4 to 8 copies per cell and the high copy 2μ plasmids with auxotrophic markers ranged from 28 to 58 copies per cell (Fig. 3b).",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "how many copies a cell holds",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:2659436", "pmid:17597491", "pmid:23107142"]
 }

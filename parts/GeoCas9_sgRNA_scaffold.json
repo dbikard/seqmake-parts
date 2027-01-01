@@ -1,117 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "GeoCas9_sgRNA_scaffold",
-  "locus": "GeoCas9_sgRNA_scaffold",
-  "id": "GeoCas9_sgRNA_scaffold",
+  "name": "GeoCas9 sgRNA scaffold",
+  "synonyms": ["sgRNA scaffold (GeoCas9)", "GeoCas9 gRNA scaffold"],
   "description": "Constant part of the guide RNA for the heat-stable nuclease GeoCas9, placed right after the spacer that matches your target. GeoCas9 needs the PAM NNNNCRAA (R is A or G). The scaffold for SpCas9 is a different sequence.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "rna",
+  "hosts": ["in_vitro", "mammalian"],
+  "links": {
+    "cognate": ["GeoCas9"]
   },
+  "genbank_type": "misc_RNA",
+  "note": "The repeat and the tracrRNA joined through a GAAA loop.",
+  "role": "SO:0000655",
+  "molecule": "DNA",
   "sequence": "GTCATAGTTCCCCTGAGAAATCAGGGTTACTATGATAAGGGCTTTCTGCCTAAGGCAGACTGACCCGCGGCGTTGGGGATCGCCTGTCGCCCGCTTTTGGCGGGCATTCCCCATCCTT",
-  "references": [
-    {
-      "authors": "Harrington LB, Paez-Espino D, Staahl BT, Chen JS, Ma E, Kyrpides NC, Doudna JA",
-      "title": "A thermostable Cas9 with increased lifetime in human plasma.",
-      "journal": "Nat Commun. 2017;8(1):1424",
-      "pubmed_id": "29127284",
-      "comment": "doi:10.1038/s41467-017-01408-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_RNA",
-      "start": 0,
-      "end": 118,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GeoCas9 sgRNA scaffold"
-        ],
-        "db_xref": [
-          "SO:0000655"
-        ],
-        "synonym": [
-          "sgRNA scaffold (GeoCas9)",
-          "GeoCas9 gRNA scaffold"
-        ],
-        "cognate": [
-          "GeoCas9"
-        ],
-        "note": [
-          "The repeat and the tracrRNA joined through a GAAA loop."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "in_vitro",
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "8JTJ_B (sgRNA in a structure of GeoCas9) 22..139, identical over 118 bases, after its 21-base guide. Same bases in 8JTR_B, 8UZA_B and 8UZB_B."
-  },
-  "functional_claims": [
+  "sequence_source": "8JTJ_B (sgRNA in a structure of GeoCas9) 22..139, identical over 118 bases, after its 21-base guide. Same bases in 8JTR_B, 8UZA_B and 8UZB_B.",
+  "statements": [
     {
       "id": "sgrna",
       "type": "mechanism",
-      "label": "Tracr and repeat of the CRISPR locus were joined into a single guide RNA for GeoCas9.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29127284",
-        "quote": "We also engineered a highly efficient single-guide RNA (sgRNA) using RNA-seq data from the native organism and show that GeoCas9 can efficiently edit genomic DNA in mammalian cells.",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41467-017-01408-4"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Tracr and repeat of the CRISPR locus were joined into a single guide RNA for GeoCas9.",
+      "paper": "pmid:29127284",
+      "quote": "We also engineered a highly efficient single-guide RNA (sgRNA) using RNA-seq data from the native organism and show that GeoCas9 can efficiently edit genomic DNA in mammalian cells.",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "pam",
       "type": "recognition_specificity",
-      "label": "GeoCas9 with its guide needs the PAM NNNNCRAA.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29127284",
-        "quote": "revealing a complete PAM sequence of 5′-NNNNCRAA-3′",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41467-017-01408-4"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "GeoCas9 with its guide needs the PAM NNNNCRAA.",
+      "paper": "pmid:29127284",
+      "quote": "revealing a complete PAM sequence of 5′-NNNNCRAA-3′",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "choose targets",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:29127284"]
 }

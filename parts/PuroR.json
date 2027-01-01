@@ -1,107 +1,48 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PuroR",
-  "locus": "PuroR",
-  "id": "PuroR",
+  "name": "pac",
+  "synonyms": ["PAC", "puromycin N-acetyltransferase", "PuroR"],
   "description": "Puromycin resistance gene, used to select mammalian cells. The enzyme inactivates puromycin by acetylating it and comes from Streptomyces alboniger, the bacterium that makes the drug.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "resistance",
+  "hosts": ["mammalian"],
+  "marker": "PuroR",
+  "genbank_type": "CDS",
+  "note": "Puromycin N-acetyltransferase (PAC), a GNAT-family enzyme; a dominant marker.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P13249"],
+  "papers": ["pmid:2676728", "pmid:3714487"],
+  "molecule": "protein",
   "sequence": "MTEYKPTVRLATRDDVPRAVRTLAAAFADYPATRHTVDPDRHIERVTELQELFLTRVGLDIGKVWVADDGAAVAVWTTPESVEAGAVFAEIGPRMAELSGSRLAAQQQMEGLLAPHRPKEPAWFLATVGVSPDHQGKGLGSAVVLPGVEAAERAGVPAFLETSAPRNLPFYERLGFTVTADVEVPEGPRTWCMTRKPGA",
-  "references": [
-    {
-      "authors": "Lacalle RA, Pulido D, Vara J, Zalacain M, Jimenez A",
-      "title": "Molecular analysis of the pac gene encoding a puromycin N-acetyltransferase from Streptomyces alboniger",
-      "journal": "Gene 79(2):375-380 (1989)",
-      "pubmed_id": "2676728",
-      "comment": "doi:10.1016/0378-1119(89)90220-5"
-    },
-    {
-      "authors": "Vara J, Portela A, Ortin J, Jimenez A",
-      "title": "Expression in mammalian cells of a gene from Streptomyces alboniger conferring puromycin resistance",
-      "journal": "Nucleic Acids Research 14(11):4617-4624 (1986)",
-      "pubmed_id": "3714487",
-      "comment": "doi:10.1093/nar/14.11.4617"
-    },
-    {
-      "authors": "Caputo AT, Eder OM, Bereznakova H, Pothuis H, Ardevol A, Newman J, Nuttall S, Peat TS, Adams TE",
-      "title": "Structure-guided selection of puromycin N-acetyltransferase mutants with enhanced selection stringency for deriving mammalian cell lines expressing recombinant proteins",
-      "journal": "Scientific Reports 11:5247 (2021)",
-      "pubmed_id": "33664348",
-      "comment": "doi:10.1038/s41598-021-84551-9"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 199,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pac"
-        ],
-        "synonym": [
-          "PAC",
-          "puromycin N-acetyltransferase",
-          "PuroR"
-        ],
-        "note": [
-          "Puromycin N-acetyltransferase (PAC), a GNAT-family enzyme; a dominant marker."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P13249"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "protein_features": "deferred to UniProt/InterPro/AlphaFold (see source_accession)",
-    "sequence_source": "UniProt:P13249 (PUAC_STRAD, Puromycin N-acetyltransferase, Streptomyces alboniger; Swiss-Prot reviewed, 199 aa), identical over 199 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt:P13249 (PUAC_STRAD, Puromycin N-acetyltransferase, Streptomyces alboniger; Swiss-Prot reviewed, 199 aa), identical over 199 aa.",
+  "statements": [
     {
       "id": "function",
       "type": "selection_marker",
-      "label": "Confers puromycin resistance by N-acetylation (puromycin N-acetyltransferase).",
+      "says": "Confers puromycin resistance by N-acetylation (puromycin N-acetyltransferase).",
       "value": {
         "function": "antibiotic resistance",
         "resists": "puromycin"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3714487",
-        "quote": "The gene encoding a puromycin N-acetyl transferase from Streptomyces alboniger has been cloned next to the SV40 early promoter [...] Moreover, the puromycin N-acetyl transferase gene has been used as a dominant marker for the selection of transformed mammalian cells able to grow in the presence of the antibiotic.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "PuroR.md",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:3714487",
+      "quote": "The gene encoding a puromycin N-acetyl transferase from Streptomyces alboniger has been cloned next to the SV40 early promoter [...] Moreover, the puromycin N-acetyl transferase gene has been used as a dominant marker for the selection of transformed mammalian cells able to grow in the presence of the antibiotic.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the selectable phenotype",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     }
   ],
+  "references": ["pmid:2676728", "pmid:3714487", "pmid:33664348"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P13249",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 95
+  },
   "uniprot_features": [
     {
       "type": "binding",
@@ -220,14 +161,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P13249",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 95
-  },
-  "marker": "PuroR"
+  ]
 }

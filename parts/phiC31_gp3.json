@@ -1,127 +1,57 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "phiC31_gp3",
-  "locus": "phiC31_gp3",
-  "id": "phiC31_gp3",
+  "name": "phiC31 gp3",
+  "synonyms": ["phiC31 RDF", "phiC31 recombination directionality factor", "φC31 gp3"],
   "description": "Phage protein that reverses phiC31 integrase: with it, the integrase recombines attL with attR and takes the inserted DNA out again. It also blocks insertion at attB and attP. It needs the integrase to act.",
-  "molecule_type": "protein",
-  "part_type": "recombinase",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombinase",
+  "hosts": ["streptomyces", "in_vitro"],
+  "links": {
+    "cognate": ["phiC31_integrase"]
   },
+  "genbank_type": "CDS",
+  "note": "Recombination directionality factor (RDF) of Streptomyces phage phiC31.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9T216"],
+  "molecule": "protein",
   "sequence": "MAKRSIWAGDEDNKPKKRETYADDTVGRFHSGYSETNERGKVVPVALDKWRISTGEQSVADAVAQLFGGTPVENEESTSENFIDVFTDRPKVPVIIEADGIHWDMKLWLNGKLKHHCDGFDFVSHADEEMIGQPCGCPKLFDERKAAAKEYDAPNPAITVTFTLADDPELGRFKFQTGSWTLFKVLHEAEDDVERVGKGGAVLANLELELVEYTPKRGPMRNKLVSYYKPTITVLKSYNDAIAD",
-  "references": [
-    {
-      "authors": "Khaleel T, Younger E, McEwan AR, Varghese AS, Smith MC",
-      "title": "A phage protein that binds φC31 integrase to switch its directionality.",
-      "journal": "Mol Microbiol. 2011;80(6):1450-63",
-      "pubmed_id": "21564337",
-      "comment": "doi:10.1111/j.1365-2958.2011.07696.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 244,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "phiC31 gp3"
-        ],
-        "synonym": [
-          "phiC31 RDF",
-          "phiC31 recombination directionality factor",
-          "φC31 gp3"
-        ],
-        "note": [
-          "Recombination directionality factor (RDF) of Streptomyces phage phiC31."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q9T216"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "phiC31 integrase"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "streptomyces",
-    "in_vitro"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q9T216 (RDF_BPPHC, recombination directionality factor of phage phiC31), the whole 244 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q9T216 (RDF_BPPHC, recombination directionality factor of phage phiC31), the whole 244 aa.",
+  "statements": [
     {
       "id": "switch",
       "type": "mechanism",
-      "label": "gp3 of the Streptomyces phage phiC31 activates recombination of attL with attR and inhibits that of attP with attB.",
+      "says": "gp3 of the Streptomyces phage phiC31 activates recombination of attL with attR and inhibits that of attP with attB.",
       "value": {
         "activates": "attL x attR",
         "inhibits": "attP x attB"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21564337",
-        "doi": "10.1111/j.1365-2958.2011.07696.x",
-        "quote": "Here we report that the φC31 early protein, gp3 activated attL x attR recombination and inhibited attP x attB recombination.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21564337",
+      "quote": "Here we report that the φC31 early protein, gp3 activated attL x attR recombination and inhibited attP x attB recombination.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "The function the part is used for",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "binding",
       "type": "mechanism",
-      "label": "gp3 binds the integrase in solution and on its sites.",
+      "says": "gp3 binds the integrase in solution and on its sites.",
       "value": {
         "partner": "phiC31 integrase"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21564337",
-        "doi": "10.1111/j.1365-2958.2011.07696.x",
-        "quote": "Gp3 binds to Int in solution and when Int is bound to the attachment sites.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:21564337",
+      "quote": "Gp3 binds to Int in solution and when Int is bound to the attachment sites.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "Explains why the integrase must be present",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:21564337"],
   "uniprot_import": {
     "fetched": "2026-12-27",
     "accession": "UniProt:Q9T216",

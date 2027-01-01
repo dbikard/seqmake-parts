@@ -1,72 +1,27 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "bom_pET",
-  "locus": "bom_pET",
-  "id": "bom_pET",
+  "name": "bom (pET)",
   "description": "Mobilization region of pBR322 as pET expression vectors carry it. One base is missing, which destroys the NdeI site, so NdeI does not cut the vector here. The original region lets pBR322 be moved between bacteria by conjugation.",
-  "molecule_type": "DNA",
-  "part_type": "transfer",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "transfer",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": "bom"
   },
+  "genbank_type": "oriT",
+  "note": "The deleted base is J01749 2298.",
+  "role": "SO:0000724",
+  "molecule": "DNA",
   "sequence": "CCTGATGCGGTATTTTCTCCTTACGCATCTGTGCGGTATTTCACACCGCAATGGTGCACTCTCAGTACAATCTGCTCTGATGCCGCATAGTTAAGCCAGTATACACTCCGCTATCGCTACGTGACTGGGTCATGGCTGCG",
-  "references": [
-    {
-      "authors": "Finnegan J, Sherratt D",
-      "title": "Plasmid ColE1 conjugal mobility: the nature of bom, a region required in cis for transfer.",
-      "journal": "Mol Gen Genet. 1982;185:344-51",
-      "pubmed_id": "7045589",
-      "comment": "doi:10.1007/BF00330810"
-    }
-  ],
+  "sequence_source": "JN792439.2 (pNIC-Bio3, 2011, the oldest of 61 exact GenBank deposits) 4622..4761, identical over 140 bp; carried by pET-type vectors.",
   "features": [
     {
-      "type": "oriT",
-      "start": 0,
-      "end": 140,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "bom (pET)"
-        ],
-        "note": [
-          "The deleted base is J01749 2298."
-        ],
-        "db_xref": [
-          "SO:0000724"
-        ],
-        "variant_of": [
-          "bom"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "lacks T (present in bom)",
       "type": "misc_feature",
       "start": 49,
       "end": 51,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacks T (present in bom)"
-        ],
-        "parent": [
-          "bom (pET)"
-        ],
-        "note": [
-          "T, between these two in bom, is missing here."
-        ]
-      }
+      "note": "T, between these two in bom, is missing here."
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "JN792439.2 (pNIC-Bio3, 2011, the oldest of 61 exact GenBank deposits) 4622..4761, identical over 140 bp; carried by pET-type vectors."
-  },
-  "functional_claims": []
+  "references": ["pmid:7045589"]
 }

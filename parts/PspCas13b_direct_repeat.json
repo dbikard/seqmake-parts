@@ -1,122 +1,45 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PspCas13b_direct_repeat",
-  "locus": "PspCas13b_direct",
-  "id": "PspCas13b_direct_repeat",
+  "name": "PspCas13b direct repeat",
+  "synonyms": ["PspCas13b DR", "PspCas13b guide backbone"],
   "description": "Constant part of the guide RNA for PspCas13b, a CRISPR enzyme that cuts RNA. The spacer that matches your target RNA goes in front of it, not behind it as with Cas13a or Cas13d.",
-  "molecule_type": "DNA",
-  "part_type": "rna",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "rna",
+  "hosts": ["mammalian"],
+  "genbank_type": "misc_RNA",
+  "note": "The DNA of the 36-base direct repeat.",
+  "role": "SO:0000655",
+  "records": ["GenBank:MT119950"],
+  "molecule": "DNA",
   "sequence": "GTTGTGGAAGGTCCAGTTTTGAGGGGCTATTACAAC",
-  "references": [
-    {
-      "authors": "Nakagawa R, Kannan S, Altae-Tran H, Takeda SN, Tomita A, Hirano H, Kusakizako T, Nishizawa T, Yamashita K, Zhang F, Nishimasu H, Nureki O",
-      "title": "Structure and engineering of the minimal type VI CRISPR-Cas13bt3.",
-      "journal": "Mol Cell. 2022;82(17):3178-3192.e5",
-      "pubmed_id": "36027912",
-      "comment": "doi:10.1016/j.molcel.2022.08.001"
-    },
-    {
-      "authors": "Cox DBT, Gootenberg JS, Abudayyeh OO, Franklin B, Kellner MJ, Joung J, Zhang F",
-      "title": "RNA editing with CRISPR-Cas13.",
-      "journal": "Science. 2017;358(6366):1019-1027",
-      "pubmed_id": "29070703",
-      "comment": "doi:10.1126/science.aaq0180"
-    }
-  ],
-  "features": [
-    {
-      "type": "misc_RNA",
-      "start": 0,
-      "end": 36,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PspCas13b direct repeat"
-        ],
-        "synonym": [
-          "PspCas13b DR",
-          "PspCas13b guide backbone"
-        ],
-        "note": [
-          "The DNA of the 36-base direct repeat."
-        ],
-        "db_xref": [
-          "SO:0000655",
-          "GenBank:MT119950"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MT119950 (cloning vector AGG1399) 796..831, identical over 36 bp, annotated there as the PspCas13b guide backbone. Same bases in MT119962 (AGG1881:U6-AmC3) 1800..1835."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank MT119950 (cloning vector AGG1399) 796..831, identical over 36 bp, annotated there as the PspCas13b guide backbone. Same bases in MT119962 (AGG1881:U6-AmC3) 1800..1835.",
+  "statements": [
     {
       "id": "dr_side",
       "type": "sequence_feature",
-      "label": "The guide RNA of a Cas13b enzyme has the direct repeat after the spacer, at its 3' end.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "36027912",
-        "quote": "Cas13a/c/d and Cas13b contain the direct repeat (DR) sequences upstream (5′ DR) and downstream (3′ DR) of the spacer sequence, respectively",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1016/j.molcel.2022.08.001"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The guide RNA of a Cas13b enzyme has the direct repeat after the spacer, at its 3' end.",
+      "paper": "pmid:36027912",
+      "quote": "Cas13a/c/d and Cas13b contain the direct repeat (DR) sequences upstream (5′ DR) and downstream (3′ DR) of the spacer sequence, respectively",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "knockdown",
       "type": "application",
-      "label": "With position-matched guides, PspCas13b knocked down reporter transcripts in mammalian cells.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "29070703",
-        "quote": "PspCas13b had consistently increased levels of knockdown relative to LwaCas13a (average of 92.3% for PspCas13b vs. 40.1% knockdown for LwaCas13a)",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1126/science.aaq0180"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "With position-matched guides, PspCas13b knocked down reporter transcripts in mammalian cells.",
+      "paper": "pmid:29070703",
+      "quote": "PspCas13b had consistently increased levels of knockdown relative to LwaCas13a (average of 92.3% for PspCas13b vs. 40.1% knockdown for LwaCas13a)",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:36027912", "pmid:29070703"]
 }

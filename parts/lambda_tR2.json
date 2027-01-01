@@ -1,164 +1,64 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "lambda_tR2",
-  "locus": "lambda_tR2",
-  "id": "lambda_tR2",
+  "name": "lambda tR2",
+  "synonyms": ["lambda tR2 terminator", "tR2", "tR2 terminator"],
   "description": "Transcription terminator of phage lambda that works in E. coli without the factor Rho. It is a short hairpin followed by a run of T. The protein NusA makes it stop more transcripts.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "role": "SO:0000141",
+  "records": ["GenBank:J02459"],
+  "molecule": "DNA",
   "sequence": "TAATAACAGGCCTGCTGGTAATCGCAGGCCTTTTTATTT",
-  "references": [
-    {
-      "authors": "Schmidt MC, Chamberlin MJ",
-      "title": "nusA protein of Escherichia coli is an efficient transcription termination factor for certain terminator sites.",
-      "journal": "J Mol Biol. 1987;195(4):809-18",
-      "pubmed_id": "2821282",
-      "comment": "doi:10.1016/0022-2836(87)90486-4"
-    },
-    {
-      "authors": "Wilson KS, von Hippel PH",
-      "title": "Transcription termination at intrinsic terminators: the role of the RNA hairpin.",
-      "journal": "Proc Natl Acad Sci U S A. 1995;92(19):8793-7",
-      "pubmed_id": "7568019",
-      "comment": "doi:10.1073/pnas.92.19.8793"
-    },
-    {
-      "authors": "Cheng SW, Lynch EC, Leason KR, Court DL, Shapiro BA, Friedman DI",
-      "title": "Functional importance of sequence in the stem-loop of a transcription terminator.",
-      "journal": "Science. 1991;254(5035):1205-7",
-      "pubmed_id": "1835546",
-      "comment": "doi:10.1126/science.1835546"
-    }
-  ],
-  "features": [
-    {
-      "type": "terminator",
-      "start": 0,
-      "end": 39,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lambda tR2"
-        ],
-        "synonym": [
-          "lambda tR2 terminator",
-          "tR2",
-          "tR2 terminator"
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:J02459"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank J02459 (bacteriophage lambda genome; Sanger et al. 1982) 40589..40627, identical over 39 bp."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank J02459 (bacteriophage lambda genome; Sanger et al. 1982) 40589..40627, identical over 39 bp.",
+  "statements": [
     {
       "id": "nusa",
       "type": "termination_efficiency",
-      "label": "With RNA polymerase of E. coli in vitro, NusA raises termination at tR2.",
+      "says": "With RNA polymerase of E. coli in vitro, NusA raises termination at tR2.",
       "value": {
         "factor": "NusA",
         "rho_needed": false
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2821282",
-        "doi": "10.1016/0022-2836(87)90486-4",
-        "quote": "Termination efficiency at both of these sites is enhanced by the E. coli nusA protein",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2821282",
+      "quote": "Termination efficiency at both of these sites is enhanced by the E. coli nusA protein",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what helps it",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "parts",
       "type": "mechanism",
-      "label": "It needs both a stable hairpin and the 6 to 8 U residues right behind it.",
+      "says": "It needs both a stable hairpin and the 6 to 8 U residues right behind it.",
       "value": {
-        "elements": [
-          "hairpin",
-          "U run"
-        ]
+        "elements": ["hairpin", "U run"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7568019",
-        "doi": "10.1073/pnas.92.19.8793",
-        "quote": "both a stable terminator hairpin and the run of 6-8 rU residues that immediately follows are required for effective intrinsic termination",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:7568019",
+      "quote": "both a stable terminator hairpin and the run of 6-8 rU residues that immediately follows are required for effective intrinsic termination",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "do not trim the T run",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "stem",
       "type": "sequence_variant",
-      "label": "Single changes that weaken the stem abolish termination and a change that restores the pairing restores it, but several changes that should keep or raise stability still lower it: the stem's sequence matters too.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "1835546",
-        "doi": "10.1126/science.1835546",
-        "quote": "single-nucleotide changes reducing potential RNA stem stability eliminated tR2 activity, and a compensatory change that restored the stem structure restored terminator activity",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Single changes that weaken the stem abolish termination and a change that restores the pairing restores it, but several changes that should keep or raise stability still lower it: the stem's sequence matters too.",
+      "paper": "pmid:1835546",
+      "quote": "single-nucleotide changes reducing potential RNA stem stability eliminated tR2 activity, and a compensatory change that restored the stem structure restored terminator activity",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "a mutation here matters",
-      "source_read": "abstract",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:2821282", "pmid:7568019", "pmid:1835546"]
 }

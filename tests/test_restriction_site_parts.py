@@ -4,18 +4,17 @@ The seqmake annotation engine reads this db_xref and never reads such a part acr
 indel: polylinkers built from the same sites by chance would otherwise be named as the
 part (seqmake !320, issue #278). Losing the term would bring those false hits back.
 """
-import json
 import re
 from pathlib import Path
 
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_PART = re.compile(r"^(MCS\b|BioBrick (prefix|suffix)$)", re.I)
 
 
 def _main(path):
-    d = json.loads(path.read_text(encoding="utf-8"))
+    d = read_file(path)
     return d, d["features"][0]["qualifiers"]
 
 

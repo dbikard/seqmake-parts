@@ -1,80 +1,28 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "HSV_TK_polyA",
-  "locus": "HSV_TK_polyA",
-  "id": "HSV_TK_polyA",
+  "name": "HSV TK polyA signal",
+  "synonyms": ["HSV TK poly(A) signal", "HSV thymidine kinase polyA signal"],
   "description": "Poly(A) signal of the herpes simplex virus thymidine kinase gene, used to finish mRNAs in mammalian cells. This is the form vectors such as pEGFP carry, one G shorter than in the virus genome.",
-  "molecule_type": "DNA",
-  "part_type": "terminator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "terminator",
+  "hosts": ["mammalian"],
+  "genbank_type": "terminator",
+  "note": "About 70 nucleotides downstream of the stop codon (McKnight 1980). It reads GG at positions 30-31 where the virus genome has GGG.",
+  "role": "SO:0000141",
+  "records": ["GenBank:L19899"],
+  "molecule": "DNA",
   "sequence": "CGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTC",
-  "references": [
-    {
-      "authors": "McKnight SL",
-      "title": "The nucleotide sequence and transcript map of the herpes simplex virus thymidine kinase gene.",
-      "journal": "Nucleic Acids Res. 1980;8(24):5949-64",
-      "pubmed_id": "6258156",
-      "comment": "doi:10.1093/nar/8.24.5949"
-    }
-  ],
+  "sequence_source": "L19899 (cosmid cloning vector pTCF; Pan et al. 1994, submitted 1993) complement(3637..3684), identical over 48 bp: the oldest exact GenBank deposit; the Clontech pGFP vectors (U19276-U19280, 1995) and pEGFP vectors (U55761, U55763, 1996) carry it too. No HSV-1 record holds it: the thymidine kinase gene record V00470 (McKnight 1980) 1482..1530 has one G more (the part HSV TK polyA signal (genomic)).",
   "features": [
     {
-      "type": "terminator",
-      "start": 0,
-      "end": 48,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "HSV TK polyA signal"
-        ],
-        "synonym": [
-          "HSV TK poly(A) signal",
-          "HSV thymidine kinase polyA signal"
-        ],
-        "note": [
-          "About 70 nucleotides downstream of the stop codon (McKnight 1980). It reads GG at positions 30-31 where the virus genome has GGG."
-        ],
-        "db_xref": [
-          "SO:0000141",
-          "GenBank:L19899"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "polyA signal",
       "type": "regulatory",
       "start": 4,
       "end": 10,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "polyA signal"
-        ],
-        "parent": [
-          "HSV TK polyA signal"
-        ],
-        "regulatory_class": [
-          "polyA_signal_sequence"
-        ],
-        "note": [
-          "The poly(A) signal AATAAA."
-        ],
-        "db_xref": [
-          "SO:0000551"
-        ]
-      }
+      "regulatory_class": "polyA_signal_sequence",
+      "note": "The poly(A) signal AATAAA.",
+      "role": "SO:0000551"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "L19899 (cosmid cloning vector pTCF; Pan et al. 1994, submitted 1993) complement(3637..3684), identical over 48 bp: the oldest exact GenBank deposit; the Clontech pGFP vectors (U19276-U19280, 1995) and pEGFP vectors (U55761, U55763, 1996) carry it too. No HSV-1 record holds it: the thymidine kinase gene record V00470 (McKnight 1980) 1482..1530 has one G more (the part HSV TK polyA signal (genomic))."
-  },
-  "functional_claims": []
+  "references": ["pmid:6258156"]
 }

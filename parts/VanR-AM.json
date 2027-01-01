@@ -1,186 +1,76 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "VanR-AM",
-  "locus": "VanR-AM",
-  "id": "VanR-AM",
+  "name": "VanR-AM",
+  "synonyms": ["VanRAM", "VanR (Marionette)"],
   "description": "Improved form of the repressor VanR, made for E. coli. It keeps the promoter PVanCC off until vanillate (vanillic acid) is added. It also works in Zymomonas and is part of the Marionette strains, which carry it in their genome.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "regulator",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "variant_of": "VanR",
+    "cognate": ["PVanCC"]
   },
+  "genbank_type": "CDS",
+  "note": "VanR with three changes, evolved for a better sensor.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AYJ72236.1", "GenBank:MH101730"],
+  "variant_rationale": "VanR-AM is the evolved form that E. coli vectors and the Marionette strains carry; its three changes set it apart from the natural repressor.",
+  "molecule": "protein",
   "sequence": "MDMPRIKPGQRVMMALRKMIASGEIKSGERIAEIPTAAALGVSRMPVRIALRSLEQEGLVVRLGARGYAARGVSSDQIRDAIEVRGVLEGFAARRLAERGMTAETHARFVVLIAEGEALFAAGRLNGEDLDRYAAYNQAFHDTLVSAAGNGAVESALARNGFEPFAAAGALALDLMDLSAEYEHLLAAHRQHQAVLDAVSCGDAEGAERIMRDHALAAIRNAKVFEAAASAGAPLGAAWSIRAD",
-  "references": [
-    {
-      "authors": "Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA",
-      "title": "Escherichia coli \"Marionette\" strains with 12 highly optimized small-molecule sensors.",
-      "journal": "Nat Chem Biol. 2019;15(2):196-204",
-      "pubmed_id": "30478458",
-      "comment": "doi:10.1038/s41589-018-0168-3"
-    },
-    {
-      "authors": "Behrendt G",
-      "title": "Seven inducible promoters for Zymomonas mobilis.",
-      "journal": "Microb Cell Fact. 2026;25(1)",
-      "pubmed_id": "42098833",
-      "comment": "doi:10.1186/s12934-026-03013-x"
-    }
-  ],
+  "sequence_source": "GenBank MH101730 (cloning vector pAJM.773) 1092..1826, protein AYJ72236.1, the whole 244 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 244,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "VanR-AM"
-        ],
-        "synonym": [
-          "VanRAM",
-          "VanR (Marionette)"
-        ],
-        "note": [
-          "VanR with three changes, evolved for a better sensor."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AYJ72236.1",
-          "GenBank:MH101730"
-        ],
-        "cognate": [
-          "PVanCC"
-        ],
-        "variant_of": [
-          "VanR"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
+      "name": "I49 (T in VanR)",
       "type": "misc_feature",
       "start": 48,
       "end": 49,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "I49 (T in VanR)"
-        ],
-        "parent": [
-          "VanR-AM"
-        ],
-        "note": [
-          "Ile here, Thr in VanR."
-        ]
-      }
+      "note": "Ile here, Thr in VanR."
     },
     {
+      "name": "V111 (A in VanR)",
       "type": "misc_feature",
       "start": 110,
       "end": 111,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "V111 (A in VanR)"
-        ],
-        "parent": [
-          "VanR-AM"
-        ],
-        "note": [
-          "Val here, Ala in VanR."
-        ]
-      }
+      "note": "Val here, Ala in VanR."
     },
     {
+      "name": "S179 (P in VanR)",
       "type": "misc_feature",
       "start": 178,
       "end": 179,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "S179 (P in VanR)"
-        ],
-        "parent": [
-          "VanR-AM"
-        ],
-        "note": [
-          "Ser here, Pro in VanR."
-        ]
-      }
+      "note": "Ser here, Pro in VanR."
     }
   ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MH101730 (cloning vector pAJM.773) 1092..1826, protein AYJ72236.1, the whole 244 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "ecoli",
       "type": "application",
-      "label": "It belongs to the Marionette set of 12 sensors for E. coli with more than 100-fold induction.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30478458",
-        "quote": "12 high-performance sensors that exhibit >100-fold induction with low background and cross-reactivity",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/s41589-018-0168-3"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "It belongs to the Marionette set of 12 sensors for E. coli with more than 100-fold induction.",
+      "paper": "pmid:30478458",
+      "quote": "12 high-performance sensors that exhibit >100-fold induction with low background and cross-reactivity",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "zymomonas",
       "type": "host_range",
-      "label": "VanR-AM with PVanCC works in Zymomonas mobilis.",
+      "says": "VanR-AM with PVanCC works in Zymomonas mobilis.",
       "value": {
-        "hosts": [
-          "Zymomonas mobilis"
-        ]
+        "hosts": ["Zymomonas mobilis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "42098833",
-        "quote": "VanRAM-PvanCC and CinRAM-Pcin are particularly promising for broad use in the Z. mobilis community",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1186/s12934-026-03013-x"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:42098833",
+      "quote": "VanRAM-PvanCC and CinRAM-Pcin are particularly promising for broad use in the Z. mobilis community",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
-  "variant_rationale": "VanR-AM is the evolved form that E. coli vectors and the Marionette strains carry; its three changes set it apart from the natural repressor."
+  "references": ["pmid:30478458", "pmid:42098833"]
 }

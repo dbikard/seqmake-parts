@@ -1,135 +1,53 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "repL",
-  "locus": "repL",
-  "id": "repL",
+  "name": "repL",
+  "synonyms": ["repL"],
   "description": "Probable replication protein of pIM13, a small plasmid from Bacillus subtilis also used in Clostridium shuttle vectors such as pMTL85151. pIM13 is kept at about 200 copies in B. subtilis and 30 in Staphylococcus aureus.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "replication",
+  "hosts": ["bacillus", "staphylococcus", "clostridia"],
+  "genbank_type": "CDS",
+  "note": "Putative replication protein.",
+  "records": ["UniProt:P13968", "NCBI:AAA98135.1"],
+  "papers": ["pmid:3087948"],
+  "molecule": "protein",
   "sequence": "MKERYGTVYKGSQRLIDEESGEVIEVDKLYRKQTSGNFVKAYIVQLISMLDMIGGKKLKIVNYILDNVHLSNNTMIATTREIAKATGTSLQTVITTLKILEEGNIIKRKTGVLMLNPELLMRGDDQKQKYLLLEFGNFEQEANEID",
-  "references": [
-    {
-      "authors": "Monod M, Denoya C, Dubnau D",
-      "title": "Sequence and properties of pIM13, a macrolide-lincosamide-streptogramin B resistance plasmid from Bacillus subtilis.",
-      "journal": "J Bacteriol. 1986;167(1):138-47",
-      "pubmed_id": "3087948",
-      "comment": "doi:10.1128/jb.167.1.138-147.1986"
-    },
-    {
-      "authors": "Yu M, Du Y, Jiang W, Chang WL, Yang ST, Tang IC",
-      "title": "Effects of different replicons in conjugative plasmids on transformation efficiency, plasmid stability, gene expression and n-butanol biosynthesis in Clostridium tyrobutyricum.",
-      "journal": "Appl Microbiol Biotechnol. 2012;93(2):881-9",
-      "pubmed_id": "22139042",
-      "comment": "doi:10.1007/s00253-011-3736-y"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 146,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "repL"
-        ],
-        "synonym": [
-          "repL"
-        ],
-        "db_xref": [
-          "UniProt:P13968",
-          "NCBI:AAA98135.1"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "Putative replication protein."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacillus",
-    "staphylococcus",
-    "clostridia"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "M13761 (Bacillus subtilis plasmid pIM13, complete sequence; Monod et al. 1986) protein AAA98135.1, identical over 146 aa. UniProt:P13968 has the same sequence; M13761 is the oldest deposit behind that entry."
-  },
-  "functional_claims": [
+  "sequence_source": "M13761 (Bacillus subtilis plasmid pIM13, complete sequence; Monod et al. 1986) protein AAA98135.1, identical over 146 aa. UniProt:P13968 has the same sequence; M13761 is the oldest deposit behind that entry.",
+  "statements": [
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "The plasmid pIM13 has about 200 copies in Bacillus subtilis and 30 in Staphylococcus aureus.",
+      "says": "The plasmid pIM13 has about 200 copies in Bacillus subtilis and 30 in Staphylococcus aureus.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis",
-          "Staphylococcus aureus"
-        ]
+        "hosts": ["Bacillus subtilis", "Staphylococcus aureus"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "3087948",
-        "doi": "10.1128/jb.167.1.138-147.1986",
-        "quote": "The copy number of this plasmid was about 200 in B. subtilis and 30 in Staphylococcus aureus.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:3087948",
+      "quote": "The copy number of this plasmid was about 200 in B. subtilis and 30 in Staphylococcus aureus.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Gives copy numbers in both hosts.",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "works_in_clostridia",
       "type": "host_range",
-      "label": "pMTL85151, which has the pIM13 replicon, was used in Clostridium tyrobutyricum.",
+      "says": "pMTL85151, which has the pIM13 replicon, was used in Clostridium tyrobutyricum.",
       "value": {
-        "hosts": [
-          "Clostridium tyrobutyricum"
-        ]
+        "hosts": ["Clostridium tyrobutyricum"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "22139042",
-        "doi": "10.1007/s00253-011-3736-y",
-        "quote": "In this study, C. tyrobutyricum was used as a host to produce n-butanol by expressing adhE2 gene under the control of a native thiolase promoter using four different conjugative plasmids (pMTL82151, 83151, 84151, and 85151) each with a different replicon (pBP1 from C. botulinum NCTC2916, pCB102 from C. butyricum, pCD6 from Clostridium difficile, and pIM13 from Bacillus subtilis).",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:22139042",
+      "quote": "In this study, C. tyrobutyricum was used as a host to produce n-butanol by expressing adhE2 gene under the control of a native thiolase promoter using four different conjugative plasmids (pMTL82151, 83151, 84151, and 85151) each with a different replicon (pBP1 from C. botulinum NCTC2916, pCB102 from C. butyricum, pCD6 from Clostridium difficile, and pIM13 from Bacillus subtilis).",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "one more Clostridium species in which the replicon was used",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:3087948", "pmid:22139042"],
   "uniprot_import": {
     "fetched": "2026-12-01",
     "accession": "UniProt:P13968",

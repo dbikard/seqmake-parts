@@ -303,8 +303,7 @@ def add_numbers(g: Graph, cu: URIRef, kind: str, val: dict) -> None:
 def add_functional_claims(g: Graph, part: dict) -> int:
     """Project a part's functional_claims (from its canonical JSON) into the graph
     in the nanopublication shape: each claim is an assertion node carrying its own
-    source + extraction provenance + the orthogonal trust axes (confidence,
-    usefulness) + its verification lifecycle (analysis_status / cross_checked), so
+    source, who wrote it, its confidence and its verification lifecycle (analysis_status / cross_checked), so
     the knowledge base self-describes its trust. Returns the number of claims emitted."""
     claims = read_part(part["slug"]).get("functional_claims", [])
     claims = [c for c in claims if not c.get("superseded_by")]    # replaced wordings stay in the JSON only
@@ -316,14 +315,10 @@ def add_functional_claims(g: Graph, part: dict) -> int:
         g.add((cu, CAT.claimType, Literal(c["type"])))
         g.add((cu, RDFS.label, Literal(c["label"])))
         g.add((cu, CAT.confidence, Literal(c["confidence"])))
-        # Verification lifecycle + the orthogonal usefulness axis (CLAIM-MODEL.md).
+        # Verification lifecycle (CLAIM-MODEL.md).
         g.add((cu, CAT.analysisStatus, Literal(c["analysis_status"])))
         g.add((cu, CAT.crossChecked,
                Literal(bool(c["cross_checked"]), datatype=XSD.boolean)))
-        if c.get("usefulness"):
-            g.add((cu, CAT.usefulness, Literal(c["usefulness"])))
-        if c.get("usefulness_rationale"):
-            g.add((cu, CAT.usefulnessRationale, Literal(c["usefulness_rationale"])))
         if c.get("last_checked"):
             g.add((cu, CAT.lastChecked, Literal(c["last_checked"], datatype=XSD.date)))
         if c.get("comment"):
@@ -363,10 +358,8 @@ def add_functional_claims(g: Graph, part: dict) -> int:
         act = PART[f"{part['slug']}_claim_{c['id']}_provenance"]
         g.add((cu, PROV.wasGeneratedBy, act))
         g.add((act, RDF.type, PROV.Activity))
-        for key, pred in (("method", CAT.method), ("agent", CAT.agent),
-                          ("from", CAT.fromDoc)):
-            if prov.get(key):
-                g.add((act, pred, Literal(prov[key])))
+        if prov.get("agent"):
+            g.add((act, CAT.agent, Literal(prov["agent"])))
     return len(claims)
 
 

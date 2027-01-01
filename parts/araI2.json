@@ -1,111 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "araI2",
-  "locus": "araI2",
-  "id": "araI2",
+  "name": "araI2",
+  "synonyms": ["araI2 half-site", "AraC I2 half-site"],
   "description": "The second of the two neighbouring AraC sites that switch on the E. coli araBAD promoter when arabinose is present. It lies next to araI1 and slightly overlaps the -35 box of the promoter.",
-  "molecule_type": "DNA",
-  "part_type": "operator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "operator",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["araC"]
   },
+  "genbank_type": "protein_bind",
+  "note": "araI2: the 17 bp AraC half-site I2 of the E. coli araBAD promoter (Dhiman & Schleif 2000: 'the I2 half-site (TAGCGGATCCTACCTGA)'), 4 bp downstream of araI1 in direct repeat; it overlaps the pBAD -35 region by 4 bases.",
+  "role": "SO:0000057",
+  "records": ["GenBank:J01641"],
+  "papers": ["pmid:10960090", "pmid:8428590", "pmid:20491933"],
+  "molecule": "DNA",
   "sequence": "TAGCGGATCCTACCTGA",
-  "references": [
-    {
-      "authors": "Dhiman A, Schleif R",
-      "title": "Recognition of overlapping nucleotides by AraC and the sigma subunit of RNA polymerase.",
-      "journal": "J Bacteriol. 2000;182(18):5076-5081",
-      "pubmed_id": "10960090",
-      "comment": "doi:10.1128/JB.182.18.5076-5081.2000"
-    },
-    {
-      "authors": "Carra JH, Schleif RF",
-      "title": "Variation of half-site organization and DNA looping by AraC protein.",
-      "journal": "EMBO J. 1993;12(1):35-44",
-      "pubmed_id": "8428590",
-      "comment": "doi:10.1002/j.1460-2075.1993.tb05629.x"
-    },
-    {
-      "authors": "Schleif R",
-      "title": "AraC protein, regulation of the l-arabinose operon in Escherichia coli, and the light switch mechanism of AraC action.",
-      "journal": "FEMS Microbiol Rev. 2010;34(5):779-796",
-      "pubmed_id": "20491933",
-      "comment": "doi:10.1111/j.1574-6976.2010.00226.x"
-    },
-    {
-      "authors": "Lobell RB, Schleif RF",
-      "title": "DNA looping and unlooping by AraC protein.",
-      "journal": "Science. 1990;250(4980):528-32",
-      "pubmed_id": "2237403",
-      "comment": "doi:10.1126/science.2237403"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_bind",
-      "start": 0,
-      "end": 17,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "araI2"
-        ],
-        "synonym": [
-          "araI2 half-site",
-          "AraC I2 half-site"
-        ],
-        "note": [
-          "araI2: the 17 bp AraC half-site I2 of the E. coli araBAD promoter (Dhiman & Schleif 2000: 'the I2 half-site (TAGCGGATCCTACCTGA)'), 4 bp downstream of araI1 in direct repeat; it overlaps the pBAD -35 region by 4 bases."
-        ],
-        "db_xref": [
-          "SO:0000057",
-          "GenBank:J01641"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "regulated_by": [
-          "AraC"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "J01641 (E. coli araBAD promoter region and araC) 1238..1254, identical over 17 bp; the sequence printed by Dhiman & Schleif 2000."
-  },
-  "functional_claims": [
+  "sequence_source": "J01641 (E. coli araBAD promoter region and araC) 1238..1254, identical over 17 bp; the sequence printed by Dhiman & Schleif 2000.",
+  "statements": [
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "With arabinose, AraC of E. coli moves onto this site, next to araI1, and the araBAD promoter is switched on.",
+      "says": "With arabinose, AraC of E. coli moves onto this site, next to araI1, and the araBAD promoter is switched on.",
       "value": {
         "activator": "AraC"
       },
-      "source": {
-        "pmid": "2237403",
-        "doi": "10.1126/science.2237403",
-        "quote": "The addition of arabinose, which induces the operon, breaks the loop, and shifts the interactions from the distal araO2 site to the previously unoccupied half of the araI site.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:2237403",
+      "quote": "The addition of arabinose, which induces the operon, breaks the loop, and shifts the interactions from the distal araO2 site to the previously unoccupied half of the araI site.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:10960090", "pmid:8428590", "pmid:20491933", "pmid:2237403"]
 }

@@ -1,165 +1,78 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "xylE",
-  "locus": "xylE",
-  "id": "xylE",
+  "name": "XylE",
+  "synonyms": ["xylE", "catechol 2,3-dioxygenase", "C23O", "metapyrocatechase"],
   "description": "Reporter enzyme that turns colonies yellow within seconds when they are sprayed with catechol. It is used to measure promoters in bacteria such as Streptomyces and Bacillus, and it also works in E. coli.",
-  "molecule_type": "protein",
-  "part_type": "reporter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "reporter",
+  "hosts": ["e_coli", "bacillus", "streptomyces"],
+  "genbank_type": "CDS",
+  "note": "Catechol 2,3-dioxygenase of the Pseudomonas putida TOL plasmid.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P06622"],
+  "molecule": "protein",
   "sequence": "MNKGVMRPGHVQLRVLDMSKALEHYVELLGLIEMDRDDQGRVYLKAWTEVDKFSLVLREADEPGMDFMGFKVVDEDALRQLERDLMAYGCAVEQLPAGELNSCGRRVRFQAPSGHHFELYADKEYTGKWGLNDVNPEAWPRDLKGMAAVRFDHALMYGDELPATYDLFTKVLGFYLAEQVLDENGTRVAQFLSLSTKAHDVAFIHHPEKGRLHHVSFHLETWEDLLRAADLISMTDTSIDIGPTRHGLTHGKTIYFFDPSGNRNEVFCGGDYNYPDHKPVTWTTDQLGKAIFYHDRILNERFMTVLT",
-  "references": [
-    {
-      "authors": "Zukowski MM, Gaffney DF, Speck D, Kauffmann M, Findeli A, Wisecup A, Lecocq JP",
-      "title": "Chromogenic identification of genetic regulatory signals in Bacillus subtilis based on expression of a cloned Pseudomonas gene.",
-      "journal": "Proc Natl Acad Sci U S A. 1983;80(4):1101-5",
-      "pubmed_id": "6405380",
-      "comment": "doi:10.1073/pnas.80.4.1101"
-    },
-    {
-      "authors": "Luo Y, Zhang L, Barton KW, Zhao H",
-      "title": "Systematic Identification of a Panel of Strong Constitutive Promoters from Streptomyces albus.",
-      "journal": "ACS Synth Biol. 2015;4(9):1001-10",
-      "pubmed_id": "25924180",
-      "comment": "doi:10.1021/acssynbio.5b00016"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 307,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "XylE"
-        ],
-        "synonym": [
-          "xylE",
-          "catechol 2,3-dioxygenase",
-          "C23O",
-          "metapyrocatechase"
-        ],
-        "note": [
-          "Catechol 2,3-dioxygenase of the Pseudomonas putida TOL plasmid."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P06622"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "bacillus",
-    "streptomyces"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P06622 (XYLE1_PSEPU), the whole 307 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P06622 (XYLE1_PSEPU), the whole 307 aa.",
+  "statements": [
     {
       "id": "detection",
       "type": "detection",
-      "label": "Colonies that make the enzyme turn yellow within seconds after a spray of catechol.",
+      "says": "Colonies that make the enzyme turn yellow within seconds after a spray of catechol.",
       "value": {
         "substrate": "catechol",
         "color": "yellow"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6405380",
-        "doi": "10.1073/pnas.80.4.1101",
-        "quote": "colonies of cells that express xylE become yellow within seconds after selection plates are sprayed with catechol, a colorless substrate that is converted by CatO2ase to the yellow product, 2-hydroxymuconic semialdehyde.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:6405380",
+      "quote": "colonies of cells that express xylE become yellow within seconds after selection plates are sprayed with catechol, a colorless substrate that is converted by CatO2ase to the yellow product, 2-hydroxymuconic semialdehyde.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "the assay the part is used for",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "reporter",
       "type": "application",
-      "label": "The enzyme was used in Streptomyces to compare the strength of 32 promoters.",
+      "says": "The enzyme was used in Streptomyces to compare the strength of 32 promoters.",
       "value": {
         "host": "Streptomyces"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "25924180",
-        "doi": "10.1021/acssynbio.5b00016",
-        "quote": "These 32 promoters were cloned and characterized using a streptomycete reporter gene, xylE, encoding catechol 2,3-dioxygenase.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:25924180",
+      "quote": "These 32 promoters were cloned and characterized using a streptomycete reporter gene, xylE, encoding catechol 2,3-dioxygenase.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "shows its use as a promoter reporter in Streptomyces",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "In Bacillus subtilis the enzyme appears only when a promoter is cloned in front of its gene, so it serves to find promoters.",
+      "says": "In Bacillus subtilis the enzyme appears only when a promoter is cloned in front of its gene, so it serves to find promoters.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis"
-        ]
+        "hosts": ["Bacillus subtilis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6405380",
-        "doi": "10.1073/pnas.80.4.1101",
-        "quote": "Although xylE is functionally expressed in E. coli, CatO2ase is not detected in B. subtilis unless a fragment of DNA capable of promoting gene expression is ligated into a cleavage site on pTG402 upstream from xylE.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:6405380",
+      "quote": "Although xylE is functionally expressed in E. coli, CatO2ase is not detected in B. subtilis unless a fragment of DNA capable of promoting gene expression is ligated into a cleavage site on pTG402 upstream from xylE.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "shows that the gene has no expression of its own in B. subtilis",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:6405380", "pmid:25924180"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P06622",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 146
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -206,13 +119,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P06622",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 146
-  }
+  ]
 }

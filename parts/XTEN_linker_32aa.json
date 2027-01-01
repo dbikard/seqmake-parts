@@ -1,159 +1,70 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "XTEN_linker_32aa",
-  "locus": "XTEN_linker_32aa",
-  "id": "XTEN_linker_32aa",
+  "name": "XTEN linker (32 aa)",
+  "synonyms": ["SGGSx2-XTEN-SGGSx2 linker", "(SGGS)2-XTEN-(SGGS)2 linker", "32-aa XTEN linker", "SGGSSGGSSGSETPGTSESATPESSGGSSGGS"],
   "description": "Linker of 32 residues between the deaminase and Cas9 of many base editors. It is the 16-residue XTEN linker with two SGGS repeats on each side. A cytosine base editor with it edited as well as, or slightly better than, one with the shorter linker, depending on the site.",
-  "molecule_type": "protein",
-  "part_type": "linker_cleavage",
-  "subtypes": [
-    "linker"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "linker_cleavage",
+  "subtypes": ["linker"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "XTEN_linker",
+    "component": ["XTEN_linker"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Two SGGS repeats, the 16-residue XTEN linker, two SGGS repeats.",
+  "role": "SO:0000417",
+  "records": ["GenBank:OM472563"],
+  "variant_rationale": "The long form, used in many base editors, and measured against the short one.",
+  "molecule": "protein",
   "sequence": "SGGSSGGSSGSETPGTSESATPESSGGSSGGS",
-  "references": [
-    {
-      "authors": "Komor AC, Zhao KT, Packer MS, Gaudelli NM, Waterbury AL, Koblan LW, Kim YB, Badran AH, Liu DR",
-      "title": "Improved base excision repair inhibition and bacteriophage Mu Gam protein yields C:G-to-T:A base editors with higher efficiency and product purity.",
-      "journal": "Sci Adv. 2017;3(8):eaao4774",
-      "pubmed_id": "28875174",
-      "comment": "doi:10.1126/sciadv.aao4774"
-    },
-    {
-      "authors": "Komor AC, Kim YB, Packer MS, Zuris JA, Liu DR",
-      "title": "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage.",
-      "journal": "Nature. 2016;533(7603):420-4",
-      "pubmed_id": "27096365",
-      "comment": "doi:10.1038/nature17946"
-    }
-  ],
+  "sequence_source": "GenBank OM472563.1 (vector hyABE8e-SpRY) 5510..5605, which encodes these 32 aa exactly. Same sequence in MN735463.1 875..970 and 1469..1564.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 32,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "XTEN linker (32 aa)"
-        ],
-        "synonym": [
-          "SGGSx2-XTEN-SGGSx2 linker",
-          "(SGGS)2-XTEN-(SGGS)2 linker",
-          "32-aa XTEN linker",
-          "SGGSSGGSSGSETPGTSESATPESSGGSSGGS"
-        ],
-        "note": [
-          "Two SGGS repeats, the 16-residue XTEN linker, two SGGS repeats."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "GenBank:OM472563"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "variant_of": [
-          "XTEN linker (16 aa)"
-        ],
-        "component": [
-          "XTEN linker (16 aa)"
-        ]
-      }
-    },
-    {
+      "name": "16-residue XTEN core",
       "type": "misc_feature",
       "start": 8,
       "end": 24,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "16-residue XTEN core"
-        ],
-        "parent": [
-          "XTEN linker (32 aa)"
-        ],
-        "note": [
-          "The XTEN linker (16 aa)."
-        ]
-      }
+      "note": "The XTEN linker (16 aa)."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank OM472563.1 (vector hyABE8e-SpRY) 5510..5605, which encodes these 32 aa exactly. Same sequence in MN735463.1 875..970 and 1469..1564."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "editing",
       "type": "application",
-      "label": "Lengthening the linker between APOBEC1 and Cas9 nickase from 16 to 32 residues raised C-to-T editing at the HEK2 site 1.2-fold in human HEK293T cells.",
+      "says": "Lengthening the linker between APOBEC1 and Cas9 nickase from 16 to 32 residues raised C-to-T editing at the HEK2 site 1.2-fold in human HEK293T cells.",
       "value": {
         "from_aa": 16,
         "to_aa": 32,
         "fold": 1.2,
         "site": "HEK2"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "28875174",
-        "doi": "10.1126/sciadv.aao4774",
-        "quote": "Increasing the rAPOBEC1-Cas9n(D10A) linker from 16 amino acids (BE3) to 32 amino acids (BE3C) elevated C-to-T editing efficiencies an average of 1.2 ± 0.1–fold at the HEK2 locus",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:28875174",
+      "quote": "Increasing the rAPOBEC1-Cas9n(D10A) linker from 16 amino acids (BE3) to 32 amino acids (BE3C) elevated C-to-T editing efficiencies an average of 1.2 ± 0.1–fold at the HEK2 locus",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "when to choose it over the short form",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "preference",
       "type": "biophysics",
-      "label": "The longer linker made the editor less partial to one cytosine of the window over another, at the same site.",
+      "says": "The longer linker made the editor less partial to one cytosine of the window over another, at the same site.",
       "value": {
         "C6_over_C4_16aa": 2.6,
         "C6_over_C4_32aa": 1.8
       },
-      "ontology": {},
-      "source": {
-        "pmid": "28875174",
-        "doi": "10.1126/sciadv.aao4774",
-        "quote": "extending this linker led to a reduction in preferential editing",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:28875174",
+      "quote": "extending this linker led to a reduction in preferential editing",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "affects which bases are edited",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
-  "variant_rationale": "The long form, used in many base editors, and measured against the short one."
+  "references": ["pmid:28875174", "pmid:27096365"]
 }

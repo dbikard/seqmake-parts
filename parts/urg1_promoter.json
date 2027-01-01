@@ -1,105 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "urg1_promoter",
-  "locus": "urg1_promoter",
-  "id": "urg1_promoter",
+  "name": "urg1 promoter (S. pombe)",
+  "synonyms": ["Purg1", "uracil-inducible promoter urg1"],
   "description": "Promoter from fission yeast (Schizosaccharomyces pombe) that uracil in the medium switches on within half an hour, much faster than the nmt1 promoter. Without uracil it still leaks, and more so away from its own place in the genome.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["yeast"],
+  "genbank_type": "promoter",
+  "role": "SO:0000167",
+  "records": ["GenBank:EU689038.1"],
+  "papers": ["pmid:18197241", "pmid:18729046"],
+  "molecule": "DNA",
   "sequence": "CTCGATTAGCGTGACACGGATTATTATTTTTATATCCTACGTAAAAAAGAATTTCGAACTAGAATGTGTGGCAAACGCCTTCACTACTGACTATTACGAATTGTATAAATACAAAGCCGTGGAAATAGAAACCATCTTTTCGATCGTTCTTTGAATACTTGTAAGAATGATGTTCTATTCTTTTCCTGTAAATGGGAATATTTGCTTACTGACATCAACCAATTCCAATTGTTTACATTACAAAAAAATTTTTTTTCTTCTAAACAATGACTTGCGTCGGCTATTGCCCGCGGTAGCGCCGCTCGAGAACATGCGTGCACGACCCTTCCCCGCGACTTCGTAAGGTCTAAGAAGGCGCAACGATGTAAACAAGGTATTGTTTTCGGTTCGCTGACGAGGAAGTGCCCGCGGCAAGTCCGCGTGGTATCTGGTATCATGCGAGCTAGCGCTTTCATTGATAGTATCTGGAAGGCTATAAATAAGGGAGGAAATCCATACGGTTCAACATCAATTGCAAAGGTTTCATTCATTACTTTAGCTGCCTTACTCAATTCACTTTGTTTAAAGGCTAATTTTGTGAAACGAATTTCTTTCTACCCATTGAACATTCGTTTGTCATTTTTCTTGTTGTTTTACTTATCCGTTTTCTTCAATTACTAAATTAGAACTAATTCAATATGCTTGCCACTGAACAAAG",
-  "references": [
-    {
-      "authors": "Watt S, Mata J, López-Maury L, Marguerat S, Burns G, Bähler J",
-      "title": "urg1: a uracil-regulatable promoter system for fission yeast with short induction and repression times.",
-      "journal": "PLoS One. 2008;3(1):e1428",
-      "pubmed_id": "18197241",
-      "comment": "doi:10.1371/journal.pone.0001428"
-    },
-    {
-      "authors": "Noguchi C, Garabedian MV, Malik M, Noguchi E",
-      "title": "A vector system for genomic FLAG epitope-tagging in Schizosaccharomyces pombe.",
-      "journal": "Biotechnol J. 2008;3(9-10):1280-5",
-      "pubmed_id": "18729046",
-      "comment": "doi:10.1002/biot.200800140"
-    },
-    {
-      "authors": "Watson AT, Daigaku Y, Mohebi S, Etheridge TJ, Chahwan C, Murray JM, Carr AM",
-      "title": "Optimisation of the Schizosaccharomyces pombe urg1 expression system.",
-      "journal": "PLoS One. 2013;8(12):e83800",
-      "pubmed_id": "24376751",
-      "comment": "doi:10.1371/journal.pone.0083800"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 697,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "urg1 promoter (S. pombe)"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:EU689038.1"
-        ],
-        "synonym": [
-          "Purg1",
-          "uracil-inducible promoter urg1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "yeast"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank EU689038.1 (S. pombe FLAG-tagging vector with the urg1 promoter; 2008) 3870..4566, identical over 697 bp. Same bases in the S. pombe 972 genome, NC_003424.3."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank EU689038.1 (S. pombe FLAG-tagging vector with the urg1 promoter; 2008) 3870..4566, identical over 697 bp. Same bases in the S. pombe 972 genome, NC_003424.3.",
+  "statements": [
     {
       "id": "speed",
       "type": "inducer",
-      "label": "In Schizosaccharomyces pombe the transcript peaks within 30 minutes after uracil is added and falls as fast after it is removed.",
+      "says": "In Schizosaccharomyces pombe the transcript peaks within 30 minutes after uracil is added and falls as fast after it is removed.",
       "value": {
         "inducer": "uracil"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18197241",
-        "quote": "Maximal Purg1-pom1 induction was reached within 10 minutes, which was ∼2.2-fold higher than pom1 expression levels driven from its own promoter",
-        "quote_source": "primary",
-        "section": "Results and Discussion",
-        "doi": "10.1371/journal.pone.0001428"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:18197241",
+      "quote": "Maximal Purg1-pom1 induction was reached within 10 minutes, which was ∼2.2-fold higher than pom1 expression levels driven from its own promoter",
+      "section": "Results and Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "its main advantage",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "strength",
       "type": "strength",
-      "label": "Switched on or off, it gives less transcript than the full nmt1 promoter and more than nmt81.",
+      "says": "Switched on or off, it gives less transcript than the full nmt1 promoter and more than nmt81.",
       "value": {
         "compared_with": [
           {
@@ -114,56 +48,28 @@
         "host": "Schizosaccharomyces pombe",
         "readout": "transcript"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "18197241",
-        "quote": "Under induced conditions, Purg1-pom1 was ∼3.5-fold more expressed than P81nmt-pom1 but ∼3.5-fold lower expressed than P3nmt1-pom1.",
-        "quote_source": "primary",
-        "section": "Results and Discussion",
-        "doi": "10.1371/journal.pone.0001428"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:18197241",
+      "quote": "Under induced conditions, Purg1-pom1 was ∼3.5-fold more expressed than P81nmt-pom1 but ∼3.5-fold lower expressed than P3nmt1-pom1.",
+      "section": "Results and Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how strong it is",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "leak",
       "type": "caveat",
-      "label": "Without uracil it still leaks; away from its own locus in Schizosaccharomyces pombe it leaks more.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "24376751",
-        "quote": "attempts to reproduce this ectopically resulted in a significant increase in \"OFF-state\" transcription, severely limiting the dynamic range",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1371/journal.pone.0083800"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Without uracil it still leaks; away from its own locus in Schizosaccharomyces pombe it leaks more.",
+      "paper": "pmid:24376751",
+      "quote": "attempts to reproduce this ectopically resulted in a significant increase in \"OFF-state\" transcription, severely limiting the dynamic range",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "not a tight switch",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:18197241", "pmid:18729046", "pmid:24376751"]
 }

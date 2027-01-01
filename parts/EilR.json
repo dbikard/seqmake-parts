@@ -1,156 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "EilR",
-  "locus": "EilR",
-  "id": "EilR",
+  "name": "EilR",
+  "synonyms": ["Jungle Express repressor"],
   "description": "Repressor of the Jungle Express system for bacteria, from Enterobacter lignolyticus. It keeps promoters with its operator, such as PJExD, off until you add a very small amount of the dye crystal violet. The system works in many Gram-negative bacteria.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "regulator",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "cognate": ["eilO", "PJExD"]
   },
+  "genbank_type": "CDS",
+  "note": "Multidrug-binding repressor.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AXQ05174.1", "GenBank:MH668001"],
+  "molecule": "protein",
   "sequence": "MGYLNREERRETIMQAAMRVALDQGFTGMTVRNIATAAGVAAGQVHHHFTSSGELKSQAFIRVIREMMDLQRLSRTAGWREQLFSALGSEDGRLEPYIRLWRQAQLLADSDPEIKSAYLLTMNLWHDEAVRIIRAGHAAGEFTLRDSAENIAWRLISLVCGLDGIYVLGMPEVDDAAFTRHLQHVIQLELFS",
-  "references": [
-    {
-      "authors": "Ruegg TL, Pereira JH, Chen JC, DeGiovanni A, Novichkov P, Mutalik VK, Tomaleri GP, Singer SW, Hillson NJ, Simmons BA, Adams PD, Thelen MP",
-      "title": "Jungle Express is a versatile repressor system for tight transcriptional control.",
-      "journal": "Nat Commun. 2018;9(1):3617",
-      "pubmed_id": "30190458",
-      "comment": "doi:10.1038/s41467-018-05857-3"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 192,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "EilR"
-        ],
-        "synonym": [
-          "Jungle Express repressor"
-        ],
-        "note": [
-          "Multidrug-binding repressor."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AXQ05174.1",
-          "GenBank:MH668001"
-        ],
-        "cognate": [
-          "eilO",
-          "PJExD"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank AXQ05174.1 (from MH668001) the whole 192 aa. Same protein in WRX36476.1 (vector pTn7-19-gE-PJExD-G, PP068195)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank AXQ05174.1 (from MH668001) the whole 192 aa. Same protein in WRX36476.1 (vector pTn7-19-gE-PJExD-G, PP068195).",
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "One micromolar crystal violet switches the promoters on over four orders of magnitude in E. coli.",
+      "says": "One micromolar crystal violet switches the promoters on over four orders of magnitude in E. coli.",
       "value": {
         "inducer": "crystal violet"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30190458",
-        "quote": "In E. coli, the engineered promoters exhibit minimal basal transcription and are inducible over four orders of magnitude by 1 µM crystal violet",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1038/s41467-018-05857-3"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30190458",
+      "quote": "In E. coli, the engineered promoters exhibit minimal basal transcription and are inducible over four orders of magnitude by 1 µM crystal violet",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "hosts",
       "type": "host_range",
-      "label": "Beyond E. coli the system works in Pseudomonas putida, Sinorhizobium meliloti and Caulobacter crescentus.",
+      "says": "Beyond E. coli the system works in Pseudomonas putida, Sinorhizobium meliloti and Caulobacter crescentus.",
       "value": {
-        "hosts": [
-          "Pseudomonas putida",
-          "Sinorhizobium meliloti",
-          "Caulobacter crescentus"
-        ]
+        "hosts": ["Pseudomonas putida", "Sinorhizobium meliloti", "Caulobacter crescentus"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30190458",
-        "quote": "we introduced the unmodified cassette comprising eilR and the suite of PJEx promoters into three non-enteric model proteobacteria: the metabolically versatile soil bacterium Pseudomonas putida KT244036; the N2-fixing plant symbiont Sinorhizobium meliloti Rm102137; and the aquatic oligotroph Caulobacter crescentus NA100038. In each of these hosts, EilR maintained its repressing capability and CV induced all of the examined promoters",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41467-018-05857-3"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:30190458",
+      "quote": "we introduced the unmodified cassette comprising eilR and the suite of PJEx promoters into three non-enteric model proteobacteria: the metabolically versatile soil bacterium Pseudomonas putida KT244036; the N2-fixing plant symbiont Sinorhizobium meliloti Rm102137; and the aquatic oligotroph Caulobacter crescentus NA100038. In each of these hosts, EilR maintained its repressing capability and CV induced all of the examined promoters",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "potency",
       "type": "ligand",
-      "label": "Crystal violet is the most potent inducer tested, with an EC50 of 120 nM.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "30190458",
-        "quote": "Since CV also displayed the highest potency (EC50 of 120 nM) and efficacy of all compounds tested",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1038/s41467-018-05857-3"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Crystal violet is the most potent inducer tested, with an EC50 of 120 nM.",
+      "paper": "pmid:30190458",
+      "quote": "Since CV also displayed the highest potency (EC50 of 120 nM) and efficacy of all compounds tested",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:30190458"]
 }

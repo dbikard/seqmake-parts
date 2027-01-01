@@ -1,61 +1,27 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "cI",
-  "locus": "cI",
-  "id": "cI",
+  "name": "cI",
+  "synonyms": ["lambda cI", "lambda repressor", "cI repressor"],
   "description": "The wild-type repressor of phage lambda, which keeps the lambda pL and pR promoters off. DNA damage inactivates it, heat does not: for expression turned on by heat, you want the cI857 form.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Two classic alleles, each with its own entry: cI857, temperature-sensitive (A67T), and cI ind1, not induced by DNA damage (E118K); and both together, cI857 ind1. Residues are counted from Met1; subtract one for the numbering without it (A66T, E117K).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03034", "NCBI:AAA96581.1"],
+  "molecule": "protein",
   "sequence": "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPELRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG",
-  "references": [
-    {
-      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
-      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
-      "journal": "J Mol Biol. 1982;162(4):729-773",
-      "pubmed_id": "6221115",
-      "comment": "doi:10.1016/0022-2836(82)90546-0"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 237,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "cI"
-        ],
-        "synonym": [
-          "lambda cI",
-          "lambda repressor",
-          "cI repressor"
-        ],
-        "note": [
-          "Two classic alleles, each with its own entry: cI857, temperature-sensitive (A67T), and cI ind1, not induced by DNA damage (E118K); and both together, cI857 ind1. Residues are counted from Met1; subtract one for the numbering without it (A66T, E117K)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P03034",
-          "NCBI:AAA96581.1"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "J02459 (bacteriophage lambda genome; Sanger et al. 1982) CDS complement(37227..37940), protein AAA96581.1, identical over 237 aa; identical to UniProt P03034."
+  "sequence_source": "J02459 (bacteriophage lambda genome; Sanger et al. 1982) CDS complement(37227..37940), protein AAA96581.1, identical over 237 aa; identical to UniProt P03034.",
+  "references": ["pmid:6221115"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P03034",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 168
   },
-  "functional_claims": [],
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -75,13 +41,5 @@
       "description": "H-T-H motif",
       "uniprot_type": "DNA binding"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P03034",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 168
-  }
+  ]
 }

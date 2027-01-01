@@ -1,124 +1,64 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "NmCas9",
-  "locus": "NmCas9",
-  "id": "NmCas9",
+  "name": "NmCas9",
+  "synonyms": ["Nme1Cas9", "NmeCas9", "Cas9 (N. meningitidis)"],
   "description": "Cas9 of Neisseria meningitidis, used to edit genes in human cells. It needs the PAM NNNNGATT next to its target, and its own guide RNA scaffold. Its sites differ from those of the usual S. pyogenes Cas9.",
-  "molecule_type": "protein",
-  "part_type": "editing",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "editing",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["NmCas9_sgRNA_scaffold"]
   },
+  "genbank_type": "CDS",
+  "note": "From strain 8013.",
+  "role": "SO:0000316",
+  "records": ["UniProt:C9X1G5"],
+  "molecule": "protein",
   "sequence": "MAAFKPNSINYILGLDIGIASVGWAMVEIDEEENPIRLIDLGVRVFERAEVPKTGDSLAMARRLARSVRRLTRRRAHRLLRTRRLLKREGVLQAANFDENGLIKSLPNTPWQLRAAALDRKLTPLEWSAVLLHLIKHRGYLSQRKNEGETADKELGALLKGVAGNAHALQTGDFRTPAELALNKFEKESGHIRNQRSDYSHTFSRKDLQAELILLFEKQKEFGNPHVSGGLKEGIETLLMTQRPALSGDAVQKMLGHCTFEPAEPKAAKNTYTAERFIWLTKLNNLRILEQGSERPLTDTERATLMDEPYRKSKLTYAQARKLLGLEDTAFFKGLRYGKDNAEASTLMEMKAYHAISRALEKEGLKDKKSPLNLSPELQDEIGTAFSLFKTDEDITGRLKDRIQPEILEALLKHISFDKFVQISLKALRRIVPLMEQGKRYDEACAEIYGDHYGKKNTEEKIYLPPIPADEIRNPVVLRALSQARKVINGVVRRYGSPARIHIETAREVGKSFKDRKEIEKRQEENRKDREKAAAKFREYFPNFVGEPKSKDILKLRLYEQQHGKCLYSGKEINLGRLNEKGYVEIDHALPFSRTWDDSFNNKVLVLGSENQNKGNQTPYEYFNGKDNSREWQEFKARVETSRFPRSKKQRILLQKFDEDGFKERNLNDTRYVNRFLCQFVADRMRLTGKGKKRVFASNGQITNLLRGFWGLRKVRAENDRHHALDAVVVACSTVAMQQKITRFVRYKEMNAFDGKTIDKETGEVLHQKTHFPQPWEFFAQEVMIRVFGKPDGKPEFEEADTLEKLRTLLAEKLSSRPEAVHEYVTPLFVSRAPNRKMSGQGHMETVKSAKRLDEGVSVLRVPLTQLKLKDLEKMVNREREPKLYEALKARLEAHKDDPAKAFAEPFYKYDKAGNRTQQVKAVRVEQVQKTGVWVRNHNGIADNATMVRVDVFEKGDKYYLVPIYSWQVAKGILPDRAVVQGKDEEDWQLIDDSFNFKFSLHPNDLVEVITKKARMFGYFASCHRGTGNINIRIHDLDHKIGKNGILEGIGVKTALSFQKYQIDELGKEIRPCRLKKRPPVR",
-  "references": [
-    {
-      "authors": "Hou Z, Zhang Y, Propson NE, Howden SE, Chu LF, Sontheimer EJ, Thomson JA",
-      "title": "Efficient genome engineering in human pluripotent stem cells using Cas9 from Neisseria meningitidis.",
-      "journal": "Proc Natl Acad Sci U S A. 2013;110(39):15644-9",
-      "pubmed_id": "23940360",
-      "comment": "doi:10.1073/pnas.1313587110"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 1082,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "NmCas9"
-        ],
-        "synonym": [
-          "Nme1Cas9",
-          "NmeCas9",
-          "Cas9 (N. meningitidis)"
-        ],
-        "note": [
-          "From strain 8013."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:C9X1G5"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "cognate": [
-          "NmCas9 sgRNA scaffold"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt C9X1G5 (CAS9_NEIM8, Cas9 of Neisseria meningitidis 8013), the whole 1082 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt C9X1G5 (CAS9_NEIM8, Cas9 of Neisseria meningitidis 8013), the whole 1082 aa.",
+  "statements": [
     {
       "id": "pam",
       "type": "recognition_specificity",
-      "label": "NmCas9 recognises the PAM NNNNGATT.",
+      "says": "NmCas9 recognises the PAM NNNNGATT.",
       "value": {
         "pam": "NNNNGATT"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23940360",
-        "doi": "10.1073/pnas.1313587110",
-        "quote": "The Cas9 RNA-guided endonuclease from N. meningitidis (NmCas9) recognizes a 5'-NNNNGATT-3' protospacer adjacent motif (PAM) different from those recognized by Cas9 proteins from S. pyogenes and S. thermophilus",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23940360",
+      "quote": "The Cas9 RNA-guided endonuclease from N. meningitidis (NmCas9) recognizes a 5'-NNNNGATT-3' protospacer adjacent motif (PAM) different from those recognized by Cas9 proteins from S. pyogenes and S. thermophilus",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "PAM is needed for target choice",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "guide",
       "type": "mechanism",
-      "label": "It works with a single guide RNA, like the S. pyogenes enzyme.",
+      "says": "It works with a single guide RNA, like the S. pyogenes enzyme.",
       "value": {
         "guide": "sgRNA"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23940360",
-        "doi": "10.1073/pnas.1313587110",
-        "quote": "Similar to SpCas9, NmCas9 is able to use a single-guide RNA (sgRNA) to direct its activity.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23940360",
+      "quote": "Similar to SpCas9, NmCas9 is able to use a single-guide RNA (sgRNA) to direct its activity.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Tells the user a single guide is enough",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:23940360"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:C9X1G5",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 73
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -183,13 +123,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:C9X1G5",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 73
-  }
+  ]
 }

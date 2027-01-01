@@ -1,158 +1,73 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PxylA_B_subtilis",
-  "locus": "PxylA_B_subtilis",
-  "id": "PxylA_B_subtilis",
+  "name": "PxylA (B. subtilis)",
+  "synonyms": ["xylA promoter (B. subtilis)"],
   "description": "Promoter switched on by xylose, found in vectors for Bacillus subtilis and for Xanthomonas citri. The XylR repressor, whose gene lies beside it, keeps it off without xylose. Glucose lowers expression in B. subtilis 168.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["bacillus"],
+  "links": {
+    "regulated_by": ["XylR_B_subtilis"]
   },
+  "genbank_type": "promoter",
+  "note": "From the xylR start codon, on the other strand, to just before the ribosome binding site of the next gene. The xylR gene is read the other way from this same stretch.",
+  "role": "SO:0000167",
+  "records": ["GenBank:GU988753"],
+  "papers": ["pmid:2454911"],
+  "molecule": "DNA",
   "sequence": "CACTTCATCCACTCCATTTGTTTAATCTTTAAATTAAGTATCAACATAGTACATAGCGAATCTTCCCTTTATTAAATCTAATGTGTTCATAAAAAACTAAAAAAAATATTGAAAATACTGACGAGGTTATATAAGATGAAAATAAGTTAGTTTGTTTAAACAACAAACTAATAGGTGATGTACTTACTATATGAAATAAAATGCATCTGTATTTGAAT",
-  "references": [
-    {
-      "authors": "Gärtner D, Geissendörfer M, Hillen W",
-      "title": "Expression of the Bacillus subtilis xyl operon is repressed at the level of transcription and is induced by xylose.",
-      "journal": "J Bacteriol. 1988;170(7):3102-9",
-      "pubmed_id": "2454911",
-      "comment": "doi:10.1128/jb.170.7.3102-3109.1988"
-    },
-    {
-      "authors": "Gärtner D, Degenkolb J, Ripperger JA, Allmansberger R, Hillen W",
-      "title": "Regulation of the Bacillus subtilis W23 xylose utilization operon: interaction of the Xyl repressor with the xyl operator and the inducer xylose.",
-      "journal": "Mol Gen Genet. 1992;232(3):415-22",
-      "pubmed_id": "1588910",
-      "comment": "doi:10.1007/BF00266245"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 218,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PxylA (B. subtilis)"
-        ],
-        "synonym": [
-          "xylA promoter (B. subtilis)"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:GU988753"
-        ],
-        "note": [
-          "From the xylR start codon, on the other strand, to just before the ribosome binding site of the next gene. The xylR gene is read the other way from this same stretch."
-        ],
-        "regulated_by": [
-          "XylR (B. subtilis)"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "bacillus"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank GU988753 (cloning vector pPM7g) 2202..2419, identical over 218 bp. Identical in FJ562210, FJ573043, GQ139362, KJ619486, LC648923 and PZ166000."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank GU988753 (cloning vector pPM7g) 2202..2419, identical over 218 bp. Identical in FJ562210, FJ573043, GQ139362, KJ619486, LC648923 and PZ166000.",
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Xylose induces the xylose isomerase gene, xylA, in B. subtilis 168; glucose represses it.",
+      "says": "Xylose induces the xylose isomerase gene, xylA, in B. subtilis 168; glucose represses it.",
       "value": {
         "inducer": "xylose",
         "host": "Bacillus subtilis 168",
         "mode": "de-repression"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2454911",
-        "doi": "10.1128/jb.170.7.3102-3109.1988",
-        "quote": "Expression of xylose isomerase was repressed in Bacillus subtilis strains W23, 168, and BR151 and could be induced in the presence of xylose.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:2454911",
+      "quote": "Expression of xylose isomerase was repressed in Bacillus subtilis strains W23, 168, and BR151 and could be induced in the presence of xylose.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "works_in_bacillus",
       "type": "host_range",
-      "label": "In Bacillus subtilis strains 168 and BR151, xylose switches on the xylose isomerase gene, and glucose lowers its expression.",
+      "says": "In Bacillus subtilis strains 168 and BR151, xylose switches on the xylose isomerase gene, and glucose lowers its expression.",
       "value": {
-        "hosts": [
-          "Bacillus subtilis"
-        ]
+        "hosts": ["Bacillus subtilis"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2454911",
-        "doi": "10.1128/jb.170.7.3102-3109.1988",
-        "quote": "Expression of xylose isomerase was repressed in Bacillus subtilis strains W23, 168, and BR151 and could be induced in the presence of xylose. The expression was also glucose repressed in strains 168 and BR151, although this effect was not observed with W23.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:2454911",
+      "quote": "Expression of xylose isomerase was repressed in Bacillus subtilis strains W23, 168, and BR151 and could be induced in the presence of xylose. The expression was also glucose repressed in strains 168 and BR151, although this effect was not observed with W23.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says in which strains xylose induces and that glucose interferes",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "The Xyl repressor of Bacillus subtilis binds the operator of the xylose operon, and xylose is its inducer (shown in strain W23).",
+      "says": "The Xyl repressor of Bacillus subtilis binds the operator of the xylose operon, and xylose is its inducer (shown in strain W23).",
       "value": {
         "repressor": "XylR (B. subtilis)"
       },
-      "source": {
-        "pmid": "1588910",
-        "doi": "10.1007/BF00266245",
-        "quote": "A crude protein extract of Bacillus subtilis W23 contains a sequence-specific DNA binding activity for the xyl operator as detected by the gel mobility shift assay. A xylR determinant encoded on a multicopy plasmid leads to increased expression of this binding activity. [...] xylose is the only molecular inducer of the Xyl repressor",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:1588910",
+      "quote": "A crude protein extract of Bacillus subtilis W23 contains a sequence-specific DNA binding activity for the xyl operator as detected by the gel mobility shift assay. A xylR determinant encoded on a multicopy plasmid leads to increased expression of this binding activity. [...] xylose is the only molecular inducer of the Xyl repressor",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:2454911", "pmid:1588910"]
 }

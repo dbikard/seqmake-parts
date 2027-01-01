@@ -1,107 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "gpt",
-  "locus": "gpt",
-  "id": "gpt",
+  "name": "gpt",
+  "synonyms": ["Ecogpt", "E. coli gpt", "XGPRT", "xanthine-guanine phosphoribosyltransferase"],
   "description": "Purine salvage enzyme of E. coli, used as a selection marker in mammalian cells. Cells that make it can use xanthine, so they survive mycophenolic acid when xanthine is supplied.",
-  "molecule_type": "protein",
-  "part_type": "marker",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "marker",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "The selection described used xanthine as the only source of guanine nucleotides, with aminopterin and mycophenolic acid to block their synthesis. Many lentiviral vectors of the pHR' family carry a copy that lacks one G at bases 120-121 of the gene (GenBank AF105229.1, for example). This shifts the reading frame after residue 40, so that copy does not encode the whole enzyme.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0A9M5", "GenBank:LT727507.1"],
+  "molecule": "protein",
   "sequence": "MSEKYIVTWDMLQIHARKLASRLMPSEQWKGIIAVSRGGLVPGALLARELGIRHVDTVCISSYDHDNQRELKVLKRAEGDGEGFIVIDDLVDTGGTAVAIREMYPKAHFVTIFAKPAGRPLVDDYVVDIPQDTWIEQPWDMGVVFVPPISGR",
-  "references": [
-    {
-      "authors": "Mulligan RC, Berg P",
-      "title": "Selection for animal cells that express the Escherichia coli gene coding for xanthine-guanine phosphoribosyltransferase.",
-      "journal": "Proc Natl Acad Sci U S A. 1981;78(4):2072-6",
-      "pubmed_id": "7017722",
-      "comment": "doi:10.1073/pnas.78.4.2072"
-    },
-    {
-      "authors": "Mulligan RC, Berg P",
-      "title": "Expression of a bacterial gene in mammalian cells.",
-      "journal": "Science. 1980;209(4463):1422-7",
-      "pubmed_id": "6251549",
-      "comment": "doi:10.1126/science.6251549"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 152,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "gpt"
-        ],
-        "synonym": [
-          "Ecogpt",
-          "E. coli gpt",
-          "XGPRT",
-          "xanthine-guanine phosphoribosyltransferase"
-        ],
-        "note": [
-          "The selection described used xanthine as the only source of guanine nucleotides, with aminopterin and mycophenolic acid to block their synthesis.",
-          "Many lentiviral vectors of the pHR' family carry a copy that lacks one G at bases 120-121 of the gene (GenBank AF105229.1, for example). This shifts the reading frame after residue 40, so that copy does not encode the whole enzyme."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0A9M5",
-          "GenBank:LT727507.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P0A9M5 (xanthine-guanine phosphoribosyltransferase of Escherichia coli K-12), the whole 152 aa; the same protein is encoded in the vectors pSV2-gpt (LT727507.1, complement(2005..2463)), pMSG (U13860.1, 1416..1874), pCDPT (AJ132038.1, 929..1387) and pCR-Amp-mCherry-XGPRT (LC325568.1, 2876..3334)."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P0A9M5 (xanthine-guanine phosphoribosyltransferase of Escherichia coli K-12), the whole 152 aa; the same protein is encoded in the vectors pSV2-gpt (LT727507.1, complement(2005..2463)), pMSG (U13860.1, 1416..1874), pCDPT (AJ132038.1, 929..1387) and pCR-Amp-mCherry-XGPRT (LC325568.1, 2876..3334).",
+  "statements": [
     {
       "id": "selection",
       "type": "selection_marker",
-      "label": "Mammalian cells that make the enzyme can be selected with xanthine in medium containing aminopterin and mycophenolic acid.",
+      "says": "Mammalian cells that make the enzyme can be selected with xanthine in medium containing aminopterin and mycophenolic acid.",
       "value": {
-        "agents": [
-          "mycophenolic acid",
-          "aminopterin"
-        ],
+        "agents": ["mycophenolic acid", "aminopterin"],
         "supplement": "xanthine",
         "host": "mammalian cells"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7017722",
-        "quote": "surviving cells producing XGPRT can be selectively grown with xanthine as the sole precursor for guanine nucleotide formation in a medium containing inhibitors (aminopterin and mycophenolic acid) that block de novo purine nucleotide synthesis",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1073/pnas.78.4.2072"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:7017722",
+      "quote": "surviving cells producing XGPRT can be selectively grown with xanthine as the sole precursor for guanine nucleotide formation in a medium containing inhibitors (aminopterin and mycophenolic acid) that block de novo purine nucleotide synthesis",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Gives the selective medium.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
+  "references": ["pmid:7017722", "pmid:6251549"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0A9M5",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 153
+  },
   "uniprot_features": [
     {
       "type": "binding",
@@ -202,13 +142,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0A9M5",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 153
-  }
+  ]
 }

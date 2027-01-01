@@ -1,246 +1,99 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "cat_promoter_pC194",
-  "locus": "cat_promoter_pC1",
-  "id": "cat_promoter_pC194",
+  "name": "cat promoter (pC194)",
+  "synonyms": ["Pcat (pC194)", "pC194 cat promoter", "Pcat (Gram+)"],
   "description": "Promoter and leader of the chloramphenicol resistance gene of the staphylococcal plasmid pC194, used in Gram-positive vectors. Chloramphenicol switches the gene on at translation: a hairpin in the leader hides the ribosome binding site until the drug is present.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["staphylococcus", "bacillus", "e_coli"],
+  "links": {
+    "cognate": ["cat_Gram"]
   },
+  "genbank_type": "promoter",
+  "note": "Runs up to the base before the cat start codon, so it includes the ribosome binding site. The start is provisional: just after the hairpin that follows the neighboring rep gene. A likely -35 (TTGACT) and -10 (TCTAAT) lie before the mapped start, but the -10 lacks the usual A at its second position.",
+  "role": "SO:0000167",
+  "records": ["GenBank:V01277"],
+  "molecule": "DNA",
   "sequence": "CTTCAACTAAAGCACCCATTAGTTCAACAAACGAAAATTGGATAAAGTGGGATATTTTTAAAATATATATTTATGTTACAGTAATATTGACTTTTAAAAAAGGATTGATTCTAATGAAGAAAGCAGACAAGTAAGCCTCCTAAATTCACTTTAGATAAAAATTTAGGAGGCATATCAA",
-  "references": [
-    {
-      "authors": "Byeon WH, Weisblum B",
-      "title": "Post-transcriptional regulation of chloramphenicol acetyl transferase.",
-      "journal": "J Bacteriol. 1984;158(2):543-50",
-      "pubmed_id": "6202672",
-      "comment": "doi:10.1128/jb.158.2.543-550.1984"
-    },
-    {
-      "authors": "Horinouchi S, Weisblum B",
-      "title": "Nucleotide sequence and functional map of pC194, a plasmid that specifies inducible chloramphenicol resistance.",
-      "journal": "J Bacteriol. 1982;150(2):815-25",
-      "pubmed_id": "6950931",
-      "comment": "doi:10.1128/jb.150.2.815-825.1982"
-    },
-    {
-      "authors": "Ambulos NP Jr, Chow JH, Mongkolsuk S, Preis LH, Vollmar WR 2nd, Lovett PS",
-      "title": "Constitutive variants of the pC194 cat gene exhibit DNA alterations in the vicinity of the ribosome binding site sequence.",
-      "journal": "Gene. 1984;28(2):171-6",
-      "pubmed_id": "6588016",
-      "comment": "doi:10.1016/0378-1119(84)90254-3"
-    }
-  ],
+  "sequence_source": "V01277 (Staphylococcus aureus plasmid pC194; Horinouchi & Weisblum 1982) 1082..1259, identical over 178 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 178,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "cat promoter (pC194)"
-        ],
-        "synonym": [
-          "Pcat (pC194)",
-          "pC194 cat promoter",
-          "Pcat (Gram+)"
-        ],
-        "note": [
-          "Runs up to the base before the cat start codon, so it includes the ribosome binding site. The start is provisional: just after the hairpin that follows the neighboring rep gene. A likely -35 (TTGACT) and -10 (TCTAAT) lie before the mapped start, but the -10 lacks the usual A at its second position."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:V01277"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "cognate": [
-          "catA9"
-        ]
-      }
-    },
-    {
+      "name": "+1",
       "type": "misc_feature",
       "start": 121,
       "end": 122,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1"
-        ],
-        "parent": [
-          "cat promoter (pC194)"
-        ],
-        "note": [
-          "Transcription start, mapped with labeled run-off transcripts."
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "note": "Transcription start, mapped with labeled run-off transcripts.",
+      "evidence": "experimental",
+      "role": "SO:0000315",
+      "papers": ["pmid:6202672"]
     },
     {
+      "name": "leader hairpin",
       "type": "stem_loop",
       "start": 134,
       "end": 171,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "leader hairpin"
-        ],
-        "parent": [
-          "cat promoter (pC194)"
-        ],
-        "note": [
-          "37-base inverted repeat at +14 to +50 that hides the ribosome binding site."
-        ],
-        "db_xref": [
-          "SO:0000313"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "evidence": [
-          "experimental"
-        ]
-      }
+      "note": "37-base inverted repeat at +14 to +50 that hides the ribosome binding site.",
+      "evidence": "experimental",
+      "role": "SO:0000313",
+      "papers": ["pmid:6202672"]
     }
   ],
-  "hosts": [
-    "staphylococcus",
-    "bacillus",
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "V01277 (Staphylococcus aureus plasmid pC194; Horinouchi & Weisblum 1982) 1082..1259, identical over 178 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer-1",
       "type": "inducer",
-      "label": "Chloramphenicol induces the cat gene of pC194 after transcription: induced and uninduced cells hold about the same amount of cat mRNA.",
+      "says": "Chloramphenicol induces the cat gene of pC194 after transcription: induced and uninduced cells hold about the same amount of cat mRNA.",
       "value": {
         "inducer": "chloramphenicol"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6202672",
-        "quote": "cells carrying pC194 , induced with chloramphenicol, contain about the same concentration of pulse-labeled CAT-specific RNA as do uninduced cells",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.158.2.543-550.1984"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:6202672",
+      "quote": "cells carrying pC194 , induced with chloramphenicol, contain about the same concentration of pulse-labeled CAT-specific RNA as do uninduced cells",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says that the switch is in the leader.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "regulation-2",
       "type": "regulation",
-      "label": "With its promoter, the pC194 cat gene also gives inducible resistance in Escherichia coli.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "6950931",
-        "quote": "cloned into pBR322 expresses resistance inducibly in the Escherichia coli host",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.150.2.815-825.1982"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "With its promoter, the pC194 cat gene also gives inducible resistance in Escherichia coli.",
+      "paper": "pmid:6950931",
+      "quote": "cloned into pBR322 expresses resistance inducibly in the Escherichia coli host",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "It works in E. coli too.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "origin-3",
       "type": "origin",
-      "label": "pC194 is a small plasmid of Staphylococcus aureus that also replicates in Bacillus subtilis.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "6950931",
-        "quote": "a small plasmid from Staphylococcus aureus which is capable of replication in Bacillus subtilis",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.150.2.815-825.1982"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "pC194 is a small plasmid of Staphylococcus aureus that also replicates in Bacillus subtilis.",
+      "paper": "pmid:6950931",
+      "quote": "a small plasmid from Staphylococcus aureus which is capable of replication in Bacillus subtilis",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Names the hosts.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "caveat-4",
       "type": "caveat",
-      "label": "Deleting the inverted repeat around the ribosome binding site makes the cat gene constitutive in Bacillus subtilis.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "6588016",
-        "quote": "two derivatives of the pC194 cat gene which are constitutively expressed in Bacillus subtilis are deleted for all or a major portion of the inverted-repeat sequences",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/0378-1119(84)90254-3"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Deleting the inverted repeat around the ribosome binding site makes the cat gene constitutive in Bacillus subtilis.",
+      "paper": "pmid:6588016",
+      "quote": "two derivatives of the pC194 cat gene which are constitutively expressed in Bacillus subtilis are deleted for all or a major portion of the inverted-repeat sequences",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says how to lose the regulation.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:6202672", "pmid:6950931", "pmid:6588016"]
 }

@@ -1,223 +1,68 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PT5_lacO",
-  "locus": "PT5_lacO",
-  "id": "PT5_lacO",
+  "name": "PT5/lacO",
+  "synonyms": ["PT5/lacO", "T5 promoter", "T5/lacO promoter", "T5 lac operator promoter"],
   "description": "The IPTG-inducible promoter of the pQE protein expression vectors. It comes from phage T5 but is read by E. coli's own RNA polymerase, so no T7 strain is needed. LacI, bound to its two lac operators, keeps it off until IPTG is added.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["lacO"],
+    "regulated_by": ["lacI"]
   },
+  "genbank_type": "promoter",
+  "note": "Phage T5 sigma-70 promoter with two lac operators, one in the -35/-10 spacer and one just after the -10.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AF074376"],
+  "papers": ["pmid:2828874", "pmid:9776767"],
+  "molecule": "DNA",
   "sequence": "AAATCATAAAAAATTTATTTGCTTTGTGAGCGGATAACAATTATAATAGATTCAATTGTGAGCGGATAACAATTTCACACA",
-  "references": [
-    {
-      "authors": "Bujard H, Gentz R, Lanzer M, Stueber D, Mueller M, Ibrahimi I, Haeuptle MT, Dobberstein B",
-      "title": "A T5 promoter-based transcription-translation system for the analysis of proteins in vitro and in vivo",
-      "journal": "Methods in Enzymology 155:416-433",
-      "pubmed_id": "2828874",
-      "comment": "doi:10.1016/0076-6879(87)55028-5"
-    },
-    {
-      "authors": "Gentz R, Bujard H",
-      "title": "Promoters recognized by Escherichia coli RNA polymerase selected by function: highly efficient promoters from bacteriophage T5",
-      "journal": "Journal of Bacteriology 164(1):70-77",
-      "pubmed_id": "3900050",
-      "comment": "doi:10.1128/jb.164.1.70-77.1985"
-    },
-    {
-      "authors": "Gilbert W, Maxam A",
-      "title": "The Nucleotide Sequence of the lac Operator",
-      "journal": "Proc Natl Acad Sci USA 70(12):3581-3584",
-      "pubmed_id": "4587255",
-      "comment": "doi:10.1073/pnas.70.12.3581"
-    },
-    {
-      "authors": "Simons A, Tils D, von Wilcken-Bergmann B, Mueller-Hill B",
-      "title": "Possible ideal lac operator: Escherichia coli lac operator-like sequences from eukaryotic genomes lack the central G X C pair",
-      "journal": "Proc Natl Acad Sci USA 81(6):1624-1628",
-      "pubmed_id": "6369330",
-      "comment": "doi:10.1073/pnas.81.6.1624"
-    },
-    {
-      "authors": "Besse M, von Wilcken-Bergmann B, Mueller-Hill B",
-      "title": "Synthetic lac operator mediates repression through lac repressor when introduced upstream and downstream from lac promoter.",
-      "journal": "EMBO Journal 5(6):1377-1381",
-      "pubmed_id": "3015603",
-      "comment": "doi:10.1002/j.1460-2075.1986.tb04370.x"
-    },
-    {
-      "authors": "Büssow K, Cahill D, Nietfeld W, Bancroft D, Scherzinger E, Lehrach H, Walter G",
-      "title": "A method for global protein expression and antibody screening on high-density filters of an arrayed cDNA library.",
-      "journal": "Nucleic Acids Res. 1998;26(21):5007-8",
-      "pubmed_id": "9776767",
-      "comment": "doi:10.1093/nar/26.21.5007"
-    },
-    {
-      "authors": "Lanzer M, Bujard H",
-      "title": "Promoters largely determine the efficiency of repressor action.",
-      "journal": "Proc Natl Acad Sci U S A. 1988;85(23):8973-7",
-      "pubmed_id": "3057497",
-      "comment": "doi:10.1073/pnas.85.23.8973"
-    },
-    {
-      "authors": "Kawe M, Horn U, Plückthun A",
-      "title": "Facile promoter deletion in Escherichia coli in response to leaky expression of very robust and benign proteins from common expression vectors.",
-      "journal": "Microb Cell Fact. 2009;8:8",
-      "pubmed_id": "19171063",
-      "comment": "doi:10.1186/1475-2859-8-8"
-    }
-  ],
+  "sequence_source": "AF074376 (Cloning vector pQE30NST, complete sequence; Büssow et al. 1998) 7..87, identical over 81 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 81,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PT5/lacO"
-        ],
-        "synonym": [
-          "PT5/lacO",
-          "T5 promoter",
-          "T5/lacO promoter",
-          "T5 lac operator promoter"
-        ],
-        "note": [
-          "Phage T5 sigma-70 promoter with two lac operators, one in the -35/-10 spacer and one just after the -10."
-        ],
-        "citation": [
-          "[1]",
-          "[6]"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:AF074376"
-        ],
-        "component": [
-          "lacO"
-        ],
-        "regulated_by": [
-          "lacI"
-        ]
-      }
-    },
-    {
+      "name": "-35",
       "type": "regulatory",
       "start": 18,
       "end": 24,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-35"
-        ],
-        "parent": [
-          "PT5/lacO"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "Sigma-70 -35 hexamer of the bacteriophage T5 promoter (TTGCTT, bases 19-24)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ]
-      }
+      "regulatory_class": "minus_35_signal",
+      "note": "Sigma-70 -35 hexamer of the bacteriophage T5 promoter (TTGCTT, bases 19-24).",
+      "role": "SO:0000176",
+      "papers": ["pmid:3900050"]
     },
     {
+      "name": "-10",
       "type": "regulatory",
       "start": 41,
       "end": 47,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "-10"
-        ],
-        "parent": [
-          "PT5/lacO"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Sigma-70 -10 hexamer, perfect match to the TATAAT consensus (TATAAT, bases 42-47), 17 bp downstream of the -35 box (canonical spacer)."
-        ],
-        "citation": [
-          "[2]"
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ]
-      }
+      "regulatory_class": "minus_10_signal",
+      "note": "Sigma-70 -10 hexamer, perfect match to the TATAAT consensus (TATAAT, bases 42-47), 17 bp downstream of the -35 box (canonical spacer).",
+      "role": "SO:0000175",
+      "papers": ["pmid:3900050"]
     },
     {
+      "name": "lacO (PT5/lacO form)",
       "type": "protein_bind",
       "start": 21,
       "end": 42,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacO (PT5/lacO form)"
-        ],
-        "parent": [
-          "PT5/lacO"
-        ],
-        "note": [
-          "lac operator O1 (catalog part lacO) with a1c and a2t at its outer bases, filling the -35/-10 spacer and overlapping the last 3 bases of the -35 and the first base of the -10; the 17 bp core is intact."
-        ],
-        "citation": [
-          "[3]",
-          "[4]",
-          "[5]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "lac operator O1 (catalog part lacO) with a1c and a2t at its outer bases, filling the -35/-10 spacer and overlapping the last 3 bases of the -35 and the first base of the -10; the 17 bp core is intact.",
+      "role": "SO:0000057",
+      "papers": ["pmid:4587255", "pmid:6369330", "pmid:3015603"]
     },
     {
+      "name": "lacO",
       "type": "protein_bind",
       "start": 53,
       "end": 74,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacO"
-        ],
-        "parent": [
-          "PT5/lacO"
-        ],
-        "note": [
-          "lac operator O1, as the catalog part lacO (21 bp), starting 6 bp after the -10."
-        ],
-        "citation": [
-          "[3]",
-          "[5]"
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ]
-      }
+      "note": "lac operator O1, as the catalog part lacO (21 bp), starting 6 bp after the -10.",
+      "role": "SO:0000057",
+      "papers": ["pmid:4587255", "pmid:3015603"]
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "AF074376 (Cloning vector pQE30NST, complete sequence; Büssow et al. 1998) 7..87, identical over 81 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "regulation",
       "type": "inducer",
-      "label": "LacI keeps this T5 promoter with two lac operators off, and IPTG induces it.",
+      "says": "LacI keeps this T5 promoter with two lac operators off, and IPTG induces it.",
       "value": {
         "inducer": "IPTG",
         "concentration": "1 mM",
@@ -225,28 +70,24 @@
         "repressor": "LacI",
         "mode": "de-repression"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "19171063",
-        "doi": "10.1186/1475-2859-8-8",
-        "quote": "It consists of the strong inducible T5 promoter under control of two lac-operator [...] In the presence of sufficient LacI, this system is extremely well repressed [...] Protein expression was induced at an OD600 of 0.5–0.8 by the addition of 1 mM IPTG.",
-        "quote_source": "primary",
-        "section": "abstract; methods"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:19171063",
+      "quote": "It consists of the strong inducible T5 promoter under control of two lac-operator [...] In the presence of sufficient LacI, this system is extremely well repressed [...] Protein expression was induced at an OD600 of 0.5–0.8 by the addition of 1 mM IPTG.",
+      "section": "abstract; methods",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
+  ],
+  "references": [
+    "pmid:2828874",
+    "pmid:3900050",
+    "pmid:4587255",
+    "pmid:6369330",
+    "pmid:3015603",
+    "pmid:9776767",
+    "pmid:3057497",
+    "pmid:19171063"
   ]
 }

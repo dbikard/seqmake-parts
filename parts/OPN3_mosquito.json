@@ -1,148 +1,64 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "OPN3_mosquito",
-  "locus": "OPN3_mosquito",
-  "id": "OPN3_mosquito",
+  "name": "OPN3 (mosquito, of eOPN3)",
+  "synonyms": ["eOPN3 opsin", "mosquito OPN3"],
   "description": "Light-activated receptor that stops transmitter release at synapses for minutes, through inhibitory G proteins. Green light turns it on, and it recovers by itself. In eOPN3 it carries the trafficking and ER export signals of Kir2.1.",
-  "molecule_type": "protein",
-  "part_type": "switch",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["Kir2_1_trafficking_signal", "Kir2.1_ER_export_signal"]
   },
+  "genbank_type": "CDS",
+  "note": "The opsin alone, without the tag and signals that follow it in eOPN3.",
+  "role": "SO:0000316",
+  "records": ["UniParc:UPI0037254315"],
+  "molecule": "protein",
   "sequence": "MYDAPNDVASSVADYEDLMAPWAYNAAAITLFFIGFFGFFLNLFVIALMSKDMQLWTPMNIILFNLVCSDFSVSIIGNPLTLTSAISHRWIFGRTLCVAYGFFMSLLGITSITTLTVLSYERYCLISRPFSSRNLSRKGAFLAIFFIWGYSFALTSPPLFGWGAYVQEAANISCSVNWESQTKNATTYIIFLFVFGLVVPLIVIVYSYTNIIVYMRRNSARVGRINRAEQRVTSMVAVMIVAFMVAWTPYAIFALIEQFGPPELIGPGLAVLPALIAKSSICYNPIIYVGMNTQFRAAFTRVRNKGGVPTADQNTTTMQRELTKSSRDMV",
-  "references": [
-    {
-      "authors": "Mahn M, Saraf-Sinik I, Patil P, Pulin M, Bitton E, Karalis N, Bruentgens F, Palgi S, Gat A, Dine J, Wietek J, Davidi I, Levy R, Litvin A, Zhou F, Sauter K, Soba P, Schmitz D, Lüthi A, Rost BR, Wiegert JS, Yizhar O",
-      "title": "Efficient optogenetic silencing of neurotransmitter release with a mosquito rhodopsin.",
-      "journal": "Neuron. 2021;109(10):1621-1635.e8",
-      "pubmed_id": "33979634",
-      "comment": "doi:10.1016/j.neuron.2021.03.013"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 330,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "OPN3 (mosquito, of eOPN3)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniParc:UPI0037254315"
-        ],
-        "synonym": [
-          "eOPN3 opsin",
-          "mosquito OPN3"
-        ],
-        "note": [
-          "The opsin alone, without the tag and signals that follow it in eOPN3."
-        ],
-        "cognate": [
-          "Kir2.1 trafficking signal",
-          "Kir2.1 ER export signal"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniParc UPI0037254315, the whole 330 aa. GenBank MP783731.1 (sequence 6 of patent WO2020188572, eOPN3) 1..990 codes for the same protein."
-  },
-  "functional_claims": [
+  "sequence_source": "UniParc UPI0037254315, the whole 330 aa. GenBank MP783731.1 (sequence 6 of patent WO2020188572, eOPN3) 1..990 codes for the same protein.",
+  "statements": [
     {
       "id": "synapses",
       "type": "application",
-      "label": "A brief light pulse on nerve terminals with eOPN3 suppresses transmitter release; it recovers by itself within minutes.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "33979634",
-        "quote": "We therefore conclude that eOPN3 robustly activates the G_i/o_ pathway in neurons, leading to efficient suppression of presynaptic vesicle release that recovers spontaneously within minutes.",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1016/j.neuron.2021.03.013"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A brief light pulse on nerve terminals with eOPN3 suppresses transmitter release; it recovers by itself within minutes.",
+      "paper": "pmid:33979634",
+      "quote": "We therefore conclude that eOPN3 robustly activates the G_i/o_ pathway in neurons, leading to efficient suppression of presynaptic vesicle release that recovers spontaneously within minutes.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "spectrum",
       "type": "biophysics",
-      "label": "It works best at 512 nm in mammalian neurons.",
+      "says": "It works best at 512 nm in mammalian neurons.",
       "value": {
         "peak_nm": 512
       },
-      "ontology": {},
-      "source": {
-        "pmid": "33979634",
-        "quote": "Activation of GIRK currents was maximal at 512 nm",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1016/j.neuron.2021.03.013"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:33979634",
+      "quote": "Activation of GIRK currents was maximal at 512 nm",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "choose the light",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "eopn3",
       "type": "mechanism",
-      "label": "eOPN3 is OPN3 with a rhodopsin tag, mScarlet and two signals of Kir2.1.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "33979634",
-        "quote": "adding the Kir2.1 membrane trafficking signal (KSRITSEGEYIPLDQIDINV) between the OPN3 and the mScarlet coding sequences and the Kir2.1 ER export signal (FCYENEV) following the C terminus of mScarlet",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1016/j.neuron.2021.03.013"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "eOPN3 is OPN3 with a rhodopsin tag, mScarlet and two signals of Kir2.1.",
+      "paper": "pmid:33979634",
+      "quote": "adding the Kir2.1 membrane trafficking signal (KSRITSEGEYIPLDQIDINV) between the OPN3 and the mScarlet coding sequences and the Kir2.1 ER export signal (FCYENEV) following the C terminus of mScarlet",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what else the vector needs",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:33979634"]
 }

@@ -20,7 +20,7 @@ def _record(key, part_type, **qualifiers):
 
 def test_schema_enum_matches_the_vocabulary():
     schema = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
-    assert schema["properties"]["part_type"]["enum"] == list(VOCAB)
+    assert schema["properties"]["type"]["enum"] == list(VOCAB)
 
 
 def test_every_type_is_defined_and_used():

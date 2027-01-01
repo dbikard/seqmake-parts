@@ -1,95 +1,36 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "CUP1_promoter",
-  "locus": "CUP1_promoter",
-  "id": "CUP1_promoter",
+  "name": "CUP1 promoter",
+  "synonyms": ["pCUP1", "CUP1-1 promoter", "copper-inducible promoter CUP1"],
   "description": "Yeast promoter that is switched on by adding copper to the medium. It is somewhat active even without added copper. It comes from the metallothionein gene CUP1.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["s_cerevisiae", "yeast"],
+  "genbank_type": "promoter",
+  "role": "SO:0000167",
+  "records": ["NCBI:NC_001140"],
+  "papers": ["pmid:2199784"],
+  "molecule": "DNA",
   "sequence": "CTAGTTAGAAAAAGACATTTTTGCTGTCAGTCACTGTCAAGAGATTCTTTTGCTGGCATTTCTTCTAGAAGCAAAAAGAGCGATGCGTCTTTTCCGCTGAACCGTTCCAGCAAAAAAGACTACCAACGCAATATGGATTGTCAGAATCATATAAAAGAGAAGCAAATAACTCCTTGTCTTGTATCAATTGCATTATAATATCTTCTTGTTAGTGCAATATCATATAGAAGTCATC",
-  "references": [
-    {
-      "authors": "Etcheverry T",
-      "title": "Induced expression using yeast copper metallothionein promoter.",
-      "journal": "Methods Enzymol. 1990;185:319-29",
-      "pubmed_id": "2199784",
-      "comment": "doi:10.1016/0076-6879(90)85028-m"
-    },
-    {
-      "authors": "Butt TR, Sternberg EJ, Gorman JA, Clark P, Hamer D, Rosenberg M, Crooke ST",
-      "title": "Copper metallothionein of yeast, structure of the gene, and regulation of expression.",
-      "journal": "Proc Natl Acad Sci U S A. 1984;81(11):3332-6",
-      "pubmed_id": "6374656",
-      "comment": "doi:10.1073/pnas.81.11.3332"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 235,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "CUP1 promoter"
-        ],
-        "synonym": [
-          "pCUP1",
-          "CUP1-1 promoter",
-          "copper-inducible promoter CUP1"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "NCBI:NC_001140"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "s_cerevisiae",
-    "yeast"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank NC_001140 (S. cerevisiae S288C chromosome VIII), reverse complement of 212777..213011."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank NC_001140 (S. cerevisiae S288C chromosome VIII), reverse complement of 212777..213011.",
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Copper switches it on; zinc, cadmium and gold do not.",
+      "says": "Copper switches it on; zinc, cadmium and gold do not.",
       "value": {
         "inducer": "copper",
         "host": "Saccharomyces cerevisiae"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6374656",
-        "doi": "10.1073/pnas.81.11.3332",
-        "quote": "The transcriptional activation has a specific requirement for copper. Zinc, cadmium, and gold were unable to regulate the galactokinase activity.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:6374656",
+      "quote": "The transcriptional activation has a specific requirement for copper. Zinc, cadmium, and gold were unable to regulate the galactokinase activity.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:2199784", "pmid:6374656"]
 }

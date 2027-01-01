@@ -1,76 +1,23 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "SV40_ori",
-  "locus": "SV40_ori",
-  "id": "SV40_ori",
+  "name": "SV40 ori",
+  "synonyms": ["SV40 origin of replication", "SV40 origin"],
   "description": "Lets a plasmid multiply in monkey or human cells that make the SV40 large T antigen, such as COS cells. It lies inside the SV40 early promoter, so a vector with that promoter usually brings the origin along.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "origin",
+  "hosts": ["mammalian"],
+  "genbank_type": "rep_origin",
+  "note": "The core and auxiliary region of the origin as the genome record delimits them; bidirectional replication starts at nucleotides 5210-5211 (Hay & DePamphilis 1982).",
+  "role": "SO:0000296",
+  "papers": ["pmid:6178514"],
+  "molecule": "DNA",
   "sequence": "GGCCTCCAAAAAAGCCTCCTCACTACTTCTGGAATAGCTCAGAGGCCGAGGCGGCCTCGGCCTCTGCATAAATAAAAAAAATTAGTCAGCCATGGGGCGGAGAATGGGCGGAACTGGGCGGAGTTAGGGGCGGGAT",
-  "references": [
-    {
-      "authors": "Hay RT, DePamphilis ML",
-      "title": "Initiation of SV40 DNA replication in vivo: location and structure of 5' ends of DNA synthesized in the ori region.",
-      "journal": "Cell. 1982;28(4):767-79",
-      "pubmed_id": "6178514",
-      "comment": "doi:10.1016/0092-8674(82)90056-3"
-    },
-    {
-      "authors": "Chittenden T, Frey A, Levine AJ",
-      "title": "Regulated replication of an episomal simian virus 40 origin plasmid in COS7 cells.",
-      "journal": "J Virol. 1991;65(11):5944-51",
-      "pubmed_id": "1656081",
-      "comment": "doi:10.1128/JVI.65.11.5944-5951.1991"
-    },
-    {
-      "authors": "Dean FB, Borowiec JA, Ishimi Y, Deb S, Tegtmeyer P, Hurwitz J",
-      "title": "Simian virus 40 large tumor antigen requires three core replication origin domains for DNA unwinding and replication in vitro.",
-      "journal": "Proc Natl Acad Sci U S A. 1987;84(23):8267-71",
-      "pubmed_id": "2825183",
-      "comment": "doi:10.1073/pnas.84.23.8267"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 136,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "SV40 ori"
-        ],
-        "synonym": [
-          "SV40 origin of replication",
-          "SV40 origin"
-        ],
-        "note": [
-          "The core and auxiliary region of the origin as the genome record delimits them; bidirectional replication starts at nucleotides 5210-5211 (Hay & DePamphilis 1982)."
-        ],
-        "db_xref": [
-          "SO:0000296"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "J02400 (SV40 complete genome) join(5191..5243,1..83), identical over 136 bp: the record's ori core (join(5191..5243,1..31)) and ori auxiliary region (32..83). Common in current vectors."
-  },
-  "functional_claims": [
+  "sequence_source": "J02400 (SV40 complete genome) join(5191..5243,1..83), identical over 136 bp: the record's ori core (join(5191..5243,1..31)) and ori auxiliary region (32..83). Common in current vectors.",
+  "statements": [
     {
       "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "pSLneo, with the SV40 origin, had between 100 and 1,000 copies per cell in G418-resistant COS7 cell lines (not transient transfection).",
+      "says": "pSLneo, with the SV40 origin, had between 100 and 1,000 copies per cell in G418-resistant COS7 cell lines (not transient transfection).",
       "value": {
         "copies": "100 to 1,000",
         "unit": "per cell",
@@ -78,58 +25,31 @@
         "host": "COS7 cells",
         "condition": "cell lines selected for G418 resistance"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1656081",
-        "doi": "10.1128/jvi.65.11.5944-5951.1991",
-        "quote": "Cell lines established from these drug-resistant colonies contained between 100 and 1,000 extrachromosomal pSLneo copies per cell.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:1656081",
+      "quote": "Cell lines established from these drug-resistant colonies contained between 100 and 1,000 extrachromosomal pSLneo copies per cell.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number is what an origin is chosen by",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
     },
     {
       "id": "needs_t_antigen",
       "type": "mechanism",
-      "label": "Replication from this origin depends on the SV40 large T antigen; the 64 bp core of the origin is enough for it.",
+      "says": "Replication from this origin depends on the SV40 large T antigen; the 64 bp core of the origin is enough for it.",
       "value": {
         "requires": "SV40 large T antigen"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2825183",
-        "doi": "10.1073/pnas.84.23.8267",
-        "quote": "the 64-base-pair SV40 core origin that supports T-antigen-dependent DNA replication both in vivo and in vitro",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:2825183",
+      "quote": "the 64-base-pair SV40 core origin that supports T-antigen-dependent DNA replication both in vivo and in vitro",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "which protein must be supplied",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:6178514", "pmid:1656081", "pmid:2825183"]
 }

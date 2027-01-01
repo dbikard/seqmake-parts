@@ -1,148 +1,66 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ePTS1",
-  "locus": "ePTS1",
-  "id": "ePTS1",
+  "name": "ePTS1",
+  "synonyms": ["enhanced PTS1", "LGRGRRSKL"],
   "description": "Peptide that sends a protein into the peroxisomes of baker's yeast. It must be the very end of the protein, with the stop codon right behind it. It brings in more protein, and faster, than the plain signal Ser-Lys-Leu.",
-  "molecule_type": "protein",
-  "part_type": "localization",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "localization",
+  "hosts": ["s_cerevisiae"],
+  "genbank_type": "protein_domain",
+  "note": "A linker, LGRGRR, in front of the natural signal SKL.",
+  "role": "SO:0000417",
+  "records": ["PMID:27025684"],
+  "molecule": "protein",
   "sequence": "LGRGRRSKL",
-  "references": [
-    {
-      "authors": "DeLoache WC, Russ ZN, Dueber JE",
-      "title": "Towards repurposing the yeast peroxisome for compartmentalizing heterologous metabolic pathways.",
-      "journal": "Nat Commun. 2016;7:11152",
-      "pubmed_id": "27025684",
-      "comment": "doi:10.1038/ncomms11152"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 9,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ePTS1"
-        ],
-        "synonym": [
-          "enhanced PTS1",
-          "LGRGRRSKL"
-        ],
-        "note": [
-          "A linker, LGRGRR, in front of the natural signal SKL."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "PMID:27025684"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "s_cerevisiae"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "DeLoache et al. 2016 (PMID 27025684), printed in its text as LGRGRR-SKL, the whole 9 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "DeLoache et al. 2016 (PMID 27025684), printed in its text as LGRGRR-SKL, the whole 9 aa.",
+  "statements": [
     {
       "id": "amount",
       "type": "application",
-      "label": "In yeast (S. cerevisiae), at the same moderate expression, ePTS1 lowered the cytosolic activity of a test enzyme by 95%, plain PTS1 by 63%.",
+      "says": "In yeast (S. cerevisiae), at the same moderate expression, ePTS1 lowered the cytosolic activity of a test enzyme by 95%, plain PTS1 by 63%.",
       "value": {
         "ePTS1_percent": 95,
         "PTS1_percent": 63,
         "host": "S. cerevisiae"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27025684",
-        "doi": "10.1038/ncomms11152",
-        "quote": "At the moderate pRPL18B expression level used earlier (Fig. 1), ePTS1 yielded a 95% reduction in PDV compared with a 63% reduction with PTS1",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27025684",
+      "quote": "At the moderate pRPL18B expression level used earlier (Fig. 1), ePTS1 yielded a 95% reduction in PDV compared with a 63% reduction with PTS1",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how much better it is",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "speed",
       "type": "induction_kinetics",
-      "label": "Cargo with ePTS1 is imported much faster than cargo with plain PTS1.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27025684",
-        "doi": "10.1038/ncomms11152",
-        "quote": "Our results showed the ePTS1-tagged cargo was imported much faster than cargo targeted via the canonical PTS1",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Cargo with ePTS1 is imported much faster than cargo with plain PTS1.",
+      "paper": "pmid:27025684",
+      "quote": "Our results showed the ePTS1-tagged cargo was imported much faster than cargo targeted via the canonical PTS1",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "less enzyme left outside",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "end",
       "type": "placement",
-      "label": "The signal works at the C-terminus of a protein.",
+      "says": "The signal works at the C-terminus of a protein.",
       "value": {
         "terminus": "C"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27025684",
-        "doi": "10.1038/ncomms11152",
-        "quote": "a PTS1 or ePTS1 tag fused to the C-terminus",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27025684",
+      "quote": "a PTS1 or ePTS1 tag fused to the C-terminus",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "wrong end, no import",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:27025684"]
 }

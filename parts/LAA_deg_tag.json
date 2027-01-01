@@ -1,107 +1,35 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "LAA_deg_tag",
-  "locus": "LAA_deg_tag",
-  "id": "LAA_deg_tag",
+  "name": "LAA deg tag",
+  "synonyms": ["LAA deg tag", "LAAdegradation tag(high speed)", "LAA degradation tag"],
   "description": "The natural degradation tag of E. coli, which the cell adds to unfinished proteins so that its proteases destroy them. Fused to the end of a reporter, it makes the protein short-lived. In Corynebacterium glutamicum, a yellow fluorescent protein carrying it gave no detectable signal.",
-  "molecule_type": "protein",
-  "part_type": "degron",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "degron",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "genbank_type": "protein_domain",
+  "note": "Native ssrA tag AANDENYALAA, added to the C-terminus of proteins made from mRNAs without a stop codon. Fused to eYFP, it left no detectable signal in Corynebacterium glutamicum.",
+  "papers": ["pmid:8584937", "pmid:9603842"],
+  "molecule": "protein",
   "sequence": "AANDENYALAA",
-  "references": [
-    {
-      "authors": "Keiler KC, Waller PR, Sauer RT",
-      "title": "Role of a peptide tagging system in degradation of proteins synthesized from damaged messenger RNA.",
-      "journal": "Science. 1996;271(5251):990-3",
-      "pubmed_id": "8584937",
-      "comment": "doi:10.1126/science.271.5251.990"
-    },
-    {
-      "authors": "Andersen JB, Sternberg C, Poulsen LK, Bjorn SP, Givskov M, Molin S",
-      "title": "New unstable variants of green fluorescent protein for studies of transient gene expression in bacteria.",
-      "journal": "Appl Environ Microbiol. 1998;64(6):2240-6",
-      "pubmed_id": "9603842",
-      "comment": "doi:10.1128/AEM.64.6.2240-2246.1998"
-    },
-    {
-      "authors": "Hentschel E, Will C, Mustafi N, Burkovski A, Rehm N, Frunzke J",
-      "title": "Destabilized eYFP variants for dynamic gene expression studies in Corynebacterium glutamicum.",
-      "journal": "Microb Biotechnol. 2013;6(2):196-201",
-      "pubmed_id": "22938655",
-      "comment": "doi:10.1111/j.1751-7915.2012.00360.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 11,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "LAA deg tag"
-        ],
-        "synonym": [
-          "LAA deg tag",
-          "LAAdegradation tag(high speed)",
-          "LAA degradation tag"
-        ],
-        "db_xref": [],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "Native ssrA tag AANDENYALAA, added to the C-terminus of proteins made from mRNAs without a stop codon. Fused to eYFP, it left no detectable signal in Corynebacterium glutamicum."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "pseudomonas",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "The 11-residue ssrA peptide tag AANDENYALAA as Keiler et al. 1996 define it (PMID 8584937), identical over 11 aa; used as a GFP degradation tail by Andersen et al. 1998 (gfp(LAA)). No record encodes it whole: in the cell, tmRNA adds the first alanine and encodes the other ten."
-  },
-  "functional_claims": [
+  "sequence_source": "The 11-residue ssrA peptide tag AANDENYALAA as Keiler et al. 1996 define it (PMID 8584937), identical over 11 aa; used as a GFP degradation tail by Andersen et al. 1998 (gfp(LAA)). No record encodes it whole: in the cell, tmRNA adds the first alanine and encodes the other ten.",
+  "statements": [
     {
       "id": "works_in_pseudomonas",
       "type": "host_range",
-      "label": "In Pseudomonas putida, GFP with the LAA tag had a half-life of about 190 min at 30 °C, against about 40 min in E. coli at 37 °C.",
+      "says": "In Pseudomonas putida, GFP with the LAA tag had a half-life of about 190 min at 30 °C, against about 40 min in E. coli at 37 °C.",
       "value": {
-        "hosts": [
-          "Pseudomonas putida"
-        ],
+        "hosts": ["Pseudomonas putida"],
         "half_life": "about 190 min",
         "half_life_E_coli": "about 40 min"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9603842",
-        "doi": "10.1128/aem.64.6.2240-2246.1998",
-        "quote": "Gfp(LAA), Gfp(AAV), and Gfp(ASV), all displayed similar degradation rates of -0.0037 min-1 (corresponding to a half-life of approximately 190 min) [...] This corresponds to in vivo half-lives of mature Gfp(LAA) and mature Gfp(LVA) of approximately 40 min",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:9603842",
+      "quote": "Gfp(LAA), Gfp(AAV), and Gfp(ASV), all displayed similar degradation rates of -0.0037 min-1 (corresponding to a half-life of approximately 190 min) [...] This corresponds to in vivo half-lives of mature Gfp(LAA) and mature Gfp(LVA) of approximately 40 min",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "A half-life for this tag in this host sets the time resolution of the reporter",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:8584937", "pmid:9603842", "pmid:22938655"]
 }

@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator
 
 from plasmidpedia.author.new_part import build_skeleton
 from plasmidpedia.model.genbank import gb_text_from_json, json_to_record
+from plasmidpedia.parts import as_written
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())
@@ -14,8 +15,8 @@ SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())
 def test_skeleton_is_schema_valid_and_typed():
     data = build_skeleton("Pxyz", "promoter", "TTGACAGGGGGGGGGGGGTATAAT",
                           synonyms=["Pxyz alt"], note="a test promoter",
-                          regulated_by=["SomeTF"])
-    assert Draft202012Validator(SCHEMA).is_valid(data)
+                          regulated_by=["SomeTF"], part_type="promoter")
+    assert Draft202012Validator(SCHEMA).is_valid(json.loads(as_written(data)))
     main = data["features"][0]
     assert "parent" not in main["qualifiers"]              # main feature
     assert main["qualifiers"]["db_xref"] == ["SO:0000167"]  # promoter SO term

@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 
 from plasmidpedia.model.genbank import is_sourced
-from plasmidpedia.parts import part_files
+from plasmidpedia.parts import part_files, read_file
 from plasmidpedia.paths import ROOT
 from plasmidpedia.sources.records import accessions
 
@@ -28,7 +28,7 @@ DATABASE = re.compile(r"iGEM|BBa_|Addgene|FPbase|UniProt|\bPDB\b", re.I)
 
 
 def counts(root: Path = ROOT) -> dict[str, int]:
-    parts = [json.loads(p.read_text(encoding="utf-8")) for p in part_files(root)]
+    parts = [read_file(p) for p in part_files(root)]
     sourced = [d for d in parts if is_sourced(d)]
     deposit = [d for d in sourced if accessions(d)
                or DATABASE.search(str((d.get("provenance") or {}).get("sequence_source") or ""))]

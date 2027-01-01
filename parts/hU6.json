@@ -1,135 +1,45 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "hU6",
-  "locus": "hU6",
-  "id": "hU6",
+  "name": "hU6",
+  "synonyms": ["hU6", "hU6_promoter", "U6 promoter"],
   "description": "Human promoter for making short RNAs such as shRNAs and CRISPR guide RNAs in mammalian cells. It is read by RNA polymerase III and ends just before the first transcribed base. That base should be a G: if your guide or shRNA starts with another base, add a G in front.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "RNU6-1 promoter, -249 to -1, with the distal element (octamer), the proximal sequence element and a TATA box. Kunkel & Pederson 1988 map a control element between 67 and 43 bp upstream and a dominant one between 245 and 149 bp upstream of the transcription start; Kunkel et al. 1986 place the TATA box 26-29 nt upstream. The pX330 CRISPR vectors carry a one-base variant, the part hU6 (pX330).",
+  "records": ["GenBank:M14486"],
+  "molecule": "DNA",
   "sequence": "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTAGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC",
-  "references": [
-    {
-      "authors": "Kunkel GR, Maser RL, Calvet JP, Pederson T",
-      "title": "U6 small nuclear RNA is transcribed by RNA polymerase III.",
-      "journal": "Proc Natl Acad Sci U S A. 1986;83:8575-9",
-      "pubmed_id": "3464970",
-      "comment": "doi:10.1073/pnas.83.22.8575"
-    },
-    {
-      "authors": "Kunkel GR, Pederson T",
-      "title": "Upstream elements required for efficient transcription of a human U6 RNA gene resemble those of U1 and U2 genes even though a different polymerase is used.",
-      "journal": "Genes Dev. 1988;2:196-204",
-      "pubmed_id": "3360322",
-      "comment": "doi:10.1101/gad.2.2.196"
-    }
-  ],
+  "sequence_source": "M14486 (human U6 snRNA gene; Kunkel et al. 1988) 80..328, identical over 249 bp, ending one base before the snRNA start (329); also human genomic clone AC009292. Common in current vectors.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 249,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "hU6"
-        ],
-        "synonym": [
-          "hU6",
-          "hU6_promoter",
-          "U6 promoter"
-        ],
-        "db_xref": [
-          "GenBank:M14486"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "RNU6-1 promoter, -249 to -1, with the distal element (octamer), the proximal sequence element and a TATA box. Kunkel & Pederson 1988 map a control element between 67 and 43 bp upstream and a dominant one between 245 and 149 bp upstream of the transcription start; Kunkel et al. 1986 place the TATA box 26-29 nt upstream. The pX330 CRISPR vectors carry a one-base variant, the part hU6 (pX330)."
-        ]
-      }
-    },
-    {
+      "name": "octamer motif",
       "type": "regulatory",
       "start": 28,
       "end": 36,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "octamer motif"
-        ],
-        "parent": [
-          "hU6"
-        ],
-        "regulatory_class": [
-          "enhancer"
-        ],
-        "note": [
-          "Octamer motif of the distal sequence element (M14486 108..115, as the record annotates it)."
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "regulatory_class": "enhancer",
+      "note": "Octamer motif of the distal sequence element (M14486 108..115, as the record annotates it).",
+      "papers": ["pmid:3360322"]
     },
     {
+      "name": "PSE",
       "type": "regulatory",
       "start": 183,
       "end": 203,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PSE"
-        ],
-        "parent": [
-          "hU6"
-        ],
-        "regulatory_class": [
-          "promoter"
-        ],
-        "note": [
-          "Proximal sequence element (M14486 263..282, as the record annotates it)."
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "regulatory_class": "promoter",
+      "note": "Proximal sequence element (M14486 263..282, as the record annotates it).",
+      "papers": ["pmid:3360322"]
     },
     {
+      "name": "TATA box",
       "type": "regulatory",
       "start": 218,
       "end": 227,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TATA box"
-        ],
-        "parent": [
-          "hU6"
-        ],
-        "regulatory_class": [
-          "TATA_box"
-        ],
-        "note": [
-          "TATA box (M14486 298..306, as the record annotates it), 26-29 nt upstream of the transcription start (Kunkel et al. 1986)."
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "regulatory_class": "TATA_box",
+      "note": "TATA box (M14486 298..306, as the record annotates it), 26-29 nt upstream of the transcription start (Kunkel et al. 1986).",
+      "papers": ["pmid:3464970"]
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "M14486 (human U6 snRNA gene; Kunkel et al. 1988) 80..328, identical over 249 bp, ending one base before the snRNA start (329); also human genomic clone AC009292. Common in current vectors."
-  },
-  "functional_claims": []
+  "references": ["pmid:3464970", "pmid:3360322"]
 }

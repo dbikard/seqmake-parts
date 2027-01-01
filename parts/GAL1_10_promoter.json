@@ -1,283 +1,119 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "GAL1_10_promoter",
-  "locus": "GAL1_10_promoter",
-  "id": "GAL1_10_promoter",
+  "name": "GAL1,10 promoter",
+  "synonyms": ["GAL1-GAL10 promoter", "GAL1/GAL10 promoter", "GAL10-GAL1 promoter", "divergent GAL1-GAL10 promoter"],
   "description": "Two-way yeast promoter that drives one gene in each direction, GAL1 on one side and GAL10 on the other. Galactose switches both on and glucose keeps them off, so one plasmid can express two proteins together.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["s_cerevisiae"],
+  "links": {
+    "component": ["GAL1"],
+    "regulated_by": ["GAL4"]
   },
+  "genbank_type": "promoter",
+  "note": "The Saccharomyces cerevisiae region between GAL10 and GAL1, drawn in the direction of GAL1; GAL10 is read from the other strand. It stops 7 bp before the GAL10 start codon and 4 bp before the GAL1 start codon, the span pESC vectors carry. The S288C genome lacks 12 bp of this form near the GAL10 end (CCATATACATAT, positions 76-87) and has 7 substitutions.",
+  "role": "SO:0000167",
+  "records": ["GenBank:K02115", "GenBank:AF063585"],
+  "papers": ["pmid:6092912"],
+  "molecule": "DNA",
   "sequence": "GAATTTTCAAAAATTCTTACTTTTTTTTTGGATGGACGCAAAGAAGTTTAATAATCATATTACATGGCATTACCACCATATACATATCCATATACATATCCATATCTAATCTTACTTATATGTTGTGGAAATGTAAAGAGCCCCATTATCTTAGCCTAAAAAAACCTTCTCTTTGGAACTTTCAGTAATACGCTTAACTGCTCATTGCTATATTGAAGTACGGATTAGAAGCCGCCGAGCGGGTGACAGCCCTCCGAAGGAAGACTCTCCTCCGTGCGTCCTCGTCTTCACCGGTCGCGTTCCTGAAACGCAGATGTGCCTCGCGCCGCACTGCTCCGAACAATAAAGATTCTACAATACTAGCTTTTATGGTTATGAAGAGGAAAAATTGGCAGTAACCTGGCCCCACAAACCTTCAAATGAACGAATCAAATTAACAACCATAGGATGATAATGCGATTAGTTTTTTAGCCTTATTTCTGGGGTAATTAATCAGCGAAGCGATGATTTTTGATCTATTAACAGATATATAAATGCAAAAACTGCATAACCACTTTAACTAATACTTTCAACATTTTCGGTTTGTATTACTTCTTATTCAAATGTAATAAAAGTATCAACAAAAAATTGTTAATATACCTCTATACTTTAACGTCAAGGAGAAAAAAC",
-  "references": [
-    {
-      "authors": "Johnston M, Davis RW",
-      "title": "Sequences that regulate the divergent GAL1-GAL10 promoter in Saccharomyces cerevisiae.",
-      "journal": "Mol Cell Biol. 1984;4(8):1440-8",
-      "pubmed_id": "6092912",
-      "comment": "doi:10.1128/mcb.4.8.1440-1448.1984"
-    },
-    {
-      "authors": "Giniger E, Varnum SM, Ptashne M",
-      "title": "Specific DNA binding of GAL4, a positive regulatory protein of yeast.",
-      "journal": "Cell. 1985;40(4):767-74",
-      "pubmed_id": "3886158",
-      "comment": "doi:10.1016/0092-8674(85)90336-8"
-    }
-  ],
+  "sequence_source": "K02115.1 (Saccharomyces cerevisiae GAL1-GAL10 inducible promoter and genes) 148..816, identical over 669 bp; also AF063585.2 (cloning vector pESC-URA) 2264..2932 and U03497.1 (vector pBM272) 7..675.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 669,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GAL1,10 promoter"
-        ],
-        "synonym": [
-          "GAL1-GAL10 promoter",
-          "GAL1/GAL10 promoter",
-          "GAL10-GAL1 promoter",
-          "divergent GAL1-GAL10 promoter"
-        ],
-        "note": [
-          "The Saccharomyces cerevisiae region between GAL10 and GAL1, drawn in the direction of GAL1; GAL10 is read from the other strand. It stops 7 bp before the GAL10 start codon and 4 bp before the GAL1 start codon, the span pESC vectors carry. The S288C genome lacks 12 bp of this form near the GAL10 end (CCATATACATAT, positions 76-87) and has 7 substitutions."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:K02115",
-          "GenBank:AF063585"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "GAL1"
-        ],
-        "regulated_by": [
-          "GAL4"
-        ]
-      }
-    },
-    {
+      "name": "GAL4 site 1",
       "type": "protein_bind",
       "start": 220,
       "end": 237,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GAL4 site 1"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Annotated as a GAL4 binding site in K02115."
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ],
-        "bound_moiety": [
-          "GAL4"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "Annotated as a GAL4 binding site in K02115.",
+      "bound_moiety": "GAL4",
+      "role": "SO:0000410",
+      "papers": ["pmid:3886158"]
     },
     {
+      "name": "GAL4 site 2",
       "type": "protein_bind",
       "start": 239,
       "end": 256,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GAL4 site 2"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Annotated as a GAL4 binding site in K02115."
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ],
-        "bound_moiety": [
-          "GAL4"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "Annotated as a GAL4 binding site in K02115.",
+      "bound_moiety": "GAL4",
+      "role": "SO:0000410",
+      "papers": ["pmid:3886158"]
     },
     {
+      "name": "GAL4 site 3",
       "type": "protein_bind",
       "start": 257,
       "end": 274,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GAL4 site 3"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Annotated as a GAL4 binding site in K02115."
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ],
-        "bound_moiety": [
-          "GAL4"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "Annotated as a GAL4 binding site in K02115.",
+      "bound_moiety": "GAL4",
+      "role": "SO:0000410",
+      "papers": ["pmid:3886158"]
     },
     {
+      "name": "GAL4 site 4",
       "type": "protein_bind",
       "start": 321,
       "end": 338,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "GAL4 site 4"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Annotated as a GAL4 binding site in K02115."
-        ],
-        "db_xref": [
-          "SO:0000410"
-        ],
-        "bound_moiety": [
-          "GAL4"
-        ],
-        "citation": [
-          "[2]"
-        ]
-      }
+      "note": "Annotated as a GAL4 binding site in K02115.",
+      "bound_moiety": "GAL4",
+      "role": "SO:0000410",
+      "papers": ["pmid:3886158"]
     },
     {
+      "name": "+1 (GAL10)",
       "type": "misc_feature",
       "start": 5,
       "end": 6,
       "strand": -1,
-      "qualifiers": {
-        "label": [
-          "+1 (GAL10)"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Start of the GAL10 transcript, which runs to the left, as annotated in K02115."
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Start of the GAL10 transcript, which runs to the left, as annotated in K02115.",
+      "role": "SO:0000315",
+      "papers": ["pmid:6092912"]
     },
     {
+      "name": "+1 (GAL1)",
       "type": "misc_feature",
       "start": 612,
       "end": 613,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "+1 (GAL1)"
-        ],
-        "parent": [
-          "GAL1,10 promoter"
-        ],
-        "note": [
-          "Start of the GAL1 transcript, which runs to the right, as annotated in K02115."
-        ],
-        "db_xref": [
-          "SO:0000315"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Start of the GAL1 transcript, which runs to the right, as annotated in K02115.",
+      "role": "SO:0000315",
+      "papers": ["pmid:6092912"]
     }
   ],
-  "hosts": [
-    "s_cerevisiae"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "K02115.1 (Saccharomyces cerevisiae GAL1-GAL10 inducible promoter and genes) 148..816, identical over 669 bp; also AF063585.2 (cloning vector pESC-URA) 2264..2932 and U03497.1 (vector pBM272) 7..675."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Galactose induces both genes, GAL1 and GAL10, about 1,000-fold, and glucose represses them.",
+      "says": "Galactose induces both genes, GAL1 and GAL10, about 1,000-fold, and glucose represses them.",
       "value": {
         "inducer": "galactose",
         "host": "Saccharomyces cerevisiae",
         "fold": "about 1,000"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "6092912",
-        "doi": "10.1128/mcb.4.8.1440-1448.1984",
-        "quote": "These two genes are stringently coregulated: their expression is induced ca. 1,000-fold in cells growing on galactose and is repressed by growth on glucose. [...] The region of DNA between GAL1 and GAL10 is sufficient for regulation of expression of these genes",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:6092912",
+      "quote": "These two genes are stringently coregulated: their expression is induced ca. 1,000-fold in cells growing on galactose and is repressed by growth on glucose. [...] The region of DNA between GAL1 and GAL10 is sufficient for regulation of expression of these genes",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "In budding yeast, GAL4 binds four sites between GAL1 and GAL10 and activates transcription of both genes.",
+      "says": "In budding yeast, GAL4 binds four sites between GAL1 and GAL10 and activates transcription of both genes.",
       "value": {
         "activator": "GAL4"
       },
-      "source": {
-        "pmid": "3886158",
-        "doi": "10.1016/0092-8674(85)90336-8",
-        "quote": "the yeast positive regulatory protein GAL4 binds to four sites in the upstream activating sequence UASG to activate transcription of the adjacent GAL1 and GAL10 genes",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:3886158",
+      "quote": "the yeast positive regulatory protein GAL4 binds to four sites in the upstream activating sequence UASG to activate transcription of the adjacent GAL1 and GAL10 genes",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:6092912", "pmid:3886158"]
 }

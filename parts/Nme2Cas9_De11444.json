@@ -1,153 +1,69 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "Nme2Cas9_De11444",
-  "locus": "Nme2Cas9_De11444",
-  "id": "Nme2Cas9_De11444",
+  "name": "Nme2Cas9",
+  "synonyms": ["Nme2Cas9 (N. meningitidis De11444)"],
   "description": "Small Cas9 of a Neisseria meningitidis strain, used to edit genes in animal cells and in live mice. It needs only two bases next to its target, NNNNCC. It fits into one AAV together with its guide RNA.",
-  "molecule_type": "protein",
-  "part_type": "editing",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "editing",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["NmCas9_sgRNA_scaffold"]
   },
+  "genbank_type": "CDS",
+  "note": "From strain De11444. It uses the guide RNA scaffold of NmCas9 but another PAM.",
+  "role": "SO:0000316",
+  "molecule": "protein",
   "sequence": "MAAFKPNPINYILGLDIGIASVGWAMVEIDEEENPIRLIDLGVRVFERAEVPKTGDSLAMARRLARSVRRLTRRRAHRLLRARRLLKREGVLQAADFDENGLIKSLPNTPWQLRAAALDRKLTPLEWSAVLLHLIKHRGYLSQRKNEGETADKELGALLKGVANNAHALQTGDFRTPAELALNKFEKESGHIRNQRGDYSHTFSRKDLQAELILLFEKQKEFGNPHVSGGLKEGIETLLMTQRPALSGDAVQKMLGHCTFEPAEPKAAKNTYTAERFIWLTKLNNLRILEQGSERPLTDTERATLMDEPYRKSKLTYAQARKLLGLEDTAFFKGLRYGKDNAEASTLMEMKAYHAISRALEKEGLKDKKSPLNLSSELQDEIGTAFSLFKTDEDITGRLKDRVQPEILEALLKHISFDKFVQISLKALRRIVPLMEQGKRYDEACAEIYGDHYGKKNTEEKIYLPPIPADEIRNPVVLRALSQARKVINGVVRRYGSPARIHIETAREVGKSFKDRKEIEKRQEENRKDREKAAAKFREYFPNFVGEPKSKDILKLRLYEQQHGKCLYSGKEINLVRLNEKGYVEIDHALPFSRTWDDSFNNKVLVLGSENQNKGNQTPYEYFNGKDNSREWQEFKARVETSRFPRSKKQRILLQKFDEDGFKECNLNDTRYVNRFLCQFVADHILLTGKGKRRVFASNGQITNLLRGFWGLRKVRAENDRHHALDAVVVACSTVAMQQKITRFVRYKEMNAFDGKTIDKETGKVLHQKTHFPQPWEFFAQEVMIRVFGKPDGKPEFEEADTPEKLRTLLAEKLSSRPEAVHEYVTPLFVSRAPNRKMSGAHKDTLRSAKRFVKHNEKISVKRVWLTEIKLADLENMVNYKNGREIELYEALKARLEAYGGNAKQAFDPKDNPFYKKGGQLVKAVRVEKTQESGVLLNKKNAYTIADNGDMVRVDVFCKVDKKGKNQYFIVPIYAWQVAENILPDIDCKGYRIDDSYTFCFSLHKYDLIAFQKDEKSKVEFAYYINCDSSNGRFYLAWHDKGSKEQQFRISTQNLVLIQKYQVNELGKEIRPCRLKKRPPVR",
-  "references": [
-    {
-      "authors": "Edraki A, Mir A, Ibraheim R, Gainetdinov I, Yoon Y, Song CQ, et al.",
-      "title": "A Compact, High-Accuracy Cas9 with a Dinucleotide PAM for In Vivo Genome Editing.",
-      "journal": "Mol Cell. 2019;73(4):714-726.e4",
-      "pubmed_id": "30581144",
-      "comment": "doi:10.1016/j.molcel.2018.12.003"
-    }
-  ],
+  "sequence_source": "NCBI WP_002230835.1 (Cas9 of Neisseria meningitidis), the whole 1082 aa. The crystal structure of Nme2Cas9 (PDB 6JFU, chain A) has the same sequence except D16A and H588A, which inactivate it.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 1082,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Nme2Cas9"
-        ],
-        "synonym": [
-          "Nme2Cas9 (N. meningitidis De11444)"
-        ],
-        "db_xref": [
-          "SO:0000316"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "note": [
-          "From strain De11444. It uses the guide RNA scaffold of NmCas9 but another PAM."
-        ],
-        "cognate": [
-          "NmCas9 sgRNA scaffold"
-        ]
-      }
-    },
-    {
+      "name": "Active site of the RuvC domain (D16)",
       "type": "misc_feature",
       "start": 15,
       "end": 16,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Active site of the RuvC domain (D16)"
-        ],
-        "parent": [
-          "Nme2Cas9"
-        ],
-        "db_xref": [
-          "SO:0000110"
-        ]
-      }
+      "role": "SO:0000110"
     },
     {
+      "name": "Active site of the HNH domain (H588)",
       "type": "misc_feature",
       "start": 587,
       "end": 588,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Active site of the HNH domain (H588)"
-        ],
-        "parent": [
-          "Nme2Cas9"
-        ],
-        "db_xref": [
-          "SO:0000110"
-        ]
-      }
+      "role": "SO:0000110"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI WP_002230835.1 (Cas9 of Neisseria meningitidis), the whole 1082 aa. The crystal structure of Nme2Cas9 (PDB 6JFU, chain A) has the same sequence except D16A and H588A, which inactivate it."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "pam",
       "type": "recognition_specificity",
-      "label": "Nme2Cas9 recognises the PAM NNNNCC.",
+      "says": "Nme2Cas9 recognises the PAM NNNNCC.",
       "value": {
         "pam": "NNNNCC"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30581144",
-        "doi": "10.1016/j.molcel.2018.12.003",
-        "quote": "Nme2Cas9—that recognizes a simple dinucleotide PAM (N4CC)",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-28"
-      },
+      "paper": "pmid:30581144",
+      "quote": "Nme2Cas9—that recognizes a simple dinucleotide PAM (N4CC)",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "The PAM decides which targets can be cut; it differs from that of NmCas9",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-28"
     },
     {
       "id": "guide_length",
       "type": "mechanism",
-      "label": "It edits human cells with guides of 22 to 24 nucleotides.",
+      "says": "It edits human cells with guides of 22 to 24 nucleotides.",
       "value": {
         "guide_nt": "22-24"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30581144",
-        "doi": "10.1016/j.molcel.2018.12.003",
-        "quote": "validate Nme2Cas9 as a genome editing platform, with 22-24 nt guide sequences, at N4CC PAM sites in cultured human cells",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-28"
-      },
+      "paper": "pmid:30581144",
+      "quote": "validate Nme2Cas9 as a genome editing platform, with 22-24 nt guide sequences, at N4CC PAM sites in cultured human cells",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "Longer than the 20 nt guides of SpCas9",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:30581144"]
 }

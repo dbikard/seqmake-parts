@@ -1,148 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "MS2_coat_protein",
-  "locus": "MS2_coat_protein",
-  "id": "MS2_coat_protein",
+  "name": "MS2 coat protein",
+  "synonyms": ["MCP", "MS2 CP", "MS2CP", "MS2 capsid protein", "MS2 coat"],
   "description": "Phage protein that grips a short RNA hairpin, the MS2 stem loop, as a dimer; fuse it to another protein to bring that protein to any RNA carrying the hairpin. This is the natural form, which also builds phage shells. For RNA imaging, two copies fused in a row gave less background than a single copy.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "protein",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "Capsid protein of RNA bacteriophage MS2; it binds as a dimer to the 19 nt MS2 stem loop that represses translation of the phage replicase gene. Vectors also carry a form with the single substitution N55K.",
+  "residue_numbering": "2:-1",
+  "numbering_source": "Counted without the first methionine, which is removed (UniProt P03612). N55K (PMC7404196) is residue 56, Asn here.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03612", "NCBI:CAA23989.1"],
+  "molecule": "protein",
   "sequence": "MASNFTQFVLVDNGGTGDVTVAPSNFANGVAEWISSNSRSQAYKVTCSVRQSSAQNRKYTIKVEVPKVATQTVGGVELPVAAWRSYLNMELTIPIFATNSDCELIVKAMQGLLKDGNPIPSAIAANSGIY",
-  "references": [
-    {
-      "authors": "Min Jou W, Haegeman G, Ysebaert M, Fiers W",
-      "title": "Nucleotide sequence of the gene coding for the bacteriophage MS2 coat protein.",
-      "journal": "Nature. 1972;237(5350):82-8",
-      "pubmed_id": "4555447",
-      "comment": "doi:10.1038/237082a0"
-    },
-    {
-      "authors": "Lim F, Peabody DS",
-      "title": "Mutations that increase the affinity of a translational repressor for RNA.",
-      "journal": "Nucleic Acids Res. 1994;22(18):3748-52",
-      "pubmed_id": "7937087",
-      "comment": "doi:10.1093/nar/22.18.3748"
-    },
-    {
-      "authors": "Bertrand E, Chartrand P, Schaefer M, Shenoy SM, Singer RH, Long RM",
-      "title": "Localization of ASH1 mRNA particles in living yeast.",
-      "journal": "Mol Cell. 1998;2(4):437-45",
-      "pubmed_id": "9809065",
-      "comment": "doi:10.1016/s1097-2765(00)80143-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 130,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MS2 coat protein"
-        ],
-        "synonym": [
-          "MCP",
-          "MS2 CP",
-          "MS2CP",
-          "MS2 capsid protein",
-          "MS2 coat"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P03612",
-          "NCBI:CAA23989.1"
-        ],
-        "note": [
-          "Capsid protein of RNA bacteriophage MS2; it binds as a dimer to the 19 nt MS2 stem loop that represses translation of the phage replicase gene. Vectors also carry a form with the single substitution N55K."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "residue_numbering": [
-          "2:-1"
-        ],
-        "numbering_source": [
-          "Counted without the first methionine, which is removed (UniProt P03612). N55K (PMC7404196) is residue 56, Asn here."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt:P03612 (CAPSD_BPMS2, Swiss-Prot reviewed, 130 aa), identical over 130 aa; the protein CAA23989.1 of EMBL V00642 (bacteriophage MS2 genome; Fiers et al.), the deposit behind the UniProt entry, is identical."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt:P03612 (CAPSD_BPMS2, Swiss-Prot reviewed, 130 aa), identical over 130 aa; the protein CAA23989.1 of EMBL V00642 (bacteriophage MS2 genome; Fiers et al.), the deposit behind the UniProt entry, is identical.",
+  "statements": [
     {
       "id": "rna_tethering",
       "type": "application",
-      "label": "A GFP fusion to MS2 coat protein was used to follow a reporter mRNA carrying MS2-binding sites in living yeast cells.",
+      "says": "A GFP fusion to MS2 coat protein was used to follow a reporter mRNA carrying MS2-binding sites in living yeast cells.",
       "value": {
         "partner": "MS2 stem loop",
         "readout": "GFP-labelled mRNA particles"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "9809065",
-        "doi": "10.1016/s1097-2765(00)80143-4",
-        "quote": "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-10"
-      },
+      "paper": "pmid:9809065",
+      "quote": "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "names the use and the partner",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     },
     {
       "id": "super_repressor_variants",
       "type": "sequence_variant",
-      "label": "Selected MS2 coat protein mutants bind the translational operator 3 to 7.5-fold more tightly than the wild-type protein.",
+      "says": "Selected MS2 coat protein mutants bind the translational operator 3 to 7.5-fold more tightly than the wild-type protein.",
       "value": {
         "affinity_gain": "3-7.5 fold"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "7937087",
-        "doi": "10.1093/nar/22.18.3748",
-        "quote": "Each protein binds the operators from 3 to 7.5-fold more tightly than normal coat protein.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-10"
-      },
+      "paper": "pmid:7937087",
+      "quote": "Each protein binds the operators from 3 to 7.5-fold more tightly than normal coat protein.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tighter-binding alternatives",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:4555447", "pmid:7937087", "pmid:9809065"],
   "uniprot_import": {
     "fetched": "2026-12-10",
     "accession": "UniProt:P03612",

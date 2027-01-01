@@ -1,132 +1,50 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "MND_promoter_CMV_TATA_form",
-  "locus": "MND_promoter_CMV_TATA_form",
-  "id": "MND_promoter_CMV_TATA_form",
+  "name": "MND promoter (CMV TATA form)",
+  "synonyms": ["MND promoter (short form)"],
   "description": "Strong promoter for lentiviral vectors, made from the enhancer of a mouse retrovirus LTR and the TATA box region of the CMV promoter. It is used in T cells and blood stem cells. Papers call it just MND, like the longer form with the retroviral TATA box.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "related": ["MND_promoter"]
   },
+  "genbank_type": "promoter",
+  "note": "Starts at the enhancer of the MND LTR and ends with a piece of the human CMV promoter that holds its TATA box, in place of the retroviral TATA box. Two bases near its start also differ from the longer MND promoter.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MP931396.1"],
+  "molecule": "DNA",
   "sequence": "GAACAGAGAAACAGGAGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGTTGGAACAGCAGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGTCCCCAGATGCGGTCCCGCCCTCAGCAGTTTCTAGAGAACCATCAGATGTTTCCAGGGTGCCCCAAGGACCTGAAATGACCCTGTGCCTTATTTGAACTAACCAATCAGTTCGCTTCTCGCTTCTGTTCGCGCGCTTCTGCTCCCCGAGCTCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAG",
-  "references": [
-    {
-      "authors": "Sather BD, Romano Ibarra GS, Sommer K, Curinga G, Hale M, Khan IF, Singh S, Song Y, Gwiazda K, Sahni J, Jarjour J, Astrakhan A, Wagner TA, Scharenberg AM, Rawlings DJ",
-      "title": "Efficient modification of CCR5 in primary human hematopoietic cells using a megaTAL nuclease and AAV donor template.",
-      "journal": "Sci Transl Med. 2015;7(307):307ra156",
-      "pubmed_id": "26424571",
-      "comment": "doi:10.1126/scitranslmed.aac5530"
-    },
-    {
-      "authors": "Koldej RM, Carney G, Wielgosz MM, Zhou S, Zhan J, Sorrentino BP, Nienhuis AW",
-      "title": "Comparison of insulators and promoters for expression of the Wiskott-Aldrich syndrome protein using lentiviral vectors.",
-      "journal": "Hum Gene Ther Clin Dev. 2013;24(2):77-85",
-      "pubmed_id": "23786330",
-      "comment": "doi:10.1089/humc.2012.244"
-    },
-    {
-      "authors": "Vamva E, Ozog S, Verhoeyen E, James RG, Rawlings DJ, Torbett BE",
-      "title": "An optimized measles virus glycoprotein-pseudotyped lentiviral vector production system to promote efficient transduction of human primary B cells.",
-      "journal": "STAR Protoc. 2022;3(1):101228",
-      "pubmed_id": "35284833",
-      "comment": "doi:10.1016/j.xpro.2022.101228"
-    }
-  ],
+  "sequence_source": "GenBank MP931396.1 (sequence 113 of patent EP 3784689) 1..344, identical over 344 bp. The patent sequences QX787208.1, QQ445698.1 and PD488013.1 hold an MND promoter of this form.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 344,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "MND promoter (CMV TATA form)"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:MP931396.1"
-        ],
-        "synonym": [
-          "MND promoter (short form)"
-        ],
-        "related": [
-          "MND promoter"
-        ],
-        "note": [
-          "Starts at the enhancer of the MND LTR and ends with a piece of the human CMV promoter that holds its TATA box, in place of the retroviral TATA box. Two bases near its start also differ from the longer MND promoter."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    },
-    {
+      "name": "TATA box",
       "type": "regulatory",
       "start": 311,
       "end": 318,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TATA box"
-        ],
-        "parent": [
-          "MND promoter (CMV TATA form)"
-        ],
-        "note": [
-          "The TATA box of the human CMV promoter."
-        ],
-        "db_xref": [
-          "SO:0000174"
-        ],
-        "regulatory_class": [
-          "TATA_box"
-        ]
-      }
+      "note": "The TATA box of the human CMV promoter.",
+      "regulatory_class": "TATA_box",
+      "role": "SO:0000174"
     }
   ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MP931396.1 (sequence 113 of patent EP 3784689) 1..344, identical over 344 bp. The patent sequences QX787208.1, QQ445698.1 and PD488013.1 hold an MND promoter of this form."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "t_cells",
       "type": "application",
-      "label": "An MND promoter gives strong, lasting expression in human T cells; the paper does not say which form.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "26424571",
-        "quote": "The MND, a retroviral promoter engineered to resist transcriptional silencing (39, 40), was used to achieve robust and stable transgene expression in lymphocytes",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1126/scitranslmed.aac5530"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "An MND promoter gives strong, lasting expression in human T cells; the paper does not say which form.",
+      "paper": "pmid:26424571",
+      "quote": "The MND, a retroviral promoter engineered to resist transcriptional silencing (39, 40), was used to achieve robust and stable transgene expression in lymphocytes",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is for",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "lineages",
       "type": "strength",
-      "label": "In mice, blood cells of all lineages examined expressed far more from an MND promoter than from the EF1a or WAS promoter; the abstract does not say which form.",
+      "says": "In mice, blood cells of all lineages examined expressed far more from an MND promoter than from the EF1a or WAS promoter; the abstract does not say which form.",
       "value": {
         "compared_with": [
           {
@@ -140,58 +58,31 @@
         ],
         "host": "mouse blood cells"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "23786330",
-        "quote": "Compared with the EF1α and the WASp promoters, expression from the MND promoter in mouse transplant recipients was much higher in all lineages examined.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1089/humc.2012.244"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:23786330",
+      "quote": "Compared with the EF1α and the WASp promoters, expression from the MND promoter in mouse transplant recipients was much higher in all lineages examined.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how strong it is",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "MND, the name used for this form and a longer one, is used as a constitutive promoter in human cells.",
+      "says": "MND, the name used for this form and a longer one, is used as a constitutive promoter in human cells.",
       "value": {
         "host": "Homo sapiens (cells)"
       },
-      "source": {
-        "pmid": "35284833",
-        "doi": "10.1016/j.xpro.2022.101228",
-        "quote": "under the control of the constitutive MND (myeloproliferative sarcoma virus enhancer, negative control region deleted, dl587rev primer-binding site substituted) promoter",
-        "section": "before you begin",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "full text",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:35284833",
+      "quote": "under the control of the constitutive MND (myeloproliferative sarcoma virus enhancer, negative control region deleted, dl587rev primer-binding site substituted) promoter",
+      "section": "before you begin",
+      "read": "full_text",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2026-12-30",
-      "source_read": "full_text",
-      "superseded_by": null
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     }
-  ]
+  ],
+  "references": ["pmid:26424571", "pmid:23786330", "pmid:35284833"]
 }

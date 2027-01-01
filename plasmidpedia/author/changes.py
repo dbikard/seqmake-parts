@@ -46,6 +46,9 @@ def _git(*args: str) -> str:
 
 
 def _main_name(d: dict) -> tuple[str, list[str]]:
+    """Of a record, or of a file as git keeps it: format 2 has the name at the top, format 1 (until January 2027) did not."""
+    if "name" in d:
+        return d["name"], d.get("synonyms", [])
     q = d["features"][0]["qualifiers"]
     return (q.get("label") or [d["slug"]])[0], list(q.get("synonym") or [])
 

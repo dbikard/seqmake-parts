@@ -1,108 +1,35 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "trfA",
-  "locus": "trfA",
-  "id": "trfA",
+  "name": "trfA",
+  "synonyms": ["trfA"],
   "description": "Replication protein of the broad-host-range plasmid RK2. It binds the RK2 origin, oriV, to start replication, so a plasmid with oriV needs it, on the plasmid itself or supplied by the strain.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "data_file_division": "UNK",
-    "date": "01-JAN-1980"
-  },
+  "type": "replication",
+  "hosts": ["e_coli", "agrobacterium", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "TrfA-382, the longer of the two in-frame products of the gene; it binds the iterons of oriV. The pSEVA vectors carry it with Ile at residue 46 (Met here).",
+  "records": ["NCBI:CAA25306.1", "GenBank:X00713", "UniProt:P07676"],
+  "papers": ["pmid:6374158", "pmid:23180763"],
+  "molecule": "protein",
   "sequence": "MNRTFDRKAYRQELIDAGFSAEDAETIASRTVMRAPRETFQSVGSMVQQATAKIERDSVQLAPPALPAPSAAVERSRRLEQEAAGLAKSMTIDTRGTMTTKKRKTAGEDLAKQVSEAKQAALLKHTKQQIKEMQLSLFDIAPWPDTMRAMPNDTARSALFTTRNKKIPREALQNKVIFHVNKDVKITYTGVELRADDDELVWQQVLEYAKRTPIGEPITFTFYELCQDLGWSINGRYYTKAEECLSRLQATAMGFTSDRVGHLESVSLLHRFRVLDRGKKTSRCQVLIDEEIVVLFAGDHYTKFIWEKYRKLSPTARRMFDYFSSHREPYPLKLETFRLMCGSDSTRVKKWREQVGEACEELRGSGLVEHAWVNDDLVHCKR",
-  "references": [
-    {
-      "authors": "Smith CA, Thomas CM",
-      "title": "Nucleotide sequence of the trfA gene of broad host-range plasmid RK2.",
-      "journal": "J Mol Biol. 1984;175(3):251-62",
-      "pubmed_id": "6374158",
-      "comment": "doi:10.1016/0022-2836(84)90347-4"
-    },
-    {
-      "authors": "Silva-Rocha R, Martínez-García E, Calles B, Chavarría M, Arce-Rodríguez A, de Las Heras A, Páez-Espino AD, Durante-Rodríguez G, Kim J, Nikel PI, Platero R, de Lorenzo V",
-      "title": "The Standard European Vector Architecture (SEVA): a coherent platform for the analysis and deployment of complex prokaryotic phenotypes.",
-      "journal": "Nucleic Acids Res. 2013;41(Database issue):D666-75",
-      "pubmed_id": "23180763",
-      "comment": "doi:10.1093/nar/gks1119"
-    },
-    {
-      "authors": "Szarzanowicz MJ, Waldburger LM, Busche M, Geiselman GM, Kirkpatrick LD, Kehl AJ, Tahmin C, Kuo RC, McCauley J, Pannu H, Cui R, Liu S, Hillson NJ, Brunkard JO, Keasling JD, Gladden JM, Thompson MG, Shih PM",
-      "title": "Binary vector copy number engineering improves Agrobacterium-mediated transformation.",
-      "journal": "Nat Biotechnol. 2025;43(10):1708-1716",
-      "pubmed_id": "39496930",
-      "comment": "doi:10.1038/s41587-024-02462-2"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 382,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "trfA"
-        ],
-        "synonym": [
-          "trfA"
-        ],
-        "db_xref": [
-          "NCBI:CAA25306.1",
-          "GenBank:X00713",
-          "UniProt:P07676"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "note": [
-          "TrfA-382, the longer of the two in-frame products of the gene; it binds the iterons of oriV. The pSEVA vectors carry it with Ile at residue 46 (Met here)."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "agrobacterium",
-    "bacteria"
-  ],
-  "provenance": {
-    "migrated_from": "genbank",
-    "sequence_source": "X00713 (plasmid RK2 trfA region; Smith & Thomas 1984) CDS 430..1578, protein CAA25306.1, identical over 382 aa; UniProt:P07676 has the same sequence."
-  },
-  "functional_claims": [
+  "sequence_source": "X00713 (plasmid RK2 trfA region; Smith & Thomas 1984) CDS 430..1578, protein CAA25306.1, identical over 382 aa; UniProt:P07676 has the same sequence.",
+  "statements": [
     {
       "id": "works_in_agrobacterium",
       "type": "host_range",
-      "label": "In Agrobacterium tumefaciens EHA105, a binary vector with a minimal RK2 replicon (oriV and trfA) had 1.2 copies per genome, by digital PCR.",
+      "says": "In Agrobacterium tumefaciens EHA105, a binary vector with a minimal RK2 replicon (oriV and trfA) had 1.2 copies per genome, by digital PCR.",
       "value": {
-        "hosts": [
-          "Agrobacterium tumefaciens EHA105"
-        ]
+        "hosts": ["Agrobacterium tumefaciens EHA105"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "39496930",
-        "doi": "10.1038/s41587-024-02462-2",
-        "quote": "The measured RK2 WT copy number of 1.2 was substantially lower than the value of 7–10 previously reported in the literature",
-        "quote_source": "primary",
-        "section": "full text"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:39496930",
+      "quote": "The measured RK2 WT copy number of 1.2 was substantially lower than the value of 7–10 previously reported in the literature",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "warns that minimal RK2 vectors have about one copy in Agrobacterium",
-      "last_checked": "2026-12-27",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     }
-  ]
+  ],
+  "references": ["pmid:6374158", "pmid:23180763", "pmid:39496930"]
 }

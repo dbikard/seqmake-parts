@@ -1,5 +1,4 @@
 """Each part's GenBank file, written from its JSON."""
-import json
 from pathlib import Path
 
 from Bio import SeqIO
@@ -8,11 +7,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.build import genbank_files
 from plasmidpedia.model.genbank import gb_text_from_json, record_to_json, write_gb_from_json
+from plasmidpedia.parts import write_part
 
 
 def _sample(slug="Ptest"):
     return {
-        "schema_version": "1.0",
         "slug": slug, "locus": slug, "id": slug,
         "description": "synthetic test promoter",
         "molecule_type": "DNA",
@@ -61,7 +60,7 @@ def test_json_gb_json_is_a_fixed_point(tmp_path):
 def test_every_json_gets_its_genbank_file(tmp_path, monkeypatch, capsys):
     files = [tmp_path / f"{slug}.json" for slug in ("Pone", "Ptwo")]
     for f in files:
-        f.write_text(json.dumps(_sample(f.stem)), encoding="utf-8")
+        write_part(_sample(f.stem), f)
     monkeypatch.setattr(genbank_files, "part_files", lambda: files)
     genbank_files.main()
     assert "2 GenBank files" in capsys.readouterr().out

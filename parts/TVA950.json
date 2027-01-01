@@ -1,158 +1,57 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TVA950",
-  "locus": "TVA950",
-  "id": "TVA950",
+  "name": "TVA950",
+  "synonyms": ["Tva950", "pg950"],
   "description": "Quail receptor that lets avian viruses of subgroup A enter a cell. Mammalian cells lack it, so only cells given this gene are infected by viruses coated with the envelope protein EnvA, as in rabies tracing of neurons.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "protein",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "The form with a membrane-spanning end. TVA800 is a shorter form of the same gene, held by a lipid anchor. Maps that say only TVA can mean either form.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P98162", "GenBank:L22753"],
+  "molecule": "protein",
   "sequence": "MARLLPALLLLLLPGNVTGNGSGNGSLSRCPPGQFRCSEPPGAHGECYPQDWLCDGHPDCDDGRDEWGCGTSATPAVPTDNGTEAPTVPAPGRALPARNHGRMWMLITAVLLCCLVAVGGIAAWGKSKAKSRSDIFSLESASKELLVPDKSQADLFS",
-  "references": [
-    {
-      "authors": "Bates P, Young JA, Varmus HE",
-      "title": "A receptor for subgroup A Rous sarcoma virus is related to the low density lipoprotein receptor.",
-      "journal": "Cell. 1993;74(6):1043-51",
-      "pubmed_id": "8402880",
-      "comment": "doi:10.1016/0092-8674(93)90726-7"
-    },
-    {
-      "authors": "Zhang S, Xu M, Chang WC, Ma C, Hoang Do JP, Jeong D, Lei T, Fan JL, Dan Y",
-      "title": "Organization of long-range inputs and outputs of frontal cortex for top-down control.",
-      "journal": "Nat Neurosci. 2016;19(12):1733-1742",
-      "pubmed_id": "27749828",
-      "comment": "doi:10.1038/nn.4417"
-    },
-    {
-      "authors": "Jha NK, Latinovic O, Martin E, Novitskiy G, Marin M, Miyauchi K, Naughton J, Young JA, Melikyan GB",
-      "title": "Imaging single retrovirus entry through alternative receptor isoforms and intermediates of virus-endosome fusion.",
-      "journal": "PLoS Pathog. 2011;7(1):e1001260",
-      "pubmed_id": "21283788",
-      "comment": "doi:10.1371/journal.ppat.1001260"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 157,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TVA950"
-        ],
-        "synonym": [
-          "Tva950",
-          "pg950"
-        ],
-        "note": [
-          "The form with a membrane-spanning end. TVA800 is a shorter form of the same gene, held by a lipid anchor. Maps that say only TVA can mean either form."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P98162",
-          "GenBank:L22753"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank L22753 (Rous sarcoma virus receptor mRNA of Coturnix japonica) 43..513, translated, identical over 157 aa. UniProt P98162 (RSVR_COTJA) differs at residue 139 (A instead of E)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank L22753 (Rous sarcoma virus receptor mRNA of Coturnix japonica) 43..513, translated, identical over 157 aa. UniProt P98162 (RSVR_COTJA) differs at residue 139 (A instead of E).",
+  "statements": [
     {
       "id": "mechanism-1",
       "type": "mechanism",
-      "label": "Mammalian cells become open to subgroup A virus once they express the quail receptor.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "8402880",
-        "quote": "Expression of either processed gene renders mammalian cells specifically susceptible to RSV(A)",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/0092-8674(93)90726-7"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Mammalian cells become open to subgroup A virus once they express the quail receptor.",
+      "paper": "pmid:8402880",
+      "quote": "Expression of either processed gene renders mammalian cells specifically susceptible to RSV(A)",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows what it does.",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "application-2",
       "type": "application",
-      "label": "In rabies tracing, only cells with TVA take up the EnvA-coated virus; spread backwards to their presynaptic partners also needs rabies glycoprotein.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "27749828",
-        "quote": "which only infects cells expressing TVA and requires RG to spread retrogradely to presynaptic cells",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1038/nn.4417"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In rabies tracing, only cells with TVA take up the EnvA-coated virus; spread backwards to their presynaptic partners also needs rabies glycoprotein.",
+      "paper": "pmid:27749828",
+      "quote": "which only infects cells expressing TVA and requires RG to spread retrogradely to presynaptic cells",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what else is needed.",
-      "source_read": "full_text"
+      "status": "pending",
+      "by": "add-part"
     },
     {
       "id": "sequence_variant-3",
       "type": "sequence_variant",
-      "label": "Cells with TVA950 take up EnvA-coated virus much faster than cells with TVA800.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21283788",
-        "quote": "cells expressing the transmembrane receptor (TVA950) internalized the virus much faster than those expressing the GPI-anchored receptor isoform (TVA800)",
-        "quote_source": "primary",
-        "section": "Abstract",
-        "doi": "10.1371/journal.ppat.1001260"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Cells with TVA950 take up EnvA-coated virus much faster than cells with TVA800.",
+      "paper": "pmid:21283788",
+      "quote": "cells expressing the transmembrane receptor (TVA950) internalized the virus much faster than those expressing the GPI-anchored receptor isoform (TVA800)",
+      "section": "Abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Helps choose between the two forms.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:8402880", "pmid:27749828", "pmid:21283788"]
 }

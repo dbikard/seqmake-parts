@@ -1,278 +1,129 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "jRCaMP1b",
-  "locus": "jRCaMP1b",
-  "id": "jRCaMP1b",
+  "name": "jRCaMP1b",
+  "synonyms": ["jRCaMP1b calcium indicator", "NES-jRCaMP1b"],
   "description": "Red calcium sensor used to follow the activity of neurons, more sensitive than its parent RCaMP1h. It is faster than jRCaMP1a but less sensitive. Blue light does not switch it, so it can be combined with channelrhodopsin.",
-  "molecule_type": "protein",
-  "part_type": "reporter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "reporter",
+  "hosts": ["mammalian", "zebrafish"],
+  "links": {
+    "variant_of": "RCaMP1h",
+    "component": ["T7_tag", "Xpress_tag", "enterokinase_site", "Calmodulin_human"]
   },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted mRuby between a changed M13 peptide and calmodulin, tuned from RCaMP1h (Dana et al. 2016). The records begin with a nuclear export signal and a His-tag, which are not in this span; the paper added the export signal to keep the sensor in the cytoplasm. The leader kept here is that of RCaMP1h, without its His-tag.",
+  "role": "SO:0000316",
+  "records": ["UniParc:UPI0013E6E65E"],
+  "variant_rationale": "An improved sensor with its own name and use.",
+  "molecule": "protein",
   "sequence": "MASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKWGHAVRAIGRLSSANNTEMMYPADGGLRGYTHMALKVDGGGHLSCSFVTTYRSKKTVGNIKMPAIHYVSHRLERLEESDNEMFVVQREHAVAKFVGLGGGGGTGGSMNSLIKENMRMKVVLEGSVNGHQFKCTGEGEGNPYMGTQTMRIKVIEGGPLPFAFDILATSFMYGSRTFIKYPKGIPDFFKQSFPEGFTWERVTRYEDGGVITVMQDTSLEDGCLVYHVQVRGVNFPSNGAVMQKKTKGWEPTDSQLTEEQIAEFKEAFSLFDKDGDGTITTKEMGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLIMMAGKMKYTDSEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADSDGDGQVNYEEFVQMMTAK",
-  "references": [
-    {
-      "authors": "Dana H, Mohar B, Sun Y, Narayan S, Gordus A, Hasseman JP, Tsegaye G, Holt GT, Hu A, Walpita D, Patel R, Macklin JJ, Bargmann CI, Ahrens MB, Schreiter ER, Jayaraman V, Looger LL, Svoboda K, Kim DS",
-      "title": "Sensitive red protein calcium indicators for imaging neural activity.",
-      "journal": "Elife. 2016;5",
-      "pubmed_id": "27011354",
-      "comment": "doi:10.7554/eLife.12727"
-    }
-  ],
+  "sequence_source": "UniParc UPI0013E6E65E (sequence 4 of patent US 10053492) residues 30..461, identical over 432 aa.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 432,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "jRCaMP1b"
-        ],
-        "synonym": [
-          "jRCaMP1b calcium indicator",
-          "NES-jRCaMP1b"
-        ],
-        "note": [
-          "A circularly permuted mRuby between a changed M13 peptide and calmodulin, tuned from RCaMP1h (Dana et al. 2016). The records begin with a nuclear export signal and a His-tag, which are not in this span; the paper added the export signal to keep the sensor in the cytoplasm. The leader kept here is that of RCaMP1h, without its His-tag."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniParc:UPI0013E6E65E"
-        ],
-        "variant_of": [
-          "RCaMP1h"
-        ],
-        "component": [
-          "T7 tag",
-          "Xpress tag",
-          "enterokinase site",
-          "Calmodulin (human)"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "calmodulin",
       "type": "misc_feature",
       "start": 285,
       "end": 432,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "calmodulin"
-        ],
-        "parent": [
-          "jRCaMP1b"
-        ],
-        "note": [
-          "Calmodulin without its first residues, with the changes made to tune the sensor."
-        ]
-      }
+      "note": "Calmodulin without its first residues, with the changes made to tune the sensor."
     },
     {
+      "name": "W36 (T in RCaMP1h)",
       "type": "misc_feature",
       "start": 35,
       "end": 36,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "W36 (T in RCaMP1h)"
-        ],
-        "parent": [
-          "jRCaMP1b"
-        ],
-        "note": [
-          "Trp here, Thr in RCaMP1h."
-        ]
-      }
+      "note": "Trp here, Thr in RCaMP1h."
     },
     {
+      "name": "N50 (I in RCaMP1h)",
       "type": "misc_feature",
       "start": 49,
       "end": 50,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "N50 (I in RCaMP1h)"
-        ],
-        "parent": [
-          "jRCaMP1b"
-        ],
-        "note": [
-          "Asn here, Ile in RCaMP1h."
-        ]
-      }
+      "note": "Asn here, Ile in RCaMP1h."
     },
     {
+      "name": "M316 (L in RCaMP1h)",
       "type": "misc_feature",
       "start": 315,
       "end": 316,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "M316 (L in RCaMP1h)"
-        ],
-        "parent": [
-          "jRCaMP1b"
-        ],
-        "note": [
-          "Met here, Leu in RCaMP1h."
-        ]
-      }
+      "note": "Met here, Leu in RCaMP1h."
     },
     {
+      "name": "G358 (R in RCaMP1h)",
       "type": "misc_feature",
       "start": 357,
       "end": 358,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "G358 (R in RCaMP1h)"
-        ],
-        "parent": [
-          "jRCaMP1b"
-        ],
-        "note": [
-          "Gly here, Arg in RCaMP1h."
-        ]
-      }
+      "note": "Gly here, Arg in RCaMP1h."
     }
   ],
-  "hosts": [
-    "mammalian",
-    "zebrafish"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniParc UPI0013E6E65E (sequence 4 of patent US 10053492) residues 30..461, identical over 432 aa."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "no_photoswitching",
       "type": "caveat",
-      "label": "jRCaMP1b is not switched by blue light, so it can be used together with channelrhodopsin. The two jRCaMP1 sensors are less sensitive than jRGECO1a.",
+      "says": "jRCaMP1b is not switched by blue light, so it can be used together with channelrhodopsin. The two jRCaMP1 sensors are less sensitive than jRGECO1a.",
       "value": {
         "photoswitching": false,
         "less_sensitive_than": "jRGECO1a"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27011354",
-        "quote": "jRCaMP1a and jRCaMP1b are less sensitive, but do not show photoswitching after illumination with blue light, making them suitable for experiments that combine calcium imaging and optogenetics.",
-        "quote_source": "primary",
-        "section": "discussion",
-        "doi": "10.7554/eLife.12727"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27011354",
+      "quote": "jRCaMP1a and jRCaMP1b are less sensitive, but do not show photoswitching after illumination with blue light, making them suitable for experiments that combine calcium imaging and optogenetics.",
+      "section": "discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "choice between the red sensors",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "mouse",
       "type": "detection",
-      "label": "In mouse visual cortex, 6 times as many neurons gave a detectable response with jRCaMP1b as with RCaMP1h.",
+      "says": "In mouse visual cortex, 6 times as many neurons gave a detectable response with jRCaMP1b as with RCaMP1h.",
       "value": {
         "host": "mammalian",
         "fold": 6,
         "compared_with": "RCaMP1h"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27011354",
-        "quote": "For jRCaMP1a and jRCaMP1b this fraction was 8- and 6-fold higher than for RCaMP1h",
-        "quote_source": "primary",
-        "section": "results",
-        "doi": "10.7554/eLife.12727"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27011354",
+      "quote": "For jRCaMP1a and jRCaMP1b this fraction was 8- and 6-fold higher than for RCaMP1h",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "gain over the parent in the living brain",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "zebrafish",
       "type": "detection",
-      "label": "In zebrafish sensory neurons, jRCaMP1b was much more sensitive than RCaMP1h. jRCaMP1b was faster than jRCaMP1a.",
+      "says": "In zebrafish sensory neurons, jRCaMP1b was much more sensitive than RCaMP1h. jRCaMP1b was faster than jRCaMP1a.",
       "value": {
         "host": "zebrafish",
         "compared_with": "RCaMP1h"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27011354",
-        "quote": "jRCaMP1a and jRCaMP1b exhibited large improvements in sensitivity over their parent indicator, RCaMP1h, and also higher sensitivity than R-CaMP2, with jRCaMP1b showing faster kinetics than jRCaMP1a",
-        "quote_source": "primary",
-        "section": "results",
-        "doi": "10.7554/eLife.12727"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27011354",
+      "quote": "jRCaMP1a and jRCaMP1b exhibited large improvements in sensitivity over their parent indicator, RCaMP1h, and also higher sensitivity than R-CaMP2, with jRCaMP1b showing faster kinetics than jRCaMP1a",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "host and comparison",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "range",
       "type": "dynamic_range",
-      "label": "jRCaMP1b does not saturate over 1 to 160 nerve impulses in cultured neurons.",
+      "says": "jRCaMP1b does not saturate over 1 to 160 nerve impulses in cultured neurons.",
       "value": {
         "range": "1-160 action potentials"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "27011354",
-        "quote": "jRCaMP1b has a larger dynamic range, without saturation in the range of 1-160 APs",
-        "quote_source": "primary",
-        "section": "results",
-        "doi": "10.7554/eLife.12727"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:27011354",
+      "quote": "jRCaMP1b has a larger dynamic range, without saturation in the range of 1-160 APs",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "choice for strong activity",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
-  "variant_rationale": "An improved sensor with its own name and use."
+  "references": ["pmid:27011354"]
 }

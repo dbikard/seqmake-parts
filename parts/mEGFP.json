@@ -1,131 +1,49 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "mEGFP",
-  "locus": "mEGFP",
-  "id": "mEGFP",
+  "name": "mEGFP",
+  "synonyms": ["monomeric EGFP", "EGFP A206K", "EGFP-A206K"],
   "description": "Monomeric form of EGFP, a green fluorescent protein used to label other proteins. A single change, A206K, keeps it from pairing up with itself at high concentration, which can cause artefacts in imaging. It hardly affects the color.",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "EGFP"
   },
+  "genbank_type": "CDS",
+  "note": "EGFP with A206K (GFP numbering; residue 207 here, because EGFP has a valine added after the start).",
+  "residue_numbering": "3:-1",
+  "numbering_source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. A206K (PMID 22869113; FPbase mEGFP) is residue 207.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AYN72675.1"],
+  "molecule": "protein",
   "sequence": "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK",
-  "references": [
-    {
-      "authors": "Zacharias DA, Violin JD, Newton AC, Tsien RY",
-      "title": "Partitioning of lipid-modified monomeric GFPs into membrane microdomains of live cells.",
-      "journal": "Science. 2002;296(5569):913-6",
-      "pubmed_id": "11988576",
-      "comment": "doi:10.1126/science.1068539"
-    },
-    {
-      "authors": "Cormack BP, Valdivia RH, Falkow S",
-      "title": "FACS-optimized mutants of the green fluorescent protein (GFP).",
-      "journal": "Gene. 1996;173(1 Spec No):33-8",
-      "pubmed_id": "8707053",
-      "comment": "doi:10.1016/0378-1119(95)00685-0"
-    },
-    {
-      "authors": "von Stetten D, Noirclerc-Savoye M, Goedhart J, Gadella TW Jr, Royant A",
-      "title": "Structure of a fluorescent protein from Aequorea victoria bearing the obligate-monomer mutation A206K.",
-      "journal": "Acta Crystallogr Sect F Struct Biol Cryst Commun. 2012;68(Pt 8):878-82",
-      "pubmed_id": "22869113",
-      "comment": "doi:10.1107/S1744309112028667"
-    }
-  ],
+  "sequence_source": "NCBI protein AYN72675.1 (monomeric enhanced green fluorescent protein; coded by GenBank MH644048.1 1..720; Takacs et al. 2018), identical over 239 aa; also UniParc UPI000902AD4D.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 239,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "mEGFP"
-        ],
-        "synonym": [
-          "monomeric EGFP",
-          "EGFP A206K",
-          "EGFP-A206K"
-        ],
-        "note": [
-          "EGFP with A206K (GFP numbering; residue 207 here, because EGFP has a valine added after the start)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AYN72675.1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ],
-        "variant_of": [
-          "EGFP"
-        ],
-        "residue_numbering": [
-          "3:-1"
-        ],
-        "numbering_source": [
-          "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. A206K (PMID 22869113; FPbase mEGFP) is residue 207."
-        ]
-      }
-    },
-    {
+      "name": "K206 (A in EGFP)",
       "type": "misc_feature",
       "start": 206,
       "end": 207,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "K206 (A in EGFP)"
-        ],
-        "parent": [
-          "mEGFP"
-        ],
-        "note": [
-          "Lys here, Ala in EGFP. Residue 207 of this part; the number in the name counts as in GFP, without the valine added after the start."
-        ]
-      }
+      "note": "Lys here, Ala in EGFP. Residue 207 of this part; the number in the name counts as in GFP, without the valine added after the start."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein AYN72675.1 (monomeric enhanced green fluorescent protein; coded by GenBank MH644048.1 1..720; Takacs et al. 2018), identical over 239 aa; also UniParc UPI000902AD4D."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "monomeric",
       "type": "biophysics",
-      "label": "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties.",
+      "says": "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties.",
       "value": {
         "state": "monomer",
         "change": "A206K"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "22869113",
-        "doi": "10.1107/S1744309112028667",
-        "quote": "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-22"
-      },
+      "paper": "pmid:22869113",
+      "quote": "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties.",
+      "section": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the reason to choose it over EGFP",
-      "last_checked": "2026-12-22"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
     }
-  ]
+  ],
+  "references": ["pmid:11988576", "pmid:8707053", "pmid:22869113"]
 }

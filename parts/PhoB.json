@@ -1,121 +1,54 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PhoB",
-  "locus": "PhoB",
-  "id": "PhoB",
+  "name": "PhoB",
+  "synonyms": ["phoB", "phosphate regulon response regulator PhoB"],
   "description": "Regulator from E. coli that activates the promoters of the phosphate regulon, such as those of phoA, pstS and yibD, when phosphate runs out. Its activity depends on the sensor PhoR.",
-  "molecule_type": "protein",
-  "part_type": "regulator",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0AFJ5"],
+  "molecule": "protein",
   "sequence": "MARRILVVEDEAPIREMVCFVLEQNGFQPVEAEDYDSAVNQLNEPWPDLILLDWMLPGGSGIQFIKHLKRESMTRDIPVVMLTARGEEEDRVRGLETGADDYITKPFSPKELVARIKAVMRRISPMAVEEVIEMQGLSLDPTSHRVMAGEEPLEMGPTEFKLLHFFMTHPERVYSREQLLNHVWGTNVYVEDRTVDVHIRRLRKALEPGGHDRMVQTVRGTGYRFSTRF",
-  "references": [
-    {
-      "authors": "Makino K, Shinagawa H, Amemura M, Kimura S, Nakata A, Ishihama A",
-      "title": "Regulation of the phosphate regulon of Escherichia coli. Activation of pstS transcription by PhoB protein in vitro.",
-      "journal": "J Mol Biol. 1988;203(1):85-95",
-      "pubmed_id": "3054125",
-      "comment": "doi:10.1016/0022-2836(88)90093-9"
-    },
-    {
-      "authors": "Yamada M, Makino K, Amemura M, Shinagawa H, Nakata A",
-      "title": "Regulation of the phosphate regulon of Escherichia coli: analysis of mutant phoB and phoR genes causing different phenotypes.",
-      "journal": "J Bacteriol. 1989;171(10):5601-6",
-      "pubmed_id": "2676981",
-      "comment": "doi:10.1128/jb.171.10.5601-5606.1989"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 229,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PhoB"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0AFJ5"
-        ],
-        "synonym": [
-          "phoB",
-          "phosphate regulon response regulator PhoB"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P0AFJ5 (PHOB_ECOLI, E. coli K-12), identical over 229 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P0AFJ5 (PHOB_ECOLI, E. coli K-12), identical over 229 aa.",
+  "statements": [
     {
       "id": "activator",
       "type": "mechanism",
-      "label": "PhoB of Escherichia coli binds the pho box and activates transcription.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "3054125",
-        "quote": "PhoB protein recognizes and binds to the pho box and activates transcription of the genes in the phosphate regulon",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/0022-2836(88)90093-9"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "PhoB of Escherichia coli binds the pho box and activates transcription.",
+      "paper": "pmid:3054125",
+      "quote": "PhoB protein recognizes and binds to the pho box and activates transcription of the genes in the phosphate regulon",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it does",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "phor",
       "type": "regulation",
-      "label": "PhoR adjusts PhoB to the phosphate in the medium.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "2676981",
-        "quote": "The phoR gene product modulates PhoB function in response to the phosphate concentrations in the medium.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.171.10.5601-5606.1989"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "PhoR adjusts PhoB to the phosphate in the medium.",
+      "paper": "pmid:2676981",
+      "quote": "The phoR gene product modulates PhoB function in response to the phosphate concentrations in the medium.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it needs",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:3054125", "pmid:2676981"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0AFJ5",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 150
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -144,13 +77,5 @@
       "description": "4-aspartylphosphate",
       "uniprot_type": "Modified residue"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0AFJ5",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 150
-  }
+  ]
 }

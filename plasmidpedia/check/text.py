@@ -28,7 +28,7 @@ import re
 from pathlib import Path
 
 from plasmidpedia.check.descriptions import problems
-from plasmidpedia.parts import part_file, part_files
+from plasmidpedia.parts import part_file, part_files, read_file
 from plasmidpedia.paths import ROOT, SCHEMA
 
 CRITERIA_FILE = SCHEMA / "review_criteria.json"
@@ -70,10 +70,10 @@ def iter_fields(rec: dict, md_text: str | None):
     prov = rec.get("provenance") or {}
     for k in PROVENANCE_TEXT:
         if isinstance(prov.get(k), str):
-            yield f"provenance.{k}", prov[k]
+            yield k, prov[k]
     for i, ft in enumerate(rec.get("features") or []):
         for note in (ft.get("qualifiers") or {}).get("note") or []:
-            yield f"features[{i}].note", note
+            yield (f"features[{i - 1}].note" if i else "note"), note
     if md_text is not None:
         for h, s, e in md_sections(md_text):
             yield (f"md#{h}" if h else "md"), md_text[s:e]
@@ -163,7 +163,7 @@ def _forbidden_words(rec: dict, md_text: str | None):
     told = set()
     for field, text in iter_fields(rec, md_text):
         found = [("no-change-history", m, "states how the part changed") for rx in HISTORY for m in rx.finditer(text)]
-        if field != "provenance.sequence_source":
+        if field != "sequence_source":
             # a sentence of the .md may name the deposit again that sequence_source names
             found += [("provenance-in-sequence-source", m, "names where the bases came from outside sequence_source") for m in EXTRACTED.finditer(text)
                       if not (field.startswith("md") and sourced & set(ACCESSION.findall(sentence_at(text, m.start(), m.end()))))]
@@ -192,13 +192,13 @@ def _source(rec: dict):
         why = "gives no span (coordinates) in the cited deposit"
     else:
         return
-    yield _f(rec["slug"], "sequence-source-complete", "provenance.sequence_source", src or "(empty)", why)
+    yield _f(rec["slug"], "sequence-source-complete", "sequence_source", src or "(empty)", why)
 
 
 def _notes(rec: dict):
     for note in _main_qualifiers(rec).get("note") or []:
         if len(note) > NOTE_MAX:
-            yield _f(rec["slug"], "note-concise", "features[0].note", note[:80] + "...", f"main-feature note is {len(note)} characters (> {NOTE_MAX})")
+            yield _f(rec["slug"], "note-concise", "note", note[:80] + "...", f"main-feature note is {len(note)} characters (> {NOTE_MAX})")
 
 
 def _page(rec: dict, md_text: str | None):
@@ -213,7 +213,7 @@ def _uncited(rec: dict, md_text: str | None):
     known = {str(r["pubmed_id"]) for r in rec.get("references") or [] if r.get("pubmed_id")}
     known |= {str(c["source"]["pmid"]) for c in rec.get("functional_claims") or [] if (c.get("source") or {}).get("pmid")}
     for field, text in iter_fields(rec, md_text):
-        if field == "description" or field.startswith("provenance."):
+        if field == "description" or field in PROVENANCE_TEXT:
             continue
         for m in PMID.finditer(text):
             pmid = m.group(1) or m.group(2)
@@ -228,7 +228,7 @@ def review(slugs: list[str] | None = None, root: Path = ROOT) -> list[dict]:
     for p in paths:
         if p is None:
             continue
-        rec = json.loads(p.read_text(encoding="utf-8"))
+        rec = read_file(p)
         md = p.with_suffix(".md")
         md_text = md.read_text(encoding="utf-8") if md.exists() else None
         findings += check_part(rec, md_text)

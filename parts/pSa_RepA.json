@@ -1,97 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "pSa_RepA",
-  "locus": "pSa_RepA",
-  "id": "pSa_RepA",
+  "name": "pSa RepA",
+  "synonyms": ["RepA (pSa)", "pSa replication protein"],
   "description": "Replication protein of the broad-host-range plasmid pSa. The pSa origin works only where this protein is made, from the same plasmid or from a second one. pGreen vectors lack it, so in Agrobacterium the helper plasmid pSoup must supply it.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "replication",
+  "hosts": ["e_coli", "agrobacterium"],
+  "links": {
+    "cognate": ["pSa_ori"]
   },
+  "genbank_type": "CDS",
+  "note": "A 36 kDa protein encoded in the region pSa needs to replicate in E. coli. Six 17 bp repeats downstream of its gene are its possible binding sites (Okumura and Kado 1992).",
+  "role": "SO:0000316",
+  "records": ["NCBI:AAA75244.1"],
+  "molecule": "protein",
   "sequence": "MPKNNKAPGHRINEIIKTSLALEMEDAREAGLVGYMARCLVQATMPHTDPKTSYFERTNGIVTLSIMGKPSIGLPYGSMPRTLLAWICTEAVRTKDPVLNLGRSQSEFLQRLGMHTDGRYTATLRNQAQRLFSSMISLAGEQGNDFGIENVVIAKRAFLFWNPKRPEDRALWDSTLTLTGDFFEEVTRSPVPIRIDYLHALRQSPLAMDIYTWLTYRVFLLRAKGRPFVQIPWVALQAQFGSSYGSRARNSPELDDKARERAERAALASFKYNFKKRLREVLIVYPEASDCIEDDGECLRIKSTRLHVTRAPGKGARIGPPPT",
-  "references": [
-    {
-      "authors": "Okumura MS, Kado CI",
-      "title": "The region essential for efficient autonomous replication of pSa in Escherichia coli.",
-      "journal": "Mol Gen Genet. 1992;235(1):55-63",
-      "pubmed_id": "1435731",
-      "comment": "doi:10.1007/BF00286181"
-    },
-    {
-      "authors": "Hellens RP, Edwards EA, Leyland NR, Bean S, Mullineaux PM",
-      "title": "pGreen: a versatile and flexible binary Ti vector for Agrobacterium-mediated plant transformation.",
-      "journal": "Plant Mol Biol. 2000;42(6):819-32",
-      "pubmed_id": "10890530",
-      "comment": "doi:10.1023/a:1006496308160"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 323,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pSa RepA"
-        ],
-        "synonym": [
-          "RepA (pSa)",
-          "pSa replication protein"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "NCBI:AAA75244.1"
-        ],
-        "cognate": [
-          "pSa ori"
-        ],
-        "note": [
-          "A 36 kDa protein encoded in the region pSa needs to replicate in E. coli. Six 17 bp repeats downstream of its gene are its possible binding sites (Okumura and Kado 1992)."
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "agrobacterium"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein AAA75244.1, the whole 323 aa sequence."
-  },
-  "functional_claims": [
+  "sequence_source": "NCBI protein AAA75244.1, the whole 323 aa sequence.",
+  "statements": [
     {
       "id": "supplied_by_pSoup",
       "type": "function",
-      "label": "pGreen lacks the RepA function and replicates in Agrobacterium only if the helper plasmid pSoup is in the same cell.",
+      "says": "pGreen lacks the RepA function and replicates in Agrobacterium only if the helper plasmid pSoup is in the same cell.",
       "value": {
         "host": "Agrobacterium",
         "supplied_by": "pSoup"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "10890530",
-        "doi": "10.1023/a:1006496308160",
-        "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:10890530",
+      "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "decides which Agrobacterium strain can be used",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:1435731", "pmid:10890530"]
 }

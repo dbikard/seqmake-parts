@@ -1,164 +1,67 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "OgeuIscB",
-  "locus": "OgeuIscB",
-  "id": "OgeuIscB",
+  "name": "OgeuIscB",
+  "synonyms": ["IscB (OgeuIscB)"],
   "description": "Small RNA-guided enzyme that cuts DNA, a relative of the likely ancestor of Cas9. It edits human cells, but weakly; engineered versions do better. It needs its omegaRNA scaffold and a target followed by the motif NWRRNA.",
-  "molecule_type": "protein",
-  "part_type": "editing",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "editing",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["omegaRNA_scaffold_OgeuIscB"]
   },
+  "genbank_type": "CDS",
+  "note": "IscB from a human gut metagenome. Some vectors leave out the first methionine.",
+  "role": "SO:0000316",
+  "records": ["PDB:7XHT"],
+  "molecule": "protein",
   "sequence": "MMAVVYVISKSGKPLMPTTRCGHVRILLKEGKARVVERKPFTIQLTYESAEETQPLVLGIDPGRTNIGMSVVTESGESVFNAQIETRNKDVPKLMKDRKQYRMAHRRLKRRCKRRRRAKAAGTAFEEGEKQRLLPGCFKPITCKSIRNKEARFNNRKRPVGWLTPTANHLLVTHLNVVKKVQKILPVAKVVLELNRFSFMAMNNPKVQRWQYQRGPLYGKGSVEEAVSMQQDGHCLFCKHGIDHYHHVVPRRKNGSETLENRVGLCEEHHRLVHTDKEWEANLASKKSGMNKKYHALSVLNQIIPYLADQLADMFPGNFCVTSGQDTYLFREEHGIPKDHYLDAYCIACSALTDAKKVSSPKGRPYMVHQFRRHDRQACHKANLNRSYYMGGKLVATNRHKAMDQKTDSLEEYRAAHSAADVSKLTVKHPSAQYKDMSRIMPGSILVSGEGKLFTLSRSEGRNKGQVNYFVSTEGIKYWARKCQYLRNNGGLQIYV",
-  "references": [
-    {
-      "authors": "Altae-Tran H, Kannan S, Demircioglu FE, Oshiro R, Nety SP, McKay LJ, Dlakić M, Inskeep WP, Makarova KS, Macrae RK, Koonin EV, Zhang F",
-      "title": "The widespread IS200/IS605 transposon family encodes diverse programmable RNA-guided endonucleases.",
-      "journal": "Science. 2021;374(6563):57-65",
-      "pubmed_id": "34591643",
-      "comment": "doi:10.1126/science.abj6856"
-    },
-    {
-      "authors": "Schuler G, Hu C, Ke A",
-      "title": "Structural basis for RNA-guided DNA cleavage by IscB-ωRNA and mechanistic comparison with Cas9.",
-      "journal": "Science. 2022;376(6600):1476-1481",
-      "pubmed_id": "35617371",
-      "comment": "doi:10.1126/science.abq7220"
-    },
-    {
-      "authors": "Guo R, Sun X, Wang F, Han D, Yang Q, Gao H, Li Z, Shao Z, Shi J, Yang R, Huo X, Yan J, Li G, Xiao Q, Liu Y, Zhang S, Liu X, Zhou Y, Wang L, Hu C, Xu C",
-      "title": "Engineered IscB-ωRNA system with improved base editing efficiency for disease correction via single AAV delivery in mice.",
-      "journal": "Cell Rep. 2024;43(11):114973",
-      "pubmed_id": "39541214",
-      "comment": "doi:10.1016/j.celrep.2024.114973"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 496,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "OgeuIscB"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "PDB:7XHT"
-        ],
-        "synonym": [
-          "IscB (OgeuIscB)"
-        ],
-        "cognate": [
-          "omegaRNA scaffold (OgeuIscB)"
-        ],
-        "note": [
-          "IscB from a human gut metagenome. Some vectors leave out the first methionine."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "PDB 7XHT chain A (OgeuIscB, metagenome), the whole 496 aa sequence, identical. Same residues in PDB 8CTL and 8CSZ chain D."
-  },
-  "functional_claims": [
+  "sequence_source": "PDB 7XHT chain A (OgeuIscB, metagenome), the whole 496 aa sequence, identical. Same residues in PDB 8CTL and 8CSZ chain D.",
+  "statements": [
     {
       "id": "human_cells",
       "type": "application",
-      "label": "It edited 28 of 46 sites tried in the genome of human cells, with up to 4.4% indels.",
+      "says": "It edited 28 of 46 sites tried in the genome of human cells, with up to 4.4% indels.",
       "value": {
         "indels": "up to 4.4%"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "34591643",
-        "quote": "On a panel of 46 sites in the human genome, we found that OgeuIscB induced indels at 28 of these sites with varying efficiency up to 4.4%",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1126/science.abj6856"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:34591643",
+      "quote": "On a panel of 46 sites in the human genome, we found that OgeuIscB induced indels at 28 of these sites with varying efficiency up to 4.4%",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how well it edits",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "tam",
       "type": "recognition_specificity",
-      "label": "The target must be followed by the motif NWRRNA.",
+      "says": "The target must be followed by the motif NWRRNA.",
       "value": {
         "TAM": "NWRRNA"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "35617371",
-        "quote": "TAM (5’-NWRRNA-3’ (2); actual sequence: CTAGAA) in the dsDNA target",
-        "quote_source": "primary",
-        "section": "main text",
-        "doi": "10.1126/science.abq7220"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:35617371",
+      "quote": "TAM (5’-NWRRNA-3’ (2); actual sequence: CTAGAA) in the dsDNA target",
+      "section": "main text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which targets can be cut",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "embryos",
       "type": "application",
-      "label": "With engineered versions, genes were knocked out and bases edited in mouse embryos.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "39541214",
-        "quote": "Here, we showed effective gene knockout and base editing in mouse embryos.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1016/j.celrep.2024.114973"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "With engineered versions, genes were knocked out and bases edited in mouse embryos.",
+      "paper": "pmid:39541214",
+      "quote": "Here, we showed effective gene knockout and base editing in mouse embryos.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "works in animals",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:34591643", "pmid:35617371", "pmid:39541214"]
 }

@@ -1,156 +1,71 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "R_recombinase",
-  "locus": "R_recombinase",
-  "id": "R_recombinase",
+  "name": "R recombinase",
+  "synonyms": ["R recombinase (pSR1)", "RS recombinase"],
   "description": "Recombinase of the yeast Zygosaccharomyces rouxii that recombines RSRT sites, as FLP does with FRT. It works in Drosophila and in plants, where it removes selection markers. It also cuts B2RT in part, so do not combine it with B2.",
-  "molecule_type": "protein",
-  "part_type": "recombinase",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "recombinase",
+  "hosts": ["insect", "plants"],
+  "links": {
+    "cognate": ["RSRT"]
   },
+  "genbank_type": "CDS",
+  "note": "The recombinase of the yeast plasmid pSR1.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P13785"],
+  "molecule": "protein",
   "sequence": "MQLTKDTEISTINRQMSDFSELSQILPLHQISKIKDILENENPLPKEKLASHLTMIILMANLASQKRKDVPVKRSTFLKYQRSISKTLQYDSSTKTVSFEYHLKDPSKLIKGLEDVVSPYRFVVGVHEKPDDVMSHLSAVHMRKEAGRKRDLGNKINDEITKIAETQETIWGFVGKTMDLIEARTTRPTTKAAYNLLLQATFMNCCRADDLKNTDIKTFEVIPDKHLGRMLRAFVPETKTGTRFVYFFPCKGRCDPLLALDSYLQWTDPIPKTRTTDEDARYDYQLLRNSLLGSYDGFISKQSDESIFKIPNGPKAHLGRHVTASYLSNNEMDKEATLYGNWSAAREEGVSRVAKARYMHTIEKSPPSYLFAFLSGFYNITAERACELVDPNSNPCEQDKNIPMISDIETLMARYGKNAEIIPMDVLVFLSSYARFKNNEGKEYKLQARSSRGVPDFPDNGRTALYNALTAAHVKRRKISIVVGRSIDTS",
-  "references": [
-    {
-      "authors": "Nern A, Pfeiffer BD, Svoboda K, Rubin GM",
-      "title": "Multiple new site-specific recombinases for use in manipulating animal genomes.",
-      "journal": "Proc Natl Acad Sci U S A. 2011;108(34):14198-203",
-      "pubmed_id": "21831835",
-      "comment": "doi:10.1073/pnas.1111704108"
-    },
-    {
-      "authors": "Sugita K, Kasahara T, Matsunaga E, Ebinuma H",
-      "title": "A transformation vector for the production of marker-free transgenic plants containing a single copy transgene at high frequency.",
-      "journal": "Plant J. 2000;22(5):461-9",
-      "pubmed_id": "10849362",
-      "comment": "doi:10.1046/j.1365-313x.2000.00745.x"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 490,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "R recombinase"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P13785"
-        ],
-        "synonym": [
-          "R recombinase (pSR1)",
-          "RS recombinase"
-        ],
-        "cognate": [
-          "RSRT"
-        ],
-        "note": [
-          "The recombinase of the yeast plasmid pSR1."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "insect",
-    "plants"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P13785 (recombinase of plasmid pSR1, Zygosaccharomyces rouxii), the whole 490 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P13785 (recombinase of plasmid pSR1, Zygosaccharomyces rouxii), the whole 490 aa.",
+  "statements": [
     {
       "id": "drosophila",
       "type": "application",
-      "label": "R recombinase is highly active and not toxic in Drosophila.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21831835",
-        "quote": "four recombinases derived from yeast--KD, B2, B3, and R--are highly active and nontoxic in Drosophila",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1073/pnas.1111704108"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "R recombinase is highly active and not toxic in Drosophila.",
+      "paper": "pmid:21831835",
+      "quote": "four recombinases derived from yeast--KD, B2, B3, and R--are highly active and nontoxic in Drosophila",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "where it works",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "plants",
       "type": "application",
-      "label": "In transgenic plants, R excised a marker gene placed between its sites, giving marker-free plants.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "10849362",
-        "quote": "Upon excision, the isopentenyltransferase (ipt) gene that is used as a selectable marker gene is removed.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1046/j.1365-313x.2000.00745.x"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In transgenic plants, R excised a marker gene placed between its sites, giving marker-free plants.",
+      "paper": "pmid:10849362",
+      "quote": "Upon excision, the isopentenyltransferase (ipt) gene that is used as a selectable marker gene is removed.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "use in plants",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "cross_reaction",
       "type": "recognition_specificity",
-      "label": "In Drosophila, R also cut B2RT, the site of B2 recombinase, in 36% of cells.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21831835",
-        "quote": "B2 and R showed partial cross-reaction, but all other noncognate pairs of recombinases and target sites were inactive",
-        "quote_source": "primary",
-        "section": "full text",
-        "doi": "10.1073/pnas.1111704108"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full text",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "In Drosophila, R also cut B2RT, the site of B2 recombinase, in 36% of cells.",
+      "paper": "pmid:21831835",
+      "quote": "B2 and R showed partial cross-reaction, but all other noncognate pairs of recombinases and target sites were inactive",
+      "section": "full text",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which systems not to combine",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
   ],
+  "references": ["pmid:21831835", "pmid:10849362"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P13785",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 79
+  },
   "uniprot_features": [
     {
       "type": "protein_domain",
@@ -170,13 +85,5 @@
       "description": "O-(3'-phospho-DNA)-tyrosine intermediate",
       "uniprot_type": "Active site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P13785",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 79
-  }
+  ]
 }

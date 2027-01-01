@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 from plasmidpedia.author import changes
-from plasmidpedia.parts import part_file, part_files, write_part
+from plasmidpedia.parts import part_file, part_files, read_file, write_part
 from plasmidpedia.paths import ROOT
 
 LINKS = ("variant_of", "component", "sub_region_of", "cognate", "related", "regulated_by", "parent")
@@ -48,7 +48,7 @@ def dangling(slug: str, names: list[str], root: Path) -> list[str]:
     low = {n.lower() for n in names} | {slug.lower()}
     out = []
     for f in part_files(root):
-        d = json.loads(f.read_text(encoding="utf-8"))
+        d = read_file(f)
         for feat in d["features"]:
             q = feat["qualifiers"]
             for k in LINKS:
@@ -73,7 +73,7 @@ def retire(slug: str, reason: str, replaced_by: str | None = None, fold: bool = 
            root: Path = ROOT, today: str | None = None) -> list[str]:
     """Retire ``slug``; returns the dangling references left to repoint."""
     jf = _find(slug, root)
-    d = json.loads(jf.read_text(encoding="utf-8"))
+    d = read_file(jf)
     names = _names(d)
     rfile = root / "data" / "retired.json"
     retired = json.loads(rfile.read_text(encoding="utf-8")) if rfile.exists() else {}
@@ -87,8 +87,8 @@ def retire(slug: str, reason: str, replaced_by: str | None = None, fold: bool = 
             sys.exit("a part cannot replace itself")
         if fold:
             taken = {n.lower() for f in part_files(root) if f not in (jf, rf)
-                     for n in _names(json.loads(f.read_text(encoding="utf-8")))}
-            r = json.loads(rf.read_text(encoding="utf-8"))
+                     for n in _names(read_file(f))}
+            r = read_file(rf)
             q = r["features"][0]["qualifiers"]
             have = {n.lower() for n in _names(r)}
             add = [n for n in names if n.lower() not in have and n.lower() not in taken]

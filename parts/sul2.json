@@ -1,115 +1,47 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "sul2",
-  "locus": "sul2",
-  "id": "sul2",
+  "name": "sul2",
+  "synonyms": ["sulII", "dihydropteroate synthase type II", "SuR"],
   "description": "Sulfonamide resistance gene, found on the natural plasmids RSF1010 and pGS05. It encodes a dihydropteroate synthase that still binds its natural substrate but hardly binds the drug.",
-  "molecule_type": "protein",
-  "part_type": "resistance",
-  "locus_annotations": {
-    "topology": "linear"
-  },
-  "sequence": "MNKSLIIFGIVNITSDSFSDGGRYLAPDAAIAQARKLMAEGADVIDLGPASSNPDAAPVSSDTEIARIAPVLDALKADGIPVSLDSYQPATQAYALSRGVAYLNDIRGFPDAAFYPQLAKSSAKLVVMHSVQDGQADRREAPAGDIMDHIAAFFDARIAALTGAGIKRNRLVLDPGMGFFLGAAPETSLSVLARFDELRLRFDLPVLLSVSRKSFLRALTGRGPGDVGAATLAAELAAAAGGADFIRTHEPRPLRDGLAVLAALKETARIR",
-  "references": [
-    {
-      "authors": "Rådström P, Swedberg G",
-      "title": "RSF1010 and a conjugative plasmid contain sulII, one of two known genes for plasmid-borne sulfonamide resistance dihydropteroate synthase.",
-      "journal": "Antimicrob Agents Chemother. 1988;32(11):1684-1692",
-      "pubmed_id": "3075438",
-      "comment": "doi:10.1128/aac.32.11.1684"
-    },
-    {
-      "authors": "Venkatesan M, Fruci M, Verellen LA, Skarina T, Mesa N, Flick R, Pham C, Mahadevan R, Stogios PJ, Savchenko A",
-      "title": "Molecular mechanism of plasmid-borne resistance to sulfonamide antibiotics.",
-      "journal": "Nat Commun. 2023;14(1):4031",
-      "pubmed_id": "37419898",
-      "comment": "doi:10.1038/s41467-023-39778-7"
-    },
-    {
-      "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
-      "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
-      "journal": "Gene. 1989;75(2):271-288",
-      "pubmed_id": "2653965",
-      "comment": "doi:10.1016/0378-1119(89)90273-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 271,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "sul2"
-        ],
-        "synonym": [
-          "sulII",
-          "dihydropteroate synthase type II",
-          "SuR"
-        ],
-        "note": [
-          "Type II sulfonamide-resistant dihydropteroate synthase. The RSF1010 sequence M28829 lacks four single bases in this gene, so its translation is shorter and partly out of frame. pGS05 and RSF1010 were reported to have identical sul2 sequences."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P0AC11",
-          "NCBI:WP_001043260.1",
-          "GenBank:M36657"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli",
-    "bacteria"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank M36657 (Plasmid pGS05 type II sulfonamide resistance dihydropteroate synthase (sulII) gene) 315..1130, protein AAA24936.1, identical over 271 aa. NCBI WP_001043260.1 is the same protein."
-  },
+  "type": "resistance",
+  "hosts": ["e_coli", "bacteria"],
   "marker": "SuR",
-  "functional_claims": [
+  "genbank_type": "CDS",
+  "note": "Type II sulfonamide-resistant dihydropteroate synthase. The RSF1010 sequence M28829 lacks four single bases in this gene, so its translation is shorter and partly out of frame. pGS05 and RSF1010 were reported to have identical sul2 sequences.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0AC11", "NCBI:WP_001043260.1", "GenBank:M36657"],
+  "molecule": "protein",
+  "sequence": "MNKSLIIFGIVNITSDSFSDGGRYLAPDAAIAQARKLMAEGADVIDLGPASSNPDAAPVSSDTEIARIAPVLDALKADGIPVSLDSYQPATQAYALSRGVAYLNDIRGFPDAAFYPQLAKSSAKLVVMHSVQDGQADRREAPAGDIMDHIAAFFDARIAALTGAGIKRNRLVLDPGMGFFLGAAPETSLSVLARFDELRLRFDLPVLLSVSRKSFLRALTGRGPGDVGAATLAAELAAAAGGADFIRTHEPRPLRDGLAVLAALKETARIR",
+  "sequence_source": "GenBank M36657 (Plasmid pGS05 type II sulfonamide resistance dihydropteroate synthase (sulII) gene) 315..1130, protein AAA24936.1, identical over 271 aa. NCBI WP_001043260.1 is the same protein.",
+  "statements": [
     {
       "id": "phe_gly",
       "type": "mechanism",
-      "label": "An extra phenylalanine, Phe179, which sensitive enzymes lack, stands where a sulfonamide would sit and still lets the natural substrate pABA bind; replacing its counterpart in Sul1 and Sul3 let sulfamethoxazole inhibit those enzymes far more strongly.",
+      "says": "An extra phenylalanine, Phe179, which sensitive enzymes lack, stands where a sulfonamide would sit and still lets the natural substrate pABA bind; replacing its counterpart in Sul1 and Sul3 let sulfamethoxazole inhibit those enzymes far more strongly.",
       "value": {
         "residue": "Phe179",
-        "tested_by_mutation_in": [
-          "Sul1 (F178G)",
-          "Sul3 (F177G)"
-        ]
+        "tested_by_mutation_in": ["Sul1 (F178G)", "Sul3 (F177G)"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "37419898",
-        "doi": "10.1038/s41467-023-39778-7",
-        "quote": "the conserved Phe residue belonging to this helix (Phe178 in Sul1, Phe179 in Sul2, Phe177 in Sul3) and providing an additional hydrogen bond to pABA through its backbone amide nitrogen is lacking in DHPS enzymes",
-        "quote_source": "primary",
-        "section": "Results > Interaction with pABA triggers remodeling in Sul enzyme's active site"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:37419898",
+      "quote": "the conserved Phe residue belonging to this helix (Phe178 in Sul1, Phe179 in Sul2, Phe177 in Sul3) and providing an additional hydrogen bond to pABA through its backbone amide nitrogen is lacking in DHPS enzymes",
+      "section": "Results > Interaction with pABA triggers remodeling in Sul enzyme's active site",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high",
-      "usefulness_rationale": "explains the resistance",
-      "last_checked": "2026-12-23"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
     }
   ],
+  "references": ["pmid:3075438", "pmid:37419898", "pmid:2653965"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0AC11",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 125
+  },
   "uniprot_features": [
     {
       "type": "binding",
@@ -327,13 +259,5 @@
       "description": "",
       "uniprot_type": "Binding site"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-28",
-    "accession": "UniProt:P0AC11",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 125
-  }
+  ]
 }

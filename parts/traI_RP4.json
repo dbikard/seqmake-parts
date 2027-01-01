@@ -1,136 +1,56 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "traI_RP4",
-  "locus": "traI_RP4",
-  "id": "traI_RP4",
+  "name": "traI (RP4)",
+  "synonyms": ["TraI relaxase (RP4)", "RP4 relaxase"],
   "description": "Relaxase of plasmid RP4: it nicks the RP4 origin of transfer to start conjugation. On a double-stranded plasmid it needs TraJ. The rest of the RP4 transfer proteins must also be present, for example in the donor strain.",
-  "molecule_type": "protein",
-  "part_type": "replication",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "replication",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["RP4_oriT", "traJ_RP4"]
   },
+  "genbank_type": "CDS",
+  "note": "IncP-alpha form. The catalytic Tyr-22 stays bound to the 5' end of the cut strand (Pansegrau et al. 1993).",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q00191"],
+  "molecule": "protein",
   "sequence": "MIAKHVPMRSIKKSDFAELVKYITDEQGKTERLGHVRVTNCEANTLPAVMAEVMATQHGNTRSEADKTYHLLVSFRAGEKPDAETLRAIEDRICAGLGFAEHQRVSAVHHDTDNLHIHIAINKIHPTRNTIHEPYRAYRALADLCATLERDYGLERDNHETRQRVSENRANDMERHAGVESLVGWIKRECLPELQAAQSWEDLHRVLRENGLKLRERGNGFIFEAGDGTTVKASTVSRDLSKPKLEARFGAFTPAEGGEAPRRREYRAKPLKTRIDTTELYARYQSERQEMGAVRKGELDTLRRRRDRLIEAAMRSNRLRRAAIKLLGEGRIAKRLMYAQAHKALRADLDKINREYRQGRQAVQERTQRRAWADWLKAEAMKGDDKALAALRAREGRSDLKGNTIQGSGEAKPGHAAVTDNITKKGTIIYRVGSSAVRDDGDRLQVSREATTDGLDAALRLAMERFGDRITVNGTAEFKERIAQAAAAGRLAITFDDAALERRRQELLTKEQAHEQPERNDGRRDRGGDGGIRPAAARTTLNATGGDGDRRDARAVSAGGTVALRKPNVGRIGRKPPPQSQNRLRALSQLGVVRIAGGAEMLLPRDVPGHVEQQGAEPAHALRRGVSGPGRGLKPEQIAAAEKYVAEREQKRLNGFDIPKHARYTDYVGALSYAGTRNVEDQALALLRKENDEILVLPVDKATVQRMKRLAIGDPVTVTPRGSLKTTRGRSR",
-  "references": [
-    {
-      "authors": "Pansegrau W, Balzer D, Kruft V, Lurz R, Lanka E",
-      "title": "In vitro assembly of relaxosomes at the transfer origin of plasmid RP4.",
-      "journal": "Proc Natl Acad Sci U S A. 1990;87(17):6555-9",
-      "pubmed_id": "2168553",
-      "comment": "doi:10.1073/pnas.87.17.6555"
-    },
-    {
-      "authors": "Pansegrau W, Schröder W, Lanka E",
-      "title": "Relaxase (TraI) of IncP alpha plasmid RP4 catalyzes a site-specific cleaving-joining reaction of single-stranded DNA.",
-      "journal": "Proc Natl Acad Sci U S A. 1993;90(7):2925-9",
-      "pubmed_id": "8385350",
-      "comment": "doi:10.1073/pnas.90.7.2925"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 732,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "traI (RP4)"
-        ],
-        "synonym": [
-          "TraI relaxase (RP4)",
-          "RP4 relaxase"
-        ],
-        "note": [
-          "IncP-alpha form. The catalytic Tyr-22 stays bound to the 5' end of the cut strand (Pansegrau et al. 1993)."
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q00191"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ],
-        "cognate": [
-          "RP4 oriT",
-          "traJ (RP4)"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q00191 (TRAI6_ECOLX, protein TraI of plasmid RP4), the whole 732 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q00191 (TRAI6_ECOLX, protein TraI of plasmid RP4), the whole 732 aa.",
+  "statements": [
     {
       "id": "nick",
       "type": "mechanism",
-      "label": "Nicking at the RP4 transfer origin in vitro depends on TraI, TraJ and magnesium.",
+      "says": "Nicking at the RP4 transfer origin in vitro depends on TraI, TraJ and magnesium.",
       "value": {
-        "needs": [
-          "TraJ",
-          "Mg2+"
-        ]
+        "needs": ["TraJ", "Mg2+"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2168553",
-        "doi": "10.1073/pnas.87.17.6555",
-        "quote": "Site- and strand-specific nicking at the transfer origin in vitro is dependent on the proteins TraI and TraJ and on Mg2+ ions.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2168553",
+      "quote": "Site- and strand-specific nicking at the transfer origin in vitro is dependent on the proteins TraI and TraJ and on Mg2+ ions.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "Tells what the relaxase needs to work",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     },
     {
       "id": "tyr22",
       "type": "mechanism",
-      "label": "Tyr22 cuts the strand; on single-stranded DNA the reaction does not need TraJ.",
+      "says": "Tyr22 cuts the strand; on single-stranded DNA the reaction does not need TraJ.",
       "value": {
         "residue": "Y22"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8385350",
-        "doi": "10.1073/pnas.90.7.2925",
-        "quote": "We demonstrate that Tyr22 is the center of the catalytic site of TraI",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8385350",
+      "quote": "We demonstrate that Tyr22 is the center of the catalytic site of TraI",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "medium",
-      "usefulness_rationale": "gives the catalytic residue and when TraJ is not needed",
-      "last_checked": "2026-12-27"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
     }
   ],
-  "uniprot_features": [],
+  "references": ["pmid:2168553", "pmid:8385350"],
   "uniprot_import": {
     "fetched": "2026-12-27",
     "accession": "UniProt:Q00191",

@@ -1,206 +1,99 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TGP",
-  "locus": "TGP",
-  "id": "TGP",
+  "name": "TGP",
+  "synonyms": ["Thermal green protein", "Thermostable green protein"],
   "description": "Green fluorescent protein that withstands heat: at 90 °C it takes about six hours to lose half its fluorescence. It was made from the heat-stable eCGP123, which clumps, by changing its surface so that it stays in solution.",
-  "molecule_type": "protein",
-  "part_type": "fluorescent",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "Numbered as in Close et al. 2015, whose residue 1 is the alanine; expression needs a start codon in front. The last seven residues, GGGSGGG, are part of the design: they replace MLPSQAK of eCGP123.",
+  "role": "SO:0000316",
+  "molecule": "protein",
   "sequence": "ASVIKPEMKIKLRMEGAVNGHKFVIEGEGIGKPYEGTQTLDLTVEEGAPLPFSYDILTPAFQYGNRAFTKYPEDIPDYFKQAFPEGYSWERSMTYEDQGICIATSDITMEGDCFFYEIRFDGTNFPPNGPVMQKKTLKWEPSTEKMYVEDGVLKGDVEMALLLEGGGHYRCDFKTTYKAKKDVRLPDAHEVDHRIEILSHDKDYNKVRLYEHAEARYSGGGSGGG",
-  "references": [
-    {
-      "authors": "Close DW, Paul CD, Langan PS, Wilce MC, Traore DA, Halfmann R, Rocha RC, Waldo GS, Payne RJ, Rucker JB, Prescott M, Bradbury AR",
-      "title": "Thermal green protein, an extremely stable, nonaggregating fluorescent protein created by structure-guided surface engineering.",
-      "journal": "Proteins. 2015;83(7):1225-37",
-      "pubmed_id": "25287913",
-      "comment": "doi:10.1002/prot.24699"
-    }
-  ],
+  "sequence_source": "NCBI protein XED53027.1 (CDS of GenBank PQ130168) residues 3-227, identical over 225 aa; PDB 4TZA residues 5-229 has the same sequence. The residues before it, MA in one record and MGAH in the other, belong to the constructs.",
   "features": [
     {
-      "type": "CDS",
-      "start": 0,
-      "end": 225,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TGP"
-        ],
-        "synonym": [
-          "Thermal green protein",
-          "Thermostable green protein"
-        ],
-        "note": [
-          "Numbered as in Close et al. 2015, whose residue 1 is the alanine; expression needs a start codon in front. The last seven residues, GGGSGGG, are part of the design: they replace MLPSQAK of eCGP123."
-        ],
-        "db_xref": [
-          "SO:0000316"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    },
-    {
+      "name": "Chromophore (Q62-Y63-G64)",
       "type": "misc_feature",
       "start": 61,
       "end": 64,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "Chromophore (Q62-Y63-G64)"
-        ],
-        "parent": [
-          "TGP"
-        ],
-        "note": [
-          "Three residues that react with one another to form the part that fluoresces."
-        ],
-        "db_xref": [
-          "SO:0000001"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
+      "note": "Three residues that react with one another to form the part that fluoresces.",
+      "role": "SO:0000001",
+      "papers": ["pmid:25287913"]
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "NCBI protein XED53027.1 (CDS of GenBank PQ130168) residues 3-227, identical over 225 aa; PDB 4TZA residues 5-229 has the same sequence. The residues before it, MA in one record and MGAH in the other, belong to the constructs."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "colors",
       "type": "biophysics",
-      "label": "Absorbs most at 493 nm and emits most at 507 nm, with a quantum yield of 0.66.",
+      "says": "Absorbs most at 493 nm and emits most at 507 nm, with a quantum yield of 0.66.",
       "value": {
         "absorption_max_nm": 493,
         "emission_max_nm": 507,
         "quantum_yield": 0.66
       },
-      "source": {
-        "pmid": "25287913",
-        "doi": "10.1002/prot.24699",
-        "quote": "The absorption maxima (λmaxAbs) for TGP and eCGP123 (both at 493 nm) are marginally red-shifted by 2 nm relative to mAG (491 nm), and the emission maximum for TGP (507 nm) shows a slight red-shift relative to mAG and eCGP123 (both at 504 nm).",
-        "quote_source": "primary",
-        "section": "Results and Discussion, Table II"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-29"
-      },
+      "paper": "pmid:25287913",
+      "quote": "The absorption maxima (λmaxAbs) for TGP and eCGP123 (both at 493 nm) are marginally red-shifted by 2 nm relative to mAG (491 nm), and the emission maximum for TGP (507 nm) shows a slight red-shift relative to mAG and eCGP123 (both at 504 nm).",
+      "section": "Results and Discussion, Table II",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Spectral data for choosing a green channel",
-      "last_checked": "2026-12-29",
-      "source_read": "full_text",
-      "ontology": {}
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
     },
     {
       "id": "thermal_stability_90C",
       "type": "biophysics",
-      "label": "Held at 90 °C, TGP lost half its fluorescence in about 380 minutes, its parent eCGP123 in about 175; monomeric Azami Green lost it at once.",
+      "says": "Held at 90 °C, TGP lost half its fluorescence in about 380 minutes, its parent eCGP123 in about 175; monomeric Azami Green lost it at once.",
       "value": {
         "half_time_90C_min": {
           "TGP": 380,
           "eCGP123": 175
         }
       },
-      "source": {
-        "pmid": "25287913",
-        "doi": "10.1002/prot.24699",
-        "quote": "In this case, mAG lost fluorescence immediately, whereas the time taken to reduce fluorescence by half was ~175 minutes for eCPG123 and ~380 minutes for TGP.",
-        "quote_source": "primary",
-        "section": "Results and Discussion"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-29"
-      },
+      "paper": "pmid:25287913",
+      "quote": "In this case, mAG lost fluorescence immediately, whereas the time taken to reduce fluorescence by half was ~175 minutes for eCPG123 and ~380 minutes for TGP.",
+      "section": "Results and Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Heat tolerance in one assay at 90 °C",
-      "last_checked": "2026-12-29",
-      "source_read": "full_text",
-      "ontology": {}
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
     },
     {
       "id": "solubility",
       "type": "solubility",
-      "label": "No visible clumping after a night in phosphate-buffered saline at about 1.3 mg/ml, where its parent eCGP123 clumped; clumps were seen only above 50 mg/ml.",
+      "says": "No visible clumping after a night in phosphate-buffered saline at about 1.3 mg/ml, where its parent eCGP123 clumped; clumps were seen only above 50 mg/ml.",
       "value": {
         "visible_aggregation_above_mg_per_ml": 50
       },
-      "source": {
-        "pmid": "25287913",
-        "doi": "10.1002/prot.24699",
-        "quote": "After overnight equilibration, eCGP123 was clearly aggregated while TGP showed no signs of visible aggregation (Figure 3A–B). It was necessary to increase the concentration of TGP to >50mg/ml before any aggregation became visible.",
-        "quote_source": "primary",
-        "section": "Results and Discussion"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-29"
-      },
+      "paper": "pmid:25287913",
+      "quote": "After overnight equilibration, eCGP123 was clearly aggregated while TGP showed no signs of visible aggregation (Figure 3A–B). It was necessary to increase the concentration of TGP to >50mg/ml before any aggregation became visible.",
+      "section": "Results and Discussion",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Fusion partner for aggregation-prone proteins",
-      "last_checked": "2026-12-29",
-      "source_read": "full_text",
-      "ontology": {}
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
     },
     {
       "id": "crystal_structure",
       "type": "structure",
-      "label": "Crystal structure solved at 1.9 Å (PDB 4TZA).",
+      "says": "Crystal structure solved at 1.9 Å (PDB 4TZA).",
       "value": {
         "resolution_A": 1.9,
         "pdb": "4TZA"
       },
-      "source": {
-        "pmid": "25287913",
-        "doi": "10.1002/prot.24699",
-        "quote": "the X-ray crystal structure of TGP was determined to 1.9 Å resolution",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-29"
-      },
+      "paper": "pmid:25287913",
+      "quote": "the X-ray crystal structure of TGP was determined to 1.9 Å resolution",
+      "section": "abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "Structure for design",
-      "last_checked": "2026-12-29",
-      "source_read": "full_text",
-      "ontology": {}
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
     }
-  ]
+  ],
+  "references": ["pmid:25287913"]
 }

@@ -1,144 +1,59 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "EV_linker",
-  "locus": "EV_linker",
-  "id": "EV_linker",
+  "name": "EV linker",
+  "synonyms": ["Eevee linker"],
   "description": "Very long, flexible linker that keeps the two fluorescent proteins of a FRET biosensor apart until the sensor closes. It lowers the background signal and so gives a larger response. EKAREV, AKAR3EV and other kinase sensors are built on it.",
-  "molecule_type": "protein",
-  "part_type": "linker_cleavage",
-  "subtypes": [
-    "linker"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "linker_cleavage",
+  "subtypes": ["linker"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "116 residues of SAGG repeats, the length chosen by Komatsu et al. 2011; longer EV linkers were also made.",
+  "role": "SO:0000417",
+  "records": ["GenBank:HL070489"],
+  "molecule": "protein",
   "sequence": "SAGGSAGGSAGGSAGGSAGGSGSAGGSAGGSTSAGGSAGGSAGGSAGGSAGGSGSAGGSAGGSTSAGGSAGGSAGGSAGGSAGGSGSAGGSAGGSTSAGGSAGGSAGGSAGGSAGG",
-  "references": [
-    {
-      "authors": "Komatsu N, Aoki K, Yamada M, Yukinaga H, Fujita Y, Kamioka Y, Matsuda M",
-      "title": "Development of an optimized backbone of FRET biosensors for kinases and GTPases.",
-      "journal": "Mol Biol Cell. 2011;22(23):4647-56",
-      "pubmed_id": "21976697",
-      "comment": "doi:10.1091/mbc.E11-01-0072"
-    }
-  ],
-  "features": [
-    {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 116,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "EV linker"
-        ],
-        "synonym": [
-          "Eevee linker"
-        ],
-        "note": [
-          "116 residues of SAGG repeats, the length chosen by Komatsu et al. 2011; longer EV linkers were also made."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "GenBank:HL070489"
-        ],
-        "citation": [
-          "[1]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank HL070489.1 (sequence 16 of patent US 9103790) 1150..1497, which encodes these 116 aa exactly. Same sequence in JB810488.1 (patent EP 2623514)."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank HL070489.1 (sequence 16 of patent US 9103790) 1150..1497, which encodes these 116 aa exactly. Same sequence in JB810488.1 (patent EP 2623514).",
+  "statements": [
     {
       "id": "EV_linker-mechanism-1",
       "type": "mechanism",
-      "label": "A linker of 116 to 244 amino acids lowers the basal FRET signal and raises the gain",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21976697",
-        "doi": "10.1091/mbc.E11-01-0072",
-        "quote": "a long, flexible linker ranging from 116 to 244 amino acids in length, which reduced the basal FRET signal and thereby increased the gain of the FRET biosensors",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "A linker of 116 to 244 amino acids lowers the basal FRET signal and raises the gain",
+      "paper": "pmid:21976697",
+      "quote": "a long, flexible linker ranging from 116 to 244 amino acids in length, which reduced the basal FRET signal and thereby increased the gain of the FRET biosensors",
+      "section": "Abstract",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Says what the linker is for.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "EV_linker-biophysics-2",
       "type": "biophysics",
-      "label": "The gain is highest from 116 amino acids on",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21976697",
-        "doi": "10.1091/mbc.E11-01-0072",
-        "quote": "Because the increase in the gain reached a zenith at 116 a.a. (Figure 3C), we used this linker in the following study.",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The gain is highest from 116 amino acids on",
+      "paper": "pmid:21976697",
+      "quote": "Because the increase in the gain reached a zenith at 116 a.a. (Figure 3C), we used this linker in the following study.",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Explains the length.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "EV_linker-application-3",
       "type": "application",
-      "label": "The PKA sensor with the EV linker responds about six times more than AKAR3 in HeLa cells",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "21976697",
-        "doi": "10.1091/mbc.E11-01-0072",
-        "quote": "The gain of AKAR3EV was approximately sixfold and threefold larger than that of the original AKAR3 and AKAR4, respectively",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "The PKA sensor with the EV linker responds about six times more than AKAR3 in HeLa cells",
+      "paper": "pmid:21976697",
+      "quote": "The gain of AKAR3EV was approximately sixfold and threefold larger than that of the original AKAR3 and AKAR4, respectively",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the size of the effect.",
-      "source_read": "full_text",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:21976697"]
 }

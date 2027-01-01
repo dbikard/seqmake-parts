@@ -12,6 +12,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from plasmidpedia.author.merge_part import MergeError, merge_records
+from plasmidpedia.parts import as_written
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "part.schema.json").read_text())
@@ -23,20 +24,18 @@ def _claim(cid, *, verified=False, label="L", value=None, pmid="1", ctype=None):
     c = {
         "id": cid, "type": ctype or cid, "label": label,
         "value": value if value is not None else {},
-        "source": {"pmid": pmid}, "provenance": {"method": "ai-extraction"},
+        "source": {"pmid": pmid}, "provenance": {"agent": "an agent"},
         "confidence": "medium",
         "analysis_status": "verified" if verified else "pending",
         "cross_checked": verified, "supersedes": None,
     }
-    if verified:
-        c["usefulness"] = "high"
     return c
 
 
 def _rec(claims, *, seq="ACGTACGTAC", **extra):
     rec = {
-        "schema_version": "1.0", "slug": "T", "locus": "T", "id": "T",
-        "description": "d", "molecule_type": "DNA",
+        "slug": "T", "locus": "T", "id": "T",
+        "description": "d", "part_type": "promoter", "molecule_type": "DNA",
         "locus_annotations": {"topology": "linear"},
         "sequence": seq, "references": [],
         "features": [{"type": "promoter", "start": 0, "end": len(seq), "strand": 1,
@@ -146,8 +145,7 @@ def test_sequence_source_is_not_silently_overwritten():
     proposed = _rec([], provenance={"sequence_source": "Roe 2021 (PMID 9)"})
     merged, report = merge_records(existing, proposed)
     assert merged["provenance"]["sequence_source"] == "Doe 2020 (PMID 1)"
-    assert merged["provenance"]["sequence_source_proposed"] == "Roe 2021 (PMID 9)"
-    assert report["flags"]
+    assert "Roe 2021 (PMID 9)" in report["flags"][0]
 
 
 def test_features_kept_by_default_and_replaced_on_request():
@@ -182,4 +180,4 @@ def test_merged_record_is_schema_valid():
     proposed = _rec([_claim("inducer", label="CONTRADICTS"),
                      _claim("strength_class", label="strong")])
     merged, _ = merge_records(existing, proposed)
-    Draft202012Validator(SCHEMA).validate(merged)
+    Draft202012Validator(SCHEMA).validate(json.loads(as_written(merged)))

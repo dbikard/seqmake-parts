@@ -1,163 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "NpHR",
-  "locus": "NpHR",
-  "id": "NpHR",
+  "name": "NpHR halorhodopsin",
+  "synonyms": ["NpHR", "Natronomonas halorhodopsin", "halorhodopsin (N. pharaonis)"],
   "description": "Light-driven pump that moves chloride into the cell and so silences neurons in yellow light. Part of it becomes inactive in the light and recovers slowly, so the effect weakens. The improved form eNpHR3.0 is this protein with a trafficking signal and an ER export signal of the channel Kir2.1 added.",
-  "molecule_type": "protein",
-  "part_type": "switch",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["Kir2_1_trafficking_signal", "Kir2.1_ER_export_signal"]
   },
+  "genbank_type": "CDS",
+  "note": "In eNpHR3.0 the fluorescent protein stands between the trafficking signal and the ER export signal.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P15647"],
+  "molecule": "protein",
   "sequence": "MTETLPPVTESAVALQAEVTQRELFEFVLNDPLLASSLYINIALAGLSILLFVFMTRGLDDPRAKLIAVSTILVPVVSIASYTGLASGLTISVLEMPAGHFAEGSSVMLGGEEVDGVVTMWGRYLTWALSTPMILLALGLLAGSNATKLFTAITFDIAMCVTGLAAALTTSSHLMRWFWYAISCACFLVVLYILLVEWAQDAKAAGTADMFNTLKLLTVVMWLGYPIVWALGVEGIAVLPVGVTSWGYSFLDIVAKYIFAFLLLNYLTSNESVVSGSILDVPSASGTPADD",
-  "references": [
-    {
-      "authors": "Gradinaru V, Thompson KR, Deisseroth K",
-      "title": "eNpHR: a Natronomonas halorhodopsin enhanced for optogenetic applications.",
-      "journal": "Brain Cell Biol. 2008;36(1-4):129-39",
-      "pubmed_id": "18677566",
-      "comment": "doi:10.1007/s11068-008-9027-6"
-    },
-    {
-      "authors": "Gradinaru V, Zhang F, Ramakrishnan C, Mattis J, Prakash R, Diester I, Goshen I, Thompson KR, Deisseroth K",
-      "title": "Molecular and cellular approaches for diversifying and extending optogenetics.",
-      "journal": "Cell. 2010;141(1):154-165",
-      "pubmed_id": "20303157",
-      "comment": "doi:10.1016/j.cell.2010.02.037"
-    },
-    {
-      "authors": "Chow BY, Han X, Dobry AS, Qian X, Chuong AS, Li M, Henninger MA, Belfort GM, Lin Y, Monahan PE, Boyden ES",
-      "title": "High-performance genetically targetable optical neural silencing by light-driven proton pumps.",
-      "journal": "Nature. 2010;463(7277):98-102",
-      "pubmed_id": "20054397",
-      "comment": "doi:10.1038/nature08652"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 291,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "NpHR halorhodopsin"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:P15647"
-        ],
-        "synonym": [
-          "NpHR",
-          "Natronomonas halorhodopsin",
-          "halorhodopsin (N. pharaonis)"
-        ],
-        "note": [
-          "In eNpHR3.0 the fluorescent protein stands between the trafficking signal and the ER export signal."
-        ],
-        "cognate": [
-          "Kir2.1 trafficking signal",
-          "Kir2.1 ER export signal"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt P15647 (halorhodopsin of Natronomonas pharaonis), the whole 291 aa."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt P15647 (halorhodopsin of Natronomonas pharaonis), the whole 291 aa.",
+  "statements": [
     {
       "id": "pump",
       "type": "mechanism",
-      "label": "NpHR is a chloride pump driven by yellow light; it gave an outward current of about 39 pA in cultured rat hippocampal neurons.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "18677566",
-        "quote": "593 nm light (yellow bar) induced outward photocurrents (top right: sample traces in voltage clamp), with eNpHR evoking significantly stronger photocurrents per cell than NpHR",
-        "quote_source": "primary",
-        "section": "Figure 3 legend",
-        "doi": "10.1007/s11068-008-9027-6"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "NpHR is a chloride pump driven by yellow light; it gave an outward current of about 39 pA in cultured rat hippocampal neurons.",
+      "paper": "pmid:18677566",
+      "quote": "593 nm light (yellow bar) induced outward photocurrents (top right: sample traces in voltage clamp), with eNpHR evoking significantly stronger photocurrents per cell than NpHR",
+      "section": "Figure 3 legend",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "how it silences",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "enhanced",
       "type": "expression_yield",
-      "label": "At very high expression in mammalian neurons NpHR builds up in the ER; adding a signal peptide and an ER export signal cures this.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "18677566",
-        "quote": "we found that adding FCYENEV to the NpHR C-terminus along with the signal peptide from the β subunit of the nAChR to the NpHR N-terminus prevented aggregate formation",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1007/s11068-008-9027-6"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "At very high expression in mammalian neurons NpHR builds up in the ER; adding a signal peptide and an ER export signal cures this.",
+      "paper": "pmid:18677566",
+      "quote": "we found that adding FCYENEV to the NpHR C-terminus along with the signal peptide from the β subunit of the nAChR to the NpHR N-terminus prevented aggregate formation",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "prefer the enhanced forms",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "inactivation",
       "type": "caveat",
-      "label": "Light-driven chloride pumps enter long-lasting inactive states in the light; the proton pump Arch recovers by itself.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "20054397",
-        "quote": "which after illumination remained inactivated for long periods of time (e.g., tens of minutes, with accelerated recovery requiring additional blue light",
-        "quote_source": "primary",
-        "section": "Main text, second paragraph",
-        "doi": "10.1038/nature08652"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Light-driven chloride pumps enter long-lasting inactive states in the light; the proton pump Arch recovers by itself.",
+      "paper": "pmid:20054397",
+      "quote": "which after illumination remained inactivated for long periods of time (e.g., tens of minutes, with accelerated recovery requiring additional blue light",
+      "section": "Main text, second paragraph",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a trap in long experiments",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:18677566", "pmid:20303157", "pmid:20054397"]
 }

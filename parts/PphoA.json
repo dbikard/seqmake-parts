@@ -1,194 +1,83 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PphoA",
-  "locus": "PphoA",
-  "id": "PphoA",
+  "name": "PphoA",
+  "synonyms": ["phoA promoter", "alkaline phosphatase promoter (E. coli)"],
   "description": "E. coli promoter that switches on when phosphate runs out, used to produce proteins in medium with little phosphate. The regulator PhoB of the cell activates it; rich medium keeps it off until the phosphate is used up.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["PhoB"]
   },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
   "sequence": "AAAGTTAATCTTTTCAACAGCTGTCATAAAGTTGTCACGGCCGAGACTTATAGTCGCTTTG",
-  "references": [
-    {
-      "authors": "Kaderbhai MA, Ugochukwu CC, Lamb DC, Kelly SL",
-      "title": "Targeting of active human cytochrome P4501A1 (CYP1A1) to the periplasmic space of Escherichia coli.",
-      "journal": "Biochem Biophys Res Commun. 2000;279(3):803-7",
-      "pubmed_id": "11162432",
-      "comment": "doi:10.1006/bbrc.2000.4001"
-    },
-    {
-      "authors": "Schweder T, Schmidt I, Herrmann H, Neubauer P, Hecker M, Hofmann K",
-      "title": "An expression vector system providing plasmid stability and conditional suicide of plasmid-containing cells.",
-      "journal": "Appl Microbiol Biotechnol. 1992;38(1):91-3",
-      "pubmed_id": "1369014",
-      "comment": "doi:10.1007/BF00169425"
-    },
-    {
-      "authors": "Yamada M, Makino K, Amemura M, Shinagawa H, Nakata A",
-      "title": "Regulation of the phosphate regulon of Escherichia coli: analysis of mutant phoB and phoR genes causing different phenotypes.",
-      "journal": "J Bacteriol. 1989;171(10):5601-6",
-      "pubmed_id": "2676981",
-      "comment": "doi:10.1128/jb.171.10.5601-5606.1989"
-    }
-  ],
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 401647..401707, identical over 61 bp.",
   "features": [
     {
-      "type": "promoter",
-      "start": 0,
-      "end": 61,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PphoA"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:U00096.3"
-        ],
-        "synonym": [
-          "phoA promoter",
-          "alkaline phosphatase promoter (E. coli)"
-        ],
-        "regulated_by": [
-          "PhoB"
-        ],
-        "note": [
-          "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included."
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    },
-    {
+      "name": "pho box",
       "type": "protein_bind",
       "start": 20,
       "end": 39,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "pho box"
-        ],
-        "parent": [
-          "PphoA"
-        ],
-        "note": [
-          "Binding site for PhoB."
-        ],
-        "db_xref": [
-          "SO:0000057"
-        ],
-        "bound_moiety": [
-          "PhoB"
-        ],
-        "regulated_by": [
-          "PhoB"
-        ]
-      }
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "role": "SO:0000057"
     }
   ],
-  "hosts": [
-    "e_coli"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 401647..401707, identical over 61 bp."
-  },
-  "functional_claims": [
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Running out of phosphate induces the gene placed behind it.",
+      "says": "Running out of phosphate induces the gene placed behind it.",
       "value": {
         "inducer": "phosphate starvation",
         "host": "Escherichia coli"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "1369014",
-        "doi": "10.1007/bf00169425",
-        "quote": "The parB locus in combination with the phoA promoter ensures both (i) plasmid stabilization due to the post-segregational killing of plasmid-free cells during growth and (ii) killing of the cells induced by the potential environmental signal phosphate limitation.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:1369014",
+      "quote": "The parB locus in combination with the phoA promoter ensures both (i) plasmid stabilization due to the post-segregational killing of plasmid-free cells during growth and (ii) killing of the cells induced by the potential environmental signal phosphate limitation.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "production",
       "type": "application",
-      "label": "In Escherichia coli it produced a human P450 enzyme in medium with limited phosphate.",
+      "says": "In Escherichia coli it produced a human P450 enzyme in medium with limited phosphate.",
       "value": {
         "inducer": "phosphate limitation"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "11162432",
-        "quote": "Induction of the hemoprotein by heterologous expression in E. coli following growth in a phosphate-limited medium resulted in abundant synthesis of recombinant CYP1A1",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1006/bbrc.2000.4001"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:11162432",
+      "quote": "Induction of the hemoprotein by heterologous expression in E. coli following growth in a phosphate-limited medium resulted in abundant synthesis of recombinant CYP1A1",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what it is used for",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "phob",
       "type": "regulation",
-      "label": "PhoB of Escherichia coli activates the genes of the phosphate regulon, which phosphate starvation switches on.",
+      "says": "PhoB of Escherichia coli activates the genes of the phosphate regulon, which phosphate starvation switches on.",
       "value": {
         "activator": "PhoB"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "2676981",
-        "quote": "The phoB gene product of Escherichia coli is the transcriptional activator for the genes in the phosphate regulon as well as for phoB itself, all of which are induced by phosphate starvation.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1128/jb.171.10.5601-5606.1989"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:2676981",
+      "quote": "The phoB gene product of Escherichia coli is the transcriptional activator for the genes in the phosphate regulon as well as for phoB itself, all of which are induced by phosphate starvation.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what controls it",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:11162432", "pmid:1369014", "pmid:2676981"]
 }

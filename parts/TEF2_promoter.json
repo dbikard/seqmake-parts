@@ -1,143 +1,52 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "TEF2_promoter",
-  "locus": "TEF2_promoter",
-  "id": "TEF2_promoter",
+  "name": "TEF2 promoter",
+  "synonyms": ["pTEF2", "PTEF2", "TEF2p"],
   "description": "Constitutive promoter for expressing genes in budding yeast, from a gene for elongation factor EF-1 alpha. It works on glucose, galactose and ethanol, though less on the last two. In glucose cultures its activity falls as the glucose runs out.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
-  },
+  "type": "promoter",
+  "hosts": ["s_cerevisiae"],
+  "genbank_type": "promoter",
+  "note": "The 402 bases upstream of the TEF2 start codon. The upstream end is where vectors cut it, not a mapped boundary.",
+  "role": "SO:0000167",
+  "records": ["GenBank:KY131992", "GenBank:MZ541859"],
+  "molecule": "DNA",
   "sequence": "TTACCCATAAGGTTGTTTGTGACGGCGTCGTACAAGAGAACGTGGGAACTTTTTAGGCTCACCAAAAAAGAAAGAAAAAATACGAGTTGCTGACAGAAGCCTCAAGAAAAAAAAAATTCTTCTTCGACTATGCTGGAGGCAGAGATGATCGAGCCGGTAGTTAACTATATATAGCTAAATTGGTTCCATCACCTTCTTTTCTGGTGTCGCTCCTTCTAGTGCTATTTCTGGCTTTTCCTATTTTTTTTTTTCCATTTTTCTTTCTCTCTTTCTAATATATAAATTCTCTTGCATTTTCTATTTTTCTCTCTATCTATTCTACTTGTTTATTCCCTTCAAGGTTTTTTTTTAAGGAGTACTTGTTTTTAGAATATACGGTCAACGAACTATAATTAACTAAAC",
-  "hosts": [
-    "s_cerevisiae"
-  ],
-  "references": [
-    {
-      "authors": "Peng B, Williams TC, Henry M, Nielsen LK, Vickers CE",
-      "title": "Controlling heterologous gene expression in yeast cell factories on different carbon substrates and across the diauxic shift: a comparison of yeast promoter activities.",
-      "journal": "Microb Cell Fact. 2015;14:91",
-      "pubmed_id": "26112740",
-      "comment": "doi:10.1186/s12934-015-0278-5"
-    },
-    {
-      "authors": "Hochrein L, Machens F, Gremmels J, Schulz K, Messerschmidt K, Mueller-Roeber B",
-      "title": "AssemblX: a user-friendly toolkit for rapid and reliable multi-gene assemblies.",
-      "journal": "Nucleic Acids Res. 2017;45(10):e80",
-      "pubmed_id": "28130422",
-      "comment": "doi:10.1093/nar/gkx034"
-    },
-    {
-      "authors": "Lee ME, DeLoache WC, Cervantes B, Dueber JE",
-      "title": "A Highly Characterized Yeast Toolkit for Modular, Multipart Assembly.",
-      "journal": "ACS Synth Biol. 2015;4(9):975-86",
-      "pubmed_id": "25871405",
-      "comment": "doi:10.1021/sb500366v"
-    },
-    {
-      "authors": "David Y, Castro IG, Yifrach E, Bibi C, Katawi E, Yahav Har-Shai D, Brodsky S, Barkai N, Ravid T, Eisenstein M, Pietrokovski S, Schuldiner M, Zalckvar E",
-      "title": "Pls1 Is a Peroxisomal Matrix Protein with a Role in Regulating Lysine Biosynthesis.",
-      "journal": "Cells. 2022;11(9):",
-      "pubmed_id": "35563734",
-      "comment": "doi:10.3390/cells11091426"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 402,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "TEF2 promoter"
-        ],
-        "synonym": [
-          "pTEF2",
-          "PTEF2",
-          "TEF2p"
-        ],
-        "note": [
-          "The 402 bases upstream of the TEF2 start codon. The upstream end is where vectors cut it, not a mapped boundary."
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:KY131992",
-          "GenBank:MZ541859"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]",
-          "[4]"
-        ]
-      }
-    }
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank KY131992 4536..4937, identical over 402 bp. The same bases are in Addgene plasmid 65121 (pYTK014, the yeast toolkit part) 312..713, GenBank MZ541859 10336..10737, Addgene plasmid 158595 8293..8694. Also identical to the S. cerevisiae S288C genome, NC_001134.8 477269..477670, ending just before the start codon of TEF2."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank KY131992 4536..4937, identical over 402 bp. The same bases are in Addgene plasmid 65121 (pYTK014, the yeast toolkit part) 312..713, GenBank MZ541859 10336..10737, Addgene plasmid 158595 8293..8694. Also identical to the S. cerevisiae S288C genome, NC_001134.8 477269..477670, ending just before the start codon of TEF2.",
+  "statements": [
     {
       "id": "ethanol",
       "type": "strength",
-      "label": "Among the four strongest promoters during growth on ethanol.",
+      "says": "Among the four strongest promoters during growth on ethanol.",
       "value": {
         "level": "strong",
         "host": "Saccharomyces cerevisiae",
         "condition": "ethanol"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "26112740",
-        "doi": "10.1186/s12934-015-0278-5",
-        "quote": "The ADH2, TEF1, TEF2, and SSA1 promoters were the four strongest promoters during growth on ethanol, and all showed similar levels of activity (Figure 1d).",
-        "quote_source": "primary",
-        "section": "results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "full-text",
-        "agent": "add-part",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:26112740",
+      "quote": "The ADH2, TEF1, TEF2, and SSA1 promoters were the four strongest promoters during growth on ethanol, and all showed similar levels of activity (Figure 1d).",
+      "section": "results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "full_text",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "add-part"
     },
     {
       "id": "constitutive",
       "type": "constitutive",
-      "label": "Used as a constitutive promoter in budding yeast.",
+      "says": "Used as a constitutive promoter in budding yeast.",
       "value": {
         "host": "Saccharomyces cerevisiae"
       },
-      "source": {
-        "pmid": "35563734",
-        "doi": "10.3390/cells11091426",
-        "quote": "we used a collection of Saccharomyces cerevisiae (hereafter called S. cerevisiae or yeast) strains (library) in which each native promoter was genomically replaced by a strong and constitutive TEF2 promoter",
-        "section": "Results",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "direct extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:35563734",
+      "quote": "we used a collection of Saccharomyces cerevisiae (hereafter called S. cerevisiae or yeast) strains (library) in which each native promoter was genomically replaced by a strong and constitutive TEF2 promoter",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells whether the promoter needs an inducer",
-      "last_checked": "2027-01-01",
-      "source_read": "full_text"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:26112740", "pmid:28130422", "pmid:25871405", "pmid:35563734"]
 }

@@ -1,100 +1,38 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "3xHA_no_linkers",
-  "locus": "3xHA_no_linkers",
-  "id": "3xHA_no_linkers",
+  "name": "3xHA (no linkers)",
+  "synonyms": ["3xHA contiguous", "3xHA without linkers"],
   "description": "Three HA tags joined directly end to end, for detecting a protein with anti-HA antibodies. The more usual 3xHA tag has short linkers between the copies.",
-  "molecule_type": "protein",
-  "part_type": "tag",
-  "subtypes": [
-    "epitope"
-  ],
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "tag",
+  "subtypes": ["epitope"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": "3xHA",
+    "component": ["HA"]
   },
+  "genbank_type": "protein_domain",
+  "note": "Three copies of the influenza hemagglutinin epitope YPYDVPDYA without linker residues.",
+  "role": "SO:0000417",
+  "records": ["NCBI:MH383102"],
+  "molecule": "protein",
   "sequence": "YPYDVPDYAYPYDVPDYAYPYDVPDYA",
-  "references": [
-    {
-      "authors": "Wilson IA, Niman HL, Houghten RA, Cherenson AR, Connolly ML, Lerner RA",
-      "title": "The structure of an antigenic determinant in a protein.",
-      "journal": "Cell. 1984;37(3):767-78",
-      "pubmed_id": "6204768",
-      "comment": "doi:10.1016/0092-8674(84)90412-4"
-    }
-  ],
+  "sequence_source": "GenBank MH383102, reverse complement of 4943..5023, whose translation is identical over the 27 aa.",
   "features": [
     {
-      "type": "protein_domain",
-      "start": 0,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "3xHA (no linkers)"
-        ],
-        "synonym": [
-          "3xHA contiguous",
-          "3xHA without linkers"
-        ],
-        "note": [
-          "Three copies of the influenza hemagglutinin epitope YPYDVPDYA without linker residues."
-        ],
-        "db_xref": [
-          "SO:0000417",
-          "NCBI:MH383102"
-        ],
-        "citation": [
-          "[1]"
-        ],
-        "component": [
-          "HA"
-        ],
-        "variant_of": [
-          "3xHA"
-        ]
-      }
-    },
-    {
+      "name": "lacks G (present in 3xHA)",
       "type": "misc_feature",
       "start": 8,
       "end": 10,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacks G (present in 3xHA)"
-        ],
-        "parent": [
-          "3xHA (no linkers)"
-        ],
-        "note": [
-          "Gly, between these two in 3xHA, is missing here."
-        ]
-      }
+      "note": "Gly, between these two in 3xHA, is missing here."
     },
     {
+      "name": "lacks GS (present in 3xHA)",
       "type": "misc_feature",
       "start": 17,
       "end": 19,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "lacks GS (present in 3xHA)"
-        ],
-        "parent": [
-          "3xHA (no linkers)"
-        ],
-        "note": [
-          "Gly-Ser, between these two in 3xHA, is missing here."
-        ]
-      }
+      "note": "Gly-Ser, between these two in 3xHA, is missing here."
     }
   ],
-  "hosts": [
-    "any"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank MH383102, reverse complement of 4943..5023, whose translation is identical over the 27 aa."
-  },
-  "functional_claims": []
+  "references": ["pmid:6204768"]
 }

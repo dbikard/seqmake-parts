@@ -1,130 +1,61 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "ACE2_human",
-  "locus": "ACE2_human",
-  "id": "ACE2_human",
+  "name": "ACE2 (human)",
+  "synonyms": ["hACE2", "angiotensin-converting enzyme 2 (human)"],
   "description": "Human cell-surface enzyme that SARS-CoV and SARS-CoV-2 use as their receptor. Cells such as 293T become easy to infect with these viruses, or with viruses that carry their spike, once they make ACE2. TMPRSS2 is often added to help entry.",
-  "molecule_type": "protein",
-  "part_type": "protein",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "protein",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["SARS-CoV-2_spike", "SARS-CoV-2_RBD"]
   },
+  "genbank_type": "CDS",
+  "note": "Full-length protein with its signal peptide and membrane anchor.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9BYF1"],
+  "molecule": "protein",
   "sequence": "MSSSSWLLLSLVAVTAAQSTIEEQAKTFLDKFNHEAEDLFYQSSLASWNYNTNITEENVQNMNNAGDKWSAFLKEQSTLAQMYPLQEIQNLTVKLQLQALQQNGSSVLSEDKSKRLNTILNTMSTIYSTGKVCNPDNPQECLLLEPGLNEIMANSLDYNERLWAWESWRSEVGKQLRPLYEEYVVLKNEMARANHYEDYGDYWRGDYEVNGVDGYDYSRGQLIEDVEHTFEEIKPLYEHLHAYVRAKLMNAYPSYISPIGCLPAHLLGDMWGRFWTNLYSLTVPFGQKPNIDVTDAMVDQAWDAQRIFKEAEKFFVSVGLPNMTQGFWENSMLTDPGNVQKAVCHPTAWDLGKGDFRILMCTKVTMDDFLTAHHEMGHIQYDMAYAAQPFLLRNGANEGFHEAVGEIMSLSAATPKHLKSIGLLSPDFQEDNETEINFLLKQALTIVGTLPFTYMLEKWRWMVFKGEIPKDQWMKKWWEMKREIVGVVEPVPHDETYCDPASLFHVSNDYSFIRYYTRTLYQFQFQEALCQAAKHEGPLHKCDISNSTEAGQKLFNMLRLGKSEPWTLALENVVGAKNMNVRPLLNYFEPLFTWLKDQNKNSFVGWSTDWSPYADQSIKVRISLKSALGDKAYEWNDNEMYLFRSSVAYAMRQYFLKVKNQMILFGEEDVRVANLKPRISFNFFVTAPKNVSDIIPRTEVEKAIRMSRSRINDAFRLNDNSLEFLGIQPTLGPPNQPPVSIWLIVFGVVMGVIVVGIVILIFTGIRDRKKKNKARSGENPYASIDISKGENNPGFQNTDDVQTSF",
-  "references": [
-    {
-      "authors": "Li W, Moore MJ, Vasilieva N, Sui J, Wong SK, Berne MA, Somasundaran M, Sullivan JL, Luzuriaga K, Greenough TC, Choe H, Farzan M",
-      "title": "Angiotensin-converting enzyme 2 is a functional receptor for the SARS coronavirus.",
-      "journal": "Nature. 2003;426(6965):450-4",
-      "pubmed_id": "14647384",
-      "comment": "doi:10.1038/nature02145"
-    },
-    {
-      "authors": "Hoffmann M, Kleine-Weber H, Schroeder S, Krüger N, Herrler T, Erichsen S, Schiergens TS, Herrler G, Wu NH, Nitsche A, Müller MA, Drosten C, Pöhlmann S",
-      "title": "SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Protease Inhibitor.",
-      "journal": "Cell. 2020;181(2):271-280.e8",
-      "pubmed_id": "32142651",
-      "comment": "doi:10.1016/j.cell.2020.02.052"
-    }
-  ],
-  "features": [
-    {
-      "type": "CDS",
-      "start": 0,
-      "end": 805,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "ACE2 (human)"
-        ],
-        "db_xref": [
-          "SO:0000316",
-          "UniProt:Q9BYF1"
-        ],
-        "synonym": [
-          "hACE2",
-          "angiotensin-converting enzyme 2 (human)"
-        ],
-        "cognate": [
-          "SARS-CoV-2 spike",
-          "SARS-CoV-2 RBD"
-        ],
-        "note": [
-          "Full-length protein with its signal peptide and membrane anchor."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "mammalian"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "UniProt Q9BYF1 (ACE2_HUMAN, Swiss-Prot reviewed), the whole 805 aa sequence."
-  },
-  "functional_claims": [
+  "sequence_source": "UniProt Q9BYF1 (ACE2_HUMAN, Swiss-Prot reviewed), the whole 805 aa sequence.",
+  "statements": [
     {
       "id": "sars_2003",
       "type": "function",
-      "label": "In 48 hours SARS-CoV genome copies rose more than 100,000-fold in 293T cells given ACE2, and about tenfold in those without it.",
+      "says": "In 48 hours SARS-CoV genome copies rose more than 100,000-fold in 293T cells given ACE2, and about tenfold in those without it.",
       "value": {
         "host": "293T"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "14647384",
-        "quote": "In contrast, genome copies in mock-transfected cells increased tenfold in the same period (top panel), indicating some basal replication on 293T cells.",
-        "quote_source": "primary",
-        "section": "Main text, results on Figure 4",
-        "doi": "10.1038/nature02145"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:14647384",
+      "quote": "In contrast, genome copies in mock-transfected cells increased tenfold in the same period (top panel), indicating some basal replication on 293T cells.",
+      "section": "Main text, results on Figure 4",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why it is put into cells",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     },
     {
       "id": "sars2",
       "type": "function",
-      "label": "SARS-CoV-2 enters through ACE2 too; the spike is primed by TMPRSS2 or, in cell lines without it, by cathepsins B and L.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "32142651",
-        "quote": "indicating that SARS-2-S can use both CatB/L as well as TMPRSS2 for priming in these cell lines",
-        "quote_source": "primary",
-        "section": "Results",
-        "doi": "10.1016/j.cell.2020.02.052"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "SARS-CoV-2 enters through ACE2 too; the spike is primed by TMPRSS2 or, in cell lines without it, by cathepsins B and L.",
+      "paper": "pmid:32142651",
+      "quote": "indicating that SARS-2-S can use both CatB/L as well as TMPRSS2 for priming in these cell lines",
+      "section": "Results",
+      "read": "full_text",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what else helps entry",
-      "source_read": "full_text",
-      "last_checked": "2027-01-01"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
     }
   ],
+  "references": ["pmid:14647384", "pmid:32142651"],
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:Q9BYF1",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 210
+  },
   "uniprot_features": [
     {
       "type": "sig_peptide",
@@ -315,13 +246,5 @@
       "description": "",
       "uniprot_type": "Disulfide bond"
     }
-  ],
-  "uniprot_import": {
-    "fetched": "2026-12-29",
-    "accession": "UniProt:Q9BYF1",
-    "status": "match",
-    "identity": 1.0,
-    "sequence_match": true,
-    "uniprot_entry_version": 210
-  }
+  ]
 }

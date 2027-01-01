@@ -1,113 +1,39 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "YlARS1_replicon",
-  "locus": "YlARS1_replicon",
-  "id": "YlARS1_replicon",
+  "name": "YlARS1 replicon",
+  "synonyms": ["YlARS1", "ARS1 (Y. lipolytica)", "ARS68", "YlARS68"],
   "description": "Lets a plasmid replicate in the yeast Yarrowia lipolytica. It holds an origin and a centromere, and the plasmid needs both. Plasmids with it were found at one or two copies per cell under selection.",
-  "molecule_type": "DNA",
-  "part_type": "origin",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "origin",
+  "hosts": ["yeast"],
+  "links": {
+    "component": ["YlARS1_ori", "YlCEN1-1"]
   },
+  "genbank_type": "rep_origin",
+  "note": "Deletion analysis found that 728 to 1003 bp are needed for full function. Many vectors carry only the origin (YlARS1 ori) and a piece of the centromere (YlCEN1-1), without the stretch between them.",
+  "role": "SO:0000296",
+  "records": ["GenBank:X68252"],
+  "molecule": "DNA",
   "sequence": "CATACTACTGTATATTCAAGCAAGTATATCCGTGGGTGCGGGTGATTTGGATCTAAGGTTCGTACTCAACACTCACGAGCAGCTTGCCTATGTTACATCCTTTTATCAGACATAACATAATTGGAGTTTACTTACACACGGGGTGTACCTGTATGAGCACCACCTACAATTGTAGCACTGGTACTTGTACAAAGAATTTATTCGTACGAATCACAGGAACGGCCGCCCTCACCGAACCAGCGAATACCTCAGCGGTCCCCTGCAGTGACTCAACAAAGCGATATGAACATCTTGCGATGGTATCCTGCTGATAGTTTTTACTGTACAAACACCTGTGTAGCTCCTTCTAGCATTTTTAAGTTATTCACACCTCAAGGCGAGGGATAAATTAAATAAATTCCAAAAGCGAAGATCGAGAAACTAAATTAAAATTCCAAAAACGAAGTTGGAACACAACCCCCCGAAAAAAAACAACAAACAAAAAACCCAACAAAATAAACAAAAACAAAATAAATATATAACTACCAGTATCTGACTAAAAGTTCAAATACTCGTACTTACAACAAATAGAAATGAGCCGGCCAAAATTCTGCAGAAAAAAATTTCAAACAAGTACTGGTATAATTAAATTAAAAAACACATCAAAGTATCATAACGTTAGTTATTTTATTTTATTTAATAAAAGAAAACAACAAAATGGGCTCAAAACTTTCAACTTATACGATACATACCAAATAACAATTTAGTATTTATCTAAGTGCTTTTCGTAGATAATGGAATACAAATGGATATCCAGAGTATACACATGGATAGTATACACTGACACGACAATTCTGTATCTCTTTATGTTAACTACTGTGAGGCGTTAAATAGAGCTTGATATATAAAATGTTACATTTCACAGTCTGAACTTTTGCAGATTACCTAATTTGGTAAGATATTAATTATGAACTGAAAGTTGATGGCATCCCTAAATTTGATGAAAGATGAAATTGTAAATGAG",
-  "references": [
-    {
-      "authors": "Vernis L, Poljak L, Chasles M, Uchida K, Casarégola S, Käs E, Matsuoka M, Gaillardin C, Fournier P",
-      "title": "Only centromeres can supply the partition system required for ARS function in the yeast Yarrowia lipolytica.",
-      "journal": "J Mol Biol. 2001;305(2):203-17",
-      "pubmed_id": "11124900",
-      "comment": "doi:10.1006/jmbi.2000.4300"
-    },
-    {
-      "authors": "Matsuoka M, Matsubara M, Daidoh H, Imanaka T, Uchida K, Aiba S",
-      "title": "Analysis of regions essential for the function of chromosomal replicator sequences from Yarrowia lipolytica.",
-      "journal": "Mol Gen Genet. 1993;237(3):327-33",
-      "pubmed_id": "8483446",
-      "comment": "doi:10.1007/BF00279435"
-    },
-    {
-      "authors": "Lopez C, Cao M, Yao Z, Shao Z",
-      "title": "Revisiting the unique structure of autonomously replicating sequences in Yarrowia lipolytica and its role in pathway engineering.",
-      "journal": "Appl Microbiol Biotechnol. 2021;105(14-15):5959-5972",
-      "pubmed_id": "34357429",
-      "comment": "doi:10.1007/s00253-021-11399-4"
-    }
-  ],
-  "features": [
-    {
-      "type": "rep_origin",
-      "start": 0,
-      "end": 1003,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "YlARS1 replicon"
-        ],
-        "synonym": [
-          "YlARS1",
-          "ARS1 (Y. lipolytica)",
-          "ARS68",
-          "YlARS68"
-        ],
-        "note": [
-          "Deletion analysis found that 728 to 1003 bp are needed for full function. Many vectors carry only the origin (YlARS1 ori) and a piece of the centromere (YlCEN1-1), without the stretch between them."
-        ],
-        "db_xref": [
-          "SO:0000296",
-          "GenBank:X68252"
-        ],
-        "component": [
-          "YlARS1 ori",
-          "YlCEN1-1"
-        ],
-        "citation": [
-          "[1]",
-          "[2]",
-          "[3]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "yeast"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank X68252 (Y. lipolytica YlARS1 DNA) 1..1003, identical over 1003 bp. Same bases in EU340887 (centromeric region of chromosome 1) 3131..4133. The locus was also cloned as ARS68 (M91601), whose sequence differs at a few positions."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank X68252 (Y. lipolytica YlARS1 DNA) 1..1003, identical over 1003 bp. Same bases in EU340887 (centromeric region of chromosome 1) 3131..4133. The locus was also cloned as ARS68 (M91601), whose sequence differs at a few positions.",
+  "statements": [
     {
       "id": "two_elements",
       "type": "mechanism",
-      "label": "Replicating plasmids of Yarrowia lipolytica need both an origin and a centromere.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "11124900",
-        "quote": "Autonomously replicating sequences (ARSs) in the yeast Yarrowia lipolytica require two components: an origin of replication (ORI) and centromere (CEN) DNA, both of which are necessary for extrachromosomal maintenance.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1006/jmbi.2000.4300"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Replicating plasmids of Yarrowia lipolytica need both an origin and a centromere.",
+      "paper": "pmid:11124900",
+      "quote": "Autonomously replicating sequences (ARSs) in the yeast Yarrowia lipolytica require two components: an origin of replication (ORI) and centromere (CEN) DNA, both of which are necessary for extrachromosomal maintenance.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "what the plasmid needs",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "copy_number",
       "type": "copy_number",
-      "label": "Plasmids with YlARS1 stay at one or two copies per cell of Yarrowia lipolytica under selection.",
+      "says": "Plasmids with YlARS1 stay at one or two copies per cell of Yarrowia lipolytica under selection.",
       "value": {
         "copies": "1-2",
         "unit": "per cell",
@@ -115,56 +41,28 @@
         "host": "Yarrowia lipolytica",
         "condition": "under selection"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "8483446",
-        "quote": "conferred on the hybrid plasmids high transformation efficiency and enabled extrachromosomal transmission of the plasmids in 1 or 2 copies per yeast cell under selective conditions",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/BF00279435"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "paper": "pmid:8483446",
+      "quote": "conferred on the hybrid plasmids high transformation efficiency and enabled extrachromosomal transmission of the plasmids in 1 or 2 copies per yeast cell under selective conditions",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "gene dosage",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     },
     {
       "id": "spacer",
       "type": "sequence_variant",
-      "label": "Keeping the natural 645 bp stretch between origin and centromere raised expression 2.2-fold and plasmid stability 1.7-fold in Yarrowia lipolytica, compared with a minimized ARS.",
-      "value": {},
-      "ontology": {},
-      "source": {
-        "pmid": "34357429",
-        "quote": "Maintaining a native 645-bp spacer yielded a 2.2-fold increase in gene expression and 1.7-fold higher plasmid stability compared to a more universally employed minimized ARS.",
-        "quote_source": "primary",
-        "section": "abstract",
-        "doi": "10.1007/s00253-021-11399-4"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "add-part",
-        "date": "2026-12-27"
-      },
+      "says": "Keeping the natural 645 bp stretch between origin and centromere raised expression 2.2-fold and plasmid stability 1.7-fold in Yarrowia lipolytica, compared with a minimized ARS.",
+      "paper": "pmid:34357429",
+      "quote": "Maintaining a native 645-bp spacer yielded a 2.2-fold increase in gene expression and 1.7-fold higher plasmid stability compared to a more universally employed minimized ARS.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "full or shortened form",
-      "source_read": "abstract",
-      "last_checked": "2026-12-28"
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
     }
-  ]
+  ],
+  "references": ["pmid:11124900", "pmid:8483446", "pmid:34357429"]
 }

@@ -1,190 +1,89 @@
 {
-  "schema_version": "1.0",
+  "format": "2.0",
   "slug": "PxylB_C_difficile",
-  "locus": "PxylB_C_difficil",
-  "id": "PxylB_C_difficil",
+  "name": "PxylB (C. difficile)",
+  "synonyms": ["Pxyl (C. difficile)", "xylB promoter (C. difficile)"],
   "description": "Promoter switched on by xylose, for expression in Clostridioides difficile and Clostridium perfringens. The XylR repressor, whose gene lies beside it in the vectors, keeps it off without xylose. In C. difficile xylose raised expression about 100-fold.",
-  "molecule_type": "DNA",
-  "part_type": "promoter",
-  "locus_annotations": {
-    "topology": "linear"
+  "type": "promoter",
+  "hosts": ["clostridia"],
+  "links": {
+    "regulated_by": ["XylR_C_difficile"]
   },
+  "genbank_type": "promoter",
+  "note": "From the xylR start codon, on the other strand, to just before the ribosome binding site of the next gene. The xylR gene is read the other way from this same stretch.",
+  "role": "SO:0000167",
+  "records": ["GenBank:LC379923"],
+  "molecule": "DNA",
   "sequence": "CAATTTGATATTCCTCCTTAAAATAATATTGTAATACTTTTTACACAAAAATAAAAGGTTATTTTGCATTGACAAAGATAATTAAATATTTTATTATTAGTTCATAAGTTAGTTTAATATACTAACAAAAATAAAGCAAGTAAAATATACCTAAAATATAAAAAAATTAGGATAGGAAAACGATAGTTATGAAGTG",
-  "references": [
-    {
-      "authors": "Müh U, Pannullo AG, Weiss DS, Ellermeier CD",
-      "title": "A Xylose-Inducible Expression System and a CRISPR Interference Plasmid for Targeted Knockdown of Gene Expression in Clostridioides difficile.",
-      "journal": "J Bacteriol. 2019;201(14):",
-      "pubmed_id": "30745377",
-      "comment": "doi:10.1128/JB.00711-18"
-    },
-    {
-      "authors": "Nariya H, Miyata S, Kuwahara T, Okabe A",
-      "title": "Development and characterization of a xylose-inducible gene expression system for Clostridium perfringens.",
-      "journal": "Appl Environ Microbiol. 2011;77(23):8439-41",
-      "pubmed_id": "21965407",
-      "comment": "doi:10.1128/AEM.05668-11"
-    }
-  ],
-  "features": [
-    {
-      "type": "promoter",
-      "start": 0,
-      "end": 196,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "PxylB (C. difficile)"
-        ],
-        "synonym": [
-          "Pxyl (C. difficile)",
-          "xylB promoter (C. difficile)"
-        ],
-        "db_xref": [
-          "SO:0000167",
-          "GenBank:LC379923"
-        ],
-        "note": [
-          "From the xylR start codon, on the other strand, to just before the ribosome binding site of the next gene. The xylR gene is read the other way from this same stretch."
-        ],
-        "regulated_by": [
-          "XylR (C. difficile)"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    }
-  ],
-  "hosts": [
-    "clostridia"
-  ],
-  "provenance": {
-    "created_by": "add-part",
-    "sequence_source": "GenBank LC379923 (expression vector pXCEGFP) 3243..3438, identical over 196 bp. Identical in LC379924, MK368760 (pAP114), MK368761 (pIA33) and PX909972."
-  },
-  "functional_claims": [
+  "sequence_source": "GenBank LC379923 (expression vector pXCEGFP) 3243..3438, identical over 196 bp. Identical in LC379924, MK368760 (pAP114), MK368761 (pIA33) and PX909972.",
+  "statements": [
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Xylose induces it, and the dose sets the level evenly from cell to cell.",
+      "says": "Xylose induces it, and the dose sets the level evenly from cell to cell.",
       "value": {
         "inducer": "xylose",
         "host": "Clostridioides difficile"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30745377",
-        "doi": "10.1128/jb.00711-18",
-        "quote": "The xylose-inducible expression vector allows for ∼100-fold induction of an mCherryOpt reporter gene. Induction is titratable and uniform from cell to cell.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-30"
-      },
+      "paper": "pmid:30745377",
+      "quote": "The xylose-inducible expression vector allows for ∼100-fold induction of an mCherryOpt reporter gene. Induction is titratable and uniform from cell to cell.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "source_read": "abstract",
-      "usefulness": "high",
-      "usefulness_rationale": "names what switches it on",
-      "last_checked": "2026-12-30"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
     },
     {
       "id": "induction",
       "type": "dynamic_range",
-      "label": "The xylose-inducible vector gives about 100-fold induction of a reporter in C. difficile.",
+      "says": "The xylose-inducible vector gives about 100-fold induction of a reporter in C. difficile.",
       "value": {
         "fold": 100,
         "inducer": "xylose",
         "host": "C. difficile"
       },
-      "ontology": {},
-      "source": {
-        "pmid": "30745377",
-        "doi": "10.1128/JB.00711-18",
-        "quote": "The xylose-inducible expression vector allows for ∼100-fold induction of an mCherryOpt reporter gene.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant"
-      },
+      "paper": "pmid:30745377",
+      "quote": "The xylose-inducible expression vector allows for ∼100-fold induction of an mCherryOpt reporter gene.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "fold induction is the main selection criterion",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "works_in_clostridia",
       "type": "host_range",
-      "label": "With this repressor and its promoter on a plasmid, xylose controls expression in Clostridium perfringens.",
+      "says": "With this repressor and its promoter on a plasmid, xylose controls expression in Clostridium perfringens.",
       "value": {
-        "hosts": [
-          "Clostridium perfringens"
-        ]
+        "hosts": ["Clostridium perfringens"]
       },
-      "ontology": {},
-      "source": {
-        "pmid": "21965407",
-        "doi": "10.1128/AEM.05668-11",
-        "quote": "pXCH allows tightly regulated expression of the chloramphenicol acetyltransferase reporter and the α-toxin genes in response to the inducer concentration.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant",
-        "date": "2026-12-23"
-      },
+      "paper": "pmid:21965407",
+      "quote": "pXCH allows tightly regulated expression of the chloramphenicol acetyltransferase reporter and the α-toxin genes in response to the inducer concentration.",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Shows the pair works in a second Clostridium species.",
-      "last_checked": "2026-12-27",
-      "source_read": "abstract"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
     },
     {
       "id": "regulator",
       "type": "regulation",
-      "label": "XylR of C. difficile is the xylose repressor of this promoter; on a plasmid in Clostridium perfringens the pair gives tightly regulated expression.",
+      "says": "XylR of C. difficile is the xylose repressor of this promoter; on a plasmid in Clostridium perfringens the pair gives tightly regulated expression.",
       "value": {
         "repressor": "XylR (C. difficile)"
       },
-      "source": {
-        "pmid": "21965407",
-        "doi": "10.1128/AEM.05668-11",
-        "quote": "xylR, encoding the xylose repressor, xylO, the xyl operator sequence, and P(xylB), the divergent promoter upstream of xylBA encoding xylulo kinase and xylose isomerase. pXCH allows tightly regulated expression",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2027-01-01"
-      },
+      "paper": "pmid:21965407",
+      "quote": "xylR, encoding the xylose repressor, xylO, the xyl operator sequence, and P(xylB), the divergent promoter upstream of xylBA encoding xylulo kinase and xylose isomerase. pXCH allows tightly regulated expression",
+      "section": "abstract",
+      "read": "abstract",
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "source_read": "abstract",
-      "last_checked": "2027-01-01",
-      "usefulness": "high"
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
     }
-  ]
+  ],
+  "references": ["pmid:30745377", "pmid:21965407"]
 }
