@@ -10,7 +10,7 @@ FokI comes from *Planomicrobium okeanokoites* (formerly *Flavobacterium okeanoko
 - **Dimerization:** the domain has a single catalytic centre ([PMID 9214510](https://pubmed.ncbi.nlm.nih.gov/9214510/)) and must dimerize for DNA cleavage to occur; the interface mutant D483A/R487A is greatly impaired ([PMID 9724744](https://pubmed.ncbi.nlm.nih.gov/9724744/)).
 - **Target geometry:** a ZFN pair binds two sites in tail-to-tail orientation separated by a 5 to 7 bp spacer ([PMID 20447404](https://pubmed.ncbi.nlm.nih.gov/20447404/)).
 - **Heterodimer variants:** the pair E490K:I538K and Q486E:I499L ([PMID 20447404](https://pubmed.ncbi.nlm.nih.gov/20447404/)) works as a heterodimer and reduces homodimer function more than 40-fold ([PMID 17603475](https://pubmed.ncbi.nlm.nih.gov/17603475/)).
-- **Sharkey variant:** S418P with K441E cut ZFN sites more than 15-fold more efficiently than the wild type ([PMID 20447404](https://pubmed.ncbi.nlm.nih.gov/20447404/)).
+- **Sharkey variant:** in an *E. coli* assay, S418P with K441E cut ZFN sites more than 15-fold more efficiently than the wild type. In mammalian cells, ZFNs with derivatives of this variant gave 3 to 6 times more targeted mutagenesis ([PMID 20447404](https://pubmed.ncbi.nlm.nih.gov/20447404/)).
 
 This part is the wild-type domain, with none of these substitutions.
 

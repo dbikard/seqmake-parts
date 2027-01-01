@@ -5,7 +5,7 @@ The minimal origin of plasmid pSC101 was defined as a region of about 220 bp tha
 
 ## Properties
 - **Iterons:** three direct repeats of 18 bp (bases 50-67, 82-99 and 103-120). The first two share `TGTAAATTCTGCTAGAC`; the third differs from it at one base. Rep monomers bind the three without cooperativity and bend the DNA by about 100 degrees ([PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/)).
-- **Ends:** a DnaA box lies at one end. The other border is IR-1, a palindromic Rep-binding site needed for replication at nearly normal copy number. The stretch between IR-1 and the nearest iteron is also required, in a sequence-specific way ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)).
+- **Ends:** a DnaA box lies at one end. The other border is IR-1, a palindromic Rep-binding site. Without the partition locus *par*, which is not in this part, IR-1 is needed for replication ([PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/)). The stretch between IR-1 and the nearest iteron is also required, in a sequence-specific way ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)).
 - **IHF:** the host protein IHF is normally required for replication, and binds near the origin ([PMID 1310092](https://pubmed.ncbi.nlm.nih.gov/1310092/)).
 - **Copy number:** a vector with the pSC101 replicon was kept at six to eight copies per chromosome equivalent in *E. coli* ([PMID 3098899](https://pubmed.ncbi.nlm.nih.gov/3098899/)). Mutations in the Rep gene can raise the copy number ([PMID 6327996](https://pubmed.ncbi.nlm.nih.gov/6327996/)).
 

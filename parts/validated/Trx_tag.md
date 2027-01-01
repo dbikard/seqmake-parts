@@ -3,7 +3,7 @@
 *E. coli* thioredoxin 1 (*trxA*, 109 residues, 11.8 kDa), fused to proteins to keep them soluble when they are produced in *E. coli*.
 
 ## Origin
-Thioredoxin is a 12-kDa *E. coli* enzyme that oxidises dithiols, and reduces and isomerises disulfides, in other proteins ([PMID 10489448](https://pubmed.ncbi.nlm.nih.gov/10489448/)). In 1993 LaVallie et al. used it as a fusion partner to produce mammalian cytokines and growth factors in soluble, active form; many of these had previously formed inclusion bodies ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)). The sequence is that of *E. coli* K-12 ([UniProt P0AA25](https://www.uniprot.org/uniprotkb/P0AA25/)).
+Thioredoxin is a 12-kDa *E. coli* enzyme that oxidises dithiols, and reduces and isomerises disulfides, in other proteins ([PMID 10489448](https://pubmed.ncbi.nlm.nih.gov/10489448/)). In 1993 LaVallie et al. used it as a fusion partner to produce mammalian cytokines and growth factors in soluble form; many of these had previously formed inclusion bodies. Active fusions were obtained, but those of BMP-2 and M-CSF were inactive ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)). The sequence is that of *E. coli* K-12 ([UniProt P0AA25](https://www.uniprot.org/uniprotkb/P0AA25/)).
 
 ## Properties
 - **Active site:** `CGPC`, residues 33-36 of this part. The literature calls the two cysteines Cys32 and Cys35 ([PMID 2181145](https://pubmed.ncbi.nlm.nih.gov/2181145/)), because it does not count the initiator Met.

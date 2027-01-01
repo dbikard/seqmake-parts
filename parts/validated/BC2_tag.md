@@ -12,7 +12,6 @@ BC2-Nb came from alpacas immunized with human beta-catenin, and was found to bin
 - **Binding mode:** the peptide forms a strand of a beta-sheet in the nanobody, held by backbone hydrogen bonds. A salt bridge between Arg106 and Glu44 of the nanobody closes over it ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
 - **Specificity:** only Arg3, Ala6, Ser8 and Trp10 of the tag determine specificity; the other eight positions can be replaced without affecting binding ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
 - **Position:** N- and C-terminal tags on GFP were captured equally well. An extra unbound band suggested that some N-terminal tag is removed by proteolysis on lysis ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
-- **Phosphorylation:** phosphorylating Ser8 of the tag (Ser23 of beta-catenin) abolishes binding ([PMID 25595278](https://pubmed.ncbi.nlm.nih.gov/25595278/)).
 
 ## Use
 

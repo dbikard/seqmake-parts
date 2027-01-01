@@ -5,13 +5,13 @@ T1 lies just downstream of the 5S rRNA gene of rrnB, an operon sequenced by Bros
 
 ## Properties
 - **Hairpin:** in the transcript, GAAAGGC (bases 11-17) pairs with GCCUUUC (bases 34-40), and CAGUC (19-23) pairs with GACUG (28-32) around a GAAA loop. A run of four U (bases 42-45) follows.
-- **Longer stem:** the A-rich stretch upstream can also pair with the U-rich stretch downstream. A minimal rrnB T1 without its native flanks terminated less well than the version with them ([PMID 23511967](https://pubmed.ncbi.nlm.nih.gov/23511967/)).
+- **Longer stem:** the A-rich stretch upstream is predicted to pair with the U-rich stretch downstream. A minimal rrnB T1 without its native flanks terminated less well than the version with them ([PMID 23511967](https://pubmed.ncbi.nlm.nih.gov/23511967/)).
 - **On its own:** T1 is an efficient terminator in *E. coli* when isolated from T2. It is practically inactive when inverted, and translation through it radically lowers its efficiency ([PMID 1718749](https://pubmed.ncbi.nlm.nih.gov/1718749/)).
 - **NusA:** in vitro, NusA raises termination at T1 to about the efficiency estimated in vivo, without needing Rho ([PMID 2821282](https://pubmed.ncbi.nlm.nih.gov/2821282/)).
-- **Phage polymerases:** T1 also stops T7 and SP6 RNA polymerases. They respond to the hairpin and, separately, to the sequence TATCTGTT (bases 45-52) followed by a T-rich stretch ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
+- **Phage polymerases:** T1 also stops T7 RNA polymerase. It responds to the hairpin and, separately, to the sequence TATCTGTT (bases 45-52) followed by a T-rich stretch ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
 
 ## Use
-Place T1 after the transcript to be ended, on the same strand and outside any translated region ([PMID 1718749](https://pubmed.ncbi.nlm.nih.gov/1718749/)). It also works for transcripts made by T7 or SP6 RNA polymerase ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
+Place T1 after the transcript to be ended, on the same strand and outside any translated region ([PMID 1718749](https://pubmed.ncbi.nlm.nih.gov/1718749/)). It also works for transcripts made by T7 RNA polymerase ([PMID 15615852](https://pubmed.ncbi.nlm.nih.gov/15615852/)).
 
 ## References
 - Brosius J, Dull TJ, Sleeter DD, Noller HF. Gene organization and primary structure of a ribosomal RNA operon from Escherichia coli. *J Mol Biol.* 1981;148(2):107-127. [PMID 7028991](https://pubmed.ncbi.nlm.nih.gov/7028991/) · [doi:10.1016/0022-2836(81)90508-8](https://doi.org/10.1016/0022-2836(81)90508-8)

@@ -11,7 +11,7 @@ Positions are bases of this part, counted from 1.
 - **Two *tetR* starts:** *tetR* is transcribed from two promoters in tandem, PR1 and PR2; more than 95% of the transcripts made in vivo start at PR2 ([PMID 1316869](https://pubmed.ncbi.nlm.nih.gov/1316869/)).
 - **tetO1** (7-25) fills the PtetA spacer and covers the -10 of *tetR*. **tetO2** (37-55) starts at the *tetA* transcription start.
 - **Regulation:** TetR bound to either operator represses *tetA*. TetR on O1 turns *tetR* off completely; on O2 it reduces *tetR* only marginally ([PMID 2835235](https://pubmed.ncbi.nlm.nih.gov/2835235/)).
-- **Strength:** judged by mRNA made under full induction, the *tetA* promoter is 7 to 11 times more active than the two *tetR* promoters combined; the same group had earlier found 3 to 4 times ([PMID 2995683](https://pubmed.ncbi.nlm.nih.gov/2995683/)).
+- **Strength:** judged by mRNA made under full induction, the *tetA* promoter is 7 to 11 times more active than the two *tetR* promoters combined ([PMID 2995683](https://pubmed.ncbi.nlm.nih.gov/2995683/)).
 
 The structure of TetR bound to its operator shows how induction works: tetracycline moves the DNA-binding domains apart, and TetR loses its affinity for the operator ([PMID 10700280](https://pubmed.ncbi.nlm.nih.gov/10700280/)).
 

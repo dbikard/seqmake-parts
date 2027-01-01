@@ -38,8 +38,8 @@ name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
               ``plasmidpedia/check/sources.py``, which re-fetches it (network, so not
               part of this gate).
 
-A part deliberately kept despite a finding goes in an allow-list below, with
-the reason. Never lower a threshold to make a finding go away.
+A part kept despite a finding goes in ``data/exceptions.json``, with the reason.
+Never lower a threshold to make a finding go away.
 
 Run::
 
@@ -53,7 +53,7 @@ from itertools import combinations
 from pathlib import Path
 
 from plasmidpedia.parts import part_files
-from plasmidpedia.paths import ROOT
+from plasmidpedia.paths import DATA, ROOT
 
 from Bio.Seq import Seq
 from Bio.Align import PairwiseAligner, substitution_matrices
@@ -72,152 +72,8 @@ ORF_FRACTION = 0.80
 MIN_ORF_BP = 300  # a shorter ORF occurs by chance in non-coding DNA
 MIN_DNA_BP = 20
 
-# Real elements shorter than MIN_DNA_BP: an operator or an RBS is this short.
-ALLOW_SHORT = {
-    "AsCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
-    "FnCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
-    "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
-    "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
-    "I-SceI site": "18 bp homing-endonuclease recognition site",
-    "Tn5 outside end": "19 bp Tn5/IS50 outside end (U15573 1-19); a transposase end is this short",
-    "Tn5 inside end": "19 bp Tn5/IS50 inside end (U15573 1516-1534); a transposase end is this short",
-    "Tn5 mosaic end": "19 bp Tn5 mosaic end (Zhou et al. 1998); a transposase end is this short",
-    "tetO (pRAB)": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
-    "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
-    "tetO1(C)": "19 bp tet operator O1 of pSC101/pBR322 (J01749 15-33); an operator is this short",
-    "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
-    "XylS distal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -70/-56); a regulator site is this short",
-    "XylS proximal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -49/-35); a regulator site is this short",
-    "araI1": "17 bp AraC half-site I1 (Niland et al. 1996); a half-site is this short",
-    "araI2": "17 bp AraC half-site I2 (Dhiman & Schleif 2000); a half-site is this short",
-    "araO2": "17 bp AraC operator O2, a single half-site (Schleif 2010); a half-site is this short",
-    "lambda OL1": "17 bp lambda repressor operator (J02459 35591-35607, as annotated); an operator is this short",
-    "lambda OL2": "17 bp lambda repressor operator (J02459 35615-35631, as annotated); an operator is this short",
-    "lambda OL3": "17 bp lambda repressor operator (J02459 35635-35651, as annotated); an operator is this short",
-    "lambda OR1": "17 bp lambda repressor operator (J02459 37998-38014, as annotated); an operator is this short",
-    "lambda OR2": "17 bp lambda repressor operator (J02459 37974-37990, as annotated); an operator is this short",
-    "lambda OR3": "17 bp lambda repressor operator (J02459 37951-37967, as annotated); an operator is this short",
-    "GAL4 UAS": "17 bp GAL4 binding site (CGG-N11-CCG; Giniger et al. 1985); a regulator site is this short",
-    "SP6 promoter": "19 bp SP6 RNA polymerase promoter (Brown et al. 1986); a phage promoter is this short",
-    "Kozak sequence": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
-    "Kozak sequence (GCCGCC)": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
-    "Shine-Dalgarno sequence": "9 bp Shine-Dalgarno consensus (Chen et al. 1994); anchored to a start codon",
-    "miR-30a loop": "15 nt terminal loop of pre-miR-30a (AL035467); a hairpin loop is this short",
-    "boxB (phage lambda)": "19 nt boxB hairpin bound by the lambda N peptide (Baron-Benhamou et al. 2004); an RNA operator is this short",
-    "MS2 stem loop": "19 nt MS2 coat-protein binding hairpin (Lowary & Uhlenbeck 1987); an RNA operator is this short",
-}
-# Non-coding parts that overlap a coding sequence by nature.
-ALLOW_ORF = {
-    "p10 3' UTR (AcMNPV)": "the baculovirus genes p10 and p74 end tail to tail; the frame is the end of p74 (UniProt P15963), on the other strand",
-    "ie1 promoter (AcMNPV)": "its other strand holds most of the neighbouring viral gene Ac146",
-    "ie1 promoter (AcMNPV, vector form)": "its other strand holds most of the neighbouring viral gene Ac146",
-    "NS2 right homology arm (S. elongatus)": "homology arm: a piece of the genome it recombines with, not expressed",
-    "slr0168 right homology arm (Synechocystis)": "homology arm: the end of the slr0168 gene it recombines with, not expressed",
-    "amyE front homology arm (Bacillus subtilis)": "homology arm: the start of the amyE gene it recombines with, not expressed",
-    "pNG2 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
-    "pBL1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
-    "pCG1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
-    "pANS ori (Synechococcus)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
-    "CaMV 35S promoter (0.8 kb)": "long 35S promoter of pBI121; its first 734 bases are the 3' end of the cauliflower "
-                                  "mosaic virus gene VI reading frame (V00141 5776..7338), which the vectors do not express",
-    "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
-           "mobile element, not the gene",
-    "IS10L": "insertion sequence, as IS10R",
-    "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
-             "mobile element, not the gene",
-    "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
-    "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
-            "woodchuck hepatitis virus X gene; used and typed as an RNA element",
-    "secY antisense (S. aureus)": "antisense RNA to secY: its other strand is the secY reading frame",
-    "HIV-1 RRE env fragment": "piece of the HIV-1 env reading frame that holds the RRE; used as an RNA export "
-                              "element, no protein is expressed from it",
-    "WPRE (WHV8)": "post-transcriptional RNA element whose sequence spans part of the woodchuck hepatitis "
-                   "virus X gene; used and typed as an RNA element",
-    "MoMLV gag 5' region": "5' end of the MoMLV gag reading frame kept as part of the extended packaging "
-                           "signal; vectors remove or mutate the start codon and do not express it",
-    "MoMLV env splice acceptor region": "3' end of the MoMLV pol reading frame carrying the env splice "
-                                        "acceptor; used as a splice acceptor, pol is not expressed from it",
-    "MtnA promoter": "Drosophila MtnA upstream region (AC008316); the stop-free frame on its "
-                     "minus strand is chance, not a coding sequence",
-    "gypsy insulator": "Su(Hw) binding region of the gypsy 5' untranslated region (M12927); the "
-                       "stop-free frame on its minus strand runs through the TGCATA repeats, not a gene",
-    "MET17 promoter": "yeast MET17 upstream region; on its minus strand lies YLR302C, an uncharacterised "
-                      "reading frame that yeast annotation places over the promoter",
-    "OsU3 promoter": "rice U3 snRNA gene promoter; the stop-free frame on its minus strand is chance, not a gene",
-    "AOX1 3' fragment": "homology downstream of AOX1 that targets the cassette; its minus strand holds the end "
-                       "of the neighbouring gene, which the vector does not express",
-}
-# Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
-# each until the question in its reason is settled from the literature.
-ALLOW_PAIRS: dict[frozenset, str] = {
-    frozenset(("mCardinal", "mNeptune2.5")):
-        "two far-red proteins made in parallel from mNeptune2; neither is made from the other",
-    frozenset(("CMV/human beta-globin chimeric intron", "beta-globin intron (human)")):
-        "a chimera: its last 347 bp are the end of the human intron, its splice donor is CMV "
-        "intron A's, so it is not a variant of the human intron",
-    frozenset(("MeCP2 repression domain", "6xHis")):
-        "seven histidines in a row are part of natural MeCP2 (UniProt Q00566), not a tag",
-    frozenset(("Pxyl/tet", "PtetA")):
-        "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
-        "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "
-        "of the other, so there is no true component/variant link to declare",
-    frozenset(("PtetR (pIMAY)", "PtetA")):
-        "divergent promoters on the two strands of the Tn10 control region: PtetR (pIMAY) "
-        "reads the tetR strand, where the other strand carries a one-base variant of PtetA; "
-        "neither is composed of the other (as for Pxyl/tet and PtetA)",
-    frozenset(("tetR/tetA promoters", "tetO (pRAB)")):
-        "two operator forms, neither composed of the other: tetO is the pRAB vectors' "
-        "operator (JN635500 4135-4153); base for base it differs from J01830 1551-1569 "
-        "(around Tn10 tetO1) at one position and from 1581-1599 (tetO2) at three",
-    frozenset(("GFP", "YFP")):
-        "two distinct published Aequorea GFP variants (GFP here is gfpmut2; YFP is "
-        "EYFP, a variant_of EGFP): 98.3% identical, neither derived from the other",
-    frozenset(("GFP", "GFPmut3")):
-        "two mutants from the same screen of wild-type Aequorea GFP (GFP here is gfpmut2; Cormack et al. "
-        "1996): 99.2% identical, neither derived from the other",
-    frozenset(("GFPmut3", "YFP")):
-        "two published variants of Aequorea GFP (YFP is EYFP, a variant_of EGFP): 98.3% identical, "
-        "neither derived from the other",
-}
-
-ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
-    "the same protein of two species, 98% identical; neither is made from the other")
-ALLOW_PAIRS[frozenset(("VEEV nsP1-4", "Shine-Dalgarno sequence"))] = (
-    "nine bases inside a viral gene of 7,482 match by chance; the virus has no Shine-Dalgarno site")
-ALLOW_PAIRS[frozenset(("neurod1 promoter (zebrafish)", "Shine-Dalgarno sequence"))] = (
-    "nine bases inside 5 kb of zebrafish genome match by chance")
-ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
-    "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
-for _other in ("IgG2 heavy constant region (human)", "IgG4 S228P heavy constant region (human)"):
-    ALLOW_PAIRS[frozenset(("IgG1 Fc (human)", _other))] = (
-        "constant regions of two human IgG subclasses, alike but coded by separate genes")
-for _sensor in ("GCaMP6s", "jGCaMP7f"):
-    ALLOW_PAIRS[frozenset(("Calmodulin (human)", _sensor))] = (
-        "the calcium sensor holds an engineered calmodulin with several changes, not a copy of the natural protein")
-ALLOW_PAIRS[frozenset(("MoMSV R-U5", "MSCV 5' LTR"))] = (
-    "the same LTR region of two related mouse retroviruses; neither is made from the other")
-ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
-    "two Gateway specificities that do not recombine with each other: the few core bases that "
-    "differ are what tells them apart, and neither derives from the other")
-for _pair in (("Gateway attR3", "Gateway attR5"), ("Gateway attR4", "Gateway attR5")):
-    ALLOW_PAIRS[frozenset(_pair)] = ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))]
-# Gateway attL and attR sites are the products of BP recombination (attB x attP):
-# each keeps one attP arm and the common core, about 90% of its length, and takes
-# the rest from attB. That arm is shared by every lambda-derived attP, so an attL
-# or attR sits almost inside attP1, attP2 and lambda attP alike. It is neither a
-# variant nor a component of them: it recombines with its own partner (attL with
-# attR), and its link to that partner is the `cognate` qualifier.
-_ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP): it keeps one "
-                "attP arm and the common core and takes the rest from attB, so it lies almost "
-                "inside every lambda-derived attP without being a variant or component of one")
-ALLOW_PAIRS.update({
-    frozenset((site, attp)): _ATT_PRODUCT
-    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2", "Gateway attL2 (ORFeome)",
-                 "Gateway attL2 (pENTR223)",
-                 "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
-                 "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
-    for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")
-})
+EXCEPTIONS = json.loads((DATA / "exceptions.json").read_text(encoding="utf-8"))      # the parts that may break a rule, and why
+ALIKE = {frozenset(pair) for e in EXCEPTIONS["alike"] for pair in e["pairs"]}
 
 
 def load_parts(root: Path = ROOT) -> list[dict]:
@@ -238,7 +94,7 @@ def load_parts(root: Path = ROOT) -> list[dict]:
             "names_raw": [n.strip() for n in [name, *q.get("synonym", [])]],
             "synonyms": list(q.get("synonym", [])),
             "type": main["type"], "protein": d["molecule_type"] == "protein",
-            "seq": d["sequence"].upper(), "main": main, "features": feats,
+            "data": d, "seq": d["sequence"].upper(), "main": main, "features": feats,
             "links": {x.strip().lower() for k in LINK_KEYS for x in q.get(k, [])},
             "sourced": is_sourced(d),
             "source": str((d.get("provenance") or {}).get("sequence_source") or ""),
@@ -390,7 +246,7 @@ def check_overlaps(parts: list[dict]) -> list[str]:
     for a, b in combinations(parts, 2):
         if a["protein"] != b["protein"]:
             continue
-        if frozenset((a["name"], b["name"])) in ALLOW_PAIRS:
+        if frozenset((a["slug"], b["slug"])) in ALIKE:
             continue
         inner, outer = sorted((a, b), key=lambda p: len(p["seq"]))
         si, so = inner["seq"], outer["seq"]
@@ -453,9 +309,9 @@ def check_dna_shape(parts: list[dict]) -> list[str]:
         if p["protein"]:
             continue
         n = len(p["seq"])
-        if n < MIN_DNA_BP and p["name"] not in ALLOW_SHORT:
+        if n < MIN_DNA_BP and p["slug"] not in EXCEPTIONS["short"]:
             out.append(f"[short] {p['name']} [{p['type']}] is {n} bp (< {MIN_DNA_BP})")
-        if p["type"] not in CODING and p["name"] not in ALLOW_ORF:
+        if p["type"] not in CODING and p["slug"] not in EXCEPTIONS["reading_frame"]:
             orf = longest_orf(p["seq"])
             if orf >= MIN_ORF_BP and orf >= ORF_FRACTION * n:
                 out.append(f"[orf] {p['name']} [{p['type']}, {n} bp] is non-coding but one "
@@ -466,12 +322,6 @@ def check_dna_shape(parts: list[dict]) -> list[str]:
 _PAIRS = {("G", "C"), ("C", "G"), ("A", "T"), ("T", "A"), ("G", "T"), ("T", "G")}
 _COMP = str.maketrans("ACGT", "TGCA")
 
-# Terminators exempt from the U-tract orientation check, with why.
-ALLOW_STRAND: dict[str, str] = {
-    "OCS terminator": "a plant poly(A) terminator, not an intrinsic bacterial one: stored on "
-                      "the ocs coding strand, which is the transcribed strand (ocs ends 14 bp "
-                      "upstream on the same strand of CP007228)",
-}
 
 
 def u_tract_terminator(seq: str) -> bool:
@@ -498,7 +348,7 @@ def check_terminator_strand(parts: list[dict]) -> list[str]:
     reverse complement has the stem-loop and U-tract, the part is flipped."""
     out = []
     for p in parts:
-        if p["protein"] or p["type"] != "terminator" or p["name"] in ALLOW_STRAND:
+        if p["protein"] or p["type"] != "terminator" or p["slug"] in EXCEPTIONS["template_strand"]:
             continue
         seq = p["seq"]
         if not u_tract_terminator(seq) and u_tract_terminator(seq.translate(_COMP)[::-1]):
@@ -507,8 +357,6 @@ def check_terminator_strand(parts: list[dict]) -> list[str]:
     return out
 
 
-# Operator sub-features not yet derived from their canonical part, with why.
-ALLOW_OPERATOR: dict[tuple[str, str], str] = {}
 _TOKENS = re.compile(r"\s*\(([^()]*)\)\s*$")
 
 
@@ -544,7 +392,7 @@ def check_operators(parts: list[dict]) -> list[str]:
                 m = None
             base = label[:m.start()] if m else label
             op = ops.get(base.lower())
-            if op is None or op is p or (p["name"], label) in ALLOW_OPERATOR:
+            if op is None or op is p:
                 continue
             got = p["seq"][f["start"]:f["end"]]
             if f.get("strand") == -1:
@@ -690,6 +538,24 @@ def check_name_tokens(parts: list[dict]) -> list[str]:
             for p in parts if (tok := change_token(p["name"]))]
 
 
+def cited_only(part: dict) -> list[str]:
+    """The papers a part's statements cite that are not in its list of references, by PubMed number."""
+    known = {str(r.get("pubmed_id") or "") for r in part.get("references") or []}
+    cited = [str((c.get("source") or {}).get("pmid") or "") for c in part.get("functional_claims") or []]
+    return [i for i in dict.fromkeys(cited) if i and i not in known]
+
+
+def check_cited(parts: list[dict]) -> list[str]:
+    return [f"[cited] {p['slug']}: a statement cites PMID {i}, which is not in the references: "
+            f"run `plasmidpedia check references {p['slug']} --write`" for p in parts for i in cited_only(p["data"])]
+
+
+def check_exceptions(parts: list[dict]) -> list[str]:
+    have = {p["slug"] for p in parts}
+    named = {*EXCEPTIONS["short"], *EXCEPTIONS["reading_frame"], *EXCEPTIONS["template_strand"], *(s for pair in ALIKE for s in pair)}
+    return [f"[exceptions] data/exceptions.json names {s}, which is not a part" for s in sorted(named - have)]
+
+
 def check_retired(root: Path = ROOT) -> list[str]:
     """``retired.json`` keeps a retired part's IRI resolvable. A retired slug is
     never reused by an active part, ``replaced_by`` names an active part, and
@@ -740,8 +606,9 @@ def findings(root: Path = ROOT) -> list[str]:
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
+            + check_cited(parts)
             + check_terminator_strand(parts) + check_operators(parts) + check_variants(root)
-            + check_retired(root))
+            + check_retired(root) + (check_exceptions(parts) if root == ROOT else []))
 
 
 def main() -> int:
