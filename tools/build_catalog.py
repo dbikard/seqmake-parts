@@ -160,6 +160,7 @@ def parse_part(gb_path: Path) -> dict | None:
         "so_name": main_so_name,
         # What a bench biologist calls it (schema/part_types.json).
         "part_type": canon.get("part_type"),
+        "subtypes": canon.get("subtypes") or [],
         "hosts": list(hosts),
         "synonyms": list(q.get("synonym", [])),
         # Collection membership is self-declared on the part's main feature
@@ -301,7 +302,9 @@ def retired_entries(retired: dict) -> list[dict]:
 def part_types_summary(parts: list[dict]) -> list[dict]:
     """The part types (schema/part_types.json) in display order, with counts."""
     return [{"id": tid, "label": t["label"], "definition": t["definition"],
-             "n_parts": sum(p.get("part_type") == tid for p in parts)} for tid, t in PART_TYPES.items()]
+             "n_parts": sum(p.get("part_type") == tid for p in parts)}
+            | ({"subtypes": [{**s, "n_parts": sum(p.get("part_type") == tid and s["id"] in p.get("subtypes", []) for p in parts)}
+                             for s in t["subtypes"]]} if "subtypes" in t else {}) for tid, t in PART_TYPES.items()]
 
 
 def load_hosts() -> dict[str, dict]:
@@ -317,6 +320,11 @@ def hosts_summary(parts: list[dict]) -> list[dict]:
             for hid, h in load_hosts().items()]
 
 
+def parts_with_a_story() -> set[str]:
+    """Slugs of the parts that a story (stories/*.json) tells about."""
+    return {s for f in (ROOT / "stories").glob("*.json") for s in json.loads(f.read_text(encoding="utf-8"))["applies_to"]}
+
+
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
     and filter (slug, name, synonyms, type, SO role, part type, hosts, status, claim count,
@@ -324,7 +332,7 @@ def build_agent_index(manifest: dict) -> dict:
     part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
     functional claims, and references. Projected from the manifest, so it can
     never disagree with catalog.json."""
-    parts = []
+    parts, told = [], parts_with_a_story()
     for p in manifest["parts"]:
         entry = {
             "slug": p["slug"],
@@ -339,8 +347,12 @@ def build_agent_index(manifest: dict) -> dict:
             "sourced": p["sourced"],
             "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
         }
+        if p.get("subtypes"):
+            entry["subtypes"] = p["subtypes"]
         if p.get("hosts"):
             entry["hosts"] = p["hosts"]
+        if p["slug"] in told:
+            entry["has_story"] = True                       # its text is in stories.json
         if p.get("synonyms"):
             entry["synonyms"] = p["synonyms"]
         if p.get("regulated_by"):
@@ -374,7 +386,8 @@ def build_agent_index(manifest: dict) -> dict:
         "format": f"{SITE_URL}/format/",
         "format_version": manifest["format_version"],
         "origin_compatibility": f"{SITE_URL}/replicons.json",
-        "queries": f"{REPO_URL}/blob/main/QUERIES.md",
+        "stories": f"{SITE_URL}/stories.json",
+        "queries": f"{REPO_URL}/blob/main/guides/QUERIES.md",
         "url_templates": {
             "iri": f"{BASE_IRI}/part/{{slug}}",
             "page": f"{SITE_URL}/parts/{{slug}}/",
@@ -459,7 +472,8 @@ Prefer verified claims. When you use one, give its source and its status, and VE
 ## Part types and hosts
 
 `part_type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
-tag, ...). `hosts` lists where the part is meant to work. The index defines the values of both in
+tag, ...); `subtypes` says more for tags, linkers and recombination sites (`purification`, `2a`,
+`gateway`). `hosts` lists where the part is meant to work. The index defines the values of both in
 `part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
 a search for a group should take the narrower values too.
 
@@ -471,12 +485,18 @@ for two replicons, `compatible` (true or false), the host, whether it was `teste
 A pair that is missing is unknown: do not read it as compatible. In the index, an origin has
 `compatible_with`. Two plasmids kept together also need different resistance genes.
 
+## Where a part came from
+
+{SITE_URL}/stories.json tells the origin of some parts in a few sentences, with sources: who found it, in what, and
+what the name means. One story can serve several parts (`applies_to`, by slug). In the index, such a part has
+`has_story`. Fetch the file only when you need it.
+
 ## The whole catalog
 
 - Every part without its sequence, JSON, large: {SITE_URL}/catalog.json
 - Every part, GenBank: {SITE_URL}/downloads/plasmidpedia-parts.zip
 - RDF (SBOL 3, Sequence Ontology): {SITE_URL}/catalog.ttl or {SITE_URL}/catalog.jsonld
-- SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/QUERIES.md
+- SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/guides/QUERIES.md
 - JSON Schema of a part: {SITE_URL}/schema/part.schema.json
 - What each field means, and the changes of the format: {SITE_URL}/format/
 - Schema and lists of allowed values: {SITE_URL}/schema/part.schema.json, {SITE_URL}/schema/claim_types.json, {SITE_URL}/schema/hosts.json, {SITE_URL}/schema/substances.json

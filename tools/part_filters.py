@@ -6,16 +6,20 @@ A filter reads only facts that are stored in a fixed form: a claim whose value h
 the link to the part it works with. It never reads sentences. A part without the fact is
 counted as "not stated".
 
-    python tools/part_filters.py      # how many parts of each type state each fact
+    python tools/part_filters.py                    # how many parts of each type state each fact
+    python tools/part_filters.py --missing          # the names of the facts
+    python tools/part_filters.py --missing color    # the parts that do not state one
 """
 from __future__ import annotations
 
+import argparse
 import functools
 import json
 import sys
 from pathlib import Path
 
 import key_facts
+from part_types import PART_TYPES
 
 ROOT = Path(__file__).resolve().parent.parent
 COPIES = (("1 to 10", 0, 10), ("10 to 50", 10, 50), ("50 to 200", 50, 200), ("Over 200", 200, float("inf")))
@@ -55,6 +59,10 @@ def sensitive_form(part: dict, by_slug: dict) -> list[str]:
             if s in by_slug and _claims(by_slug[s], "temperature_sensitivity")]
 
 
+def subtype(part: dict, _) -> list[str]:
+    return [s["label"] for s in PART_TYPES[part["part_type"]].get("subtypes", ()) if s["id"] in part.get("subtypes", ())]
+
+
 def drug(part: dict, _) -> list[str]:
     return [x for m in key_facts.as_list(part.get("marker")) for x in key_facts.selected_with(m)]
 
@@ -89,7 +97,9 @@ FILTERS = {
     "promoter": (("regulation", "Regulation", regulation), ("inducer", "Induced by", inducer), ("regulator", "Controlled by", partner("regulator", "switch"))),
     "operator": (("regulator", "Bound by", partner("regulator", "switch")),),
     "fluorescent": (("color", "Color", color),),
-    "recombination_site": (("enzyme", "Recombinase", partner("recombinase")),),
+    "tag": (("for", "Used for", subtype),),
+    "linker_cleavage": (("kind", "Kind", subtype),),
+    "recombination_site": (("kind", "Kind", subtype), ("enzyme", "Recombinase", partner("recombinase")),),
     "recombinase": (("site", "Its sites", partner("recombination_site")),),
     "rna": (("protein", "Works with", partner("editing", "regulator")),),
 }
@@ -125,7 +135,16 @@ def for_page(parts: list[dict]) -> dict:
 
 def main() -> int:
     parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
-    have = facts(parts)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--missing", nargs="?", const="", metavar="FACT", help="list the parts that do not state this fact")
+    wanted, have = ap.parse_args().missing, facts(parts)
+    known = {fid: label for filters in FILTERS.values() for fid, label, _ in filters}
+    if wanted is not None and wanted not in known:
+        print("facts: " + ", ".join(f"{fid} ({label})" for fid, label in known.items()))
+        return bool(wanted)
+    if wanted:
+        print("\n".join(p["slug"] for p in parts if wanted in {f[0] for f in FILTERS.get(p["part_type"], ())} and wanted not in have.get(p["slug"], {})))
+        return 0
     for t, filters in FILTERS.items():
         mine = [p["slug"] for p in parts if p["part_type"] == t]
         for fid, label, _ in filters:

@@ -666,11 +666,12 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
             if n:
                 out.append(f'<a href="../{E(o)}/">{E(n)}</a>' if o in names else E(n))
         return ", ".join(out)
-    collections = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>' for c in part.get("collections") or [])
+    kinds = ", ".join(s["label"] for s in PART_TYPES.get(t, {}).get("subtypes", ()) if s["id"] in (part.get("subtypes") or ()))
+    family = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>' for c in part.get("collections") or [])
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
-        ("Length", _length(part)), ("Also called", E(", ".join(dict.fromkeys(also)))),
+        ("Length", _length(part)), ("Used for" if t == "tag" else "Kind", E(kinds)), ("Also called", E(", ".join(dict.fromkeys(also)))),
         ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
-        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Collection", collections)) if v)
+        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Family", family)) if v)
     claims = [c for c in current_claims(part) if c.get("type") != "copy_number"]
     replaced = [c for c in part.get("functional_claims") or [] if c.get("superseded_by")]
     old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
@@ -762,12 +763,11 @@ def browse_page(manifest: dict) -> str:
                        for t, x in PART_TYPES.items() if t in by)
     data = {
         "types": [{"v": t, "label": x["label"], "about": x["definition"], "group": {"dna": "DNA", "protein": "Proteins"}.get(x["level"], x["level"])}
-                  | ({"more": ["../origins/", "Compatibility of plasmid origins"]} if t == "origin" else {})
+                  | ({"more": MORE[t]} if t in MORE else {})
                   for t, x in PART_TYPES.items() if t in by],
         "hosts": [{"v": h["id"], "label": h["label"], "broader": h["broader"]} for h in _hosts_list(manifest) if h["id"] != "any"]}
     told = part_filters.for_page(manifest["parts"])
     data |= {"filters": told["types"], "facts": told["parts"]}
-    cols = ", ".join(f'<a href="../collections/{E(c["id"])}/">{E(c["name"])}</a>' for c in manifest.get("collections", []))
     body = f"""<div class="w page"><div class="ptop"><h1 id="ptitle">All parts</h1><span class="src" id="fcount" role="status"></span></div><p id="pabout"></p>
 <div class="fbar" id="filters" hidden><div class="fset"></div>
 <label class="fword"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="ftext" type="search" placeholder="Name or words" aria-label="Name or words" autocomplete="off"></label>
@@ -775,8 +775,7 @@ def browse_page(manifest: dict) -> str:
 <p class="src" id="fnote" hidden><span id="nofact" role="status"></span> <button type="button" class="sugbtn" id="fclear">Clear filters</button></p>
 <ul class="blist" id="found" hidden></ul>
 <p id="none" hidden>No part fits. <button type="button" class="sugbtn" data-suggest="missing">Add a part</button></p>
-{sections}
-<h2>Collections</h2><p>{cols}</p></div>
+{sections}</div>
 <script type="application/json" id="filterdata">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>"""
     return page("All parts", f"All {len(manifest['parts'])} parts, by type.", body, "../", here="browse",
                 scripts='<script src="../assets/browse.js"></script>\n')
@@ -823,8 +822,8 @@ def vocabulary_page() -> str:
 <p>The RDF files describe parts with standard vocabularies: SBOL 3, the Sequence Ontology, SBO, PROV-O and Dublin Core. Hosts are
 in the NCBI Taxonomy and substances in ChEBI. These are the terms of our own, for what no standard says.
 <code>cat:</code> stands for <code>{BASE_IRI}/ns#</code>.</p>
-<p><a href="../vocabulary.ttl">The same as Turtle</a>, <a href="{REPO}/blob/main/RDF.md">how the graph is built</a>,
-<a href="{REPO}/blob/main/QUERIES.md">example queries</a>.</p>{rows}</div>''', "../")
+<p><a href="../vocabulary.ttl">The same as Turtle</a>, <a href="{REPO}/blob/main/guides/RDF.md">how the graph is built</a>,
+<a href="{REPO}/blob/main/guides/QUERIES.md">example queries</a>.</p>{rows}</div>''', "../")
 
 
 def retired_page(entry: dict, names: dict[str, str]) -> str:
@@ -840,7 +839,23 @@ def retired_page(entry: dict, names: dict[str, str]) -> str:
                 "../../", head='<meta name="robots" content="noindex">\n')
 
 
+# a page that belongs to one type of part, linked from the list of that type
+MORE = {"origin": ["../origins/", "Compatibility of plasmid origins"], "promoter": ["../collections/anderson-promoters/", "The Anderson promoters"]}
+# the families that became a filter of the parts list: their permanent addresses lead there
+NOW_A_FILTER = {
+    "affinity-tags": ("tag", "for", "purification"), "epitope-tags": ("tag", "for", "epitope"),
+    "solubility-tags": ("tag", "for", "solubility"), "conjugation-tags": ("tag", "for", "labeling"),
+    "protease-cleavage-sites": ("linker_cleavage", "kind", "protease_site"),
+    "phage-att-sites": ("recombination_site", "kind", "att"), "gateway-att-sites": ("recombination_site", "kind", "gateway")}
 COLLECTIONS = json.loads((ROOT / "collections.json").read_text(encoding="utf-8"))
+
+
+def moved_page(to: str, name: str, told: str) -> str:
+    """What stands at an old address: it leads to the new one."""
+    return (f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{E(name)}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{E(to)}">'
+            f'<meta http-equiv="refresh" content="0; url={E(to)}">'
+            f'<p>{told} <a href="{E(to)}">{E(name)}</a>.</p></html>\n')
 
 
 def collection_page(col: dict, parts: list[dict], description: str) -> str:
@@ -920,6 +935,13 @@ def public_story(s: dict) -> dict:
     return {"key": s["key"], "applies_to": s["applies_to"], "common_name": s["common_name"], "names": s["names"],
             "hook": s["hook"], "text": " ".join(s["story"]), "sources": sources,
             "original": s.get("original_reference")}
+
+
+def stories_file() -> dict:
+    """stories.json, for programs: every story once, with the parts it is about. The catalog does not
+    repeat them, so that who wants sequences only does not load them."""
+    return {"about": "Where parts of Plasmidpedia came from. applies_to: slugs of the parts a story is about.", "license": "CC-BY-4.0",
+            "stories": [{k: s[k] for k in ("key", "applies_to", "hook", "text", "sources")} for s in map(public_story, load_stories())]}
 
 
 _COMMON: dict[str, str] = {}
@@ -1135,11 +1157,7 @@ def main() -> int:
         d = out / "parts" / old
         if not d.exists() and (out / "parts" / new).exists():
             d.mkdir()
-            (d / "index.html").write_text(
-                f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{E(names.get(new, new))}</title>'
-                f'<meta name="robots" content="noindex"><link rel="canonical" href="../{E(new)}/">'
-                f'<meta http-equiv="refresh" content="0; url=../{E(new)}/">'
-                f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
+            (d / "index.html").write_text(moved_page(f"../{new}/", names.get(new, new), "This part is now at"), encoding="utf-8")
 
     (out / "about").mkdir()
     (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how to check what a page says.",
@@ -1187,9 +1205,15 @@ def main() -> int:
         members = [by_slug[m] for m in c["members"] if m in by_slug]
         (d / "index.html").write_text(collection_page(c, members, COLLECTIONS[c["id"]].get("description", "")), encoding="utf-8")
         pages.append(f"collections/{c['id']}/")
+    for old, (t, filter_id, kind) in NOW_A_FILTER.items():
+        label = next(s["label"] for s in PART_TYPES[t]["subtypes"] if s["id"] == kind)
+        d = out / "collections" / old
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(moved_page("../../parts/?" + urlencode({"t": t, filter_id: label}), f"{PART_TYPES[t]['label']}: {label}", "These parts are now at"), encoding="utf-8")
     (out / "parts" / "index.html").write_text(browse_page(manifest), encoding="utf-8")
     (out / "origins").mkdir()
     shutil.copyfile(ROOT / "papers.json", out / "papers.json")
+    (out / "stories.json").write_text(json.dumps(stories_file(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "origins" / "index.html").write_text(page(
         "Compatibility of plasmid origins", "A table of plasmid origins of replication: which are compatible, their copy numbers and incompatibility groups, with sources.",
         origin_table.body(origin_table.load(), by_slug, load_hosts(), copy_numbers), "../", band="origin", here="browse"), encoding="utf-8")

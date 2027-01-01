@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from check_requests import REQUESTS, violations  # noqa: E402
+from check_requests import violations  # noqa: E402
 
 
 def test_active_requests_pass():
@@ -14,7 +14,7 @@ def test_active_requests_pass():
         "## Cumate fold-change (PCymRC)\n"
         "- link: https://example.org/paper\n"
         "- would unblock: a PCymRC-specific induction fold-change claim\n"
-        "- [ ] still need the Supplementary Information (paywalled)\n"
+        "- [ ] still need the Supplementary Information (no access)\n"
     )
     assert violations(text) == []
 
@@ -39,7 +39,3 @@ def test_strikethrough_heading_is_flagged():
 def test_prose_word_done_is_not_flagged():
     # the marker words only matter on structural (heading/list) lines
     assert violations("This is what the request would get done eventually.\n") == []
-
-
-def test_live_requests_file_is_active_only():
-    assert violations(REQUESTS.read_text(encoding="utf-8")) == []

@@ -6,7 +6,7 @@ change-history phrases, "extracted from ..." outside ``sequence_source``,
 bare-name descriptions, curation-log phrases, missing ``.md`` sections, PMIDs
 cited in the text but absent from the record, and so on. It proposes no
 replacement text: deciding what the sentence should say is the reviewer's job
-(REVIEW.md). Its ``--json`` output is a findings file (with ``proposed: null``)
+(guides/REVIEW.md). Its ``--json`` output is a findings file (with ``proposed: null``)
 that a reviewer can start from.
 
 Report only, not a gate: it always exits 0 unless ``--strict`` is given (exit 1
@@ -301,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     n_agreed = sum(1 for f in findings
                    if crit["by_id"].get(f["criterion"], {}).get("status") == "agreed")
     print(f"\n{len(findings)} finding(s); {n_agreed} on agreed criteria "
-          f"(criteria v{crit['version']}). Report only: see REVIEW.md to review and fix.")
+          f"(criteria v{crit['version']}). Report only: see guides/REVIEW.md to review and fix.")
 
     if args.json:
         out = {"criteria_version": crit["version"], "reviewer": "tools/review_text.py",

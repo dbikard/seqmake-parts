@@ -6,20 +6,9 @@
 
 .env
 
-# Source-document handoff: human-provided PDFs/sequences staged for the agent
-# (kept local — only the resulting part record + its provenance citation are committed)
-/sourcing/incoming/
-
-# Local full-text paper store (tools/papers.py) — paywalled PDFs + extracted text +
-# index, keyed by PMID/DOI for the cross-check/verifier agents. A personal reference
-# cache; copyrighted full text is never committed.
-/sourcing/papers/
-
-# Local sequence-provenance store (tools/sequences.py) — NON-publicly-refetchable
-# carrier maps (commercial/unpublished plasmids, e.g. pDONR221) keyed by name/accession,
-# so the add-part Source phase can byte-verify a part against them. Only the resulting
-# provenance.sequence_source string is committed; the carriers themselves stay local.
-/sourcing/sequences/
+# Your own working files: papers you have access to, plasmid maps that are not public, the list of
+# papers to look up (tools/papers.py, tools/sequences.py). They stay on your computer.
+/sourcing/
 
 # Python
 __pycache__/

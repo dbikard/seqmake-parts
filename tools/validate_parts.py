@@ -111,7 +111,7 @@ _LEVELS = ("low", "medium", "high")
 
 def _claim_verification_problems(name: str, data: dict) -> list[str]:
     """The verification lifecycle must be *coherent and earned* (replaces the old
-    review-tier gate; see proposals/cross-check/CLAIM-MODEL.md):
+    review-tier gate; see guides/CLAIM-MODEL.md):
 
     * ``analysis_status`` is one of pending/verified/sources-pending/flagged and
       ``cross_checked`` is a bool; the two agree (``cross_checked`` iff verified).
@@ -119,8 +119,7 @@ def _claim_verification_problems(name: str, data: dict) -> list[str]:
       primary source (``source.quote_source == 'primary'`` with a verbatim quote) and it
       cites that source -- so the site's trust marker means a real verification happened.
     * ``sources-pending`` (the source could not be reached) must cite a source to fetch,
-      and a sourcing/REQUESTS.md entry should exist for it (warned, not failed -- the
-      handoff is checked by tools/check_requests.py).
+      and waits for somebody who has access to the paper.
     * once a claim has been analysed (status != pending) it carries a ``usefulness``
       score (low/medium/high) -- the cross-check pass always scores it.
 
@@ -209,6 +208,12 @@ def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     return out
 
 
+def _subtype_problems(name: str, data: dict) -> list[str]:
+    """``subtypes`` is optional; each one belongs to the part's own type (schema/part_types.json)."""
+    known = {s["id"] for s in part_types().get(data.get("part_type"), {}).get("subtypes", ())}
+    return [f"{name}: subtype {s!r} is not one of the type {data.get('part_type')!r}" for s in data.get("subtypes") or [] if s not in known]
+
+
 def _names_organism(text: str, names: list[str]) -> bool:
     """One of ``names`` starts a word of ``text`` (Bacillus, not Lactobacillus)."""
     return any(re.search(r"(?<!\w)" + re.escape(n), text, re.I) for n in names)
@@ -285,6 +290,7 @@ def problems() -> list[str]:
             out.extend(key_facts.problems(jf.name, data))
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
+            out.extend(_subtype_problems(jf.name, data))
             out.extend(_part_type_problems(jf.name, data, types))
             out.extend(replicons.misplaced(jf.name, data))
             md = jf.with_suffix(".md")

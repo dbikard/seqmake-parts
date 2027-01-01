@@ -5,7 +5,7 @@ per part), a documented SOP, and Python validation gates — so **any** coding a
 Codex, Cursor, Antigravity, Aider, …) or a human can contribute. CI runs the same gates on every PR,
 whoever authored it. Nothing here requires Claude.
 
-**Correcting one statement, or adding one part? [`CONTRIBUTING.md`](CONTRIBUTING.md) is all you need.** The rest of
+**Correcting one statement, adding one fact or one part? [`CONTRIBUTING.md`](CONTRIBUTING.md) is all you need.** The rest of
 this page is for larger work. **Changing the website, the annotation page or the format?** [`DEVELOPING.md`](DEVELOPING.md).
 
 ## The contract (what makes a contribution valid)
@@ -30,10 +30,10 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
 - **Text describes the part as it is now.** A description, note, `sequence_source` or `.md` never
   recounts how the part changed (that is git and `changes.json`), and "extracted from <plasmid>"
   belongs only in `sequence_source`, only when true. These are the agreed review criteria in
-  **[`REVIEW.md`](REVIEW.md)** (`schema/review_criteria.json`).
+  **[`guides/REVIEW.md`](guides/REVIEW.md)** (`schema/review_criteria.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
   `analysis_status` (`pending` / `verified` / `sources-pending` / `flagged`); a primary full text you
-  can't reach → `sources-pending` + a `sourcing/REQUESTS.md` entry (see [`CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md)).
+  can't reach → `sources-pending` + `python tools/papers.py request` (see [`CLAIM-MODEL.md`](guides/CLAIM-MODEL.md)).
 
 ## The gates (agent-agnostic CLIs — run these before opening a PR)
 
@@ -54,19 +54,20 @@ pytest tests/ -q
 Those that use a browser also need `playwright` and the built site; CI has both.)
 
 (`tools/check_all.py` runs the regenerate-and-gate sequence in one shot.) These are exactly what
-`.github/workflows/validate.yml` runs in CI — pass them locally and your PR passes.
+`.github/workflows/validate.yml` runs in CI — but tests that need a browser are skipped without `playwright` and the
+built site, and CI runs them too.
 
 ## Useful tools (plain CLIs, any agent)
 
 - `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
-- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year); `--write` corrects.
+- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year, DOI); `--write` corrects.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/source_text.py` — what a part page says first about its sequence source, read from
   `sequence_source`; `--slug` shows one part, no slug lists the texts it cannot shorten.
-- `tools/papers.py` — local library of papers and their supplements (`add`/`resolve`/`list`/`search`/`render`/`verify`/`coverage`/`request`) for
-  verifying claims against paywalled PDFs and figures.
+- `tools/papers.py` — your own library of the papers you have access to (`add`/`resolve`/`list`/`search`/`render`/`verify`/`coverage`/`request`) for
+  checking claims against the text, figures and tables. It stays on your computer.
 - `tools/retire_part.py` — retire a part per the SOP (retired.json entry, names folded into the
   replacement, files removed, changelog entry, leftover links listed).
 - `tools/changes.py` — `changes.json`, the machine-readable log of renames, slug changes, sequence
@@ -74,7 +75,7 @@ Those that use a browser also need `playwright` and the built site; CI has both.
   CI checks every PR records its own.
 - `tools/review_text.py` — pre-check of part text against the review criteria (report only); a
   reviewer then emits findings and `tools/apply_review.py --findings <file> [--write]` applies the
-  text fixes, guarded (see [`REVIEW.md`](REVIEW.md)).
+  text fixes, guarded (see [`guides/REVIEW.md`](guides/REVIEW.md)).
 - `tools/named_proteins.py` — regenerate `named_proteins.json`, the published relatives of our fluorescent proteins
   (from FPbase) that the annotate page calls by their own names; run it after adding such a part.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).

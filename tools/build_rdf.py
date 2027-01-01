@@ -159,6 +159,8 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     # meant to work in (schema/hosts.json ids).
     if part.get("part_type"):
         g.add((p, CAT.partType, Literal(part["part_type"])))
+    for s in part.get("subtypes") or []:
+        g.add((p, CAT.subtype, Literal(s)))
     for h in part.get("hosts") or []:
         g.add((p, CAT.host, Literal(h)))
         for taxon in HOSTS[h]["taxon"]:

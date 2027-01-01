@@ -2,7 +2,7 @@
 
 **This is the single source of truth for what a part is and how it is defined,
 added, and validated** — the standard operating procedure for the `/add-part`
-agent and for human contributors alike. [`MAINTAINING.md`](MAINTAINING.md) is
+agent and for human contributors alike. [`guides/MAINTAINING.md`](guides/MAINTAINING.md) is
 the practical on-ramp (how to submit a contribution) and
 [`schema/part.schema.json`](schema/part.schema.json) is the machine contract for a
 record; both defer to this document for the rules. When they disagree, this wins.
@@ -43,7 +43,7 @@ step 1. Evidence that a span is "used as a unit": a registry/standard identifier
 conventional name, primary literature or common constructs deploying *just* that span, or
 a recognized minimal/standard form — in **≥2 independent contexts**. A **composite part**
 is one contiguous sequence deployed as a single unit; a **collection**
-(`collections.json`) is a browse-together family that is never itself one sequence — same
+(`collections.json`) is a published series, never itself one sequence — same
 function ≠ a part unless it ships as one sequence.
 
 **Candidate** and **validated** say only whether a part has a curated documentation page.
@@ -59,17 +59,18 @@ every `functional_claim` carries a verification lifecycle — `analysis_status`
 (`pending` → `verified`, or `sources-pending` / `flagged`) plus a `cross_checked`
 flag — alongside its orthogonal `confidence` and `usefulness` scores: a part can be
 validated yet have every claim still `pending` (authored, not yet independently
-cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md).
+cross-checked). See [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md).
 
 ## Hard rules
 
 - **Sequence from a cited source — never from memory.** Take the sequence from a
   primary paper or a registry (Addgene, iGEM, SEVA, UniProt/NCBI) and record
   where, in `provenance.sequence_source`. A part without a sourced sequence is not
-  acceptable. **If a needed source is access-blocked** (paywall/login/403), don't
-  guess — record it in `sourcing/REQUESTS.md` and stop; resume once the human has
-  dropped the document in `sourcing/incoming/`, byte-verifying against it and citing
-  it in `provenance.sequence_source` (see `sourcing/README.md`).
+  acceptable. **If you cannot open a needed source**, don't guess: note it with
+  `python tools/papers.py request` and stop. Resume once you can read it through your
+  own access, compare the bases with it and cite it in `provenance.sequence_source`.
+- **A paper is read, cited and quoted briefly, never copied.** Read it where you have
+  lawful access. No PDF, full text or figure is committed or passed on.
 - **One functional class per part** (atomic). A promoter and an RBS are two
   parts, not one (a span bundling >1 SO functional class always splits — see the
   atomicity note in step 4).
@@ -112,7 +113,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   parts): that history is in git and `changes.json`. Where the bases were taken from is
   stated in `provenance.sequence_source` only, and only when true; a plasmid that merely
   carries the part is named, if at all, as an example carrier in the `.md` Use section.
-  These are the agreed criteria of [`REVIEW.md`](REVIEW.md); `tools/review_text.py` flags
+  These are the agreed criteria of [`guides/REVIEW.md`](guides/REVIEW.md); `tools/review_text.py` flags
   them.
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site
@@ -317,18 +318,18 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   store part names and bases on plasmids sync from it. Run
   `python tools/changes.py record` before opening the PR; CI fails a PR whose
   changes are not recorded.
-- **Declare collection membership on the part.** A part joins a family (a vector
-  series, a promoter set, an inducible-sensor kit) with a repeatable
-  `collection="<id>"` qualifier on its main feature — membership always lives on
-  the parts, never in a central file. Give the collection its display prose in the
-  top-level `collections.json` keyed by the same `<id>` (`name`, `description`,
-  `source`, optional `references` and `resources`); the build groups members into a
-  collection page and a "Browse by collection" hub.
+- **A published set is a collection.** Parts made and measured as one series, such as the
+  Anderson promoters, name it with a `collection="<id>"` qualifier on the main feature;
+  `collections.json` holds its name, description, `source` and references. What a part is
+  used for is not a collection: that is its `subtypes`, below.
 - **File the part under one type.** The top-level `part_type` is the plain word a
   bench scientist would use (`promoter`, `resistance`, `tag`...), from
   `schema/part_types.json`, which defines each. A part has one type: the use it is
   best known for. `validate_parts.py` requires it and refuses a type that contradicts
   the main feature's Sequence Ontology term. `new_part.py --part-type` stamps it.
+- **Name the kind of a tag, a linker or a recombination site.** `subtypes` lists the narrower
+  kinds of these types (`schema/part_types.json`), and a part can have several: MBP is a
+  tag for `purification` and `solubility`. Leave it out when none fits.
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
   lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, the bacterial
   groups people choose as a chassis (`pseudomonas`, `agrobacterium`, `bacteroides`,
@@ -483,8 +484,8 @@ gives the papers' number (E166K) and the scheme.
    **cite that paper**; (b) if you only have consensus / alignment / deposit-annotation
    support, set a **lower `confidence`** and note the boundary is provisional; (c)
    actively look for a paper carrying truncation / mutagenesis / genetics data — **use
-   it if accessible, otherwise add it to `sourcing/REQUESTS.md`** (with what it would
-   resolve) for a human to provide. Do not silently tighten or extend a boundary on
+   it if accessible, otherwise note it with `python tools/papers.py request`** (with
+   what it would resolve) for someone who has access. Do not silently tighten or extend a boundary on
    sequence evidence alone.
 
    **Part granularity — split *and* merge, both additive (from *What a part is*).**
@@ -584,7 +585,7 @@ pull request is merged by a maintainer once its checks pass.
 
 **Escalate to a human** when ANY holds — the decision is *hard* or *not cleanly
 reversible*:
-- source **unverified / access-blocked** (→ `sourcing/REQUESTS.md`);
+- source **unverified / access-blocked** (→ `python tools/papers.py request`);
 - any **verification failure** (a coordinate / subsequence / citation check failed);
 - the merge would **overwrite or supersede reviewed knowledge** (`flagged_superseding`) or
   hits a **sequence / provenance conflict** (`flags`);
@@ -626,7 +627,6 @@ failures need a human.
   "functional_claims": [
     { "id": "inducer", "type": "inducer",
       "label": "Induced by X.", "value": { "inducer": "X", "mode": "..." },
-      "ontology": { "inducer_chebi": null },
       "source": { "pmid": "12345", "quote": "...", "quote_source": "primary", "figure": "Fig 2" },
       "provenance": { "method": "ai-extraction", "from": "primary", "agent": "ai-assistant" },
       "confidence": "medium", "analysis_status": "pending", "cross_checked": false, "supersedes": null }
@@ -732,7 +732,7 @@ and stricter in one way: **every sentence, the hook included, quotes the passage
 a source its author opened, and a second agent or person checks each sentence against that source
 before it is merged. Never write one from memory. `common_name` is what a bench biologist calls the
 part, and `names` lists the slugs it is a name of. Shape: `schema/story.schema.json`; checked by
-`tests/test_stories.py`.
+`tests/test_stories.py`. The site publishes them together, without the quotes, as `stories.json`.
 
 **True or gone.** A story must survive a specialist reading it. In doubt, delete the sentence; a
 short story, or none, costs nothing. Before a story is merged, someone who did not write it:

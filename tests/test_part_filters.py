@@ -36,3 +36,28 @@ def test_a_temperature_sensitive_protein_is_told_at_its_origin():
     assert HAVE["repA101ts"]["temperature"] == ["Temperature sensitive"]
     assert "temperature" not in HAVE.get("rep_pSC101", {}) and "temperature" not in HAVE.get("repA", {})
     assert "repA101ts" in HAVE["pSC101_ori"]["ts"] and "ts" not in HAVE["pUC_ori"]
+
+
+def test_the_kind_of_a_tag_a_linker_or_a_site():
+    assert HAVE["MBP"]["for"] == ["Purification", "Solubility"] and HAVE["HaloTag"]["for"] == ["Labeling with a dye or biotin"]
+    assert HAVE["P2A"]["kind"] == ["2A peptide"] and HAVE["Gateway_attB1"]["kind"] == ["Gateway site"]
+    assert HAVE["loxP"]["kind"] == ["Site for Cre, FLP and similar"] and HAVE["amyE_front_homology_arm"]["kind"] == ["Homology arm"]
+
+
+def test_a_kind_belongs_to_the_type_of_the_part():
+    import validate_parts
+    assert not validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["purification"]})
+    assert validate_parts._subtype_problems("x", {"part_type": "tag", "subtypes": ["gateway"]})
+    assert validate_parts._subtype_problems("x", {"part_type": "promoter", "subtypes": ["linker"]})
+    known = [s["id"] for t in PART_TYPES.values() for s in t.get("subtypes", ())]
+    schema = json.loads((ROOT / "schema" / "part.schema.json").read_text(encoding="utf-8"))
+    assert sorted(schema["properties"]["subtypes"]["items"]["enum"]) == sorted(known)
+
+
+def test_the_address_of_an_old_collection_leads_to_a_filter_that_exists():
+    import build_site
+    shown = part_filters.for_page(PARTS)["types"]
+    for t, filter_id, kind in build_site.NOW_A_FILTER.values():
+        label = next(s["label"] for s in PART_TYPES[t]["subtypes"] if s["id"] == kind)
+        assert label in next(f["values"] for f in shown[t] if f["id"] == filter_id)
+    assert not set(build_site.NOW_A_FILTER) & set(build_site.COLLECTIONS)

@@ -1,4 +1,4 @@
-"""The SPARQL cookbook (QUERIES.md) keeps working against the generated graph."""
+"""The SPARQL cookbook (guides/QUERIES.md) keeps working against the generated graph."""
 import re
 from pathlib import Path
 
@@ -19,7 +19,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 
 # the queries as the cookbook prints them, with its own prefix block
-_DOC = (ROOT / "QUERIES.md").read_text(encoding="utf-8")
+_DOC = (ROOT / "guides" / "QUERIES.md").read_text(encoding="utf-8")
 _BLOCKS = re.findall(r"^## (.*?)$|```sparql\n(.*?)```", _DOC, flags=re.S | re.M)
 DOC_PREFIXES = next(q for _, q in _BLOCKS if q.startswith("PREFIX"))
 COOKBOOK, _head = [], ""

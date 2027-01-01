@@ -26,8 +26,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from store_location import store_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAIM_TYPES = ROOT / "schema" / "claim_types.json"
@@ -138,11 +142,11 @@ def audit(threshold: float, min_peers: int, include_candidate: bool,
 PROVISIONAL = re.compile(r"not verified|unverified|provisional|not read|was not accessible|"
                          r"not accessible|could not (?:be )?(?:read|verified|confirm)|no primary source read|"
                          r"rests on (?:the|a) (?:genbank|record)|full text (?:was )?not", re.I)
-REQUESTS = ROOT / "sourcing" / "REQUESTS.md"
+REQUESTS = store_dir("REQUESTS.md")
 
 
 def requested_pmids(text: str | None = None) -> set[str]:
-    """PMIDs with an open request in sourcing/REQUESTS.md."""
+    """PMIDs with an open request in the list of wanted papers."""
     if text is None:
         text = REQUESTS.read_text(encoding="utf-8") if REQUESTS.exists() else ""
     return set(re.findall(r"\*\*PMID (\d+)", text))

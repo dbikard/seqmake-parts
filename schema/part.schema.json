@@ -511,7 +511,7 @@
           "provenance": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Who or what wrote it, and when."
+            "description": "Who or what wrote it, and when: 'method' ('manual', or 'ai-extraction' by an AI agent), 'agent' (their name), 'date', and 'from' ('primary' when read in the paper itself)."
           },
           "confidence": {
             "type": "string",
@@ -619,6 +619,31 @@
         "switch",
         "protein"
       ]
+    },
+    "subtypes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The narrower kinds the part belongs to, for the types that have them (see the list below), such as 'purification' for a tag.",
+      "items": {
+        "enum": [
+          "epitope",
+          "purification",
+          "solubility",
+          "labeling",
+          "covalent",
+          "proximity",
+          "linker",
+          "protease_site",
+          "2a",
+          "intein",
+          "split_intein",
+          "recombinase_site",
+          "att",
+          "gateway",
+          "homology_arm"
+        ]
+      }
     },
     "hosts": {
       "type": "array",

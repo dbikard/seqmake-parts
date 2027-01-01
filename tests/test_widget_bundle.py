@@ -5,7 +5,7 @@ from its source repo — we don't review it by hand. Instead the copy step recor
 a provenance sidecar (source / version / commit / built / sha256) so each update
 is auditable from the diff, and CI verifies the committed bundle is exactly what
 the sidecar claims (catching a partial/corrupted copy, or a forgotten sidecar
-update). See MAINTAINING.md (interactive viewer)."""
+update). See guides/MAINTAINING.md (interactive viewer)."""
 import hashlib
 import json
 import re

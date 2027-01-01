@@ -105,6 +105,7 @@ the files, so it always matches them. This is version {fmt['version']}.
 - All parts: [catalog.json]({SITE}/catalog.json), or the short list [index.json]({SITE}/index.json)
 - As RDF: [catalog.ttl]({SITE}/catalog.ttl)
 - Compatibility of plasmid origins: [replicons.json]({SITE}/replicons.json), and the papers it cites: [papers.json]({SITE}/papers.json)
+- Where parts came from: [stories.json]({SITE}/stories.json), each story once with the parts it is about (`applies_to`)
 - The schema: [part.schema.json]({SITE}/schema/part.schema.json)
 
 Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts are listed in
@@ -113,13 +114,14 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 ## A part
 """, _fields(part), "\n## Its features\n", _fields(feature), "\nThe `qualifiers` of a feature:\n", _fields(feature["properties"]["qualifiers"]), "\n## Its references\n", _fields(props["references"]["items"]),
            "\n## Its statements\n\nThe entries of `functional_claims`.\n", _fields(claim, ("source",)),
-           "\nThe `source` of a statement:\n", _fields(claim["properties"]["source"]),
+           "\nEvery statement also has a `source`:\n", _fields(claim["properties"]["source"]),
            "\n## Facts with a fixed form\n\nFor these kinds of statements `value` always has the same fields, so parts can be compared.\n"]
     for t, d in claims["claim_types"].items():
         if d.get("value"):
             out += [f"\n### `{t}`\n\n{d['description']}\n", _fields(d["value"])]
     out += ["\n## Compatibility of plasmid origins\n\nEach entry of `pairs` in `replicons.json`.\n", _fields(pairs["properties"]["pairs"]["items"]),
             "\n## Types of parts\n", _table(("Type", "Name", "Meaning"), [(f"`{t['id']}`", t["one"], t["definition"]) for t in types]),
+            "\nSome types have narrower kinds, for `subtypes`:\n", _table(("Type", "Value", "Name", "Meaning"), [(f"`{t['id']}`", f"`{s['id']}`", s["label"], s["definition"]) for t in types for s in t.get("subtypes", ())]),
             "\n## Organisms\n\nWith their numbers in the NCBI Taxonomy.\n",
             _table(("Value", "Name", "NCBI Taxonomy"), [(f"`{k}`", h["label"], ", ".join(obo("NCBITaxon", n) for n in h["taxon"])) for k, h in hosts.items()]),
             "\n## Substances\n\nInducers and antibiotics, with their numbers in ChEBI.\n",

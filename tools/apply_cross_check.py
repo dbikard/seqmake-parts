@@ -5,7 +5,7 @@ The cross-check engine (``.claude/workflows/cross-check.js``) re-verifies each
 (see its ``VERDICT_SCHEMA``). This tool executes those verdicts against the canonical
 part JSONs, turning ``analysis_status`` / ``cross_checked`` / ``confidence`` /
 ``usefulness`` into *earned* state instead of asserted labels. See the trust model in
-``proposals/cross-check/CLAIM-MODEL.md``.
+``guides/CLAIM-MODEL.md``.
 
 Guardrails (git is the only undo; *never destroy, always supersede*):
 
@@ -21,7 +21,7 @@ Guardrails (git is the only undo; *never destroy, always supersede*):
 * **downgrade_comment** -> keep the claim, lower ``confidence``, attach the
   uncertainty note as ``comment``; ``flagged``.
 * **source unreachable** (``source_accessed`` abstract/inaccessible, not verified) ->
-  ``sources-pending`` + a ``sourcing/REQUESTS.md`` entry is filed via
+  ``sources-pending`` + a request is noted via
   ``tools/papers.py request`` (store-aware + self-pruning) so the same
   ``/open-requests`` -> ``/incoming`` loop unblocks it. This is the only human step.
 
@@ -156,7 +156,7 @@ def _corrected_label_value(claim: dict, change: dict) -> tuple[str, dict] | None
 
 # ----------------------------------------------------------------------- requests
 def _file_request(claim: dict, verdict: dict, *, write: bool, report: list) -> bool:
-    """File a sourcing/REQUESTS.md entry for an unreachable claim source, reusing the
+    """Note a request for an unreachable claim source, reusing the
     store-aware tools/papers.py. Returns True if a request was (or would be) filed."""
     src = claim.get("source") or {}
     pmid, doi = src.get("pmid"), src.get("doi")
@@ -164,8 +164,8 @@ def _file_request(claim: dict, verdict: dict, *, write: bool, report: list) -> b
         report.append("    (no pmid/doi on claim -> cannot file a paper request)")
         return False
     unblocks = f"{verdict['part']}/{verdict['claim_id']}"
-    barrier = verdict.get("source_accessed") or "paywall"
-    report.append(f"    -> REQUESTS.md: unblocks {unblocks} "
+    barrier = verdict.get("source_accessed") or "no-access"
+    report.append(f"    -> wanted papers: unblocks {unblocks} "
                   f"({'pmid ' + pmid if pmid else 'doi ' + doi}, barrier {barrier})")
     if not write:
         return True
@@ -337,7 +337,7 @@ def main() -> None:
     ap.add_argument("--date", default=datetime.date.today().isoformat(),
                     help="last_checked date stamp (YYYY-MM-DD; default today)")
     ap.add_argument("--no-requests", action="store_true",
-                    help="do not file sourcing/REQUESTS.md entries for unreachable sources")
+                    help="do not note requests for unreachable sources")
     args = ap.parse_args()
 
     verdicts = load_verdicts(Path(args.verdicts))

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compare every reference with the paper it points at: title, authors and year.
+"""Compare every reference with the paper it points at: title, authors, year and DOI. Says also
+which papers a claim cites that are not among the references of its part.
 
     python tools/verify_references.py              # report the references that differ
     python tools/verify_references.py --write      # correct those with a PubMed number
@@ -58,9 +59,22 @@ def pubmed(ids: list[str]) -> dict[str, dict]:
         for pmid, rec in r.json()["result"].items():
             if pmid != "uids" and rec.get("title"):
                 out[pmid] = {"title": rec["title"], "year": rec["pubdate"][:4],
+                             "doi": next((a["value"].lower() for a in rec.get("articleids") or [] if a["idtype"] == "doi"), ""),
                              "authors": [a["name"].rsplit(" ", 1)[0] for a in rec.get("authors") or []]}
         time.sleep(0.4)
     return out
+
+
+def doi_of(ref: dict) -> str:
+    found = re.search(r"10\.\d{4,9}/[^\s;,]+", ref.get("comment") or "")
+    return found[0].rstrip(".)").lower() if found else ""
+
+
+def uncited(part: dict) -> list[str]:
+    """The papers its claims cite that are not among its references."""
+    known = {str(r.get("pubmed_id") or "") for r in part.get("references") or []}
+    return [f"claim {c['id']!r} cites PMID {p}, not among the references" for c in part.get("functional_claims") or []
+            if (p := str((c.get("source") or {}).get("pmid") or "")) and p not in known]
 
 
 def crossref(doi: str) -> dict | None:
@@ -84,6 +98,8 @@ def differences(ref: dict, real: dict) -> list[str]:
     years = re.findall(r"\(((?:19|20)\d\d)\)", ref.get("journal") or "")
     if years and real["year"].isdigit() and all(abs(int(y) - int(real["year"])) > 1 for y in years):
         out.append(f"year {years[-1]} is {real['year']}")
+    if real.get("doi") and doi_of(ref) and doi_of(ref) != real["doi"]:
+        out.append(f"DOI {doi_of(ref)} is {real['doi']}")
     return out
 
 
@@ -101,14 +117,13 @@ def main(argv: list[str] | None = None) -> int:
     fixed = set()
     for f, i, r in refs:
         pmid = str(r.get("pubmed_id") or "")
-        doi = re.search(r"10\.\d{4,9}/[^\s;,]+", r.get("comment") or "")
+        doi = doi_of(r)
         if pmid:
             real = records.get(pmid)
         elif doi:
-            d = doi[0].rstrip(".)")
-            if d not in dois:
-                dois[d] = crossref(d)
-            real = dois[d]
+            if doi not in dois:
+                dois[doi] = crossref(doi)
+            real = dois[doi]
         else:
             none += 1
             continue
@@ -116,12 +131,15 @@ def main(argv: list[str] | None = None) -> int:
         if not why:
             continue
         bad += 1
-        print(f"{f.stem}: {'PMID ' + pmid if pmid else doi[0]}: " + "; ".join(why))
+        print(f"{f.stem}: {'PMID ' + pmid if pmid else doi}: " + "; ".join(why))
         if args.write and pmid and real:
             new = fetch_references([pmid])[0]
             parts[f]["references"][i] = {**r, **{k: new[k] for k in ("authors", "title", "journal") if new.get(k)},
                                          **({"comment": new["comment"]} if new.get("comment") else {})}
             fixed.add(f)
+    for f, p in parts.items():
+        for note in uncited(p):
+            print(f"note  {f.stem}: {note}")
     for f in fixed:
         f.write_text(json.dumps(parts[f], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(refs)} references, {bad} differ" + (f", {len(fixed)} parts corrected" if args.write else "")

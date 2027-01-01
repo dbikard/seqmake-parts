@@ -19,7 +19,7 @@ Part(s) to add/improve: **$ARGUMENTS**
 J23100, J23101, J23102`, or a part name followed by a pasted sequence). In step 1 you
 parse it into the slug(s), any source/accession **or citation hint** (an accession, PMID,
 or DOI → the engine's `refs`), the family/`source` for a cluster, and the feature type.
-Also check `sourcing/incoming/` for any PDF/sequence the contributor dropped there and
+Also check `sourcing/incoming/` for any file the contributor put there and
 feed it to the Source phase. Never make the contributor write JSON.
 
 ## Hard rules (the engine enforces these; you uphold them on merge)
@@ -27,22 +27,22 @@ feed it to the Source phase. Never make the contributor write JSON.
 - **Sequence from a cited source, never memory.** The engine's Source phase independently
   re-fetches + compares via `tools/source_finder.py`. If it could **not** verify
   (access-blocked, or no 100% deposit), the proposal is flagged unverified — do **not**
-  promote it. Follow the `sourcing/REQUESTS.md` handoff (`sourcing/README.md`): the human
-  drops the document in `sourcing/incoming/`, then re-run so the engine byte-verifies and
+  promote it. Note it with `tools/papers.py request`: a person who has access
+  puts the document in `sourcing/incoming/`, then re-run so the engine byte-verifies and
   cites it. **When you're driving a contributor's run, nudge them directly**: if sourcing is
-  blocked, ask them for a canonical **accession** or, for a paywalled paper, to drop the
-  **PDF** into `sourcing/incoming/` and re-run — note it's gitignored (the PDF stays local;
+  blocked, ask them for a canonical **accession** or, if they have access to the paper, to put
+  it into `sourcing/incoming/` and re-run — note it's gitignored (it stays on their computer;
   only the citation + provenance are committed). Frame it as optional-but-better, not a
   blocker for trying.
 - **Claim evidence from the primary full text, never an abstract or memory.** The engine's
   Synthesize phase applies a claim-evidence honesty gate (symmetric with the Source gate): a
   claim is only `quote_source: primary` + high confidence if the primary full text (or the
   cited figure/table) was actually read — checking the local paper store
-  (`tools/papers.py resolve`) first. When the full text is paywalled / not in PMC, the claim
-  is emitted at capped confidence (non-primary) and the paper is appended to
-  `sourcing/REQUESTS.md` via `tools/papers.py request` (store-aware + self-pruning). **So
+  (`tools/papers.py resolve`) first. When the full text is not freely available, the claim
+  is emitted at capped confidence (non-primary) and the paper is noted
+  with `tools/papers.py request` (skips papers already held). **So
   paper requests now come from claims, not just sequences** — when they appear, nudge the
-  contributor to drop the PDF (`tools/papers.py add <pdf> --pmid …`); a re-run then verifies
+  contributor to file their copy (`tools/papers.py add <file> --pmid …`); a re-run then verifies
   the claim and the request auto-clears.
 - **Boundaries need experimental grounding** (truncation / mutational scanning / mapping /
   genetics), not consensus — else they stay provisional with a lower `confidence`. If the

@@ -1,6 +1,6 @@
 # Adding or maintaining many parts
 
-**One correction, or one missing part?** Start with [`CONTRIBUTING.md`](CONTRIBUTING.md): one page, by hand or
+**One correction, or one missing part?** Start with [`CONTRIBUTING.md`](../CONTRIBUTING.md): one page, by hand or
 with your AI agent. This page is for people who add or maintain many parts.
 
 The canonical record of each part is a
@@ -8,7 +8,7 @@ schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
 (`tools/build_gb.py`) and prose lives in a sibling `<slug>.md`.
 
 > **The rules for what a part is — how it is sourced, typed, annotated, validated,
-> and promoted — live in one place: [`AUTHORING.md`](AUTHORING.md)**, the single
+> and promoted — live in one place: [`AUTHORING.md`](../AUTHORING.md)**, the single
 > source of truth, written for the `/add-part` agent and human authors alike. This
 > page covers only the *mechanics* of contributing; when in doubt, AUTHORING.md
 > wins.
@@ -16,7 +16,7 @@ schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
 ## Two ways to add a part
 
 - **With an agent** — run the **`/add-part`** command (Claude Code). It executes
-  the [`AUTHORING.md`](AUTHORING.md) procedure end to end: source a cited sequence,
+  the [`AUTHORING.md`](../AUTHORING.md) procedure end to end: source a cited sequence,
   annotate sub-features, write functional claims with provenance, then validate and
   build.
 - **By hand** — follow that same procedure. `tools/new_part.py` scaffolds a
@@ -28,8 +28,8 @@ Parts are split by whether they have a curated documentation page: a **validated
 **candidate** (`parts/candidate/`) has no such page, however complete its record. The exact bar, the tiers, and
 the separate per-claim **verification lifecycle** (`analysis_status`:
 `pending → verified`, or `sources-pending` / `flagged`; plus `cross_checked`,
-`confidence`, `usefulness`) are defined in [`AUTHORING.md`](AUTHORING.md) and
-[`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-check/CLAIM-MODEL.md);
+`confidence`, `usefulness`) are defined in [`AUTHORING.md`](../AUTHORING.md) and
+[`CLAIM-MODEL.md`](CLAIM-MODEL.md);
 `tools/validate_parts.py` enforces the machine-checkable part of it. A `.gb` in
 `parts/validated/` **must** have a `.md`; one in `parts/candidate/` **must not** —
 the build flags misplaced files.
@@ -40,7 +40,7 @@ Commit the `<slug>.json`, its generated `.gb`, the curated `<slug>.md` (for a
 validated part), and the regenerated `catalog.json` + `catalog.ttl` / `.jsonld`
 together. CI validates the JSON against the schema, regenerates the `.gb` / catalog
 / RDF and fails if any committed artifact is stale, checks the SHACL shapes, and
-runs the content + requests guards. The independent `cross-check` pass later
+runs the content guard. The independent `cross-check` pass later
 promotes claims to `analysis_status: verified` once their primary source is read.
 
 ## Regenerate locally
@@ -63,7 +63,7 @@ python tools/check_all.py
 ```
 
 **The canonical record of each part is `parts/<status>/<slug>.json`** (validated
-against [`schema/part.schema.json`](schema/part.schema.json)); the `.gb`,
+against [`schema/part.schema.json`](../schema/part.schema.json)); the `.gb`,
 `catalog.json`, `catalog.ttl`, and `catalog.jsonld` are *generated* projections of
 it. Never hand-edit a generated file — edit the JSON and regenerate. Prose stays in
 the sibling `<slug>.md`. Commit the JSON and the regenerated artifacts together —
@@ -87,18 +87,16 @@ as a `pre-push` hook). A part record must not:
   *is*. (Legitimate scientific negation — "RNA-based control, no protein
   operator" — is fine.)
 
-A second guard, `tools/check_requests.py`, keeps `sourcing/REQUESTS.md` to active
-requests only (see [`sourcing/README.md`](sourcing/README.md)). Enable both as a
-local push guard once per clone:
+Run it before every push by enabling the hook, once per clone:
 
 ```bash
-git config core.hooksPath scripts/hooks   # runs the content + requests guards on push
+git config core.hooksPath scripts/hooks   # runs the content guard on push
 ```
 
 ## The website, the format and the code
 
-[`DEVELOPING.md`](DEVELOPING.md) says how the pieces fit together, how to run the site and how to test it.
-[`FORMAT.md`](FORMAT.md) says what every field of the files means.
+[`DEVELOPING.md`](../DEVELOPING.md) says how the pieces fit together, how to run the site and how to test it.
+[`FORMAT.md`](../FORMAT.md) says what every field of the files means.
 
 ## Scope & licensing
 

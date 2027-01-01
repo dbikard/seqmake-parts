@@ -468,6 +468,15 @@
       "skos:definition": "Table of the source."
     },
     {
+      "@id": "cat:subtype",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/seqmake/parts/ns"
+      },
+      "rdfs:label": "subtype",
+      "skos:definition": "A narrower kind the part belongs to, from the list of its part type in schema/part_types.json."
+    },
+    {
       "@id": "cat:tested",
       "@type": "owl:DatatypeProperty",
       "rdfs:isDefinedBy": {
@@ -520,63 +529,6 @@
       },
       "rdfs:label": "works with",
       "skos:definition": "A part this one needs or acts with, such as an origin and its replication protein."
-    },
-    {
-      "@id": "collection:affinity-tags",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Peptide and protein tags that give a recombinant protein a defined, reversible binding handle for single-step affinity capture. The set spans the small metal-chelation peptide 6xHis (IMAC), the streptavidin/Strep-Tactin\u2013binding Strep-tag II and Twin-Strep-tag, the FLAG octapeptide (anti-FLAG resin), the S-protein\u2013binding S-tag, the calmodulin-binding peptide (CBP) and streptavidin-binding peptide (SBP) used in tandem-affinity workflows, and the larger fusion-protein handles GST (glutathione resin) and MBP (amylose resin), which double as solubility partners. Each is captured on an immobilised cognate ligand and released under mild, tag-specific conditions (imidazole, desthiobiotin/biotin, competing peptide, glutathione, maltose, or EGTA).",
-      "dcterms:title": "Affinity purification tags",
-      "sbol:displayId": "affinity-tags",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:6xHis"
-        },
-        {
-          "@id": "part:CBP_tag"
-        },
-        {
-          "@id": "part:E-tag"
-        },
-        {
-          "@id": "part:FLAG"
-        },
-        {
-          "@id": "part:GST"
-        },
-        {
-          "@id": "part:His14_tag"
-        },
-        {
-          "@id": "part:MBP"
-        },
-        {
-          "@id": "part:MBP_Thr3_form"
-        },
-        {
-          "@id": "part:Protein_C_tag"
-        },
-        {
-          "@id": "part:S-tag"
-        },
-        {
-          "@id": "part:SBP_tag"
-        },
-        {
-          "@id": "part:Strep_tag"
-        },
-        {
-          "@id": "part:Twin_Strep_tag"
-        },
-        {
-          "@id": "part:Twin_Strep_tag_GGGS3_linker"
-        },
-        {
-          "@id": "part:chitin-binding_domain"
-        }
-      ]
     },
     {
       "@id": "collection:anderson-promoters",
@@ -647,378 +599,6 @@
         },
         {
           "@id": "part:J23119_SpeI"
-        }
-      ]
-    },
-    {
-      "@id": "collection:conjugation-tags",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Tags that form a covalent or enzyme-mediated link to a partner, for irreversible bioconjugation, site-specific labelling, or modular protein assembly. The collection covers the spontaneous isopeptide 'superglue' pairs SpyTag/SpyCatcher (and the faster SpyTag002/003) and the orthogonal SnoopTag/SnoopCatcher; the enzymatic systems AviTag (site-specifically biotinylated by the biotin ligase BirA) and the sortase-A LPETG motif (transpeptidation onto an N-terminal oligoglycine); and the self-labeling protein tag SNAP-tag, which covalently captures O6-benzylguanine\u2013linked probes. These parts are deployed as cognate pairs (tag + catcher/enzyme/substrate).",
-      "dcterms:title": "Conjugation & self-labeling systems",
-      "sbol:displayId": "conjugation-tags",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:A1_tag"
-        },
-        {
-          "@id": "part:AviTag"
-        },
-        {
-          "@id": "part:BirA_substrate_peptide"
-        },
-        {
-          "@id": "part:LPETG_tag"
-        },
-        {
-          "@id": "part:PCV2_Rep_HUH_tag"
-        },
-        {
-          "@id": "part:S6_tag"
-        },
-        {
-          "@id": "part:SNAPf"
-        },
-        {
-          "@id": "part:SnoopCatcher"
-        },
-        {
-          "@id": "part:SnoopTag"
-        },
-        {
-          "@id": "part:SpyCatcher"
-        },
-        {
-          "@id": "part:SpyCatcher002"
-        },
-        {
-          "@id": "part:SpyCatcher003"
-        },
-        {
-          "@id": "part:SpyTag"
-        },
-        {
-          "@id": "part:SpyTag002"
-        },
-        {
-          "@id": "part:SpyTag003"
-        },
-        {
-          "@id": "part:birA"
-        },
-        {
-          "@id": "part:ybbR_tag"
-        }
-      ]
-    },
-    {
-      "@id": "collection:epitope-tags",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Short linear peptide epitopes recognised by a well-characterised monoclonal antibody or nanobody, used to detect, localise, or immunoprecipitate a tagged protein without a native antibody. The collection includes the classical antibody epitopes HA, Myc, FLAG, T7, V5 and VSV-G, the bacteriophage-derived E-tag, the AcV5 tag (a baculovirus GP64 sequence, with low background in plants), and the modern high-affinity nanobody epitopes ALFA-tag, Spot-tag and BC2-tag, several of which support super-resolution imaging through small, single-domain binders with low linkage error. Detection is via the cognate antibody/nanobody; many double as affinity handles on an immobilised binder.",
-      "dcterms:title": "Epitope / detection tags",
-      "sbol:displayId": "epitope-tags",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:1D4_tag"
-        },
-        {
-          "@id": "part:3xFLAG"
-        },
-        {
-          "@id": "part:ALFA_tag"
-        },
-        {
-          "@id": "part:AcV5_tag"
-        },
-        {
-          "@id": "part:BC2_tag"
-        },
-        {
-          "@id": "part:E-tag"
-        },
-        {
-          "@id": "part:FLAG"
-        },
-        {
-          "@id": "part:GCN4_v4_peptide"
-        },
-        {
-          "@id": "part:Glu-Glu_tag"
-        },
-        {
-          "@id": "part:HA"
-        },
-        {
-          "@id": "part:HSV_tag"
-        },
-        {
-          "@id": "part:Myc"
-        },
-        {
-          "@id": "part:Myc_pCMV-Myc"
-        },
-        {
-          "@id": "part:OLLAS_tag"
-        },
-        {
-          "@id": "part:Protein_C_tag"
-        },
-        {
-          "@id": "part:SIINFEKL"
-        },
-        {
-          "@id": "part:Spot_tag"
-        },
-        {
-          "@id": "part:T7_tag"
-        },
-        {
-          "@id": "part:Ty1_tag"
-        },
-        {
-          "@id": "part:V5_tag"
-        },
-        {
-          "@id": "part:VSVG_tag"
-        },
-        {
-          "@id": "part:Xpress_tag"
-        }
-      ]
-    },
-    {
-      "@id": "collection:gateway-att-sites",
-      "@type": "sbol:Collection",
-      "dcterms:description": "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR. MultiSite Gateway adds further specificities (3, 4 and 5) so that several fragments recombine into one vector in a set order; attB4 and attB3 flank the assembled segments of a three-fragment expression clone.",
-      "dcterms:title": "Gateway (lambda-derived) recombinational-cloning att sites",
-      "sbol:displayId": "gateway-att-sites",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:Gateway_attB1"
-        },
-        {
-          "@id": "part:Gateway_attB1_ORFeome"
-        },
-        {
-          "@id": "part:Gateway_attB2"
-        },
-        {
-          "@id": "part:Gateway_attB2_ORFeome"
-        },
-        {
-          "@id": "part:Gateway_attB3"
-        },
-        {
-          "@id": "part:Gateway_attB4"
-        },
-        {
-          "@id": "part:Gateway_attB5"
-        },
-        {
-          "@id": "part:Gateway_attL1"
-        },
-        {
-          "@id": "part:Gateway_attL1_ORFeome"
-        },
-        {
-          "@id": "part:Gateway_attL2"
-        },
-        {
-          "@id": "part:Gateway_attL2_ORFeome"
-        },
-        {
-          "@id": "part:Gateway_attL2_pENTR223"
-        },
-        {
-          "@id": "part:Gateway_attL3"
-        },
-        {
-          "@id": "part:Gateway_attL4"
-        },
-        {
-          "@id": "part:Gateway_attL5"
-        },
-        {
-          "@id": "part:Gateway_attP1"
-        },
-        {
-          "@id": "part:Gateway_attP2"
-        },
-        {
-          "@id": "part:Gateway_attR1"
-        },
-        {
-          "@id": "part:Gateway_attR2"
-        },
-        {
-          "@id": "part:Gateway_attR3"
-        },
-        {
-          "@id": "part:Gateway_attR4"
-        },
-        {
-          "@id": "part:Gateway_attR5"
-        }
-      ]
-    },
-    {
-      "@id": "collection:phage-att-sites",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Phage-borne attP attachment sites from phylogenetically distinct, mutually orthogonal site-specific recombination systems, each recognized by its own dedicated integrase and not cross-reacting with the others: phiC31 attP (Streptomyces phage phiC31; a large serine integrase that needs no host factors and gives highly directional integration), and the tyrosine-integrase attP sites of coliphages lambda, 186 (a P2-family system that also uses the Apl directionality factor), phi80, and HK022 (which use the host integration host factor IHF, and an excisionase for the reverse reaction). Each attP is the phage half of an attP x attB recombination pair; the cognate bacterial attB sites (in the host chromosome, or a pseudo-attB in non-native hosts for phiC31) are being added. The collection also holds the attP/attB pairs of the large serine integrases of mycobacteriophage Bxb1 and lactococcal phage TP901-1, an orthogonal pair widely used in recombinase logic gates and memory circuits. These orthogonal sites are widely used as landing pads for stable, single-copy genomic integration.",
-      "dcterms:title": "Phage attachment sites for chromosomal integration",
-      "sbol:displayId": "phage-att-sites",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:186_attB"
-        },
-        {
-          "@id": "part:186_attP"
-        },
-        {
-          "@id": "part:Bxb1_attB"
-        },
-        {
-          "@id": "part:Bxb1_attP"
-        },
-        {
-          "@id": "part:Bxb1_attP_53bp"
-        },
-        {
-          "@id": "part:Giles_attP"
-        },
-        {
-          "@id": "part:HK022_attB"
-        },
-        {
-          "@id": "part:HK022_attP"
-        },
-        {
-          "@id": "part:L5_attP"
-        },
-        {
-          "@id": "part:TP901-1_attB"
-        },
-        {
-          "@id": "part:TP901-1_attP"
-        },
-        {
-          "@id": "part:lambda_attB"
-        },
-        {
-          "@id": "part:lambda_attP"
-        },
-        {
-          "@id": "part:phi80_attB"
-        },
-        {
-          "@id": "part:phi80_attP"
-        },
-        {
-          "@id": "part:phiBT1_attB"
-        },
-        {
-          "@id": "part:phiBT1_attP"
-        },
-        {
-          "@id": "part:phiC31_attB"
-        },
-        {
-          "@id": "part:phiC31_attB_285bp"
-        },
-        {
-          "@id": "part:phiC31_attB_70bp"
-        },
-        {
-          "@id": "part:phiC31_attP"
-        }
-      ]
-    },
-    {
-      "@id": "collection:protease-cleavage-sites",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Short recognition sequences engineered into the linker between an affinity/solubility tag and the protein of interest so the tag can be removed by a sequence-specific protease after purification, plus the SUMO-specific protease Ulp1. The cleavage sites include TEV (ENLYFQG), HRV 3C/PreScission (LEVLFQGP), thrombin (LVPRGS), enterokinase (DDDDK) and Factor Xa (IEGR); they differ in specificity, the residual N-terminal scar, and off-target propensity. Ulp1 instead recognises the folded SUMO domain rather than a linear motif and cleaves scarlessly.",
-      "dcterms:title": "Protease cleavage sites for tag removal",
-      "sbol:displayId": "protease-cleavage-sites",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:FactorXa_site"
-        },
-        {
-          "@id": "part:HRV3C_site"
-        },
-        {
-          "@id": "part:TEV_site"
-        },
-        {
-          "@id": "part:TVMV_site"
-        },
-        {
-          "@id": "part:Ulp1"
-        },
-        {
-          "@id": "part:enterokinase_site"
-        },
-        {
-          "@id": "part:thrombin_site"
-        }
-      ]
-    },
-    {
-      "@id": "collection:solubility-tags",
-      "@type": "sbol:Collection",
-      "dcterms:description": "Larger protein fusion partners that promote the soluble, correctly folded expression of an otherwise aggregation-prone passenger, typically as an N-terminal fusion later removed by a site-specific protease. The set comprises the E. coli proteins MBP (maltose-binding protein), thioredoxin (Trx), and NusA, the Schistosoma GST, and the ubiquitin-like SUMO (yeast Smt3), whose cognate protease Ulp1 cleaves at the folded SUMO domain to release a native N-terminus. Several of these (MBP, GST) are also affinity handles.",
-      "dcterms:title": "Solubility-enhancing fusion partners",
-      "sbol:displayId": "solubility-tags",
-      "sbol:hasNamespace": {
-        "@id": "https://w3id.org/seqmake/parts/"
-      },
-      "sbol:member": [
-        {
-          "@id": "part:GST"
-        },
-        {
-          "@id": "part:MBP"
-        },
-        {
-          "@id": "part:MBP_Thr3_form"
-        },
-        {
-          "@id": "part:NusA"
-        },
-        {
-          "@id": "part:SUMO"
-        },
-        {
-          "@id": "part:SUMO1_human"
-        },
-        {
-          "@id": "part:SUMO2_human"
-        },
-        {
-          "@id": "part:SUMO3_human"
-        },
-        {
-          "@id": "part:SUMOstar"
-        },
-        {
-          "@id": "part:Trx_tag"
-        },
-        {
-          "@id": "part:bdSUMO"
         }
       ]
     },
@@ -3200,6 +2780,7 @@
       "cat:partType": "tag",
       "cat:slug": "13xMyc",
       "cat:sourceAccession": "NCBI:EU305398",
+      "cat:subtype": "epitope",
       "dcterms:description": "Thirteen Myc tags in a row, for detecting a protein with anti-Myc antibodies. In yeast, PCR-based tagging adds it to the C-terminal end of a protein. The 3xMyc tag is a much shorter version.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:9717241"
@@ -3250,6 +2831,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "186_attB",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:186_attP"
@@ -3321,6 +2903,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "186_attP",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:186_attB"
@@ -4143,6 +3726,10 @@
       "cat:partType": "tag",
       "cat:slug": "1D4_tag",
       "cat:sourceAccession": "UniProt:P02699",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Tag of nine amino acids recognised by the monoclonal antibody Rho 1D4. It is used to detect and purify proteins, including membrane proteins. It works only at the very end of a protein, so put nothing after it.",
       "dcterms:references": [
         {
@@ -4801,6 +4388,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "3xFLAG",
+      "cat:subtype": "epitope",
       "dcterms:description": "Three FLAG tags in a row, made to detect proteins more sensitively than a single FLAG does. Only the last copy is a complete FLAG tag, with an enterokinase site that lets you cut the tag off the front of a protein.",
       "dcterms:references": [
         {
@@ -4852,6 +4440,10 @@
       "cat:partType": "tag",
       "cat:slug": "3xHA",
       "cat:sourceAccession": "NCBI:U54828",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Three HA tags in a row, for detecting or purifying a protein with anti-HA antibodies. Only one or two small amino acids separate the copies. Many expression and tagging vectors carry this version.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:8990184"
@@ -4889,6 +4481,7 @@
       "cat:partType": "tag",
       "cat:slug": "3xHA_no_linkers",
       "cat:sourceAccession": "NCBI:MH383102",
+      "cat:subtype": "epitope",
       "dcterms:description": "Three HA tags joined directly end to end, for detecting a protein with anti-HA antibodies. The more usual 3xHA tag has short linkers between the copies.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6204768"
@@ -5005,6 +4598,7 @@
       "cat:partType": "tag",
       "cat:slug": "3xMyc",
       "cat:sourceAccession": "NCBI:AF252266",
+      "cat:subtype": "epitope",
       "dcterms:description": "Three Myc tags in a row, for detecting a protein with anti-Myc antibodies. The tag comes from the human protein c-Myc.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3915782"
@@ -6064,6 +5658,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "6xHis",
+      "cat:subtype": "purification",
       "dcterms:description": "The His tag: six histidines that let you purify a protein on a nickel or cobalt column. It also works under denaturing conditions, in 8 M urea or 6 M guanidine, which helps with insoluble proteins.",
       "dcterms:references": [
         {
@@ -6559,6 +6154,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "A1_tag",
+      "cat:subtype": "labeling",
       "dcterms:description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein, and has been used in cell lysates and on the surface of live cells. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
       "dcterms:references": [
         {
@@ -9615,6 +9211,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "AAVS1_left_homology_arm",
       "cat:sourceAccession": "NCBI:KM486924",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:AAVS1_right_homology_arm"
       },
@@ -9675,6 +9272,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "AAVS1_right_homology_arm",
       "cat:sourceAccession": "NCBI:KM486924",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:AAVS1_left_homology_arm"
       },
@@ -13952,6 +13550,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "ALFA_tag",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "cat:worksWith": {
         "@id": "part:NbALFA"
       },
@@ -14418,6 +14020,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "AOX1_3_fragment",
       "cat:sourceAccession": "NCBI:AY178045",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:AOX1_promoter"
       },
@@ -14949,6 +14552,7 @@
       "cat:partType": "tag",
       "cat:slug": "APEX2",
       "cat:sourceAccession": "NCBI:AKY00310.1",
+      "cat:subtype": "proximity",
       "dcterms:description": "Tag for finding a protein's neighbours: given biotin-phenol and hydrogen peroxide, it biotinylates nearby proteins within a minute. With diaminobenzidine it also gives contrast for electron microscopy. It was engineered from soybean ascorbate peroxidase.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:25419960"
@@ -18343,6 +17947,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "AcV5_tag",
+      "cat:subtype": "epitope",
       "dcterms:description": "Short tag for detecting a protein with the AcV5 antibody. It is handy in plants, where the antibody shows little reaction with the plant's own proteins. The tag comes from a baculovirus surface protein, and the antibody recognises that protein too, for example in infected insect cells.",
       "dcterms:references": [
         {
@@ -24006,6 +23611,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "AviTag",
+      "cat:subtype": "labeling",
       "cat:worksWith": {
         "@id": "part:birA"
       },
@@ -25170,6 +24776,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "B2RT",
       "cat:sourceAccession": "GenBank:M18274.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:B2_recombinase"
       },
@@ -25518,6 +25125,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "B3RT",
       "cat:sourceAccession": "GenBank:X02608.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:B3_recombinase"
       },
@@ -26340,6 +25948,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "BC2_tag",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Short tag from human beta-catenin that the BC2 nanobody binds tightly. It serves to purify, detect or image a protein, including by super-resolution microscopy. It works at either end of a protein.",
       "dcterms:references": [
         {
@@ -27873,6 +27485,7 @@
       ],
       "cat:partType": "tag",
       "cat:slug": "BioID",
+      "cat:subtype": "proximity",
       "dcterms:description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. Add biotin to the medium and allow about a day for labeling; TurboID, a later version, needs only minutes.",
       "dcterms:references": [
         {
@@ -27932,6 +27545,7 @@
       "cat:partType": "tag",
       "cat:slug": "BioID2",
       "cat:sourceAccession": "GenBank:MQ048429.1",
+      "cat:subtype": "proximity",
       "dcterms:description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin, but labeling still takes many hours.",
       "dcterms:references": [
         {
@@ -28231,6 +27845,7 @@
       "cat:partType": "tag",
       "cat:slug": "BirA_substrate_peptide",
       "cat:sourceAccession": "PDB:2VJ3",
+      "cat:subtype": "labeling",
       "cat:worksWith": {
         "@id": "part:birA"
       },
@@ -28868,6 +28483,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attB",
       "cat:sourceAccession": "GenBank:DQ813651",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:Bxb1_attP"
@@ -28932,6 +28548,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:Bxb1_attB"
@@ -28984,6 +28601,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Bxb1_attP_53bp",
       "cat:sourceAccession": "GenBank:AF271693",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:Bxb1_attB"
@@ -31440,6 +31058,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "CBP_tag",
+      "cat:subtype": "purification",
       "cat:worksWith": {
         "@id": "part:Calmodulin_human"
       },
@@ -35476,6 +35095,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "CLYBL_left_homology_arm",
       "cat:sourceAccession": "NCBI:NC_000013.11",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:CLYBL_right_homology_arm"
       },
@@ -35603,6 +35223,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "CLYBL_right_homology_arm",
       "cat:sourceAccession": "NCBI:NC_000013.11",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:CLYBL_left_homology_arm"
       },
@@ -43426,6 +43047,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_C-intein",
       "cat:sourceAccession": "NCBI:YCW68327.1",
+      "cat:subtype": "split_intein",
       "cat:worksWith": {
         "@id": "part:Cfa_N-intein"
       },
@@ -43599,6 +43221,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Cfa_N-intein",
       "cat:sourceAccession": "NCBI:UZN77785.1",
+      "cat:subtype": "split_intein",
       "cat:worksWith": {
         "@id": "part:Cfa_C-intein"
       },
@@ -54715,6 +54338,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "E-tag",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Short tag for detecting and purifying a protein with an anti-E-tag antibody. It is the tag of the phage-display vector pCANTAB 5E, which adds it to antibody fragments (scFv). A human protein, osteocalcin, contains the same sequence.",
       "dcterms:references": [
         {
@@ -54846,6 +54473,9 @@
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:E2-Crimson_claim_spectra"
+      },
       "cat:host": "any",
       "cat:partType": "fluorescent",
       "cat:slug": "E2-Crimson",
@@ -54917,6 +54547,39 @@
         "E2 Crimson",
         "E2Crimson"
       ]
+    },
+    {
+      "@id": "part:E2-Crimson_claim_spectra",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "fluorescence",
+      "cat:claimValue": "{\"emission_nm\": 646, \"excitation_nm\": 611}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:emissionPeak": 646,
+      "cat:excitationPeak": 611,
+      "cat:sourceQuote": "E2-Crimson has an emission maximum at 646 nm and absorbance and excitation maxima at 611 nm",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceTable": "Table 1",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "choice of laser and filter",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19658435"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19658435"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:E2-Crimson_claim_spectra_provenance"
+      },
+      "rdfs:label": "E2-Crimson has its excitation peak at 611 nm and its emission peak at 646 nm."
+    },
+    {
+      "@id": "part:E2-Crimson_claim_spectra_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "Claude Code",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:E2-Crimson_feature_0",
@@ -55262,6 +54925,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "E2A",
       "cat:sourceAccession": "UniProt:Q66774",
+      "cat:subtype": "2a",
       "dcterms:description": "A 2A peptide, used to make two separate proteins from one mRNA. The ribosome skips one bond near the end of the peptide, which leaves most of it on the first protein. This version comes from a horse virus, equine rhinitis A virus.",
       "dcterms:references": [
         {
@@ -59100,6 +58764,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "ERBV-1_2A",
       "cat:sourceAccession": "GenBank:NC_003983.1",
+      "cat:subtype": "2a",
       "dcterms:description": "Short peptide that lets one yeast mRNA give two separate proteins: the ribosome skips a bond at its end. In baker's yeast it separated them best of 22 such peptides tested. It comes from equine rhinitis B virus; the usual E2A comes from equine rhinitis A virus.",
       "dcterms:references": [
         {
@@ -59607,6 +59272,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "EV_linker",
       "cat:sourceAccession": "GenBank:HL070489",
+      "cat:subtype": "linker",
       "dcterms:description": "Very long, flexible linker that keeps the two fluorescent proteins of a FRET biosensor apart until the sensor closes. It lowers the background signal and so gives a larger response. EKAREV, AKAR3EV and other kinase sensors are built on it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21976697"
@@ -61033,6 +60699,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "F2A",
       "cat:sourceAccession": "UniProt:P03305",
+      "cat:subtype": "2a",
       "dcterms:description": "A 2A peptide, from foot-and-mouth disease virus, used to make two separate proteins from one mRNA. The ribosome skips the last bond, so the peptide stays on the end of the first protein and the second one starts with a proline.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:8112307"
@@ -62334,6 +62001,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "FLAG",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Short tag for detecting and purifying a protein with anti-FLAG antibodies such as M2. You can elute the protein gently with free FLAG peptide. Enterokinase can cut the tag off when it is at the front of the protein.",
       "dcterms:references": [
         {
@@ -62409,6 +62080,7 @@
       },
       "cat:partType": "tag",
       "cat:slug": "FLAG_DYKDDDDA",
+      "cat:subtype": "epitope",
       "dcterms:description": "Form of the FLAG tag with alanine in place of the last lysine, used behind a signal peptide on receptors made in insect cells. Antibody M1 binds it only with calcium and at the free front end; M2 needs neither. It lacks the enterokinase site.",
       "dcterms:references": [
         {
@@ -64002,6 +63674,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "FRT",
       "cat:sourceAccession": "GenBank:J01347",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": [
         {
           "@id": "part:FLP"
@@ -64052,6 +63725,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "FRT_F3",
       "cat:sourceAccession": "GenBank:GU983383",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": [
         {
           "@id": "part:FLP"
@@ -64278,6 +63952,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "FRT_F5",
       "cat:sourceAccession": "GenBank:KC896838",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": [
         {
           "@id": "part:FLP"
@@ -64534,6 +64209,7 @@
       "cat:host": "any",
       "cat:partType": "linker_cleavage",
       "cat:slug": "FactorXa_site",
+      "cat:subtype": "protease_site",
       "dcterms:description": "Cutting site for the protease factor Xa, used to remove a tag from a fusion protein. The enzyme cuts right after the site and leaves no extra amino acids behind. It can also cut inside your protein, so check the product.",
       "dcterms:references": [
         {
@@ -68610,6 +68286,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "G4S3_linker",
       "cat:sourceAccession": "GenBank:MH225468",
+      "cat:subtype": "linker",
       "dcterms:description": "Flexible linker of 15 residues, placed between two fused proteins or protein domains. It is the usual link between the two variable domains of a single-chain antibody. Its DNA is often very repetitive, so give each repeat different codons to make synthesis and PCR easier.",
       "dcterms:references": [
         {
@@ -70811,6 +70488,7 @@
       "cat:partType": "tag",
       "cat:slug": "GB1",
       "cat:sourceAccession": "UniProt:P06654",
+      "cat:subtype": "solubility",
       "dcterms:description": "Small, stable domain fused to the front of a protein to help it stay soluble. It is one of the antibody-binding domains of protein G, from Streptococcus.",
       "dcterms:references": [
         {
@@ -70866,6 +70544,7 @@
       "cat:partType": "tag",
       "cat:slug": "GCN4_v4_peptide",
       "cat:sourceAccession": "UniProt:P03069",
+      "cat:subtype": "epitope",
       "cat:worksWith": {
         "@id": "part:scFv-GCN4_SunTag"
       },
@@ -74820,6 +74499,10 @@
       "cat:partType": "tag",
       "cat:slug": "GST",
       "cat:sourceAccession": "UniProt:P08515",
+      "cat:subtype": [
+        "purification",
+        "solubility"
+      ],
       "dcterms:description": "Purification tag: a GST fusion binds glutathione resin and comes off gently with free glutathione. It is the tag of the pGEX vectors. GST pairs up with itself, which can make your fused protein behave as a dimer or larger.",
       "dcterms:references": [
         {
@@ -76339,6 +76022,7 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attP1"
       },
@@ -76376,6 +76060,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB1_ORFeome",
       "cat:sourceAccession": "GenBank:GQ340758",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attP1"
       },
@@ -76618,6 +76303,7 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attP2"
       },
@@ -76654,6 +76340,7 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB2_ORFeome",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attP2"
       },
@@ -76905,6 +76592,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB3",
       "cat:sourceAccession": "GenBank:HQ699533",
+      "cat:subtype": "gateway",
       "dcterms:description": "Site found at the downstream end of the insert in three-fragment MultiSite Gateway clones, where the order is attB4, attB1, attB2, attB3. It recombines only with other Gateway sites numbered 3.",
       "dcterms:references": [
         {
@@ -76997,6 +76685,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB4",
       "cat:sourceAccession": "GenBank:HQ699536",
+      "cat:subtype": "gateway",
       "dcterms:description": "Site found at the upstream end of the insert in three-fragment MultiSite Gateway clones, where the order is attB4, attB1, attB2, attB3. It recombines only with other Gateway sites numbered 4.",
       "dcterms:references": [
         {
@@ -77094,6 +76783,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attB5",
       "cat:sourceAccession": "GenBank:PP281291",
+      "cat:subtype": "gateway",
       "dcterms:description": "Site left between two joined fragments in MultiSite Gateway clones, for example between a promoter and the gene behind it. It recombines only with other Gateway sites numbered 5.",
       "dcterms:references": [
         {
@@ -77229,6 +76919,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1",
       "cat:sourceAccession": "GenBank:AB209878",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR1"
       },
@@ -77276,6 +76967,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL1_ORFeome",
       "cat:sourceAccession": "GenBank:CU674441",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR1"
       },
@@ -77541,6 +77233,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2",
       "cat:sourceAccession": "GenBank:BD263230",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR2"
       },
@@ -77587,6 +77280,7 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2_ORFeome",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR2"
       },
@@ -77857,6 +77551,7 @@
       "cat:host": "in_vitro",
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL2_pENTR223",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR2"
       },
@@ -78051,6 +77746,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL3",
       "cat:sourceAccession": "GenBank:JN717246",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR3"
       },
@@ -78176,6 +77872,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL4",
       "cat:sourceAccession": "GenBank:JN689239",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR4"
       },
@@ -78301,6 +77998,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attL5",
       "cat:sourceAccession": "GenBank:PP281284",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attR5"
       },
@@ -78434,6 +78132,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP1",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:subtype": "gateway",
       "cat:worksWith": [
         {
           "@id": "part:Gateway_attB1"
@@ -78608,6 +78307,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attP2",
       "cat:sourceAccession": "GenBank:AJ311874",
+      "cat:subtype": "gateway",
       "cat:worksWith": [
         {
           "@id": "part:Gateway_attB2"
@@ -78785,6 +78485,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR1",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:subtype": "gateway",
       "cat:worksWith": [
         {
           "@id": "part:Gateway_attL1"
@@ -78992,6 +78693,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR2",
       "cat:sourceAccession": "GenBank:AF408413",
+      "cat:subtype": "gateway",
       "cat:worksWith": [
         {
           "@id": "part:Gateway_attL2"
@@ -79194,6 +78896,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR3",
       "cat:sourceAccession": "GenBank:AB752378",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attL3"
       },
@@ -79319,6 +79022,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR4",
       "cat:sourceAccession": "GenBank:AB364163",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attL4"
       },
@@ -79444,6 +79148,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Gateway_attR5",
       "cat:sourceAccession": "GenBank:AB752387",
+      "cat:subtype": "gateway",
       "cat:worksWith": {
         "@id": "part:Gateway_attL5"
       },
@@ -80010,6 +79715,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "Giles_attP",
       "cat:sourceAccession": "GenBank:EU203571",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:Giles_integrase"
       },
@@ -80618,6 +80324,7 @@
       "cat:partType": "tag",
       "cat:slug": "Glu-Glu_tag",
       "cat:sourceAccession": "UniProt:P03077",
+      "cat:subtype": "epitope",
       "dcterms:description": "Epitope tag from the middle T antigen of mouse polyomavirus, recognised by anti-Glu-Glu antibodies. It has been used at either end of a protein and inside it. Some versions have extra glutamates in front, as in EEEEYMPME.",
       "dcterms:references": [
         {
@@ -85395,6 +85102,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "HA",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Short tag from the flu virus protein hemagglutinin, for detecting or purifying a protein with anti-HA antibodies such as 12CA5. In cells undergoing apoptosis the tag can be cut, and the antibodies then no longer see it.",
       "dcterms:references": [
         {
@@ -91453,6 +91164,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attB",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:HK022_attP"
@@ -91524,6 +91236,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "HK022_attP",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:HK022_attB"
@@ -92352,6 +92065,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "HO_3_homology_arm_YTK",
       "cat:sourceAccession": "NCBI:NC_001136.10",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:HO_5_homology_arm_YTK"
       },
@@ -92484,6 +92198,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "HO_5_homology_arm_YTK",
       "cat:sourceAccession": "NCBI:NC_001136.10",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:HO_3_homology_arm_YTK"
       },
@@ -92616,6 +92331,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "HO_downstream_homology_arm_HO-poly-HO",
       "cat:sourceAccession": "GenBank:AF324727",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:HO_upstream_homology_arm_HO-poly-HO"
       },
@@ -92743,6 +92459,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "HO_upstream_homology_arm_HO-poly-HO",
       "cat:sourceAccession": "GenBank:AF324727",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:HO_downstream_homology_arm_HO-poly-HO"
       },
@@ -93166,6 +92883,7 @@
       "cat:host": "any",
       "cat:partType": "linker_cleavage",
       "cat:slug": "HRV3C_site",
+      "cat:subtype": "protease_site",
       "cat:worksWith": {
         "@id": "part:HRV_3C_protease"
       },
@@ -95191,6 +94909,7 @@
       "cat:partType": "tag",
       "cat:slug": "HSV_tag",
       "cat:sourceAccession": "UniProt:Q69091",
+      "cat:subtype": "epitope",
       "dcterms:description": "Short tag from a herpes simplex virus surface protein, for detecting a protein with an anti-HSV-tag antibody. Bacterial expression vectors carry it at the end of the protein.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:2467994"
@@ -96277,6 +95996,7 @@
       "cat:partType": "tag",
       "cat:slug": "HaloTag",
       "cat:sourceAccession": "NCBI:ADN27525.1",
+      "cat:subtype": "labeling",
       "dcterms:description": "Protein tag that bonds permanently to synthetic ligands carrying a chloroalkane, such as dyes for imaging. One fusion can therefore be labelled in living cells, in fixed cells or in solution, with the ligand you choose.",
       "dcterms:references": [
         {
@@ -97493,6 +97213,7 @@
       "cat:partType": "tag",
       "cat:slug": "His14_tag",
       "cat:sourceAccession": "PDB:8PPT",
+      "cat:subtype": "purification",
       "dcterms:description": "Affinity tag of fourteen histidines in four groups, for purification on nickel beads. It often stands in front of a SUMO or NEDD8 domain, so that a protease can remove the whole tag.",
       "dcterms:references": [
         {
@@ -106488,6 +106209,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "KDRT",
       "cat:sourceAccession": "GenBank:X03961.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:KD_recombinase"
       },
@@ -110501,6 +110223,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "L5_attP",
       "cat:sourceAccession": "GenBank:Z18946",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:L5_integrase"
       },
@@ -113190,6 +112913,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "LPETG_tag",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:sortase_A"
       },
@@ -121484,6 +121208,10 @@
       "cat:partType": "tag",
       "cat:slug": "MBP",
       "cat:sourceAccession": "UniProt:P0AEX9",
+      "cat:subtype": [
+        "purification",
+        "solubility"
+      ],
       "dcterms:description": "Fusion tag from E. coli that helps proteins stay soluble and purifies them on amylose resin, with maltose to elute. It lacks its natural secretion signal, so the fusion stays in the cytoplasm. To cut it off, you need a protease site after it.",
       "dcterms:references": [
         {
@@ -121545,6 +121273,10 @@
       "cat:partType": "tag",
       "cat:slug": "MBP_Thr3_form",
       "cat:sourceAccession": "UniProt:P0AEX9",
+      "cat:subtype": [
+        "purification",
+        "solubility"
+      ],
       "dcterms:description": "Fusion tag that helps proteins stay soluble and purifies them on amylose resin. It is the maltose-binding protein of many His-MBP vectors and differs from the main MBP form by one amino acid near the start.",
       "dcterms:references": [
         {
@@ -127514,6 +127246,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Mtu_RecA_mini-intein_CM",
       "cat:sourceAccession": "NCBI:AVC16388.1",
+      "cat:subtype": "intein",
       "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. It cuts 20 to 40 times faster at pH 6.0 than at pH 8.5, so purify at pH 8.5 and lower the pH to release the protein.",
       "dcterms:references": [
         {
@@ -127743,6 +127476,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Mxe_GyrA_mini-intein",
       "cat:sourceAccession": "UniProt:P72065",
+      "cat:subtype": "intein",
       "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Fused behind the target with a chitin-binding domain, it releases the target when a thiol such as DTT is added. The released protein carries a reactive thioester for ligation.",
       "dcterms:references": [
         {
@@ -128050,6 +127784,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Myc",
+      "cat:subtype": "epitope",
       "dcterms:description": "Small epitope tag from the human c-Myc protein, for detecting or pulling down a fusion with an antibody such as 9E10. On Western blots, 9E10's signal depends strongly on the sequence next to the tag; antibodies 4A6 and 9B11 are much less sensitive to it.",
       "dcterms:references": [
         {
@@ -128214,6 +127949,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Myc_pCMV-Myc",
+      "cat:subtype": "epitope",
       "dcterms:description": "Myc epitope tag as the pCMV-Myc vectors put it at the start of a protein. Methionine stands where the usual tag has glutamate. Antibody 9E10 should still bind, as it needs only the last eight residues.",
       "dcterms:references": [
         {
@@ -128411,6 +128147,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1",
       "cat:sourceAccession": "GenBank:AF238307",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:IntN1"
       },
@@ -128526,6 +128263,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU1_attN1_pNBU1",
       "cat:sourceAccession": "GenBank:MN991282",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:IntN1"
       },
@@ -128725,6 +128463,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2",
       "cat:sourceAccession": "GenBank:AF251288",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:IntN2"
       },
@@ -128838,6 +128577,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NBU2_attN2_pNBU2",
       "cat:sourceAccession": "GenBank:MN991275",
+      "cat:subtype": "att",
       "cat:worksWith": {
         "@id": "part:IntN2_pNBU2"
       },
@@ -130136,6 +129876,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NS1_left_homology_arm_S_elongatus",
       "cat:sourceAccession": "GenBank:KM017930",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:NS1_right_homology_arm_S_elongatus"
       },
@@ -130274,6 +130015,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NS1_right_homology_arm_S_elongatus",
       "cat:sourceAccession": "GenBank:KM017930",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:NS1_left_homology_arm_S_elongatus"
       },
@@ -130412,6 +130154,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NS2_left_homology_arm_S_elongatus",
       "cat:sourceAccession": "GenBank:KM017924",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:NS2_right_homology_arm_S_elongatus"
       },
@@ -130550,6 +130293,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "NS2_right_homology_arm_S_elongatus",
       "cat:sourceAccession": "GenBank:KM017924",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:NS2_left_homology_arm_S_elongatus"
       },
@@ -132607,6 +132351,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_C-intein",
       "cat:sourceAccession": "UniProt:B2J821",
+      "cat:subtype": "split_intein",
       "cat:worksWith": {
         "@id": "part:Npu_DnaE_N-intein"
       },
@@ -132784,6 +132529,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Npu_DnaE_N-intein",
       "cat:sourceAccession": "UniProt:B2J066",
+      "cat:subtype": "split_intein",
       "cat:worksWith": {
         "@id": "part:Npu_DnaE_C-intein"
       },
@@ -133058,6 +132804,7 @@
       "cat:partType": "tag",
       "cat:slug": "NusA",
       "cat:sourceAccession": "UniProt:P0AFF6",
+      "cat:subtype": "solubility",
       "dcterms:description": "E. coli protein used as a fusion tag to keep difficult proteins soluble. It improves solubility about as well as MBP, but does not purify the fusion by itself, so it can be combined with a His tag.",
       "dcterms:references": [
         {
@@ -134931,6 +134678,7 @@
       "cat:partType": "tag",
       "cat:slug": "OLLAS_tag",
       "cat:sourceAccession": "NCBI:ABV21334.1",
+      "cat:subtype": "epitope",
       "dcterms:description": "Epitope tag recognised by the rat antibody OLLA-2 (L2). It works at either end of a protein or inside it. On Western blots, OLLA-2 detected it with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 detected their own tags.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:18054954"
@@ -138335,6 +138083,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "P2A",
       "cat:sourceAccession": "UniProt:Q99FK2",
+      "cat:subtype": "2a",
       "dcterms:description": "Lets one mRNA make two separate proteins: placed in frame between them, it makes the ribosome skip one peptide bond. Of four 2A peptides compared in human cells, zebrafish and mice, it separated the proteins most completely. Some of the product can still stay joined.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21602908"
@@ -140018,6 +139767,7 @@
       "cat:partType": "tag",
       "cat:slug": "PCV2_Rep_HUH_tag",
       "cat:sourceAccession": "NCBI:CAF25171.1",
+      "cat:subtype": "covalent",
       "dcterms:description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. The buffer must contain magnesium or manganese, and no EDTA. Fused to Cas9, it holds the DNA repair template at the cut site.",
       "dcterms:references": [
         {
@@ -158806,6 +158556,7 @@
       "cat:partType": "tag",
       "cat:slug": "Protein_A_B_domain",
       "cat:sourceAccession": "UniProt:P38507",
+      "cat:subtype": "purification",
       "dcterms:description": "Natural antibody-binding domain of Staphylococcus aureus protein A, 58 residues long. Proteins fused to it bind IgG. The synthetic Z domain was made from it by changing two residues.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3507693"
@@ -158854,6 +158605,7 @@
       "cat:partType": "tag",
       "cat:slug": "Protein_A_Z_domain",
       "cat:sourceAccession": "NCBI:M74186",
+      "cat:subtype": "purification",
       "dcterms:description": "Synthetic antibody-binding domain, based on the B domain of Staphylococcus aureus protein A. Proteins fused to it are captured on IgG resin. Two copies in a row (ZZ) form the protein A half of the TAP tag used in tandem affinity purification.",
       "dcterms:references": [
         {
@@ -158966,6 +158718,7 @@
       "cat:partType": "tag",
       "cat:slug": "Protein_A_tag",
       "cat:sourceAccession": "UniProt:P02976",
+      "cat:subtype": "purification",
       "dcterms:description": "Natural antibody-binding domains of Staphylococcus aureus protein A, used as a purification tag. Fusion proteins are captured on IgG resin. The Z domain is a synthetic version of one of these domains.",
       "dcterms:references": [
         {
@@ -159170,6 +158923,10 @@
       "cat:partType": "tag",
       "cat:slug": "Protein_C_tag",
       "cat:sourceAccession": "UniProt:P04070",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Epitope tag from human protein C, for detecting and purifying proteins with the antibody HPC4. The antibody holds it only when calcium is present, so the binding buffer must contain calcium.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:2447082"
@@ -170609,6 +170366,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "RSRT",
       "cat:sourceAccession": "GenBank:X02398.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:R_recombinase"
       },
@@ -174943,6 +174701,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "S-tag",
+      "cat:subtype": "purification",
       "dcterms:description": "Small tag from bovine ribonuclease A that binds tightly to a partner called S-protein. Fusions can be purified on immobilized S-protein. They can also be detected in a gel, because tag and S-protein together form an active ribonuclease.",
       "dcterms:references": [
         {
@@ -175421,6 +175180,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "S6_tag",
+      "cat:subtype": "labeling",
       "cat:worksWith": {
         "@id": "part:Sfp"
       },
@@ -178172,6 +177932,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SBP_tag",
+      "cat:subtype": "purification",
       "cat:worksWith": [
         {
           "@id": "part:core_streptavidin"
@@ -179899,6 +179660,7 @@
       "cat:partType": "tag",
       "cat:slug": "SIINFEKL",
       "cat:sourceAccession": "UniProt:P01012",
+      "cat:subtype": "epitope",
       "dcterms:description": "T-cell epitope from chicken ovalbumin, fused to a protein to follow how cells present it. Mouse H-2Kb displays the peptide, and the antibody 25-D1.16 sees the two together on the cell surface. Cells without H-2Kb do not show it.",
       "dcterms:references": [
         {
@@ -180225,6 +179987,7 @@
       "cat:partType": "tag",
       "cat:slug": "SNAP-tag2",
       "cat:sourceAccession": "NCBI:YGX98609.1",
+      "cat:subtype": "labeling",
       "dcterms:description": "Self-labelling tag that bonds covalently to a dye given to the cells. It was made from SNAP-tag to react about a hundred times faster. With dyes that light up on binding, it is also brighter than SNAPf in cells.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:40610720"
@@ -180348,6 +180111,7 @@
       "cat:partType": "tag",
       "cat:slug": "SNAP26m",
       "cat:sourceAccession": "NCBI:ATJ25926.1",
+      "cat:subtype": "labeling",
       "dcterms:description": "The earlier SNAP-tag: it bonds covalently to benzylguanine compounds, so a dye attached to them ends up on your protein. The later SNAPf uses the same compounds and reacts up to ten times faster.",
       "dcterms:references": [
         {
@@ -180481,6 +180245,7 @@
       "cat:partType": "tag",
       "cat:slug": "SNAPf",
       "cat:sourceAccession": "NCBI:AQS79233.1",
+      "cat:subtype": "labeling",
       "dcterms:description": "Self-labelling tag: it bonds covalently to benzylguanine compounds, so a dye or other probe attached to them ends up on your protein. It reacts up to ten times faster than the earlier SNAP26m. It was engineered from a human DNA repair protein.",
       "dcterms:references": [
         {
@@ -182991,6 +182756,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMO",
       "cat:sourceAccession": "UniProt:Q12306",
+      "cat:subtype": "solubility",
       "cat:worksWith": {
         "@id": "part:Ulp1"
       },
@@ -183059,6 +182825,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMO1_human",
       "cat:sourceAccession": "UniProt:P63165",
+      "cat:subtype": "solubility",
       "dcterms:description": "Human SUMO1 in its mature form, ready to be attached to other proteins, for example in E. coli that also makes the human SUMO enzymes. A shorter form serves as a tag in front of proteins. The human protease SENP1 cuts after the final two glycines.",
       "dcterms:references": [
         {
@@ -183196,6 +182963,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMO2_human",
       "cat:sourceAccession": "UniProt:P61956",
+      "cat:subtype": "solubility",
       "dcterms:description": "Human SUMO2 in its mature form, ready to be attached to other proteins. Some E. coli vectors use it, often without its first residues, as a removable tag that the human protease SENP2 cuts off. It is almost identical to human SUMO3.",
       "dcterms:references": [
         {
@@ -183335,6 +183103,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMO3_human",
       "cat:sourceAccession": "UniProt:P55854",
+      "cat:subtype": "solubility",
       "dcterms:description": "Human SUMO3 in its mature form, used as a removable tag in front of proteins made in E. coli. The human protease SENP2 cuts it off. It is almost identical to human SUMO2.",
       "dcterms:references": [
         {
@@ -183699,6 +183468,7 @@
       "cat:partType": "tag",
       "cat:slug": "SUMOstar",
       "cat:sourceAccession": "NCBI:AKC92819.1",
+      "cat:subtype": "solubility",
       "dcterms:description": "Yeast SUMO tag changed so that the SUMO proteases of insect cells no longer cut it. Use it to express fusions in insect or mammalian cells, then remove it with SUMOstar protease, a matching mutant of Ulp1. In yeast part of the fusion is still cut.",
       "dcterms:references": [
         {
@@ -188679,6 +188449,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Sce_VMA1_intein",
       "cat:sourceAccession": "UniProt:P17255",
+      "cat:subtype": "intein",
       "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Fused behind the target with a chitin-binding domain, it stays on a chitin column while DTT releases the target protein.",
       "dcterms:references": [
         {
@@ -190044,6 +189815,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "SloxP",
       "cat:sourceAccession": "GenBank:FW590105.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:SCre"
       },
@@ -190278,6 +190050,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SnoopCatcher",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SnoopTag"
       },
@@ -190602,6 +190375,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SnoopTag",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SnoopCatcher"
       },
@@ -193811,6 +193585,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Spot_tag",
+      "cat:subtype": "epitope",
       "dcterms:description": "Short epitope tag that the BC2 nanobody binds very tightly, used for detection, microscopy and pull-downs. It was improved from a stretch of human beta-catenin, the BC2-tag, which the same nanobody binds less tightly.",
       "dcterms:references": [
         {
@@ -194044,6 +193819,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SpyCatcher",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyTag"
       },
@@ -194105,6 +193881,7 @@
       "cat:partType": "tag",
       "cat:slug": "SpyCatcher002",
       "cat:sourceAccession": "NCBI:ATN39888.1",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyTag002"
       },
@@ -194455,6 +194232,7 @@
       "cat:partType": "tag",
       "cat:slug": "SpyCatcher003",
       "cat:sourceAccession": "NCBI:QGX07219.1",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyTag003"
       },
@@ -195072,6 +194850,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SpyTag",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyCatcher"
       },
@@ -195153,6 +194932,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SpyTag002",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyCatcher002"
       },
@@ -195558,6 +195338,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "SpyTag003",
+      "cat:subtype": "covalent",
       "cat:worksWith": {
         "@id": "part:SpyCatcher003"
       },
@@ -196754,6 +196535,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Ssp_DnaB_mini-intein",
       "cat:sourceAccession": "UniProt:Q55418",
+      "cat:subtype": "intein",
       "dcterms:description": "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. It cuts best between pH 6.0 and 7.5. With a chitin-binding domain in front, it lets a target protein be purified without a protease.",
       "dcterms:references": [
         {
@@ -197877,6 +197659,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Strep_tag",
+      "cat:subtype": "purification",
       "cat:worksWith": [
         {
           "@id": "part:core_streptavidin"
@@ -199116,6 +198899,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "T2A",
       "cat:sourceAccession": "UniProt:Q6A561",
+      "cat:subtype": "2a",
       "dcterms:description": "Lets one mRNA make two separate proteins: placed in frame between them, it makes the ribosome end the first and start the second without joining them. The separation is not complete. In three human cell lines P2A did better, E2A and F2A less well.",
       "dcterms:references": [
         {
@@ -200969,6 +200753,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "T7_tag",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Epitope tag from the start of the capsid protein of phage T7, used to detect or purify a protein with the T7 tag antibody. It is a peptide, not to be confused with the T7 promoter or terminator, which are DNA signals.",
       "dcterms:references": [
         {
@@ -202110,6 +201898,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "TATAlox",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -203684,6 +203473,7 @@
       "cat:host": "any",
       "cat:partType": "linker_cleavage",
       "cat:slug": "TEV_site",
+      "cat:subtype": "protease_site",
       "cat:worksWith": {
         "@id": "part:TEV_protease_S219V"
       },
@@ -203744,6 +203534,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "TEV_site_ENLYFQS",
       "cat:sourceAccession": "UniProt:P04517",
+      "cat:subtype": "protease_site",
       "cat:worksWith": {
         "@id": "part:TEV_protease_S219V"
       },
@@ -204472,6 +204263,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attB",
       "cat:sourceAccession": "GenBank:Y15043",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:TP901-1_attP"
@@ -204566,6 +204358,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "TP901-1_attP",
       "cat:sourceAccession": "GenBank:L19215",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:TP901-1_attB"
@@ -208728,6 +208521,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "TVMV_site",
       "cat:sourceAccession": "UniProt:P09814",
+      "cat:subtype": "protease_site",
       "cat:worksWith": {
         "@id": "part:TVMV_protease"
       },
@@ -218072,6 +217866,7 @@
       "cat:partType": "tag",
       "cat:slug": "Trx_tag",
       "cat:sourceAccession": "UniProt:P0AA25",
+      "cat:subtype": "solubility",
       "dcterms:description": "E. coli thioredoxin, fused in front of a recombinant protein to keep it soluble in the bacterial cytoplasm. It tolerates heat, and some fusions can be released from the cells by osmotic shock, which helps purification.",
       "dcterms:references": [
         {
@@ -218950,6 +218745,7 @@
       "cat:partType": "tag",
       "cat:slug": "TurboID",
       "cat:sourceAccession": "GenBank:MW467978.1",
+      "cat:subtype": "proximity",
       "dcterms:description": "Engineered biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to nearby proteins within about 10 minutes of adding biotin, much faster than BioID. It also labels to some extent before biotin is added; miniTurbo and ultraID do so less.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:30125270"
@@ -219478,6 +219274,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Twin_Strep_tag",
+      "cat:subtype": "purification",
       "cat:worksWith": [
         {
           "@id": "part:core_streptavidin"
@@ -219550,6 +219347,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Twin_Strep_tag_GGGS3_linker",
+      "cat:subtype": "purification",
       "cat:worksWith": [
         {
           "@id": "part:core_streptavidin"
@@ -220063,6 +219861,7 @@
       "cat:partType": "tag",
       "cat:slug": "Ty1_tag",
       "cat:sourceAccession": "NCBI:QDA77238.1",
+      "cat:subtype": "epitope",
       "dcterms:description": "Epitope tag of ten residues, recognised by the mouse antibody BB2. It serves for Western blots, imaging and immunoprecipitation, for example in trypanosomes, for which it was introduced, and in Toxoplasma.",
       "dcterms:references": [
         {
@@ -221326,6 +221125,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "URA3_3_homology_arm_YTK",
       "cat:sourceAccession": "NCBI:NC_001137.3",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:URA3_5_homology_arm_YTK"
       },
@@ -221414,6 +221214,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "URA3_5_homology_arm_YTK",
       "cat:sourceAccession": "NCBI:NC_001137.3",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:URA3_3_homology_arm_YTK"
       },
@@ -222803,6 +222604,10 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "V5_tag",
+      "cat:subtype": [
+        "epitope",
+        "purification"
+      ],
       "dcterms:description": "Epitope tag from simian virus 5, for detecting and purifying proteins with an antibody such as SV5-Pk1. On the cell surface it resists trypsin, but Accutase and papain cut it within minutes. Chemical fixation weakens its recognition by SV5-Pk1.",
       "dcterms:references": [
         {
@@ -223976,6 +223781,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "VSVG_tag",
+      "cat:subtype": "epitope",
       "dcterms:description": "Epitope tag from the tail of the vesicular stomatitis virus glycoprotein (VSV-G), recognised by the antibody P5D4. It is only a short piece, not the whole envelope protein used to package lentiviral vectors.",
       "dcterms:references": [
         {
@@ -226705,6 +226511,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "VloxP",
       "cat:sourceAccession": "GenBank:FW590102.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:VCre"
       },
@@ -227445,6 +227252,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "Whitlow_218_linker",
       "cat:sourceAccession": "GenBank:HM852952",
+      "cat:subtype": "linker",
       "dcterms:description": "Linker of 18 residues that joins the two variable domains of a single-chain antibody. Many chimeric antigen receptors carry it, among them receptors built on the CD19 antibody FMC63. Antibodies against the linker itself can detect cells that carry such a receptor.",
       "dcterms:references": [
         {
@@ -228251,6 +228059,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "XTEN80_linker",
       "cat:sourceAccession": "GenBank:PY104378",
+      "cat:subtype": "linker",
       "dcterms:description": "Linker of 80 amino acids placed between two fused proteins, as between the methyltransferase domains and dCas9 in CRISPRoff. It is based on XTEN, a long unstructured polypeptide. The 16-residue XTEN linker of base editors is a different, shorter sequence.",
       "dcterms:references": [
         {
@@ -228344,6 +228153,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "XTEN_linker",
       "cat:sourceAccession": "GenBank:OM472563",
+      "cat:subtype": "linker",
       "dcterms:description": "Linker placed between two fused proteins. Cas9 base editors use it between the deaminase and Cas9. It is based on XTEN, a long unstructured polypeptide made to extend the life of protein drugs in blood.",
       "dcterms:references": [
         {
@@ -228398,6 +228208,7 @@
       "cat:partType": "linker_cleavage",
       "cat:slug": "XTEN_linker_32aa",
       "cat:sourceAccession": "GenBank:OM472563",
+      "cat:subtype": "linker",
       "dcterms:description": "Linker of 32 residues between the deaminase and Cas9 of many base editors. It is the 16-residue XTEN linker with two SGGS repeats on each side. A cytosine base editor with it edited as well as, or slightly better than, one with the shorter linker, depending on the site.",
       "dcterms:references": [
         {
@@ -228773,6 +228584,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "Xpress_tag",
+      "cat:subtype": "epitope",
       "dcterms:description": "Epitope tag recognised by the anti-Xpress antibody, found after a His-tag and the T7 tag at the start of proteins made from some vectors. Enterokinase cuts right after it and so removes all three. It resembles the FLAG tag but differs at two residues.",
       "dcterms:references": [
         {
@@ -234574,6 +234386,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "amyE_back_homology_arm",
       "cat:sourceAccession": "GenBank:AL009126",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:amyE_front_homology_arm"
       },
@@ -234656,6 +234469,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "amyE_back_homology_arm_pDG1662",
       "cat:sourceAccession": "GenBank:U46197",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:amyE_front_homology_arm"
       },
@@ -234841,6 +234655,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "amyE_front_homology_arm",
       "cat:sourceAccession": "GenBank:U46197",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": [
         {
           "@id": "part:amyE_back_homology_arm"
@@ -237769,6 +237584,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "baculovirus_ORF1629_recombination_region",
       "cat:sourceAccession": "GenBank:EF372394",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:baculovirus_lef2_ORF603_recombination_region"
       },
@@ -237956,6 +237772,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "baculovirus_lef2_ORF603_recombination_region",
       "cat:sourceAccession": "NCBI:EF372394",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:baculovirus_ORF1629_recombination_region"
       },
@@ -238631,6 +238448,7 @@
       "cat:partType": "tag",
       "cat:slug": "bdSUMO",
       "cat:sourceAccession": "UniProt:I1HUL5",
+      "cat:subtype": "solubility",
       "cat:worksWith": {
         "@id": "part:bdSENP1"
       },
@@ -246961,6 +246779,7 @@
       "cat:partType": "tag",
       "cat:slug": "chitin-binding_domain",
       "cat:sourceAccession": "UniProt:P20533",
+      "cat:subtype": "purification",
       "dcterms:description": "Purification tag that holds a protein on a chitin column. It is usually joined to a self-cutting intein, so that adding a thiol such as DTT releases your protein without the tag. It comes from a bacterial chitinase.",
       "dcterms:references": [
         {
@@ -255172,6 +254991,7 @@
       "cat:partType": "tag",
       "cat:slug": "ecDHFR",
       "cat:sourceAccession": "UniProt:P0ABQ4",
+      "cat:subtype": "labeling",
       "dcterms:description": "E. coli enzyme used as a labelling tag in mammalian cells: it binds dyes linked to trimethoprim, with little background. Fused to your protein, it lets you add the dye of your choice. The form that destabilises its fusion partner is ecDHFR DD.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:15782216"
@@ -256384,6 +256204,7 @@
       "cat:host": "any",
       "cat:partType": "linker_cleavage",
       "cat:slug": "enterokinase_site",
+      "cat:subtype": "protease_site",
       "dcterms:description": "Cutting site for the protease enterokinase, used to remove a tag from the front of a protein. The enzyme cuts right after the site and leaves no extra amino acids. It sometimes cuts elsewhere, so check your product.",
       "dcterms:references": [
         {
@@ -276541,6 +276362,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attB",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:lambda_attP"
@@ -276612,6 +276434,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "lambda_attP",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:lambda_attB"
@@ -278429,6 +278252,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "lox2272",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -278629,6 +278453,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "lox511",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -278908,6 +278733,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "lox5171",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -279179,6 +279005,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "lox66",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": [
         {
           "@id": "part:Cre"
@@ -279430,6 +279257,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "lox71",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": [
         {
           "@id": "part:Cre"
@@ -279681,6 +279509,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "loxN",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -279940,6 +279769,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "loxP",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Cre"
       },
@@ -292176,6 +292006,7 @@
       "cat:partType": "tag",
       "cat:slug": "microID",
       "cat:sourceAccession": "GenBank:MQ048429.1",
+      "cat:subtype": "proximity",
       "dcterms:description": "Shortened BioID2 for finding the neighbors of a protein in living cells. It labels nearby proteins within 10 minutes of adding biotin, when BioID2 has hardly started. Described by one lab so far; ultraID is its more active form.",
       "dcterms:references": [
         {
@@ -292917,6 +292748,7 @@
       "cat:partType": "tag",
       "cat:slug": "miniTurbo",
       "cat:sourceAccession": "UniParc:UPI004B956B44",
+      "cat:subtype": "proximity",
       "dcterms:description": "Biotin ligase for proximity labelling: it tags the neighbours of your protein within about 10 minutes of adding biotin. It is the smaller sibling of TurboID, without the N-terminal domain.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:30125270"
@@ -298355,6 +298187,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "nox",
       "cat:sourceAccession": "GenBank:NC_015156.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Nigri"
       },
@@ -315905,6 +315738,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attB",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phi80_attP"
@@ -315976,6 +315810,7 @@
       },
       "cat:partType": "recombination_site",
       "cat:slug": "phi80_attP",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phi80_attB"
@@ -316695,6 +316530,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attB",
       "cat:sourceAccession": "GenBank:PX209995",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiBT1_attP"
@@ -316914,6 +316750,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiBT1_attP",
       "cat:sourceAccession": "GenBank:AJ550940",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiBT1_attB"
@@ -317307,6 +317144,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiC31_attP"
@@ -317353,6 +317191,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_285bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiC31_attP"
@@ -317479,6 +317318,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attB_70bp",
       "cat:sourceAccession": "GenBank:X60952",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiC31_attP"
@@ -317647,6 +317487,7 @@
       "cat:host": "any",
       "cat:partType": "recombination_site",
       "cat:slug": "phiC31_attP",
+      "cat:subtype": "att",
       "cat:worksWith": [
         {
           "@id": "part:phiC31_attB"
@@ -326561,6 +326402,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "rox",
       "cat:sourceAccession": "GenBank:AY753669",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Dre"
       },
@@ -331458,6 +331300,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "slr0168_left_homology_arm",
       "cat:sourceAccession": "GenBank:AJ251839",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:slr0168_right_homology_arm"
       },
@@ -331595,6 +331438,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "slr0168_right_homology_arm",
       "cat:sourceAccession": "GenBank:AJ251839",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:slr0168_left_homology_arm"
       },
@@ -339517,6 +339361,7 @@
       "cat:host": "any",
       "cat:partType": "linker_cleavage",
       "cat:slug": "thrombin_site",
+      "cat:subtype": "protease_site",
       "dcterms:description": "Cutting site for the protease thrombin, used to remove a tag from a purified protein. Two residues, Gly-Ser, stay on the released protein. Check the product after cutting: thrombin can also cut at other sites in a protein.",
       "dcterms:references": [
         {
@@ -342151,6 +341996,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "ttTi5605_left_homology_arm",
       "cat:sourceAccession": "NCBI:NC_003280.10",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:ttTi5605_right_homology_arm"
       },
@@ -342314,6 +342160,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "ttTi5605_right_homology_arm",
       "cat:sourceAccession": "NCBI:NC_003280.10",
+      "cat:subtype": "homology_arm",
       "cat:worksWith": {
         "@id": "part:ttTi5605_left_homology_arm"
       },
@@ -342549,6 +342396,7 @@
       ],
       "cat:partType": "tag",
       "cat:slug": "ultraID",
+      "cat:subtype": "proximity",
       "dcterms:description": "Small, fast biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it labels nearby proteins within 10 minutes of adding biotin. Its speed is close to that of TurboID, with less labeling before biotin is added.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:35788163"
@@ -343935,6 +343783,7 @@
       "cat:partType": "recombination_site",
       "cat:slug": "vox",
       "cat:sourceAccession": "GenBank:NZ_ACZN01000014.1",
+      "cat:subtype": "recombinase_site",
       "cat:worksWith": {
         "@id": "part:Vika"
       },
@@ -345614,6 +345463,7 @@
       "cat:host": "any",
       "cat:partType": "tag",
       "cat:slug": "ybbR_tag",
+      "cat:subtype": "labeling",
       "cat:worksWith": {
         "@id": "part:Sfp"
       },

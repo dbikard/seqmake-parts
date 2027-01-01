@@ -1,7 +1,7 @@
 export const meta = {
   name: 'review-part',
   description: 'Review part pages (description, notes, sequence_source, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by tools/apply_review.py.',
-  whenToUse: 'To review the text of one or more parts against the agreed criteria (REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, date, parts_reviewed, findings} to proposals/part-review/<date>-<name>.findings.json, run `python tools/apply_review.py --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python tools/check_all.py`. Findings on proposed criteria are reported, not applied.',
+  whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, date, parts_reviewed, findings} in a file outside the repository, run `python tools/apply_review.py --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python tools/check_all.py`. Findings on proposed criteria are reported, not applied.',
   phases: [
     { title: 'Precheck', detail: 'tools/review_text.py for the mechanical findings' },
     { title: 'Review', detail: 'one read-only reviewer per part against every criterion' },
@@ -34,7 +34,7 @@ const PART_RESULT = {
   properties: { part: { type: 'string' }, findings: { type: 'array', items: FINDING } },
 }
 
-const REVIEW_PROMPT = (slug) => `You review one part page of a public DNA parts catalog. Read REVIEW.md, then
+const REVIEW_PROMPT = (slug) => `You review one part page of a public DNA parts catalog. Read guides/REVIEW.md, then
 schema/review_criteria.json: every criterion, agreed and proposed, with its fields, rule and examples.
 
 PART: ${slug}
@@ -66,7 +66,7 @@ const results = await parallel(
 
 const findings = results.filter(Boolean).flatMap((r) => r.findings || [])
 const tally = findings.reduce((m, f) => ((m[f.criterion] = (m[f.criterion] || 0) + 1), m), {})
-log('Next: save this result as proposals/part-review/<date>-<name>.findings.json, then ' +
+log('Next: save this result in a file outside the repository, then ' +
     'python tools/apply_review.py --findings <file> (dry run) and --write, then python tools/check_all.py.')
 return {
   criteria_version: '1.0.0',
