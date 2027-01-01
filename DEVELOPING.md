@@ -48,10 +48,14 @@ The modules beside it then prepare what the page says:
 | `stretches.py` | what no part explains, and the reading frames there |
 | `proteins.py` | naming a reading frame from Swiss-Prot |
 | `compare.py` | the visitor's own annotation |
-| `findings.py`, `facts.py`, `insights.py` | what is said beside the map |
+| `insights.py` | runs the others in order and gathers what they return; start reading here |
+| `findings.py` | the statements about the parts: differences, pieces, repeats, broken genes |
+| `facts.py` | the origins, markers and stories |
 | `check.py` | a last look: labels are read again from the sequence |
 
-These modules also run in ordinary Python, which is how `tests/annotate_page/` tries them.
+These modules also run in ordinary Python, which is how `tests/annotate_page/` tries them. The build takes every `.py`
+file of the folder; a new one only needs its line in this table. The order of the calls in `insights()` matters: some
+mark the features that later ones read.
 
 **The page reports what it finds on the sequence.** It names features and measures differences. It does not
 guess what a plasmid is for or what will happen in a cell. A new rule has to help many plasmids and harm none; one
@@ -77,18 +81,26 @@ python tools/fetch_proteins.py       # only for its "Find this protein" button
 python -m http.server -d site        # http://127.0.0.1:8000
 ```
 
-`build_site.py` empties `site/`, so run the two `fetch` scripts again after it; they keep a copy of what they downloaded.
+`build_site.py` empties `site/`, so run the two `fetch` scripts again after it; they keep a copy of what they
+downloaded in `~/.cache/`.
 
 ## Test
 
 ```bash
 ruff check
-python tools/check_all.py                          # rebuilds what is generated, then every check and test
+python tools/check_all.py -j 4                     # rebuilds what is generated, then every check and test (about ten minutes)
 pytest -q tests/annotate_page/test_naming.py -k fusion    # one file, or a few tests
 ```
 
 The tests that open a browser also need `python -m playwright install chromium` and the built site; without them they are
 skipped here, but CI runs them. A fault that is fixed gets a test that fails without the fix.
+
+To see what a change does to the annotation page, put some plasmids in a folder (GenBank files of public ones will do) and
+compare with the current site. After a change that only moves code, nothing may differ:
+
+```bash
+python tools/compare_page.py <folder>              # every statement, before and after
+```
 
 ## Rules that keep it working
 
@@ -104,7 +116,8 @@ skipped here, but CI runs them. A fault that is fixed gets a test that fails wit
 
 ## Propose a change
 
-Small fixes: open a pull request. For something larger, open an issue first and say what you would like to do, so that
+Work on a branch of your fork, commit the rebuilt files with your change, and open a pull request
+(the commands are in steps 1, 5 and 6 of [`CONTRIBUTING.md`](CONTRIBUTING.md#fix-a-statement)). For something larger, open an issue first and say what you would like to do, so that
 nobody works for nothing. AI agents are welcome; the person who sends the change answers for it.
 `main` is protected: a change is merged when both checks pass, and the site is updated a few minutes later.
 
@@ -131,6 +144,7 @@ Each one says more in its first lines.
 |---|---|
 | `check_all.py` | everything CI runs, in one command |
 | `validate_parts.py` | every part follows the schema |
+| `compare_page.py` | what the annotation page says about a folder of plasmids, before and after a change |
 | `check_library.py` | names are unique, overlaps declared, sequences sourced |
 | `check_descriptions.py` | descriptions are written for a person |
 | `check_content.py` | wording and stray content |
