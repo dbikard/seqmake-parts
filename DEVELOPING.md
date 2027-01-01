@@ -122,6 +122,9 @@ pytest -q tests/annotate_page/test_naming.py -k fusion    # one file, or a few t
 The tests that open a browser (`tests/browser/`) also need `python -m playwright install chromium` and the built site; without them they are
 skipped here, but GitHub runs them. A fault that is fixed gets a test that fails without the fix.
 
+While you work, the tests for what you change are enough: GitHub runs everything on your pull request, in a few minutes. It leaves out the
+browser tests when only parts, stories or guides changed, and runs them after the merge.
+
 To see what a change does to the annotation page, put some plasmids in a folder (GenBank files of public ones will do) and
 compare with the current site. After a change that only moves code, nothing may differ:
 

@@ -21,19 +21,53 @@ jobs:
 
   # what the pages promise a visitor, tried in a real browser: the sequence stays there,
   # the annotation works offline, the viewer and the suggestion form do what they say
-  browser:
+  pages:
+    name: browser (${{ matrix.half }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:        # two halves that take about as long; a new test file falls in the second
+          - half: annotate and suggest
+            tests: tests/browser/test_annotate_promises.py tests/browser/test_suggest_form.py
+          - half: the others
+            tests: tests/browser --ignore=tests/browser/test_annotate_promises.py --ignore=tests/browser/test_suggest_form.py
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - id: changed
+        name: Does the change touch more than parts, stories and guides? (on main, everything runs)
+        shell: bash
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            grep -qvE '^(parts/[^/]+\.(json|md)|stories/[^/]+\.json|guides/[^/]+\.md|[^/]+\.md)$' <<< "$files" || code=false
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
+        if: steps.changed.outputs.code == 'true'
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
-      - run: python -m playwright install --with-deps chromium
-      - run: plasmidpedia build
-      - run: plasmidpedia site
+      - name: Install, and build the site
+        if: steps.changed.outputs.code == 'true'
+        run: |
+          pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
+          python -m playwright install --with-deps chromium
+          plasmidpedia build
+          plasmidpedia site
       - name: Browser tests (a skipped one fails the job)
+        if: steps.changed.outputs.code == 'true'
         shell: bash         # so that a failed test fails the line with the pipe; without it, the job passed
         run: |
-          pytest -q -rs tests/browser | tee out.txt
+          pytest -q -rs ${{ matrix.tests }} | tee out.txt
           ! grep -q "skipped" out.txt
+
+  # the one name that main asks for
+  browser:
+    needs: pages
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.pages.result }}" = success
