@@ -7,6 +7,8 @@ and get a map of its known parts, including pieces your file may not name; what 
 do and where they came from, with the papers; and how your copy differs. It runs in your browser and the sequence stays on
 your computer, unless you click a BLAST link, which sends that stretch to NCBI.
 
+[![The plasmid pUC19, annotated: its map, its sequence and a list of its parts](.github/annotated-pUC19.png)](https://plasmidpedia.github.io/annotate/?example=pUC19)
+
 Most plasmids carry pieces that nobody in the lab can explain: where they came from,
 or whether they still do anything. This project is meant to help people learn something
 new about their plasmids, and to give AI agents annotations good enough to really help
@@ -28,7 +30,7 @@ regulators, each with its features located and named in the terms of the Sequenc
   replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
-**Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
+**Found a problem, or a part we miss?** Use the *Suggest an edit* button on
 any part page, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose).
 To make the change yourself, or have your AI agent make it: [`CONTRIBUTING.md`](CONTRIBUTING.md), one page.
 

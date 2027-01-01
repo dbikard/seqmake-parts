@@ -111,6 +111,8 @@ def build(out: Path) -> None:
         put(f"collections/{old}/", moved_page("../../parts/?" + urlencode({"t": t, filter_id: label}), f"{PART_TYPES[t]['label']}: {label}",
                                               "These parts are now at"), listed=False)
 
+    # GitHub shows this page at any address that does not exist, however deep: its links start from the top of the site.
+    (out / "404.html").write_text(page("Page not found", "There is no page at this address.", _template("404"), "/"), encoding="utf-8")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{E(SITE_URL + a)}</loc></url>\n" for a in addresses) + "</urlset>\n", encoding="utf-8")

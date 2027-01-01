@@ -37,7 +37,7 @@
         ready = true;
         cards = m.info.parts || {};
         progress(busy ? .93 : 1);
-        keep(m.info.files).then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
+        keep(m.info.files).then(() => { if (!busy && !shown && !status.classList.contains("err")) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
         busy = false;
