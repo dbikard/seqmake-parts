@@ -1,4 +1,4 @@
-"""Retire a part the way AUTHORING.md says ("Retire a part; never just delete it").
+"""Retire a part the way AUTHORING.md says ("Change or retire a part").
 
 In one step it:
 
