@@ -17,7 +17,7 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": "2.0",
+      "const": "3.0",
       "type": "string",
       "description": "The form of this file. It changes only when a program that reads the old one must be adapted."
     },
@@ -370,9 +370,132 @@
       "minLength": 1,
       "description": "The bases, or the amino acids of a protein part."
     },
-    "sequence_source": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "pattern": "^((GenBank|NCBI|UniProt|UniParc|PDB|FPbase|Addgene|iGEM|patent):\\S.*|pmid:[0-9]+|doi:10\\..+)$",
+          "description": "The record: 'GenBank:J01749', 'NCBI:NC_000913.3' (genomes and proteins), 'UniProt:P42212', 'PDB:6I2G_B' (entry and chain), 'FPbase:mCherry', 'Addgene:46107', or the paper that prints the sequence, 'pmid:23727987'."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the record is, and whose: 'pBR322; Sutcliffe 1979'."
+        },
+        "place": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where in a paper or patent the sequence is printed: 'Supplementary Table 3, L3S2P21'."
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The first base or residue in the record, counted from 1."
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The last one, included. Smaller than 'start' when the part runs over base 1 of a circular record."
+        },
+        "strand": {
+          "type": "integer",
+          "enum": [
+            -1
+          ],
+          "description": "-1 when the part reads the other strand of the record."
+        },
+        "protein": {
+          "type": "string",
+          "description": "For a protein from a DNA record: the accession of the protein the record encodes."
+        },
+        "differs": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For a sequence changed on purpose: how the part differs from this record."
+        }
+      },
+      "dependentRequired": {
+        "start": [
+          "end"
+        ],
+        "end": [
+          "start"
+        ]
+      },
+      "description": "The public record the sequence was taken from, and where in it. The record holds exactly this sequence there, unless 'differs' says what was changed."
+    },
+    "other_records": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Two or three other records that hold the same sequence, or nearly.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record"
+        ],
+        "dependentRequired": {
+          "start": [
+            "end"
+          ],
+          "end": [
+            "start"
+          ]
+        },
+        "properties": {
+          "record": {
+            "type": "string",
+            "pattern": "^((GenBank|NCBI|UniProt|UniParc|PDB|FPbase|Addgene|iGEM|patent):\\S.*|pmid:[0-9]+|doi:10\\..+)$",
+            "description": "The record: 'GenBank:J01749', 'NCBI:NC_000913.3' (genomes and proteins), 'UniProt:P42212', 'PDB:6I2G_B' (entry and chain), 'FPbase:mCherry', 'Addgene:46107', or the paper that prints the sequence, 'pmid:23727987'."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the record is, and whose: 'pBR322; Sutcliffe 1979'."
+          },
+          "place": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Where in a paper or patent the sequence is printed: 'Supplementary Table 3, L3S2P21'."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The first base or residue in the record, counted from 1."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The last one, included. Smaller than 'start' when the part runs over base 1 of a circular record."
+          },
+          "strand": {
+            "type": "integer",
+            "enum": [
+              -1
+            ],
+            "description": "-1 when the part reads the other strand of the record."
+          },
+          "protein": {
+            "type": "string",
+            "description": "For a protein from a DNA record: the accession of the protein the record encodes."
+          },
+          "differs": {
+            "type": "string",
+            "minLength": 1,
+            "description": "How this record differs from the part. Without it, the record holds the same sequence."
+          }
+        }
+      }
+    },
+    "source_note": {
       "type": "string",
-      "description": "The public record the sequence was taken from, and the positions in it."
+      "minLength": 1,
+      "description": "Anything else there is to say of the source, such as why the part begins and ends there."
     },
     "closest_deposit": {
       "type": "string",

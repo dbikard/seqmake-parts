@@ -1,47 +1,43 @@
-"""plasmidpedia/check/sources.py: which records a part's sequence_source names."""
+"""plasmidpedia/check/sources.py: a part is compared with its record at the place it gives."""
+import pytest
+
+from plasmidpedia.check import sources
+from plasmidpedia.sources import records
+
+HELD = {"GenBank:X1": "AACCGGTTAC", "GenBank:X2": "GGATGAAACTGTAAGG", "NCBI:AAA11111.1": "MKL", "PDB:1ABC_B": "AUGGCA"}
 
 
-from plasmidpedia.check.sources import accessions
+@pytest.fixture(autouse=True)
+def _records(monkeypatch):
+    monkeypatch.setattr(records, "fetch", lambda record, start=None, end=None: HELD.get(record, "")[(start or 1) - 1:end])
 
 
-def _part(src, records=()):
-    return {"sequence_source": src, "records": list(records)}
+def verdict(sequence, molecule="DNA", **r):
+    return sources.compare({"sequence": sequence, "molecule": molecule}, r)[0]
 
 
-def test_an_addgene_id_is_tried_first():
-    accs = accessions(_part("Addgene 124769 (pFD116) 4644..4672; also Addgene 125546"))
-    assert accs[:2] == [("addgene", "124769"), ("addgene", "125546")]
+def test_dna_on_either_strand_and_over_base_1():
+    assert verdict("CCGG", record="GenBank:X1", start=3, end=6) == sources.OK
+    assert verdict("GTT", record="GenBank:X1", start=1, end=3, strand=-1) == sources.OK
+    assert verdict("ACAA", record="GenBank:X1", start=9, end=2) == sources.OK
+    assert verdict("ATGGCA", record="PDB:1ABC_B", start=1, end=6) == sources.OK          # RNA, written as DNA
 
 
-def test_genbank_uniprot_and_igem_are_read():
-    accs = accessions(_part("X00594 protein CAA25244.1. UniProt:P62554; BBa_J23119"))
-    assert ("nuc", "X00594") in accs and ("protein", "CAA25244.1") in accs
-    assert ("uniprot", "P62554") in accs and ("igem", "BBa_J23119") in accs
+def test_what_is_wrong_is_told():
+    part = {"sequence": "GTT", "molecule": "DNA"}
+    assert "other strand" in sources.compare(part, {"record": "GenBank:X1", "start": 1, "end": 3})[1]
+    assert "4 letters there, 3 in the part" in sources.compare(part, {"record": "GenBank:X1", "start": 1, "end": 4})[1]
+    assert verdict("GTA", record="GenBank:X1", start=1, end=3, strand=-1) == sources.WRONG
 
 
-def test_stated_strand_reads_each_accessions_own_text():
-    from plasmidpedia.check.sources import stated_strand
-    assert stated_strand("J02459 (lambda) complement(38588..38682), identical", "J02459") == "reverse"
-    assert stated_strand("U00096 (E. coli) 2090099..2090150, forward strand", "U00096") == "forward"
-    src = "JN635500 complement(4010..4059); also KX353595 2805..2839"
-    assert stated_strand(src, "JN635500") == "reverse"
-    assert stated_strand(src, "KX353595") is None
+def test_a_protein_from_its_gene_or_from_its_own_record():
+    assert verdict("MKL", "protein", record="GenBank:X2", start=3, end=14) == sources.OK
+    assert verdict("MKL", "protein", record="GenBank:X2", protein="AAA11111.1") == sources.OK
+    assert verdict("KL", "protein", record="NCBI:AAA11111.1", start=2, end=3) == sources.OK
+    assert verdict("MKV", "protein", record="GenBank:X2", start=3, end=14) == sources.WRONG
 
 
-def test_stated_strand_reads_complement_wording_and_each_mention():
-    from plasmidpedia.check.sources import stated_strand
-    assert stated_strand("X51962 (HK022), complement strand positions 229..486", "X51962") == "reverse"
-    assert stated_strand("identical to LT827129 (complement of 26034-26422)", "LT827129") == "reverse"
-    src = "NC_001139.9 (chr VII, identical to BK006941) 883811..884477, reverse strand"
-    assert stated_strand(src, "NC_001139.9") == "reverse"
-    mixed = "A00001 1..10, forward strand; B00002 complement(5..14)"
-    assert stated_strand(mixed, "A00001") == "forward"
-    other = "J01636 (E. coli lac operon) 1154..1174, identical; also in MG1655 (U00096), reverse strand."
-    assert stated_strand(other, "J01636") is None
-    second = "identical to J01749 (pBR322) and L08752. Re-delimited to pBR322 (J01749) 2534-3122, minus strand"
-    assert stated_strand(second, "J01749") == "reverse"
-
-
-def test_a_six_letter_genome_project_record_is_read():
-    accs = accessions(_part("GenBank JBDIXN010000002 (plasmid p1530) 29786..29814"))
-    assert accs == [("nuc", "JBDIXN010000002")]
+def test_what_cannot_be_told():
+    assert verdict("CCGG", record="GenBank:X1") == sources.LOOSE                         # it is there, but where?
+    assert verdict("CCGG", record="pmid:1") == verdict("CCGG", record="GenBank:GONE", start=1, end=4) == sources.SKIPPED
+    assert verdict("CCGA", record="GenBank:X1", start=3, end=6, differs="has A for G") == sources.SKIPPED

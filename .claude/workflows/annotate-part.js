@@ -39,13 +39,15 @@ const RESOLVED = form({
 const SOURCE = form({
   verified: { type: 'boolean', description: 'the whole sequence was fetched from the record and is identical' },
   sequence: { type: 'string', description: 'the sequence as fetched' },
-  sequence_source: { type: 'string', description: 'as AUTHORING.md says to write it: accession, what the record is, the span, identical over N' },
+  source: { type: 'object', additionalProperties: true, description: 'the field "source" as AUTHORING.md section 2 shows it: record, title, start, end, strand' },
+  other_records: { type: 'array', items: { type: 'object', additionalProperties: true } },
+  source_note: text,
   closest_deposit: { type: 'string', description: 'instead of a source when the closest record differs: which, and where' },
   records: texts,
   doubts: { ...texts, description: 'foreign pieces, wrong strand, wrong ends, another element than the name says' },
   resembles: { ...texts, description: 'for each part of the catalog that shares sequence with it: what the shared piece is, and which of the two is at fault if one is' },
   not_opened: texts,
-}, ['verified', 'sequence_source', 'doubts'])
+}, ['verified', 'doubts'])
 
 const RESEARCH = form({
   facts: list({ part: text, fact: text, paper: PAPER, quote: text, where: text, read: { enum: ['full_text', 'abstract'] } }, ['part', 'fact', 'paper', 'quote', 'read']),
@@ -60,7 +62,7 @@ const PROPOSAL = form({
     type: 'object',
     additionalProperties: true,
     properties: {
-      name: text, synonyms: texts, description: text, type: text, subtypes: texts, hosts: texts, genbank_type: text, sequence_source: text, closest_deposit: text, records: texts,
+      name: text, synonyms: texts, description: text, type: text, subtypes: texts, hosts: texts, genbank_type: text, source: { type: 'object', additionalProperties: true }, other_records: { type: 'array', items: { type: 'object', additionalProperties: true } }, source_note: text, closest_deposit: text, records: texts,
       links: { type: 'object', additionalProperties: true },
       features: list({ name: text, type: text, start: whole, end: whole, strand: { enum: [1, -1] }, note: text, papers: { type: 'array', items: PAPER } }, ['name', 'type', 'start', 'end']),
       statements: list({
@@ -97,14 +99,14 @@ async function findSource(p) {
   p.source = await agent(
     `${RULES}\n\nFind the public record that the sequence of the part "${p.name}" comes from, fetch it, and compare the bases.\n` +
     (stored ? `The sequence to trace: ${stored}\n` : 'There is no sequence yet: take it from the record that first describes the part, or from the oldest sound deposit.\n') +
-    (p.part ? `The file says now: ${p.part.sequence_source || 'no source'}. Confirm it, or correct it.\n` : '') +
+    (p.part ? `The file says now: ${JSON.stringify(p.part.source || 'no source')}. Confirm it, or correct it.\n` : '') +
     (p.refs && p.refs.length ? `Start from: ${[].concat(p.refs).join(', ')}.\n` : '') +
     `\n  ${RUN} find-source --help      # by slug or sequence, against records you name or by a search; if the search is interrupted, take it up again with --rid\n\n` +
     'The whole sequence has to match, not a piece of it. A migrated or copied sequence can carry pieces of a vector, have wrong ends or read the wrong strand: say so in "doubts".\n' +
     (p.resembles ? `A shared piece of 16 bases or more is no chance. Explain each of these:\n${p.resembles}\n` : ''),
     { schema: SOURCE, label: `source:${p.slug}`, phase: 'Source' },
   )
-  log(`${p.slug}: ${p.source && p.source.verified ? p.source.sequence_source : 'no source confirmed'}`)
+  log(`${p.slug}: ${p.source && p.source.verified ? JSON.stringify(p.source.source) : 'no source confirmed'}`)
 }
 await parallel(parts.map((p) => () => findSource(p)))
 

@@ -6,6 +6,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from plasmidpedia.author.merge_part import MergeError, merge
+from plasmidpedia.model.part_format import VERSION
 from plasmidpedia.paths import SCHEMA
 
 VALIDATOR = Draft202012Validator(json.loads((SCHEMA / "part.schema.json").read_text(encoding="utf-8")))
@@ -17,7 +18,7 @@ def _said(name="inducer", says="L", *, verified=False, **more):
 
 
 def _part(*statements, **said):
-    return {"format": "2.0", "slug": "T", "name": "T", "description": "d", "type": "promoter", "genbank_type": "promoter", "molecule": "DNA",
+    return {"format": VERSION, "slug": "T", "name": "T", "description": "d", "type": "promoter", "genbank_type": "promoter", "molecule": "DNA",
             "sequence": "ACGTACGTAC", "statements": list(statements), **said}
 
 
@@ -68,8 +69,8 @@ def test_references_are_joined():
 
 
 def test_another_source_of_the_sequence_is_told_not_written():
-    _, _, merged, report = _merged(_part(sequence_source="J01830 1..10"), _part(sequence_source="J01749 1..10"))
-    assert merged["sequence_source"] == "J01830 1..10" and "J01749 1..10" in report["flags"][0]
+    _, _, merged, report = _merged(_part(source={"record": "GenBank:J01830"}), _part(source={"record": "GenBank:J01749"}))
+    assert merged["source"]["record"] == "GenBank:J01830" and "J01749" in report["flags"][0]
 
 
 def test_the_features_stay_unless_asked():

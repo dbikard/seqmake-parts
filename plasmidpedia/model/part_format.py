@@ -1,4 +1,4 @@
-"""The form of a part file (``parts/<slug>.json``, format 2): what its fields are, and how it is written down.
+"""The form of a part file (``parts/<slug>.json``, format 3): what its fields are, and how it is written down.
 
 The program works with a part as its file has it (``plasmidpedia/parts.py``); FORMAT.md says what each field means. Every
 text is said once: a link to another part is that part's slug, a paper is ``pmid:123`` or ``doi:10...`` with its details in
@@ -9,9 +9,10 @@ from __future__ import annotations
 import json
 import re
 
-VERSION = "2.0"
+VERSION = "3.0"          # of schema/format.json, without its last number
 LINKS = ("variant_of", "sub_region_of", "component", "cognate", "related", "regulated_by")
-ABOUT_THE_SEQUENCE = ("sequence_source", "closest_deposit", "derived_from", "annotation_note")
+ABOUT_THE_SEQUENCE = ("source", "other_records", "source_note", "closest_deposit", "derived_from", "annotation_note")
+SOURCE = ("record", "title", "place", "start", "end", "strand", "protein", "differs")
 LOCATORS = ("quote", "quote_source", "section", "figure", "table", "page", "url")
 
 # The order in which a file says things. What is not named here (the GenBank qualifiers) comes at "...".
@@ -53,7 +54,8 @@ def paper_url(key: str) -> str:
 
 def tidy(part: dict) -> dict:
     """The part as its file is written: every field in its place, and nothing empty."""
-    return _in_order(part, PART) | {k: [_in_order(x, order) for x in part[k]] for k, order in (("features", FEATURE), ("statements", STATEMENT)) if part.get(k)}
+    about = {"source": _in_order(part["source"], SOURCE)} if part.get("source") else {}
+    return _in_order(part, PART) | about | {k: [_in_order(x, order) for x in part[k]] for k, order in (("other_records", SOURCE), ("features", FEATURE), ("statements", STATEMENT)) if part.get(k)}
 
 
 def _in_order(d: dict, order: tuple[str, ...]) -> dict:

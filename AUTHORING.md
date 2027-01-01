@@ -79,29 +79,36 @@ dismiss an unexpected match of 16 bases or more: it often shows that one of the 
 **A source is a public record that anyone can fetch again**: a database deposit, an entry of UniParc, FPbase or the PDB, a paper (text, figure, supplement), or
 a patent. A map from a vendor or a lab (SnapGene, Benchling) is not one.
 
-- `sequence_source` names the record **the bases were taken from**. References about the element do not make a part sourced.
+- `source` names the record **the bases were taken from**. References about the element do not make a part sourced.
 - Take each form from the earliest public deposit that carries it exactly, and add it to `records` as `GenBank:<accession>`. `plasmidpedia find-source --slug <slug>` searches for it and
   compares the part with the records you name.
 - A deposit that matches nearly goes in `closest_deposit`, with the differences. The part is then not sourced.
-- A designed part that no record can hold alone (a tag, a consensus site) says so in `sequence_source`.
-- `plasmidpedia check sources --slug <slug>` fetches the records again and looks for the sequence in them. Run it: it needs the network, so the automatic checks do not.
+- A designed part that no record can hold alone (a tag, a consensus site) says so in `source_note`, and its `source` is the paper that defines it.
+- `plasmidpedia check sources --slug <slug>` fetches the record again and compares the bases at the positions you gave. Run it: it needs the network, so the automatic checks do not.
 - If you cannot open a source, do not guess. Say which one, and stop there.
 - Papers are read, cited and quoted briefly. No PDF, full text or figure goes into the repository or to anybody else.
 
 **When the bases differ from the record:** a difference inside the sequence is either a mistake in the part (correct it) or another form (see
 [above](#which-form-is-the-main-part)). A difference at an end is a question of [where the part ends](#where-things-begin-and-end).
 
-**Write the source so that the page can read it.** The page shows one short sentence and a table, read from `sequence_source` by
-`plasmidpedia source-text --slug <slug>`. One sentence for each, in this order:
+**The source has fields of its own**, and the page of the part is written from them:
 
-1. The record the bases come from, what it is in brackets, the span and how well it matches:
-   `S78175 (kanMX module of Wach et al. 1994) 43..386, identical over 344 bp.` The other strand is `complement(43..386)`; a protein is
-   `UniProt P48431 (SOX2_HUMAN), the whole 317 aa`, or `residues 25..183, identical over 159 aa`.
-2. Records with the same sequence: `Same bases in AJ002680 (pFA6a-kanMX4) 115..458 and AF298793 (pUG6) 141..484.`
-3. Each record that differs: `The A. gossypii genome (AE016817 complement(58674..59017)) differs at 4 positions: C at 215, ...`
-4. Anything else, such as how the ends were chosen.
+```json
+"source": {"record": "GenBank:S78175", "title": "kanMX module; Wach et al. 1994", "start": 43, "end": 386},
+"other_records": [
+  {"record": "GenBank:AJ002680", "title": "pFA6a-kanMX4", "start": 115, "end": 458},
+  {"record": "GenBank:AE016817", "title": "the A. gossypii genome", "start": 58674, "end": 59017, "strand": -1,
+   "differs": "4 bases: C at 215, G at 224 and AA at 343-344, where this form has G, C and CC"}
+],
+"source_note": "It ends at the start codon."
+```
 
-Two or three records are enough.
+- `start` and `end` are positions in the record, counted from 1, both included. `strand` is -1 for the other strand.
+- A protein from UniProt or NCBI needs no positions when it is the whole entry. One encoded in a DNA record names it in `protein`.
+- A sequence printed in a paper: `"record": "pmid:23727987"`, and in `place` the table or figure.
+- A part changed on purpose says how in `differs`, in its `source`.
+- `other_records` are two or three that hold the same sequence, and those whose difference matters.
+- `source_note` is for what the fields cannot say, such as how the ends were chosen. Most parts need none.
 
 ### Proteins
 
@@ -284,7 +291,7 @@ what does it do for me, is there something I should know?
 
 **All text**
 
-- says what the part is now. How it changed is in git and in `data/changes.json`. Where the bases came from is in `sequence_source` only.
+- says what the part is now. How it changed is in git and in `data/changes.json`. Where the bases came from is in `source` only.
 - names no lab, no private plasmid, and no program that uses the catalog.
 
 **The longer page** (`<slug>.md`: Origin, Properties, Use, References) is optional: most complete parts have none. A part with a page is sourced and has a

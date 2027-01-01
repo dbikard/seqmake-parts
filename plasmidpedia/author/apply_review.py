@@ -4,7 +4,7 @@ Reads a findings file (``schema/review_findings.schema.json``) that a reviewer
 produced against ``schema/review_criteria.json`` (guides/REVIEW.md) and applies each
 finding's ``proposed`` text in place of its ``current`` text.
 
-What it may change: the text of ``description``, ``sequence_source``,
+What it may change: the text of ``description``, ``source_note``,
 ``closest_deposit``, the ``note`` of the part or of a feature, and the part's ``.md``. Nothing
 else. It refuses a finding when:
 
@@ -13,8 +13,8 @@ else. It refuses a finding when:
   ``--accept-review``);
 * the field is not one of the text fields above;
 * ``current`` does not occur exactly once in that field (or ``.md`` section);
-* the edit would leave ``description`` or ``sequence_source`` empty, drop an
-  accession or an "identical over ..." statement from ``sequence_source`` /
+* the edit would leave ``description`` or ``source_note`` empty, drop an
+  accession or an "identical over ..." statement from ``source_note`` /
   ``closest_deposit``, remove a required ``.md`` section, or introduce a phrase an
   agreed criterion forbids;
 * after the edit, anything outside those text fields differs: the sequence, the
@@ -45,7 +45,7 @@ from plasmidpedia.model.part_format import as_list, as_text, tidy
 from plasmidpedia.parts import part_file, read_file
 from plasmidpedia.paths import ROOT
 
-FIELD_RX = re.compile(r"^(description|sequence_source|closest_deposit|"
+FIELD_RX = re.compile(r"^(description|source_note|closest_deposit|"
                       r"note|features\[(\d+)\]\.note|md(?:#(.+))?)$")
 IDENTITY_RX = re.compile(r"\bidentical\b|\b100\s*%|\bidentity\b", re.IGNORECASE)
 
@@ -87,7 +87,7 @@ def agreed_patterns(criteria: dict):
         out += [("no-change-history", rx, ()) for rx in rt.HISTORY]
     if criteria["by_id"].get("provenance-in-sequence-source", {}).get("status") == "agreed":
         out.append(("provenance-in-sequence-source", rt.EXTRACTED,
-                    ("sequence_source",)))
+                    ("source_note",)))
     return out
 
 
@@ -123,7 +123,7 @@ def _guard(field: str, old: str, new: str, patterns) -> None:
             raise Refused(f"would drop accession(s) {sorted(lost)} from {field}")
         if len(IDENTITY_RX.findall(new)) < len(IDENTITY_RX.findall(old)):
             raise Refused(f"would drop an identity statement from {field}")
-    if field in ("description", "sequence_source") and not new.strip():
+    if field in ("description", "source_note") and not new.strip():
         raise Refused(f"would leave {field} empty")
 
 

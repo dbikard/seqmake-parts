@@ -1,7 +1,7 @@
 """Deterministic pre-check of part pages against the review criteria.
 
 Flags the parts of ``schema/review_criteria.json`` that a pattern can detect:
-change-history phrases, "extracted from ..." outside ``sequence_source``,
+change-history phrases, "extracted from ..." outside the source,
 bare-name descriptions, curation-log phrases, missing ``.md`` sections, PMIDs
 cited in the text but absent from the record, and so on. It proposes no
 replacement text: deciding what the sentence should say is the reviewer's job
@@ -28,12 +28,13 @@ import re
 from pathlib import Path
 
 from plasmidpedia.check.descriptions import problems
+from plasmidpedia.model import source
 from plasmidpedia.model.part_format import as_list, pubmed_number
 from plasmidpedia.parts import part_file, part_files, read_file
 from plasmidpedia.paths import ROOT, SCHEMA
 
 CRITERIA_FILE = SCHEMA / "review_criteria.json"
-PROVENANCE_TEXT = ("sequence_source", "closest_deposit")
+PROVENANCE_TEXT = ("source_note", "closest_deposit")
 MD_REQUIRED = ("Origin", "Properties", "Use", "References")
 
 
@@ -134,11 +135,6 @@ ACCESSION = re.compile(
     r"\b(?:[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?|[A-Z]{3}\d{5,7}(?:\.\d+)?|[A-Z]{4}\d{8,}(?:\.\d+)?|"
     r"[OPQ]\d[A-Z0-9]{3}\d|[A-NR-Z]\d[A-Z][A-Z0-9]{2}\d|\d[A-Z0-9]{3}_[A-Z]|"
     r"BBa_\w+|US\d{6,}\w*|WO\d{6,}\w*)\b")
-SOURCE_WORDS = re.compile(r"PMID|doi|Addgene|SEVA|iGEM|FPbase|patent|Supplementary|Table|Fig", _I)
-SPAN = re.compile(r"\d+\s*(?:\.\.|-|–)\s*\d+")
-NUC_ACCESSION = re.compile(r"\b[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?\b")
-WHOLE_RECORD = re.compile(r"BBa_|Table|Supplementary|Fig|SEQ ID|canonical|full[- ]length|"
-                          r"over (?:its |the )?full|entire", re.IGNORECASE)
 PMID = re.compile(r"PMID[:\s]*(\d{6,9})|pubmed\.ncbi\.nlm\.nih\.gov/(\d{6,9})")
 NOTE_MAX = 600
 
@@ -155,13 +151,13 @@ def check_part(rec: dict, md_text: str | None) -> list[dict]:
 
 def _forbidden_words(rec: dict, md_text: str | None):
     """Sentences that tell the history of the part, where its bases came from, or who made it."""
-    sourced = set(ACCESSION.findall(rec.get("sequence_source", "")))
+    sourced = set(ACCESSION.findall(" ".join([*source.records(rec), rec.get("source_note", "")])))
     told = set()
     for field, text in iter_fields(rec, md_text):
         found = [("no-change-history", m, "states how the part changed") for rx in HISTORY for m in rx.finditer(text)]
-        if field != "sequence_source":
-            # a sentence of the .md may name the deposit again that sequence_source names
-            found += [("provenance-in-sequence-source", m, "names where the bases came from outside sequence_source") for m in EXTRACTED.finditer(text)
+        if field != "source_note":
+            # a sentence of the .md may name the deposit of the source again
+            found += [("provenance-in-sequence-source", m, "names where the bases came from outside the source") for m in EXTRACTED.finditer(text)
                       if not (field.startswith("md") and sourced & set(ACCESSION.findall(sentence_at(text, m.start(), m.end()))))]
         found += [("no-lab-or-person", m, "points to a lab or its collection") for m in LAB.finditer(text)]
         found += [("no-curation-log", m, "logs a curation step") for rx in CURATION for m in rx.finditer(text)]
@@ -178,16 +174,11 @@ def _description(rec: dict):
 
 
 def _source(rec: dict):
-    """The source of the sequence names a deposit, and where in it the part lies."""
-    src = rec.get("sequence_source", "")
-    if not (ACCESSION.search(src) or SOURCE_WORDS.search(src)):
-        why = "names no accession, paper or registry entry"
-    elif rec["molecule"] == "DNA" and len(rec["sequence"]) > 60 \
-            and NUC_ACCESSION.search(src) and not WHOLE_RECORD.search(src) and not SPAN.search(src):
-        why = "gives no span (coordinates) in the cited deposit"
-    else:
-        return
-    yield _f(rec["slug"], "sequence-source-complete", "sequence_source", src or "(empty)", why)
+    """The source of the sequence says where in the deposit the part lies."""
+    r = rec.get("source") or {}
+    if rec["molecule"] == "DNA" and len(rec["sequence"]) > 60 and "start" not in r and not r.get("place") \
+            and r.get("record", "").startswith(("GenBank:", "NCBI:", "Addgene:")):
+        yield _f(rec["slug"], "sequence-source-complete", "source", r["record"], "gives no positions (start, end) in the record")
 
 
 def _notes(rec: dict):

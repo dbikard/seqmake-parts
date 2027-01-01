@@ -14,7 +14,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, VOID, XSD
 
 from plasmidpedia.build.catalog import all_parts, load_retired
-from plasmidpedia.model import key_facts, replicons, vocabulary
+from plasmidpedia.model import key_facts, replicons, source, vocabulary
 from plasmidpedia.model.addresses import BASE_IRI, PART_IRI
 from plasmidpedia.model.part_format import as_list, current, is_protein
 from plasmidpedia.parts import read_part
@@ -87,6 +87,12 @@ def _cited(part: dict, papers: list[str | int]) -> list[URIRef]:
     return [x for x in found if x]
 
 
+def _entry(record: str) -> URIRef:
+    """The entry itself: the IRI UniProt uses in its own graph, so that a query can go on there, or the page of the record."""
+    db, _, number = record.partition(":")
+    return URIRef(f"http://purl.uniprot.org/uniprot/{number}" if db == "UniProt" else source.url(record))
+
+
 def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     """Emit one part's structural triples (Component + Sequence + features +
     citations + collections + curation), minus regulation (added separately so
@@ -123,18 +129,7 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
             g.add((p, CAT.selectedWith, URIRef(iri)))
     for acc in part["records"]:
         g.add((p, CAT.record, Literal(acc)))
-        # Defer protein biology to the authoritative source: a first-class,
-        # federatable link (UniProt's purl is its SPARQL entity IRI) rather than
-        # re-annotating domains/active sites here.
-        db, _, ident = acc.partition(":")
-        if ident and db.lower() == "uniprot":
-            g.add((p, RDFS.seeAlso, URIRef(f"http://purl.uniprot.org/uniprot/{ident}")))
-        elif ident and db.lower() in ("genbank", "nuccore", "insdc"):
-            g.add((p, RDFS.seeAlso,
-                   URIRef(f"https://www.ncbi.nlm.nih.gov/nuccore/{ident}")))
-        elif ident and db.lower() == "ncbi":
-            g.add((p, RDFS.seeAlso,
-                   URIRef(f"https://www.ncbi.nlm.nih.gov/protein/{ident}")))
+        g.add((p, RDFS.seeAlso, _entry(acc)))
 
     # Sequence
     seq = PART[part["slug"] + "_sequence"]
@@ -145,6 +140,8 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
            EDAM_PROTEIN if is_protein(part) else EDAM_DNA))
     g.add((seq, SBOL.elements, Literal(read_part(part["slug"])["sequence"].upper())))
     g.add((p, SBOL.hasSequence, seq))
+    if part.get("source"):
+        g.add((seq, PROV.wasDerivedFrom, _entry(part["source"]["record"])))
 
     # Citations on the part
     for u in _cited(part, [r.get("paper") or i for i, r in enumerate(part["references"], 1)]):

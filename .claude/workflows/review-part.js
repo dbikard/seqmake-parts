@@ -1,6 +1,6 @@
 export const meta = {
   name: 'review-part',
-  description: 'Review part pages (description, notes, sequence_source, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by python -m plasmidpedia apply-review.',
+  description: 'Review part pages (description, notes, source_note, closest_deposit, .md) against schema/review_criteria.json and emit findings (schema/review_findings.schema.json) with exact-match text fixes. Read-only: the findings are applied by python -m plasmidpedia apply-review.',
   whenToUse: 'To review the text of one or more parts against the agreed criteria (guides/REVIEW.md). args = array of part slugs. COMPLETE LOOP: save the returned {criteria_version, reviewer, parts_reviewed, findings} in a file outside the repository, run `python -m plasmidpedia apply-review --findings <file>` (dry run, shows a diff), then `--write` (applies only agreed, auto-fix criteria), then `python -m plasmidpedia check`. Findings on proposed criteria are reported, not applied.',
   phases: [
     { title: 'Precheck', detail: 'python -m plasmidpedia check text for the mechanical findings' },
@@ -20,7 +20,7 @@ const FINDING = {
   properties: {
     part: { type: 'string' },
     criterion: { type: 'string', description: 'a criterion id from schema/review_criteria.json' },
-    field: { type: 'string', description: 'description | sequence_source | closest_deposit | note | features[i].note | md | md#<Heading>' },
+    field: { type: 'string', description: 'description | source_note | closest_deposit | note | features[i].note | md | md#<Heading>' },
     current: { type: 'string', description: 'verbatim text from the field; must occur exactly once there' },
     proposed: { type: ['string', 'null'], description: 'replacement text; "" deletes; null when no text edit fixes it' },
     rationale: { type: 'string', description: 'one or two sentences; cite what you checked' },
@@ -42,10 +42,10 @@ PART: ${slug}
    python -c to get its length if a criterion needs it) and parts/${slug}.md if it exists.
 2. Run: python -m plasmidpedia check text --part ${slug}   (the mechanical findings; confirm or discard each).
 3. Judge every criterion from the page itself and, where a criterion needs it, the records it cites
-   (the sequence_source accession, cited PMIDs). Check lengths and coordinates the text states against the
+   (the record in source, cited PMIDs). Check lengths and coordinates the text states against the
    record (sequence length, feature start/end are 0-based end-exclusive; text usually uses 1-based).
 4. For each failure emit a finding:
-   - field: description | sequence_source | closest_deposit | note | features[i].note | md | md#<Heading>
+   - field: description | source_note | closest_deposit | note | features[i].note | md | md#<Heading>
    - current: copied VERBATIM from that field (or .md section), occurring exactly once there. Include the
      leading space or trailing full stop when you remove a whole sentence.
    - proposed: the smallest replacement that meets the criterion ("" deletes). Keep every still-true fact

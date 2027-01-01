@@ -19,7 +19,7 @@ MD = ("Summary paragraph.\n\n## Origin\nFrom yeast. Until 2026-11 the part was 4
 
 def _rec(slug="GAL1"):
     return {"slug": slug, "name": slug, "synonyms": ["PGAL1"], "description": "GAL1.", "type": "promoter", "genbank_type": "promoter", "note": NOTE,
-            "molecule": "DNA", "sequence": "ACGT" * 10, "sequence_source": SOURCE, "references": ["pmid:111"],
+            "molecule": "DNA", "sequence": "ACGT" * 10, "source": {"record": "GenBank:K02115"}, "source_note": SOURCE, "references": ["pmid:111"],
             "features": [{"name": "TATA box", "type": "regulatory", "regulatory_class": "TATA_box", "start": 3, "end": 9}]}
 
 
@@ -40,7 +40,7 @@ def _findings(tmp_path, *fs):
 
 def _f(**kw):
     base = {"part": "GAL1", "criterion": "no-change-history",
-            "field": "sequence_source",
+            "field": "source_note",
             "current": " The part read T at position 9 until 2026-11, a form in neither source.",
             "proposed": "", "rationale": "history"}
     base.update(kw)
@@ -77,18 +77,18 @@ def test_criteria_fail_examples_trip_the_precheck_patterns():
 def test_precheck_flags_history_extracted_and_bare_description():
     out = rt.check_part(_rec(), MD)
     crit = {(f["criterion"], f["field"]) for f in out}
-    assert ("no-change-history", "sequence_source") in crit
+    assert ("no-change-history", "source_note") in crit
     assert ("no-change-history", "md#Origin") in crit
     assert ("provenance-in-sequence-source", "note") in crit
     assert ("description-for-a-reader", "description") in crit
-    hist = [f for f in out if f["field"] == "sequence_source"
+    hist = [f for f in out if f["field"] == "source_note"
             and f["criterion"] == "no-change-history"]
     assert hist[0]["current"] == ("The part read T at position 9 until 2026-11, "
                                   "a form in neither source.")
     assert all(f["proposed"] is None for f in out)
 
 
-def test_precheck_lets_md_restate_the_sequence_source_deposit():
+def test_precheck_lets_md_restate_the_deposit_of_the_source():
     md = MD.replace("From yeast.", "The sequence is taken from K02115.")
     out = rt.check_part(_rec(), md)
     assert not [f for f in out if f["criterion"] == "provenance-in-sequence-source"
@@ -129,7 +129,7 @@ def test_apply_write_edits_only_the_text(tmp_path):
         _f(field="md#Origin", current=" Until 2026-11 the part was 450 bp.", proposed=""))
     assert _run(tmp_path, fs, "--write") == 0
     rec = read_file(d / "GAL1.json")
-    assert rec["sequence_source"] == (
+    assert rec["source_note"] == (
         "K02115 (GAL1-GAL10; Johnston et al. 1984) 368..809, identical over 442 bp.")
     assert rec["note"] == "Yeast GAL1 promoter."
     assert "## Origin\nFrom yeast.\n" in (d / "GAL1.md").read_text()
@@ -198,7 +198,7 @@ def test_apply_holds_review_criteria_without_accept_review(tmp_path):
 def test_protected_projection_ignores_only_text_fields():
     a, b = _rec(), _rec()
     b["description"] = "x"
-    b["sequence_source"] = "y"
+    b["source_note"] = "y"
     b["note"] = b["features"][0]["note"] = "z"
     assert apply_review.protected(a) == apply_review.protected(b)
     b["features"][0]["end"] = 39

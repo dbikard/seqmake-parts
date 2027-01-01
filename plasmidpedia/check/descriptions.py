@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import sys
 
+from plasmidpedia.model import source
 from plasmidpedia.model.part_format import as_list
 from plasmidpedia.parts import read_parts
 
@@ -30,12 +31,12 @@ WORKSHOP = re.compile(
     r"\btools/|\bplasmidpedia/|\w\.py\b|\b(?:source_finder|BioPython|PairwiseAligner|efetch|REST (?:API|fetch))\b|\bPython (?:string|substring|script)"
     r"|\bidentity (?:1\.0|0\.\d)|\bnormali[sz]ed_\w+|canonical (?:sequence|isoform)[;,)]|\bbyte|\bseq\[\d"
     r"|\bsource-verified\b|\bindependent(?:ly)?(?: \w+)? (?:re-?)?e?fetch|\bas stored\b|\bstored (?:site|sequence|strand|form)\b"
-    r"|\bstored on its\b|not a sequence_source", re.I)
+    r"|\bstored on its\b", re.I)
 
 
 def workshop_talk(part: dict) -> list[str]:
     """Texts of the part page that name our scripts or our checking instead of the public record."""
-    texts = [(k, part.get(k)) for k in ("sequence_source", "closest_deposit", "note")]
+    texts = [*source.texts(part), ("note", part.get("note"))]
     texts += [(f"note of {f['name']!r}", f.get("note")) for f in part.get("features", [])]
     texts += [(f"statement {s['id']!r}", s.get(k)) for s in part.get("statements", []) for k in ("says", "comment")]
     return [f"{where}: our own checking, not the public record: {m[0]!r}" for where, x in texts for t in as_list(x) if (m := WORKSHOP.search(t))]

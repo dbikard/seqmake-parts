@@ -37,6 +37,7 @@ an undefined one.
 | `features` | `sbol:SequenceFeature` with an `sbol:Range`, counted from 1 |
 | `references` | `dcterms:references` |
 | `records` | `cat:record`, and `rdfs:seeAlso` to the entry itself |
+| `source` | `prov:wasDerivedFrom` on the sequence, to the record it was taken from |
 | `hosts` | `cat:hostTaxon` to the NCBI Taxonomy |
 | `marker` | `cat:selectedWith` to the substance in ChEBI |
 | `links.cognate` | `cat:worksWith`, on both parts |

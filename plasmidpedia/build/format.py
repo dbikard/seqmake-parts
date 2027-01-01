@@ -111,7 +111,7 @@ Store the `slug` of a part, not its name. Renamed, changed and withdrawn parts a
 [changes.json](https://plasmidpedia.github.io/changes.json).
 
 ## A part
-""", _fields(part), "\n## Its features\n", _fields(feature), "\n## Its links to other parts\n\nIn `links`, each by the slug of the other part.\n", _fields(props["links"]),
+""", _fields(part), "\n## Its features\n", _fields(feature), "\n## Where its sequence comes from\n\nThe fields of `source`. Each of `other_records` has the same.\n", _fields(props["source"]), "\n## Its links to other parts\n\nIn `links`, each by the slug of the other part.\n", _fields(props["links"]),
            "\n## Its statements\n", _fields(statement),
            """
 ## Its references

@@ -1,6 +1,6 @@
 # Reviewing the text of a part
 
-This is about the text: the `description`, the `note`s, the `sequence_source` and the longer page (`.md`) where there is one.
+This is about the text: the `description`, the `note`s, the `source_note` and the longer page (`.md`) where there is one.
 Whether a statement is true is another question ([`STATEMENTS.md`](STATEMENTS.md)), and whether the bases are in the record
 is for `plasmidpedia check sources`.
 
@@ -9,7 +9,7 @@ and examples that fail. An `agreed` one is a rule. A `proposed` one is reported 
 agreed ones:
 
 - **The text says what the part is now**, never how its record changed: that history is in git and in `data/changes.json`.
-- **Where the bases come from stands in `sequence_source`** and nowhere else, and never names a lab or a person.
+- **Where the bases come from stands in `source`** (`other_records`, `source_note`) and nowhere else, and never names a lab or a person.
 - **The description is for a biologist at the bench**: what it is, what it is for, what is worth knowing in use
   ([AUTHORING.md](../AUTHORING.md)).
 

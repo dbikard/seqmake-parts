@@ -1,4 +1,5 @@
 """part pages show where the sequence came from, and how to report a problem."""
+import re
 from urllib.parse import parse_qs, urlparse
 
 from plasmidpedia.build.catalog import entry
@@ -44,9 +45,12 @@ PART = entry({"slug": "Px", "name": "Px", "description": "A promoter.", "type": 
 
 
 def test_sourced_part_page_shows_its_source_and_a_report_link():
-    page = part_page({**PART, "sourced": True, "sequence_source": "J01830 1546..1575"},
+    page = part_page({**PART, "sourced": True, "source": {"record": "GenBank:J01830", "title": "Tn10", "start": 1546, "end": 1575, "strand": -1},
+                      "other_records": [{"record": "UniProt:P16455", "differs": "one residue"}], "source_note": "See X00594."},
                      None)
-    assert  "nuccore/J01830" in page
+    said = re.sub(r"<[^>]+>", "", page)
+    assert "From GenBank J01830 (Tn10), bases 1546 to 1575, reverse strand." in said and "nuccore/J01830" in page
+    assert "uniprotkb/P16455" in page and "One residue" in said and "nuccore/X00594" in page
     assert "issues/new?title=%5BPx%5D" in page
 
 
@@ -55,3 +59,8 @@ def test_unsourced_part_page_says_so_and_shows_the_closest_deposit():
                      None)
     assert "Not yet traced to a source" in page
     assert "Closest record" in page and "E5BBQ0 differs" in page
+
+
+def test_a_plasmid_keeps_its_name_at_the_start_of_a_line():
+    from plasmidpedia.website.part_page import _capital
+    assert [_capital(x) for x in ("pMON93914", "mTurquoise2 gene", "pea rbcS-E9 gene", "a vector")] == ["pMON93914", "mTurquoise2 gene", "Pea rbcS-E9 gene", "A vector"]

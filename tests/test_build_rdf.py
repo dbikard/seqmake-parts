@@ -14,6 +14,7 @@ load_graph = functools.cache(rdf.load_graph)        # one graph for all the test
 ROOT = Path(__file__).resolve().parent.parent
 SBOL = rdflib.Namespace("http://sbols.org/v3#")
 CAT = rdflib.Namespace("https://w3id.org/seqmake/parts/ns#")
+PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
 PART = rdflib.Namespace("https://w3id.org/seqmake/parts/part/")
 
 
@@ -27,6 +28,15 @@ def test_graph_builds_and_is_nonempty():
     for c in comps:
         assert (c, SBOL.role, None) in g
         assert (c, SBOL.hasSequence, None) in g
+
+
+def test_a_sequence_points_to_the_record_it_was_taken_from():
+    g, _ = load_graph()
+    def origin(slug):
+        return str(g.value(PART[slug + "_sequence"], PROV.wasDerivedFrom))
+    assert origin("f1_ori").startswith("https://www.ncbi.nlm.nih.gov/nuccore/")
+    assert origin("SUMO") == "http://purl.uniprot.org/uniprot/Q12306"         # the IRI of UniProt's own graph
+    assert origin("HK022_attB").endswith("/nuccore/NC_000913.3") and origin("SBP_tag").endswith("/structure/4JO6")
 
 
 def test_regulation_is_modeled_both_ways():

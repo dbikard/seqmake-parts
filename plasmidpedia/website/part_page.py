@@ -17,12 +17,11 @@ import markdown
 
 from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import BASE_IRI, load_hosts
-from plasmidpedia.model import releases
+from plasmidpedia.model import releases, source
 from plasmidpedia.model.part_format import current, is_protein, links
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.parts import part_file, read_part, read_parts
 from plasmidpedia.paths import BUILT, DATA
-from plasmidpedia.website import source_text
 from plasmidpedia.website.annotate import ENGINE
 from plasmidpedia.website.layout import NAME, REPO, SITE_URL, E, link, page, sign, suggest_button, tlabel
 from plasmidpedia.website.people import credit_html
@@ -93,39 +92,23 @@ def report_url(part: dict) -> str:
 
 
 def _capital(s: str) -> str:
-    return s[:1].upper() + s[1:]
-
-
-def _record_link(r: source_text.Record) -> str:
-    if r.db == "FPbase":
-        return link("https://www.fpbase.org/protein/" + re.sub(r"[^a-z0-9]+", "-", r.acc.lower()).strip("-") + "/", E(source_text.name(r)))
-    url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
-           "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
-           "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")
-    return link(url + r.acc, E(source_text.name(r)))
+    return s[:1].upper() + s[1:] if re.match(r"[a-z]+\b(?!-)", s) else s            # a plasmid keeps its name: pMON93914
 
 
 def sourced_html(part: dict) -> str:
-    """One plain sentence, the other records that carry the sequence, and the full text
-    under Details (plasmidpedia/website/source_text.py reads the first two from the third)."""
-    text, protein = part.get("sequence_source", ""), is_protein(part)
-    n = part.get("length") or 0
-    s = source_text.read(text, n, protein)
-    if s:
-        say, link = E(source_text.sentence(s, n, protein)), E(source_text.name(s.main))
-        out, whole = f'<p>{say.replace(link, _record_link(s.main), 1)}</p>', s.complete
-    else:
-        first = source_text.lead(text)
-        out, whole = f"<p>{linkify_source(first)}</p>", first == text
-    if s and s.others:
-        same = f"Same {'residues' if protein else 'bases'}"
-        rows = "".join(
-            '<tr><td>' + "<br>".join(x for x in (E(r.about), _record_link(r),
-                                                 E(source_text.where(r, n, protein))) if x) + '</td>'
-            f'<td>{E(_capital(r.differs)) if r.differs else same}</td></tr>' for r in s.others)
+    """One sentence on the record the sequence comes from, what else there is to say of it, and the other records that have it."""
+    protein = is_protein(part)
+    r, others = part["source"], part.get("other_records", [])
+    named = lambda r: link(source.url(r["record"]), E(source.name(r["record"])))  # noqa: E731
+    out = f"<p>{E(source.sentence(r, protein)).replace(E(source.name(r['record'])), named(r), 1)}</p>"
+    if note := part.get("source_note"):
+        out += f"<p>{linkify_source(note)}</p>"
+    if others:
+        rows = "".join(f'<tr><td>{"<br>".join(x for x in (E(_capital(o.get("title", ""))), named(o), E(source.where(o, protein))) if x)}</td>'
+                       f'<td>{linkify_source(_capital(o["differs"])) if o.get("differs") else f"Same {'residues' if protein else 'bases'}"}</td></tr>' for o in others)
         out += ('<h3>Other records</h3><table class="recs"><thead><tr><th>Record</th>'
                 f'<th>Compared with this part</th></tr></thead><tbody>{rows}</tbody></table>')
-    return out if whole else f'{out}<details class="srcfull"><summary>Details</summary><p>{linkify_source(text)}</p></details>'
+    return out
 
 
 def _source_html(part: dict) -> str:

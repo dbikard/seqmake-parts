@@ -55,7 +55,7 @@ def test_locate_in_carrier_forward_exact():
     loc = locate_in_carrier(Q, carrier, "pTEST")
     assert loc["found"] and loc["exact"] and loc["strand"] == "+"
     assert (loc["start"], loc["end"]) == (13, 13 + len(Q) - 1)
-    assert loc["sequence_source"] == f"pTEST positions 13-{12 + len(Q)} (+ strand)"
+    assert loc["source"] == {"record": "pTEST", "start": 13, "end": 12 + len(Q)}
 
 
 def test_locate_in_carrier_reverse_strand():
@@ -105,4 +105,4 @@ def test_protein_source_from_uniprot_import():
             "features": [{"qualifiers": {"db_xref": ["SO:0000316", "UniProt:P03051"]}}],
             "uniprot_import": {"accession": "UniProt:P03051", "status": "match", "identity": 1.0}}
     s = protein_source(part)
-    assert "UniProt:P03051" in s["sequence_source"] and s["match"] == "match"
+    assert s["source"] == {"record": "UniProt:P03051"} and s["match"] == "match"

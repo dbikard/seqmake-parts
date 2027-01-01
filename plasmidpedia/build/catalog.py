@@ -9,13 +9,11 @@ from plasmidpedia.model import genbank, replicons
 from plasmidpedia.model.addresses import BASE_IRI, REPO_URL, SITE_URL
 from plasmidpedia.model.genbank import is_sourced
 from plasmidpedia.model.ontology import role
-from plasmidpedia.model.part_format import as_list, current, is_protein, links, paper_url
+from plasmidpedia.model.part_format import VERSION, as_list, current, is_protein, links, paper_url
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.model.sequence import protein_mass_kda, reverse_complement
 from plasmidpedia.parts import part_files, read_file, read_papers
 from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA, STORIES
-
-SCHEMA_VERSION = "2.0"
 
 COLLECTIONS_FILE = DATA / "collections.json"
 # Retired parts: a part's IRI is permanent, so a part taken out of the catalog
@@ -57,7 +55,7 @@ def entry(part: dict, documented: bool, papers: dict[str, dict]) -> dict:
         "molecule": part["molecule"],
         "length": len(part["sequence"]),        # bases, or residues of a protein
         **({"mass_kda": mass} if mass is not None else {}),
-        **{k: part[k] for k in ("sequence_source", "closest_deposit", "uniprot_import") if k in part},
+        **{k: part[k] for k in ("source", "other_records", "source_note", "closest_deposit", "uniprot_import") if k in part},
         "sourced": is_sourced(part),
         "documented": documented,
         # links, resolved and given both ways by _link()
@@ -374,7 +372,7 @@ def main() -> None:
             collections.setdefault(c, []).append(p)
     by_name = lambda x: x["name"].lower()  # noqa: E731
     manifest = {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": VERSION,
         "format_version": json.loads((SCHEMA / "format.json").read_text(encoding="utf-8"))["version"],
         "release": _latest_release(),           # the last one; the parts may have changed since
         "n_parts": len(parts),

@@ -33,7 +33,7 @@ def _page_problems(f: Path, part: dict) -> list[str]:
     text, statements = page.read_text(encoding="utf-8"), part.get("statements", [])
     return [f"{f.name}: a part with a written page {why}" for wrong, why in (
         (not text.strip(), "has an empty one"),
-        (not part.get("sequence_source") and not part.get("closest_deposit"), "needs a sequence_source"),
+        (not part.get("source") and not part.get("closest_deposit"), "needs a source"),
         (not part.get("references"), "needs a reference"),
         (not any(_cites(s) for s in statements) and not re.search(r"PMID|doi", text), "cites no paper, neither there nor in a statement"),
     ) if wrong]

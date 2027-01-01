@@ -22,7 +22,7 @@ from plasmidpedia.parts import names, read_papers
 
 # The fields that are not qualifiers under their own name.
 NOT_QUALIFIERS = {"format", "slug", "name", "synonyms", "description", "type", "subtypes", "hosts", "links", "genbank_type", "role", "records",
-                  "papers", "variant_rationale", "molecule", "strand", "topology", "sequence", "sequence_source", "closest_deposit", "derived_from",
+                  "papers", "variant_rationale", "molecule", "strand", "topology", "sequence", "source", "other_records", "source_note", "closest_deposit", "derived_from",
                   "annotation_note", "features", "statements", "references", "uniprot_import", "uniprot_features", "start", "end", "inside", "marker"}
 
 
@@ -111,5 +111,5 @@ def is_sourced(part: dict) -> bool:
     """Whether the part names the deposit its sequence was taken from. References alone do not make it sourced: a part can
     cite the papers on an element and still carry a sequence that nobody compared with a deposit
     (``plasmidpedia check sources`` fetches the deposit and compares)."""
-    said = part.get("sequence_source", "")
-    return bool(said and "FILL IN" not in said)
+    record = (part.get("source") or {}).get("record", "")
+    return bool(record and "FILL IN" not in record)

@@ -128,7 +128,7 @@ def requested_pmids(text: str | None = None) -> set[str]:
 
 def _part_text(part: dict) -> str:
     notes = [n for x in (part, *part.get("features", [])) for n in as_list(x.get("note"))]
-    return " ".join([part["description"], part.get("sequence_source", ""), *notes])
+    return " ".join([part["description"], part.get("source_note", ""), *notes])
 
 
 def follow_ups(requested: set[str] | None = None) -> dict:

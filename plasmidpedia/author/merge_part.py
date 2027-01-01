@@ -6,7 +6,7 @@ into a part that exists. What a second reader confirmed is never changed (guides
 * a statement with a new ``id`` is added, unless the part says the same thing already (type, sentence, value and source);
 * one that nobody confirmed yet is replaced by the proposed one;
 * a ``verified`` one stays as it is: a proposal that differs is added beside it as ``<id>__v2``, for a person to decide;
-* references are joined, and so is what is said of the sequence; another ``sequence_source`` is reported, not written;
+* references are joined, and so is what is said of the sequence; another ``source`` is reported, not written;
 * the features stay unless ``--replace-features`` is given;
 * another sequence is an error: a merge does not change the bases.
 
@@ -62,8 +62,8 @@ def merge(existing: dict, proposed: dict, *, replace_features: bool = False) -> 
     for key in ABOUT_THE_SEQUENCE:
         if proposed.get(key) and not existing.get(key):
             merged[key] = proposed[key]
-    if (theirs := proposed.get("sequence_source")) and (ours := existing.get("sequence_source")) and theirs != ours:
-        flags.append(f"sequence_source differs (kept {ours!r}, proposed {theirs!r})")
+    if (theirs := proposed.get("source")) and (ours := existing.get("source")) and theirs != ours:
+        flags.append(f"source differs (kept {ours!r}, proposed {theirs!r})")
     if proposed.get("features") and proposed["features"] != existing.get("features"):
         if replace_features:
             merged["features"] = copy.deepcopy(proposed["features"])
