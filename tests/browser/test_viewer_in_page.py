@@ -1,19 +1,12 @@
 """The embedded viewer, used as a visitor does: a real mouse, wheel and keyboard on
 the built annotation page (the viewer draws in an iframe, where it once missed every
 mouse release and click outside a menu)."""
-import functools
-import http.server
 import re
-import threading
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = ROOT / "site"
-pytestmark = pytest.mark.skipif(
-    not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
-    reason="site not built (plasmidpedia site)")
 
 SEQUENCE = """() => {
   const e = [...document.querySelectorAll('.overflow-y-auto')].filter(
@@ -50,32 +43,19 @@ class Viewer:
 
 
 @pytest.fixture(scope="module")
-def browser_page():
-    sync_api = pytest.importorskip("playwright.sync_api")
-
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    with sync_api.sync_playwright() as p:
-        try:
-            browser = p.chromium.launch()
-        except sync_api.Error:
-            pytest.skip("no browser installed")
-        page = browser.new_page(viewport={"width": 1280, "height": 950})
-        page.goto(f"http://127.0.0.1:{srv.server_port}/annotate/")
-        page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
-        yield page
-        browser.close()
-    srv.shutdown()
+def browser_page(address, browser):
+    page = browser.new_page(viewport={"width": 1280, "height": 950})
+    page.goto(address + "annotate/")
+    page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
+    yield page
+    page.close()
 
 
 @pytest.fixture
-def viewer(browser_page):
+def viewer(site, browser_page):
     page = browser_page
     page.evaluate("document.getElementById('result').hidden = true")
-    page.set_input_files("#file", str(SITE / "annotate" / "example-pUC19.fasta"))
+    page.set_input_files("#file", str(site / "annotate" / "example-pUC19.fasta"))
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
     page.wait_for_function("""() => { const f = document.querySelector('.map iframe');
       return f?.contentDocument && /Cut sites/.test(f.contentDocument.body?.innerText); }""", timeout=10000)
