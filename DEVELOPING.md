@@ -61,18 +61,26 @@ The modules beside it then prepare what the page says:
 
 | Module | Its job |
 |---|---|
-| `record.py` | what the others read from an annotated sequence |
-| `naming.py` | which of several similar parts gives a feature its name |
-| `genes.py` | genes with introns, in two pieces, cut short |
-| `design.py` | features that follow from where parts lie, such as the guide in front of its scaffold |
-| `tidying.py` | what does not belong on the map |
-| `stretches.py` | what no part explains, and the reading frames there |
-| `proteins.py` | naming a reading frame from Swiss-Prot |
-| `compare.py` | the visitor's own annotation |
 | `insights.py` | runs the others in order and gathers what they return; start reading here |
-| `findings.py` | the statements about the parts: differences, pieces, repeats, broken genes |
+| `record.py` | what the others share: reading an annotated sequence, and making a finding |
+| **The map is corrected** | |
+| `whole_genes.py` | genes that the engine found in pieces and that are whole |
+| `exons.py` | genes with introns, drawn from start to end |
+| `guides.py` | the guide in front of its scaffold, read from where the two lie |
+| `naming.py` | which of several similar parts gives a feature its name |
+| `check.py` | labels are read again from the sequence |
+| `tidying.py` | what does not belong on the map |
+| **What it says** | |
+| `differences.py` | how a part differs from the catalog's sequence |
+| `pieces.py` | stretches of a part, and what became of the rest |
+| `markers.py` | resistance genes that are cut short or cannot be read |
+| `loose_tags.py` | tags outside the reading frame of any protein |
+| `repeats.py` | the same bases twice, short sites in a row, hairpins |
+| `design.py` | unequal ITRs, joined att sites, Tet operators |
+| `stretches.py` | what no part explains, and the reading frames there |
+| `compare.py` | the visitor's own annotation beside the catalog's |
 | `facts.py` | the origins, markers and stories |
-| `check.py` | a last look: labels are read again from the sequence |
+| `proteins.py` | naming a reading frame from Swiss-Prot, when the visitor asks |
 
 These modules also run in ordinary Python, which is how `tests/annotate_page/` tries them. The build takes every `.py`
 file of the folder; a new one only needs its line in this table. The order of the calls in `insights()` matters: some

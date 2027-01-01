@@ -30,7 +30,7 @@ def test_a_base_change_in_a_gene_is_reported_with_its_residue(page):
 
 @engine
 def test_a_piece_shared_by_relatives_says_so(page):
-    from findings import also_in
+    from pieces import also_in
     assert any("ori" in n for n in also_in("pUC_ori", 1, 400, page._cards, page._seqs))
     fake = {"A": ("", "MKLVINGTLLKLVINGTLLKL"), "B": ("", "XXVINGTLLKLVINGTLLKLXX")}
     assert also_in("A", 10, 63, {}, fake) == ["B"]
@@ -231,7 +231,7 @@ def test_changes_packed_at_the_end_of_a_match_are_no_changes():
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    from findings import _changes_of_piece
+    from pieces import _changes_of_piece
     q = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
     here = q[:40] + "WWWWWW"
     codon = {"M": "ATG", "K": "AAA", "T": "ACC", "A": "GCG", "Y": "TAT", "I": "ATT", "Q": "CAG", "R": "CGT", "S": "AGC", "F": "TTT", "V": "GTG", "H": "CAT",

@@ -97,6 +97,12 @@ def is_piece_of_part(f, cards: dict) -> bool:
     return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
 
 
+def finding(kind: str, slug: str, start: int, end: int, title: str, text: str, score: float, *, minor: bool = False, tone: str = "found", **more) -> dict:
+    """One thing to tell about a plasmid. ``start`` and ``end`` count from 1, and start > end runs over the origin. The findings with
+    the highest ``score`` come first; a ``minor`` one is told on the card of its part only; ``tone`` is "check" for what may be a fault."""
+    return {"kind": kind, "tone": tone, "minor": minor, "slug": slug, "start": start, "end": end, "title": title, "text": text, "score": score, **more}
+
+
 def _pct(x: float) -> str:
     p = 100 * x
     return "less than 1%" if p < 1 else f"{p:.0f}%"
@@ -328,3 +334,40 @@ def edits(a: str, b: str) -> int:
         return 0
     al = PairwiseAligner(mode="global", match_score=0, mismatch_score=-1, open_gap_score=-1, extend_gap_score=-1)
     return int(-al.score(a, b))
+
+
+def _stops_after(f, rec) -> bool:
+    """A stop codon within three codons behind a piece, in its frame."""
+    n, minus = len(rec.seq), f.location.strand == -1
+    s, e = bounds(f, n)
+    size = _size(f) - _size(f) % 3
+    ring = rec.seq + rec.seq
+    a = s - 1
+    dna = (ring[a:a + _size(f) + 12] if not minus else ring[(s - 13) % n:(s - 13) % n + _size(f) + 12].reverse_complement())
+    return "*" in str(dna[size:size + 12].translate())
+
+
+def _frame_before(f, rec) -> int:
+    """Codons from the first ATG of the frame that runs into this piece to the piece."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    text = str(rec.seq if f.location.strand != -1 else rec.seq.reverse_complement()).upper() * 2
+    at = n + (s - 1 if f.location.strand != -1 else n - e)
+    at -= n if at + 3 > len(text) else 0
+    first, i = 0, 1
+    while at - 3 * i >= max(0, at - n) and text[at - 3 * i:at - 3 * i + 3] not in ("TAA", "TAG", "TGA"):
+        first = i if text[at - 3 * i:at - 3 * i + 3] == "ATG" else first
+        i += 1
+    return first
+
+
+def _runs_in(f, rec) -> bool:
+    """The frame of a piece is open for 60 bases before it: a gene fused behind another one."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    ring = rec.seq + rec.seq
+    dna = ring[(s - 61) % n:(s - 61) % n + 60] if f.location.strand != -1 else ring[e:e + 60].reverse_complement()
+    return "*" not in str(dna.translate())
+
+
+PHAGE_GENE = r"f1_p|M13_|T7_lys|phiX"      # genes that no splicing reads

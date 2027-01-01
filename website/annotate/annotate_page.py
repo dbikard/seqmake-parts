@@ -31,7 +31,7 @@ from seqmake.annotate.resolve import one_kind, same_element
 
 import insights as I
 import stretches
-from record import _set_span, bounds, edits, is_piece_of_part, own_label, spans, whole_circle
+from record import bounds, edits, is_piece_of_part, own_label, _set_span, spans, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")

@@ -18,7 +18,7 @@ def test_a_protein_with_another_end_is_told(page, flip):
     lost = said(dna[:3 * 352 + 1] + dna[3 * 352 + 2:])
     assert any("the reading frame shifts near its end" in t and not m for t, m, _ in lost), lost
     assert not said(dna)
-    import findings
+    from differences import differences
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
     from Bio.Seq import Seq
@@ -28,7 +28,7 @@ def test_a_protein_with_another_end_is_told(page, flip):
     if flip:
         f.location = SimpleLocation(303, 303 + 3 * len(q), -1)
     rec = SeqRecord(Seq(_turned(front + copy + front, flip)), annotations={"molecule_type": "DNA", "topology": "circular"}, features=[f])
-    other = findings.differences(rec, {"lacI": {"name": "lacI", "coding": True, "feature_type": "CDS", "bp": 1080}}, {"lacI": ("", q)})
+    other = differences(rec, {"lacI": {"name": "lacI", "coding": True, "feature_type": "CDS", "bp": 1080}}, {"lacI": ("", q)})
     assert [x["title"] for x in other] == ["lacI ends in another way"] and "last 3 residues" in other[0]["text"], other
 
 
@@ -55,7 +55,7 @@ def test_a_broken_resistance_gene_is_flagged_and_not_reported_as_carried(page):
 @pytest.mark.parametrize("flip", [False, True])
 @pytest.mark.parametrize("turn", [0, 500, 1300])
 def test_the_second_exon_of_a_gene_is_found(flip, turn):
-    from genes import split_gene
+    from exons import split_gene
     from Bio.Seq import Seq
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
@@ -467,7 +467,7 @@ def test_a_quadruplet_codon_near_the_end_is_told(page):
     from Bio.Seq import Seq
     from Bio.SeqFeature import SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
-    import findings
+    from differences import differences
     q = _part("LuxA").rstrip("*")
     s = _filler(300, 6251) + _coded(q[:356])[:1068] + "AGGG" + "CTATTATATTATGGCGGTGGCGGTAGCGGCGGTGGCGGTAGC" + _filler(300, 6252)
     for flip in (False, True):
@@ -476,7 +476,7 @@ def test_a_quadruplet_codon_near_the_end_is_told(page):
             "label": ["LuxA [S357R, L358A, L359I, Y360I]"], "db_xref": ["https://w3id.org/seqmake/parts/part/LuxA"]})
         rec = SeqRecord(Seq(_turned(s, flip)), annotations={"molecule_type": "DNA", "topology": "circular"}, features=[f])
         card = {"LuxA": {"name": "LuxA", "coding": True, "feature_type": "CDS", "bp": 1080}}
-        assert [x["title"] for x in findings.differences(rec, card, {"LuxA": ("", q)})] == ["LuxA has one base more at codon 357"]
+        assert [x["title"] for x in differences(rec, card, {"LuxA": ("", q)})] == ["LuxA has one base more at codon 357"]
 
 
 @engine
@@ -552,9 +552,10 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
 
 @engine
 @pytest.mark.parametrize("flip", [False, True])
-def test_an_origin_split_by_an_insert_is_told(page, flip):
+@pytest.mark.parametrize("twice", [0, 5])      # bases at the cut that stand on both pieces
+def test_an_origin_split_by_an_insert_is_told(page, flip, twice):
     q = _part("f1_ori")
-    s = _part("pUC_ori") + _filler(300, 2301) + q[:200] + _filler(314, 2302) + q[200:] + _filler(300, 2303)
+    s = _part("pUC_ori") + _filler(300, 2301) + q[:200 + twice] + _filler(314, 2302) + q[200:] + _filler(300, 2303)
     if flip:
         from Bio.Seq import Seq
         s = str(Seq(s).reverse_complement())

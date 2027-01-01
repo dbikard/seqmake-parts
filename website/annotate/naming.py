@@ -4,12 +4,11 @@ from __future__ import annotations
 
 import re
 
-
 from seqmake.annotate.label_format import MAX_INLINE_CHANGES, WORN, canonical_library_name, change_tokens, piece_range
 
 from record import (
-    _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, set_label, slug_of,
-    count_changes, open_intron, top_parts)
+    bounds, count_changes, _drop_changes, finding, is_piece_of_part, _is_whole, _join, _label, _names, open_intron, _overlap, own_label,
+    paper_numbers, rename, _rename_in_fusion, set_label, _size, slug_of, top_parts, _translate)
 
 
 def known_form(f, rec, c: dict) -> dict | None:
@@ -77,6 +76,24 @@ def full_names(rec, cards: dict) -> None:
         new = _front(rec, f, cards) + new
         if new != raw:
             set_label(rec, f, new)
+
+
+def link_to_named_part(rec, cards: dict, seqs: dict) -> None:
+    """A piece that the engine names after the part it is, but links to a longer one that holds it."""
+    named = {c.get("name"): s for s, c in cards.items()}
+    for f in top_parts(rec):
+        base, span, slug = re.sub(r" \(\d+-\d+\).*$", "", _label(f)), piece_range(_label(f)), slug_of(f)
+        to = named.get(base)
+        if span and to and to != slug and str(f.extract(rec.seq)).upper() == (seqs.get(to) or ("",))[0].partition("|")[0].upper()[span[0] - 1:span[1]]:
+            f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+
+
+def short_fusion_names(rec) -> None:
+    """"...(4 dropped)..." in the name of a long fusion reads as if something were lost."""
+    for f in rec.features:
+        for k in ("label", "parent"):
+            if f.qualifiers.get(k):
+                f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
 
 
 def counted_changes(rec, seqs: dict) -> None:
@@ -272,10 +289,8 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
             _is_whole(f)
             _keep_marks(rec, f, raw, c, base == slug, diff)
             s, e = bounds(f, len(rec.seq))
-            finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 48,
-                          "title": f"Closest to {name}, with {_join(changed)}",
-                          "text": f"{name} is a published relative of {_names(c, base)}. Of all the forms compared, it has the fewest residues that differ from your copy.",
-                          "source": "FPbase" if "fpbase" in url else "", "url": url})
+            finds.append(finding("named", base, s, e, f"Closest to {name}, with {_join(changed)}",
+                                 f"{name} is a published relative of {_names(c, base)}. Of all the forms compared, it has the fewest residues that differ from your copy.", 48, source="FPbase" if "fpbase" in url else "", url=url))
             _rename_in_fusion(rec, f, plain, name)
             rename(rec, f, f"{name} {' '.join(changed)}")
             continue
@@ -290,10 +305,8 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
         told = f" It differs from {_names(c, base)} by {_join(paper_numbers(diff, c) or diff)}." if len(diff) <= 6 and not what else ""
         s, e = bounds(f, len(rec.seq))
         site = "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2]
-        finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
-                      "title": f"{_names(c, base)} here is {name}" if what else f"{name}, a relative of {_names(c, base)}",
-                      "text": f"Its residues are those of {name}{', also called ' + _join(others) if others else ''}.{told}{' ' + what if what else ''}",
-                      "source": site, "url": url})
+        finds.append(finding("named", base, s, e, f"{_names(c, base)} here is {name}" if what else f"{name}, a relative of {_names(c, base)}",
+                             f"Its residues are those of {name}{', also called ' + _join(others) if others else ''}.{told}{' ' + what if what else ''}", 60 if what else 40, minor=not what, source=site, url=url))
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds
@@ -317,9 +330,8 @@ def without_its_change(rec, cards: dict) -> list[dict]:
         s, e = bounds(f, len(rec.seq))
         _rename_in_fusion(rec, f, raw, plain)
         rename(rec, f, plain)
-        out.append({"kind": "difference", "tone": "found", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 60,
-                    "title": f"{plain} without the change {old}{at}{new}",
-                    "text": f"The catalog's part carries {old}{at}{new}. Your copy has {old} there, and is otherwise the same."})
+        out.append(finding("difference", slug_of(f), s, e, f"{plain} without the change {old}{at}{new}",
+                           f"The catalog's part carries {old}{at}{new}. Your copy has {old} there, and is otherwise the same.", 60))
     return out
 
 

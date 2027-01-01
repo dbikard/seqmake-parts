@@ -13,20 +13,24 @@ from __future__ import annotations
 
 import re
 
-
-from record import _join
-from findings import _changes_of_piece
-from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, set_label, slug_of, top_parts
+import check
 from compare import map_check
+from design import joined_att, tet_operators, unequal_itrs
+from differences import differences
+from exons import exon_chains, same_colour_in_exons, spliced_genes
 from facts import profile, stories_for
-from naming import changes_in_fusions, counted_changes, full_names, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
-from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
-from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
-from findings import (
-    broken_markers, differences, hairpin, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
-    unread_markers)
-from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
-
+from guides import guides
+from loose_tags import unfused_tags
+from markers import another_code, broken_markers, broken_promises, unread_markers
+from naming import (
+    changes_in_fusions, counted_changes, full_names, link_to_named_part, lox_inside, name_by_what_fills_it, name_stretches, plain_children,
+    published_names, reverse_tet, short_fusion_names, without_its_change)
+from pieces import _changes_of_piece, pieces, turned_glows
+from record import bounds, finding, _join, _label, _names, _overlap, own_label, piece_range, rename, set_label, _size, slug_of, top_parts
+from repeats import hairpin, repeats, rows_of_sites
+from stretches import coat_hairpins, short_gaps, silencing_hairpin, unexplained
+from tidying import eight_histidines, marks_that_hold, other_origins, starts_a_protein, tidy, waiting_tags
+from whole_genes import whole_genes
 
 MAX_FINDINGS = 5
 
@@ -62,146 +66,179 @@ def kozak_starts(rec, cards: dict) -> list[dict]:
         name, opens = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])), first % n
         opens = opens + 1 if f.location.strand == 1 else n - opens
         begin = str((rec.seq[:0] + ring[first:own]).translate())
-        out.append({"kind": "kozak_start", "tone": "check", "minor": False, "slug": slug_of(f) or "", "score": 58,
-                    "start": opens if f.location.strand == 1 else e + 1, "end": s - 1 if f.location.strand == 1 else opens,
-                    "title": f"{more:,} more residues in front of {name}",
-                    "text": f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
-                            f"Read from there, the protein begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}."})
+        out.append(finding("kozak_start", slug_of(f) or "", opens if f.location.strand == 1 else e + 1, s - 1 if f.location.strand == 1 else opens, f"{more:,} more residues in front of {name}",
+                           f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
+                           f"Read from there, the protein begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}.", 58, tone="check"))
     return out
 
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
-    import check
-    import design as D
-    seqs = dict(seqs or {})
-    # a piece the engine names after the part it is, but links to a longer one that holds it
-    named = {c.get("name"): s for s, c in cards.items()}
-    for f in top_parts(rec):
-        base, span = re.sub(r" \(\d+-\d+\).*$", "", _label(f)), piece_range(_label(f))
-        to = named.get(base)
-        if span and to and to != slug_of(f) and str(f.extract(rec.seq)).upper() == (seqs.get(to) or ("",))[0].partition("|")[0].upper()[span[0] - 1:span[1]]:
-            f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug_of(f)) else x for x in f.qualifiers.get("db_xref", [])]
+    """All the page says about an annotated record; ``own`` are the features of the visitor's file. The order matters:
+    the map is corrected first, what differs is measured on the corrected map, and the names are settled last."""
+    seqs = seqs or {}
+    link_to_named_part(rec, cards, seqs)
     starts_a_protein(rec, own, cards)
-    proven = check.before_naming(rec, own, cards, seqs or {})
-    waiting_tags(rec, cards, seqs or {})
-    same_colour_in_exons(rec, cards, seqs or {})
-    split = proven + exon_chains(rec, cards, seqs or {})
-    whole = whole_genes(rec, cards, seqs or {})
-    split += spliced_genes(rec, cards, seqs or {})
+    split = check.before_naming(rec, own, cards, seqs)
+    waiting_tags(rec, cards, seqs)
+    same_colour_in_exons(rec, cards, seqs)
+    split += exon_chains(rec, cards, seqs)
+    whole = whole_genes(rec, cards, seqs)
+    split += spliced_genes(rec, cards, seqs)
     drawn = {slug_of(f) for f in top_parts(rec)}
     whole = [x for x in whole if x["slug"] in drawn]
     named = published_names(rec, cards, seqs) + without_its_change(rec, cards)
-    check.after_naming(rec, own, cards, seqs or {})
+    check.after_naming(rec, own, cards, seqs)
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
-    plain_children(rec, cards, seqs or {})
+    plain_children(rec, cards, seqs)
     eight_histidines(rec)
-    for f in rec.features:              # "...(4 dropped)..." reads as if something were lost
-        for k in ("label", "parent"):
-            if f.qualifiers.get(k):
-                f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
+    short_fusion_names(rec)
     marks_that_hold(rec)
-    guides = D.guides(rec, cards)
-    for x in whole:                     # where the two parts of a gene are, as far as they reach now
-        two = [(piece_range(_label(f)), bounds(f, len(rec.seq))) for f in top_parts(rec) if x["kind"] == "split" and slug_of(f) == x["slug"] and piece_range(_label(f))]
-        if len(two) == 2 and all((r[0] - 1) % 3 == 0 for r, _ in two):
-            (r1, (a1, b1)), (r2, (a2, b2)) = sorted(two)
-            x["text"] = re.sub(r"^Its residues .*? are at [\d,\u2013]+, its residues .*? at [\d,\u2013]*\d", f"Its residues {r1[0] // 3 + 1}\u2013{r1[1] // 3} are at {a1:,}\u2013{b1:,}, "
-                               f"its residues {r2[0] // 3 + 1}\u2013{r2[1] // 3} at {a2:,}\u2013{b2:,}", x["text"])
-            both = [f for f in top_parts(rec) if slug_of(f) == x["slug"] and piece_range(_label(f)) in (r1, r2)]
-            said = sorted({t for f in both for t in re.findall(r"\b[A-Z]\d+[A-Z]\b", _changes_of_piece(f, *piece_range(_label(f)), (seqs or {}).get(x["slug"]), rec))}, key=lambda t: int(t[1:-1]))
-            if 0 < len(said) <= 5 and "carries" not in x["text"]:       # D10A in the first part of a Cas9
-                x["text"] += f" It carries {_join(said)}."
-            gap = min((a2 - b1 - 1) % len(rec.seq), (a1 - b2 - 1) % len(rec.seq))
-            x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
+    guide_sites = guides(rec, cards)
+    for x in whole:
+        if x["kind"] == "split":
+            _say_where_the_halves_are(rec, x, seqs)
     other_origins(rec, cards)
-    for f in top_parts(rec):            # the file's gene starts further up, in the same frame: ours is not its beginning
-        s, e = bounds(f, len(rec.seq))
-        key = (slug_of(f), e if f.location.strand == 1 else s)
-        if key in rec.annotations.get("starts", {}) and any(
-                g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 30 and _overlap(f, g) >= 0.95 * _size(f)
-                and ((s - bounds(g, len(rec.seq))[0]) if f.location.strand == 1 else (bounds(g, len(rec.seq))[1] - e)) % 3 == 0 for g in own):
-            del rec.annotations["starts"][key]
-    left = unexplained(rec, own, cards, guides)
+    _forget_later_starts(rec, own)
+    left = unexplained(rec, own, cards, guide_sites)
+
     broken = broken_markers(rec, cards, own, seqs)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
-    taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.unequal_itrs(rec, cards) + D.tet_operators(rec, cards) + D.joined_att(rec, cards) \
-        + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) \
-        + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    told = {x["slug"] for x in broken}
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + unequal_itrs(rec, cards) + tet_operators(rec, cards) + joined_att(rec, cards) \
+        + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + [x for x in pieces(rec, cards, seqs) if x["slug"] not in told]
     reverse_tet(rec, cards, finds)
     turned_glows(rec, cards, finds)
     lox_inside(rec, cards, finds)
     finds += coat_hairpins(rec)
-    finds += [x for x in rows_of_sites(rec, left, seqs or {}) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
-    finds += broken_promises(rec, own, cards, seqs or {})
-    # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
-    mollicute = any(slug_of(f).startswith("oriC_M_mycoides") for f in top_parts(rec))
-    if mollicute:
-        for f in top_parts(rec):
-            if re.search(r" \[(stop codon|frame broken)\]", old := str(f.qualifiers["label"][0])) and f.location.strand in (1, -1):
-                dna = str(f.extract(rec.seq)).upper()
-                if not {"TAA", "TAG"} & {dna[i:i + 3] for i in range(0, _size(f) - 5, 3)}:
-                    rename(rec, f, re.sub(r" \[(stop codon|frame broken)\]", "", old))
-    if mollicute or any(another_code(rec, f) for f in own):
-        finds = [f for f in finds if f["kind"] not in ("unfused", "broken", "open_before", "spliced", "split")
-                 and not (f["kind"] == "piece" and cards.get(f["slug"], {}).get("coding"))]
-    # genes of conjugation, left over in many vectors that never use them: no alarm
-    for f in finds:
-        if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
-            f |= {"tone": "found", "minor": True, "score": 30}
-    ring = str(rec.seq).upper() * 2
-    for f in finds:                     # a stop codon beside unread letters may be a fault of the sequence, not of the gene
-        if f["kind"] == "broken" and f.get("start") and f.get("end"):
-            letters = len(re.findall("[^ACGT]", ring[f["start"] - 1:f["end"] + (len(rec.seq) if f["end"] < f["start"] else 0)]))
-            if letters:
-                f |= {"minor": False, "text": f["text"] + f" The sequence has {letters} unclear {'letter' if letters == 1 else 'letters'} (not A, C, G or T) in this gene, so the fault may be in the sequence and not in the plasmid."}
-    for f in finds:                     # what a base change does to an origin is told only with a source
-        if f["kind"] == "difference" and cards.get(f["slug"], {}).get("feature_type") == "rep_origin" and not f.get("source") and f["tone"] != "check":
-            f |= {"minor": True, "score": min(f["score"], 30)}
+    finds += [x for x in rows_of_sites(rec, left, seqs) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
+    finds += broken_promises(rec, own, cards, seqs)
+    finds = _in_another_code(rec, own, cards, finds)
+    _weigh(rec, cards, finds)
+
     tidy(rec, cards)
-    for f in [f for f in rec.features if f.qualifiers.pop("like", None)]:
-        old = str(f.qualifiers["label"][0])
-        if re.search(r"\([0-9]+ changes\)", old):       # the name says how much differs: it stays
-            continue
-        set_label(rec, f, f"{old.replace(' [another form]', '')} [a relative]")
+    _mark_relatives(rec)
     name_by_what_fills_it(rec, cards)
     name_stretches(rec, own, cards)
-    counted_changes(rec, seqs or {})
+    counted_changes(rec, seqs)
     changes_in_fusions(rec)
-    check, unmatched = map_check(rec, own, cards)
+    compared, unmatched = map_check(rec, own, cards)
     ahead = kozak_starts(rec, cards)
-    finds += ahead
-    for g in left:
-        at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing
-        # the second half of a protein turned round (circularly permuted) stands before the first
-        turned = any("circularly permuted" in f["title"] and f["start"] - 1500 <= g["end"] <= f["end"] for f in finds)
-        if any(x["start"] <= g["start"] <= x["end"] or x["start"] <= g["end"] <= x["end"] for x in ahead):
-            continue
-        if at and not turned and not g.get("marker") and not re.search(r"\bMob\b|\bRep[A-Z]?\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
-                                                  if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
-            before = next((slug_of(x) for x in top_parts(rec) if _names(cards.get(slug_of(x), {}), slug_of(x)) == g["into"]), "")
-            finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": before, "start": g["start"], "end": g["end"], "score": 36,
-                          "title": f"The reading frame is open before {g['into']}",
-                          "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}."})
-    if rec.annotations.get("topology") == "circular" and len(rec.seq) >= 1500 and not any(
-            cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" for f in rec.features) and not any(f.type == "rep_origin" for f in own) \
-            and not any(re.search(r"\b(ori|rep)", own_label(f), re.I) for f in own):
-        finds.append({"kind": "no_origin", "tone": "found", "minor": False, "slug": "", "start": 1, "end": len(rec.seq), "score": 41,
-                      "title": "No origin of replication found",
-                      "text": "None of the catalog's origins is in this sequence. The sequence may be incomplete, or its origin may be one the catalog does not have."})
-    facts = profile(rec, cards)
-    # a copy number measured for an origin is not one for a copy of it that differs in ten places
-    far = {_names(cards.get(f["slug"], {}), f["slug"]) for f in finds if f["kind"] == "difference" and (m := re.search(r"with (\d+) ", f["title"])) and int(m[1]) >= 10}
-    facts["copies"] = [m for m in facts["copies"] if m["origin"] not in far]
-    finds.sort(key=lambda f: -f["score"])
-    # main: warnings, then at most two of one kind, so the list stays varied.
-    # Everything else is minor: told on the card of its part only.
-    main, minor, counts = [], [], {}
-    for f in finds:
-        counts[f["kind"]] = counts.get(f["kind"], 0) + (not f["minor"])
-        room = f["tone"] == "check" or (len(main) < MAX_FINDINGS and counts[f["kind"]] <= 2)
-        (main if room and not f["minor"] else minor).append({**f, "minor": not (room and not f["minor"])})
-    return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, guides) if g["start"] not in {x["start"] for x in left[:6]}],
-            "profile": facts, "guides": guides, "map_check": check, "unmatched": unmatched,
+    finds += ahead + _open_before(rec, cards, left, finds, ahead) + _no_origin(rec, own, cards)
+    return {"findings": _most_important_first(finds), "unexplained": left[:6],
+            "short_gaps": [g for g in short_gaps(rec, guide_sites) if g["start"] not in {x["start"] for x in left[:6]}],
+            "profile": _facts(rec, cards, finds), "guides": guide_sites, "map_check": compared, "unmatched": unmatched,
             "stories": stories_for(rec, stories, cards)}
+
+
+def _say_where_the_halves_are(rec, x: dict, seqs: dict) -> None:
+    """A gene in two parts: where they are, as far as they reach now, and what differs in them (D10A in the first part of a Cas9)."""
+    n = len(rec.seq)
+    halves = sorted(((piece_range(_label(f)), bounds(f, n), f) for f in top_parts(rec) if slug_of(f) == x["slug"] and piece_range(_label(f))), key=lambda h: h[:2])
+    if len(halves) != 2 or any((r[0] - 1) % 3 for r, _, _ in halves):
+        return
+    (r1, (a1, b1), _), (r2, (a2, b2), _) = halves
+    x["text"] = re.sub(r"^Its residues .*? are at [\d,\u2013]+, its residues .*? at [\d,\u2013]*\d", f"Its residues {r1[0] // 3 + 1}\u2013{r1[1] // 3} are at {a1:,}\u2013{b1:,}, "
+                       f"its residues {r2[0] // 3 + 1}\u2013{r2[1] // 3} at {a2:,}\u2013{b2:,}", x["text"])
+    changed = sorted({t for r, _, f in halves for t in re.findall(r"\b[A-Z]\d+[A-Z]\b", _changes_of_piece(f, *r, seqs.get(x["slug"]), rec))}, key=lambda t: int(t[1:-1]))
+    if 0 < len(changed) <= 5 and "carries" not in x["text"]:
+        x["text"] += f" It carries {_join(changed)}."
+    gap = min((a2 - b1 - 1) % n, (a1 - b2 - 1) % n)
+    x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
+
+
+def _forget_later_starts(rec, own: list) -> None:
+    """Where the file's gene starts further up, in the same frame, ours is not its beginning."""
+    n, starts = len(rec.seq), rec.annotations.get("starts", {})
+    for f in top_parts(rec):
+        s, e = bounds(f, n)
+        plus = f.location.strand == 1
+        key = (slug_of(f), e if plus else s)
+        if key in starts and any(
+                g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 30 and _overlap(f, g) >= 0.95 * _size(f)
+                and ((s - bounds(g, n)[0]) if plus else (bounds(g, n)[1] - e)) % 3 == 0 for g in own):
+            del starts[key]
+
+
+def _in_another_code(rec, own: list, cards: dict, finds: list[dict]) -> list[dict]:
+    """Genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short."""
+    mollicute = any(slug_of(f).startswith("oriC_M_mycoides") for f in top_parts(rec))
+    for f in top_parts(rec) if mollicute else ():
+        if re.search(r" \[(stop codon|frame broken)\]", old := str(f.qualifiers["label"][0])) and f.location.strand in (1, -1):
+            dna = str(f.extract(rec.seq)).upper()
+            if not {"TAA", "TAG"} & {dna[i:i + 3] for i in range(0, _size(f) - 5, 3)}:
+                rename(rec, f, re.sub(r" \[(stop codon|frame broken)\]", "", old))
+    if not mollicute and not any(another_code(rec, f) for f in own):
+        return finds
+    return [x for x in finds if x["kind"] not in ("unfused", "broken", "open_before", "spliced", "split")
+            and not (x["kind"] == "piece" and cards.get(x["slug"], {}).get("coding"))]
+
+
+def _weigh(rec, cards: dict, finds: list[dict]) -> None:
+    """What matters less, or more, than its kind says."""
+    ring = str(rec.seq).upper() * 2
+    for x in finds:
+        if x["kind"] == "broken":
+            # genes of conjugation, left over in many vectors that never use them: no alarm
+            if x["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", x["slug"]):
+                x |= {"tone": "found", "minor": True, "score": 30}
+            # a stop codon beside unread letters may be a fault of the sequence, not of the gene
+            if letters := len(re.findall("[^ACGT]", ring[x["start"] - 1:x["end"] + (len(rec.seq) if x["end"] < x["start"] else 0)])):
+                x |= {"minor": False, "text": x["text"] + f" The sequence has {letters} unclear {'letter' if letters == 1 else 'letters'} (not A, C, G or T) in this gene, so the fault may be in the sequence and not in the plasmid."}
+        # what a base change does to an origin is told only with a source
+        elif x["kind"] == "difference" and cards.get(x["slug"], {}).get("feature_type") == "rep_origin" and not x.get("source") and x["tone"] != "check":
+            x |= {"minor": True, "score": min(x["score"], 30)}
+
+
+def _mark_relatives(rec) -> None:
+    """The features that turned out to be relatives of their part say so, unless the name tells how much differs."""
+    for f in [f for f in rec.features if f.qualifiers.pop("like", None)]:
+        label = str(f.qualifiers["label"][0])
+        if not re.search(r"\([0-9]+ changes\)", label):
+            set_label(rec, f, f"{label.replace(' [another form]', '')} [a relative]")
+
+
+def _open_before(rec, cards: dict, left: list, finds: list[dict], ahead: list[dict]) -> list[dict]:
+    """Genes whose reading frame is open from a start codon in front of their own."""
+    out, n = [], len(rec.seq)
+    for g in left:
+        at = g.get("opens") or 0
+        if not at or g.get("marker") or re.search(r"\bMob\b|\bRep[A-Z]?\b", g["into"]):
+            continue
+        # the second half of a protein turned round (circularly permuted) stands before the first
+        if any("circularly permuted" in x["title"] and x["start"] - 1500 <= g["end"] <= x["end"] for x in finds):
+            continue
+        if any(x["start"] <= end <= x["end"] for x in ahead for end in (g["start"], g["end"])):
+            continue
+        # an ATG inside a promoter or an origin starts nothing
+        if any(a <= at <= b for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "rep_origin") for a, b in [bounds(f, n)]):
+            continue
+        slug = next((slug_of(f) for f in top_parts(rec) if _names(cards.get(slug_of(f), {}), slug_of(f)) == g["into"]), "")
+        out.append(finding("open_before", slug, g["start"], g["end"], f"The reading frame is open before {g['into']}",
+                           f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {at:,}.", 36, minor=True, tone="check"))
+    return out
+
+
+def _no_origin(rec, own: list, cards: dict) -> list[dict]:
+    if rec.annotations.get("topology") != "circular" or len(rec.seq) < 1500 or any(cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" for f in rec.features) \
+            or any(f.type == "rep_origin" or re.search(r"\b(ori|rep)", own_label(f), re.I) for f in own):
+        return []
+    return [finding("no_origin", "", 1, len(rec.seq), "No origin of replication found",
+                    "None of the catalog's origins is in this sequence. The sequence may be incomplete, or its origin may be one the catalog does not have.", 41)]
+
+
+def _facts(rec, cards: dict, finds: list[dict]) -> dict:
+    """The origins and markers. A copy number measured for an origin is not one for a copy of it that differs in ten places."""
+    facts = profile(rec, cards)
+    far = {_names(cards.get(x["slug"], {}), x["slug"]) for x in finds if x["kind"] == "difference" and (m := re.search(r"with (\d+) ", x["title"])) and int(m[1]) >= 10}
+    return {**facts, "copies": [m for m in facts["copies"] if m["origin"] not in far]}
+
+
+def _most_important_first(finds: list[dict]) -> list[dict]:
+    """Warnings, then at most two of one kind, so that the list stays varied. Everything else is minor: told on the card of its part only."""
+    main, minor, counts = [], [], {}
+    for x in sorted(finds, key=lambda x: -x["score"]):
+        counts[x["kind"]] = counts.get(x["kind"], 0) + (not x["minor"])
+        shown = not x["minor"] and (x["tone"] == "check" or len(main) < MAX_FINDINGS and counts[x["kind"]] <= 2)
+        (main if shown else minor).append({**x, "minor": not shown})
+    return main + minor
