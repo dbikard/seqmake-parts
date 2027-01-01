@@ -19,7 +19,7 @@ questions come up. For one correction, one fact or one part, [`CONTRIBUTING.md`]
 
 - **From a source, never from memory.** Bases, numbers and statements come from a record or a paper that you have opened.
 - **True or gone.** In doubt, delete the sentence. A short page costs nothing, a false one costs an experiment.
-- **People write the JSON and the `.md`; the program makes everything else.** Never edit a `.gb`, `catalog.json`, `index.json` or `llms.txt`.
+- **People write the JSON and the `.md`; the program makes everything else.** It builds the GenBank files, `catalog.json` and the rest in `built/`, which is not committed.
 
 `plasmidpedia check` tests what a program can test of all this. `plasmidpedia help` lists every command named below.
 

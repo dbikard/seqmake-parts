@@ -15,7 +15,7 @@ from pathlib import Path
 
 from plasmidpedia.build.catalog import load_hosts
 from plasmidpedia.model import residue_numbering
-from plasmidpedia.parts import part_file, read_part
+from plasmidpedia.parts import genbank_file, read_part
 from plasmidpedia.paths import ANNOTATE, ASSETS, DATA
 from plasmidpedia.website import fetch_pyodide
 from plasmidpedia.website.claims import copy_numbers
@@ -33,7 +33,7 @@ def catalog_bundle(manifest: dict) -> dict:
     ready to use, :func:`prepared`), and what the page says of each part."""
     files = {}
     for p in manifest["parts"]:
-        gb = part_file(p["slug"]).with_suffix(".gb")
+        gb = genbank_file(p["slug"])
         files[gb.name] = gb.read_text(encoding="utf-8")
     rel = manifest.get("release") or {}
     return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files,

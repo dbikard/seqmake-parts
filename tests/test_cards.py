@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import cards, layout, part_page
 
 
@@ -20,12 +21,12 @@ def test_whole_sentences(text, shown):
 
 def test_every_part_has_a_type_the_card_can_draw():
     signs = json.loads((ROOT / "website" / "pages" / "type_signs.json").read_text())
-    for p in json.loads((ROOT / "catalog.json").read_text())["parts"]:
+    for p in json.loads((BUILT / "catalog.json").read_text())["parts"]:
         assert p["part_type"] in signs and p["part_type"] in cards.LABELS, p["slug"]
 
 
 def test_a_part_page_names_its_own_card():
-    parts = json.loads((ROOT / "catalog.json").read_text())["parts"]
+    parts = json.loads((BUILT / "catalog.json").read_text())["parts"]
     part = next(p for p in parts if p["slug"] == "pUC_ori")
     html = part_page.part_page(part, None)
     assert f'og:image" content="{layout.SITE_URL}parts/pUC_ori/card.png"' in html

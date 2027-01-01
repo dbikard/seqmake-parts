@@ -5,12 +5,12 @@ In one step it:
 * adds the ``retired.json`` entry (name, today's date, ``replaced_by``, reason);
 * folds the retired part's name and synonyms into the replacement's synonyms
   (unless ``--no-fold``; names another active part already uses are skipped);
-* deletes the part's ``.json``, ``.gb`` and ``.md``;
+* deletes the part's ``.json`` and ``.md``;
 * records the retirement in ``changes.json``;
 * lists what still points at the retired part (links in other parts' qualifiers,
   sub-feature labels, ``.md`` links, ``data/collections.json``) for you to repoint.
 
-Then regenerate and gate (``plasmidpedia check``).
+Then run ``plasmidpedia check``.
 
 Usage::
 
@@ -100,7 +100,7 @@ def retire(slug: str, reason: str, replaced_by: str | None = None, fold: bool = 
     retired[slug] = {"name": names[0], "retired": day, "replaced_by": replaced_by, "reason": reason.strip()}
     rfile.write_text(json.dumps(retired, indent=2, ensure_ascii=False) + "\n",
                      encoding="utf-8")
-    for ext in (".json", ".gb", ".md"):
+    for ext in (".json", ".md"):
         p = jf.with_suffix(ext)
         if p.exists():
             p.unlink()

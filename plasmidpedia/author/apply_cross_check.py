@@ -338,5 +338,4 @@ def main() -> None:
     print("\n" + ("APPLIED" if args.write else "DRY RUN") + " — "
           + ", ".join(f"{k}={v}" for k, v in summary.items()))
     if not args.write:
-        print("re-run with --write to apply, then regenerate artifacts + run gates "
-              "(plasmidpedia check)")
+        print("re-run with --write to apply, then plasmidpedia check")

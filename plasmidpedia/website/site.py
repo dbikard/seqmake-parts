@@ -5,7 +5,7 @@
     plasmidpedia site --serve     then show it on http://localhost:8000
     plasmidpedia site --cards     also draw the picture a shared link shows (needs playwright)
 
-The text comes from ``catalog.json`` and ``parts/`` (run ``plasmidpedia check --fast`` after a change to a part), the
+The text comes from ``parts/`` and ``built/`` (run ``plasmidpedia build`` first, and after a change to a part), the
 templates, scripts and styles from ``website/``.
 """
 from __future__ import annotations
@@ -16,16 +16,16 @@ import http.server
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
 import markdown
 
-from plasmidpedia.build import rdf
 from plasmidpedia.build.catalog import load_hosts, molecule
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.parts import read_parts
-from plasmidpedia.paths import ASSETS, DATA, PAGES, ROOT, SCHEMA, SITE
+from plasmidpedia.paths import ASSETS, BUILT, DATA, PAGES, ROOT, SCHEMA, SITE
 from plasmidpedia.website import downloads, exports, fetch_proteins, fetch_pyodide, origin_table, worked_example
 from plasmidpedia.website.annotate import build_annotate, subfeature_notes
 from plasmidpedia.website.browse import (
@@ -49,10 +49,12 @@ BLUESKY_DID = "did:plc:csz44mbmclou4axaelidfcoe"  # the public identifier of the
 
 def build(out: Path) -> None:
     """Every page of the site, and the files that go with them, in the empty folder ``out``."""
+    if not (BUILT / "catalog.ttl").exists():
+        sys.exit("run plasmidpedia build first")
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
-    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
     records = {d["slug"]: d for d in read_parts()}
     parts = {p["slug"]: p for p in manifest["parts"]}
     names = {slug: p["name"] for slug, p in parts.items()}
@@ -129,9 +131,7 @@ def _markdown(f: Path) -> str:
 
 def _data_files(out: Path) -> None:
     """The data as files, at addresses that programs rely on: none of them moves."""
-    if not (ROOT / "catalog.ttl").exists():
-        rdf.main()
-    for f in (*(ROOT / name for name in ("catalog.json", "index.json", "llms.txt", "catalog.ttl", "catalog.jsonld", "vocabulary.ttl")),
+    for f in (*(BUILT / name for name in ("catalog.json", "index.json", "llms.txt", "catalog.ttl", "catalog.jsonld", "vocabulary.ttl")),
               *(DATA / name for name in ("replicons.json", "papers.json", "changes.json"))):
         shutil.copyfile(f, out / f.name)
     (out / "schema").mkdir()

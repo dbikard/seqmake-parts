@@ -29,7 +29,8 @@ def _catalog(tmp_path, *parts, manifest=True):
              "synonyms": d["features"][0]["qualifiers"]["synonym"],
              "sourced": bool(d["references"])} for _, d in parts]
     for f in ("catalog.json", "index.json"):
-        (tmp_path / f).write_text(json.dumps({"parts": rows if manifest else rows[1:]}))
+        (tmp_path / "built").mkdir(exist_ok=True)
+        (tmp_path / "built" / f).write_text(json.dumps({"parts": rows if manifest else rows[1:]}))
     return findings(tmp_path)
 
 

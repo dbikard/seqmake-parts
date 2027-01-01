@@ -17,20 +17,15 @@ public record its sequence comes from. Browse it at
 **https://plasmidpedia.github.io/**, or take the whole of it as GenBank,
 FASTA, JSON or RDF.
 
-**1826 parts** for molecular cloning and synthetic biology (promoters, CDSs,
-terminators, RBSs, operators, origins, markers, tags, regulators), each an
-annotated record with Sequence Ontology typing and located sub-features.
+It holds promoters, coding sequences, terminators, ribosome binding sites, operators, origins, markers, tags and
+regulators, each with its features located and named in the terms of the Sequence Ontology.
 
-- **1825 of 1826 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 1796 a database deposit (a GenBank or
-  UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
-  supplement or a patent.
-- **3146 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 3146 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 3106 have been cross-checked so
-  far (3106 confirmed, 0 flagged).
-- **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page
-  at their permanent IRI saying why, and what replaced them.
+- **Each sequence names the public record it comes from**, with the coordinates: a GenBank or UniProt record, an
+  Addgene plasmid, an iGEM part, an FPbase or PDB entry, a paper's supplement or a patent.
+- **Each statement on what a part does cites a paper** (inducer, repressor, strength, host range, …), with the passage
+  that supports it, and says whether a second reader has checked it there.
+- **Parts that were wrong are retired, not deleted**: they keep a page at their permanent address saying why, and what
+  replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
 **Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
@@ -40,8 +35,8 @@ To make the change yourself, or have your AI agent make it: [`CONTRIBUTING.md`](
 > [!WARNING]
 > **AI-generated, under active development.** The records were written by AI
 > agents and checked by tools; no human has curated them line by line. Each part page states where
-> its sequence came from, and each claim states its source, confidence and whether
-> it has been cross-checked. Check those, and the cited literature, before relying
+> its sequence came from, and each statement gives its source, and whether
+> it has been checked there. Check those, and the cited literature, before relying
 > on anything.
 
 ## Use it
@@ -58,7 +53,8 @@ To make the change yourself, or have your AI agent make it: [`CONTRIBUTING.md`](
 - **With an AI agent:** point it to [`llms.txt`](https://plasmidpedia.github.io/llms.txt). It says where to look and how
   far to trust what it finds.
 
-To get the same result later, use a [release](releases.json) rather than the newest state. To cite Plasmidpedia, see
+To get the same result later, use a [release](https://github.com/plasmidpedia/plasmidpedia.github.io/tags) rather than the newest state: the branch `releases`
+holds the built files of each one. To cite Plasmidpedia, see
 [`CITATION.cff`](CITATION.cff). Links under [`w3id.org/seqmake/parts`](w3id/README.md) are permanent.
 Plasmidpedia is not a registry and sends out no DNA: [how it differs](guides/LANDSCAPE.md) from Addgene, the iGEM
 Registry, SynBioHub and BioParts.
@@ -74,11 +70,11 @@ Every correction and every part is welcome. Read only the guide for what you wan
 | merge the work of others, or make a release | [`guides/MAINTAINING.md`](guides/MAINTAINING.md) |
 | work on the website, the annotation page or the checks | [`DEVELOPING.md`](DEVELOPING.md) |
 | send an AI agent | [`AGENTS.md`](AGENTS.md) |
-| know how statements are scored and checked | [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md) |
+| know how statements are checked | [`guides/CLAIM-MODEL.md`](guides/CLAIM-MODEL.md) |
 | review the text of parts | [`guides/REVIEW.md`](guides/REVIEW.md) |
 
 The data and the programs are kept apart: `parts/`, `stories/` and `data/` are what people write, `plasmidpedia/` is the program that
-checks it and builds the rest, `website/` is what runs in the browser. `plasmidpedia help` lists the commands.
+checks it and builds the rest, `website/` is what runs in the browser. What is built is not kept here, so a change shows only what somebody wrote. `plasmidpedia help` lists the commands.
 
 ## License
 

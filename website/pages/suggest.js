@@ -7,7 +7,6 @@
 "use strict";
 (function () {
   const REPO = "https://github.com/plasmidpedia/plasmidpedia.github.io";
-  const RAW = "https://raw.githubusercontent.com/plasmidpedia/plasmidpedia.github.io/main/";
   const MAX_URL = 7500;      // GitHub refuses longer links
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   let box = null, about = {}, opener = null;

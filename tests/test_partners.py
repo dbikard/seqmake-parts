@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.build.catalog import _crosslink_parts
+from plasmidpedia.paths import BUILT
 
 
 def _part(slug, name, works_with=()):
@@ -26,5 +27,5 @@ def test_naming_each_other_by_slug_and_by_name_gives_one_link():
 
 
 def test_every_partner_named_is_in_the_catalog():
-    parts = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]
+    parts = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]
     assert [(p["slug"], w["name"]) for p in parts for w in p["works_with"] if not w["slug"]] == []

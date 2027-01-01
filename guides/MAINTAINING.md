@@ -6,21 +6,15 @@ For people who add many parts, merge the work of others, or make a release. For 
 
 ## Where a part goes
 
-Every part is in `parts/`: `<slug>.json`, the `<slug>.gb` built from it and, for some, a longer text `<slug>.md` (Origin, Properties,
-Use, References). How far a part was checked is not one grade: each statement says it for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
-
-## Merging a change
-
-Commit the part's JSON together with what `plasmidpedia check` rebuilt. GitHub runs the same command on the pull request,
-and fails when a rebuilt file was left out. After merging `main` into a branch, run `plasmidpedia check` again: git keeps one side
-of a generated file, and the check rebuilds it from both.
+Every part is in `parts/`: `<slug>.json` and, for some, a longer text `<slug>.md` (Origin, Properties, Use,
+References). How far a part was checked is not one grade: each statement says it for itself ([`CLAIM-MODEL.md`](CLAIM-MODEL.md)).
 
 ## What a part may not mention
 
 Part content is **lab-agnostic and tool-agnostic** — it describes what a part
 *is*. `plasmidpedia check content` enforces this over the canonical `parts/*.json`
-(including the statements, which live only there), the generated
-`*.gb`, and the curated `*.md`, and it must pass before a push (it runs in CI and
+(including the statements, which live only there) and the
+curated `*.md`, and it must pass before a push (it runs in CI and
 as a `pre-push` hook). A part record must not:
 
 - name a consuming tool;
@@ -35,12 +29,13 @@ as a `pre-push` hook). A part record must not:
 
 ## Releases
 
-A release is a date (`2026.12.31`) listed in `releases.json` and tagged `v2026.12.31` on `main`. Whoever needs the same result
-later uses the tag. `data/changes.json` says what was renamed, re-sequenced or retired since the one before.
+A release is a date (`2026.12.31`) listed in `releases.json`. Its files are one commit on the branch `releases`, with the tag
+`v2026.12.31`: the built catalog, ready to use. Whoever needs the same result later uses the tag. `data/changes.json` says what was
+renamed, re-sequenced or retired since the one before. (Tags until 2026.12.31 are commits of `main`.)
 
 ```bash
 plasmidpedia release prepare      # on a branch, then a pull request
-plasmidpedia release tag          # on main, once it is merged
+plasmidpedia release tag --push   # on main, once it is merged: builds, commits to `releases`, tags
 ```
 
 Tags only: a GitHub Release would also make a Zenodo deposit. A tag is never moved. `releases.json` stays at the top of

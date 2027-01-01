@@ -13,7 +13,7 @@ from plasmidpedia.model.ontology import SO_NAMES, so_for
 from plasmidpedia.model.part_types import PART_TYPES
 from plasmidpedia.model.sequence import reverse_complement
 from plasmidpedia.parts import part_files, read_file, read_part
-from plasmidpedia.paths import DATA, ROOT, SCHEMA, STORIES
+from plasmidpedia.paths import BUILT, DATA, ROOT, SCHEMA, STORIES
 
 SCHEMA_VERSION = "1.0"
 
@@ -528,15 +528,15 @@ def main() -> None:
         "hosts": hosts_summary(parts),
         "retired": retired_entries(load_retired()),
     }
-    (ROOT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
+    (BUILT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
                                        encoding="utf-8")
 
     # Agent-facing self-describing layer: a token-cheap discovery index and an
     # llms.txt entry point, both PROJECTED from the manifest (single source of
     # truth, so they can never disagree) and published at the site root by
     # .github/workflows/pages.yml. The CI staleness gate keeps them in step.
-    (ROOT / "index.json").write_text(
+    (BUILT / "index.json").write_text(
         json.dumps(build_agent_index(manifest), indent=2) + "\n", encoding="utf-8")
-    (ROOT / "llms.txt").write_text(render_llms_txt(manifest), encoding="utf-8")
+    (BUILT / "llms.txt").write_text(render_llms_txt(manifest), encoding="utf-8")
 
     print(f"catalog: {len(parts)} parts")

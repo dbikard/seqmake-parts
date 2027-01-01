@@ -10,13 +10,15 @@ There is no server and no database. People write parts, one JSON file each. One 
 everything else, and GitHub Pages serves the result.
 
 ```
-written by people and their agents        plasmidpedia build           plasmidpedia site
+written by people and their agents      plasmidpedia build      plasmidpedia site
 
-parts/<slug>.json  ────────────────►  <slug>.gb
-stories/  data/  schema/    ───────►  catalog.json, index.json, llms.txt ──┬──►  site/
-contributors/               ───────►  catalog.ttl, catalog.jsonld  ────────┤
-website/                    ───────────────────────────────────────────────┘
+parts/  stories/  data/  schema/  ───►  built/  ───────────────►  site/
+contributors/  website/  ───────────────────────────────────────►
 ```
+
+`built/` holds the catalog in its other forms: a GenBank file for each part, `catalog.json`, `index.json`, `llms.txt` and the RDF.
+Neither folder is kept in git. GitHub builds the site anew after each change of `main`, and a release is a copy of `built/` on the
+branch `releases`.
 
 | Folder | What is in it |
 |---|---|
@@ -40,7 +42,7 @@ website/                    ─────────────────�
 | `sources/` | looking things up: GenBank, UniProt, PubMed, Addgene, your own library of papers |
 | `check/` | the checks. `everything.py` is the one to run |
 | `author/` | help to write, change or retire a part |
-| `build/` | the generated files: GenBank, catalog, RDF, `FORMAT.md` |
+| `build/` | what goes in `built/`, and `FORMAT.md` |
 | `website/` | the website. `site.py` puts the pages together; `layout.py` is their common frame |
 | `maintain/` | releases, and new versions of the engine |
 
@@ -102,8 +104,9 @@ Python 3.12, the version the checks use:
 git clone https://github.com/plasmidpedia/plasmidpedia.github.io && cd plasmidpedia.github.io
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl
-plasmidpedia setup-git               # once: generated files then never conflict in a merge
+plasmidpedia setup-git               # once: quick checks before each push
 
+plasmidpedia build                   # the catalog, in built/ (half a minute); again after a change to a part
 plasmidpedia site --serve            # builds the website and shows it at http://127.0.0.1:8000
 plasmidpedia site --serve --pages    # quicker: without what the annotation page needs
 ```
@@ -111,7 +114,7 @@ plasmidpedia site --serve --pages    # quicker: without what the annotation page
 ## Test
 
 ```bash
-plasmidpedia check                   # rebuilds what is generated, then every check and test (a few minutes)
+plasmidpedia check                   # builds the catalog, then every check and test (a few minutes)
 plasmidpedia check --fast            # the same without the tests: enough when only parts or stories changed
 pytest -q tests/annotate_page/test_naming.py -k fusion    # one file, or a few tests
 ```
@@ -128,7 +131,6 @@ plasmidpedia check annotations <folder>     # every statement, before and after
 
 ## Rules that keep it working
 
-- Generated files are never edited by hand. Change what they are made from, rebuild, and commit both.
 - A change of the format goes through `schema/`, then `plasmidpedia build format --bump minor "what changed"`.
   Programs read these files: a field that others use is not renamed or removed without a new major version.
 - A new `cat:` term in the RDF needs its definition in `plasmidpedia/model/vocabulary.py`. Look for a standard term first.
@@ -141,7 +143,7 @@ plasmidpedia check annotations <folder>     # every statement, before and after
 
 ## Propose a change
 
-Work on a branch of your fork, commit the rebuilt files with your change, and open a pull request
+Work on a branch of your fork and open a pull request
 (the commands are in steps 1, 5 and 6 of [`CONTRIBUTING.md`](CONTRIBUTING.md#fix-a-statement)). For something larger, open an issue first and say what you would like to do, so that
 nobody works for nothing. AI agents are welcome; the person who sends the change answers for it.
 `main` is protected: a change is merged when both checks pass, and the site is updated a few minutes later.

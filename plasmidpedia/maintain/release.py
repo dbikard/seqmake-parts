@@ -1,55 +1,67 @@
-"""Catalog releases: a named, tagged snapshot downstream tools can pin.
+"""Catalog releases: a named, tagged copy of the built catalog that downstream tools can pin.
 
-A release is a calendar version (``2026.12.03``; a second one the same day is
-``2026.12.03.1``) listed in ``releases.json`` and tagged ``v<version>`` on the
-commit of main that carries it. Tools that annotate with the catalog (seqmake)
-pin a tag, e.g.
-``https://github.com/plasmidpedia/plasmidpedia.github.io/archive/refs/tags/v2026.12.03.tar.gz``,
-and read what changed between two releases from ``changes.json``, where every
-entry names the release it first shipped in.
+A release is a calendar version (``2026.12.03``; a second one the same day is ``2026.12.03.1``) listed in
+``releases.json`` on main. Its files are one commit on the branch ``releases``, tagged ``v<version>``: what
+``plasmidpedia build`` makes, and each part's JSON with its papers written in. So main holds only what people write,
+and the difference between two releases is the difference between two commits. (Until 2026.12.31 a tag is a commit of main.)
 
-Steps::
+Tools that annotate with the catalog (seqmake) read ``releases.json`` and fetch
+``https://github.com/plasmidpedia/plasmidpedia.github.io/archive/refs/tags/v2026.12.03.tar.gz``. What changed between two
+releases is in ``changes.json``, where every entry names the release it first shipped in.
 
-    plasmidpedia release prepare            # on a branch: stamp changes, add the releases.json entry,
-                                               # bump CITATION.cff; then check_all, commit, PR, merge
-    plasmidpedia release tag                # on main after the merge: annotated tag v<version>
-    plasmidpedia release tag --push         # ... and push it (a public action: owner's approval)
-    plasmidpedia release record VERSION COMMIT   # list a release made before this tool existed
+    plasmidpedia release prepare       # on a branch: stamp the changes, list the release, update CITATION.cff; then a pull request
+    plasmidpedia release tag           # on main, after the merge: the commit on ``releases`` and its tag
+    plasmidpedia release tag --push    # ... and push both (public: the owner's decision)
 
-Each entry carries ``parts_sha256``, so that a tool that downloads a release can check what it got: for
-every ``parts/*.gb``, one line ``<sha256 of the file>  <name>.gb`` (two spaces), sorted by that name
-(until 2026.12.31 the parts stood in two folders, and the name began with ``candidate/`` or ``validated/``); ``parts_sha256`` is the sha256 of these lines, each ended by a line
-feed. It is over the files, not the archive, which GitHub makes on request. ``tag`` refuses a commit
-whose files give another value than the entry.
+Each entry of ``releases.json`` carries ``parts_sha256``, so that a tool can check what it got: for every ``parts/*.gb``, one
+line ``<sha256 of the file>  <name>.gb`` (two spaces), sorted by that name (until 2026.12.31 the parts stood in two folders, and
+the name began with ``candidate/`` or ``validated/``); ``parts_sha256`` is the sha256 of these lines, each ended by a line feed. It
+is over the files, not the archive, which GitHub makes on request. ``tag`` refuses files that give another value.
 
-Tags only: no GitHub Release is created, because a GitHub Release is what the
-Zenodo integration archives and mints a DOI for, and that is the owner's call.
+Tags only: a GitHub Release would make Zenodo archive it and mint a DOI, and that is the owner's call.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import hashlib
-import io
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
-import tarfile
+import tempfile
 from pathlib import Path
 
 from plasmidpedia.author import changes
+from plasmidpedia.build import everything, genbank_files
 from plasmidpedia.model import contributors
+from plasmidpedia.model.part_format import as_text
 from plasmidpedia.model.releases import PARTS, RELEASES, fingerprint, load
-from plasmidpedia.parts import genbank_files, part_files, read_file
-from plasmidpedia.paths import ROOT
+from plasmidpedia.parts import genbank_file, in_full, part_files, read_file
+from plasmidpedia.paths import BUILT, DATA, ROOT
 
 CITATION = ROOT / "CITATION.cff"
+ABOUT = """# Plasmidpedia, as released
+
+The built catalog: each commit of this branch is one release, with its tag. Nobody edits these files; they are made from
+what people write on the branch `main`, by `plasmidpedia release`.
+
+| File | What it is |
+|---|---|
+| `parts/<slug>.gb`, `parts/<slug>.json` | each part, as GenBank and with everything we know of it (`FORMAT.md`) |
+| `parts/<slug>.md` | a longer text, for some parts |
+| `catalog.json`, `index.json` | all parts in one file, and a short entry for each |
+| `catalog.ttl`, `catalog.jsonld`, `vocabulary.ttl` | the same as RDF |
+| `changes.json` | parts renamed, changed or withdrawn, and in which release |
+
+Website: https://plasmidpedia.github.io. Licence: CC BY 4.0.
+"""
 
 
-def _git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True,
-                          text=True).stdout.strip()
+def _git(*args: str, cwd: Path = ROOT, env: dict[str, str] | None = None) -> str:
+    return subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True, text=True).stdout.strip()
 
 
 def save(rel: list[dict]) -> None:
@@ -82,20 +94,9 @@ def parts_digest(files: dict[str, bytes]) -> str:
     return hashlib.sha256(lines.encode("utf-8")).hexdigest()
 
 
-def _is_part(path: str) -> bool:
-    return bool(re.fullmatch(r"parts/(?:(?:validated|candidate)/)?[^/]+\.gb", path))
-
-
 def digest_here(root: Path = ROOT) -> str:
-    return parts_digest({f.relative_to(root / "parts").as_posix(): f.read_bytes()
-                         for f in genbank_files(root)})
-
-
-def digest_at(commit: str, root: Path = ROOT) -> str:
-    """The same of the files committed at ``commit``."""
-    tar = subprocess.run(["git", "archive", "--format=tar", commit, "parts"], cwd=root, check=True, capture_output=True).stdout
-    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
-        return parts_digest({m.name.removeprefix("parts/"): t.extractfile(m).read() for m in t if m.isfile() and _is_part(m.name)})
+    """The checksum of the GenBank files as built here."""
+    return parts_digest({f.name: f.read_bytes() for f in genbank_file("", root).parent.glob("*.gb")})
 
 
 def with_authors(cff: str, people: list[dict]) -> str:
@@ -128,6 +129,7 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     changes.save(log)
     parts = [read_file(f) for f in part_files()]
     n_parts = len(parts)
+    genbank_files.main()            # the checksum is over these files
     PARTS.write_text(json.dumps({p["slug"]: fingerprint(p) for p in sorted(parts, key=lambda p: p["slug"])}, indent=0) + "\n", encoding="utf-8")
     rel.append({"version": v, "date": day, "previous": rel[-1]["version"] if rel else None,
                 "n_parts": n_parts, "n_changes": n, "parts_sha256": digest_here()})
@@ -136,64 +138,54 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     return v
 
 
-def _vkey(v: str) -> tuple[int, ...]:
-    return tuple(int(x) for x in v.split("."))
+def files_of_a_release(out: Path) -> None:
+    """Everything a release holds, in the empty folder ``out``."""
+    shutil.copytree(BUILT, out, dirs_exist_ok=True)
+    for f in part_files():
+        (out / "parts" / f.name).write_text(as_text(in_full(f.stem)), encoding="utf-8")
+        if (text := f.with_suffix(".md")).exists():
+            shutil.copyfile(text, out / "parts" / text.name)
+    for f in (ROOT / "LICENSE", ROOT / "CITATION.cff", ROOT / "FORMAT.md", DATA / "changes.json"):
+        shutil.copyfile(f, out / f.name)
+    (out / "README.md").write_text(ABOUT, encoding="utf-8")
 
 
-def record(version: str, commit: str, date: str | None = None) -> None:
-    """List a release cut at an earlier commit (one made before releases.json
-    existed, or a snapshot a downstream tool pinned). Releases stay in version
-    order, and every change merged at or before that commit is stamped as
-    shipping in it, even if a later release had claimed it."""
-    rel = load()
-    if version in {r["version"] for r in rel}:
-        sys.exit(f"release {version} already listed")
-    sha = _git("rev-parse", commit)
-    day = date or _git("log", "-1", "--format=%as", sha)
-    n_parts = len([p for p in _git("ls-tree", "-r", "--name-only", sha, "--", "parts").splitlines()
-                   if p.endswith(".json")])
-    log = changes.load()
-    n = 0
-    for e in log:   # changes merged at or before that commit shipped in it
-        if not e.get("commit") or (e.get("release") and _vkey(e["release"]) < _vkey(version)):
-            continue
-        if subprocess.run(["git", "merge-base", "--is-ancestor", e["commit"], sha],
-                          cwd=ROOT).returncode == 0:
-            e["release"] = version
-            n += 1
-    changes.save(log)
-    rel.append({"version": version, "date": day, "previous": None,
-                "n_parts": n_parts, "n_changes": n, "commit": sha[:10], "parts_sha256": digest_at(sha)})
-    rel.sort(key=lambda r: _vkey(r["version"]))
-    counts: dict[str, int] = {}
-    for e in log:
-        if e.get("release"):
-            counts[e["release"]] = counts.get(e["release"], 0) + 1
-    for i, r in enumerate(rel):
-        r["previous"] = rel[i - 1]["version"] if i else None
-        r["n_changes"] = counts.get(r["version"], 0)
-    save(rel)
+def commit_folder(folder: Path, branch: str, message: str, root: Path = ROOT) -> str:
+    """The folder as the next commit of a branch, without touching the working tree."""
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp, "index")), "GIT_WORK_TREE": str(folder), "GIT_DIR": _git("rev-parse", "--absolute-git-dir", cwd=root)}
+        _git("add", "-Af", ".", cwd=folder, env=env)
+        tree = _git("write-tree", cwd=folder, env=env)
+    before = next((c for ref in (f"origin/{branch}", branch) if (c := _commit(ref, root))), None)
+    return _git("commit-tree", tree, *(("-p", before) if before else ()), "-m", message, cwd=root)
 
 
-def tag(version: str | None, commit: str, push: bool) -> str:
-    rel = load()
-    if not rel:
-        sys.exit("no release in releases.json")
-    r = next((x for x in rel if x["version"] == version), None) if version else rel[-1]
-    if r is None:
-        sys.exit(f"release {version} not in releases.json")
-    sha = _git("rev-parse", r.get("commit") or commit)
-    if not r.get("commit"):
-        listed = json.loads(_git("show", f"{sha}:releases.json") or "[]")
-        if r["version"] not in {x["version"] for x in listed}:
-            sys.exit(f"{sha[:10]} does not list release {r['version']}; merge the release first")
-    if r.get("parts_sha256") != digest_at(sha):
-        sys.exit(f"the part files at {sha[:10]} are not those release {r['version']} was prepared with (parts_sha256 differs): "
-                 "they changed after `maintain/release.py prepare`; put the new value in releases.json and merge again")
-    name = f"v{r['version']}"
-    _git("tag", "-a", name, sha, "-m", f"Plasmidpedia {r['version']} ({r['n_parts']} parts)")
+def _commit(ref: str, root: Path) -> str:
+    return subprocess.run(["git", "rev-parse", "-q", "--verify", f"{ref}^{{commit}}"], cwd=root, capture_output=True, text=True).stdout.strip()
+
+
+def tag(push: bool) -> str:
+    """Commit the files of the last release listed to the branch ``releases``, and tag that commit."""
+    r = load()[-1]
+    name, main = f"v{r['version']}", _git("rev-parse", "--short=10", "HEAD")
+    if _git("status", "--porcelain"):
+        sys.exit("commit or put aside your changes first: a release is made from a commit of main")
+    if r["version"] not in _git("show", "origin/main:releases.json"):
+        sys.exit(f"main does not list release {r['version']}: merge the release first")
+    if _commit(name, ROOT):
+        sys.exit(f"{name} exists, and a tag is never moved")
+    everything.main()
+    if r["parts_sha256"] != digest_here():
+        sys.exit(f"the parts are not those release {r['version']} was prepared with (parts_sha256 differs): they changed after "
+                 "plasmidpedia release prepare; prepare it again on a branch and merge that")
+    _git("fetch", "-q", "origin", "+refs/heads/releases*:refs/remotes/origin/releases*")
+    with tempfile.TemporaryDirectory() as tmp:
+        files_of_a_release(Path(tmp))
+        commit = commit_folder(Path(tmp), "releases", f"Plasmidpedia {r['version']} ({r['n_parts']} parts)\n\nBuilt from {main} of main.")
+    _git("update-ref", "refs/heads/releases", commit)
+    _git("tag", "-a", name, commit, "-m", f"Plasmidpedia {r['version']} ({r['n_parts']} parts)")
     if push:
-        _git("push", "origin", name)
+        _git("push", "--atomic", "origin", "releases", name)
     return name
 
 
@@ -203,20 +195,12 @@ def main() -> int:
     p = sub.add_parser("prepare")
     p.add_argument("--version")
     t = sub.add_parser("tag")
-    t.add_argument("version", nargs="?")
-    t.add_argument("--commit", default="HEAD")
     t.add_argument("--push", action="store_true")
-    r = sub.add_parser("record")
-    r.add_argument("version")
-    r.add_argument("commit")
     a = ap.parse_args()
     if a.cmd == "prepare":
         v = prepare(a.version)
         print(f"prepared release {v}: run plasmidpedia check, commit, open the PR; "
               f"after the merge, plasmidpedia release tag")
-    elif a.cmd == "record":
-        record(a.version, a.commit)
-        print(f"listed release {a.version}; tag it with plasmidpedia release tag {a.version}")
     else:
-        print(f"tagged {tag(a.version, a.commit, a.push)}")
+        print(f"tagged {tag(a.push)}")
     return 0

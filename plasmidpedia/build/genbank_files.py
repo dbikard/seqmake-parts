@@ -1,12 +1,19 @@
-"""Write each part's GenBank file from its JSON."""
+"""Write each part's GenBank file, ``built/parts/<slug>.gb``."""
 from __future__ import annotations
 
-from plasmidpedia.model.genbank import write_gb_from_json
-from plasmidpedia.parts import part_files, read_file
+from pathlib import Path
+
+from plasmidpedia.model.genbank import gb_text_from_json
+from plasmidpedia.parts import genbank_file, part_files, read_file
+from plasmidpedia.paths import ROOT
 
 
-def main() -> None:
-    files = part_files()
-    for f in files:
-        write_gb_from_json(read_file(f), f.with_suffix(".gb"))
-    print(f"{len(files)} GenBank files written")
+def main(root: Path = ROOT) -> None:
+    files = {genbank_file(f.stem, root): f for f in part_files(root)}
+    folder = genbank_file("", root).parent
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in set(folder.glob("*.gb")) - set(files):       # of a part that was renamed or withdrawn
+        old.unlink()
+    for out, f in files.items():
+        out.write_text(gb_text_from_json(read_file(f), f.with_suffix(".md").exists()), encoding="utf-8")
+    print(f"{len(files)} GenBank files")

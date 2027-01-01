@@ -27,8 +27,8 @@ cites are described once in `data/papers.json`. `schema/part.schema.json` checks
 and the RDF are all built from it:
 
 ```
-<slug>.json  ──►  <slug>.gb · catalog.json · catalog.ttl · catalog.jsonld
-  (written)                         (generated)
+parts/<slug>.json  ──►  built/: <slug>.gb · catalog.json · catalog.ttl · catalog.jsonld
+       (written)                 (built)
 ```
 
 Prose stays in the sibling `<slug>.md`. JSON↔GenBank is lossless (CI guards that

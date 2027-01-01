@@ -147,8 +147,7 @@ feed it to the Source phase. Never make the contributor write JSON.
    surface a one-line per-part summary either way.
 
 7. **Finalize — commit and open the pull request.** Stage the canonical `<slug>.json`(s),
-   the curated `.md`, and the regenerated artifacts (`catalog.json`, `index.json`,
-   `llms.txt`, the `.gb`s), and commit with a clear message. Show the
+   the curated `.md` and `data/papers.json` if it changed, and commit with a clear message. Show the
    contributor the change and the words of its sources, and wait for their yes: a push and a pull request are public and in
    their name. Then open the PR with `gh`, **detecting the contributor's situation** — don't assume push access to the
    upstream `plasmidpedia/plasmidpedia.github.io`:

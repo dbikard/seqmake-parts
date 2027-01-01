@@ -70,14 +70,14 @@ citations; `supersede` writes the corrected `<id>__v2` with its own primary quot
 old one and names the new one in its `replaced_by`; `downgrade_comment` lowers confidence + attaches the note; an
 unreachable source routes to `sources-pending` + a filed request. A supersede whose correction can't be
 parsed cleanly **falls back to `downgrade_comment`** rather than write a guess. Dry-run by default;
-`--write` applies, then the caller regenerates artifacts + runs the gates (`plasmidpedia check`).
+`--write` applies, then `plasmidpedia check`.
 
 ## The autonomous loop
 
 ```
 /cross-check <slugs>                      # workflow → verdicts (read-only, blind to prior scores)
 plasmidpedia apply-cross-check --verdicts <file> --write   # verdicts → claims (verified / supersede / flagged / sources-pending)
-plasmidpedia check                 # validate · build_* · pyshacl · pytest
+plasmidpedia check                 # build, check, test
 # any sources-pending → /open-requests → a person with access gets the paper → /incoming → re-run /cross-check
 ```
 

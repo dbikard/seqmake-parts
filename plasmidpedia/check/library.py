@@ -400,7 +400,7 @@ def check_manifest(parts: list[dict], root: Path = ROOT) -> list[str]:
     out = []
     want = {p["slug"]: p for p in parts}
     for fname in ("catalog.json", "index.json"):
-        listed = {e["slug"]: e for e in json.loads((root / fname).read_text(encoding="utf-8"))["parts"]}
+        listed = {e["slug"]: e for e in json.loads((root / "built" / fname).read_text(encoding="utf-8"))["parts"]}
         for slug in sorted(set(want) ^ set(listed)):
             where = "has no part file" if slug in listed else "is missing"
             out.append(f"[manifest] {fname}: {slug} {where}")

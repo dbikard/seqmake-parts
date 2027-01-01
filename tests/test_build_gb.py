@@ -6,7 +6,7 @@ from Bio import SeqIO
 ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.build import genbank_files
-from plasmidpedia.model.genbank import gb_text_from_json, record_to_json, write_gb_from_json
+from plasmidpedia.model.genbank import gb_text_from_json
 from plasmidpedia.parts import write_part
 
 
@@ -29,40 +29,25 @@ def _sample(slug="Ptest"):
     }
 
 
-def test_write_gb_matches_text(tmp_path):
-    """write_gb_from_json writes exactly what gb_text_from_json renders."""
-    data = _sample()
-    out = tmp_path / "Ptest.gb"
-    write_gb_from_json(data, out)
-    assert out.read_text(encoding="utf-8") == gb_text_from_json(data, documented=False)
-
-
 def test_generated_gb_is_parseable_and_faithful(tmp_path):
     """A freshly written .gb parses as GenBank and preserves seq + main label."""
     data = _sample()
     out = tmp_path / "Ptest.gb"
-    write_gb_from_json(data, out)
+    out.write_text(gb_text_from_json(data), encoding="utf-8")
     rec = SeqIO.read(out, "genbank")
     assert str(rec.seq).lower() == data["sequence"].lower()
     labels = [f.qualifiers.get("label", [None])[0] for f in rec.features]
     assert "Ptest" in labels and "-35" in labels
 
 
-def test_json_gb_json_is_a_fixed_point(tmp_path):
-    """JSON -> .gb -> parse -> JSON -> .gb does not drift (re-build is stable)."""
-    data = _sample()
-    out = tmp_path / "Ptest.gb"
-    write_gb_from_json(data, out)
-    reparsed = record_to_json(SeqIO.read(out, "genbank"), "Ptest")
-    assert gb_text_from_json(reparsed) == gb_text_from_json(data)
-
-
-def test_every_json_gets_its_genbank_file(tmp_path, monkeypatch, capsys):
-    files = [tmp_path / f"{slug}.json" for slug in ("Pone", "Ptwo")]
-    for f in files:
-        write_part(_sample(f.stem), f)
-    monkeypatch.setattr(genbank_files, "part_files", lambda: files)
-    genbank_files.main()
+def test_every_part_gets_its_genbank_file_and_no_other_stays(tmp_path, capsys):
+    for slug in ("Pone", "Ptwo"):
+        write_part(_sample(slug), root=tmp_path)
+    folder = tmp_path / "built" / "parts"
+    folder.mkdir(parents=True)
+    (folder / "gone.gb").write_text("of a part that was withdrawn")
+    genbank_files.main(tmp_path)
     assert "2 GenBank files" in capsys.readouterr().out
-    for f in files:
-        assert str(SeqIO.read(f.with_suffix(".gb"), "genbank").seq).lower() == _sample(f.stem)["sequence"].lower()
+    assert sorted(f.stem for f in folder.iterdir()) == ["Pone", "Ptwo"]
+    for f in folder.iterdir():
+        assert str(SeqIO.read(f, "genbank").seq).lower() == _sample(f.stem)["sequence"].lower()

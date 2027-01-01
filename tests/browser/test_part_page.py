@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 from plasmidpedia import paths
 from plasmidpedia.build.catalog import molecule
 from plasmidpedia.parts import read_part
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import layout, part_page
 
 SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a", "MCS_pUC18_19"]  # a short part, a protein, a map and many sub-features, a long protein, a cloning site
@@ -49,7 +50,7 @@ def pages(tmp_path_factory):
     for name in ("site.js", "part.js", "suggest.js"):
         shutil.copyfile(paths.PAGES / name, assets / name)
     (assets / "site.css").write_text(layout.site_css(), encoding="utf-8")
-    parts = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
+    parts = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
     for slug in SLUGS:
         d = out / "parts" / slug
         d.mkdir(parents=True)

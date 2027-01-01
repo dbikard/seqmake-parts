@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from plasmidpedia.model import replicons
 from plasmidpedia.parts import part_files
+from plasmidpedia.paths import BUILT
 
 DATA = replicons.load()
 SCHEMA = json.loads((ROOT / "schema" / "replicons.schema.json").read_text(encoding="utf-8"))
@@ -51,15 +52,15 @@ def test_faults_are_refused():
 
 
 def test_the_exports_carry_it():
-    index = {p["slug"]: p for p in json.loads((ROOT / "index.json").read_text(encoding="utf-8"))["parts"]}
+    index = {p["slug"]: p for p in json.loads((BUILT / "index.json").read_text(encoding="utf-8"))["parts"]}
     assert "pSC101_ori" in index["p15A"]["compatible_with"]
     assert "pUC_ori" not in index["ColE1"].get("compatible_with", [])
-    cat = {p["slug"]: p for p in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
+    cat = {p["slug"]: p for p in json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))["parts"]}
     assert cat["RK2_oriV"]["compatibility"]["group"] == "IncP"
 
 
 def test_the_graph_answers_the_question_both_ways():
-    ttl = (ROOT / "catalog.ttl").read_text(encoding="utf-8")
+    ttl = (BUILT / "catalog.ttl").read_text(encoding="utf-8")
     pairs = {frozenset((p["a"], p["b"])) for p in DATA["pairs"] if p["compatible"]}
     assert ttl.count("a cat:RepliconPair") == len(DATA["pairs"])
     assert pairs and "cat:compatibleWith" in ttl

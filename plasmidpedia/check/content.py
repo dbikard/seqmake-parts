@@ -3,8 +3,7 @@
 The catalog is a standalone, lab-agnostic, tool-agnostic public resource. Part
 content describes what a part *is*. The lint scans the canonical record
 (``parts/*.json`` — the authored source of truth, including the
-``functional_claims`` prose that lives only there), the generated GenBank
-(``parts/*.gb``), and the curated docs (``parts/*.md``). It must never:
+statements) and the curated docs (``parts/*.md``); everything else is built from them. It must never:
 
   - name the consuming tool (``seqmake``) — the catalog stands on its own;
   - reference a specific lab, person, or internal/unpublished plasmid lineage
@@ -31,7 +30,7 @@ from pathlib import Path
 
 from plasmidpedia.paths import ROOT
 
-PART_GLOBS = ("parts/*.json", "parts/*.gb", "parts/*.md")
+PART_GLOBS = ("parts/*.json", "parts/*.md")
 
 # (compiled pattern, reason) — matched case-insensitively over each part file.
 _RULES: tuple[tuple[str, str], ...] = (

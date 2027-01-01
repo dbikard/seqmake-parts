@@ -24,8 +24,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]" website/assets/annotate/seqmake_annotate-*.whl   # the engine prepares the parts for the browser
       - run: python -m playwright install --with-deps chromium                         # draws the picture a shared link shows
-      - run: plasmidpedia build catalog
-      - run: plasmidpedia build rdf
+      - run: plasmidpedia build
       - run: plasmidpedia site --cards
       - uses: actions/upload-pages-artifact@v5
         with:

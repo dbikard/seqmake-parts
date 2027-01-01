@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from plasmidpedia.parts import part_files
+from plasmidpedia.paths import BUILT
 from plasmidpedia.website import annotate, browse, claims, part_page
 
 CLAIM = {"label": "x", "type": "mechanism", "analysis_status": "pending",
@@ -22,7 +23,7 @@ def test_a_claim_nobody_checked_says_so():
 
 
 def test_the_homepage_counts_checked_claims_and_claims_no_more():
-    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
     page = browse.home_page(manifest)
     said = [c for p in manifest["parts"] for c in claims.current_claims(p)]
     page = " ".join(page.split())
@@ -68,7 +69,7 @@ def test_no_description_stops_mid_sentence():
 
 
 def test_every_collection_and_part_is_reachable_without_javascript(tmp_path):
-    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((BUILT / "catalog.json").read_text(encoding="utf-8"))
     page = browse.browse_page(manifest)
     assert all(f'href="../parts/{p["slug"]}/"' in page for p in manifest["parts"])
     for c in manifest["collections"]:

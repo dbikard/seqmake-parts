@@ -9,7 +9,6 @@ def _write(root, slug, label, syn=(), **links):
     d.mkdir(parents=True, exist_ok=True)
     q = {"label": [label], "synonym": list(syn), **{k: [v] for k, v in links.items()}}
     write_part({"slug": slug, "sequence": "ACGT", "features": [{"type": "promoter", "qualifiers": q}]}, root=root)
-    (d / f"{slug}.gb").write_text("LOCUS")
     (d / f"{slug}.md").write_text(f"see [x]({slug}.md)" if slug == "C" else "")
 
 

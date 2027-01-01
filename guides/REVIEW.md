@@ -96,7 +96,7 @@ it too. To reject one, delete it and bump the version.
    never moves between `candidate/` and `validated/`. No rename, sequence change
    or status move goes through review.
 
-4. **Commit** the edited JSON and `.md` and the regenerated artifacts. Say in the
+4. **Commit** the edited JSON and `.md`. Say in the
    pull request what was changed and why; the findings file stays with you.
 
 ## Writing findings
