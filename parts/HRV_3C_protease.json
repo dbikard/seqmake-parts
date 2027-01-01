@@ -1,0 +1,77 @@
+{
+  "format": "2.0",
+  "slug": "HRV_3C_protease",
+  "name": "HRV 3C protease",
+  "synonyms": ["human rhinovirus 3C protease", "3C protease (HRV14)"],
+  "description": "Protease of human rhinovirus 14 that removes purification tags at an HRV 3C site, cutting between Q and G of LEVLFQ/GP. It works well at 4 °C. PreScission protease is this enzyme fused to GST.",
+  "type": "protein",
+  "hosts": ["e_coli", "in_vitro"],
+  "links": {
+    "cognate": ["HRV3C_site"]
+  },
+  "genbank_type": "CDS",
+  "note": "Protease 3C, residues 1538-1719 of the viral polyprotein; the start codon is not included. Its active-site cysteine is Cys-146.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03303"],
+  "molecule": "protein",
+  "sequence": "GPNTEFALSLLRKNIMTITTSKGEFTGLGIHDRVCVIPTHAQPGDDVLVNGQKIRVKDKYKLVDPENINLELTVLTLDRNEKFRDIRGFISEDLEGVDATLVVHSNNFTNTILEVGPVTMAGLINLSSTPTNRMIRYDYATKTGQCGGVLCATGKIFGIHVGGNGRQGFSAQLKKQYFVEKQ",
+  "sequence_source": "UniProt P03303 (POLG_HRV14, genome polyprotein of human rhinovirus 14) residues 1538..1719, identical over 182 aa.",
+  "statements": [
+    {
+      "id": "cleavage",
+      "type": "tag_removal",
+      "says": "The protease removes affinity tags with high specificity for LEVLFQ/GX and is very active at low temperature.",
+      "value": {
+        "site": "LEVLFQ/GX"
+      },
+      "paper": "pmid:33166527",
+      "quote": "is a cysteine protease of particular interest for affinity tag removal from fusion proteins due to its stringent recognition sequence specificity (LEVLFQ/GX) and superior activity at low temperature",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "active_site",
+      "type": "structure",
+      "says": "Changing the active-site Cys-146 to alanine stops the protease from processing its precursor.",
+      "value": {
+        "residue": "C146"
+      },
+      "paper": "pmid:2555540",
+      "quote": "Mutation of the putative active-site Cys-146 residue to an alanine resulted in the synthesis of unprocessed precursor molecules.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:33166527", "pmid:2555540"],
+  "uniprot_import": {
+    "accession": "UniProt:P03303",
+    "fetched": "2026-12-27",
+    "uniprot_entry_version": 237,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 182,
+    "uniprot_len": 2179
+  },
+  "bibliography": {
+    "pmid:33166527": {
+      "authors": "Abdelkader EH, Otting G",
+      "title": "NT*-HRV3CP: An optimized construct of human rhinovirus 14 3C protease for high-yield expression and fast affinity-tag cleavage.",
+      "journal": "J Biotechnol. 2021;325:145-151",
+      "doi": "10.1016/j.jbiotec.2020.11.005"
+    },
+    "pmid:2555540": {
+      "authors": "Cordingley MG, Register RB, Callahan PL, Garsky VM, Colonno RJ",
+      "title": "Cleavage of small peptides in vitro by human rhinovirus 14 3C protease expressed in Escherichia coli.",
+      "journal": "J Virol. 1989;63(12):5037-45",
+      "doi": "10.1128/jvi.63.12.5037-5045.1989"
+    }
+  }
+}

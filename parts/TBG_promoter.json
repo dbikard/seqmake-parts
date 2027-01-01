@@ -1,0 +1,66 @@
+{
+  "format": "2.0",
+  "slug": "TBG_promoter",
+  "name": "TBG promoter",
+  "synonyms": ["TBG", "human TBG promoter", "thyroxine-binding globulin promoter", "SERPINA7 promoter"],
+  "description": "Promoter of the human gene for thyroxine-binding globulin, used to express genes in liver cells, often from AAV vectors. In tests of this promoter, two cell lines not from liver gave about a hundred times less activity.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "role": "SO:0000167",
+  "records": ["GenBank:QB044448"],
+  "molecule": "DNA",
+  "sequence": "TGCATGTATAATTTCTACAGAACCTATTAGAAAGGATCACCCAGCCTCTGCTTTTGTACAACTTTCCCTTAAAAAACTGCCAATTCCACTGCTGTTTGGCCCAATAGTGAGAACTTTTTCCTGCTGCCTCTTGGTGCTTTTGCCTATGGCCCCTATTCTGCCTGCTGAAGACACTCTTGCCAGCATGGACTTAAACCCCTCCAGCTCTGACAATCCTCTTTCTCTTTTGTTTTACATGAAGGGTCTGGCAGCCAAAGCAATCACTCAAAGTTCAAACCTTATCATTTTTTGCTTTGTTCCTCTTGGCCTTGGTTTTGTACATCAGCTTTGAAAATACCATCCCAGGGTTAATGCTGGGGTTAATTTATAACTAAGAGTGCTCTAGTTTTGCAATACAGGACATGCTATAA",
+  "sequence_source": "QB044448 (vector pAAVTBG(cyto)iG6PSnFRmIRFP) 670..1079, identical over 410 bp; the record annotates the span as the TBG promoter. Same bases in MA396679 (human TBG promoter, from a patent) 39..448.",
+  "statements": [
+    {
+      "id": "liver_specific",
+      "type": "regulation",
+      "says": "Promoter activity was about 100 times lower in cell lines not derived from hepatocytes.",
+      "value": {
+        "fold_lower": 100,
+        "cells": "CV-1, CHO"
+      },
+      "paper": "pmid:8232304",
+      "quote": "When nonhepatocyte-derived cell lines (CV-1 and CHO) were tested, promoter activity was reduced by a factor of 100, showing that the promoter works in liver-specific manner.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "aav_liver",
+      "type": "application",
+      "says": "AAV vectors with this promoter gave stable expression in mouse liver for up to a year.",
+      "value": {
+        "duration": "1 year",
+        "host": "mouse"
+      },
+      "paper": "pmid:16099465",
+      "quote": "Expression of apoA-l was stable up to 1 year after vector injection.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:8232304", "pmid:16099465"],
+  "bibliography": {
+    "pmid:8232304": {
+      "authors": "Hayashi Y, Mori Y, Janssen OE, Sunthornthepvarakul T, Weiss RE, Takeda K, Weinberg M, Seo H, Bell GI, Refetoff S",
+      "title": "Human thyroxine-binding globulin gene: complete sequence and transcriptional regulation.",
+      "journal": "Mol Endocrinol. 1993;7(8):1049-60",
+      "doi": "10.1210/mend.7.8.8232304"
+    },
+    "pmid:16099465": {
+      "authors": "Kitajima K, Marchadier DH, Burstein H, Rader DJ",
+      "title": "Persistent liver expression of murine apoA-l using vectors based on adeno-associated viral vectors serotypes 5 and 1.",
+      "journal": "Atherosclerosis. 2006;186(1):65-73",
+      "doi": "10.1016/j.atherosclerosis.2005.07.009"
+    }
+  }
+}

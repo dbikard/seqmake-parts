@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "PmerT_Tn21",
+  "name": "PmerT (Tn21)",
+  "synonyms": ["PTPCAD", "mer promoter (Tn21)", "Pmer (Tn21)"],
+  "description": "Promoter switched on by mercury, from the resistance transposon Tn21, used in mercury biosensors. It needs the regulator MerR, which holds it off without mercury and activates it with mercury. E. coli lacks MerR, so add merR.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas"],
+  "links": {
+    "regulated_by": ["MerR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From base -60 to the transcription start, placed as in the mer promoter of Tn501. The promoter of merR overlaps it on the other strand.",
+  "role": "SO:0000167",
+  "records": ["GenBank:K03089.1"],
+  "molecule": "DNA",
+  "sequence": "TTCCAAATTATTTTCCATATCGCTTGACTCCGTACATGAGTACGGAAGTAAGGTTACGCTA",
+  "sequence_source": "GenBank K03089.1 (plasmid NR1 mercury resistance operon) 515..575, identical over 61 bp.",
+  "features": [
+    {
+      "name": "MerR site",
+      "type": "protein_bind",
+      "start": 28,
+      "end": 46,
+      "note": "Binding site for MerR, between the -35 and -10 boxes.",
+      "bound_moiety": "MerR",
+      "regulated_by": ["MerR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:1312997"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "switch",
+      "type": "inducer",
+      "says": "Mercury switches it on through MerR, which holds it off without mercury.",
+      "value": {
+        "inducer": "mercury",
+        "regulator": "MerR",
+        "repressor": "MerR",
+        "activator": "MerR"
+      },
+      "paper": "pmid:1312997",
+      "quote": "Transcription of merTPCAD is repressed in the absence of Hg(II) and activated in the presence of Hg(II) by the regulatory protein, MerR.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "sensors",
+      "type": "application",
+      "says": "With merR from Tn21 it makes Escherichia coli report low levels of mercury.",
+      "paper": "pmid:11094290",
+      "quote": "In Escherichia coli these biosensor constructs responded to low levels of mercury by producing light, beta-galactosidase or green fluorescent protein, respectively.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "putida",
+      "type": "host_range",
+      "says": "The mercury sensor with lux genes also works in Pseudomonas putida.",
+      "value": {
+        "hosts": ["Pseudomonas putida"]
+      },
+      "paper": "pmid:11094290",
+      "quote": "The mer-lux cassette was transferred to a Pseudomonas putida strain, which was used to quantify water-extractable mercury in contaminated soil.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:1312997", "pmid:11094290"],
+  "bibliography": {
+    "pmid:1312997": {
+      "authors": "Park SJ, Wireman J, Summers AO",
+      "title": "Genetic analysis of the Tn21 mer operator-promoter.",
+      "journal": "J Bacteriol. 1992;174(7):2160-71",
+      "doi": "10.1128/jb.174.7.2160-2171.1992"
+    },
+    "pmid:11094290": {
+      "authors": "Hansen LH, Sørensen SJ",
+      "title": "Versatile biosensor vectors for detection and quantification of mercury.",
+      "journal": "FEMS Microbiol Lett. 2000;193(1):123-7",
+      "doi": "10.1111/j.1574-6968.2000.tb09413.x"
+    }
+  }
+}

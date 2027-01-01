@@ -1,0 +1,213 @@
+{
+  "format": "2.0",
+  "slug": "BC2_tag",
+  "name": "BC2 tag",
+  "synonyms": ["BC2_tag", "BC2T", "beta-catenin epitope"],
+  "description": "Short tag from human beta-catenin that the BC2 nanobody binds tightly. It serves to purify, detect or image a protein, including by super-resolution microscopy. It works at either end of a protein.",
+  "type": "tag",
+  "subtypes": ["epitope", "purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "12-aa linear epitope tag PDRKAAVSHWQQ (BC2T), corresponding to residues 16–27 of human beta-catenin (UniProt P35222). Bound by the BC2 nanobody (BC2-Nb) with Kd ~1.4 nM via a 'headlock' binding mode: the peptide adopts a beta-strand that integrates into a beta-sheet of the nanobody, providing affinity through backbone hydrogen bonds. Specificity is set by only four side chains (R3, A6, S8, W10, with W10 invariable); the other eight positions tolerate substitution, allowing the tag to be re-engineered. Functions as a single binding epitope with no independently used internal sub-elements.",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "PDRKAAVSHWQQ",
+  "sequence_source": "UniProt P35222 (CTNB1_HUMAN, Catenin beta-1, Homo sapiens), residues 16–27, identical over 12 aa",
+  "statements": [
+    {
+      "id": "binding_affinity",
+      "type": "binding_affinity",
+      "says": "The BC2 tag (PDRKAAVSHWQQ) is bound by the BC2 nanobody (BC2-Nb) with a dissociation constant of ~1.4 nM, measured by surface plasmon resonance.",
+      "value": {
+        "binder": "BC2-Nb",
+        "binder_type": "nanobody",
+        "Kd": "~1.4 nM",
+        "measurement_method": "surface plasmon resonance"
+      },
+      "paper": "pmid:26791954",
+      "quote": "performed surface plasmon resonance (SPR) measurements using the GFPBC2T construct. ... We have shown that the BC2-Nb binds BC2-epitope-tagged proteins with a KD of ~1.4 nM",
+      "section": "results; discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "The bound BC2 tag forms a beta-strand within a beta-sheet of the nanobody; backbone hydrogen bonds give affinity, and an Arg106-Glu44 salt bridge of the nanobody clamps the peptide.",
+      "value": {
+        "binding_mode": "headlock — peptide forms a beta-strand integrated into the nanobody beta-sheet",
+        "affinity_source": "backbone hydrogen bonds (sequence-independent)",
+        "clamp": "Arg106 (CDR3)–Glu44 (FR2) salt bridge over the bound peptide",
+        "structures": "crystal structures of BC2-Nb (2.0 A) and BC2-Nb/BC2T complex (1.0 A)"
+      },
+      "paper": "pmid:26791954",
+      "quote": "the BC2 peptide adopts a β-strand conformation that is part of a β-sheet structure formed by the CDR3 and the framework regions. Numerous backbone hydrogen bonds provide affinity, and a salt bridge between Arg106 of CDR3 and Glu44 of FR2 embraces the bound peptide in a headlock-like fashion.",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_feature",
+      "type": "sequence_feature",
+      "says": "Each of positions 1, 2, 4, 5, 7, 9, 11 and 12 of the BC2 tag can be replaced without affecting BC2 nanobody binding; R3, A6, S8 and above all W10 determine specificity.",
+      "value": {
+        "specificity_determining_residues": ["R3", "A6", "S8", "W10"],
+        "most_critical_residue": "W10",
+        "tolerant_positions": [1, 2, 4, 5, 7, 9, 11, 12],
+        "method": "positional scanning peptide library immunoprecipitation + LC-MS"
+      },
+      "paper": "pmid:26791954",
+      "quote": "Our analysis shows that BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties (Supplementary Table 2). ... revealed a small set of four specificity-determining residues, of which W10 is the most critical.",
+      "section": "results; discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "affinity_matrix",
+      "type": "affinity_matrix",
+      "says": "Proteins with a BC2 tag bind immobilized BC2 nanobody, even in 2% SDS, 4 M urea or 1.5 M GdmCl, and are eluted by free BC2 peptide (about 60% at 0.1 mM, 80% at 1 mM).",
+      "value": {
+        "matrix": "BC2-Nb covalently coupled to a solid support",
+        "elution": "competitive elution with free BC2 peptide (PDRKAAVSHWQQ), 0.1–1 mM",
+        "recovery": "~60% at 0.1 mM, ~80% at 1 mM peptide; eluted protein retains native fold",
+        "robustness": "binding tolerant to 2% SDS, 4 M urea, up to 1.5 M GdmCl, various detergents and salt"
+      },
+      "paper": "pmid:26791954",
+      "quote": "We observed that the BC2 nanotrap efficiently precipitates its antigen in the presence of 2% SDS, 4 M Urea or up to 1.5 M GdmCl (Fig. 3b). ... competitive elution was highly efficient as ~60% and ~80% of GFPBC2T were detected in elution fractions after addition of 0.1 mM and 1 mM BC2 peptide, respectively",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "placement",
+      "type": "placement",
+      "says": "The BC2 nanobody recognizes the tag equally well at the N- or C-terminus; an extra band seen with N-terminally tagged GFP suggests that the tag may be cleaved off during lysis.",
+      "value": {
+        "positions_tested": ["N-terminal", "C-terminal"],
+        "position_dependence": "none for recognition",
+        "caveat": "N-terminal tag might be removed by proteolysis on lysis (one protein, GFP)"
+      },
+      "paper": "pmid:26791954",
+      "quote": "Positional cloning revealed that the N- or the C-terminally localized BC2 tag is equally well recognized by the BC2 nanotrap. For N-terminally BC2-tagged GFP we observed an additional band in the non-bound fraction. This indicates that the BC2 tag might be proteolytically removed upon cellular lysis",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "application",
+      "type": "application",
+      "says": "Fluorescently labeled BC2-Nb detects BC2-tagged proteins directly in Western blot (no secondary antibody) and visualizes BC2-tagged subcellular structures by immunofluorescence.",
+      "value": {
+        "applications": ["direct Western blot detection", "immunofluorescence / immunocytochemistry"],
+        "reagent": "BC2-Nb conjugated to an organic dye",
+        "advantage": "minimal epitope and small binder reduce steric hindrance and linkage error"
+      },
+      "paper": "pmid:26791954",
+      "quote": "the fluorescently labeled nanobody visualizes subcellular structures in different cellular compartments. ... the fluorescently modified BC2-Nb directly detects BC2-tagged proteins in Western blots without the need of a secondary antibody.",
+      "section": "abstract; discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "application_dstorm",
+      "type": "application",
+      "says": "A bivalent BC2 nanobody labels BC2-tagged proteins densely enough for dSTORM super-resolution imaging in mammalian and yeast cells, including endogenous proteins tagged at their own locus.",
+      "value": {
+        "application": "dSTORM super-resolution microscopy",
+        "reagent": "bivalent BC2-Nb (bivBC2-Nb)",
+        "hosts": ["mammalian cells", "yeast (S. pombe)"]
+      },
+      "paper": "pmid:29500346",
+      "quote": "BC2-tagging of ectopically introduced or endogenous proteins does not interfere with the examined structures and bivBC2-Nb staining results in a close-grained fluorophore labeling with minimal linkage errors. This allowed us to perform high-quality dSTORM imaging of various targets in mammalian and yeast cells.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant_44d",
+      "type": "affinity_matrix",
+      "says": "A resin with 44D, a BC2 nanobody mutant with about 100-fold lower affinity, gave 94% recovery of BC2-tagged eGFP at pH 3.5, against at best 84% (at pH 2) with the original.",
+      "value": {
+        "engineered_element": "BC2-Nb (binder), variant 44D",
+        "Kd_44D": "~1.4e-7 M (vs ~1.4e-9 M wild type)",
+        "outcome": "mild elution (pH 3.5 or neutral arginine/propylene-glycol buffer), ~94–95% recovery, >90% purity in one step",
+        "note": "the tag sequence is unchanged; this variant is on the binder side"
+      },
+      "paper": "pmid:35780707",
+      "quote": "The site-directed mutation led to the equilibrium dissociation constant (KD) of BC2-Nb changing from 1.4 × 10-9 M to 1.4 × 10-7 M (44D). ... Protein recovery reached 94% at pH 3.5 for 44D-based resin, while the resin based on original BC2-Nb could only achieve its highest recovery of 84% at pH 2.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "origin",
+      "type": "origin",
+      "says": "BC2T is a natural linear epitope corresponding to residues 16–27 of human beta-catenin (UniProt P35222), repurposed as a minimal affinity/detection tag.",
+      "value": {
+        "source_protein": "human beta-catenin (CTNB1)",
+        "uniprot": "P35222",
+        "residues": "16–27",
+        "sequence": "PDRKAAVSHWQQ"
+      },
+      "paper": "pmid:26791954",
+      "quote": "recognizes a short linear epitope corresponding to residues 16–27 of β-catenin.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:26791954", "pmid:29500346", "pmid:25595278", "pmid:35780707"],
+  "bibliography": {
+    "pmid:26791954": {
+      "authors": "Braun MB, Traenkle B, Koch PA, Emele F, Weiss F, Poetz O, Stehle T, Rothbauer U",
+      "title": "Peptides in headlock – a novel high-affinity and versatile peptide-binding nanobody for proteomics and microscopy",
+      "journal": "Scientific Reports (2016)",
+      "doi": "10.1038/srep19211"
+    },
+    "pmid:29500346": {
+      "authors": "Virant D, Traenkle B, Maier J, Kaiser PD, Bodenhöfer M, Schmees C, Vojnovic I, Pisak-Lukáts B, Endesfelder U, Rothbauer U",
+      "title": "A peptide tag-specific nanobody enables high-quality labeling for dSTORM imaging",
+      "journal": "Nature Communications (2018)",
+      "doi": "10.1038/s41467-018-03191-2"
+    },
+    "pmid:25595278": {
+      "authors": "Traenkle B, Emele F, Anton R, Poetz O, Haeussler RS, Maier J, Kaiser PD, Scholz AM, Nueske S, Buchfellner A, Romer T, Rothbauer U",
+      "title": "Monitoring Interactions and Dynamics of Endogenous Beta-catenin With Intracellular Nanobodies in Living Cells",
+      "journal": "Molecular & Cellular Proteomics (2015)",
+      "doi": "10.1074/mcp.m114.044016"
+    },
+    "pmid:35780707": {
+      "authors": "Ren J, Xiong H, Huang C, Ji F, Jia L",
+      "title": "An engineered peptide tag-specific nanobody for immunoaffinity chromatography application enabling efficient product recovery at mild conditions",
+      "journal": "Journal of Chromatography A (2022)",
+      "doi": "10.1016/j.chroma.2022.463274"
+    }
+  }
+}

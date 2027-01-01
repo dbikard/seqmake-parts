@@ -1,0 +1,71 @@
+{
+  "format": "2.0",
+  "slug": "PA-GFP",
+  "name": "PA-GFP",
+  "synonyms": ["photoactivatable GFP", "PAGFP", "paGFP"],
+  "description": "Photoactivatable green fluorescent protein: violet light near 413 nm makes it about 100 times brighter under blue light. Fused to a protein, it lets you light up the molecules in one spot of the cell and follow where they move.",
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "links": {
+    "variant_of": ["wtGFP"],
+    "related": ["EGFP", "GFPmut3", "GFPuv"]
+  },
+  "genbank_type": "CDS",
+  "note": "Wild-type GFP with V163A and T203H.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ACI04263.1"],
+  "molecule": "protein",
+  "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSHQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+  "sequence_source": "NCBI ACI04263.1 (PAGFPopt; coded by GenBank FJ169511.1), the whole 238 aa. Some copies also carry H231L, as NCBI BAG31927.1 does.",
+  "features": [
+    {
+      "name": "A163 (V in wtGFP)",
+      "type": "misc_feature",
+      "start": 162,
+      "end": 163,
+      "note": "Ala here, Val in wtGFP. The number is that of GFP."
+    },
+    {
+      "name": "H203 (T in wtGFP)",
+      "type": "misc_feature",
+      "start": 202,
+      "end": 203,
+      "note": "His here, Thr in wtGFP. The number is that of GFP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "photoactivation",
+      "type": "mechanism",
+      "says": "Intense light at 413 nm raises its fluorescence under 488 nm light 100 times.",
+      "value": {
+        "activation_nm": 413,
+        "excitation_nm": 488,
+        "fold": 100
+      },
+      "paper": "pmid:12228718",
+      "quote": "after intense irradiation with 413-nanometer light, increases fluorescence 100 times when excited by 488-nanometer light and remains stable for days under aerobic conditions",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:12228718", "pmid:18345008"],
+  "bibliography": {
+    "pmid:12228718": {
+      "authors": "Patterson GH, Lippincott-Schwartz J",
+      "title": "A photoactivatable GFP for selective photolabeling of proteins and cells.",
+      "journal": "Science. 2002;297(5588):1873-7",
+      "doi": "10.1126/science.1074952"
+    },
+    "pmid:18345008": {
+      "authors": "Matsuda T, Miyawaki A, Nagai T",
+      "title": "Direct measurement of protein dynamics inside cells using a rationally designed photoconvertible protein.",
+      "journal": "Nat Methods. 2008;5(4):339-45",
+      "doi": "10.1038/nmeth.1193"
+    }
+  }
+}

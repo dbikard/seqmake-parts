@@ -1,0 +1,125 @@
+{
+  "format": "2.0",
+  "slug": "PyibD",
+  "name": "PyibD",
+  "synonyms": ["yibD promoter", "waaH promoter", "PyibDp"],
+  "description": "E. coli promoter that switches on when phosphate runs out, used to start protein production at the end of growth without adding an inducer. The regulator PhoB of the cell activates it.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["PhoB"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "CTGTTAAATATGTAAAATCCTGTCAGTGTAATAAAGAGTTCGTAATTGTGCTGATCTCTTATATAGCTGCTCTCATTATCTCTCTACCCTGAAGTGACTCTCTCACCTGTAAAAATAATATCTCACA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(3790149..3790275), identical over 127 bp.",
+  "features": [
+    {
+      "name": "pho box",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 27,
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:21538251"]
+    },
+    {
+      "name": "pho box",
+      "type": "protein_bind",
+      "start": 57,
+      "end": 77,
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:21538251"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Phosphate starvation induces it.",
+      "value": {
+        "inducer": "phosphate starvation",
+        "activator": "PhoB",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:21538251",
+      "quote": "we identified phosphate-starvation-inducible (psi) promoters located upstream of the yibD and ytfK genes.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "boxes",
+      "type": "sequence_feature",
+      "says": "The regulator PhoB binds two pho boxes in the yibD promoter region of Escherichia coli.",
+      "paper": "pmid:21538251",
+      "quote": "Both regions contained two pho boxes similar to the consensus sequence for PhoB binding.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "phob",
+      "type": "regulation",
+      "says": "PhoB activates yibD in Escherichia coli.",
+      "paper": "pmid:17020555",
+      "quote": "were activated by PhoB",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "autoinduction",
+      "type": "application",
+      "says": "Promoters controlled by PhoB serve for two-stage protein production in Escherichia coli.",
+      "paper": "pmid:32353228",
+      "quote": "E. coli PhoB regulated promoters that enable heterologous protein production in two-stage cultures",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21538251", "pmid:17020555", "pmid:32353228"],
+  "bibliography": {
+    "pmid:21538251": {
+      "authors": "Yoshida Y, Sugiyama S, Oyamada T, Yokoyama K, Kim SK, Makino K",
+      "title": "Identification of PhoB binding sites of the yibD and ytfK promoter regions in Escherichia coli.",
+      "journal": "J Microbiol. 2011;49(2):285-9",
+      "doi": "10.1007/s12275-011-0360-6"
+    },
+    "pmid:17020555": {
+      "authors": "Baek JH, Lee SY",
+      "title": "Novel gene members in the Pho regulon of Escherichia coli.",
+      "journal": "FEMS Microbiol Lett. 2006;264(1):104-9",
+      "doi": "10.1111/j.1574-6968.2006.00440.x"
+    },
+    "pmid:32353228": {
+      "authors": "Moreb EA, Ye Z, Efromson JP, Hennigan JN, Menacho-Melgar R, Lynch MD",
+      "title": "Media Robustness and Scalability of Phosphate Regulated Promoters Useful for Two-Stage Autoinduction in E. coli.",
+      "journal": "ACS Synth Biol. 2020;9(6):1483-1486",
+      "doi": "10.1021/acssynbio.0c00182"
+    }
+  }
+}

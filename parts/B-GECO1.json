@@ -1,0 +1,198 @@
+{
+  "format": "2.0",
+  "slug": "B-GECO1",
+  "name": "B-GECO1",
+  "synonyms": ["B-GECO", "B-GECO1 calcium indicator"],
+  "description": "Blue calcium sensor: it glows brighter when calcium rises. Its color leaves green and red free for other sensors. It bleaches quickly, which limits long recordings.",
+  "type": "reporter",
+  "hosts": ["mammalian", "plants"],
+  "links": {
+    "variant_of": ["G-GECO1"],
+    "component": ["M13_peptide", "cpEGFP"],
+    "related": ["Calmodulin_human"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted protein derived from GFP, between the M13 calmodulin-binding peptide and calmodulin.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AEO16867.1"],
+  "molecule": "protein",
+  "sequence": "MVDSPRRKWNKTGHAVRAIGRLSSPENVYIKADKQKNGIKANFKIRHNIEGGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSILSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSESMVSKGEELFTGVVPIQVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSHGVQCFSRYPDHMKQHDFFKSAMPGGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNTRGQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMAPKMQDTDSEEEIREAFRVFDKDGNGYIGAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI AEO16867.1 (B-GECO1 [synthetic construct]; protein of the deposit by its authors), the whole 418 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 272,
+      "end": 418,
+      "note": "Calmodulin with the changes made to tune the sensor."
+    },
+    {
+      "name": "P5 (S in G-GECO1)",
+      "type": "misc_feature",
+      "start": 4,
+      "end": 5,
+      "note": "Pro here, Ser in G-GECO1."
+    },
+    {
+      "name": "P25 (L in G-GECO1)",
+      "type": "misc_feature",
+      "start": 24,
+      "end": 25,
+      "note": "Pro here, Leu in G-GECO1."
+    },
+    {
+      "name": "G51 (D in G-GECO1)",
+      "type": "misc_feature",
+      "start": 50,
+      "end": 51,
+      "note": "Gly here, Asp in G-GECO1."
+    },
+    {
+      "name": "extra SE (not in G-GECO1)",
+      "type": "misc_feature",
+      "start": 121,
+      "end": 123,
+      "note": "Ser-Glu is not in G-GECO1."
+    },
+    {
+      "name": "S190 (T in G-GECO1)",
+      "type": "misc_feature",
+      "start": 189,
+      "end": 190,
+      "note": "Ser here, Thr in G-GECO1."
+    },
+    {
+      "name": "H191 (Y in G-GECO1)",
+      "type": "misc_feature",
+      "start": 190,
+      "end": 191,
+      "note": "His here, Tyr in G-GECO1."
+    },
+    {
+      "name": "G215 (E in G-GECO1)",
+      "type": "misc_feature",
+      "start": 214,
+      "end": 215,
+      "note": "Gly here, Glu in G-GECO1."
+    },
+    {
+      "name": "G272 (D in G-GECO1)",
+      "type": "misc_feature",
+      "start": 271,
+      "end": 272,
+      "note": "Gly here, Asp in G-GECO1."
+    },
+    {
+      "name": "P344 (R in G-GECO1)",
+      "type": "misc_feature",
+      "start": 343,
+      "end": 344,
+      "note": "Pro here, Arg in G-GECO1."
+    },
+    {
+      "name": "Q347 (K in G-GECO1)",
+      "type": "misc_feature",
+      "start": 346,
+      "end": 347,
+      "note": "Gln here, Lys in G-GECO1."
+    },
+    {
+      "name": "E397 (V in G-GECO1)",
+      "type": "misc_feature",
+      "start": 396,
+      "end": 397,
+      "note": "Glu here, Val in G-GECO1."
+    }
+  ],
+  "statements": [
+    {
+      "id": "kd",
+      "type": "binding_affinity",
+      "says": "It binds calcium with a dissociation constant of 0.16 µM.",
+      "value": {
+        "ligand": "Ca2+",
+        "kd": "0.16",
+        "unit": "µM"
+      },
+      "paper": "pmid:25505381",
+      "quote": "B-GECO GCaMP3 x f-pericam x mApple 378*/446 378*/446 8 0.16 2.6",
+      "section": "results",
+      "table": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "bleaching",
+      "type": "caveat",
+      "says": "B-GECO1 bleaches fast, which shortens imaging experiments.",
+      "value": {
+        "photostability": "low"
+      },
+      "paper": "pmid:35218352",
+      "quote": "B-GECO1 is poorly photostable, which limits the duration of imaging experiments when using B-GECO1 based sensor lines",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "arabidopsis",
+      "type": "application",
+      "says": "In Arabidopsis plants, B-GECO1, GCaMP6f and jRGECO1a were used as blue, green and red calcium sensors.",
+      "value": {
+        "host": "Arabidopsis",
+        "partners": ["GCaMP6f", "jRGECO1a"]
+      },
+      "paper": "pmid:35218352",
+      "quote": "we employed three single-colored GECIs: B-GECO1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "series",
+      "type": "application",
+      "says": "The GECO series was used to image calcium in neurons, in HeLa cells and in the worm C. elegans.",
+      "value": {
+        "host": "mammalian"
+      },
+      "paper": "pmid:21903779",
+      "quote": "This series enables improved single-color Ca(2+) imaging in neurons and transgenic Caenorhabditis elegans. In HeLa cells, Ca(2+) was imaged in three subcellular compartments",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21903779", "pmid:25505381", "pmid:35218352"],
+  "bibliography": {
+    "pmid:21903779": {
+      "authors": "Zhao Y, Araki S, Wu J, Teramoto T, Chang YF, Nakano M, Abdelfattah AS, Fujiwara M, Ishihara T, Nagai T, Campbell RE",
+      "title": "An expanded palette of genetically encoded Ca²⁺ indicators.",
+      "journal": "Science. 2011;333(6051):1888-91",
+      "doi": "10.1126/science.1208592"
+    },
+    "pmid:25505381": {
+      "authors": "Nagai T, Horikawa K, Saito K, Matsuda T",
+      "title": "Genetically encoded Ca(2+) indicators; expanded affinity range, color hue and compatibility with optogenetics.",
+      "journal": "Front Mol Neurosci. 2014;7:90",
+      "doi": "10.3389/fnmol.2014.00090"
+    },
+    "pmid:35218352": {
+      "authors": "Guo J, He J, Dehesh K, Cui X, Yang Z",
+      "title": "CamelliA-based simultaneous imaging of Ca2+ dynamics in subcellular compartments.",
+      "journal": "Plant Physiol. 2022;188(4):2253-2271",
+      "doi": "10.1093/plphys/kiac020"
+    }
+  }
+}

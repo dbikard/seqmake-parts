@@ -1,0 +1,87 @@
+{
+  "format": "2.0",
+  "slug": "LexA_operator_sulA",
+  "name": "LexA operator (sulA)",
+  "synonyms": ["sulA operator", "LexAop2 site", "sulA SOS box"],
+  "description": "Binding site for the bacterial repressor LexA, from the E. coli gene sulA. Fly vectors carry rows of 8 or 13 copies, called LexAop2, in front of a minimal promoter that LexA fusion proteins switch on. It leaks less than the older ColE1 site.",
+  "type": "operator",
+  "hosts": ["e_coli", "insect"],
+  "links": {
+    "related": ["LexA_operator"],
+    "regulated_by": ["LexA"]
+  },
+  "genbank_type": "protein_bind",
+  "bound_moiety": "LexA",
+  "note": "One SOS box. The part called LexA operator, from ColE1, holds two overlapping ones.",
+  "role": "SO:0000057",
+  "records": ["GenBank:U00096.3"],
+  "papers": ["pmid:6317868", "pmid:20697123"],
+  "molecule": "DNA",
+  "sequence": "TACTGTACATCCATACAGTA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(1020942..1020961), identical over 20 bp.",
+  "statements": [
+    {
+      "id": "fly",
+      "type": "application",
+      "says": "Fly vectors put eight of these sites in front of a minimal promoter as a target for LexA fusion proteins.",
+      "paper": "pmid:20697123",
+      "quote": "A modular cassette, containing eight LexA-binding sites from the sulA operator and an hsp70 basal promoter",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "leak",
+      "type": "leakiness",
+      "says": "In flies, a reporter with LexA sites from sulA showed no leak in the nervous system, unlike one with the ColE1 sites.",
+      "paper": "pmid:20697123",
+      "quote": "one derived from sulA has no apparent leak in the adult or larval CNS",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In E. coli, LexA represses sulA; its site covers the start of transcription, so LexA bound there would block it.",
+      "value": {
+        "repressor": "LexA"
+      },
+      "paper": "pmid:6306396",
+      "quote": "Its expression, like that of other SOS genes, is repressed by the LexA protein. [...] This overlaps the -10 region of the promoter and covers the transcriptional initiation sites. LexA protein bound to this SOS box, would, therefore, effectively block transcription.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:6317868", "pmid:20697123", "pmid:6306396"],
+  "bibliography": {
+    "pmid:6317868": {
+      "authors": "Mizusawa S, Court D, Gottesman S",
+      "title": "Transcription of the sulA gene and repression by LexA.",
+      "journal": "J Mol Biol. 1983;171(3):337-43",
+      "doi": "10.1016/0022-2836(83)90097-9"
+    },
+    "pmid:20697123": {
+      "authors": "Pfeiffer BD, Ngo TT, Hibbard KL, Murphy C, Jenett A, Truman JW, Rubin GM",
+      "title": "Refinement of tools for targeted gene expression in Drosophila.",
+      "journal": "Genetics. 2010;186(2):735-55",
+      "doi": "10.1534/genetics.110.119917"
+    },
+    "pmid:6306396": {
+      "authors": "Cole ST",
+      "title": "Characterisation of the promoter for the LexA regulated sulA gene of Escherichia coli.",
+      "journal": "Mol Gen Genet. 1983;189(3):400-4",
+      "doi": "10.1007/bf00325901"
+    }
+  }
+}

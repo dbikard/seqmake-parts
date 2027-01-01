@@ -1,0 +1,74 @@
+{
+  "format": "2.0",
+  "slug": "tetO",
+  "name": "tetO (pRAB)",
+  "synonyms": ["pRAB tetO", "tetO pRAB form"],
+  "description": "Binding site for the repressor TetR in the pRAB vectors for Staphylococcus aureus. It lets TetR keep the Pxyl/tet promoter off until you add anhydrotetracycline. Its sequence differs slightly from the two natural operators of Tn10, tetO1 and tetO2.",
+  "type": "operator",
+  "hosts": ["staphylococcus", "bacteria"],
+  "links": {
+    "variant_of": ["tetO1"],
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "The downstream operator of Pxyl/tet: pRAB11 (JN635500) 4135..4153. It differs at one position from the Tn10 sequence J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2).",
+  "records": ["GenBank:JN635500"],
+  "molecule": "DNA",
+  "sequence": "TCTCTATCATTGATAGAGT",
+  "sequence_source": "JN635500 (cloning vector pRAB11, Helle et al. 2011), 4135..4153, 100% over 19 bp",
+  "features": [
+    {
+      "name": "base T1 (A in tetO1)",
+      "type": "misc_feature",
+      "start": 0,
+      "end": 1,
+      "note": "T here, A in tetO1."
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "With this operator added to the Pxyl/tet promoter, TetR shuts it off tightly until anhydrotetracycline is present.",
+      "value": {
+        "inducer": "anhydrotetracycline",
+        "host": "Staphylococcus aureus",
+        "repressor": "TetR",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:21921101",
+      "quote": "Plasmid pRAB11 was generated from pRMC2 by adding a second tet operator within the TetR-regulated promoter P(xyl/tet). Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_staphylococcus",
+      "type": "host_range",
+      "says": "In Staphylococcus aureus, TetR and the Pxyl/tet promoter of the pRAB vectors keep a gene tightly off until anhydrotetracycline is added.",
+      "value": {
+        "hosts": ["Staphylococcus aureus"]
+      },
+      "paper": "pmid:21921101",
+      "quote": "Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug, as demonstrated for pRAB11 bearing staphylococcal nuclease nuc1, lacZ or gfp.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:21921101"],
+  "bibliography": {
+    "pmid:21921101": {
+      "authors": "Helle L, Kull M, Mayer S, Marincola G, Zelder ME, Goerke C, Wolz C, Bertram R",
+      "title": "Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus.",
+      "journal": "Microbiology (Reading). 2011;157(Pt 12):3314-3323",
+      "doi": "10.1099/mic.0.052548-0"
+    }
+  }
+}

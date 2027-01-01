@@ -1,0 +1,90 @@
+{
+  "format": "2.0",
+  "slug": "mIAA7",
+  "name": "mIAA7",
+  "synonyms": ["miniIAA7", "mini-IAA7", "mIAA7 degron", "AtIAA7 37-104"],
+  "description": "Tag that lets you destroy a protein on demand by adding auxin, in cells that also make a plant auxin receptor such as TIR1 or AFB2. In worms it often worked faster than the AID* tag, but can cause some loss without auxin.",
+  "type": "degron",
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 37-104 of the Arabidopsis thaliana auxin-responsive protein IAA7. Like AID*, which comes from IAA17, it holds the domain II motif that the auxin receptor binds; it has a longer N-terminal part.",
+  "role": "SO:0000417",
+  "records": ["UniProt:Q38825"],
+  "molecule": "protein",
+  "sequence": "GFSETVDLMLNLQSNKEGSVDLKNVSAVPKEKTTLKDPSKPPAKAQVVGWPPVRNYRKNMMTQQKTSS",
+  "sequence_source": "UniProt Q38825 (IAA7_ARATH), residues 37..104, 68 aa. Identical in Addgene 140543 and 247620.",
+  "statements": [
+    {
+      "id": "receptor",
+      "type": "application",
+      "says": "With the auxin receptor AtAFB2, it gives low basal degradation and depletes endogenous proteins in human cells within 1 h.",
+      "value": {
+        "receptor": "AtAFB2",
+        "time": "1 h",
+        "host": "human cells"
+      },
+      "paper": "pmid:31451765",
+      "quote": "The system showed minimal basal degradation and enabled rapid auxin-inducible depletion of endogenous human transmembrane, cytoplasmic and nuclear proteins in 1 h",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "kinetics",
+      "type": "induction_kinetics",
+      "says": "In C. elegans it depleted 5 of 6 proteins faster than the AID* degron.",
+      "value": {
+        "host": "C. elegans",
+        "relative_to": "AID*"
+      },
+      "paper": "pmid:36029236",
+      "quote": "the use of the mIAA7 degron resulted in faster depletion kinetics for 5 out of 6 proteins tested",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "leakiness",
+      "type": "leakiness",
+      "says": "In C. elegans it increased degradation without auxin for 2 of the tested proteins.",
+      "value": {
+        "host": "C. elegans"
+      },
+      "paper": "pmid:36029236",
+      "quote": "The mIAA7 degron also increased the leaky degradation for 2 of the tested proteins",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:31451765", "pmid:36029236", "pmid:37324427", "pmid:41400934"],
+  "bibliography": {
+    "pmid:31451765": {
+      "authors": "Li S, Prasanna X, Salo VT, Vattulainen I, Ikonen E",
+      "title": "An efficient auxin-inducible degron system with low basal degradation in human cells.",
+      "journal": "Nat Methods. 2019;16(9):866-869",
+      "doi": "10.1038/s41592-019-0512-x"
+    },
+    "pmid:36029236": {
+      "authors": "Sepers JJ, Verstappen NHM, Vo AA, Ragle JM, Ruijtenberg S, Ward JD, Boxem M",
+      "title": "The mIAA7 degron improves auxin-mediated degradation in Caenorhabditis elegans.",
+      "journal": "G3 (Bethesda). 2022;12(10)",
+      "doi": "10.1093/g3journal/jkac222"
+    },
+    "pmid:37324427": {
+      "authors": "Han Z, Maruwan J, Tang Y, Su WW",
+      "title": "Conditional protein degradation in Yarrowia lipolytica using the auxin-inducible degron.",
+      "journal": "Front Bioeng Biotechnol. 2023;11:1188119",
+      "doi": "10.3389/fbioe.2023.1188119"
+    },
+    "pmid:41400934": {
+      "authors": "Hubbe P, Sharma C, Pajonk O, Peters N, Guschtschin-Schmidt N, Friemel N, Schuck S",
+      "title": "Systematic evaluation of tools for auxin-inducible protein degradation in budding yeast.",
+      "journal": "Mol Biol Cell. 2026;37(2):mr2",
+      "doi": "10.1091/mbc.e25-12-0571"
+    }
+  }
+}

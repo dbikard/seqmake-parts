@@ -1,0 +1,108 @@
+{
+  "format": "2.0",
+  "slug": "ddRFP-A",
+  "name": "ddRFP-A",
+  "synonyms": ["ddRFP A", "ddRFP copy A"],
+  "description": "One half of a red fluorescent protein pair, used to show in living cells that two proteins come together. Alone it is dim; it glows red when it pairs with ddFP-B. The pairing is weak and reversible.",
+  "type": "fluorescent",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["ddFP-B"]
+  },
+  "genbank_type": "CDS",
+  "note": "Copy A of the red dimerization-dependent fluorescent protein, called RA in the papers. Made from a homodimeric relative of Discosoma red fluorescent protein.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AJE29625.1"],
+  "molecule": "protein",
+  "sequence": "MVSKSEEVIKEFMRFKVRLEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQIMYGSKAYVKHPADVPDYMKLSFPEGFKWERVMHFEDGGLVTVTQDTSLQDGTLIYKVKMRGTNFPPDGPVMQKKTLGWDYATERLYPEDGVLKGELLGRLKLKDGGLNLVEFKTIYMAKKPVQLPGYYFVDTKLGITSHNEDYTIVEQYERSEGRHHLGMDELYK",
+  "sequence_source": "NCBI AJE29625.1 (GenBank KM979349, a red caspase-9 sensor), residues 1..231, identical over 231 aa. Same residues in AJF45214.1 (GenBank KP001565) and AJE29632.1 (GenBank KP030821).",
+  "statements": [
+    {
+      "id": "partners",
+      "type": "mechanism",
+      "says": "Copy A holds the chromophore but is dim alone. Copy B has no chromophore and makes copy A bright when the two pair.",
+      "value": {
+        "copy_A": "dim alone",
+        "copy_B": "dark, brightens copy A"
+      },
+      "paper": "pmid:25622108",
+      "quote": "The second monomer (copy B) does not form a chromophore and only acts to substantially increase the fluorescence of copy A upon formation of the AB heterodimer.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "contrast",
+      "type": "detection",
+      "says": "Pairing makes the red fluorescence rise about 10-fold. The two halves bind weakly, with a Kd of 33 µM.",
+      "value": {
+        "fold_increase": "10",
+        "Kd": "33 µM"
+      },
+      "paper": "pmid:22444590",
+      "quote": "a ddRFP with a K(d) of 33 μM and a 10-fold increase in fluorescence upon heterodimer formation",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "calcium_live_cells",
+      "type": "application",
+      "says": "In live cells the red pair followed the reversible, calcium-dependent binding of calmodulin to the M13 peptide.",
+      "value": {
+        "host": "mammalian"
+      },
+      "paper": "pmid:22444590",
+      "quote": "imaging of the reversible Ca²⁺-dependent association of calmodulin and M13 in live cells, and imaging of caspase-3 activity during apoptosis.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "not_quantitative",
+      "type": "caveat",
+      "says": "A sensor that exchanges copy B between the green and red A copies is not suited to quantitative imaging.",
+      "value": {
+        "quantitative": false
+      },
+      "paper": "pmid:25622108",
+      "quote": "A limitation of FPX is that it is not suitable for quantitative imaging due to complications arising from variable protein expression levels",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:25622108", "pmid:22444590", "pmid:23656278"],
+  "bibliography": {
+    "pmid:25622108": {
+      "authors": "Ding Y, Li J, Enterina JR, Shen Y, Zhang I, Tewson PH, Mo GC, Zhang J, Quinn AM, Hughes TE, Maysinger D, Alford SC, Zhang Y, Campbell RE",
+      "title": "Ratiometric biosensors based on dimerization-dependent fluorescent protein exchange.",
+      "journal": "Nat Methods. 2015;12(3):195-8",
+      "doi": "10.1038/nmeth.3261"
+    },
+    "pmid:22444590": {
+      "authors": "Alford SC, Abdelfattah AS, Ding Y, Campbell RE",
+      "title": "A fluorogenic red fluorescent protein heterodimer.",
+      "journal": "Chem Biol. 2012;19(3):353-60",
+      "doi": "10.1016/j.chembiol.2012.01.006"
+    },
+    "pmid:23656278": {
+      "authors": "Alford SC, Ding Y, Simmen T, Campbell RE",
+      "title": "Dimerization-dependent green and yellow fluorescent proteins.",
+      "journal": "ACS Synth Biol. 2012;1(12):569-75",
+      "doi": "10.1021/sb300050j"
+    }
+  }
+}

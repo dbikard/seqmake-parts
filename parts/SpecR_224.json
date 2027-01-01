@@ -1,0 +1,112 @@
+{
+  "format": "2.0",
+  "slug": "SpecR_224",
+  "name": "ant(9)-Ib (224 aa form)",
+  "synonyms": ["SpecR_224", "aad9 (224 aa form)", "SpecR (224 aa form)"],
+  "description": "Shortened form of the Enterococcus spectinomycin resistance enzyme ant(9)-Ib, missing its first 31 amino acids. A plasmid that makes only this form, pLZ12spec, can still be selected with spectinomycin. How its activity compares with that of the full-length enzyme has not been measured.",
+  "type": "resistance",
+  "hosts": ["streptococcus", "bacteria"],
+  "marker": "SpecR",
+  "links": {
+    "variant_of": ["SpecR"],
+    "sub_region_of": ["SpecR"]
+  },
+  "genbank_type": "CDS",
+  "note": "Residues 32-255 of SpecR (UniProt Q07448), from the internal ATG at codon 32; the catalytic base Glu-86 of the full-length enzyme is Glu-55 here. In the vectors pLZ12spec (KC112384) and pRecT_2 (MW718985) the A7 run at SpecR DNA bases 46-52 is A6, which puts stop codons in the full-length frame upstream of this ATG, so only this form is made. In the other 17 of the 19 GenBank records annotated as 224 aa, among them AY763107 (protein AAX15693.1, identical), the GTG start of SpecR and the TTG at codon 6 are in frame with no stop: there the 224 aa form most likely comes from annotating the first ATG instead of the natural upstream start. The missing residues belong to the folded enzyme: residues 7-31 are ordered in the crystal structures of full-length SpecR, where residues 8-23 form a helix and 27-34 a beta strand.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AGC01535.1", "GenBank:KC112384"],
+  "papers": ["pmid:1659306", "pmid:23360965", "pmid:37642481", "pmid:32253216"],
+  "molecule": "protein",
+  "sequence": "MFGSGVESGLKPNSDLDFLVVVSEPLTDQSKEILIQKIRPISKKIGDKSNLRYIELTIIIQQEMVPWNHPPKQEFIYGEWLQELYEQGYIPQKELNSDLTIMLYQAKRKNKRIYGNYDLEELLPDIPFSDVRRAIMDSSEELIDNYQDDETNSILTLCRMILTMDTGKIIPKDIAGNAVAESSPLEHRERILLAVRSYLGENIEWTNENVNLTINYLNNRLKKL",
+  "sequence_source": "KC112384 (cloning vector pLZ12spec; Jiang et al. 2013) CDS complement(1116..1790), protein AGC01535.1, identical over 224 aa; identical to residues 32-255 of M69221 protein AAA16527.1 (UniProt:Q07448). The same 224 aa protein is AAX15693.1 (AY763107, shuttle vector pWW102B).",
+  "statements": [
+    {
+      "id": "sequence_variant",
+      "type": "sequence_variant",
+      "says": "N-terminally truncated SpecR: residues 32-255 of the 255 aa enzyme (UniProt Q07448), from the internal ATG at codon 32. In pLZ12spec (KC112384) a 1 bp deletion in the A7 run at SpecR DNA bases 46-52 puts stop codons in the full-length frame upstream of this ATG.",
+      "value": {
+        "differs_from": "SpecR",
+        "residues": "32-255",
+        "changes": ["lacks residues 1-31"]
+      },
+      "paper": "pmid:23360965",
+      "quote": "We fully sequenced pLZ12spec and deposited its sequence in genebank (accession: KC112384).",
+      "section": "Methods, Plasmid construction; KC112384 CDS complement(1116..1790), protein AGC01535.1, compared with M69221 CDS 271..1038",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/KC112384",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "selection_marker",
+      "type": "selection_marker",
+      "says": "pLZ12spec, whose deposited sequence (KC112384) encodes only this form of SpecR, gives transformants selected on 200 ug/mL spectinomycin (Photobacterium damselae subsp. piscicida, 10^5-10^6 CFU/ug DNA).",
+      "value": {
+        "antibiotic": "spectinomycin",
+        "concentration": "200 ug/mL",
+        "host": "Photobacterium damselae subsp. piscicida",
+        "plasmid": "pLZ12spec"
+      },
+      "paper": "pmid:37642481",
+      "quote": "50 μL aliquots were spread on 75 μg/mL kanamycin (Km), 200 μg/mL spectinomycin, or 1 μg/mL ampicillin plates, and transformants were counted after 48 h. ... somewhat lower efficiencies of 10 5 –10 6 CFU/μg DNA were obtained with streptococcal pLZ12spec vector.",
+      "section": "methods 2.3; results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22",
+      "comment": "The link from the plasmid used to this 224-aa form rests on the plasmid name."
+    },
+    {
+      "id": "works_in_streptococcus",
+      "type": "host_range",
+      "says": "Streptococcus agalactiae and Streptococcus dysgalactiae carry plasmids built on pLZ12-spec, the shuttle vector whose spectinomycin resistance gene this is.",
+      "value": {
+        "hosts": ["Streptococcus agalactiae", "Streptococcus dysgalactiae"]
+      },
+      "paper": "pmid:25968646",
+      "quote": "S. dysgalactiae subsp. equisimilis strain with Pshp2-luxAB on pLZ12-spec",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:1659306", "pmid:23360965", "pmid:37642481", "pmid:32253216", "pmid:25968646"],
+  "bibliography": {
+    "pmid:1659306": {
+      "authors": "LeBlanc DJ, Lee LN, Inamine JM",
+      "title": "Cloning and nucleotide base sequence analysis of a spectinomycin adenyltransferase AAD(9) determinant from Enterococcus faecalis.",
+      "journal": "Antimicrob Agents Chemother. 1991;35(9):1804-10",
+      "doi": "10.1128/aac.35.9.1804"
+    },
+    "pmid:23360965": {
+      "authors": "Jiang W, Bikard D, Cox D, Zhang F, Marraffini LA",
+      "title": "RNA-guided editing of bacterial genomes using CRISPR-Cas systems.",
+      "journal": "Nat Biotechnol. 2013;31(3):233-9",
+      "doi": "10.1038/nbt.2508"
+    },
+    "pmid:37642481": {
+      "authors": "Rudenko O, Baseggio L, McGuigan F, Barnes AC",
+      "title": "Transforming the untransformable with knockout minicircles: High-efficiency transformation and vector-free allelic exchange knockout in the fish pathogen Photobacterium damselae.",
+      "journal": "Microbiologyopen. 2023;12(4):e1374",
+      "doi": "10.1002/mbo3.1374"
+    },
+    "pmid:32253216": {
+      "authors": "Kanchugal P S, Selmer M",
+      "title": "Structural Recognition of Spectinomycin by Resistance Enzyme ANT(9) from Enterococcus faecalis.",
+      "journal": "Antimicrob Agents Chemother. 2020;64(6)",
+      "doi": "10.1128/aac.00371-20"
+    },
+    "pmid:25968646": {
+      "authors": "Aggarwal C, Jimenez JC, Lee H, Chlipala GE, Ratia K, Federle MJ",
+      "title": "Identification of Quorum-Sensing Inhibitors Disrupting Signaling between Rgg and Short Hydrophobic Peptides in Streptococci.",
+      "journal": "mBio. 2015;6(3):e00393-15",
+      "doi": "10.1128/mbio.00393-15"
+    }
+  }
+}

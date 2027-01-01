@@ -1,0 +1,85 @@
+{
+  "format": "2.0",
+  "slug": "sgRNA_scaffold_MS2_SAM",
+  "name": "sgRNA scaffold (MS2, SAM)",
+  "synonyms": ["sgRNA 2.0", "sgRNA2.0", "gRNA2.0 scaffold", "sgRNA(MS2)", "SAM sgRNA scaffold", "MS2 sgRNA scaffold"],
+  "description": "Guide RNA scaffold for S. pyogenes Cas9 with two MS2 hairpins, used to switch genes on. The hairpins recruit activators fused to the MS2 coat protein, such as MS2-p65-HSF1, to dCas9. Supply the fusion protein separately.",
+  "type": "rna",
+  "hosts": ["mammalian", "plants"],
+  "links": {
+    "variant_of": ["sgRNA_scaffold"],
+    "component": ["MS2_stem_loop"],
+    "cognate": ["MS2_coat_protein", "MS2_coat_protein_dlFG_V29I", "cas9", "dCas9", "nCas9_D10A", "nCas9_H840A"]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "The tetraloop and stem-loop 2 of the sgRNA scaffold each carry an MS2 hairpin.",
+  "role": "SO:0000655",
+  "records": ["GenBank:MN811118"],
+  "molecule": "DNA",
+  "sequence": "GTTTTAGAGCTAGGCCAACATGAGGATCACCCATGTCTGCAGGGCCTAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGGCCAACATGAGGATCACCCATGTCTGCAGGGCCAAGTGGCACCGAGTCGGTGC",
+  "sequence_source": "MN811118 (expression vector pLeo1207; Krawczyk et al. 2020) complement(2265..2400), identical over 136 bp.",
+  "features": [
+    {
+      "name": "MS2 stem loop",
+      "type": "stem_loop",
+      "start": 17,
+      "end": 36,
+      "note": "In the tetraloop.",
+      "role": "SO:0000313"
+    },
+    {
+      "name": "MS2 stem loop",
+      "type": "stem_loop",
+      "start": 87,
+      "end": 106,
+      "note": "In stem-loop 2.",
+      "role": "SO:0000313"
+    }
+  ],
+  "statements": [
+    {
+      "id": "additive",
+      "type": "mechanism",
+      "says": "With MS2-VP64, hairpins at both positions raised Neurog2 activation 12-fold over a dCas9-VP64 fusion with a plain guide.",
+      "value": {
+        "fold": 12,
+        "over": "dCas9-VP64 with the unmodified sgRNA",
+        "gene": "Neurog2",
+        "activator": "MS2-VP64"
+      },
+      "paper": "pmid:25494202",
+      "quote": "Recruitment of VP64 to both positions (sgRNA 2.0) resulted in an additive effect, leading to 12-fold increase over dCas9-VP64 (sgRNA 1.0).",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "best_combination",
+      "type": "application",
+      "says": "The strongest activation system in the study combined this scaffold with dCas9-VP64 and MS2-p65-HSF1.",
+      "value": {
+        "partners": ["dCas9-VP64", "MS2-p65-HSF1"]
+      },
+      "paper": "pmid:25494202",
+      "quote": "the combination of sgRNA 2.0, NLS-dCas9-VP64, and MS2-p65-HSF1 comprises the most effective transcription activation system",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:25494202"],
+  "bibliography": {
+    "pmid:25494202": {
+      "authors": "Konermann S, Brigham MD, Trevino AE, Joung J, Abudayyeh OO, Barcena C, Hsu PD, Habib N, Gootenberg JS, Nishimasu H, Nureki O, Zhang F",
+      "title": "Genome-scale transcriptional activation by an engineered CRISPR-Cas9 complex.",
+      "journal": "Nature. 2015;517(7536):583-8",
+      "doi": "10.1038/nature14136"
+    }
+  }
+}

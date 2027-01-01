@@ -1,0 +1,96 @@
+{
+  "format": "2.0",
+  "slug": "ASAP2s",
+  "name": "ASAP2s",
+  "description": "Voltage sensor: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. One change from ASAP1 gives it a larger signal, but it recovers about ten times more slowly. It is used in neurons, also under two-photon light.",
+  "type": "reporter",
+  "hosts": ["mammalian", "insect"],
+  "links": {
+    "variant_of": ["ASAP1"]
+  },
+  "genbank_type": "CDS",
+  "note": "ASAP1 with R415Q, which removes one of the positive charges that sense the voltage.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ASW31099.1", "GenBank:MF682491.1"],
+  "variant_rationale": "A named sensor with a larger and slower response than ASAP1.",
+  "molecule": "protein",
+  "sequence": "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLNTLDAVIVVGTLLINMTYSFSDLAAFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNTDQMPQMVTLLRVLRIVILIRIFQLASQKKQLEVVT",
+  "sequence_source": "NCBI ASW31099.1 (CDS of GenBank MF682491.1, ASAP2s), the whole 427 aa.",
+  "features": [
+    {
+      "name": "Q415 (R in ASAP1)",
+      "type": "misc_feature",
+      "start": 414,
+      "end": 415,
+      "note": "Gln here, Arg in ASAP1.",
+      "papers": ["pmid:28749338"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "response",
+      "type": "sequence_variant",
+      "says": "For a step of 100 mV in human HEK293A cells, the fluorescence of ASAP2s falls by 39%, that of ASAP1 by 23%.",
+      "value": {
+        "ASAP2s": "-38.7%",
+        "ASAP1": "-23.3%",
+        "step_mV": 100
+      },
+      "paper": "pmid:28749338",
+      "quote": "In response to a 1 s, 100 mV depolarization from –70 mV in HEK293A cells, ASAP2s exhibited a steady-state fluorescence change of –38.7 ± 1.1%, versus –23.3 ± 1.1% for ASAP1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "off_rate",
+      "type": "caveat",
+      "says": "ASAP2s recovers after repolarization about ten times more slowly than ASAP1.",
+      "value": {
+        "off_ms": 24
+      },
+      "paper": "pmid:28749338",
+      "quote": "fast response to repolarization (fast off-rate) was 24 ms or ~10 fold slower than ASAP1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "fly",
+      "type": "host_range",
+      "says": "ASAP2s reported voltage changes in cultured brain slices and in Drosophila under two-photon light.",
+      "value": {
+        "hosts": ["cultured brain slices", "Drosophila"]
+      },
+      "paper": "pmid:28749338",
+      "quote": "Both ASAPs detected APs, with ASAP2s producing a fluorescence change of –15.0 ± 0.6%, a 79% improvement over the –8.4 ± 0.5% response amplitude when using ASAP1",
+      "section": "Results, Random-access two-photon imaging in organotypic slice cultures",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:28749338", "pmid:24755780"],
+  "bibliography": {
+    "pmid:28749338": {
+      "authors": "Chamberland S, Yang HH, Pan MM, Evans SW, Guan S, Chavarha M, Yang Y, Salesse C, Wu H, Wu JC, Clandinin TR, Toth K, Lin MZ, St-Pierre F",
+      "title": "Fast two-photon imaging of subcellular voltage dynamics in neuronal tissue with genetically encoded indicators.",
+      "journal": "Elife. 2017;6",
+      "doi": "10.7554/elife.25690"
+    },
+    "pmid:24755780": {
+      "authors": "St-Pierre F, Marshall JD, Yang Y, Gong Y, Schnitzer MJ, Lin MZ",
+      "title": "High-fidelity optical reporting of neuronal electrical activity with an ultrafast fluorescent voltage sensor.",
+      "journal": "Nat Neurosci. 2014;17(6):884-9",
+      "doi": "10.1038/nn.3709"
+    }
+  }
+}

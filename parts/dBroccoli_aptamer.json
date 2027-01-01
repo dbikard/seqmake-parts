@@ -1,0 +1,76 @@
+{
+  "format": "2.0",
+  "slug": "dBroccoli_aptamer",
+  "name": "dBroccoli aptamer",
+  "synonyms": ["dimeric Broccoli aptamer", "dBroccoli"],
+  "description": "Two Broccoli RNA aptamers in one long hairpin, almost twice as bright as a single Broccoli. It makes the dye DFHBI-1T fluoresce green, and without the added dye there is no signal. Use it to see an RNA in cells.",
+  "type": "rna",
+  "hosts": ["e_coli", "mammalian", "in_vitro"],
+  "links": {
+    "component": ["Broccoli_aptamer"]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "One Broccoli unit stands in the stem-loop of another; together they form one long hairpin.",
+  "role": "SO:0000655",
+  "records": ["GenBank:MG210576"],
+  "molecule": "DNA",
+  "sequence": "GAGACGGTCGGGTCCATCTGAGACGGTCGGGTCCAGATATTCGTATCTGTCGAGTAGAGTGTGGGCTCAGATGTCGAGTAGAGTGTGGGCTC",
+  "sequence_source": "GenBank MG210576 (cloning vector pTRA) 143..234, identical over 92 bp, and again at 752..843.",
+  "features": [
+    {
+      "name": "Broccoli aptamer",
+      "type": "misc_RNA",
+      "start": 19,
+      "end": 68,
+      "note": "The inner unit. The outer unit is split around it.",
+      "role": "SO:0000655"
+    }
+  ],
+  "statements": [
+    {
+      "id": "brightness",
+      "type": "strength",
+      "says": "In vitro, inside a tRNA scaffold, it is almost twice as fluorescent as a single Broccoli in the same scaffold.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "Broccoli",
+            "times": "almost 2"
+          }
+        ],
+        "condition": "in vitro, inside a tRNA scaffold",
+        "readout": "fluorescence"
+      },
+      "paper": "pmid:25337688",
+      "quote": "This dimeric Broccoli (dBroccoli) exhibits almost twice the fluorescence as the monomeric Broccoli",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "bacteria",
+      "type": "application",
+      "says": "In a tRNA scaffold, it makes E. coli cells more than twice as fluorescent as a single Broccoli in the same scaffold.",
+      "paper": "pmid:25337688",
+      "quote": "Cells expressing dimeric Broccoli were more than twice as fluorescent as cells expressing Broccoli.",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:25337688"],
+  "bibliography": {
+    "pmid:25337688": {
+      "authors": "Filonov GS, Moon JD, Svensen N, Jaffrey SR",
+      "title": "Broccoli: rapid selection of an RNA mimic of green fluorescent protein by fluorescence-based selection and directed evolution.",
+      "journal": "J Am Chem Soc. 2014;136(46):16299-308",
+      "doi": "10.1021/ja508478x"
+    }
+  }
+}

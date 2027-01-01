@@ -1,0 +1,85 @@
+{
+  "format": "2.0",
+  "slug": "ChR2_H134R",
+  "name": "ChR2(H134R)",
+  "synonyms": ["hChR2(H134R)", "ChR2 H134R", "ChR2/H134R", "channelrhodopsin-2 H134R"],
+  "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely. Like ChR2, it needs the cofactor all-trans retinal, which mammalian brain already has but worms and flies must be given.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["ChR2"]
+  },
+  "genbank_type": "CDS",
+  "note": "Residues 1-309 of C. reinhardtii channelrhodopsin-2 with His134 changed to Arg; the numbering is that of the full protein. Fusions end at Val309 before a linker and a fluorescent protein.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AER29835.1"],
+  "molecule": "protein",
+  "sequence": "MDYGGALSAVGRELLFVTNPVVVNGSVLVPEDQCYCAGWIESRGTNGAQTASNVLQWLAAGFSILLLMFYAYQTWKSTCGWEEIYVCAIEMVKVILEFFFEFKNPSMLYLATGHRVQWLRYAEWLLTCPVILIRLSNLTGLSNDYSRRTMGLLVSDIGTIVWGATSAMATGYVKVIFFCLGLCYGANTFFHAAKAYIEGYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
+  "sequence_source": "GenBank JN836742 (hChR2(H134R)-mKate-hbetabR; Kleinlogel et al. 2011) 1..927, translated, the first 309 aa of protein AER29835.1; also UniParc UPI0034693C29.",
+  "features": [
+    {
+      "name": "R134 (H in ChR2)",
+      "type": "misc_feature",
+      "start": 133,
+      "end": 134,
+      "note": "Arg here, His in ChR2."
+    }
+  ],
+  "statements": [
+    {
+      "id": "photocurrent",
+      "type": "sequence_variant",
+      "says": "In hippocampal neurons H134R raises the steady-state current of channelrhodopsin-2 2.4-fold and its peak current 1.7-fold.",
+      "value": {
+        "change": "H134R",
+        "steady_state_current_fold": 2.37,
+        "peak_current_fold": 1.73,
+        "host": "hippocampal neurons"
+      },
+      "paper": "pmid:18160630",
+      "quote": "H134R mutation in ChR2 expressed under the synapsin I promoter gives rise to a 2.37 ± 0.07- (p < 0.005) fold enhancement in steady state current and 1.73 ± 0.10 (p < 0.005) fold enhancement in peak current",
+      "section": "full text, p. 14236",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "slow_closing",
+      "type": "caveat",
+      "says": "Channelrhodopsin-2 with H134R closes more slowly, which makes spike timing less precise.",
+      "value": {
+        "change": "H134R",
+        "off_kinetics": "slower"
+      },
+      "paper": "pmid:22183142",
+      "quote": "at position 134 (H134R) doubled current size by delayed channel closure, but the doubled off-kinetics led to impaired temporal precision",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:16360690", "pmid:18160630", "pmid:22183142"],
+  "bibliography": {
+    "pmid:16360690": {
+      "authors": "Nagel G, Brauner M, Liewald JF, Adeishvili N, Bamberg E, Gottschalk A",
+      "title": "Light activation of channelrhodopsin-2 in excitable cells of Caenorhabditis elegans triggers rapid behavioral responses.",
+      "journal": "Curr Biol. 2005;15(24):2279-84",
+      "doi": "10.1016/j.cub.2005.11.032"
+    },
+    "pmid:18160630": {
+      "authors": "Gradinaru V, Thompson KR, Zhang F, Mogri M, Kay K, Schneider MB, Deisseroth K",
+      "title": "Targeting and readout strategies for fast optical neural control in vitro and in vivo.",
+      "journal": "J Neurosci. 2007;27(52):14231-8",
+      "doi": "10.1523/jneurosci.3578-07.2007"
+    },
+    "pmid:22183142": {
+      "authors": "Rein ML, Deussing JM",
+      "title": "The optogenetic (r)evolution.",
+      "journal": "Mol Genet Genomics. 2012;287(2):95-109",
+      "doi": "10.1007/s00438-011-0663-7"
+    }
+  }
+}

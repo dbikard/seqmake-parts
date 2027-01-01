@@ -1,0 +1,169 @@
+{
+  "format": "2.0",
+  "slug": "PSV40_one_72bp_repeat",
+  "name": "SV40 promoter, one 72 bp repeat",
+  "synonyms": ["SV40 promoter with one 72 bp repeat", "SV40 early promoter with a single 72 bp repeat"],
+  "description": "Early promoter of the monkey virus SV40 with one copy of the enhancer repeat instead of two, for expression in mammalian cells. In monkey cells it was about as strong as the promoter with both copies. It contains the SV40 origin, so the plasmid also replicates in cells that make SV40 large T antigen.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["SV40_ori", "SV40_early_promoter_no_enhancer"],
+    "related": ["PSV40"]
+  },
+  "genbank_type": "promoter",
+  "note": "PSV40 without one of its two 72 bp repeats; every other base is the same.",
+  "role": "SO:0000167",
+  "records": ["GenBank:HW815119"],
+  "molecule": "DNA",
+  "sequence": "GTGTGTCAGTTAGGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCATAGTCCCGCCCCTAACTCCGCCCATCCCGCCCCTAACTCCGCCCAGTTCCGCCCATTCTCCGCCCCATGGCTGACTAATTTTTTTTATTTATGCAGAGGCCGAGGCCGCCTCGGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA",
+  "sequence_source": "GenBank HW815119.1 (sequence 1 of patent JP 2015037412, a mammalian expression vector) 1516..1773, identical over 258 bp.",
+  "features": [
+    {
+      "name": "72 bp repeat",
+      "type": "regulatory",
+      "start": 13,
+      "end": 85,
+      "note": "The only copy of the enhancer repeat.",
+      "regulatory_class": "enhancer",
+      "papers": ["pmid:6273820"]
+    },
+    {
+      "name": "21 bp repeat",
+      "type": "protein_bind",
+      "start": 88,
+      "end": 109,
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
+    },
+    {
+      "name": "SV40 ori",
+      "type": "rep_origin",
+      "start": 108,
+      "end": 244,
+      "strand": -1,
+      "papers": ["pmid:1656081"]
+    },
+    {
+      "name": "21 bp repeat",
+      "type": "protein_bind",
+      "start": 109,
+      "end": 130,
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
+    },
+    {
+      "name": "21 bp repeat",
+      "type": "protein_bind",
+      "start": 131,
+      "end": 152,
+      "role": "SO:0000410",
+      "papers": ["pmid:6313230"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "strength",
+      "type": "strength",
+      "says": "Taking out one of the two 72 bp repeats did not weaken the promoter in monkey CV-1 cells; losing most of the second one left 11% of the activity.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "the promoter with both 72 bp repeats",
+            "times": "about 1"
+          }
+        ],
+        "host": "monkey CV-1 cells"
+      },
+      "paper": "pmid:6960240",
+      "quote": "Deletion of one copy of the 72-base-pair repeat sequence in the SV40 promoter caused no significant decrease in CAT synthesis in monkey kidney CV-1 cells; however, an additional deletion of 50 base pairs from the second copy of the repeats reduced CAT synthesis to 11% of its level in the wild type.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "enhancer_needed",
+      "type": "mechanism",
+      "says": "Sequences within the 72 bp repeat are crucial for expression from the promoter in monkey CV1 cells.",
+      "value": {
+        "cells": "CV1"
+      },
+      "paper": "pmid:6273820",
+      "quote": "sequences entirely within the 72 bp repeat, which is located upstream of the SV40 early region, are crucial for T-antigen expression in vivo",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "replication",
+      "type": "host_range",
+      "says": "A plasmid with the SV40 origin, pSLneo, replicates to a high copy number in COS7 cells in transient assays.",
+      "value": {
+        "hosts": ["monkey COS-7 cells"],
+        "plasmid": "pSLneo"
+      },
+      "paper": "pmid:1656081",
+      "quote": "In transient replication assays, pSLneo replicates to a high copy number in COS7 cells.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "Used as a constitutive promoter in mammalian cells.",
+      "value": {
+        "host": "mammalian cells"
+      },
+      "paper": "pmid:20485554",
+      "quote": "we decided to examine six constitutive promoters commonly used in mammalian systems, including the simian virus 40 early promoter (SV40), cytomegalovirus immediate-early promoter (CMV), human Ubiquitin C promoter (UBC), human elongation factor 1α promoter (EF1A), mouse phosphoglycerate kinase 1 promoter (PGK), and chicken β-Actin promoter coupled with CMV early enhancer (CAGG)",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:6273820", "pmid:6960240", "pmid:1656081", "pmid:6313230", "pmid:20485554"],
+  "bibliography": {
+    "pmid:6273820": {
+      "authors": "Moreau P, Hen R, Wasylyk B, Everett R, Gaub MP, Chambon P",
+      "title": "The SV40 72 base repair repeat has a striking effect on gene expression both in SV40 and other chimeric recombinants.",
+      "journal": "Nucleic Acids Res. 1981;9(22):6047-68",
+      "doi": "10.1093/nar/9.22.6047"
+    },
+    "pmid:6960240": {
+      "authors": "Gorman CM, Moffat LF, Howard BH",
+      "title": "Recombinant genomes which express chloramphenicol acetyltransferase in mammalian cells.",
+      "journal": "Mol Cell Biol. 1982;2(9):1044-51",
+      "doi": "10.1128/mcb.2.9.1044-1051.1982"
+    },
+    "pmid:1656081": {
+      "authors": "Chittenden T, Frey A, Levine AJ",
+      "title": "Regulated replication of an episomal simian virus 40 origin plasmid in COS7 cells.",
+      "journal": "J Virol. 1991;65(11):5944-51",
+      "doi": "10.1128/jvi.65.11.5944-5951.1991"
+    },
+    "pmid:6313230": {
+      "authors": "Dynan WS, Tjian R",
+      "title": "The promoter-specific transcription factor Sp1 binds to upstream sequences in the SV40 early promoter.",
+      "journal": "Cell. 1983;35(1):79-87",
+      "doi": "10.1016/0092-8674(83)90210-6"
+    },
+    "pmid:20485554": {
+      "authors": "Qin JY, Zhang L, Clift KL, Hulur I, Xiang AP, Ren BZ, Lahn BT",
+      "title": "Systematic comparison of constitutive promoters and the doxycycline-inducible promoter.",
+      "journal": "PLoS One. 2010;5(5):e10611",
+      "doi": "10.1371/journal.pone.0010611"
+    }
+  }
+}

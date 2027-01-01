@@ -1,0 +1,91 @@
+{
+  "format": "2.0",
+  "slug": "capture_sequence_2",
+  "name": "capture sequence 2 (10x Genomics)",
+  "synonyms": ["cs2", "10x capture sequence 2", "10x Genomics capture sequence 2", "10x Feature Barcoding capture sequence 2"],
+  "description": "Short sequence added at the 3' end of a guide RNA so that 10x Genomics single-cell kits can read which guide a mammalian cell received. It captured guides less well than capture sequence 1 in the original test.",
+  "type": "rna",
+  "hosts": ["mammalian"],
+  "genbank_type": "misc_RNA",
+  "note": "Written in the direction of the guide RNA. The bead primer is its reverse complement.",
+  "role": "SO:0000655",
+  "molecule": "DNA",
+  "sequence": "GCTCACCTATTAGCGGCTAAGG",
+  "sequence_source": "Replogle et al. 2020 (PMID 32231336), Methods, sequence cs2, identical over 22 bp. A designed sequence, published in the text of the paper.",
+  "statements": [
+    {
+      "id": "primer",
+      "type": "mechanism",
+      "says": "Primers on the 10x Genomics beads anneal to this sequence in the guide RNA, so that the guide is copied into cDNA and read with the transcriptome of the cell.",
+      "value": {
+        "binds": "bead primer with the reverse complement"
+      },
+      "paper": "pmid:32231336",
+      "quote": "These target-specific primers anneal to capture sequences (cs1 and cs2) in modified sgRNA constant regions and thus enable RT of sgRNAs and efficient recording of sgRNA sequences",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "kit",
+      "type": "application",
+      "says": "The beads of the 10x Genomics Chromium Single Cell 3' v3 kits with Feature Barcoding carry the reverse complement of this sequence.",
+      "value": {
+        "kit": "Chromium Single Cell 3' v3 with Feature Barcoding"
+      },
+      "paper": "pmid:32231336",
+      "quote": "The reverse complements of our final capture sequences (cs1 5’-GCTTTAAGGCCGGTCCTAGCAA-3’ and cs2 5’-GCTCACCTATTAGCGGCTAAGG-3’) were incorporated into gel beads in the Chromium Single Cell 3ʹ Reagent Kits v3 with Feature Barcoding technology.",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "placement",
+      "type": "placement",
+      "says": "Capture sequence 2 was placed at the 3' end of the guide RNA, capture sequence 1 in a stem loop.",
+      "value": {
+        "position": "3' end"
+      },
+      "paper": "pmid:32231336",
+      "quote": "guides with cs2 incorporated at the 3’ end as sgRNA-CR1cs2",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "capture",
+      "type": "limitation",
+      "says": "In a mammalian CRISPR interference screen, guides with capture sequence 2 were captured at 0.56 times the level of the barcode-based method, when guides with capture sequence 1 reached 4.1 times.",
+      "value": {
+        "host": "mammalian cells",
+        "fold_vs_barcode": 0.56
+      },
+      "paper": "pmid:32231336",
+      "quote": "with the exception of 3’ capture of sgRNA-CR1cs2, which had modestly lower capture (0.56-fold)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:32231336"],
+  "bibliography": {
+    "pmid:32231336": {
+      "authors": "Replogle JM, Norman TM, Xu A, Hussmann JA, Chen J, Cogan JZ, Meer EJ, Terry JM, Riordan DP, Srinivas N, Fiddes IT, Arthur JG, Alvarado LJ, Pfeiffer KA, Mikkelsen TS, Weissman JS, Adamson B",
+      "title": "Combinatorial single-cell CRISPR screens by direct guide RNA capture and targeted sequencing.",
+      "journal": "Nat Biotechnol. 2020;38(8):954-961",
+      "doi": "10.1038/s41587-020-0470-y"
+    }
+  }
+}

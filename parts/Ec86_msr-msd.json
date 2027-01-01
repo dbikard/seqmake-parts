@@ -1,0 +1,67 @@
+{
+  "format": "2.0",
+  "slug": "Ec86_msr-msd",
+  "name": "retron Ec86 msr-msd",
+  "synonyms": ["Ec86 ncRNA", "Eco1 ncRNA", "retron Eco1 msr-msd", "Ec86 msr-msd"],
+  "description": "RNA of a retron from E. coli B, the primer and template of its reverse transcriptase. The msd part is copied into single-stranded DNA. To make a DNA of your choice, replace the upper part of the msd stem and its loop, and keep the lower stem.",
+  "type": "rna",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "cognate": ["Ec86_RT"]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "The natural form, with the two inverted repeats that flank the msr and msd. Editing plasmids carry it with their own sequence inside the msd.",
+  "role": "SO:0000655",
+  "records": ["GenBank:M24408"],
+  "molecule": "DNA",
+  "sequence": "ATGCGCACCCTTAGCGAGAGGTTTATCATTAAGGTCAACCTCTGGATGTTGTTTCGGCATCCTGCATTGAATCTGAGTTACTGTCTGTTTTCCTTGTTGGAACGGAGAGCATCGCCTGATGCTCTCCGAGCCAACCAGGAAACCCGTTTTTTCTGACGTAAGGGTGCGCA",
+  "sequence_source": "GenBank M24408 372..541, identical over 170 bp. The same bases are in GenBank PX406234 2727..2896, Addgene plasmid 187203 28..197.",
+  "features": [
+    {
+      "name": "msr",
+      "type": "misc_feature",
+      "start": 0,
+      "end": 82,
+      "note": "Becomes the RNA part of the branched DNA-RNA product and acts as the primer.",
+      "role": "SO:0000110"
+    },
+    {
+      "name": "msd",
+      "type": "misc_feature",
+      "start": 71,
+      "end": 157,
+      "note": "Copied into DNA, on the other strand. It overlaps the end of the msr.",
+      "role": "SO:0000110"
+    }
+  ],
+  "statements": [
+    {
+      "id": "replaceable_msd",
+      "type": "application",
+      "says": "The lower msd stem is needed for reverse transcription; the upper stem and the loop can be replaced by a chosen template.",
+      "paper": "pmid:25395541",
+      "quote": "Thus, the lower part of the msd stem is essential for reverse transcription while the upper part of the stem and the loop are dispensable and can be replaced with desired templates to produce ssDNAs of interest in vivo",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:2466573", "pmid:25395541"],
+  "bibliography": {
+    "pmid:2466573": {
+      "authors": "Lim D, Maas WK",
+      "title": "Reverse transcriptase-dependent synthesis of a covalently linked, branched DNA-RNA compound in E. coli B.",
+      "journal": "Cell. 1989;56(5):891-904",
+      "doi": "10.1016/0092-8674(89)90693-4"
+    },
+    "pmid:25395541": {
+      "authors": "Farzadfard F, Lu TK",
+      "title": "Synthetic biology. Genomically encoded analog memory with precise in vivo DNA writing in living cell populations.",
+      "journal": "Science. 2014;346(6211):1256272",
+      "doi": "10.1126/science.1256272"
+    }
+  }
+}

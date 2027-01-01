@@ -1,0 +1,96 @@
+{
+  "format": "2.0",
+  "slug": "pi_protein_R6K",
+  "name": "pi protein (R6K)",
+  "synonyms": ["pi initiator protein", "Pir protein", "pir gene product", "π protein"],
+  "description": "Replication protein of plasmid R6K. Vectors with the R6K gamma origin replicate only in cells that make it, such as pir strains of E. coli. A mutant form, pir-116, gives many more copies of the plasmid.",
+  "type": "replication",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["R6Kgamma_ori"]
+  },
+  "genbank_type": "CDS",
+  "note": "Product of the pir gene. Its monomers start replication at the gamma origin, its dimers inhibit it (Kunnimalaiyaan et al. 2004).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P03067"],
+  "molecule": "protein",
+  "sequence": "MRLKVMMDVNKKTKIRHRNELNHTLAQLPLPAKRVMYMALAPIDSKEPLERGRVFKIRAEDLAALAKITPSLAYRQLKEGGKLLGASKISLRGDDIIALAKELNLPFTAKNSPEELDLNIIEWIAYSPDEGYLSLKFTRTIEPYISSLIGKKNKFTTQLLTASLRLSSQYSSSLYQLIRKHYSNFKKKNYFIISVDELKEELIAYTFDKDGNIEYKYPDFPIFKRDVLNKAIAEIKKKTEISFVGFTVHEKEGRKISKLKFEFVVDEDEFSGDKDDEAFFMNLSEADAAFLKVFDETVPPKKAKG",
+  "sequence_source": "UniProt P03067 (PIR_ECOLX, pi protein of plasmid R6K), the whole 305 aa.",
+  "statements": [
+    {
+      "id": "requirement",
+      "type": "function",
+      "says": "Vectors with the R6K gamma origin need the pi protein, the product of pir, to replicate.",
+      "value": {
+        "origin": "R6K gamma"
+      },
+      "paper": "pmid:8125283",
+      "quote": "Such vectors require the trans-acting II protein (the pir gene product) for replication.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "copies",
+      "type": "copy_number",
+      "says": "E. coli hosts with pir+ or the mutant pir-116 in the chromosome keep R6K gamma vectors at 15 or 250 copies per cell.",
+      "value": {
+        "copies": "15 or 250",
+        "unit": "per cell",
+        "plasmid": "R6K gamma origin vectors",
+        "host": "E. coli",
+        "condition": "depends on the pir gene of the host strain: pir+ or the mutant pir-116"
+      },
+      "paper": "pmid:8125283",
+      "quote": "Escherichia coli hosts were constructed for maintenance of vectors containing the gamma replication origin of the R6K plasmid (oriRR6K gamma) at different copy numbers (15 or 250/cell). [...] New hosts carry pir+ or pir-116 on the chromosome within uidA, the E. coli gene encoding beta-glucuronidase.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "forms",
+      "type": "mechanism",
+      "says": "Monomers of pi activate replication, dimers inhibit it.",
+      "value": {
+        "active_form": "monomer"
+      },
+      "paper": "pmid:15247259",
+      "quote": "pi monomers activate replication, whereas pi dimers act as inhibitors",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:8125283", "pmid:15247259"],
+  "uniprot_import": {
+    "fetched": "2026-12-27",
+    "accession": "UniProt:P03067",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 89
+  },
+  "bibliography": {
+    "pmid:8125283": {
+      "authors": "Metcalf WW, Jiang W, Wanner BL",
+      "title": "Use of the rep technique for allele replacement to construct new Escherichia coli hosts for maintenance of R6K gamma origin plasmids at different copy numbers.",
+      "journal": "Gene. 1994;138(1-2):1-7",
+      "doi": "10.1016/0378-1119(94)90776-5"
+    },
+    "pmid:15247259": {
+      "authors": "Kunnimalaiyaan S, Krüger R, Ross W, Rakowski SA, Filutowicz M",
+      "title": "Binding modes of the initiator and inhibitor forms of the replication protein pi to the gamma ori iteron of plasmid R6K.",
+      "journal": "J Biol Chem. 2004;279(39):41058-66",
+      "doi": "10.1074/jbc.m403151200"
+    }
+  }
+}

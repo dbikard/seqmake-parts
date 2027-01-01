@@ -1,0 +1,88 @@
+{
+  "format": "2.0",
+  "slug": "post-mGRASP",
+  "name": "post-mGRASP",
+  "synonyms": ["postsynaptic mGRASP"],
+  "description": "Postsynaptic half of mGRASP, which lights up synapses between two chosen groups of mammalian neurons. It carries GFP1-10 on the outside of the dendrite. Green fluorescence appears only where it meets the other half, pre-mGRASP, on the partner neuron.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["GFP1-10"],
+    "cognate": ["pre-mGRASP"]
+  },
+  "genbank_type": "CDS",
+  "note": "The signal peptide of neuroligin-1, GFP1-10, and the end of neuroligin-1 with its membrane helix. In the original construct a 2A peptide and dTomato follow, to show the dendrites.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AET86808.1", "GenBank:JN898960.1"],
+  "molecule": "protein",
+  "sequence": "MALPRCMWPNYVWRAMMACVVHRGSGAPLTLCLLGCLLQTFHVLSQKLDDMSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKGTLELVPHLHNLNDISQYTSTTTKVPSTDITLRPTRKNSTPVTSAFPTAKQDDPKQQPSPFSVDQRDYSTELSVTIAVGASLLFLNILAFAALYYKKDKRRHDVHRRCSPQRTTTNDLTHAPEEEIMSLQMKHTDLDHECESIHPHEVVLRTACPPDYTLAMRRSPDDIPLMTPNTITMIPNTIPGIQPLHTFNTFTGGQNNTLPHPHPHPHSHSTTRV",
+  "sequence_source": "NCBI AET86808.1 (CDS of GenBank JN898960.1, post-mGRASP; Kim et al. 2012) residues 1..483, identical over 483 aa; a 2A peptide and dTomato follow in the record.",
+  "features": [
+    {
+      "name": "GFP1-10 piece",
+      "type": "misc_feature",
+      "start": 50,
+      "end": 264,
+      "note": "Pairs with GFP11 of pre-mGRASP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "partners",
+      "type": "detection",
+      "says": "The two halves of GFP are dark; they become fluorescent together where the two neurons touch.",
+      "value": {
+        "halves": "GFP1-10 and GFP11"
+      },
+      "paper": "pmid:22138823",
+      "quote": "GRASP is based on functional complementation between two nonfluorescent split-GFP fragments (called GFP1–10 and GFP11) tethered to the synaptic membranes in two separate neuronal populations",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "specific",
+      "type": "application",
+      "says": "Pairs of mouse neurons known not to form synapses gave little or no signal.",
+      "value": {
+        "control": "CA3-OLM pairs"
+      },
+      "paper": "pmid:22138823",
+      "quote": "in the case of the negative synaptic CA3-OLM connections, we detected little or no reconstituted mGRASP puncta",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "esterase",
+      "type": "structure",
+      "says": "The esterase domain of neuroligin was deleted, so that the protein does not itself bring synapses about.",
+      "value": {
+        "deleted": "neuroligin-1 residues 52-626"
+      },
+      "paper": "pmid:22138823",
+      "quote": "Thus, we deleted residues 52–626 completely to avoid nonspecific synaptogenesis via interactions with endogenous neurexin.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:22138823"],
+  "bibliography": {
+    "pmid:22138823": {
+      "authors": "Kim J, Zhao T, Petralia RS, Yu Y, Peng H, Myers E, Magee JC",
+      "title": "mGRASP enables mapping mammalian synaptic connectivity with light microscopy.",
+      "journal": "Nat Methods. 2011;9(1):96-102",
+      "doi": "10.1038/nmeth.1784"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "2.0",
+  "slug": "T7_gene_10_5_UTR",
+  "name": "T7 gene 10 5' UTR",
+  "synonyms": ["T7 gene 10 leader (full)", "phi10 5' UTR", "T7 g10 5' UTR"],
+  "description": "Start of the messenger RNA of the phage T7 capsid gene, from the first base made by T7 RNA polymerase to the start codon. T7 expression vectors use it for strong translation in E. coli. The ribosome binding site is at its end.",
+  "type": "rbs_utr",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["T7_g10_leader"]
+  },
+  "genbank_type": "misc_feature",
+  "note": "Starts at the transcription start of the phi10 promoter and ends before the ATG. Its last 35 bases are the part T7 g10 leader. In pET vectors with a lac operator, the first half is replaced by the operator.",
+  "role": "SO:0000204",
+  "records": ["GenBank:V01146"],
+  "molecule": "DNA",
+  "sequence": "GGGAGACCACAACGGTTTCCCTCTAGAAATAATTTTGTTTAACTTTAAGAAGGAGATATACA",
+  "sequence_source": "V01146 (bacteriophage T7 genome; Dunn & Studier 1983) 22904..22965, identical over 62 bp.",
+  "features": [
+    {
+      "name": "T7 g10 leader",
+      "type": "RBS",
+      "start": 27,
+      "end": 62,
+      "note": "The catalog part T7 g10 leader.",
+      "role": "SO:0000139"
+    }
+  ],
+  "statements": [
+    {
+      "id": "expression_yield-1",
+      "type": "expression_yield",
+      "says": "The gene 10 leader often gave more than 40 times the expression obtained with a consensus ribosome binding site in E. coli.",
+      "value": {
+        "fold": ">40",
+        "reference": "consensus RBS"
+      },
+      "paper": "pmid:3072257",
+      "quote": "The enhanced expression was often more than 40-fold greater than that obtained using a 'consensus' RBS.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "application-2",
+      "type": "application",
+      "says": "The gene 10 leader was used to make plant, mammalian and bacterial proteins in E. coli.",
+      "paper": "pmid:3072257",
+      "quote": "the high-level expression of plant, mammalian and bacterial proteins in E. coli",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:6864790", "pmid:3072257"],
+  "bibliography": {
+    "pmid:6864790": {
+      "authors": "Dunn JJ, Studier FW",
+      "title": "Complete nucleotide sequence of bacteriophage T7 DNA and the locations of T7 genetic elements.",
+      "journal": "J Mol Biol. 1983;166(4):477-535",
+      "doi": "10.1016/s0022-2836(83)80282-4"
+    },
+    "pmid:3072257": {
+      "authors": "Olins PO, Devine CS, Rangwala SH, Kavka KS",
+      "title": "The T7 phage gene 10 leader RNA, a ribosome-binding site that dramatically enhances the expression of foreign genes in Escherichia coli.",
+      "journal": "Gene. 1988;73(1):227-35",
+      "doi": "10.1016/0378-1119(88)90329-0"
+    }
+  }
+}

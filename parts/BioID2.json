@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "BioID2",
+  "name": "BioID2",
+  "synonyms": ["BioID2 biotin ligase", "A. aeolicus BirA R40G"],
+  "description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin, but labeling still takes many hours.",
+  "type": "tag",
+  "subtypes": ["proximity"],
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Biotin ligase of Aquifex aeolicus with the single change R40G, without its first Met, as fusions carry it. BioID is a different enzyme, made from the BirA of E. coli. microID is the first 170 residues of BioID2.",
+  "residue_numbering": "1:+1",
+  "numbering_source": "Counted as in whole Aquifex aeolicus biotin ligase (UniProt O66837).",
+  "role": "SO:0000316",
+  "records": ["GenBank:MQ048429.1", "UniParc:UPI00372545FA"],
+  "variant_rationale": "Engineered biotin ligase: BirA of Aquifex aeolicus made promiscuous by R40G.",
+  "molecule": "protein",
+  "sequence": "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEKSFKEFKGKIESKMLYLGEEVKLLGEGKITGKLVGLSEKGGALILTEEGIKEILSGEFSLRRS",
+  "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984) 1..696, encoding the 232 aa exactly; also UniParc UPI00372545FA, the whole 232 aa, and the vector pLIC-BioID2-HA-HXGPRT (PQ679940.1) 485..1180. It is residues 2-233 of the Aquifex aeolicus enzyme (UniProt O66837) with R40G.",
+  "features": [
+    {
+      "name": "G40 (R in the natural enzyme)",
+      "type": "misc_feature",
+      "start": 38,
+      "end": 39,
+      "note": "Gly here, Arg in the natural enzyme. Residue 39 of this part; the number in the name is that of the natural enzyme."
+    }
+  ],
+  "statements": [
+    {
+      "id": "biotin_need",
+      "type": "conditions",
+      "says": "In HEK293 cells a BioID2 fusion reached full labeling at 0.1 µM biotin, where the same fusion of BioID needed 1 µM.",
+      "value": {
+        "BioID2_uM": 0.1,
+        "BioID_uM": 1,
+        "cells": "HEK293",
+        "fusion": "lamin A",
+        "hours": 16
+      },
+      "paper": "pmid:26912792",
+      "quote": "BioID2-LaA exhibited saturation of biotinylation at 0.1 μM biotin; however, biotinylation by BioID-LaA required 1 μM biotin for maximum biotinylation.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "background",
+      "type": "caveat",
+      "says": "Cells with BioID2 show some labeling even when no biotin is added, probably from the biotin in serum.",
+      "value": {
+        "cells": "HEK293"
+      },
+      "paper": "pmid:26912792",
+      "quote": "we noted some basal biotinylation in the BioID2-LaA cells under conditions with no biotin supplementation",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "says": "In a test tube BioID2 worked best at 50 °C and BioID at 37 °C, among the temperatures tested.",
+      "value": {
+        "BioID2_C": 50,
+        "BioID_C": 37,
+        "system": "in vitro"
+      },
+      "paper": "pmid:26912792",
+      "quote": "biotinylation by BioID2 was optimal at 50ºC, whereas biotinylation by BioID was optimal at 37ºC",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:26912792", "pmid:35788163"],
+  "bibliography": {
+    "pmid:26912792": {
+      "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+      "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+      "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+      "doi": "10.1091/mbc.e15-12-0844"
+    },
+    "pmid:35788163": {
+      "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, Béthune J",
+      "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+      "journal": "Commun Biol. 2022;5(1):657",
+      "doi": "10.1038/s42003-022-03604-5"
+    }
+  }
+}

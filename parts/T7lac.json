@@ -1,0 +1,140 @@
+{
+  "format": "2.0",
+  "slug": "T7lac",
+  "name": "T7lac",
+  "synonyms": ["PT7/lacO", "T7/lacO promoter", "T7 lac operator promoter"],
+  "description": "The promoter of many pET vectors: a T7 promoter with a lac operator behind it. LacI sits on the operator and keeps expression low until you add IPTG; pET vectors with this promoter carry the lacI gene to make enough of it. It needs a strain that makes T7 RNA polymerase.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["PT7", "lacO"],
+    "cognate": ["T7_RNAP"],
+    "regulated_by": ["lacI"]
+  },
+  "genbank_type": "promoter",
+  "note": "The phage T7 phi10 (class III) promoter followed, one base later, by the lac operator O1.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U04894"],
+  "papers": ["pmid:1902522", "pmid:2199796"],
+  "molecule": "DNA",
+  "sequence": "GATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC",
+  "sequence_source": "U04894 (cloning vector pKSM711, 1994) 1..62, identical over 62 bp; the oldest exact deposit (with its sister records U04893, U04895 and U04896, same date), and the form the pET-type T7lac vectors carry, from the G of the BglII site (AGATCT) to the end of the lac operator.",
+  "features": [
+    {
+      "name": "PT7",
+      "type": "promoter",
+      "start": 19,
+      "end": 39,
+      "note": "The T7 phi10 promoter, the catalog part PT7 (20 bp); the T7lac design places the lac operator right after it.",
+      "role": "SO:0000167",
+      "papers": ["pmid:10956032", "pmid:1902522"]
+    },
+    {
+      "name": "T7 RNAP binding domain",
+      "type": "regulatory",
+      "start": 19,
+      "end": 32,
+      "regulatory_class": "other",
+      "note": "Upstream binding/recognition domain of the T7 promoter (TAATACGACTCAC, 13 bp, approx -17..-5).",
+      "role": "SO:0005836",
+      "papers": ["pmid:10956032"]
+    },
+    {
+      "name": "+1 transcription start",
+      "type": "misc_feature",
+      "start": 36,
+      "end": 37,
+      "note": "Transcription starts at +1, the first G here. T7 RNA polymerase must initiate with a purine and strongly prefers GTP to ATP.",
+      "role": "SO:0000315",
+      "papers": ["pmid:10956032"]
+    },
+    {
+      "name": "lacO",
+      "type": "protein_bind",
+      "start": 40,
+      "end": 61,
+      "note": "lac operator O1, as the catalog part lacO (21 bp, AATTGTGAGCGGATAACAATT). Its centre is 15 bp downstream of the RNA start; LacI bound here strongly represses transcription.",
+      "role": "SO:0000057",
+      "papers": ["pmid:1902522", "pmid:4587255", "pmid:8638105"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "In the pET system IPTG acts twice: it switches on the gene for T7 RNA polymerase and lifts the repression of T7lac.",
+      "value": {
+        "inducer": "IPTG",
+        "host": "Escherichia coli",
+        "repressor": "LacI",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:39251381",
+      "quote": "isopropyl β-d-1-thiogalactopyranoside (IPTG) drives lacUV5 promoter to produce T7 RNA polymerase, simultaneously releasing the suppression of T7lac promoter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively.",
+      "value": {
+        "regulation": "inducible",
+        "repressor": "LacI",
+        "operator_centre": "+15",
+        "note": "requires T7 RNA polymerase"
+      },
+      "paper": "pmid:1902522",
+      "quote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer.",
+      "section": "abstract (operator centre at +15 also computed on this part)",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:10956032", "pmid:1902522", "pmid:4587255", "pmid:8638105", "pmid:2199796", "pmid:39251381"],
+  "bibliography": {
+    "pmid:10956032": {
+      "authors": "Imburgio D, Rong M, Ma K, McAllister WT",
+      "title": "Studies of promoter recognition and start site selection by T7 RNA polymerase using a comprehensive collection of promoter variants.",
+      "journal": "Biochemistry. 2000;39(34):10419-30",
+      "doi": "10.1021/bi000365w"
+    },
+    "pmid:1902522": {
+      "authors": "J W Dubendorff, F W Studier",
+      "title": "Controlling basal expression in an inducible T7 expression system by blocking the target T7 promoter with lac repressor",
+      "journal": "Journal of Molecular Biology",
+      "doi": "10.1016/0022-2836(91)90856-2"
+    },
+    "pmid:4587255": {
+      "authors": "Gilbert W, Maxam A",
+      "title": "The nucleotide sequence of the lac operator.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3581-4",
+      "doi": "10.1073/pnas.70.12.3581"
+    },
+    "pmid:8638105": {
+      "authors": "M Lewis, G Chang, N C Horton, M A Kercher, H C Pace, M A Schumacher, R G Brennan, P Lu",
+      "title": "Crystal structure of the lactose operon repressor and its complexes with DNA and inducer",
+      "journal": "Science",
+      "doi": "10.1126/science.271.5253.1247"
+    },
+    "pmid:2199796": {
+      "authors": "Studier FW, Rosenberg AH, Dunn JJ, Dubendorff JW",
+      "title": "Use of T7 RNA polymerase to direct expression of cloned genes.",
+      "journal": "Methods Enzymol. 1990;185:60-89",
+      "doi": "10.1016/0076-6879(90)85008-c"
+    },
+    "pmid:39251381": {
+      "authors": "Nakamura M, Akada R",
+      "title": "Blending of selected yeast extract and peptone for inducible and constitutive protein production in Escherichia coli using the pET system.",
+      "journal": "J Biosci Bioeng. 2024;138(6):548-556",
+      "doi": "10.1016/j.jbiosc.2024.08.008"
+    }
+  }
+}

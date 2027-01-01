@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "P1TDP",
+  "name": "P1TDP",
+  "synonyms": ["P1T-DP promoter", "P1T_DP", "aTc-inducible Bacteroides promoter P1TDP"],
+  "description": "Promoter for Bacteroides that is switched on by anhydrotetracycline (aTc). It needs the repressor TetR in the same cell; without TetR it is always on.",
+  "type": "promoter",
+  "hosts": ["bacteroides"],
+  "links": {
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "promoter",
+  "note": "The P1 promoter of a 16S rRNA gene of Bacteroides thetaiotaomicron with two tet operators, one upstream of the -33 box and one downstream of the transcription start.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MN991287.1"],
+  "molecule": "DNA",
+  "sequence": "TTTTGCACCCGCTTTCCAAGAGAAGAAAGCCTTGTTAAATTGACTTAGTGTAAAAGCGCAGTACTGCTTGACCATAAGAACAAAAAAATCTCTATCACTGATAGGGATAAAGTTTGGAAGATAAAGCTAAAAGTTCTTATCTTTGCAGTCTCCCTATCAGTGATAGAGACG",
+  "sequence_source": "GenBank MN991287.1 (plasmid for Bacteroides thetaiotaomicron, 2020) 3138..3308, identical over 171 bp.",
+  "features": [
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 88,
+      "end": 107,
+      "strand": -1,
+      "note": "Binding site for TetR.",
+      "bound_moiety": "TetR",
+      "regulated_by": ["tetR"],
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 150,
+      "end": 169,
+      "note": "Binding site for TetR.",
+      "bound_moiety": "TetR",
+      "regulated_by": ["tetR"],
+      "role": "SO:0000057"
+    }
+  ],
+  "statements": [
+    {
+      "id": "induction",
+      "type": "inducer",
+      "says": "With TetR in the cell, anhydrotetracycline raises its activity in Bacteroides thetaiotaomicron more than 2,000-fold.",
+      "value": {
+        "inducer": "anhydrotetracycline"
+      },
+      "paper": "pmid:28431252",
+      "quote": "increases luminescence over 2,000-fold in response to the inducer",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "operators",
+      "type": "sequence_feature",
+      "says": "It holds a tetO2 operator on both sides of the core promoter.",
+      "paper": "pmid:28431252",
+      "quote": "We also created an additional promoter containing the tetO2 operator in both the distal and proximal regions",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In Bacteroides thetaiotaomicron, TetR represses this promoter to within 4-fold of background.",
+      "value": {
+        "repressor": "tetR"
+      },
+      "paper": "pmid:28431252",
+      "quote": "P1T_DP_ shows the greatest repression by TetR, with reporter expression 6,800-fold above background in the absence of TetR (Figure 1C) and decreasing to within 4-fold of background levels when TetR is present",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:28431252"],
+  "bibliography": {
+    "pmid:28431252": {
+      "authors": "Lim B, Zimmermann M, Barry NA, Goodman AL",
+      "title": "Engineered Regulatory Systems Modulate Gene Expression of Human Commensals in the Gut.",
+      "journal": "Cell. 2017;169(3):547-558.e15",
+      "doi": "10.1016/j.cell.2017.03.045"
+    }
+  }
+}

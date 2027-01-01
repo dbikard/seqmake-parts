@@ -1,0 +1,108 @@
+{
+  "format": "2.0",
+  "slug": "SBE_sites_pGL4",
+  "name": "SBE sites (pGL4.48)",
+  "synonyms": ["SMAD binding element", "SMAD-binding elements", "SMAD response element", "Smad-binding element", "3xSBE"],
+  "description": "Three binding elements for SMAD, the transcription factors that TGF-beta activates. In front of a minimal promoter they switch a reporter on when TGF-beta acts on the cell.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JQ858517"],
+  "molecule": "DNA",
+  "sequence": "AGTATGTCTAGACTGAAGTATGTCTAGACTGAAGTATGTCTAGACTGA",
+  "sequence_source": "JQ858517 (reporter vector pGL4.48[luc2P/SBE/Hygro]) 285..332, identical over 48 bp.",
+  "features": [
+    {
+      "name": "SBE 1",
+      "type": "regulatory",
+      "start": 5,
+      "end": 13,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SBE 2",
+      "type": "regulatory",
+      "start": 21,
+      "end": 29,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SBE 3",
+      "type": "regulatory",
+      "start": 37,
+      "end": 45,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    }
+  ],
+  "statements": [
+    {
+      "id": "copies",
+      "type": "sequence_feature",
+      "says": "The vector carries three copies of a SMAD-binding element in front of luciferase.",
+      "value": {
+        "copies": 3
+      },
+      "paper": "pmid:33244122",
+      "quote": "a luciferase reporter plasmid carrying three copies of a SMAD-binding element (SBE), pGL4.48-luc2P/SBE/Hygro (Promega)",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "tgfb",
+      "type": "inducer",
+      "says": "TGF-beta raised transcription from the SMAD-binding element, and the compound HPH-15 blocked the rise.",
+      "value": {
+        "inducer": "TGF-β"
+      },
+      "paper": "pmid:35563439",
+      "quote": "TGF-β enhanced Smad-dependent transcription, which was inhibited by HPH-15",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "a549",
+      "type": "host_range",
+      "says": "The reporter was used in human A549 lung cancer cells.",
+      "value": {
+        "hosts": ["human A549 cells"]
+      },
+      "paper": "pmid:35563439",
+      "quote": "A549 cells were co-transfected with a pGL4.48[luc2P/SBE/Hygro] vector",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:33244122", "pmid:35563439"],
+  "bibliography": {
+    "pmid:33244122": {
+      "authors": "Sugano T, Masuda M, Takeshita F, Motoi N, Hirozane T, Goto N, Kashimoto S, Uno Y, Moriyama H, Sawa M, Nagakawa Y, Tsuchida A, Seike M, Gemma A, Yamada T",
+      "title": "Pharmacological blockage of transforming growth factor-β signalling by a Traf2- and Nck-interacting kinase inhibitor, NCB-0846.",
+      "journal": "Br J Cancer. 2021;124(1):228-236",
+      "doi": "10.1038/s41416-020-01162-3"
+    },
+    "pmid:35563439": {
+      "authors": "Toma T, Tateishi H, Kawakami K, Ali TFS, Kamo M, Monde K, Nakashima Y, Fujita M, Otsuka M",
+      "title": "Novel Inhibitor for Downstream Targeting of Transforming Growth Factor-β Signaling to Suppress Epithelial to Mesenchymal Transition and Cell Migration.",
+      "journal": "Int J Mol Sci. 2022;23(9)",
+      "doi": "10.3390/ijms23095047"
+    }
+  }
+}

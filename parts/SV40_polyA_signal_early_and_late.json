@@ -1,0 +1,105 @@
+{
+  "format": "2.0",
+  "slug": "SV40_polyA_signal_early_and_late",
+  "name": "SV40 polyA signal (early and late)",
+  "synonyms": ["SV40 late poly(A) signal", "SV40 late poly(A)", "SV40 late pA"],
+  "description": "Piece of simian virus 40 that finishes an mRNA from either side: one strand carries the late poly(A) signal, the other the early one. The late signal gave more mRNA. Look at the direction of your gene to see which one it uses.",
+  "type": "terminator",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["SV40_PA_terminator"]
+  },
+  "genbank_type": "regulatory",
+  "note": "Given on the late strand. The same bases carry the early signal on the other strand.",
+  "regulatory_class": "polyA_signal_sequence",
+  "role": "SO:0000551",
+  "records": ["GenBank:J02400"],
+  "molecule": "DNA",
+  "sequence": "CAGACATGATAAGATACATTGATGAGTTTGGACAAACCACAACTAGAATGCAGTGAAAAAAATGCTTTATTTGTGAAATTTGTGATGCTATTGCTTTATTTGTAACCATTATAAGCTGCAATAAACAAGTTAACAACAACAATTGCATTCATTTTATGTTTCAGGTTCAGGGGGAGGTGTGGGAGGTTTTTTAAAGCAAGTAAAACCTCTACAAATGTGGTA",
+  "sequence_source": "J02400 (Simian virus 40 complete genome) 2538..2759, identical over 222 bp. U47119 (pCI) 1111..1332 differs at 1 position.",
+  "features": [
+    {
+      "name": "SV40 polyA terminator",
+      "type": "terminator",
+      "start": 9,
+      "end": 128,
+      "strand": -1,
+      "note": "The early poly(A) signal, on the opposite strand."
+    },
+    {
+      "name": "early AATAAA 1",
+      "type": "regulatory",
+      "start": 65,
+      "end": 71,
+      "strand": -1,
+      "regulatory_class": "polyA_signal_sequence",
+      "note": "Polyadenylation signal AATAAA of the early strand.",
+      "papers": ["pmid:2573828"]
+    },
+    {
+      "name": "upstream element",
+      "type": "misc_feature",
+      "start": 71,
+      "end": 91,
+      "note": "Bases 48 to 29 before the AATAAA; deleting them strongly lowers use of the late poly(A) site.",
+      "evidence": "experimental",
+      "papers": ["pmid:2573828"]
+    },
+    {
+      "name": "early AATAAA 2",
+      "type": "regulatory",
+      "start": 94,
+      "end": 100,
+      "strand": -1,
+      "regulatory_class": "polyA_signal_sequence",
+      "note": "Polyadenylation signal AATAAA of the early strand.",
+      "papers": ["pmid:2573828"]
+    },
+    {
+      "name": "late AATAAA",
+      "type": "regulatory",
+      "start": 119,
+      "end": 125,
+      "regulatory_class": "polyA_signal_sequence",
+      "note": "Late polyadenylation signal AATAAA.",
+      "papers": ["pmid:2573828"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "efficiency",
+      "type": "termination_efficiency",
+      "says": "The late signal gave about five times more steady-state mRNA than the early one in Cos, CV-1P or HeLa cells.",
+      "paper": "pmid:2573828",
+      "quote": "In transfections of Cos, CV-1P, or HeLa cells and subsequent Northern blot analysis of CAT-specific RNA, approximately five times more steady-state CAT mRNA was produced in transfections with pL-LPA than with pL-EPA.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "upstream_element",
+      "type": "mechanism",
+      "says": "Deleting the stretch 48 to 29 bases before the AATAAA sharply lowers use of the late poly(A) site.",
+      "paper": "pmid:2573828",
+      "quote": "the utilization of the late polyadenylation site was dramatically reduced by deletion of sequences between 48 and 29 nucleotides 5' of the AAUAAA hexanucleotide",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:2573828"],
+  "bibliography": {
+    "pmid:2573828": {
+      "authors": "Carswell S, Alwine JC",
+      "title": "Efficiency of utilization of the simian virus 40 late polyadenylation site: effects of upstream sequences.",
+      "journal": "Mol Cell Biol. 1989;9(10):4248-58",
+      "doi": "10.1128/mcb.9.10.4248-4258.1989"
+    }
+  }
+}

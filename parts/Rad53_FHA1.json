@@ -1,0 +1,103 @@
+{
+  "format": "2.0",
+  "slug": "Rad53_FHA1",
+  "name": "Rad53 FHA1",
+  "synonyms": ["FHA1 domain", "FHA1", "Rad53 FHA1 domain"],
+  "description": "Domain that binds a phosphorylated threonine, from the yeast protein Rad53. Kinase biosensors such as AKAR and AMPKAR carry it next to a substrate peptide: once phosphorylated, the peptide is bound and the FRET signal changes. It needs aspartate three residues after the threonine and does not bind phosphoserine.",
+  "type": "protein",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 22-162 of yeast Rad53, the piece used in AKAR3.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P22216"],
+  "molecule": "protein",
+  "sequence": "KFSQEQIGENIVCRVICTTGQIPIRDLSADISQVLKEKRSIKKVWTFGRNPACDYHLGNISRLSNKHFQILLGEDGNLLLNDISTNGTWLNGQKVEKNSNQLLSQGDEITVGVGVESDILSLVIFINDKFKQCLEQNKVDR",
+  "sequence_source": "UniProt P22216 (RAD53_YEAST, serine/threonine-protein kinase RAD53) residues 22..162, identical over 141 aa.",
+  "statements": [
+    {
+      "id": "motif",
+      "type": "recognition_specificity",
+      "says": "FHA1 binds phosphothreonine only where aspartate stands three residues later.",
+      "value": {
+        "motif": "pTXXD"
+      },
+      "paper": "pmid:11124038",
+      "quote": "revealed an absolute requirement for Asp at the +3 position and a preference for Ala at the +2 position",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "no_pser",
+      "type": "caveat",
+      "says": "It does not bind the same peptides with phosphoserine.",
+      "value": {
+        "not_bound": "phosphoserine"
+      },
+      "paper": "pmid:11846567",
+      "quote": "It was also shown that FHA1 does not bind to the corresponding pS-peptides or a related pY-peptide.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "biosensor",
+      "type": "application",
+      "says": "In the biosensor AMPKAR, FHA1 binds the phosphorylated substrate peptide and brings the two fluorescent proteins together.",
+      "value": {
+        "biosensor": "AMPKAR"
+      },
+      "paper": "pmid:21459332",
+      "quote": "Phosphorylation of the AMPK substrate within the reporter drives its binding to the FHA1 module",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "cells",
+      "type": "host_range",
+      "says": "AMPKAR was used in monkey COS-7 cells.",
+      "value": {
+        "hosts": ["monkey COS-7 cells"]
+      },
+      "paper": "pmid:21459332",
+      "quote": "we expressed AMPKAR in COS-7 cells and monitored the FRET ratio change",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:11124038", "pmid:11846567", "pmid:21459332"],
+  "bibliography": {
+    "pmid:11124038": {
+      "authors": "Liao H, Yuan C, Su MI, Yongkiettrakul S, Qin D, Li H, Byeon IJ, Pei D, Tsai MD",
+      "title": "Structure of the FHA1 domain of yeast Rad53 and identification of binding sites for both FHA1 and its target protein Rad9.",
+      "journal": "J Mol Biol. 2000;304(5):941-51",
+      "doi": "10.1006/jmbi.2000.4291"
+    },
+    "pmid:11846567": {
+      "authors": "Yuan C, Yongkiettrakul S, Byeon IJ, Zhou S, Tsai MD",
+      "title": "Solution structures of two FHA1-phosphothreonine peptide complexes provide insight into the structural basis of the ligand specificity of FHA1 from yeast Rad53.",
+      "journal": "J Mol Biol. 2001;314(3):563-75",
+      "doi": "10.1006/jmbi.2001.5140"
+    },
+    "pmid:21459332": {
+      "authors": "Tsou P, Zheng B, Hsu CH, Sasaki AT, Cantley LC",
+      "title": "A fluorescent reporter of AMPK activity and cellular energy stress.",
+      "journal": "Cell Metab. 2011;13(4):476-486",
+      "doi": "10.1016/j.cmet.2011.03.006"
+    }
+  }
+}

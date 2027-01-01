@@ -1,0 +1,65 @@
+{
+  "format": "2.0",
+  "slug": "PtetR_pRAB",
+  "name": "PtetR* (pRAB)",
+  "synonyms": ["pR* w/o tetO", "tetR promoter (pRAB)"],
+  "description": "Promoter that makes the repressor TetR in the pRAB vectors for Staphylococcus aureus. Two base changes disrupt the operator that TetR would bind and improve the -10 box. The tetR promoter of pIMAY keeps that operator.",
+  "type": "promoter",
+  "hosts": ["staphylococcus", "bacteria"],
+  "genbank_type": "promoter",
+  "note": "The feature pRAB11 (JN635500) names 'pR* w/o tetO', without its first 6 bp, the vector's BamHI site. The 3' half is the Tn10 tet control region (J01830 1545-1574) read on the tetR strand, with two substitutions (J01830 1552 C>T and 1554 C>A on the tetA strand) that make the -10 the consensus TATAAT and fall in operator O1. The -35, TTGACA, lies in vector sequence upstream of the Tn10 homology. The -35 and -10 are predicted, not mapped, and no transcription start is mapped.",
+  "role": "SO:0000167",
+  "records": ["GenBank:JN635500"],
+  "molecule": "DNA",
+  "sequence": "AAATAAAAAACTAGTTTGACAAATAACTCTATCAATGATATAATGTCAAC",
+  "sequence_source": "JN635500 (cloning vector pRAB11, Helle et al. 2011), complement(4010..4059), 100% over 50 bp: the record's own 'pR* w/o tetO' feature, complement(4010..4065), without its first 6 bp, the BamHI site GGATCC",
+  "features": [
+    {
+      "name": "-35 (predicted)",
+      "type": "regulatory",
+      "start": 15,
+      "end": 21,
+      "regulatory_class": "minus_35_signal",
+      "evidence": "predicted",
+      "note": "-35 hexamer TTGACA. Predicted, not mapped: both hexamers at full consensus (12 of 12 bases), 17 bp spacer, the -10's A2 and T6 present, no competing reading in the part (the next best scores 8 of 12), no positional source. Criteria: AUTHORING.md, 'Evidence for a sub-feature'.",
+      "role": "SO:0000176"
+    },
+    {
+      "name": "-10 (predicted)",
+      "type": "regulatory",
+      "start": 38,
+      "end": 44,
+      "regulatory_class": "minus_10_signal",
+      "evidence": "predicted",
+      "note": "-10 hexamer TATAAT. Predicted, not mapped: both hexamers at full consensus (12 of 12 bases), 17 bp spacer, the -10's A2 and T6 present, no competing reading in the part (the next best scores 8 of 12), no positional source. Criteria: AUTHORING.md, 'Evidence for a sub-feature'.",
+      "role": "SO:0000175"
+    }
+  ],
+  "statements": [
+    {
+      "id": "works_in_staphylococcus",
+      "type": "host_range",
+      "says": "In Staphylococcus aureus, the vector pRAB11, where this promoter makes TetR, gave strong repression without anhydrotetracycline and high induction with it.",
+      "value": {
+        "hosts": ["Staphylococcus aureus"]
+      },
+      "paper": "pmid:21921101",
+      "quote": "Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug, as demonstrated for pRAB11 bearing staphylococcal nuclease nuc1, lacZ or gfp.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:21921101"],
+  "bibliography": {
+    "pmid:21921101": {
+      "authors": "Helle L, Kull M, Mayer S, Marincola G, Zelder ME, Goerke C, Wolz C, Bertram R",
+      "title": "Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus.",
+      "journal": "Microbiology (Reading). 2011;157(Pt 12):3314-3323",
+      "doi": "10.1099/mic.0.052548-0"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "format": "2.0",
+  "slug": "CytERM",
+  "name": "CytERM membrane anchor",
+  "synonyms": ["CytERM", "P450 2C1 ER membrane anchor", "CytERM ER membrane anchor"],
+  "description": "Start of rabbit cytochrome P450 2C1, used to hold a protein on the endoplasmic reticulum. Place it at the N-terminus: your protein then faces the cytosol. With a fluorescent protein that dimerizes, high expression folds the membrane into whorls.",
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-29 of rabbit cytochrome P450 2C1, called C1(1-29)P450 by Snapp et al. 2003 and CytERM in later work. A whole P450 2C1 gene starts with the same residues.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P00180"],
+  "molecule": "protein",
+  "sequence": "MDPVVVLGLCLSCLLLLSLWKQSYGGGKL",
+  "sequence_source": "UniProt P00180 (cytochrome P450 2C1, Oryctolagus cuniculus) residues 1..29, identical over 29 aa. GenBank MN052906 encodes the same residues in front of mCherry.",
+  "statements": [
+    {
+      "id": "sufficient",
+      "type": "function",
+      "says": "These 29 residues are enough to keep a protein in the endoplasmic reticulum of COS1 cells, a monkey cell line.",
+      "value": {
+        "host": "mammalian",
+        "cells": "COS1",
+        "passengers": ["beta-galactosidase", "alkaline phosphatase"]
+      },
+      "paper": "pmid:8360166",
+      "quote": "the large cytoplasmic domain of cytochrome P450 is not required for retention in the ER and suggest that a specific sequence or structure within the NH2-terminal 29 amino acids functions as an ER retention signal.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "membrane_span",
+      "type": "domain_function",
+      "says": "Residues 3-20 cross the membrane. Residues 21-28 help to hold the protein in the endoplasmic reticulum.",
+      "value": {
+        "membrane_span": "3-20",
+        "linker": "21-28"
+      },
+      "paper": "pmid:10781599",
+      "quote": "consists of a hydrophobic transmembrane domain, residues 3-20, followed by a hydrophilic linker, residues 21-28.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "orientation",
+      "type": "placement",
+      "says": "The start of the anchor lies inside the endoplasmic reticulum, so what follows it is in the cytosol.",
+      "value": {
+        "N_terminus": "ER lumen"
+      },
+      "paper": "pmid:14581454",
+      "quote": "is co-translationally inserted with the NH2 terminus inserted into the ER lumen.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "whorls",
+      "type": "caveat",
+      "says": "A fluorescent protein that weakly dimerizes, placed behind an ER anchor and made in large amounts, stacks the membrane into whorls. A monomeric one does not.",
+      "value": {
+        "structure": "organized smooth ER"
+      },
+      "paper": "pmid:14581454",
+      "quote": "was sufficient to induce OSER structures when overexpressed, but addition of a nondimerizing GFP variant was not.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:8360166", "pmid:10781599", "pmid:14581454"],
+  "bibliography": {
+    "pmid:8360166": {
+      "authors": "Ahn K, Szczesna-Skorupa E, Kemper B",
+      "title": "The amino-terminal 29 amino acids of cytochrome P450 2C1 are sufficient for retention in the endoplasmic reticulum.",
+      "journal": "J Biol Chem. 1993;268(25):18726-33"
+    },
+    "pmid:10781599": {
+      "authors": "Szczesna-Skorupa E, Kemper B",
+      "title": "Endoplasmic reticulum retention determinants in the transmembrane and linker domains of cytochrome P450 2C1.",
+      "journal": "J Biol Chem. 2000;275(25):19409-15",
+      "doi": "10.1074/jbc.m002394200"
+    },
+    "pmid:14581454": {
+      "authors": "Snapp EL, Hegde RS, Francolini M, Lombardo F, Colombo S, Pedrazzini E, Borgese N, Lippincott-Schwartz J",
+      "title": "Formation of stacked ER cisternae by low affinity protein interactions.",
+      "journal": "J Cell Biol. 2003;163(2):257-69",
+      "doi": "10.1083/jcb.200306020"
+    }
+  }
+}

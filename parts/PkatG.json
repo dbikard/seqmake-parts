@@ -1,0 +1,107 @@
+{
+  "format": "2.0",
+  "slug": "PkatG",
+  "name": "PkatG",
+  "synonyms": ["katG promoter (E. coli)"],
+  "description": "E. coli promoter switched on by hydrogen peroxide, used in biosensors for oxidative stress. It needs the activator OxyR, which E. coli has.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["OxyR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "GTAAGATCTCAACTATCGCATCCGTGGATTAATTCAATTATAACTTCTCTCTAACGCTGTGTATCGTAACGGTAA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 4133738..4133812, identical over 75 bp.",
+  "features": [
+    {
+      "name": "OxyR site",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 17,
+      "note": "Binding site for OxyR.",
+      "bound_moiety": "OxyR",
+      "regulated_by": ["OxyR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:2693740"]
+    },
+    {
+      "name": "OxyR site",
+      "type": "protein_bind",
+      "start": 22,
+      "end": 39,
+      "note": "Binding site for OxyR.",
+      "bound_moiety": "OxyR",
+      "regulated_by": ["OxyR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:2693740"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "peroxide",
+      "type": "inducer",
+      "says": "Hydrogen peroxide and other oxidants switch on a katG-lux fusion in Escherichia coli.",
+      "value": {
+        "inducer": "hydrogen peroxide"
+      },
+      "paper": "pmid:8779563",
+      "quote": "which increased up to 1,000-fold in the presence of hydrogen peroxide, organic peroxides, redox-cycling agents",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ethanol",
+      "type": "caveat",
+      "says": "Ethanol switches it on as well.",
+      "paper": "pmid:8779563",
+      "quote": "Light emission was also induced by ethanol by an unexplained mechanism.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "oxyr",
+      "type": "regulation",
+      "says": "The response to peroxide in Escherichia coli depends on OxyR.",
+      "value": {
+        "activator": "OxyR"
+      },
+      "paper": "pmid:2693740",
+      "quote": "This stimulation was found to be oxyR-dependent.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:2693740", "pmid:8779563"],
+  "bibliography": {
+    "pmid:2693740": {
+      "authors": "Tartaglia LA, Storz G, Ames BN",
+      "title": "Identification and molecular analysis of oxyR-regulated promoters important for the bacterial adaptation to oxidative stress.",
+      "journal": "J Mol Biol. 1989;210(4):709-19",
+      "doi": "10.1016/0022-2836(89)90104-6"
+    },
+    "pmid:8779563": {
+      "authors": "Belkin S, Smulski DR, Vollmer AC, Van Dyk TK, LaRossa RA",
+      "title": "Oxidative stress detection with Escherichia coli harboring a katG'::lux fusion.",
+      "journal": "Appl Environ Microbiol. 1996;62(7):2252-6",
+      "doi": "10.1128/aem.62.7.2252-2256.1996"
+    }
+  }
+}

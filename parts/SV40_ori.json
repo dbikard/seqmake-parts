@@ -1,0 +1,75 @@
+{
+  "format": "2.0",
+  "slug": "SV40_ori",
+  "name": "SV40 ori",
+  "synonyms": ["SV40 origin of replication", "SV40 origin"],
+  "description": "Lets a plasmid multiply in monkey or human cells that make the SV40 large T antigen, such as COS cells. It lies inside the SV40 early promoter, so a vector with that promoter usually brings the origin along.",
+  "type": "origin",
+  "hosts": ["mammalian"],
+  "genbank_type": "rep_origin",
+  "note": "The core and auxiliary region of the origin as the genome record delimits them; bidirectional replication starts at nucleotides 5210-5211 (Hay & DePamphilis 1982).",
+  "role": "SO:0000296",
+  "papers": ["pmid:6178514"],
+  "molecule": "DNA",
+  "sequence": "GGCCTCCAAAAAAGCCTCCTCACTACTTCTGGAATAGCTCAGAGGCCGAGGCGGCCTCGGCCTCTGCATAAATAAAAAAAATTAGTCAGCCATGGGGCGGAGAATGGGCGGAACTGGGCGGAGTTAGGGGCGGGAT",
+  "sequence_source": "J02400 (SV40 complete genome) join(5191..5243,1..83), identical over 136 bp: the record's ori core (join(5191..5243,1..31)) and ori auxiliary region (32..83). Common in current vectors.",
+  "statements": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "says": "pSLneo, with the SV40 origin, had between 100 and 1,000 copies per cell in G418-resistant COS7 cell lines (not transient transfection).",
+      "value": {
+        "copies": "100 to 1,000",
+        "unit": "per cell",
+        "plasmid": "pSLneo",
+        "host": "COS7 cells",
+        "condition": "cell lines selected for G418 resistance"
+      },
+      "paper": "pmid:1656081",
+      "quote": "Cell lines established from these drug-resistant colonies contained between 100 and 1,000 extrachromosomal pSLneo copies per cell.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "needs_t_antigen",
+      "type": "mechanism",
+      "says": "Replication from this origin depends on the SV40 large T antigen; the 64 bp core of the origin is enough for it.",
+      "value": {
+        "requires": "SV40 large T antigen"
+      },
+      "paper": "pmid:2825183",
+      "quote": "the 64-base-pair SV40 core origin that supports T-antigen-dependent DNA replication both in vivo and in vitro",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:6178514", "pmid:1656081", "pmid:2825183"],
+  "bibliography": {
+    "pmid:6178514": {
+      "authors": "Hay RT, DePamphilis ML",
+      "title": "Initiation of SV40 DNA replication in vivo: location and structure of 5' ends of DNA synthesized in the ori region.",
+      "journal": "Cell. 1982;28(4):767-79",
+      "doi": "10.1016/0092-8674(82)90056-3"
+    },
+    "pmid:1656081": {
+      "authors": "Chittenden T, Frey A, Levine AJ",
+      "title": "Regulated replication of an episomal simian virus 40 origin plasmid in COS7 cells.",
+      "journal": "J Virol. 1991;65(11):5944-51",
+      "doi": "10.1128/jvi.65.11.5944-5951.1991"
+    },
+    "pmid:2825183": {
+      "authors": "Dean FB, Borowiec JA, Ishimi Y, Deb S, Tegtmeyer P, Hurwitz J",
+      "title": "Simian virus 40 large tumor antigen requires three core replication origin domains for DNA unwinding and replication in vitro.",
+      "journal": "Proc Natl Acad Sci U S A. 1987;84(23):8267-71",
+      "doi": "10.1073/pnas.84.23.8267"
+    }
+  }
+}

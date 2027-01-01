@@ -1,0 +1,152 @@
+{
+  "format": "2.0",
+  "slug": "PVanCC",
+  "name": "PVanCC",
+  "synonyms": ["PvanCC", "vanillate-inducible promoter", "Pvan (Marionette)"],
+  "description": "Synthetic bacterial promoter that you switch on with vanillate (vanillic acid). The repressor VanR or VanR-AM keeps it off until then, so the cell must also make one of them. Built for E. coli, it also works in Zymomonas and Rhodobacter.",
+  "type": "promoter",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "regulated_by": ["VanR", "VanR-AM"]
+  },
+  "genbank_type": "promoter",
+  "note": "Two VanR operators frame a constitutive core promoter; boxes, operators and start site are those annotated in the deposit.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MH101718"],
+  "molecule": "DNA",
+  "sequence": "ATTGGATCCAATTGACAGCTAGCTCAGTCCTAGGTACCATTGGATCCAAT",
+  "sequence_source": "GenBank MH101718 (cloning vector pAJM.714) 73..122, identical over 50 bp, annotated there as PVanCC. Same bases in MH101730 (pAJM.773) 73..122.",
+  "features": [
+    {
+      "name": "VanO upstream",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 12,
+      "note": "VanR operator as annotated in GenBank MH101718, 12 bp.",
+      "bound_moiety": "VanR",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 11,
+      "end": 17,
+      "note": "-35 box as annotated in GenBank MH101718.",
+      "regulatory_class": "minus_35_signal",
+      "role": "SO:0000176"
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 34,
+      "end": 40,
+      "note": "-10 box as annotated in GenBank MH101718.",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175"
+    },
+    {
+      "name": "VanO downstream",
+      "type": "protein_bind",
+      "start": 38,
+      "end": 50,
+      "note": "VanR operator as annotated in GenBank MH101718, 12 bp.",
+      "bound_moiety": "VanR",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 46,
+      "end": 47,
+      "note": "Transcription start as annotated in GenBank MH101718.",
+      "role": "SO:0000315"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Vanillic acid induces it by binding the repressor VanR-AM, which sits on both sides of the promoter.",
+      "value": {
+        "inducer": "vanillic acid",
+        "host": "Zymomonas mobilis",
+        "repressor": "VanR-AM",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:42098833",
+      "quote": "D shows the induction via vanillic acid (Van), which binds to VanRAM, which binds to regions flanking PvanCC.",
+      "section": "figure legend",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ecoli",
+      "type": "application",
+      "says": "It belongs to the Marionette set of 12 sensors for E. coli with more than 100-fold induction.",
+      "paper": "pmid:30478458",
+      "quote": "12 high-performance sensors that exhibit >100-fold induction with low background and cross-reactivity",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "zymomonas",
+      "type": "host_range",
+      "says": "VanR-AM with PVanCC works in Zymomonas mobilis.",
+      "value": {
+        "hosts": ["Zymomonas mobilis"]
+      },
+      "paper": "pmid:42098833",
+      "quote": "VanRAM-PvanCC and CinRAM-Pcin are particularly promising for broad use in the Z. mobilis community",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rhodobacter",
+      "type": "host_range",
+      "says": "VanR with PVanCC was built and characterized for Rhodobacter sphaeroides.",
+      "value": {
+        "hosts": ["Rhodobacter sphaeroides"]
+      },
+      "paper": "pmid:41832780",
+      "quote": "four inducible expression systems (NahR-PsalTTC, LacI-PlacT7A1_O3O4, VanR-PvanCC, and XylS-Pm)",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:30478458", "pmid:42098833", "pmid:41832780"],
+  "bibliography": {
+    "pmid:30478458": {
+      "authors": "Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA",
+      "title": "Escherichia coli \"Marionette\" strains with 12 highly optimized small-molecule sensors.",
+      "journal": "Nat Chem Biol. 2019;15(2):196-204",
+      "doi": "10.1038/s41589-018-0168-3"
+    },
+    "pmid:42098833": {
+      "authors": "Behrendt G",
+      "title": "Seven inducible promoters for Zymomonas mobilis.",
+      "journal": "Microb Cell Fact. 2026;25(1)",
+      "doi": "10.1186/s12934-026-03013-x"
+    },
+    "pmid:41832780": {
+      "authors": "Kostanjšek M, Raynal A, Dimopoulos G, Behrendt G, Martins Dos Santos VAP, Beekwilder J, Batianis C, Weusthuis RA, Asin-Garcia E, Bisschops MMM",
+      "title": "Rhodo-Box: A Synthetic Biology Toolbox to Facilitate Metabolic Engineering of Rhodobacter sphaeroides.",
+      "journal": "ACS Synth Biol. 2026;15(4):1400-1411",
+      "doi": "10.1021/acssynbio.5c00808"
+    }
+  }
+}

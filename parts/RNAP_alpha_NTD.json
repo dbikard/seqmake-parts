@@ -1,0 +1,66 @@
+{
+  "format": "2.0",
+  "slug": "RNAP_alpha_NTD",
+  "name": "RNAP alpha NTD (E. coli)",
+  "synonyms": ["RpoA N-terminal domain", "alpha-NTD", "RNA polymerase alpha N-terminal domain"],
+  "description": "First part of the alpha subunit of E. coli RNA polymerase, without its C-terminal domain. In bacterial two-hybrid assays one protein is fused behind it and its partner to a DNA-binding protein. When the two bind, the polymerase is brought to the reporter promoter.",
+  "type": "protein",
+  "hosts": ["e_coli"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-248 of RpoA: the N-terminal domain (1-235 in UniProt) and the linker up to the C-terminal domain (249-329). The two-hybrid vector pTRG (GenBank AF361441.1) has I159V.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P0A7Z4"],
+  "molecule": "protein",
+  "sequence": "MQGSVTEFLKPRLVDIEQVSSTHAKVTLEPLERGFGHTLGNALRRILLSSMPGCAVTEVEIDGVLHEYSTKEGVQEDILEILLNLKGLAVRVQGKDEVILTLNKSGIGPVTAADITHDGDVEIVKPQHVICHLTDENASISMRIKVQRGRGYVPASTRIHSEEDERPIGRLLVDACYSPVERIAYNVEAARVEQRTDLDKLVIEMETNGTIDPEEAIRRAATILAEQLEAFVDLRDVRQPEVKEEKPE",
+  "sequence_source": "UniProt P0A7Z4 (RpoA, DNA-directed RNA polymerase subunit alpha, Escherichia coli K-12), residues 1-248, identical over 248 aa.",
+  "statements": [
+    {
+      "id": "two_hybrid",
+      "type": "application",
+      "says": "In a bacterial two-hybrid assay, the peptides to test were fused to residues 1-248 of the alpha subunit, which lacks the C-terminal domain.",
+      "value": {
+        "assay": "bacterial two-hybrid",
+        "fusion": "RpoA(1-248)-peptide"
+      },
+      "paper": "pmid:42199375",
+      "quote": "fused to the α subunit of E. coli RNA polymerase (RpoA lacking 81 C-terminal residues: residues 1 to 248; GenBank: AAC76320.1)",
+      "section": "text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "contact_activates",
+      "type": "mechanism",
+      "says": "Contact between a DNA-bound protein and a foreign domain fused to RNA polymerase can switch on transcription; a stronger contact gives more.",
+      "value": {
+        "readout": "reporter transcription"
+      },
+      "paper": "pmid:9121589",
+      "quote": "contact between a DNA-bound protein and a heterologous protein domain fused to RNA polymerase can elicit transcriptional activation; moreover, the strength of this engineered protein-protein interaction determines the amount of gene activation",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:42199375", "pmid:9121589"],
+  "bibliography": {
+    "pmid:42199375": {
+      "authors": "Guyot A, Maillard E, Ferreira-Pinto K, Plançon-Arnould L, Nadaradjane AA, Guérois R, Ochsenbein F, Martin L, Ramos OHP",
+      "title": "Optimized Quantitative Bacterial Two-Hybrid (qB2H) for Protein-Protein Interaction Assessment.",
+      "journal": "Comput Struct Biotechnol J. 2026;35(1):0098",
+      "doi": "10.34133/csbj.0098"
+    },
+    "pmid:9121589": {
+      "authors": "Dove SL, Joung JK, Hochschild A",
+      "title": "Activation of prokaryotic transcription through arbitrary protein-protein contacts.",
+      "journal": "Nature. 1997;386(6625):627-30",
+      "doi": "10.1038/386627a0"
+    }
+  }
+}

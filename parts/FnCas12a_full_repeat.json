@@ -1,0 +1,84 @@
+{
+  "format": "2.0",
+  "slug": "FnCas12a_full_repeat",
+  "name": "FnCas12a full-length repeat",
+  "synonyms": ["FnCpf1 full-length direct repeat", "FnCas12a full direct repeat", "FnCas12a precursor crRNA repeat"],
+  "description": "Repeat of the FnCas12a (FnCpf1) CRISPR array at its full length. Put it before and after each spacer of an array: FnCas12a cuts the array into single guide RNAs by itself. A single guide needs only the short direct repeat.",
+  "type": "rna",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["FnCas12a"]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "The last 19 bases are the FnCas12a direct repeat of the finished guide RNA.",
+  "role": "SO:0000655",
+  "molecule": "DNA",
+  "sequence": "GTCTAAGAACTTTAAATAATTTCTACTGTTGTAGAT",
+  "sequence_source": "GenBank CP000439.1 (genome of Francisella tularensis subsp. novicida U112) complement(1471344..1471379), one of nine copies in the CRISPR array, identical over 36 bp. Same bases in MF287366 (pCR-Zeo) and in MF287368.",
+  "features": [
+    {
+      "name": "FnCas12a direct repeat",
+      "type": "misc_RNA",
+      "start": 17,
+      "end": 36,
+      "note": "The part of the repeat that stays in the finished guide RNA; the whole of the catalog part FnCas12a_direct_repeat.",
+      "role": "SO:0000655"
+    }
+  ],
+  "statements": [
+    {
+      "id": "no_tracr",
+      "type": "mechanism",
+      "says": "The FnCas12a array is processed without a tracrRNA.",
+      "paper": "pmid:26422227",
+      "quote": "The Cpf1-associated CRISPR array is processed independent of tracrRNA",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "says": "FnCas12a needs the PAM TTN in front of the target.",
+      "paper": "pmid:26422227",
+      "quote": "the PAM for FnCpf1 is located upstream of the 5′ end of the displaced strand of the protospacer and has the sequence 5′-TTN",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "self_processing",
+      "type": "mechanism",
+      "says": "FnCas12a itself cuts the array transcript, just upstream of the hairpin in each repeat.",
+      "paper": "pmid:27096362",
+      "quote": "Cpf1 cleaves pre-crRNA upstream of a hairpin structure formed within the CRISPR repeats",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:26422227", "pmid:27096362"],
+  "bibliography": {
+    "pmid:26422227": {
+      "authors": "Zetsche B, Gootenberg JS, Abudayyeh OO, Slaymaker IM, Makarova KS, Essletzbichler P, Volz SE, Joung J, van der Oost J, Regev A, Koonin EV, Zhang F",
+      "title": "Cpf1 is a single RNA-guided endonuclease of a class 2 CRISPR-Cas system.",
+      "journal": "Cell. 2015;163(3):759-71",
+      "doi": "10.1016/j.cell.2015.09.038"
+    },
+    "pmid:27096362": {
+      "authors": "Fonfara I, Richter H, Bratovič M, Le Rhun A, Charpentier E",
+      "title": "The CRISPR-associated DNA-cleaving enzyme Cpf1 also processes precursor CRISPR RNA.",
+      "journal": "Nature. 2016;532(7600):517-21",
+      "doi": "10.1038/nature17945"
+    }
+  }
+}

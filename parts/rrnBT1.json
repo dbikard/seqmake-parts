@@ -1,0 +1,204 @@
+{
+  "format": "2.0",
+  "slug": "rrnBT1",
+  "name": "rrnBT1",
+  "synonyms": ["rrnBT1", "rrnBT1 terminator", "rrnB T1", "rrnB T1 terminator", "T1"],
+  "description": "First of the two terminators at the end of the E. coli ribosomal RNA operon rrnB. It stops transcription efficiently on its own in E. coli. Orientation matters: inverted, it was practically inactive.",
+  "type": "terminator",
+  "hosts": ["e_coli", "cyanobacteria"],
+  "links": {
+    "sub_region_of": ["rrnBT1T2"]
+  },
+  "genbank_type": "terminator",
+  "note": "rrnB T1, the strong intrinsic (Rho-independent) transcription terminator from the T1-T2 terminator cluster downstream of the 5S rRNA gene in the E. coli rrnB ribosomal RNA operon; 72 bp from the canonical rrnB operon sequence J01695 (6366-6437; Brosius et al. 1981): from the base after the 5S rRNA, which the record ends at 6365, to the 3' end of the iGEM registry's T1 (BBa_B0010, 'T1 from E. coli rrnB', J01695 6358-6437 plus two cloning bases). It holds the A-rich stretch, the GC-rich hairpin, the U-tract and the class II sequence. Cambray et al. 2013 (Suppl. Table 1) measured T1 twice: the 31 bp hairpin and U-tract alone ('rrnB T1 [min]', NC_000913.2 4169794-4169824, here bases 15-45) at 74.3% termination, and T1 with its native flanks ('rrnB T1', NC_000913.2 4169764-4169854, which holds all of this part plus 16 bp of the 5S rRNA and 3 bp downstream) at 97.3%. T1 also terminates the phage T7 and SP6 RNA polymerases, through the hairpin and through a separate conserved sequence (TATCTGTT) followed by a T-rich stretch (Sohn & Kang 2005).",
+  "role": "SO:0000141",
+  "papers": ["pmid:7028991", "pmid:9192998", "pmid:23511967"],
+  "molecule": "DNA",
+  "sequence": "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTC",
+  "sequence_source": "J01695 (E. coli rrnB operon, Brosius et al. 1981), 6366..6437, 100% over 72 bp",
+  "features": [
+    {
+      "name": "T1 GC-rich hairpin (class I intrinsic terminator stem-loop)",
+      "type": "stem_loop",
+      "start": 9,
+      "end": 41,
+      "note": "The T1 hairpin with its extended stem, as predicted and drawn by Cambray et al. 2013 (Fig. 4C): CGAAAGGCUCAGUC (bases 10-23) pairs with GACUGGGCCUUUCG (bases 28-41) around a GAAA loop. The core hairpin is bases 15-36, the part drawn as the hairpin in a study with T7 RNA polymerase (Schwartz et al. 2003, Fig. 3). It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005).",
+      "role": "SO:0000313",
+      "papers": ["pmid:7028991", "pmid:9192998", "pmid:12840000", "pmid:23511967"]
+    },
+    {
+      "name": "poly-U tract (rrnB T1)",
+      "type": "misc_feature",
+      "start": 41,
+      "end": 45,
+      "note": "Run of four U in the transcript, immediately 3' of the T1 hairpin. In vitro, NusA raises termination at T1 to about the efficiency estimated in vivo (Schmidt & Chamberlin 1987).",
+      "role": "SO:0000110",
+      "papers": ["pmid:7028991", "pmid:2821282", "pmid:1718749"]
+    },
+    {
+      "name": "class II conserved sequence (TATCTGTT) — phage RNAP termination signal",
+      "type": "misc_feature",
+      "start": 44,
+      "end": 52,
+      "note": "TATCTGTT, the conserved sequence of the class II termination signal of rrnB T1. Together with the T-rich stretch that follows, it terminates the phage T7 and SP6 RNA polymerases without an RNA hairpin (Sohn & Kang 2005).",
+      "role": "SO:0000110",
+      "papers": ["pmid:9192998", "pmid:15615852"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "T1 contains an RNA hairpin-dependent (class I) termination signal.",
+      "value": {
+        "class": "class I (hairpin-dependent)"
+      },
+      "paper": "pmid:15615852",
+      "quote": "Escherichia coli rrnB terminator t1 contains an RNA hairpin-dependent (class I) and a sequence-specific (class II) termination signal.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "low",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "phage_rnap_termination",
+      "type": "mechanism",
+      "says": "T1 also holds a sequence-specific (class II) termination signal for T7 RNA polymerase: TATCTGTT followed by a T-rich stretch",
+      "value": {
+        "polymerase": "T7 RNA polymerase",
+        "signal": "class II conserved sequence",
+        "sequence": "TATCTGTT"
+      },
+      "paper": "pmid:15615852",
+      "quote": "Escherichia coli rrnB terminator t1 contains an RNA hairpin-dependent (class I) and a sequence-specific (class II) termination signal. The latter consists of an 8-bp conserved sequence (CS), TATCTGTT, immediately followed by an 8-bp T rich sequence.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "Works as an efficient terminator on its own in E. coli (in vivo galK reporter assay); translation reading through it sharply lowers its efficiency.",
+      "value": {
+        "hosts": ["Escherichia coli"],
+        "standalone": true,
+        "assay": "galK reporter, in vivo",
+        "reduced_by": "readthrough translation"
+      },
+      "paper": "pmid:1718749",
+      "quote": "(a) T1 and T2 are both efficient terminators in isolated forms. [...] (d) Translation radically decreases the efficiency of the terminators.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "factor_enhancement__v2",
+      "type": "mechanism",
+      "says": "NusA enhances termination at rrnB T1 in vitro to efficiencies comparable to those estimated in vivo, independently of Rho.",
+      "value": {
+        "factor": "NusA",
+        "effect": "enhances termination",
+        "rho_dependent": false
+      },
+      "paper": "pmid:2821282",
+      "quote": "Termination efficiency at both of these sites is enhanced by the E. coli nusA protein, giving final efficiencies of termination in vitro comparable to those estimated in vivo. [...] The termination factor activity of the nusA protein does not depend on the presence of rho protein",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_cyanobacteria",
+      "type": "host_range",
+      "says": "Strong terminator in the cyanobacterium Synechocystis, tested as BBa_B0010, an 80 bp piece that contains this one.",
+      "value": {
+        "hosts": ["Synechocystis sp. PCC 6803"]
+      },
+      "paper": "pmid:31426276",
+      "quote": "twelve of the nineteen terminators tested in Synechocystis are strong transcriptional terminators, as they lead to YFP levels that are similar to those found in cells lacking YFP altogether.",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": [
+    "pmid:7028991",
+    "pmid:6202587",
+    "pmid:2821282",
+    "pmid:1718749",
+    "pmid:9192998",
+    "pmid:12840000",
+    "pmid:15615852",
+    "pmid:23511967",
+    "pmid:31426276"
+  ],
+  "bibliography": {
+    "pmid:7028991": {
+      "authors": "Brosius J, Dull TJ, Sleeter DD, Noller HF",
+      "title": "Gene organization and primary structure of a ribosomal RNA operon from Escherichia coli.",
+      "journal": "J Mol Biol. 1981;148(2):107-27",
+      "doi": "10.1016/0022-2836(81)90508-8"
+    },
+    "pmid:6202587": {
+      "authors": "Brosius J",
+      "title": "Toxicity of an overproduced foreign gene product in Escherichia coli and its use in plasmid vectors for the selection of transcription terminators.",
+      "journal": "Gene. 1984;27(2):161-72",
+      "doi": "10.1016/0378-1119(84)90137-9"
+    },
+    "pmid:2821282": {
+      "authors": "Schmidt MC, Chamberlin MJ",
+      "title": "nusA protein of Escherichia coli is an efficient transcription termination factor for certain terminator sites.",
+      "journal": "J Mol Biol. 1987;195(4):809-18",
+      "doi": "10.1016/0022-2836(87)90486-4"
+    },
+    "pmid:1718749": {
+      "authors": "Orosz A, Boros I, Venetianer P",
+      "title": "Analysis of the complex transcription termination region of the Escherichia coli rrnB gene.",
+      "journal": "Eur J Biochem. 1991;201(3):653-9",
+      "doi": "10.1111/j.1432-1033.1991.tb16326.x"
+    },
+    "pmid:9192998": {
+      "authors": "Lyakhov DL, He B, Zhang X, Studier FW, Dunn JJ, McAllister WT",
+      "title": "Mutant bacteriophage T7 RNA polymerases with altered termination properties",
+      "journal": "Journal of Molecular Biology",
+      "doi": "10.1006/jmbi.1997.1015"
+    },
+    "pmid:12840000": {
+      "authors": "Schwartz A, Rahmouni AR, Boudvillain M",
+      "title": "The functional anatomy of an intrinsic transcription terminator",
+      "journal": "The EMBO Journal",
+      "doi": "10.1093/emboj/cdg310"
+    },
+    "pmid:15615852": {
+      "authors": "Sohn Y, Kang C",
+      "title": "Sequential multiple functions of the conserved sequence in sequence-specific termination by T7 RNA polymerase.",
+      "journal": "Proc Natl Acad Sci U S A. 2005;102(1):75-80",
+      "doi": "10.1073/pnas.0406581101"
+    },
+    "pmid:23511967": {
+      "authors": "Cambray G, Guimaraes JC, Mutalik VK, Lam C, Mai QA, Thimmaiah T, Carothers JM, Arkin AP, Endy D",
+      "title": "Measurement and modeling of intrinsic transcription terminators.",
+      "journal": "Nucleic Acids Res. 2013;41(9):5139-48",
+      "doi": "10.1093/nar/gkt163"
+    },
+    "pmid:31426276": {
+      "authors": "Kelly CL, Taylor GM, Šatkutė A, Dekker L, Heap JT",
+      "title": "Transcriptional Terminators Allow Leak-Free Chromosomal Integration of Genetic Constructs in Cyanobacteria.",
+      "journal": "Microorganisms. 2019;7(8)",
+      "doi": "10.3390/microorganisms7080263"
+    }
+  }
+}

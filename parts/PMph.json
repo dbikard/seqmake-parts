@@ -1,0 +1,112 @@
+{
+  "format": "2.0",
+  "slug": "PMph",
+  "name": "PMph",
+  "synonyms": ["Pmph", "erythromycin-inducible promoter", "mphA promoter"],
+  "description": "Bacterial promoter that you switch on with erythromycin. The repressor MphR(A) keeps it off until then, so the cell must also make MphR(A). The cells need a macrolide resistance gene if you use much erythromycin.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["mphO"],
+    "regulated_by": ["MphR_A"]
+  },
+  "genbank_type": "promoter",
+  "note": "The boxes, the operator and the start site are those annotated in the deposit.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MH101740"],
+  "molecule": "DNA",
+  "sequence": "GGATTGAATATAACCGACGTGACTGTTACATTTAGGTGGCTAAACCCGTCAA",
+  "sequence_source": "GenBank MH101740 (cloning vector pAJM.969) 73..124, identical over 52 bp, annotated there as PMph.",
+  "features": [
+    {
+      "name": "mphO",
+      "type": "protein_bind",
+      "start": 1,
+      "end": 36,
+      "note": "MphR(A) operator, as the catalog part mphO.",
+      "bound_moiety": "MphR(A)",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 3,
+      "end": 9,
+      "note": "-35 box as annotated in GenBank MH101740.",
+      "regulatory_class": "minus_35_signal",
+      "role": "SO:0000176"
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 26,
+      "end": 32,
+      "note": "-10 box as annotated in GenBank MH101740.",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175"
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 38,
+      "end": 39,
+      "note": "Transcription start as annotated in GenBank MH101740.",
+      "role": "SO:0000315"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Erythromycin releases MphR(A) from its 35 bp operator.",
+      "value": {
+        "inducer": "erythromycin"
+      },
+      "paper": "pmid:19265703",
+      "quote": "via binding to a 35-bp DNA operator upstream of the start codon and is de-repressed by the presence of erythromycin",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ecoli",
+      "type": "mechanism",
+      "says": "In E. coli, MphR(A) represses the mph(A) promoter until erythromycin is present.",
+      "value": {
+        "repressor": "MphR(A)"
+      },
+      "paper": "pmid:10960087",
+      "quote": "transcription of the mph(A)-mrx-mphR(A) operon is negatively regulated by the binding of a repressor protein, MphR(A), to the promoter of the mph(A) gene",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:19265703", "pmid:10960087", "pmid:30478458"],
+  "bibliography": {
+    "pmid:19265703": {
+      "authors": "Zheng J, Sagar V, Smolinsky A, Bourke C, LaRonde-LeBlanc N, Cropp TA",
+      "title": "Structure and function of the macrolide biosensor protein, MphR(A), with and without erythromycin.",
+      "journal": "J Mol Biol. 2009;387(5):1250-60",
+      "doi": "10.1016/j.jmb.2009.02.058"
+    },
+    "pmid:10960087": {
+      "authors": "Noguchi N, Takada K, Katayama J, Emura A, Sasatsu M",
+      "title": "Regulation of transcription of the mph(A) gene for macrolide 2'-phosphotransferase I in Escherichia coli: characterization of the regulatory gene mphR(A).",
+      "journal": "J Bacteriol. 2000;182(18):5052-8",
+      "doi": "10.1128/jb.182.18.5052-5058.2000"
+    },
+    "pmid:30478458": {
+      "authors": "Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA",
+      "title": "Escherichia coli \"Marionette\" strains with 12 highly optimized small-molecule sensors.",
+      "journal": "Nat Chem Biol. 2019;15(2):196-204",
+      "doi": "10.1038/s41589-018-0168-3"
+    }
+  }
+}

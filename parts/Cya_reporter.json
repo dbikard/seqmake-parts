@@ -1,0 +1,133 @@
+{
+  "format": "2.0",
+  "slug": "Cya_reporter",
+  "name": "Cya reporter",
+  "synonyms": [
+    "Cya tag",
+    "CyaA catalytic domain",
+    "CyaA'",
+    "Cya translocation reporter",
+    "calmodulin-dependent adenylate cyclase domain"
+  ],
+  "description": "Reporter that shows whether a bacterium has injected a protein into a plant or animal cell. It is an enzyme from the whooping cough bacterium, fused behind the protein under test. It makes cyclic AMP only inside the plant or animal cell, where it finds calmodulin.",
+  "type": "reporter",
+  "hosts": ["pseudomonas", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "Residues 2-406 of CyaA of Bordetella pertussis, the catalytic domain without the rest of the toxin; Schechter et al. 2004 fused these same codons behind Pseudomonas effectors. A rare form in one plasmid has R165H, T222M, G339S and A365V (numbering of the whole toxin).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0DKX7", "GenBank:EU024545.1", "NCBI:ABS87317.1"],
+  "molecule": "protein",
+  "sequence": "QQSHQAGYANAADRESGIPAAVLDGIKAVAKEKNATLMFRLVNPHSTSLIAEGVATKGLGVHAKSSDWGLQAGYIPVNPNLSKLFGRAPEVIARADNDVNSSLAHGHTAVDLTLSKERLDYLRQAGLVTGMADGVVASNHAGYEQFEFRVKETSDGRYAVQYRRKGGDDFEAVKVIGNAAGIPLTADIDMFAIMPHLSNFRDSARSSVTSGDSVTDYLARTRRAASEATGGLDRERIDLLWKIARAGARSAVGTEARRQFRYDGDMNIGVITDFELEVRNALNRRAHAVGAQDVVQHGTEQNNPFPEADEKIFVVSATGESQMLTRGQLKEYIGQQRGEGYVFYENRAYGVAGKSLFDDGLGAAPGVPSGRSKFSPDVLETVPASPGLRRPSLGAVERQDSGYDS",
+  "sequence_source": "GenBank EU024545.1 (cloning vector pCPP5312, AvrPto1-Cya fusion) 960..2174, identical over 405 aa. It is residues 2..406 of UniProt P0DKX7.",
+  "statements": [
+    {
+      "id": "principle",
+      "type": "mechanism",
+      "says": "The enzyme makes cyclic AMP only once it is inside a eukaryotic cell, where it finds calmodulin.",
+      "value": {
+        "cofactor": "calmodulin",
+        "product": "cAMP"
+      },
+      "paper": "pmid:22558318",
+      "quote": "Cya is a bacterial adenylate cyclase that produces cAMP only when it is delivered into the cytoplasm of eukaryotic cells, where it can bind to its cofactor calmodulin",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "animal_cells",
+      "type": "application",
+      "says": "Fused to the Yersinia protein YopE, it raised cyclic AMP in infected HeLa cells.",
+      "value": {
+        "fusion": "YopE",
+        "host_cell": "HeLa"
+      },
+      "paper": "pmid:7885236",
+      "quote": "Infection of a monolayer of HeLa cells by the recombinant Y. enterocolitica strain led to a significant increase of cAMP.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "plant_cells",
+      "type": "application",
+      "says": "Fused to the Pseudomonas syringae protein AvrPto, it reports injection into plant cells.",
+      "value": {
+        "fusion": "AvrPto",
+        "host_cell": "Nicotiana benthamiana leaves"
+      },
+      "paper": "pmid:22558318",
+      "quote": "we showed that P. s. tomato DC3000 efficiently translocates an AvrPto-Cya hybrid protein into the leaves of tomato or Nicotiana benthamiana plants in a T3SS-dependent manner",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "Pseudomonas syringae DC3000 injects its effector AvrPto fused to Cya into the leaves of Nicotiana benthamiana.",
+      "value": {
+        "hosts": ["Pseudomonas syringae pv. tomato DC3000"]
+      },
+      "paper": "pmid:22558318",
+      "quote": "Similar levels of cAMP were detected in N. benthamiana leaves inoculated with wild-type DC3000 expressing AvrPtoWT(1–164)-Cya or AvrPtoSSM(1–164)-Cya (Table 1).",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:7885236", "pmid:14702323", "pmid:22558318", "pmid:22046414", "pmid:17873033"],
+  "uniprot_import": {
+    "accession": "UniProt:P0DKX7",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 77,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 405,
+    "uniprot_len": 1706
+  },
+  "bibliography": {
+    "pmid:7885236": {
+      "authors": "Sory MP, Cornelis GR",
+      "title": "Translocation of a hybrid YopE-adenylate cyclase from Yersinia enterocolitica into HeLa cells.",
+      "journal": "Mol Microbiol. 1994;14(3):583-594",
+      "doi": "10.1111/j.1365-2958.1994.tb02191.x"
+    },
+    "pmid:14702323": {
+      "authors": "Schechter LM, Roberts KA, Jamir Y, Alfano JR, Collmer A",
+      "title": "Pseudomonas syringae type III secretion system targeting signals and novel effectors studied with a Cya translocation reporter.",
+      "journal": "J Bacteriol. 2004;186(2):543-555",
+      "doi": "10.1128/jb.186.2.543-555.2004"
+    },
+    "pmid:22558318": {
+      "authors": "Schechter LM, Valenta JC, Schneider DJ, Collmer A, Sakk E",
+      "title": "Functional and computational analysis of amino acid patterns predictive of type III secretion system substrates in Pseudomonas syringae.",
+      "journal": "PLoS One. 2012;7(4):e36038",
+      "doi": "10.1371/journal.pone.0036038"
+    },
+    "pmid:22046414": {
+      "authors": "Cardenal-Muñoz E, Ramos-Morales F",
+      "title": "Analysis of the expression, secretion and translocation of the Salmonella enterica type III secretion system effector SteA.",
+      "journal": "PLoS One. 2011;6(10):e26930",
+      "doi": "10.1371/journal.pone.0026930"
+    },
+    "pmid:17873033": {
+      "authors": "Kvitko BH, Ramos AR, Morello JE, Oh HS, Collmer A",
+      "title": "Identification of harpins in Pseudomonas syringae pv. tomato DC3000, which are functionally similar to HrpK1 in promoting translocation of type III secretion system effectors.",
+      "journal": "J Bacteriol. 2007;189(22):8059-8072",
+      "doi": "10.1128/jb.01146-07"
+    }
+  }
+}

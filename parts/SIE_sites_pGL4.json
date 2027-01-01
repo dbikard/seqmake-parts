@@ -1,0 +1,127 @@
+{
+  "format": "2.0",
+  "slug": "SIE_sites_pGL4",
+  "name": "SIE sites (pGL4.47)",
+  "synonyms": ["sis-inducible element", "sis-inducible elements", "STAT3 response element", "STAT3 binding sites", "5xSIE"],
+  "description": "Five sis-inducible elements, bound by the transcription factors STAT3 and STAT1. In front of a minimal promoter they switch a reporter on when a cytokine such as interleukin-6 activates STAT3. Interferon-gamma, which activates STAT1, can switch it on too.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JQ858512"],
+  "molecule": "DNA",
+  "sequence": "AGCTTCATTTCCCGTAAATCGTCGAAGCTTCATTTCCCGTAAATCGTCGAAGCTTCATTTCCCGTAAATCGTCGAAGCTTCATTTCCCGTAAATCGTCGAAGCTTCATTTCCCGTAAATCGTCGA",
+  "sequence_source": "JQ858512 (reporter vector pGL4.47[luc2P/SIE/Hygro]) 285..409, identical over 125 bp.",
+  "features": [
+    {
+      "name": "SIE 1",
+      "type": "regulatory",
+      "start": 5,
+      "end": 20,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SIE 2",
+      "type": "regulatory",
+      "start": 30,
+      "end": 45,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SIE 3",
+      "type": "regulatory",
+      "start": 55,
+      "end": 70,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SIE 4",
+      "type": "regulatory",
+      "start": 80,
+      "end": 95,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "SIE 5",
+      "type": "regulatory",
+      "start": 105,
+      "end": 120,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    }
+  ],
+  "statements": [
+    {
+      "id": "copies",
+      "type": "sequence_feature",
+      "says": "The vector carries five copies of a STAT3 responsive element in front of luciferase.",
+      "value": {
+        "copies": 5,
+        "factor": "STAT3"
+      },
+      "paper": "pmid:33947048",
+      "quote": "(a firefly luciferase reporter plasmid under the control of five copies of STAT3 responsive element)",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "il6",
+      "type": "inducer",
+      "says": "In hamster CHO-K1 cells, interleukin-6 bound to its soluble receptor switches the reporter on.",
+      "value": {
+        "inducer": "interleukin-6",
+        "cells": "CHO-K1",
+        "receptor": "soluble IL-6 receptor α"
+      },
+      "paper": "pmid:31731431",
+      "quote": "CHO-K1 cells were stably transfected with SIE-driving luciferase reporter plasmid, and the production of luciferase could be stimulated by the IL-6/sIL-6Rα complex",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "stat3",
+      "type": "mechanism",
+      "says": "STAT3 acts by binding the sis-inducible element in the promoters of its target genes.",
+      "value": {
+        "factor": "STAT3"
+      },
+      "paper": "pmid:31731431",
+      "quote": "by binding and activating the sis-inducible element (SIE) site located in promoters of target genes",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:33947048", "pmid:31731431"],
+  "bibliography": {
+    "pmid:33947048": {
+      "authors": "Cho IJ, Kim JK, Kim EO, Park SM, Kim SC, Ki SH, Ku SK",
+      "title": "Hemistepsin a Induces Apoptosis of Hepatocellular Carcinoma Cells by Downregulating STAT3.",
+      "journal": "Int J Mol Sci. 2021;22(9)",
+      "doi": "10.3390/ijms22094743"
+    },
+    "pmid:31731431": {
+      "authors": "Yu L, Jia C, Yao W, Pei D, Qin X, Rao C, Wang J",
+      "title": "Development and Validation of a Reporter-Cell-Line-Based Bioassay for Therapeutic Soluble gp130-Fc.",
+      "journal": "Molecules. 2019;24(21)",
+      "doi": "10.3390/molecules24213845"
+    }
+  }
+}

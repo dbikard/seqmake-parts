@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "PxylA_B_subtilis_W23",
+  "name": "PxylA (B. subtilis W23)",
+  "synonyms": ["xylA promoter (B. subtilis W23)"],
+  "description": "Promoter switched on by xylose, from strain W23, for expression in Bacillus. The XylR repressor, whose gene lies beside it in the vectors, keeps it off without xylose. In single copy, xylose raised expression about 100-fold, and added glucose lowered it.",
+  "type": "promoter",
+  "hosts": ["bacillus"],
+  "links": {
+    "regulated_by": ["XylR_B_subtilis_W23"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the xylR start codon, on the other strand, to just before the ribosome binding site of the next gene. The xylR gene is read the other way from this same stretch. The repressor binds a 25 bp operator downstream of the -10 box (Gärtner et al. 1992).",
+  "role": "SO:0000167",
+  "records": ["GenBank:KX499656"],
+  "molecule": "DNA",
+  "sequence": "CACTTCATCCACTCCATTTGTATAACCTTTAAATTAAGTTAAAATTTTTTGTGTTCAGTATGAGATTTAGTACATAGCGAATCTTACCTTTATTATATCTAATGTGTTCATGAAAAACTAAAAAAAATATTGAAAATACTGATGAGGTTATTTAAGATTAAAATAAGTTAGTTTGTTTGGGCAACAAACTAATGTGCAACTTACTTACAATATGACATAAAATGCATCTGTATTTGAAT",
+  "sequence_source": "GenBank KX499656 (cloning vector pJG095) complement(6331..6569), identical over 239 bp. Identical in KX499657 to KX499659, KX499661 to KX499664 and MN443777.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 129,
+      "end": 135,
+      "regulatory_class": "minus_35_signal",
+      "evidence": "experimental",
+      "role": "SO:0000176",
+      "papers": ["pmid:2454911"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 152,
+      "end": 158,
+      "regulatory_class": "minus_10_signal",
+      "evidence": "experimental",
+      "role": "SO:0000175",
+      "papers": ["pmid:2454911"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Xylose induces it; of several similar sugars it is the only one that acts on the repressor.",
+      "value": {
+        "inducer": "xylose",
+        "host": "Bacillus subtilis W23",
+        "repressor": "XylR",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:1588910",
+      "quote": "In vivo and in vitro induction studies suggest that, of several structurally similar sugars, xylose is the only molecular inducer of the Xyl repressor.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "induction",
+      "type": "dynamic_range",
+      "says": "Xylose induced a single-copy xyl-lacZ fusion 100-fold in B. subtilis 168.",
+      "value": {
+        "fold": 100,
+        "inducer": "xylose",
+        "host": "B. subtilis 168"
+      },
+      "paper": "pmid:2454911",
+      "quote": "Quantitatively, the induction of beta-galactosidase by xylose was 100-fold.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:2454911", "pmid:1588910"],
+  "bibliography": {
+    "pmid:2454911": {
+      "authors": "Gärtner D, Geissendörfer M, Hillen W",
+      "title": "Expression of the Bacillus subtilis xyl operon is repressed at the level of transcription and is induced by xylose.",
+      "journal": "J Bacteriol. 1988;170(7):3102-9",
+      "doi": "10.1128/jb.170.7.3102-3109.1988"
+    },
+    "pmid:1588910": {
+      "authors": "Gärtner D, Degenkolb J, Ripperger JA, Allmansberger R, Hillen W",
+      "title": "Regulation of the Bacillus subtilis W23 xylose utilization operon: interaction of the Xyl repressor with the xyl operator and the inducer xylose.",
+      "journal": "Mol Gen Genet. 1992;232(3):415-22",
+      "doi": "10.1007/bf00266245"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "2.0",
+  "slug": "arr-2",
+  "name": "arr-2",
+  "synonyms": ["arr2", "ARR-2", "RifR", "Rparr-2", "rifampin ADP-ribosyltransferase", "rifampicin ADP-ribosyltransferase"],
+  "description": "Rifampicin resistance gene, used to select bacteria for which few other markers work, such as Rickettsia. The enzyme inactivates rifampicin by attaching ADP-ribose to it.",
+  "type": "resistance",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "marker": "RifR",
+  "genbank_type": "CDS",
+  "note": "Found in an integron of Pseudomonas aeruginosa. Rickettsia vectors carry it recoded for that host, as Rparr-2, with the same protein.",
+  "role": "SO:0000316",
+  "records": ["UniProt:O87490", "NCBI:AAC64366.1"],
+  "molecule": "protein",
+  "sequence": "MVKDWIPISHDNYKQVQGPFYHGTKANLAIGDLLTTGFISHFEDGRILKHIYFSALMEPAVWGAELAMSLSGLEGRGYIYIVEPTGPFEDDPNLTNKKFPGNPTQSYRTCEPLRIVGVVEDWEGHPVELIRGMLDSLEDLKRRGLHVIED",
+  "sequence_source": "NCBI protein AAC64366.1 (ARR-2, CDS 4388..4840 of GenBank AF078527, Pseudomonas aeruginosa integron; Tribuddharat and Fennewald 1999), the whole 150 aa; UniProt O87490.",
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "The enzyme ADP-ribosylates rifampicin, which destroys its antibacterial activity.",
+      "value": {
+        "drug": "rifampicin"
+      },
+      "paper": "pmid:15128537",
+      "quote": "The arr-2 gene codes for an enzyme that ADP-ribosylates rifampin, thereby destroying its antibacterial activity.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rickettsia",
+      "type": "selection_marker",
+      "says": "A copy with adapted codons was used to select Rickettsia prowazekii transformants with rifampicin.",
+      "value": {
+        "antibiotic": "rifampicin",
+        "host": "Rickettsia prowazekii"
+      },
+      "paper": "pmid:15128537",
+      "quote": "This R. prowazekii-adapted arr-2 gene (Rparr-2) was placed downstream of the strong rickettsial rpsL promoter (rpsL(P)), and the entire construct was inserted into the Epicentre EZ::TN transposome system.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "The gene was discovered as a cause of rifampicin resistance in Pseudomonas aeruginosa.",
+      "value": {
+        "hosts": ["Pseudomonas aeruginosa"]
+      },
+      "paper": "pmid:10103210",
+      "quote": "A new rifampin resistance gene, arr-2, has been found in Pseudomonas aeruginosa.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:10103210", "pmid:15128537"],
+  "uniprot_import": {
+    "fetched": "2026-12-23",
+    "accession": "UniProt:O87490",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 83
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 19,
+      "end": 122,
+      "name": "Rifampin ADP-ribosyltransferase",
+      "role": "SO:0000417",
+      "description": "Rifampin ADP-ribosyltransferase",
+      "uniprot_type": "Domain"
+    }
+  ],
+  "bibliography": {
+    "pmid:10103210": {
+      "authors": "Tribuddharat C, Fennewald M",
+      "title": "Integron-mediated rifampin resistance in Pseudomonas aeruginosa.",
+      "journal": "Antimicrob Agents Chemother. 1999;43(4):960-2",
+      "doi": "10.1128/aac.43.4.960"
+    },
+    "pmid:15128537": {
+      "authors": "Qin A, Tucker AM, Hines A, Wood DO",
+      "title": "Transposon mutagenesis of the obligate intracellular pathogen Rickettsia prowazekii.",
+      "journal": "Appl Environ Microbiol. 2004;70(5):2816-22",
+      "doi": "10.1128/aem.70.5.2816-2822.2004"
+    }
+  }
+}

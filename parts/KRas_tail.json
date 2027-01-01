@@ -1,0 +1,59 @@
+{
+  "format": "2.0",
+  "slug": "KRas_tail",
+  "name": "KRas4B membrane tail",
+  "synonyms": ["KRas CAAX", "K-Ras CAAX", "CAAX (KRas)", "KRas4B CAAX", "KRas membrane targeting sequence"],
+  "description": "Membrane anchor from the end of human KRas4B. Fused to the end of a protein, such as a fluorescent protein, it takes that protein to the plasma membrane. Nothing may follow it, because the cell modifies its last four amino acids.",
+  "type": "localization",
+  "hosts": ["mammalian", "insect", "zebrafish"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 175-188 of KRas4B: a run of basic residues followed by the CAAX box CVIM. Some vectors carry a few more KRas residues in front, for example GKKKKKKSKTKCVIM.",
+  "residue_numbering": "1:+174",
+  "numbering_source": "Counted as in whole human KRas4B (NCBI NP_004976.2), whose residues 175-188 this part is. C185S and S181 (PMC7017085) are residues 11 (Cys) and 7 (Ser).",
+  "role": "SO:0000417",
+  "records": ["NCBI:NP_004976.2"],
+  "molecule": "protein",
+  "sequence": "KKKKKKSKTKCVIM",
+  "sequence_source": "NCBI protein NP_004976.2 (human GTPase KRas isoform b, 188 aa) residues 175..188, identical over 14 aa; the isoform 2B of UniProt P01116.",
+  "features": [
+    {
+      "name": "CAAX box",
+      "type": "misc_feature",
+      "start": 10,
+      "end": 14,
+      "note": "CVIM; modified after translation, which membrane association requires (Hancock et al. 1990)."
+    }
+  ],
+  "statements": [
+    {
+      "id": "targeting",
+      "type": "domain_function",
+      "says": "The polybasic domain and CAAX motif at the end of K-Ras4B are enough to take an unrelated cytosolic protein to the plasma membrane.",
+      "value": {
+        "location": "plasma membrane"
+      },
+      "paper": "pmid:1756714",
+      "quote": "We now show that these C-terminal sequences are sufficient to target a heterologous cytosolic protein to the plasma membrane.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:2208277", "pmid:1756714"],
+  "bibliography": {
+    "pmid:2208277": {
+      "authors": "Hancock JF, Paterson H, Marshall CJ",
+      "title": "A polybasic domain or palmitoylation is required in addition to the CAAX motif to localize p21ras to the plasma membrane.",
+      "journal": "Cell. 1990;63(1):133-9",
+      "doi": "10.1016/0092-8674(90)90294-o"
+    },
+    "pmid:1756714": {
+      "authors": "Hancock JF, Cadwallader K, Paterson H, Marshall CJ",
+      "title": "A CAAX or a CAAL motif and a second signal are sufficient for plasma membrane targeting of ras proteins.",
+      "journal": "EMBO J. 1991;10(13):4033-9",
+      "doi": "10.1002/j.1460-2075.1991.tb04979.x"
+    }
+  }
+}

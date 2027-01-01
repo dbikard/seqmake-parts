@@ -1,0 +1,77 @@
+{
+  "format": "2.0",
+  "slug": "Gateway_attR5",
+  "name": "Gateway attR5",
+  "synonyms": ["attR5", "Gateway_attR5", "MultiSite Gateway attR5"],
+  "description": "Gateway site at the end of the insert in some MultiSite entry clones, and on some destination vectors. The LR reaction recombines it with attL5 and leaves attB5 behind. It does not react with sites of another number.",
+  "type": "recombination_site",
+  "subtypes": ["gateway"],
+  "hosts": ["in_vitro"],
+  "links": {
+    "component": ["Gateway_attB5"],
+    "cognate": ["Gateway_attL5"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Gateway attR site of specificity 5. It differs from attR1 in the core, and these bases give it its specificity.",
+  "role": "SO:0000945",
+  "records": ["GenBank:AB752387"],
+  "molecule": "DNA",
+  "sequence": "CAACTTTGTATACAAAAGTTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
+  "sequence_source": "AB752387 (Gateway recycling vector pCON-R5R6, 2012) 683..806, identical over 124 bp; also PP281285 (genome editing vector pGN1108C, 2024) 2178..2301, from another laboratory.",
+  "features": [
+    {
+      "name": "att core / 7 bp overlap (specificity 5)",
+      "type": "misc_feature",
+      "start": 4,
+      "end": 19,
+      "note": "Common core TTTGTATACAAAAGT; the bases that differ from the attR1/attL1 core set the specificity.",
+      "role": "SO:0000342"
+    }
+  ],
+  "statements": [
+    {
+      "id": "specificity",
+      "type": "recognition_specificity",
+      "says": "attR5 recombines specifically with attL5 in the LR reaction.",
+      "value": {
+        "specificity": "5",
+        "system": "MultiSite Gateway"
+      },
+      "paper": "pmid:31454364",
+      "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:15489333", "pmid:11076863", "pmid:31454364", "pmid:21931740"],
+  "bibliography": {
+    "pmid:15489333": {
+      "authors": "Cheo DL, Titus SA, Byrd DR, Hartley JL, Temple GF, Brasch MA",
+      "title": "Concerted assembly and cloning of multiple DNA segments using in vitro site-specific recombination: functional analysis of multi-segment expression clones.",
+      "journal": "Genome Res. 2004;14(10B):2111-20",
+      "doi": "10.1101/gr.2512204"
+    },
+    "pmid:11076863": {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination.",
+      "journal": "Genome Res. 2000;10(11):1788-95",
+      "doi": "10.1101/gr.143000"
+    },
+    "pmid:31454364": {
+      "authors": "Yoshimatsu S, Sone T, Nakajima M, Sato T, Okochi R, Ishikawa M, Nakamura M, Sasaki E, Shiozawa S, Okano H",
+      "title": "A versatile toolbox for knock-in gene targeting based on the Multisite Gateway technology.",
+      "journal": "PLoS One. 2019;14(8):e0221164",
+      "doi": "10.1371/journal.pone.0221164"
+    },
+    "pmid:21931740": {
+      "authors": "Petersen LK, Stowers RS",
+      "title": "A Gateway MultiSite recombination cloning toolkit.",
+      "journal": "PLoS One 2011;6(9):e24531",
+      "doi": "10.1371/journal.pone.0024531"
+    }
+  }
+}

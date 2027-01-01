@@ -1,0 +1,136 @@
+{
+  "format": "2.0",
+  "slug": "Pxyl_tet",
+  "name": "Pxyl/tet",
+  "synonyms": ["Pxyl/tet", "Pxyl/tetO", "ptet_full"],
+  "description": "Promoter of the vector pRAB11 for controlling genes in Staphylococcus aureus: off with the repressor TetR, on when you add anhydrotetracycline. The name comes from the Bacillus subtilis xyl promoter it was made from; xylose is not the inducer. It carries two operators for TetR.",
+  "type": "promoter",
+  "hosts": ["staphylococcus", "bacteria"],
+  "links": {
+    "component": ["Pxyl_tet_core", "tetO", "tetO1"],
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "promoter",
+  "note": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus vector pRAB11 (Helle et al. 2011). A promoter with consensus -35 (TTGACA) and -10 (TATAAT) boxes and two tet operators: one with the sequence of the Tn10 operator O1 in the spacer, and tetO (pRAB) downstream of the -10.",
+  "role": "SO:0000167",
+  "records": ["GenBank:JN635500.1"],
+  "molecule": "DNA",
+  "sequence": "TTGACACTCTATCATTGATAGAGTATAATTAAAATAAGCTCTCTATCATTGATAGAGT",
+  "sequence_source": "JN635500 (cloning vector pRAB11, Helle et al. 2011), 4096..4153, 100% over 58 bp",
+  "features": [
+    {
+      "name": "Pxyl/tet core",
+      "type": "promoter",
+      "start": 0,
+      "end": 29,
+      "note": "The first 29 bp of Pxyl/tet, the catalog part Pxyl/tet core: the -35, tetO1 and the -10, without the downstream operator."
+    },
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "Canonical sigma-70/sigma-A -35 hexamer (TTGACA, perfect consensus) at the 5' edge of the part, separated from the -10 by a 17-bp spacer.",
+      "role": "SO:0000176",
+      "papers": ["pmid:6298728"]
+    },
+    {
+      "name": "tetO1",
+      "type": "protein_bind",
+      "start": 5,
+      "end": 24,
+      "note": "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), in the -35/-10 spacer.",
+      "role": "SO:0000057",
+      "papers": ["pmid:6298728", "pmid:2835235", "pmid:34713957"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "regulatory_class": "minus_10_signal",
+      "note": "Consensus sigma-70/sigma-A -10 hexamer TATAAT (perfect match), 17 bp downstream of the -35, with tetO1 ending on its first base.",
+      "role": "SO:0000175",
+      "papers": ["pmid:21921101"]
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 36,
+      "end": 37,
+      "note": "Inferred transcription start site, placed ~7 nt 3' of the -10 per standard sigma-70/sigma-A geometry (6-8 nt spacing), between the -10 box and the downstream operator tetO (pRAB).",
+      "role": "SO:0000315",
+      "papers": ["pmid:21921101"]
+    },
+    {
+      "name": "tetO (pRAB)",
+      "type": "protein_bind",
+      "start": 39,
+      "end": 58,
+      "note": "The pRAB tet operator, as the catalog part tetO (pRAB) (19 bp, TCTCTATCATTGATAGAGT, one base from Tn10 O1), downstream of the -10: the second operator added in pRAB11 (Helle et al. 2011).",
+      "role": "SO:0000057",
+      "papers": ["pmid:21921101", "pmid:3086838", "pmid:2835235"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "inducer",
+      "says": "Anhydrotetracycline induces it strongly; without it the repressor TetR keeps it off.",
+      "value": {
+        "inducer": "anhydrotetracycline",
+        "host": "Staphylococcus aureus",
+        "repressor": "TetR",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:21921101",
+      "quote": "Plasmid pRAB11 was generated from pRMC2 by adding a second tet operator within the TetR-regulated promoter P(xyl/tet). Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:21921101", "pmid:6298728", "pmid:2835235", "pmid:3086838", "pmid:34713957", "pmid:1369298"],
+  "bibliography": {
+    "pmid:21921101": {
+      "authors": "Helle L, Kull M, Mayer S, Marincola G, Zelder ME, Goerke C, Wolz C, Bertram R",
+      "title": "Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus.",
+      "journal": "Microbiology (Reading). 2011;157(Pt 12):3314-3323",
+      "doi": "10.1099/mic.0.052548-0"
+    },
+    "pmid:6298728": {
+      "authors": "Hillen W, Schollmeier K",
+      "title": "Nucleotide sequence of the Tn10 encoded tetracycline resistance gene.",
+      "journal": "Nucleic Acids Res. 1983;11(2):525-39",
+      "doi": "10.1093/nar/11.2.525"
+    },
+    "pmid:2835235": {
+      "authors": "Meier I, Wray LV, Hillen W",
+      "title": "Differential regulation of the Tn10-encoded tetracycline resistance genes tetA and tetR by the tandem tet operators O1 and O2.",
+      "journal": "EMBO J. 1988;7(2):567-72",
+      "doi": "10.1002/j.1460-2075.1988.tb02846.x"
+    },
+    "pmid:3086838": {
+      "authors": "Wissmann A, Meier I, Wray LV Jr, Geissendörfer M, Hillen W",
+      "title": "Tn10 tet operator mutations affecting Tet repressor recognition.",
+      "journal": "Nucleic Acids Res. 1986;14(10):4253-66",
+      "doi": "10.1093/nar/14.10.4253"
+    },
+    "pmid:34713957": {
+      "authors": "Bertram R, Neumann B, Schuster CF",
+      "title": "Status quo of tet regulation in bacteria",
+      "journal": "Microbial Biotechnology 15(4):1101-1119",
+      "doi": "10.1111/1751-7915.13926"
+    },
+    "pmid:1369298": {
+      "authors": "Geissendörfer M, Hillen W",
+      "title": "Regulated expression of heterologous genes in Bacillus subtilis using the Tn10 encoded tet regulatory elements.",
+      "journal": "Appl Microbiol Biotechnol. 1990;33(6):657-63",
+      "doi": "10.1007/bf00604933"
+    }
+  }
+}

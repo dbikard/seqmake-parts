@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "LAC-p01_ori",
+  "name": "LAC-p01 ori (Staphylococcus)",
+  "synonyms": ["LAC-p01 replicon", "pUSA01 replicon", "pKK30 replicon"],
+  "description": "Lets plasmids replicate in Staphylococcus aureus and Staphylococcus epidermidis. It comes from a small natural plasmid of S. aureus and includes the gene of its replication protein RepF. With the plasmid's single-strand origin also present, plasmids stay in the cells without antibiotic selection.",
+  "type": "origin",
+  "hosts": ["staphylococcus"],
+  "links": {
+    "cognate": ["RepF_LAC-p01", "sso_LAC-p01"]
+  },
+  "genbank_type": "rep_origin",
+  "note": "Double-strand origin (dso) and repF with its surroundings. The single-strand origin (sso), needed for stable maintenance, lies elsewhere on the plasmid and is a separate part. The span is what the vectors and the natural plasmid share.",
+  "role": "SO:0000296",
+  "records": ["GenBank:NC_007790"],
+  "molecule": "DNA",
+  "sequence": "CGATTTTATTTGATAATCCTTTTGACTTTTTAGAAAGTTTTATTTATTCATTGGTTTTCACATTAATTTATTTAGGTTTAGAGGGTCATAAAAAGAAGAAGGAATAGGTTGTTTTTTGAAACGAGTGTGAACGAGTTTCTTCTTGTCTTGATACTATATAGAAATAACTCGATTTTATATATATAGCTGTAACTGTTGATATTACAGTGTTTAAACGTGTTTTTGTGCGTGAAAGGAAAATTTGACAATAAAAAACCCCAGTTATATTATTAAGGTGTCGAATCTTAAATAATACTGGGGGTCTTTTTATATGCAATATAATACTACTAGAAGTATAACCGAAAATCAAGATAATAAAACGTTAAAAGATATGACGAAAAGTGGGAAACAACGCCCATGGAGAGAAAAGAAAATAGATAATGTAAGCTATGCAGATATACTAGAAATTTTAAAAATCAAAAAGGCTTTTAATGTAAAACAATGTGGTAATATTTTAGAATTTAAGCCAACTGATGAAGGCTATTTGAAGTTACATAAGACATGGTTTTGTAAATCAAAATTATGTCCGGTTTGTAATTGGAGACGTGCTATGAAAAATAGTTATCAAGCTCAAAAAGTGATTGAAAAAGTAATTAAGGAAAAGCCAAAAGCACGTTGGTTGTTTTTAACACTTTCAACAAAAAATGCGATAGATGGAGATACTTTAGAACAAAGTTTGAAGCATCTAACTAAAGCATTTGATAGGTTGAGTAGATATAAAAAGGTTAAACAAAATCTTGTTGGATTTATGCGTTCAACAGAAGTTACCGTTAATAAAAATGACGGTAGTTATAATCAGCACATGCATGTTTTGTTATGTGTTGAAAATGCATATTTTAGAAAAAAAGAGAATTATATAACTCAAGAAGAATGGGTTAATTTATGGCAAAGAGCATTACAAGTTGACTATCGACCTGTTGCTAATGTTAAAGCGATCAAACCGAATAGAAAAGGCGATAAAGACATTGAATCGGCAATCAAAGAGACCTCAAAATATTCGGTTAAATCATCTGATTTTTTAACTGATGATGATGAAAAAAATCAAGAAATTGTAAGTGATTTAGAAAAAGGTTTGTATCGAAAACGTATGTTAAGTTATGGTGGATTGCTTAAACAAAAACATAAAATTTTAAACTTAGACGATGTCGAAGATGGTAATTTGATTAATGCAAGTGATGAAGATAAAACAACAGACGAAGAAGAAAAAGCACATTCAATTACCGCAATTTGGAATTTCGAAAAGCAAAATTATTATTTAAGACATTAGTGTTGACTAATGTCTTTTTTGTTGATTTTTTATAAAAAAGTACTGTCTTATTTTTGTGACAAATGCTGTATGTAGTGTCACAAAAATAAGACAAACGCAATATATTGTGTCACAAAAATAAGACAGTACAGCTTTGTATGAT",
+  "sequence_source": "GenBank NC_007790 (Staphylococcus aureus plasmid pUSA01) 2816..3125 joined to 1..1138, identical over 1448 bp. Same bases in the cloning vector pKK30 (KX085043) 3731..4040 joined to 1..1138.",
+  "features": [
+    {
+      "name": "Double-strand origin (LAC-p01)",
+      "synonyms": ["dso (LAC-p01)"],
+      "type": "rep_origin",
+      "start": 135,
+      "end": 156,
+      "note": "Double-strand origin (dso), essential for replication.",
+      "role": "SO:0000296",
+      "papers": ["pmid:27637878"]
+    },
+    {
+      "name": "RepF (LAC-p01)",
+      "type": "CDS",
+      "start": 310,
+      "end": 1306,
+      "role": "SO:0000316",
+      "records": ["NCBI:AOR52299.1"],
+      "papers": ["pmid:27637878"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "stable_no_selection",
+      "type": "application",
+      "says": "A shuttle vector made from the whole LAC-p01 plasmid stayed stable for at least 100 generations without antibiotic.",
+      "value": {
+        "generations": "at least 100",
+        "selection": "none"
+      },
+      "paper": "pmid:27637878",
+      "quote": "remained stable for at least 100 generations without antibiotic selection",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "origins_needed",
+      "type": "mechanism",
+      "says": "The double-strand origin is essential for replication and the single-strand origin for maintenance.",
+      "paper": "pmid:27637878",
+      "quote": "The double- and single-stranded (dso and sso) origins were identified and found to be essential for plasmid replication and maintenance, respectively.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "epidermidis",
+      "type": "host_range",
+      "says": "Also stable in Staphylococcus epidermidis.",
+      "value": {
+        "hosts": ["Staphylococcus epidermidis"]
+      },
+      "paper": "pmid:27637878",
+      "quote": "pKK30 was also determined to be stable in Staphylococcus epidermidis",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:27637878", "pmid:29312199"],
+  "bibliography": {
+    "pmid:27637878": {
+      "authors": "Krute CN, Krausz KL, Markiewicz MA, Joyner JA, Pokhrel S, Hall PR, Bose JL",
+      "title": "Generation of a Stable Plasmid for In Vitro and In Vivo Studies of Staphylococcus Species.",
+      "journal": "Appl Environ Microbiol. 2016;82(23):6859-6869",
+      "doi": "10.1128/aem.02370-16"
+    },
+    "pmid:29312199": {
+      "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+      "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+      "journal": "Front Microbiol. 2017;8:2491",
+      "doi": "10.3389/fmicb.2017.02491"
+    }
+  }
+}

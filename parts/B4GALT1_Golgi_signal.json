@@ -1,0 +1,76 @@
+{
+  "format": "2.0",
+  "slug": "B4GALT1_Golgi_signal",
+  "name": "B4GALT1 Golgi signal",
+  "synonyms": ["GalT Golgi signal", "GalT Golgi-targeting sequence", "beta-1,4-galactosyltransferase 1 Golgi signal"],
+  "description": "Start of the human enzyme beta-1,4-galactosyltransferase 1, used to send a fluorescent protein or a sensor to the Golgi. Place it at the N-terminus of your protein, which then ends up inside the Golgi, anchored in its membrane.",
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-60 of the human enzyme: a short cytoplasmic end, the membrane span and the start of the stem. Other markers carry residues 1-81, which hold this piece whole; with mCherry behind them they mark the trans side of the Golgi (Tie et al. 2016). A whole B4GALT1 gene starts with the same residues.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P15291", "GenBank:JF261179.1"],
+  "molecule": "protein",
+  "sequence": "MRLREPLLSGSAAMPGASLQRACRLLVAVCALHLGVTLVYYLAGRDLSRLPQLVGVSTPL",
+  "sequence_source": "UniProt P15291 (beta-1,4-galactosyltransferase 1, Homo sapiens) residues 1..60, identical over 60 aa. GenBank JF261179.1 (Golgi-targeted zinc sensor ZapCY1) 1..180 encodes the same residues, described there as the first 60 residues of GalT.",
+  "statements": [
+    {
+      "id": "trans",
+      "type": "application",
+      "says": "A longer piece of the same protein (residues 1-81) in front of mCherry serves as a reference marker for the trans side of the Golgi.",
+      "value": {
+        "residues": "1-81",
+        "fusion": "mCherry",
+        "cells": "HeLa"
+      },
+      "paper": "pmid:26764092",
+      "quote": "GM130 (Nakamura et al., 1995) and GalT-mCherry (Roth and Berger, 1982) serve as references to mark the cis- and trans-Golgi.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "gfp",
+      "type": "caveat",
+      "says": "Tagging this enzyme at its C-terminus with mCherry, GFP or HA measurably changed its position within the Golgi; the mCherry version held residues 1-81.",
+      "value": {
+        "residues": "1-81",
+        "fusion": ["mCherry", "GFP", "HA"]
+      },
+      "paper": "pmid:26764092",
+      "quote": "For GalT, tagging mCherry, GFP, and hemagglutinin (HA) at its C-terminus quantitatively affected its localization.",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:21502528", "pmid:26764092"],
+  "uniprot_import": {
+    "accession": "UniProt:P15291",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 248,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 60,
+    "uniprot_len": 398
+  },
+  "bibliography": {
+    "pmid:21502528": {
+      "authors": "Qin Y, Dittmer PJ, Park JG, Jansen KB, Palmer AE",
+      "title": "Measuring steady-state and dynamic endoplasmic reticulum and Golgi Zn2+ with genetically encoded sensors.",
+      "journal": "Proc Natl Acad Sci U S A. 2011;108(18):7351-6",
+      "doi": "10.1073/pnas.1015686108"
+    },
+    "pmid:26764092": {
+      "authors": "Tie HC, Mahajan D, Chen B, Cheng L, VanDongen AM, Lu L",
+      "title": "A novel imaging method for quantitative Golgi localization reveals differential intra-Golgi trafficking of secretory cargoes.",
+      "journal": "Mol Biol Cell. 2016;27(5):848-61",
+      "doi": "10.1091/mbc.e15-09-0664"
+    }
+  }
+}

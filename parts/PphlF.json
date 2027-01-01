@@ -1,0 +1,138 @@
+{
+  "format": "2.0",
+  "slug": "PphlF",
+  "name": "PphlF",
+  "synonyms": ["PphlF", "PhlF promoter"],
+  "description": "Synthetic promoter for E. coli that you switch on with DAPG (2,4-diacetylphloroglucinol). The repressor PhlF sits on it until DAPG is added, so the cell must also make PhlF.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["phO"],
+    "regulated_by": ["PhlF"]
+  },
+  "genbank_type": "promoter",
+  "note": "J23119-derived core with the phO operator filling the spacer and covering the -10. The sequence starts at the -35.",
+  "role": "SO:0000167",
+  "records": ["GenBank:KX353595"],
+  "papers": ["pmid:24316737", "pmid:27034378", "pmid:27298256"],
+  "molecule": "DNA",
+  "sequence": "TTGACATGATACGAAACGTACCGTATCGTTAAGGT",
+  "sequence_source": "KX353595 (synthetic plasmid ptevF-PhlF; Fernandez-Rodriguez & Voigt 2016) 2805..2839, identical over 35 bp: the record's 'PhlF promoter' feature (2789..2839) from its -35, without the 16 bp upstream; the oldest of 46 exact deposits of the 51 bp form, all of which contain it. An engineered promoter: it is not found in the native phlA-phlF intergenic region of Pseudomonas protegens CHA0 (AF207529), whose phO-like palindrome differs.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "J23119-derived -35 box (TTGACA)",
+      "role": "SO:0000176",
+      "papers": ["pmid:24316737"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "regulatory_class": "minus_10_signal",
+      "note": "-10 box (TATCGT); overlapped by the phO operator",
+      "role": "SO:0000175",
+      "papers": ["pmid:24316737"]
+    },
+    {
+      "name": "phO",
+      "type": "protein_bind",
+      "start": 5,
+      "end": 29,
+      "note": "PhlF operator phO, as the catalog part phO: the 24 bp inverted repeat of Abbas et al. 2002 (two 8-base half-sites ATGATACG and CGTATCGT separated by 8 bases; Fig. 3), placed over the last base of the -35, the spacer and the -10 of the synthetic promoter (Stanton 2014).",
+      "role": "SO:0000057",
+      "papers": ["pmid:12003942", "pmid:24316737"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "2,4-Diacetylphloroglucinol (DAPG) releases the repressor PhlF from its operator, which relieves repression.",
+      "value": {
+        "inducer": "DAPG",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:28005347",
+      "quote": "Previous studies demonstrated that the PhlF protein bound its operator sequence (phlO) in the absence of 2,4-diacetylphloroglucinol (DAPG) but dissociated from phlO in the presence of DAPG.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "repression_dynamic_range",
+      "type": "dynamic_range",
+      "says": "A circuit in which Ptac drives PhlF expression gave an 85-fold range at PphlF in E. coli.",
+      "value": {
+        "fold": 85,
+        "unit": "fold",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:27298256",
+      "quote": "an equivalent NOT gate where Ptac directly drives the expression of PhlF (85-fold, Supplementary Figure S3)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In E. coli, PhlF represses this promoter.",
+      "value": {
+        "repressor": "PhlF"
+      },
+      "paper": "pmid:27298256",
+      "quote": "The expression of the protease leads to a 200-fold dynamic range, which is an improvement over an equivalent NOT gate where P_tac_ directly drives the expression of PhlF (85-fold",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:24316737", "pmid:27034378", "pmid:12003942", "pmid:27298256", "pmid:28005347"],
+  "bibliography": {
+    "pmid:24316737": {
+      "authors": "Stanton BC, Nielsen AA, Tamsir A, Clancy K, Peterson T, Voigt CA",
+      "title": "Genomic mining of prokaryotic repressors for orthogonal logic gates.",
+      "journal": "Nat Chem Biol. 2014;10(2):99-105",
+      "doi": "10.1038/nchembio.1411"
+    },
+    "pmid:27034378": {
+      "authors": "Nielsen AA, Der BS, Shin J, Vaidyanathan P, Paralanov V, Strychalski EA, Ross D, Densmore D, Voigt CA",
+      "title": "Genetic circuit design automation.",
+      "journal": "Science. 2016;352(6281):aac7341",
+      "doi": "10.1126/science.aac7341"
+    },
+    "pmid:12003942": {
+      "authors": "Abbas A, Morrissey JP, Marquez PC, Sheehan MM, Delany IR, O'Gara F",
+      "title": "Characterization of interactions between the transcriptional repressor PhlF and its binding site at the phlA promoter in Pseudomonas fluorescens F113.",
+      "journal": "J Bacteriol. 2002;184(11):3008-16",
+      "doi": "10.1128/jb.184.11.3008-3016.2002"
+    },
+    "pmid:27298256": {
+      "authors": "Fernandez-Rodriguez J, Voigt CA",
+      "title": "Post-translational control of genetic circuits using Potyvirus proteases.",
+      "journal": "Nucleic Acids Res. 2016;44(13):6493-502",
+      "doi": "10.1093/nar/gkw537"
+    },
+    "pmid:28005347": {
+      "authors": "Ikushima S, Boeke JD",
+      "title": "New Orthogonal Transcriptional Switches Derived from Tet Repressor Homologues for Saccharomyces cerevisiae Regulated by 2,4-Diacetylphloroglucinol and Other Ligands.",
+      "journal": "ACS Synth Biol. 2017;6(3):497-506",
+      "doi": "10.1021/acssynbio.6b00205"
+    }
+  }
+}

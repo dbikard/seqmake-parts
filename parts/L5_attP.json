@@ -1,0 +1,131 @@
+{
+  "format": "2.0",
+  "slug": "L5_attP",
+  "name": "L5 attP",
+  "synonyms": ["L5_attP", "mycobacteriophage L5 attP", "L5 attachment site"],
+  "description": "Phage half of the L5 integration system of mycobacterial vectors. The L5 integrase recombines it with the matching site in the chromosome, and the whole plasmid is inserted there. The integrase can come from the same plasmid or from another one.",
+  "type": "recombination_site",
+  "subtypes": ["att"],
+  "hosts": ["mycobacteria"],
+  "links": {
+    "cognate": ["L5_integrase"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Drawn from arm-type site P5 to arm-type site P1, the reverse of the phage genome numbering. It holds the two pairs of integrase sites that integration requires (P1/P2 and P4/P5) and the common core between them. The ends are provisional: a 252 bp segment was shown to be sufficient, and this 246 bp span, the shortest that holds all four sites, was not itself tested. Some vectors carry two extra bases (AT) just after the common core. The attB site overlaps a tRNA-Gly gene.",
+  "role": "SO:0000942",
+  "records": ["GenBank:Z18946"],
+  "molecule": "DNA",
+  "sequence": "AAGAGTCGCACAAGAGTTGCAGACCCCTGGAAAGAAAAATGGCCAGAGGGCGAAAACACCCTCTGACCAGCGGAGCGGGCGACGGGAATCGAACCCGCGTAGCTAGTTTGGAAGAATGGGTGTCTGCCGACCACATATGGGCCGGTCAAGATAGGTTTTTACCCCCTCTCGGCTGCATCCTCTAAGTGGAAAGAAATTGCAGGTCGTAGAAGCGCGTTGAAGCCTGAGAGTTGCACAGGAGTTGCA",
+  "sequence_source": "Z18946 (mycobacteriophage L5 complete genome) complement(25406..25651), identical over 246 bp.",
+  "features": [
+    {
+      "name": "L5 Int arm-type site P5",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 10,
+      "strand": -1,
+      "note": "Located by the 10 bp consensus of the arm-type sites, TGCAACTCYY, which it matches at 9 of 10 bases.",
+      "role": "SO:0000410",
+      "papers": ["pmid:9054972", "pmid:10869430"]
+    },
+    {
+      "name": "L5 Int arm-type site P4",
+      "type": "protein_bind",
+      "start": 11,
+      "end": 21,
+      "strand": -1,
+      "note": "Located by the 10 bp consensus of the arm-type sites, TGCAACTCYY, which it matches at every base.",
+      "role": "SO:0000410",
+      "papers": ["pmid:9054972", "pmid:10869430"]
+    },
+    {
+      "name": "L5 common core (43 bp)",
+      "type": "misc_feature",
+      "start": 72,
+      "end": 115,
+      "note": "The 43 bp that attP shares with the chromosomal attB of M. smegmatis; strand exchange takes place within it. Located by exact comparison with the M. smegmatis genome (CP000480).",
+      "role": "SO:0000342",
+      "papers": ["pmid:8808947"]
+    },
+    {
+      "name": "L5 Int arm-type site P2",
+      "type": "protein_bind",
+      "start": 225,
+      "end": 235,
+      "strand": -1,
+      "note": "Located by the 10 bp consensus of the arm-type sites, TGCAACTCYY, which it matches at every base.",
+      "role": "SO:0000410",
+      "papers": ["pmid:9054972", "pmid:10869430"]
+    },
+    {
+      "name": "L5 Int arm-type site P1",
+      "type": "protein_bind",
+      "start": 236,
+      "end": 246,
+      "strand": -1,
+      "note": "Located by the 10 bp consensus of the arm-type sites, TGCAACTCYY, which it matches at every base.",
+      "role": "SO:0000410",
+      "papers": ["pmid:9054972", "pmid:10869430"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "minimal_site",
+      "type": "mechanism",
+      "says": "A 252 bp segment of attP is sufficient for efficient integration, and the integrase can be supplied in trans.",
+      "value": {
+        "sufficient_bp": 252
+      },
+      "paper": "pmid:9054972",
+      "quote": "We show that a 252 bp segment of attP DNA is sufficient for efficient integrative recombination and that int can be provided in trans for simple and efficient transformation of the mycobacteria.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "arm_sites",
+      "type": "mechanism",
+      "says": "Integration requires four integrase arm sites: the pair P1/P2 on one side of the core and the pair P4/P5 on the other.",
+      "value": {
+        "required_sites": ["P1", "P2", "P4", "P5"]
+      },
+      "paper": "pmid:10869430",
+      "quote": "Only four of the arm-type sites are required for integrative recombination: P1/P2 arranged as a pair to the left of the core and P4/P5 as a pair to the right of the core",
+      "section": "full text, p. 7760",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "pending",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:9054972", "pmid:10869430", "pmid:8808947", "pmid:11310445"],
+  "bibliography": {
+    "pmid:9054972": {
+      "authors": "Peña CE, Lee MH, Pedulla ML, Hatfull GF",
+      "title": "Characterization of the mycobacteriophage L5 attachment site, attP.",
+      "journal": "J Mol Biol. 1997;266(1):76-92",
+      "doi": "10.1006/jmbi.1996.0774"
+    },
+    "pmid:10869430": {
+      "authors": "Peña CE, Kahlenberg JM, Hatfull GF",
+      "title": "Assembly and activation of site-specific recombination complexes.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(14):7760-5",
+      "doi": "10.1073/pnas.140014297"
+    },
+    "pmid:8808947": {
+      "authors": "Peña CE, Stoner JE, Hatfull GF",
+      "title": "Positions of strand exchange in mycobacteriophage L5 integration and characterization of the attB site.",
+      "journal": "J Bacteriol. 1996;178(18):5533-6",
+      "doi": "10.1128/jb.178.18.5533-5536.1996"
+    },
+    "pmid:11310445": {
+      "authors": "Springer B, Sander P, Sedlacek L, Ellrott K, Böttger EC",
+      "title": "Instability and site-specific excision of integration-proficient mycobacteriophage L5 plasmids: development of stably maintained integrative vectors.",
+      "journal": "Int J Med Microbiol. 2001;290(8):669-75",
+      "doi": "10.1016/s1438-4221(01)80004-7"
+    }
+  }
+}

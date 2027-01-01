@@ -1,0 +1,93 @@
+{
+  "format": "2.0",
+  "slug": "TipAL",
+  "name": "TipAL",
+  "synonyms": ["TipA", "tipA activator"],
+  "description": "Activator that turns on the tipA promoter when thiostrepton is added, for expression in Streptomyces. Thiostrepton makes it bind the promoter better. It also turns on its own gene.",
+  "type": "regulator",
+  "hosts": ["streptomyces"],
+  "genbank_type": "CDS",
+  "note": "The same gene makes a shorter protein, TipAS, the C-terminal domain of TipAL, which also binds thiostrepton (Holmes et al. 1993).",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0A4T9"],
+  "molecule": "protein",
+  "sequence": "MSYSVGQVAGFAGVTVRTLHHYDDIGLLVPSERSHAGHRRYSDADLDRLQQILFYRELGFPLDEVAALLDDPAADPRAHLRRQHELLSARIGKLQKMAAAVEQAMEARSMGINLTPEEKFEVFGDFDPDQYEEEVRERWGNTDAYRQSKEKTASYTKEDWQRIQDEADELTRRFVALMDAGEPADSEGAMDAAEDHRQGIARNHYDCGYEMHTCLGEMYVSDERFTRNIDAAKPGLAAYMRDAILANAVRHTP",
+  "sequence_source": "UniProt P0A4T9 (TIPA_STRLI, transcriptional activator TipA of Streptomyces lividans), the whole 253 aa.",
+  "statements": [
+    {
+      "id": "activation",
+      "type": "regulation",
+      "says": "Thiostrepton increases the binding of TipAL to its promoter and switches on transcription; TipAL comes from Streptomyces lividans.",
+      "value": {
+        "inducer": "thiostrepton"
+      },
+      "paper": "pmid:7688297",
+      "quote": "Thiostrepton enhanced binding of TipAL to the promoter and catalysed specific transcription in vitro.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "range",
+      "type": "dynamic_range",
+      "says": "Thiostrepton raises transcription from the tipA promoter at least 200-fold in Streptomyces lividans.",
+      "value": {
+        "fold": ">=200"
+      },
+      "paper": "pmid:2537819",
+      "quote": "Transcription of the tipA promoter was induced at least 200-fold by thiostrepton.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:7688297", "pmid:2537819"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0A4T9",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 89
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 71,
+      "name": "HTH merR-type",
+      "role": "SO:0000417",
+      "description": "HTH merR-type",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 4,
+      "end": 24,
+      "name": "Helix-turn-helix DNA-binding motif",
+      "role": "SO:0000417",
+      "description": "H-T-H motif",
+      "uniprot_type": "DNA binding"
+    }
+  ],
+  "bibliography": {
+    "pmid:7688297": {
+      "authors": "Holmes DJ, Caso JL, Thompson CJ",
+      "title": "Autogenous transcriptional activation of a thiostrepton-induced gene in Streptomyces lividans.",
+      "journal": "EMBO J. 1993;12(8):3183-91",
+      "doi": "10.1002/j.1460-2075.1993.tb05987.x"
+    },
+    "pmid:2537819": {
+      "authors": "Murakami T, Holt TG, Thompson CJ",
+      "title": "Thiostrepton-induced gene expression in Streptomyces lividans.",
+      "journal": "J Bacteriol. 1989;171(3):1459-66",
+      "doi": "10.1128/jb.171.3.1459-1466.1989"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "format": "2.0",
+  "slug": "SarJ",
+  "name": "SarJ",
+  "synonyms": ["SarJ insulator", "SarJ ribozyme insulator"],
+  "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+  "type": "rna",
+  "hosts": ["e_coli", "streptomyces", "bacteria"],
+  "genbank_type": "misc_RNA",
+  "note": "Ribozyme-based insulator of the RiboJ kind: a self-cleaving ribozyme followed by the 23-nt hairpin sequence common to these insulators (last 23 bases).",
+  "role": "SO:0000655",
+  "records": ["GenBank:MN982375"],
+  "papers": ["pmid:33020480", "pmid:23034349", "pmid:32141239"],
+  "molecule": "DNA",
+  "sequence": "AGACTGTCGCCGGATGTGTATCCGACCTGACGATGGCCCAAAAGGGCCGAAACAGTCCTCTACAAATAATTTTGTTTAA",
+  "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 5169..5247, identical over 79 bp, which its record labels SarJ.",
+  "features": [
+    {
+      "name": "SarJ hairpin",
+      "type": "stem_loop",
+      "start": 56,
+      "end": 79,
+      "note": "23-nt hairpin sequence shared by the RiboJ-type insulators.",
+      "role": "SO:0000313",
+      "papers": ["pmid:33020480"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "insulation",
+      "type": "application",
+      "says": "SarJ passed the screen for insulators that keep the ratio of two genes the same under the pTAC and pBAD promoters.",
+      "value": {
+        "screen": "pTAC and pBAD"
+      },
+      "paper": "pmid:23034349",
+      "quote": "Each ribozyme-based insulator was tested for its ability to produce the same ratio of CI-GFP to GFP, whether under the control of pTAC or pBAD (Table 1). ... Out of this library, five additional insulators were identified: LtsvJ28, SccJ29, SarJ30, PlmJ31 and VtmoJ32 (Supplementary Fig. 9). These insulators are statistically equally effective.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cleavage_efficiency",
+      "type": "mechanism",
+      "says": "SarJ cleaved with an efficiency of 0.94 in a large genetic circuit in E. coli (RiboJ 0.89).",
+      "value": {
+        "efficiency": 0.94,
+        "host": "E. coli",
+        "context": "genetic circuit, RNA-seq"
+      },
+      "paper": "pmid:33020480",
+      "quote": "Ribozymes Cleavage efficiency (ηi)c ... sarJ 0.94",
+      "section": "table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "antisense_promoter",
+      "type": "caveat",
+      "says": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+      "value": {
+        "location": "23-nt hairpin",
+        "direction": "antisense"
+      },
+      "paper": "pmid:33020480",
+      "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a σ70 binding motif",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "reuse",
+      "type": "application",
+      "says": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+      "value": {
+        "use": "several insulators in one circuit"
+      },
+      "paper": "pmid:23034349",
+      "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_streptomyces",
+      "type": "host_range",
+      "says": "In Streptomyces lividans, RiboJ and SarJ kept two neighbouring operons from interfering with each other.",
+      "value": {
+        "hosts": ["Streptomyces lividans"]
+      },
+      "paper": "pmid:35365617",
+      "quote": "All the above data confirm the capability of the insulators RiboJ and SarJ to eliminate the interference and negative feedback between two operons.",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:33020480", "pmid:23034349", "pmid:32141239", "pmid:35365617"],
+  "bibliography": {
+    "pmid:33020480": {
+      "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+      "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+      "journal": "Nat Commun. 2020;11(1):5001",
+      "doi": "10.1038/s41467-020-18630-2"
+    },
+    "pmid:23034349": {
+      "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+      "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+      "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+      "doi": "10.1038/nbt.2401"
+    },
+    "pmid:32141239": {
+      "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+      "title": "Programming Escherichia coli to function as a digital display.",
+      "journal": "Mol Syst Biol. 2020;16(3):e9401",
+      "doi": "10.15252/msb.20199401"
+    },
+    "pmid:35365617": {
+      "authors": "Chu L, Luo X, Zhu T, Cao Y, Zhang L, Deng Z, Gao J",
+      "title": "Harnessing phosphonate antibiotics argolaphos biosynthesis enables a synthetic biology-based green synthesis of glyphosate.",
+      "journal": "Nat Commun. 2022;13(1):1736",
+      "doi": "10.1038/s41467-022-29188-6"
+    }
+  }
+}

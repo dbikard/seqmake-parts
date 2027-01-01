@@ -1,0 +1,122 @@
+{
+  "format": "2.0",
+  "slug": "HRE_sites_pGL4",
+  "name": "HRE sites (pGL4.42)",
+  "synonyms": ["hypoxia response element", "hypoxia response elements", "4xHRE", "HIF response element"],
+  "description": "Four hypoxia response elements, bound by HIF, the transcription factor that builds up when oxygen is low. In front of a minimal promoter they switch a reporter on in hypoxic cells.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JQ858518"],
+  "molecule": "DNA",
+  "sequence": "GTGACTACGTGCTGCCTAGGTGACTACGTGCTGCCTAGGTGACTACGTGCTGCCTAGGTGACTACGTGCTGCCTAG",
+  "sequence_source": "JQ858518 (reporter vector pGL4.42[luc2P/HRE/Hygro]) 285..360, identical over 76 bp.",
+  "features": [
+    {
+      "name": "HRE 1",
+      "type": "regulatory",
+      "start": 5,
+      "end": 11,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "HRE 2",
+      "type": "regulatory",
+      "start": 24,
+      "end": 30,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "HRE 3",
+      "type": "regulatory",
+      "start": 43,
+      "end": 49,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "HRE 4",
+      "type": "regulatory",
+      "start": 62,
+      "end": 68,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    }
+  ],
+  "statements": [
+    {
+      "id": "hypoxia",
+      "type": "inducer",
+      "says": "Low oxygen switches on the promoter that carries this element.",
+      "value": {
+        "inducer": "hypoxia"
+      },
+      "paper": "pmid:34552146",
+      "quote": "under the control of the hypoxia response element (HRE)-containing promoter which is induced during cell response to oxygen deficiency.",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hif",
+      "type": "mechanism",
+      "says": "When oxygen is low, HIF dimers bind hypoxia response elements, for example the sequence TACGTG.",
+      "value": {
+        "factor": "HIF",
+        "core": "TACGTG"
+      },
+      "paper": "pmid:34899121",
+      "quote": "Hypoxia response elements (HREs), the conserved HIF dimer binding site, have forward sequence of TACGTG",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "pending",
+      "by": "add-part"
+    },
+    {
+      "id": "nrk52e",
+      "type": "host_range",
+      "says": "The reporter was used in rat NRK-52E kidney cells, where hypoxia stimulated it.",
+      "value": {
+        "hosts": ["rat NRK-52E cells"]
+      },
+      "paper": "pmid:38814462",
+      "quote": "Knockdown of FHL2 expression also restrained hypoxia-stimulated HIF-1-mediated transcriptional activation in a HRE luciferase report system",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:34552146", "pmid:34899121", "pmid:38814462"],
+  "bibliography": {
+    "pmid:34552146": {
+      "authors": "Stepchenko AG, Portseva TN, Glukhov IA, Kotnova AP, Lyanova BM, Georgieva SG, Pankratova EV",
+      "title": "Primate-specific stress-induced transcription factor POU2F1Z protects human neuronal cells from stress.",
+      "journal": "Sci Rep. 2021;11(1):18808",
+      "doi": "10.1038/s41598-021-98323-y"
+    },
+    "pmid:34899121": {
+      "authors": "Lam CKC, Truong K",
+      "title": "Design of a synthesis-friendly hypoxia-responsive promoter for cell-based therapeutics.",
+      "journal": "Eng Life Sci. 2021;21(12):848-856",
+      "doi": "10.1002/elsc.202100045"
+    },
+    "pmid:38814462": {
+      "authors": "Wang Y, Kuang Z, Xing X, Qiu Y, Zhang J, Shao D, Huang J, Dai C, He W",
+      "title": "Proximal tubular FHL2, a novel downstream target of hypoxia inducible factor 1, is a protector against ischemic acute kidney injury.",
+      "journal": "Cell Mol Life Sci. 2024;81(1):244",
+      "doi": "10.1007/s00018-024-05289-x"
+    }
+  }
+}

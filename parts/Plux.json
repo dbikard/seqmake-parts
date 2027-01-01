@@ -1,0 +1,111 @@
+{
+  "format": "2.0",
+  "slug": "Plux",
+  "name": "Plux",
+  "synonyms": ["luxI promoter", "PluxI", "lux promoter", "lux pR"],
+  "description": "Promoter of the Vibrio fischeri lux operon, switched on by LuxR together with the quorum-sensing signal 3OC6-HSL (AHL). LuxR has to be supplied from another gene; the signal is added to the medium or made by LuxI.",
+  "type": "promoter",
+  "hosts": ["e_coli", "bacillus", "bacteria"],
+  "links": {
+    "component": ["lux_box"],
+    "regulated_by": ["LuxR"]
+  },
+  "genbank_type": "promoter",
+  "note": "The luxI promoter, 55 bp from the first base of the lux box. The transcription start is base 51 in the feature table of AF170104 and base 53 when counted from the lux box centre at -42.5 (Antunes et al. 2008). Many synthetic constructs change the last few bases of the span, or the bases around the -10. The native region between luxR and luxI is longer and holds the divergent luxR promoter too.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AF170104"],
+  "papers": ["pmid:3697093", "pmid:18083819", "pmid:14729687"],
+  "molecule": "DNA",
+  "sequence": "ACCTGTAGGATCGTACAGGTTTACGCAAGAAAATGGTTTGTTATAGTCGAATAAA",
+  "sequence_source": "AF170104 (V. fischeri luxR gene and luxICDABEG operon) 1116..1170, identical over 55 bp. The same 55 bp are in cloning vectors of several groups, such as AY902485, KP294373 and MK775704.",
+  "features": [
+    {
+      "name": "lux box",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 20,
+      "note": "LuxR binding site, a 20 bp inverted repeat; as the catalog part lux box.",
+      "role": "SO:0000057",
+      "papers": ["pmid:18083819"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "With LuxR bound at the lux box, 3OC6-HSL lets E. coli RNA polymerase start transcription at this promoter in vitro.",
+      "value": {
+        "inducer": "3OC6-HSL",
+        "regulator": "LuxR",
+        "mode": "activation",
+        "activator": "LuxR"
+      },
+      "paper": "pmid:14729687",
+      "quote": "When bound to the lux box at the luxI promoter in vitro, LuxR-3OC6-HSL enables E. coli RNA polymerase to initiate transcription from the luxI promoter.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "position",
+      "type": "sequence_feature",
+      "says": "The lux box is a 20 bp inverted repeat centred 42.5 bp upstream of the transcription start of the lux operon.",
+      "value": {
+        "length_bp": 20,
+        "centre": -42.5
+      },
+      "paper": "pmid:18083819",
+      "quote": "LuxR binds to a 20-base-pair inverted repeat, the lux box, which is centered 42.5 base pairs upstream of the transcriptional start of the lux operon.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_bacillus",
+      "type": "host_range",
+      "says": "The Vibrio (Aliivibrio) fischeri quorum-sensing system, with LuxI, LuxR and the lux promoter, was rebuilt in Bacillus subtilis and switches genes on as the cells become dense.",
+      "value": {
+        "hosts": ["Bacillus subtilis"]
+      },
+      "paper": "pmid:39968680",
+      "quote": "LuxRI quorum sensing (QS) system from Aliivibrio fischeri was functionally reconstituted in B. subtilis for achieving coordinated protein overproduction with cell growth in a cell-density-dependent manner.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:3697093", "pmid:18083819", "pmid:14729687", "pmid:39968680"],
+  "bibliography": {
+    "pmid:3697093": {
+      "authors": "Engebrecht J, Silverman M",
+      "title": "Nucleotide sequence of the regulatory locus controlling expression of bacterial genes for bioluminescence.",
+      "journal": "Nucleic Acids Res. 1987;15(24):10455-67",
+      "doi": "10.1093/nar/15.24.10455"
+    },
+    "pmid:18083819": {
+      "authors": "Antunes LC, Ferreira RB, Lostroh CP, Greenberg EP",
+      "title": "A mutational analysis defines Vibrio fischeri LuxR binding sites.",
+      "journal": "J Bacteriol. 2008;190(13):4392-7",
+      "doi": "10.1128/jb.01443-07"
+    },
+    "pmid:14729687": {
+      "authors": "Urbanowski ML, Lostroh CP, Greenberg EP",
+      "title": "Reversible acyl-homoserine lactone binding to purified Vibrio fischeri LuxR protein.",
+      "journal": "J Bacteriol. 2004;186(3):631-7",
+      "doi": "10.1128/jb.186.3.631-637.2004"
+    },
+    "pmid:39968680": {
+      "authors": "Hao W, Yang S, Sheng Y, Ye C, Han L, Zhou Z, Cui W",
+      "title": "Efficient expression of recombinant proteins in Bacillus subtilis using a rewired gene circuit of quorum sensing.",
+      "journal": "Biotechnol Prog. 2025;41(3):e70007",
+      "doi": "10.1002/btpr.70007"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "format": "2.0",
+  "slug": "DNMT3A_catalytic_domain",
+  "name": "DNMT3A catalytic domain",
+  "synonyms": ["DNMT3A CD", "D3A", "Dnmt3a C-terminal domain", "DNMT3A methyltransferase domain"],
+  "description": "Enzyme domain that adds methyl groups to DNA, from the human DNA methyltransferase DNMT3A. Joined to the DNMT3L domain and dCas9, it methylates the targeted promoter and represses the gene. CRISPRoff carries it together with DNMT3L and KRAB for lasting silencing.",
+  "type": "editing",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 612-912 of human DNMT3A, up to its last residue. Residues 608-908 of mouse Dnmt3a are identical, so the domain is called human or mouse depending on the plasmid.",
+  "residue_numbering": "1:+611",
+  "numbering_source": "Counted as in whole human DNMT3A (UniProt Q9Y6K1): the part is residues 612-912, identical over 301 residues.",
+  "role": "SO:0000417",
+  "records": ["UniProt:Q9Y6K1", "UniProt:O88508"],
+  "molecule": "protein",
+  "sequence": "NHDQEFDPPKVYPPVPAEKRKPIRVLSLFDGIATGLLVLKDLGIQVDRYIASEVCEDSITVGMVRHQGKIMYVGDVRSVTQKHIQEWGPFDLVIGGSPCNDLSIVNPARKGLYEGTGRLFFEFYRLLHDARPKEGDDRPFFWLFENVVAMGVSDKRDISRFLESNPVMIDAKEVSAAHRARYFWGNLPGMNRPLASTVNDKLELQECLEHGRIAKFSKVRTITTRSNSIKQGKDQHFPVFMNEKEDILWCTEMERVFGFPVHYTDVSNMSRLARQRLLGRSWSVPVIRHLFAPLKEYFACV",
+  "sequence_source": "UniProt:Q9Y6K1 (DNM3A_HUMAN, Swiss-Prot reviewed, 912 aa), residues 612-912, identical over 301 aa; also UniProt O88508 (mouse) residues 608-908. The cloning vector p188_pCCL-PGK-dCas9-BFP-DNMT3A (GenBank MG840305.1) 7956..8858 encodes the same 301 aa.",
+  "statements": [
+    {
+      "id": "with_dnmt3l_zinc_finger",
+      "type": "mechanism",
+      "says": "On a zinc-finger protein, the fusion with the DNMT3L domain methylated its target promoter about twice as well as this domain alone.",
+      "value": {
+        "partner": "DNMT3L C-terminal domain",
+        "fold": 2,
+        "targeting": "zinc-finger protein"
+      },
+      "paper": "pmid:23220192",
+      "quote": "Targeted methylation by the Dnmt3a-3L sc enzymes was about twofold higher than that of Dnmt3a-C",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "with_dnmt3l_dcas9",
+      "type": "mechanism",
+      "says": "On dCas9, the fusion with the DNMT3L domain gave about 4 to 5 times more targeted methylation than this domain alone.",
+      "value": {
+        "partner": "DNMT3L C-terminal domain",
+        "fold": "4-5",
+        "targeting": "dCas9"
+      },
+      "paper": "pmid:27899645",
+      "quote": "Targeted methylation with the Dnmt3a3L fusion protein is ∼4–5 times stronger than the methylation achieved through targeting of Dnmt3a alone",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "crisproff",
+      "type": "application",
+      "says": "In CRISPRoff, short expression silenced a GFP reporter and a GFP-tagged gene for at least 50 days.",
+      "value": {
+        "editor": "CRISPRoff-V2",
+        "days": 50
+      },
+      "paper": "pmid:33838111",
+      "quote": "Transient expression of CRISPRoff-V2 programmed a durable memory of gene silencing for at least 50 days post-transfection",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:23220192", "pmid:27899645", "pmid:33838111"],
+  "uniprot_import": {
+    "accession": "UniProt:Q9Y6K1",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 214,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 301,
+    "uniprot_len": 912
+  },
+  "bibliography": {
+    "pmid:23220192": {
+      "authors": "Siddique AN, Nunna S, Rajavelu A, Zhang Y, Jurkowska RZ, Reinhardt R, Rots MG, Ragozin S, Jurkowski TP, Jeltsch A",
+      "title": "Targeted methylation and gene silencing of VEGF-A in human cells by using a designed Dnmt3a-Dnmt3L single-chain fusion protein with increased DNA methylation activity.",
+      "journal": "J Mol Biol. 2013;425(3):479-91",
+      "doi": "10.1016/j.jmb.2012.11.038"
+    },
+    "pmid:27899645": {
+      "authors": "Stepper P, Kungulovski G, Jurkowska RZ, Chandra T, Krueger F, Reinhardt R, Reik W, Jeltsch A, Jurkowski TP",
+      "title": "Efficient targeted DNA methylation with chimeric dCas9-Dnmt3a-Dnmt3L methyltransferase.",
+      "journal": "Nucleic Acids Res. 2017;45(4):1703-1713",
+      "doi": "10.1093/nar/gkw1112"
+    },
+    "pmid:33838111": {
+      "authors": "Nuñez JK, Chen J, Pommier GC, Cogan JZ, Replogle JM, Adriaens C, Ramadoss GN, Shi Q, Hung KL, Samelson AJ, Pogson AN, Kim JYS, Chung A, Leonetti MD, Chang HY, Kampmann M, Bernstein BE, Hovestadt V, Gilbert LA, Weissman JS",
+      "title": "Genome-wide programmable transcriptional memory by CRISPR-based epigenome editing.",
+      "journal": "Cell. 2021;184(9):2503-2519.e17",
+      "doi": "10.1016/j.cell.2021.03.025"
+    }
+  }
+}

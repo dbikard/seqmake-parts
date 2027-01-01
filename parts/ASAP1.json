@@ -1,0 +1,83 @@
+{
+  "format": "2.0",
+  "slug": "ASAP1",
+  "name": "ASAP1",
+  "synonyms": ["Accelerated Sensor of Action Potentials 1"],
+  "description": "Voltage sensor: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. It sits in the outer membrane and follows single action potentials of neurons. Later members of the family, such as ASAP2s and JEDI-2P, give a larger signal.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Circularly permuted GFP inside a voltage-sensing domain from a chicken phosphatase.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AHV90412.1"],
+  "molecule": "protein",
+  "sequence": "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLNTLDAVIVVGTLLINMTYSFSDLAAFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNTDQMPQMVTLLRVLRIVILIRIFRLASQKKQLEVVT",
+  "sequence_source": "NCBI AHV90412.1 (voltage sensor ASAP1; St-Pierre et al. 2014), the whole 427 aa.",
+  "statements": [
+    {
+      "id": "response",
+      "type": "biophysics",
+      "says": "In human HEK293A cells, the fluorescence of ASAP1 changes by -44% for steps from -120 to 50 mV.",
+      "value": {
+        "dF_over_F": "-44.4%",
+        "from_mV": -120,
+        "to_mV": 50
+      },
+      "paper": "pmid:24755780",
+      "quote": "When expressed in HEK293A cells, ASAP1 responded to voltage steps from −120 to 50 mV with a total fluorescence change (ΔF/F) of −44.4 ± 2.4%",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "speed",
+      "type": "biophysics",
+      "says": "The fast part of ASAP1's response has a time constant of about 2 ms in both directions.",
+      "value": {
+        "on_ms": 2.1,
+        "off_ms": 2.0
+      },
+      "paper": "pmid:24755780",
+      "quote": "ASAP1 had rapid biexponential kinetics, with activation and inactivation characterized by a fast component with time constants of 2.1 ± 0.2 ms and 2.0 ± 0.1 ms, respectively",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "pending",
+      "by": "add-part"
+    },
+    {
+      "id": "design",
+      "type": "structure",
+      "says": "A circularly permuted GFP sits in an extracellular loop of a voltage-sensing domain.",
+      "value": {
+        "insert": "circularly permuted GFP"
+      },
+      "paper": "pmid:24755780",
+      "quote": "Instead of attaching fluorescent proteins to intracellular locations in VSDs, we inserted cpGFP in the extracellular S3-S4 loop of a VSD.",
+      "section": "Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:24755780", "pmid:28749338"],
+  "bibliography": {
+    "pmid:24755780": {
+      "authors": "St-Pierre F, Marshall JD, Yang Y, Gong Y, Schnitzer MJ, Lin MZ",
+      "title": "High-fidelity optical reporting of neuronal electrical activity with an ultrafast fluorescent voltage sensor.",
+      "journal": "Nat Neurosci. 2014;17(6):884-9",
+      "doi": "10.1038/nn.3709"
+    },
+    "pmid:28749338": {
+      "authors": "Chamberland S, Yang HH, Pan MM, Evans SW, Guan S, Chavarha M, Yang Y, Salesse C, Wu H, Wu JC, Clandinin TR, Toth K, Lin MZ, St-Pierre F",
+      "title": "Fast two-photon imaging of subcellular voltage dynamics in neuronal tissue with genetically encoded indicators.",
+      "journal": "Elife. 2017;6",
+      "doi": "10.7554/elife.25690"
+    }
+  }
+}

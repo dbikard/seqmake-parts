@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "Myc",
+  "name": "Myc",
+  "synonyms": ["Myc", "c-Myc tag", "Myc tag", "Myc-tag", "c-Myc epitope", "9E10 epitope", "EQKLISEEDL"],
+  "description": "Small epitope tag from the human c-Myc protein, for detecting or pulling down a fusion with an antibody such as 9E10. On Western blots, 9E10's signal depends strongly on the sequence next to the tag; antibodies 4A6 and 9B11 are much less sensitive to it.",
+  "type": "tag",
+  "subtypes": ["epitope"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Canonical 10 aa Myc epitope tag (EQKLISEEDL) from human c-Myc (UniProt P01106, residues 425-434). Recognized by the 9E10 monoclonal antibody; widely used for immunodetection and immunoprecipitation of recombinant fusion proteins.",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "EQKLISEEDL",
+  "sequence_source": "UniProt:P01106 (MYC_HUMAN, Myc proto-oncogene protein, Homo sapiens, Swiss-Prot reviewed, 454 aa), residues 425-434 (EQKLISEEDL), identical over 10 aa.",
+  "statements": [
+    {
+      "id": "improved_antibody",
+      "type": "antibody_recognition",
+      "says": "Hyper-Myc, an engineered variant of antibody 9E10, recognises the same epitope with a monovalent affinity of 18 nM and 37% higher thermal stability.",
+      "value": {
+        "antibody_variant": "Hyper-Myc",
+        "affinity_nM": 18,
+        "thermal_stability_improvement_pct": 37,
+        "epitope_unchanged": true
+      },
+      "paper": "pmid:35312243",
+      "quote": "we generated an anti-c-Myc antibody variant (Hyper-Myc) with monovalent affinity improved to 18 nM and thermal stability increased by 37%. [...] individual amino acid exchange mapping demonstrated that the recognized epitope was not changed by the in vitro evolution process.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "epitope_core__v2",
+      "type": "antibody_recognition",
+      "says": "The key residues of the EQKLISEEDL epitope for antibody 9E10 are LISE (positions 4-7); the shortest peptide with a strong binding signal is KLISEEDL.",
+      "value": {
+        "full_tag": "EQKLISEEDL",
+        "minimal_binding_peptide": "KLISEEDL",
+        "core_epitope": "LISE"
+      },
+      "paper": "pmid:11739900",
+      "quote": "The key amino acids of this interaction are the core residues LISE. The shortest peptide with a strong binding signal is KLISEEDL.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "context_dependence__v2",
+      "type": "caveat",
+      "says": "On Western blots, detection of the Myc tag by antibody 9E10 varies strongly with the neighbouring sequence; antibodies 4A6 and 9B11 are much less sensitive to it.",
+      "value": {
+        "issue": "context-dependent epitope recognition by 9E10",
+        "assay": "Western blot",
+        "less_context_sensitive_antibodies": ["4A6", "9B11"]
+      },
+      "paper": "pmid:31992583",
+      "quote": "We tested by Western blotting six antibodies that recognize the c-Myc epitope tag [...] In particular, clone 9E10, the most cited Myc-tag antibody, displayed high context-dependent detection variability, whereas others, notably 4A6 and 9B11, showed much less context sensitivity in their detection of Myc-tagged proteins.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3915782", "pmid:11739900", "pmid:31992583", "pmid:35312243"],
+  "bibliography": {
+    "pmid:3915782": {
+      "authors": "Evan GI, Lewis GK, Ramsay G, Bishop JM",
+      "title": "Isolation of monoclonal antibodies specific for human c-myc proto-oncogene product.",
+      "journal": "Mol Cell Biol. 1985;5(12):3610-6",
+      "doi": "10.1128/mcb.5.12.3610-3616.1985"
+    },
+    "pmid:11739900": {
+      "authors": "Hilpert K, Hansen G, Wessner H, Küttner G, Welfle K, Seifert M, Höhne W",
+      "title": "Anti-c-myc antibody 9E10: epitope key positions and variability characterized using peptide spot synthesis on cellulose.",
+      "journal": "Protein Eng. 2001;14(10):803-6",
+      "doi": "10.1093/protein/14.10.803"
+    },
+    "pmid:31992583": {
+      "authors": "Schüchner S, Behm C, Mudrak I, Ogris E",
+      "title": "The Myc tag monoclonal antibody 9E10 displays highly variable epitope recognition dependent on neighboring sequence context",
+      "journal": "Science Signaling (2020)",
+      "doi": "10.1126/scisignal.aax9730"
+    },
+    "pmid:35312243": {
+      "authors": "Russo G, Unkauf T, Meier D, Wenzel EV, Langreder N, Schneider KT, Wiesner R, Bischoff R, Stadler V, Dübel S",
+      "title": "In vitro evolution of myc-tag antibodies: in-depth specificity and affinity analysis of Myc1-9E10 and Hyper-Myc",
+      "journal": "Biological Chemistry (2022)",
+      "doi": "10.1515/hsz-2021-0405"
+    }
+  }
+}

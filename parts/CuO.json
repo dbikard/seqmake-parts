@@ -1,0 +1,83 @@
+{
+  "format": "2.0",
+  "slug": "CuO",
+  "name": "CuO",
+  "synonyms": ["cumate operator", "CymO", "cmt operator"],
+  "description": "The cumate operator: the DNA site that the repressor CymR binds to keep a promoter off. Cumate releases CymR and lets expression start. It comes from Pseudomonas putida and is used in bacterial and mammalian cumate switches.",
+  "type": "operator",
+  "hosts": ["e_coli", "streptomyces", "bacteria", "mammalian"],
+  "links": {
+    "regulated_by": ["CymR"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "CuO: the cumate operator, the CymR binding site of the Pseudomonas putida F1 cmt operon, 26 bp: two 10 bp arms that are perfect inverted repeats, around a 6 bp spacer (ACAAACAGAC AATCTG GTCTGTTTGT). Choi et al. 2006 and 2010 use 'an operator fragment (26 nucleotides) of the cmt operon'; Mullick et al. 2006 print it with one more base on each side (P2-CuO, AACAAACAGACAATCTGGTCTGTTTGTA), which do not pair. Defined from the sequence as a helix-turn-helix binding site; no footprint sets its limits. The cumate switches and the Marionette promoter PCymRC carry it.",
+  "role": "SO:0000057",
+  "records": ["GenBank:U24215"],
+  "papers": ["pmid:17041156", "pmid:20562288", "pmid:17083727"],
+  "molecule": "DNA",
+  "sequence": "ACAAACAGACAATCTGGTCTGTTTGT",
+  "sequence_source": "U24215 (Pseudomonas putida F1 cym and cmt operons; Eaton) 11702..11727, identical over 26 bp, inside the record's 'cmt operator' feature (11698..11732).",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Cumate makes the repressor CymR let go of this operator, which lets the promoter work.",
+      "value": {
+        "inducer": "cumate",
+        "repressor": "CymR",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:17083727",
+      "quote": "CymR was used to repress transcription from a mammalian promoter by binding an operator site (CuO) placed downstream of the initiation site. Addition of the inducer (cumate) to mammalian cells causes a change in the configuration of CymR such that it can no longer bind DNA and thus relieves repression",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_streptomyces",
+      "type": "host_range",
+      "says": "In Streptomyces, CymR and its operator CuO keep a CRISPR interference system off until cumate is added.",
+      "value": {
+        "hosts": ["Streptomyces"]
+      },
+      "paper": "pmid:37801665",
+      "quote": "In the absence of cumate, expression of sgRNA and dCas9 are tightly repressed by the binding of the repressor CymR to the cumate operator CuO located upstream of the genes for both sgRNA and dCas9.",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:17041156", "pmid:20562288", "pmid:17083727", "pmid:37801665"],
+  "bibliography": {
+    "pmid:17041156": {
+      "authors": "Choi YJ, Morel L, Bourque D, Mullick A, Massie B, Miguez CB",
+      "title": "Bestowing inducibility on the cloned methanol dehydrogenase promoter (PmxaF) of Methylobacterium extorquens by applying regulatory elements of Pseudomonas putida F1.",
+      "journal": "Appl Environ Microbiol. 2006;72(12):7723-7729",
+      "doi": "10.1128/aem.02002-06"
+    },
+    "pmid:20562288": {
+      "authors": "Choi YJ, Morel L, Le François T, Bourque D, Bourget L, Groleau D, Massie B, Míguez CB",
+      "title": "Novel, versatile, and tightly regulated expression system for Escherichia coli strains.",
+      "journal": "Appl Environ Microbiol. 2010;76(15):5058-66",
+      "doi": "10.1128/aem.00413-10"
+    },
+    "pmid:17083727": {
+      "authors": "Mullick A, Xu Y, Warren R, Koutroumanis M, Guilbault C, Broussau S, Malenfant F, Bourget L, Lamoureux L, Lo R, Caron AW, Pilotte A, Massie B",
+      "title": "The cumate gene-switch: a system for regulated expression in mammalian cells.",
+      "journal": "BMC Biotechnol. 2006;6:43",
+      "doi": "10.1186/1472-6750-6-43"
+    },
+    "pmid:37801665": {
+      "authors": "Bai C, van Wezel GP",
+      "title": "CUBIC: A Versatile Cumate-Based Inducible CRISPRi System in Streptomyces.",
+      "journal": "ACS Synth Biol. 2023;12(10):3143-3147",
+      "doi": "10.1021/acssynbio.3c00464"
+    }
+  }
+}

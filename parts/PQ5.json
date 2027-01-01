@@ -1,0 +1,161 @@
+{
+  "format": "2.0",
+  "slug": "PQ5",
+  "name": "PQ5",
+  "synonyms": ["PQ5 promoter", "cumate-inducible promoter PQ5"],
+  "description": "Bacterial promoter that you switch on with cumate, for sphingomonads and some other Alphaproteobacteria such as Caulobacter crescentus. The cell must also make the repressor CymR, which holds it down until cumate is added. Described by one lab so far, which found it essentially inactive in Agrobacterium tumefaciens.",
+  "type": "promoter",
+  "hosts": ["bacteria"],
+  "links": {
+    "component": ["CuO"],
+    "regulated_by": ["CymR"]
+  },
+  "genbank_type": "promoter",
+  "note": "A strong constitutive synthetic promoter, found in a genetic screen, combined with two cumate operators (CuO), one before the -35 and one after the -10. Different from PCymRC, which has another promoter core and closer operators.",
+  "role": "SO:0000167",
+  "records": ["GenBank:KF536588"],
+  "molecule": "DNA",
+  "sequence": "AACAAACAGACAATCTGGTCTGTTTGTACATGGTTGACGGATCGCCGCGAAGCCGCTAACTGCGCCGGTTAACAAACAGACAATCTGGTCTGTTTGTA",
+  "sequence_source": "KF536588 (expression vector pQF; Kaczmarczyk et al. 2013) 2443..2540, which the record annotates as PQ5, identical over 98 bp. Same bases in Addgene plasmid 48097 (2443..2540).",
+  "features": [
+    {
+      "name": "CuO",
+      "type": "protein_bind",
+      "start": 1,
+      "end": 27,
+      "bound_moiety": "CymR",
+      "note": "Cumate operator, as the catalog part CuO: copy 1 of 2.",
+      "role": "SO:0000057",
+      "papers": ["pmid:23995928"]
+    },
+    {
+      "name": "CuO",
+      "type": "protein_bind",
+      "start": 71,
+      "end": 97,
+      "bound_moiety": "CymR",
+      "note": "Cumate operator, as the catalog part CuO: copy 2 of 2.",
+      "role": "SO:0000057",
+      "papers": ["pmid:23995928"]
+    },
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 33,
+      "end": 39,
+      "regulatory_class": "minus_35_signal",
+      "note": "-35 box (TTGACG) as the authors annotate it in GenBank KF536588.",
+      "role": "SO:0000176",
+      "papers": ["pmid:23995928"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 56,
+      "end": 63,
+      "regulatory_class": "minus_10_signal",
+      "note": "-10 region (TAACTGC, 7 bases) as the authors annotate it in GenBank KF536588.",
+      "role": "SO:0000175",
+      "papers": ["pmid:23995928"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Cumate induces it quickly.",
+      "value": {
+        "inducer": "cumate",
+        "host": "sphingomonads",
+        "repressor": "CymR",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:23995928",
+      "quote": "The resulting promoter, termed PQ5, responds rapidly to the inducer cumate and shows a maximal induction ratio of 2 to 3 orders of magnitude in the different sphingomonads tested.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "induction_ratio",
+      "type": "dynamic_range",
+      "says": "In sphingomonads, cumate raises expression from PQ5 by up to 2 to 3 orders of magnitude.",
+      "value": {
+        "fold": "2 to 3 orders of magnitude",
+        "inducer": "cumate",
+        "hosts": "different sphingomonads"
+      },
+      "paper": "pmid:23995928",
+      "quote": "The resulting promoter, termed PQ5, responds rapidly to the inducer cumate and shows a maximal induction ratio of 2 to 3 orders of magnitude in the different sphingomonads tested.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "host_range",
+      "type": "host_range",
+      "says": "PQ5 also works in Caulobacter crescentus, Paracoccus denitrificans and Methylobacterium extorquens.",
+      "value": {
+        "hosts": ["Caulobacter crescentus", "Paracoccus denitrificans", "Methylobacterium extorquens"]
+      },
+      "paper": "pmid:23995928",
+      "quote": "Moreover, it was also functional in other Alphaproteobacteria, such as the model organisms Caulobacter crescentus, Paracoccus denitrificans, and Methylobacterium extorquens.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "other_hosts_induction",
+      "type": "dynamic_range",
+      "says": "In Caulobacter crescentus, Paracoccus denitrificans and Methylobacterium extorquens, cumate raised expression from PQ5 about 1,000- to 5,000-fold.",
+      "value": {
+        "fold": "about 1,000 to 5,000",
+        "inducer": "cumate",
+        "hosts": ["Caulobacter crescentus", "Paracoccus denitrificans", "Methylobacterium extorquens"]
+      },
+      "paper": "pmid:23995928",
+      "quote": "the promoter was inducible in the other species tested with induction ratios of approximately 1,000- to 5,000-fold",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "second-reader",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "inactive_agrobacterium",
+      "type": "host_range",
+      "says": "PQ5 is essentially inactive in Agrobacterium tumefaciens, with or without cumate.",
+      "value": {
+        "not_in": ["Agrobacterium tumefaciens"],
+        "activity": "<2 Miller units with or without cumate"
+      },
+      "paper": "pmid:23995928",
+      "quote": "PQ5 was essentially inactive in A. tumefaciens (<2 Miller units with or without cumate; data not shown)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "second-reader",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:23995928"],
+  "bibliography": {
+    "pmid:23995928": {
+      "authors": "Kaczmarczyk A, Vorholt JA, Francez-Charlot A",
+      "title": "Cumate-inducible gene expression system for sphingomonads and other Alphaproteobacteria.",
+      "journal": "Appl Environ Microbiol. 2013;79(21):6795-802",
+      "doi": "10.1128/aem.02296-13"
+    }
+  }
+}

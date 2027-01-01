@@ -1,0 +1,157 @@
+{
+  "format": "2.0",
+  "slug": "V5_tag",
+  "name": "V5 tag",
+  "synonyms": ["V5_tag", "V5 epitope", "Pk-tag", "Pk tag", "Pk epitope", "GKPIPNPLLGLDST"],
+  "description": "Epitope tag from simian virus 5, for detecting and purifying proteins with an antibody such as SV5-Pk1. On the cell surface it resists trypsin, but Accutase and papain cut it within minutes. Chemical fixation weakens its recognition by SV5-Pk1.",
+  "type": "tag",
+  "subtypes": ["epitope", "purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "14-aa epitope tag GKPIPNPLLGLDST derived from residues 95–108 of the Parainfluenza virus 5 / Simian virus 5 (PIV5/SV5) phosphoprotein (P/V protein; UniProt P11208). Recognized by the SV5-Pk1 (Pk) monoclonal antibody. Also known as the Pk tag or V5 epitope.",
+  "role": "SO:0000417",
+  "papers": ["pmid:1372038", "pmid:1713260", "pmid:2445904", "pmid:7504859", "pmid:40723447", "pmid:39786361"],
+  "molecule": "protein",
+  "sequence": "GKPIPNPLLGLDST",
+  "sequence_source": "UniProt:P11208 (PHOSP_PIV5, Parainfluenza virus 5 strain W3 phosphoprotein, Swiss-Prot reviewed), residues 95–108 (GKPIPNPLLGLDST), identical over 14 aa.",
+  "statements": [
+    {
+      "id": "portable_tag__v2",
+      "type": "application",
+      "says": "The 14-aa SV5 P/V oligopeptide keeps its antigenicity when attached to the C terminus of foreign proteins (SIV p27, SIV gp110 and GST), so an anti-tag monoclonal antibody can capture them on a solid matrix.",
+      "value": {
+        "application": "antibody capture",
+        "tag_length_aa": 14,
+        "position_validated": "C-terminal fusion",
+        "fusions_tested": ["SIV p27", "SIV gp110", "GST"]
+      },
+      "paper": "pmid:1372038",
+      "quote": "We show that a 14-amino acid oligopeptide, present in the phospho (P) and V proteins of simian virus 5 (SV5), retains its antigenicity when attached to the C terminus of three 'foreign' proteins [p27 and gp110 of simian immunodeficiency virus (SIV) and glutathione S-transferase] such that these proteins can be incorporated into SMAA complexes using a monoclonal antibody (MAb) that was originally raised against the native SV5 P and V proteins.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "affinity_binding__v2",
+      "type": "binding_affinity",
+      "says": "SV5-Pk1 recognises the core motif PNPLL of the V5 tag",
+      "value": {
+        "binder": "SV5-Pk1",
+        "binder_type": "monoclonal antibody (mouse IgG2a)",
+        "core_motif": "PNPLL"
+      },
+      "paper": "pmid:40723447",
+      "quote": "the monoclonal mouse IgG2a antibody SV5-Pk1 (mu_SV5-Pk1), which exhibits an affinity of ~20 pM and recognizes the core motif PNPLL [9].",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "trypsin_resistance__v2",
+      "type": "conditions",
+      "says": "On cells, the V5 tag proved resistant to trypsin (no arginine, and its only lysine precedes a proline), but Accutase and papain cleaved it within 5 minutes",
+      "value": {
+        "property": "trypsin resistance",
+        "basis": "no Arg; single Lys followed by Pro",
+        "cleaved_by": ["Accutase", "papain"],
+        "tested_on": "cell-surface reporter protein on Jurkat cells"
+      },
+      "paper": "pmid:40723447",
+      "quote": "As demonstrated in this study, the V5 tag proved to be resistant to trypsin, as expected from its sequence, which lacks arginine residues and exhibits only one lysine residue preceding the imino acid proline [...] Accutase and papain cleaved the V5 tag quantitatively already at short incubation times ≤ 5 min.",
+      "section": "discussion; results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "detection_applications__v2",
+      "type": "application",
+      "says": "The V5 tag has been used to detect cells in FFPE mouse tissue by immunohistochemistry; chemical fixation reduces its recognition by the mouse antibody SV5-Pk1",
+      "value": {
+        "applications": ["immunohistochemistry (FFPE mouse tissue)"],
+        "caveat": "chemical fixation reduces recognition by SV5-Pk1"
+      },
+      "paper": "pmid:40723447",
+      "quote": "Immunohistochemistry (IHC) on formalin-fixed paraffin-embedded (FFPE) mouse tissue samples was performed to sensitively detect cells in tissue. [...] we observed that chemical fixation reduces the recognition of the V5 tag by the mu_SV5Pk1 antibody",
+      "section": "abstract; discussion",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "humanized_binder__v2",
+      "type": "binding_affinity",
+      "says": "The humanized anti-V5 antibody hu_SV5-Pk1 (Hu6) binds the V5 tag with KD 572 pM by SPR, similar to the parental mouse antibody SV5-Pk1 (441 pM).",
+      "value": {
+        "binder": "hu_SV5-Pk1 (Hu6)",
+        "binder_type": "humanized monoclonal antibody",
+        "KD": "572 pM",
+        "KD_mouse_SV5-Pk1": "441 pM",
+        "method": "SPR"
+      },
+      "paper": "pmid:39786361",
+      "quote": "The highest affinity antibody (Hu6=hu_SV5-Pk1 [6]; KD=572 pM; koff=2.74×10−4 s−1 M−1; kon=4.79×105 s−1), which was characterized by the slowest koff rate, showed binding kinetics similar to the original mouse anti-V5 antibody (SV5-Pk1; KD=441 pM; koff=6.79×10−4 s−1; kon=1.54×106 s−1 M−1).",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:1372038", "pmid:1713260", "pmid:2445904", "pmid:7504859", "pmid:40723447", "pmid:39786361", "pmid:19243080"],
+  "bibliography": {
+    "pmid:1372038": {
+      "authors": "Hanke T, Szawlowski P, Randall RE",
+      "title": "Construction of solid matrix-antibody-antigen complexes containing simian immunodeficiency virus p27 using tag-specific monoclonal antibody and tag-linked antigen.",
+      "journal": "J Gen Virol (1992)",
+      "doi": "10.1099/0022-1317-73-3-653"
+    },
+    "pmid:1713260": {
+      "authors": "Southern JA, Young DF, Heaney F, Baumgärtner WK, Randall RE",
+      "title": "Identification of an epitope on the P and V proteins of simian virus 5 that distinguishes between two isolates with different biological characteristics.",
+      "journal": "J Gen Virol (1991)",
+      "doi": "10.1099/0022-1317-72-7-1551"
+    },
+    "pmid:2445904": {
+      "authors": "Randall RE, Young DF, Goswami KK, Russell WC",
+      "title": "Isolation and characterization of monoclonal antibodies to simian virus 5 and their use in revealing antigenic differences between human, canine and simian isolates.",
+      "journal": "J Gen Virol (1987)",
+      "doi": "10.1099/0022-1317-68-11-2769"
+    },
+    "pmid:7504859": {
+      "authors": "Randall RE, Hanke T, Young D, Southern JA",
+      "title": "Two-tag purification of recombinant proteins for the construction of solid matrix-antibody-antigen (SMAA) complexes as vaccines.",
+      "journal": "Vaccine (1993)",
+      "doi": "10.1016/0264-410x(93)90050-8"
+    },
+    "pmid:40723447": {
+      "authors": "Fritschle K, Mielke M, Seelbach OJ, Mühlthaler U, Živanić M, Bozoglu T, Dötsch S, Warmuth L, Busch DH, Skerra A, Kupatt C, Weber WA, Randall RE, Steiger K, Morath V",
+      "title": "The V5-Epitope Tag for Cell Engineering and Its Use in Immunohistochemistry and Quantitative Flow Cytometry.",
+      "journal": "Biology (Basel) (2025)",
+      "doi": "10.3390/biology14070890"
+    },
+    "pmid:39786361": {
+      "authors": "Randall RE, Young D, Pisliakova M, Andrejeva J, West L, Rossler L, Morath V, Hughes D, Goodbourn S",
+      "title": "Single-cycle parainfluenza virus type 5 vectors for producing recombinant proteins, including a humanized anti-V5 tag antibody.",
+      "journal": "J Gen Virol (2025)",
+      "doi": "10.1099/jgv.0.002061"
+    },
+    "pmid:19243080": {
+      "authors": "Funakoshi M, Hochstrasser M",
+      "title": "Small epitope-linker modules for PCR-based C-terminal tagging in Saccharomyces cerevisiae.",
+      "journal": "Yeast. 2009;26(3):185-92",
+      "doi": "10.1002/yea.1658"
+    }
+  }
+}

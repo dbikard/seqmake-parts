@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "HA",
+  "name": "HA",
+  "synonyms": ["HA", "HA tag", "HA-tag", "hemagglutinin tag", "HA epitope", "influenza HA epitope", "YPYDVPDYA"],
+  "description": "Short tag from the flu virus protein hemagglutinin, for detecting or purifying a protein with anti-HA antibodies such as 12CA5. In cells undergoing apoptosis the tag can be cut, and the antibodies then no longer see it.",
+  "type": "tag",
+  "subtypes": ["epitope", "purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Nine-residue immunodominant epitope tag YPYDVPDYA derived from influenza A hemagglutinin (H3N2 strain A/Aichi/2/1968, UniProt P03437 residues 114-122). Widely used for immunoprecipitation, western blotting, and affinity purification via anti-HA antibodies (e.g., 12CA5). Note: the tag is cleaved and loses immunoreactivity during apoptosis.",
+  "role": "SO:0000417",
+  "papers": ["pmid:6204768", "pmid:2455217", "pmid:17264856"],
+  "molecule": "protein",
+  "sequence": "YPYDVPDYA",
+  "sequence_source": "UniProt P03437 (HEMA_I68A0, Hemagglutinin, Influenza A virus strain A/Aichi/2/1968 H3N2; Swiss-Prot reviewed), residues 114-122, identical over 9 aa",
+  "statements": [
+    {
+      "id": "caspase_cleavage_limitation",
+      "type": "caveat",
+      "says": "The HA tag is cleaved and loses immunoreactivity during apoptosis; the data suggest that caspase 3/7 cuts it",
+      "value": {
+        "proteases": ["caspase 3/7 (suggested)"],
+        "consequence": "loss of immunoreactivity",
+        "context": "apoptosis"
+      },
+      "paper": "pmid:17264856",
+      "quote": "The HA tag is cleaved and loses immunoreactivity during apoptosis ... Altogether, these data suggested that release of GFP from the plasma membrane could result from a direct proteolytic cleavage of SNAP-25–HA-GFP by caspase 3/7.",
+      "section": "title; publisher preview",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "epitope_origin",
+      "type": "origin",
+      "says": "YPYDVPDYA is residues 114-122 of the hemagglutinin precursor of influenza A virus strain A/Aichi/2/1968 (H3N2) (UniProt P03437)",
+      "value": {
+        "source_organism": "Influenza A virus strain A/Aichi/2/1968 H3N2",
+        "source_protein": "Hemagglutinin",
+        "source_residues": "114-122",
+        "uniprot": "P03437"
+      },
+      "quote": "Influenza A virus (strain A/Aichi/2/1968 H3N2).",
+      "section": "record",
+      "url": "https://www.uniprot.org/uniprotkb/P03437/entry",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "epitope_detection__v2",
+      "type": "antibody_recognition",
+      "says": "The monoclonal antibody 12CA5 recognises the HA tag (YPYDVPDYA)",
+      "value": {
+        "function": "epitope_tag",
+        "antibody": "12CA5"
+      },
+      "paper": "pmid:9526035",
+      "quote": "These chimeras were tagged at the N-terminus with hemagglutinin (HA) epitope (YPYDVPDYA), which can be recognized by the monoclonal antibody 12CA5",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:6204768", "pmid:2455217", "pmid:17264856", "pmid:9526035"],
+  "bibliography": {
+    "pmid:6204768": {
+      "authors": "Wilson IA, Niman HL, Houghten RA, Cherenson AR, Connolly ML, Lerner RA",
+      "title": "The structure of an antigenic determinant in a protein.",
+      "journal": "Cell. 1984;37(3):767-78",
+      "doi": "10.1016/0092-8674(84)90412-4"
+    },
+    "pmid:2455217": {
+      "authors": "Field J, Nikawa J, Broek D, MacDonald B, Rodgers L, Wilson IA, Lerner RA, Wigler M",
+      "title": "Purification of a RAS-responsive adenylyl cyclase complex from Saccharomyces cerevisiae by use of an epitope addition method.",
+      "journal": "Molecular and Cellular Biology (1988)",
+      "doi": "10.1128/mcb.8.5.2159-2165.1988"
+    },
+    "pmid:17264856": {
+      "authors": "Schembri L, Dalibart R, Tomasello F, Legembre P, Ichas F, De Giorgi F",
+      "title": "The HA tag is cleaved and loses immunoreactivity during apoptosis.",
+      "journal": "Nature Methods (2007)",
+      "doi": "10.1038/nmeth0207-107"
+    },
+    "pmid:9526035": {
+      "authors": "Afify EA, Law PY, Riedl M, Elde R, Loh HH",
+      "title": "Role of carboxyl terminus of mu-and delta-opioid receptor in agonist-induced down-regulation.",
+      "journal": "Brain Res Mol Brain Res. 1998;54(1):24-34",
+      "doi": "10.1016/s0169-328x(97)00315-x"
+    }
+  }
+}

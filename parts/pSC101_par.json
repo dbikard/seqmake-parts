@@ -1,0 +1,84 @@
+{
+  "format": "2.0",
+  "slug": "pSC101_par",
+  "name": "pSC101 par",
+  "synonyms": ["par (pSC101)", "pSC101 partition locus", "pSC101 par locus"],
+  "description": "Partition site of plasmid pSC101, found next to the origin on low-copy vectors. It keeps the plasmid from being lost as cells divide, and works only on the plasmid that carries it. DNA gyrase binds to it; it is not an origin of replication.",
+  "type": "partition",
+  "hosts": ["e_coli"],
+  "genbank_type": "protein_bind",
+  "note": "The par locus was mapped on a 375 bp EcoRI-AvaI fragment (M12801, pSC101 bases 4524-4892). A deletion of 69 bp from the EcoRI side kept the plasmid stable, deletions of 199 to 251 bp did not (Kalla and Gustafsson 1984); the part starts after those 69 bp, to within a few bases, and ends with the fragment.",
+  "bound_moiety": "DNA gyrase",
+  "role": "SO:0000410",
+  "records": ["GenBank:NC_002056", "GenBank:M12801"],
+  "molecule": "DNA",
+  "sequence": "AATGACCTGTCACGGGATAATCCGAAGTGGTCAGACTGGAAAATCAGAGGGCAGGAACTGCTGAACAGCAAAAAGTCAGATAGCACCACATAGCAGACCCGCCATAAAACGCCCTGAGAAGCCCGTGACGGGCTTTTCTTGTATTATGGGTAGTTTCCTTGCATGAATCCATAAAAGGCGCCTGTAGTGCCATTTACCCCCATTCACTGCCAGAGCCGTGAGCGCAGCGAACTGAATGTCACGAAAAAGACAGCGACTCAGGTGCCTGATGGTCGGAGACAAAAGGAATATTCAGCGATTTGCCCG",
+  "sequence_source": "NC_002056 (plasmid pSC101, complete sequence) 4587..4892, 306 bp. The par record M12801 covers the same span and reads one base less at two places.",
+  "statements": [
+    {
+      "id": "stability",
+      "type": "sequence_feature",
+      "says": "In the 375 bp par fragment, deleting 69 bp from the EcoRI end does not impair plasmid stability; deleting 199 to 251 bp makes the plasmid unstable.",
+      "value": {
+        "tolerated_deletion_bp": 69,
+        "unstable_deletion_bp": "199-251"
+      },
+      "paper": "pmid:6090432",
+      "quote": "One of the deletions extended 69 base pairs from the EcoRI site without impairing plasmid stability. The other five deletions caused the plasmid to be unstable and extended 199 to 251 base pairs from the EcoRI site.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "gyrase",
+      "type": "mechanism",
+      "says": "par is a specific binding site for DNA gyrase.",
+      "value": {
+        "binds": "DNA gyrase",
+        "relative_affinity": "40-fold over nonspecific DNA"
+      },
+      "paper": "pmid:2844527",
+      "quote": "gyrase has a 40-fold higher affinity for the 100-bp par sequence than for nonspecific DNA",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:6090432", "pmid:2844527", "pmid:6357952", "pmid:7899092", "pmid:6248248"],
+  "bibliography": {
+    "pmid:6090432": {
+      "authors": "Kalla SR, Gustafsson P",
+      "title": "In vitro deletions in the partition locus of plasmid pSC101.",
+      "journal": "J Bacteriol. 1984;160(1):434-7",
+      "doi": "10.1128/jb.160.1.434-437.1984"
+    },
+    "pmid:2844527": {
+      "authors": "Wahle E, Kornberg A",
+      "title": "The partition locus of plasmid pSC101 is a specific binding site for DNA gyrase.",
+      "journal": "EMBO J. 1988;7(6):1889-95",
+      "doi": "10.1002/j.1460-2075.1988.tb03022.x"
+    },
+    "pmid:6357952": {
+      "authors": "Miller CA, Tucker WT, Meacock PA, Gustafsson P, Cohen SN",
+      "title": "Nucleotide sequence of the partition locus of Escherichia coli plasmid pSC101.",
+      "journal": "Gene. 1983;24(2-3):309-15",
+      "doi": "10.1016/0378-1119(83)90091-4"
+    },
+    "pmid:7899092": {
+      "authors": "Conley DL, Cohen SN",
+      "title": "Effects of the pSC101 partition (par) locus on in vivo DNA supercoiling near the plasmid replication origin.",
+      "journal": "Nucleic Acids Res. 1995;23(4):701-7",
+      "doi": "10.1093/nar/23.4.701"
+    },
+    "pmid:6248248": {
+      "authors": "Meacock PA, Cohen SN",
+      "title": "Partitioning of bacterial plasmids during cell division: a cis-acting locus that accomplishes stable plasmid inheritance.",
+      "journal": "Cell. 1980;20(2):529-42",
+      "doi": "10.1016/0092-8674(80)90639-x"
+    }
+  }
+}

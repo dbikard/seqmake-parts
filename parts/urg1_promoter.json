@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "urg1_promoter",
+  "name": "urg1 promoter (S. pombe)",
+  "synonyms": ["Purg1", "uracil-inducible promoter urg1"],
+  "description": "Promoter from fission yeast (Schizosaccharomyces pombe) that uracil in the medium switches on within half an hour, much faster than the nmt1 promoter. Without uracil it still leaks, and more so away from its own place in the genome.",
+  "type": "promoter",
+  "hosts": ["yeast"],
+  "genbank_type": "promoter",
+  "role": "SO:0000167",
+  "records": ["GenBank:EU689038.1"],
+  "papers": ["pmid:18197241", "pmid:18729046"],
+  "molecule": "DNA",
+  "sequence": "CTCGATTAGCGTGACACGGATTATTATTTTTATATCCTACGTAAAAAAGAATTTCGAACTAGAATGTGTGGCAAACGCCTTCACTACTGACTATTACGAATTGTATAAATACAAAGCCGTGGAAATAGAAACCATCTTTTCGATCGTTCTTTGAATACTTGTAAGAATGATGTTCTATTCTTTTCCTGTAAATGGGAATATTTGCTTACTGACATCAACCAATTCCAATTGTTTACATTACAAAAAAATTTTTTTTCTTCTAAACAATGACTTGCGTCGGCTATTGCCCGCGGTAGCGCCGCTCGAGAACATGCGTGCACGACCCTTCCCCGCGACTTCGTAAGGTCTAAGAAGGCGCAACGATGTAAACAAGGTATTGTTTTCGGTTCGCTGACGAGGAAGTGCCCGCGGCAAGTCCGCGTGGTATCTGGTATCATGCGAGCTAGCGCTTTCATTGATAGTATCTGGAAGGCTATAAATAAGGGAGGAAATCCATACGGTTCAACATCAATTGCAAAGGTTTCATTCATTACTTTAGCTGCCTTACTCAATTCACTTTGTTTAAAGGCTAATTTTGTGAAACGAATTTCTTTCTACCCATTGAACATTCGTTTGTCATTTTTCTTGTTGTTTTACTTATCCGTTTTCTTCAATTACTAAATTAGAACTAATTCAATATGCTTGCCACTGAACAAAG",
+  "sequence_source": "GenBank EU689038.1 (S. pombe FLAG-tagging vector with the urg1 promoter; 2008) 3870..4566, identical over 697 bp. Same bases in the S. pombe 972 genome, NC_003424.3.",
+  "statements": [
+    {
+      "id": "speed",
+      "type": "inducer",
+      "says": "In Schizosaccharomyces pombe the transcript peaks within 30 minutes after uracil is added and falls as fast after it is removed.",
+      "value": {
+        "inducer": "uracil"
+      },
+      "paper": "pmid:18197241",
+      "quote": "Maximal Purg1-pom1 induction was reached within 10 minutes, which was ∼2.2-fold higher than pom1 expression levels driven from its own promoter",
+      "section": "Results and Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "strength",
+      "type": "strength",
+      "says": "Switched on or off, it gives less transcript than the full nmt1 promoter and more than nmt81.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "nmt1 promoter",
+            "is": "weaker"
+          },
+          {
+            "name": "nmt81 promoter",
+            "is": "stronger"
+          }
+        ],
+        "host": "Schizosaccharomyces pombe",
+        "readout": "transcript"
+      },
+      "paper": "pmid:18197241",
+      "quote": "Under induced conditions, Purg1-pom1 was ∼3.5-fold more expressed than P81nmt-pom1 but ∼3.5-fold lower expressed than P3nmt1-pom1.",
+      "section": "Results and Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "leak",
+      "type": "caveat",
+      "says": "Without uracil it still leaks; away from its own locus in Schizosaccharomyces pombe it leaks more.",
+      "paper": "pmid:24376751",
+      "quote": "attempts to reproduce this ectopically resulted in a significant increase in \"OFF-state\" transcription, severely limiting the dynamic range",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:18197241", "pmid:18729046", "pmid:24376751"],
+  "bibliography": {
+    "pmid:18197241": {
+      "authors": "Watt S, Mata J, López-Maury L, Marguerat S, Burns G, Bähler J",
+      "title": "urg1: a uracil-regulatable promoter system for fission yeast with short induction and repression times.",
+      "journal": "PLoS One. 2008;3(1):e1428",
+      "doi": "10.1371/journal.pone.0001428"
+    },
+    "pmid:18729046": {
+      "authors": "Noguchi C, Garabedian MV, Malik M, Noguchi E",
+      "title": "A vector system for genomic FLAG epitope-tagging in Schizosaccharomyces pombe.",
+      "journal": "Biotechnol J. 2008;3(9-10):1280-5",
+      "doi": "10.1002/biot.200800140"
+    },
+    "pmid:24376751": {
+      "authors": "Watson AT, Daigaku Y, Mohebi S, Etheridge TJ, Chahwan C, Murray JM, Carr AM",
+      "title": "Optimisation of the Schizosaccharomyces pombe urg1 expression system.",
+      "journal": "PLoS One. 2013;8(12):e83800",
+      "doi": "10.1371/journal.pone.0083800"
+    }
+  }
+}

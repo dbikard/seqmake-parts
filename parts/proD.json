@@ -1,0 +1,103 @@
+{
+  "format": "2.0",
+  "slug": "proD",
+  "name": "proD promoter",
+  "synonyms": ["proD", "insulated promoter proD", "PproD"],
+  "description": "Strong promoter for E. coli that is always on. It comes with fixed sequences before and after the promoter core, so that its strength depends less on what you clone next to it. Add your own ribosome binding site behind it.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "genbank_type": "promoter",
+  "note": "Published without the BioBrick scars on either side. The same paper describes the weaker proA, proB and proC, which differ from it only in the -10 box (TAGGCT, TAATAT and TATGAT); vectors carry these too.",
+  "role": "SO:0000167",
+  "records": ["GenBank:OR829912"],
+  "molecule": "DNA",
+  "sequence": "CACAGCTAACACCACGTCGTCCCTATCTGCTGCCCTAGGTCTATGAGTGGTTGCTGGATAACTTTACGGGCATGCATAAGGCTCGTATAATATATTCAGGGAGACCACAACGGTTTCCCTCTACAAATAATTTTGTTTAACTTT",
+  "sequence_source": "OR829912 (cloning vector pDSG488) complement(831..974), identical over 144 bp; the same bases as the proD sequence printed by Davis et al. 2011 (PMID 20843779). The patent records MP801549 and PD314136 have T for the A at base 104.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 62,
+      "end": 68,
+      "note": "-35 box as given by the authors.",
+      "evidence": "experimental",
+      "regulatory_class": "minus_35_signal",
+      "role": "SO:0000176",
+      "papers": ["pmid:20843779"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 85,
+      "end": 91,
+      "note": "-10 box as given by the authors.",
+      "evidence": "experimental",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175",
+      "papers": ["pmid:20843779"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism-1",
+      "type": "mechanism",
+      "says": "The insulated promoters of the series span positions -105 to +55.",
+      "paper": "pmid:20843779",
+      "quote": "These ‘insulated’ promoter cassettes extend from position −105 to +55",
+      "section": "Introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "regulation-2",
+      "type": "constitutive",
+      "says": "In Escherichia coli the series is constitutive, of graded strength, and mostly predictable in different sequence contexts, though proD gave less than expected with dsRed.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:20843779",
+      "quote": "For the strongest promoter tested, proD, we saw decreased relative activity when driving production of dsRed",
+      "section": "Results, Promoter activity when driving disparate open reading frames",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "strength-3",
+      "type": "strength",
+      "says": "In E. coli DH5alpha, proD is the reference (1.000) against which the others were measured; the minimal promoter J23101 gave 0.345.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "J23101 minimal promoter",
+            "times": "about 2.9"
+          }
+        ],
+        "host": "Escherichia coli DH5alpha",
+        "readout": "GFP"
+      },
+      "paper": "pmid:20843779",
+      "quote": "j23101 tttaca tattat 0.345",
+      "section": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:20843779"],
+  "bibliography": {
+    "pmid:20843779": {
+      "authors": "Davis JH, Rubin AJ, Sauer RT",
+      "title": "Design, construction and characterization of a set of insulated bacterial promoters.",
+      "journal": "Nucleic Acids Res. 2011;39(3):1131-41",
+      "doi": "10.1093/nar/gkq810"
+    }
+  }
+}

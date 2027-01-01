@@ -1,0 +1,89 @@
+{
+  "format": "2.0",
+  "slug": "PJExD",
+  "name": "PJExD",
+  "synonyms": ["Jungle Express promoter PJExD", "PJEx promoter D"],
+  "description": "Strong bacterial promoter of the Jungle Express system that you switch on with a very small amount of the dye crystal violet. The repressor EilR keeps it off until then, so the cell must also make EilR. It is very tight in E. coli and Pseudomonas putida.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "component": ["eilO"],
+    "regulated_by": ["EilR"]
+  },
+  "genbank_type": "promoter",
+  "note": "Built from the PD/E20 promoter of phage T5, with a shortened eilO in the spacer and a whole one at the start site.",
+  "role": "SO:0000167",
+  "records": ["GenBank:PP068195"],
+  "molecule": "DNA",
+  "sequence": "AAAAAACTGCAAAAAATAGTTTGACAGGACACGTGTCCAACTTTAAGATGTACCCAAAGTTGGACACGTGTCCAACTTT",
+  "sequence_source": "GenBank PP068195 (vector pTn7-19-gE-PJExD-G) 988..1066, identical over 79 bp, annotated there as a promoter.",
+  "features": [
+    {
+      "name": "eilO",
+      "type": "protein_bind",
+      "start": 55,
+      "end": 79,
+      "note": "EilR operator, as the catalog part eilO, at the transcription start.",
+      "bound_moiety": "EilR",
+      "role": "SO:0000057",
+      "papers": ["pmid:30190458"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "One micromolar crystal violet switches the promoters on over four orders of magnitude in E. coli.",
+      "value": {
+        "inducer": "crystal violet"
+      },
+      "paper": "pmid:30190458",
+      "quote": "In E. coli, the engineered promoters exhibit minimal basal transcription and are inducible over four orders of magnitude by 1 µM crystal violet",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "levels",
+      "type": "leakiness",
+      "says": "In E. coli and P. putida, PJExD had the lowest basal activity and very high expression when induced.",
+      "paper": "pmid:30190458",
+      "quote": "In the gamma-proteobacteria P. putida and E. coli, PJExD exhibited the lowest basal activity and very high levels of expression in its induced state",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "Beyond E. coli the system works in Pseudomonas putida, Sinorhizobium meliloti and Caulobacter crescentus.",
+      "value": {
+        "hosts": ["Pseudomonas putida", "Sinorhizobium meliloti", "Caulobacter crescentus"],
+        "repressor": "EilR"
+      },
+      "paper": "pmid:30190458",
+      "quote": "we introduced the unmodified cassette comprising eilR and the suite of PJEx promoters into three non-enteric model proteobacteria: the metabolically versatile soil bacterium Pseudomonas putida KT244036; the N2-fixing plant symbiont Sinorhizobium meliloti Rm102137; and the aquatic oligotroph Caulobacter crescentus NA100038. In each of these hosts, EilR maintained its repressing capability and CV induced all of the examined promoters",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:30190458"],
+  "bibliography": {
+    "pmid:30190458": {
+      "authors": "Ruegg TL, Pereira JH, Chen JC, DeGiovanni A, Novichkov P, Mutalik VK, Tomaleri GP, Singer SW, Hillson NJ, Simmons BA, Adams PD, Thelen MP",
+      "title": "Jungle Express is a versatile repressor system for tight transcriptional control.",
+      "journal": "Nat Commun. 2018;9(1):3617",
+      "doi": "10.1038/s41467-018-05857-3"
+    }
+  }
+}

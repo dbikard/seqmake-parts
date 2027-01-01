@@ -1,0 +1,105 @@
+{
+  "format": "2.0",
+  "slug": "Tol1_left_end",
+  "name": "Tol1 left end",
+  "synonyms": ["Tol1 L", "Tol1 5' end"],
+  "description": "Left end of the Tol1 transposon of the medaka fish, used to make transgenic zebrafish. Your cargo goes between this end and the right end, and Tol1 transposase, supplied separately, inserts it into the genome. Tol1 works independently of Tol2.",
+  "type": "transposon",
+  "hosts": ["zebrafish", "mammalian"],
+  "links": {
+    "cognate": ["Tol1_right_end"]
+  },
+  "genbank_type": "mobile_element",
+  "note": "The left end as most Tol1 vectors carry it, 155 bp: one T and one A fewer than the 157 bp of the natural element that Koga et al. (2007) found sufficient.",
+  "mobile_element_type": "transposon:Tol1",
+  "role": "SO:0000101",
+  "molecule": "DNA",
+  "sequence": "CAGTAGCGGTTCTAGGCACGGGCCGTCCGGGCGGTGGCCTGGGGCGGAAAACTGAAGGGGGGCGGCACCGGCGGCTCAGCCCTTGTAATATATTATATGCACCACTATTGGTTTACTTATGTCACAGTTTGTAAGTTTGTAACAGCCTGAACCTG",
+  "sequence_source": "Addgene 124236 (pTol1-UAS:GtACR2-tdTomato) 255..409, identical over 155 bp; also Addgene 238409 and 191502.",
+  "closest_deposit": "D42062 (medaka transposon Tol1-tyr; Koga et al. 1995) 1..157: one more T beside part positions 83-84 and one more A beside position 95.",
+  "features": [
+    {
+      "name": "Tol1 terminal inverted repeat (left)",
+      "type": "repeat_region",
+      "start": 0,
+      "end": 14,
+      "note": "The 14 bp repeat at the end of the element.",
+      "rpt_type": ["inverted", "terminal"],
+      "role": "SO:0000481",
+      "papers": ["pmid:8552044"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "minimal_ends",
+      "type": "sequence_feature",
+      "says": "A Tol1 element cut down to a 157 bp left end and a 106 bp right end still jumps with full efficiency.",
+      "value": {
+        "left_bp": 157,
+        "right_bp": 106
+      },
+      "paper": "pmid:17975703",
+      "quote": "a Tol1 element consisting of 157-bp left- and 106-bp right-terminal regions could be transposed without a loss of transposition efficiency",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "capacity",
+      "type": "application",
+      "says": "Tol1 can carry about 22 kb, at about one fifth of the efficiency of a 2 kb element.",
+      "value": {
+        "length_kb": 22.1,
+        "relative_frequency": "about 1/5 of a 2.1 kb element"
+      },
+      "paper": "pmid:17975703",
+      "quote": "The longest Tol1 element we examined measured 22.1 kb, and its transposition frequency was approximately one fifth that of a 2.1-kb element.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "tol2_independent",
+      "type": "mechanism",
+      "says": "Tol1 and its transposase work independently of Tol2.",
+      "value": {
+        "independent_of": "Tol2"
+      },
+      "paper": "pmid:18729212",
+      "quote": "We also observed functional independence of the Tol1 transposase-substrate system from that of Tol2, another medaka-derived transposon.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:17975703", "pmid:18729212", "pmid:17554475", "pmid:8552044"],
+  "bibliography": {
+    "pmid:17975703": {
+      "authors": "Koga A, Higashide I, Hori H, Wakamatsu Y, Kyono-Hamaguchi Y, Hamaguchi S",
+      "title": "The Tol1 element of medaka fish is transposed with only terminal regions and can deliver large DNA fragments into the chromosomes.",
+      "journal": "J Hum Genet. 2007;52(12):1026-1030",
+      "doi": "10.1007/s10038-007-0213-7"
+    },
+    "pmid:18729212": {
+      "authors": "Koga A, Cheah FS, Hamaguchi S, Yeo GH, Chong SS",
+      "title": "Germline transgenesis of zebrafish using the medaka Tol1 transposon system.",
+      "journal": "Dev Dyn. 2008;237(9):2466-74",
+      "doi": "10.1002/dvdy.21688"
+    },
+    "pmid:17554475": {
+      "authors": "Koga A, Shimada A, Kuroki T, Hori H, Kusumi J, Kyono-Hamaguchi Y, Hamaguchi S",
+      "title": "The Tol1 transposable element of the medaka fish moves in human and mouse cells.",
+      "journal": "J Hum Genet. 2007;52(7):628-635",
+      "doi": "10.1007/s10038-007-0161-2"
+    },
+    "pmid:8552044": {
+      "authors": "Koga A, Inagaki H, Bessho Y, Hori H",
+      "title": "Insertion of a novel transposable element in the tyrosinase gene is responsible for an albino mutation in the medaka fish, Oryzias latipes.",
+      "journal": "Mol Gen Genet. 1995;249(4):400-5",
+      "doi": "10.1007/bf00287101"
+    }
+  }
+}

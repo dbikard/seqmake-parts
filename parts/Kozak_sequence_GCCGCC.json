@@ -1,0 +1,80 @@
+{
+  "format": "2.0",
+  "slug": "Kozak_sequence_GCCGCC",
+  "name": "Kozak sequence (GCCGCC)",
+  "description": "Kozak sequence with a G instead of an A three bases before the start codon, for translation in vertebrate cells. Both bases fit the Kozak consensus, but A is the more common one in vertebrate mRNAs.",
+  "type": "rbs_utr",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["Kozak_sequence"]
+  },
+  "genbank_type": "RBS",
+  "note": "Positions -6 to +4 (GCCGCC ATG G) of the consensus GCCRCCATGG, with G at -3.",
+  "anchor": "start_codon:-6",
+  "role": "SO:0000139",
+  "molecule": "DNA",
+  "sequence": "GCCGCCATGG",
+  "sequence_source": "Kozak 1987 (PMID 3313277), abstract: the vertebrate consensus (GCC)GCCA/GCCATGG; this part is its -6 to +4 span read with G at -3. A consensus, not bases taken from a deposited record.",
+  "features": [
+    {
+      "name": "base G4 (A in Kozak sequence)",
+      "type": "misc_feature",
+      "start": 3,
+      "end": 4,
+      "note": "G here, A in Kozak sequence."
+    }
+  ],
+  "statements": [
+    {
+      "id": "function",
+      "type": "mechanism",
+      "says": "This form fits (GCC)GCC(A/G)CCAUGG, the context reported as optimal for initiation from mutagenesis of a preproinsulin gene.",
+      "value": {
+        "function": "translation initiation context",
+        "optimal_context": "(GCC)GCCRCCAUGG",
+        "this_part_matches": "GCCGCCATGG = gccRccATGG core with R=G at -3"
+      },
+      "paper": "pmid:3681984",
+      "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "caveat",
+      "type": "caveat",
+      "says": "This form has G at -3, while A is the most common -3 purine in vertebrate mRNAs",
+      "value": {
+        "base_at_minus3": "G",
+        "most_common_at_minus3": "A",
+        "note": "G is still a purine, so it satisfies the dominant -3 rule"
+      },
+      "paper": "pmid:3313277",
+      "quote": "97% of vertebrate mRNAs have a purine, most often A, in that position.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3313277", "pmid:3681984"],
+  "bibliography": {
+    "pmid:3313277": {
+      "authors": "Kozak M",
+      "title": "An analysis of 5'-noncoding sequences from 699 vertebrate messenger RNAs.",
+      "journal": "Nucleic Acids Res. 1987;15(20):8125-48",
+      "doi": "10.1093/nar/15.20.8125"
+    },
+    "pmid:3681984": {
+      "authors": "Kozak M",
+      "title": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "journal": "J Mol Biol. 1987;196(4):947-50",
+      "doi": "10.1016/0022-2836(87)90418-9"
+    }
+  }
+}

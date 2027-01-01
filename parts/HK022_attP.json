@@ -1,0 +1,108 @@
+{
+  "format": "2.0",
+  "slug": "HK022_attP",
+  "name": "HK022 attP",
+  "synonyms": ["HK022_attP", "phage HK022 attP", "HK022 attachment site (phage)"],
+  "description": "Attachment site of phage HK022, used on plasmids that you want to insert into the E. coli chromosome. The HK022 integrase recombines it with HK022 attB. Lambda integrase does not use it efficiently, although the two phages are related.",
+  "type": "recombination_site",
+  "subtypes": ["att"],
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["HK022_attB", "HK022_integrase"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "HK022 phage attachment (att) site: the Int (tyrosine recombinase) recombination substrate that carries the arm-type and core-type Int-binding sites flanking the crossover overlap (O) region. The arm-type sites and the C' core site are well conserved with lambda; the determinants that make each integrase prefer its own sites lie in the rest of the core (Nagaraja & Weisberg 1990).",
+  "role": "SO:0000942",
+  "papers": ["pmid:2547971", "pmid:2146253", "pmid:11591683", "pmid:24050148"],
+  "molecule": "DNA",
+  "sequence": "GACAAAATTGAAATCGACAAATGATTTTATTTTGACTAATAATGACCTACTTACATTAATTTACTGATAATTAAAGAGATTTTAAATATACAACTTATTCACCTAAAGGATGACAAAATAACATTAATCACTTAAAAATCATCGCATTACACTAATCTGTGGTTAAATGATAGACTACATAATGCGACAAAACGCAACATATCCAGTCACTATGAATCAACTACTTAGATAGTATTAGTGACCTGAGACAGAGCATTA",
+  "sequence_source": "X51962 (Coliphage HK022 int and xis genes, Yagil et al. 1989), complement strand positions 229..486, identical over 258 bp",
+  "statements": [
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "Phage HK022 integrates in the E. coli chromosome in the short intergenic region between torS and torT.",
+      "value": {
+        "hosts": ["Escherichia coli"],
+        "chromosomal_locus": "torS-torT intergenic region"
+      },
+      "paper": "pmid:31650957",
+      "quote": "The integration site for bacteriophage HK022 is in the short intergenic region between the divergently transcribed genes torS and torT",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "specificity__v2",
+      "type": "orthogonality",
+      "says": "HK022 and lambda att sites do not cross-react efficiently: neither Int promotes efficient recombination of the other phage's pair. The difference lies in the core-type Int-binding sites C, B and above all B'; the C' site and the arm-type sites are conserved.",
+      "value": {
+        "cross_reactive_with_lambda": false,
+        "specificity_determinant": "core-type Int-binding sites C, B and B'",
+        "conserved_with_lambda": "arm-type Int-binding sites and the C' core-type site"
+      },
+      "paper": "pmid:2146253",
+      "quote": "Although the proteins and attachment sites of the two phages are similar, neither protein promotes efficient recombination between the pair of attachment sites used by the other phage. [...] The location of these determinants encompasses three of the four core-type binding sites for lambda Int: C, B, and most importantly, B'. The regions corresponding to the C' core binding site and the arm-type binding sites of lambda Int play no role in the specificity difference and, indeed, are well conserved in the two phages.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "says": "Phage attachment site at which HK022 inserts its chromosome. Its two arms are remarkably similar to those of lambda attP, which bind Int, Xis and IHF; the segment between them differs more, and differences at its core-type Int sites are proposed to explain why HK022 and lambda Int are not interchangeable.",
+      "value": {
+        "cognate_protein": "HK022 Int",
+        "not_interchangeable_with": "lambda Int",
+        "xis": "interchangeable with lambda Xis"
+      },
+      "paper": "pmid:2547971",
+      "quote": "The two phage attachment sites are remarkably similar, especially the two \"arm\" segments, which in lambda contain binding sites for Int, Xis and integration host factor. They are less similar in the segment between the two arms, which in lambda contains the points of recombinational strand exchange and a second class of binding site for Int protein (the \"core-type\" sites). [...] We propose that the two Int proteins recognize similar or identical sites in the arms of their cognate attachment sites, and that differences in binding or action at the core-type sites is responsible for the divergent specificities.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:2547971", "pmid:2146253", "pmid:11591683", "pmid:24050148", "pmid:31650957"],
+  "bibliography": {
+    "pmid:2547971": {
+      "authors": "Yagil E, Dolev S, Oberto J, Kislev N, Ramaiah N, Weisberg RA",
+      "title": "Determinants of site-specific recombination in the lambdoid coliphage HK022. An evolutionary change in specificity.",
+      "journal": "J Mol Biol. 1989;207(4):695-717",
+      "doi": "10.1016/0022-2836(89)90238-6"
+    },
+    "pmid:2146253": {
+      "authors": "Nagaraja R, Weisberg RA",
+      "title": "Specificity determinants in the attachment sites of bacteriophages HK022 and lambda.",
+      "journal": "J Bacteriol. 1990;172(11):6540-50",
+      "doi": "10.1128/jb.172.11.6540-6550.1990"
+    },
+    "pmid:11591683": {
+      "authors": "Haldimann A, Wanner BL",
+      "title": "Conditional-replication, integration, excision, and retrieval plasmid-host systems for gene structure-function studies of bacteria.",
+      "journal": "J Bacteriol. 2001;183(21):6384-93",
+      "doi": "10.1128/jb.183.21.6384-6393.2001"
+    },
+    "pmid:24050148": {
+      "authors": "St-Pierre F, Cui L, Priest DG, Endy D, Dodd IB, Shearwin KE",
+      "title": "One-step cloning and chromosomal integration of DNA.",
+      "journal": "ACS Synth Biol. 2013;2(9):537-41",
+      "doi": "10.1021/sb400021j"
+    },
+    "pmid:31650957": {
+      "authors": "Carey JN, Mettert EL, Fishman-Engel DR, Roggiani M, Kiley PJ, Goulian M",
+      "title": "Phage integration alters the respiratory strategy of its host.",
+      "journal": "Elife. 2019;8",
+      "doi": "10.7554/elife.49081"
+    }
+  }
+}

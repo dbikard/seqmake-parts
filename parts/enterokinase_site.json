@@ -1,0 +1,192 @@
+{
+  "format": "2.0",
+  "slug": "enterokinase_site",
+  "name": "enterokinase site",
+  "synonyms": ["enterokinase_site", "enterokinase", "enterokinase cleavage site", "EK site", "enteropeptidase site", "DDDDK"],
+  "description": "Cutting site for the protease enterokinase, used to remove a tag from the front of a protein. The enzyme cuts right after the site and leaves no extra amino acids. It sometimes cuts elsewhere, so check your product.",
+  "type": "linker_cleavage",
+  "subtypes": ["protease_site"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Enterokinase (enteropeptidase) recognition/cleavage site (Asp-Asp-Asp-Asp-Lys). The protease cleaves on the C-terminal side of the Lys (after K), releasing a downstream protein with no residual vector-derived residues — hence its wide use for tag removal from fusion proteins. The specificity may be explained by basic residues clustered in potential S2-S5 subsites of the light chain. Sequence DDDDK is a 100%-identity match to residues 19–23 of bovine trypsinogen (UniProt:P00760), in its activation peptide, the canonical natural occurrence of the motif.",
+  "role": "SO:0000417",
+  "papers": [
+    "pmid:5570436",
+    "pmid:2658218",
+    "pmid:8052624",
+    "pmid:9636275",
+    "pmid:9395456",
+    "pmid:16672368",
+    "pmid:17097793",
+    "pmid:21515380",
+    "pmid:23436726",
+    "pmid:36376282",
+    "pmid:11745150"
+  ],
+  "molecule": "protein",
+  "sequence": "DDDDK",
+  "sequence_source": "UniProt:P00760 (TRY1_BOVIN, Bos taurus trypsinogen-1, Swiss-Prot reviewed PE=1 SV=3), residues 19–23 (DDDDK) of the 246-aa precursor, identical over 5 aa, within the activation propeptide (annotated positions 18–23).",
+  "statements": [
+    {
+      "id": "function",
+      "type": "recognition_specificity",
+      "says": "DDDDK is the enterokinase (enteropeptidase) recognition sequence; the enzyme cleaves on the C-terminal side of the Lys, leaving no extra residues on the downstream protein",
+      "value": {
+        "function": "protease_cleavage_site",
+        "protease": "enterokinase",
+        "protease_synonym": "enteropeptidase",
+        "recognition_motif": "DDDDK",
+        "cleaves_after": "K",
+        "scar": "none_downstream"
+      },
+      "paper": "pmid:21871965",
+      "quote": "DDDDK↓ [...] A significant advantage of enteropeptidase is that no critical specificity determinants are located on the C-terminal side of the scissile bond in its substrates (Table 1). Consequently, when an affinity tag is joined to the N-terminus of the protein of interest, in most cases enteropeptidase is able to generate a digestion product with a native N-terminus.",
+      "section": "enteropeptidase section",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "use_tag_removal",
+      "type": "tag_removal",
+      "says": "Recombinant bovine enterokinase light chain cleaves fusion proteins containing the (Asp)4-Lys sequence better than the native two-chain enzyme does",
+      "value": {
+        "use": "fusion_tag_removal",
+        "reagent": "recombinant bovine enterokinase catalytic (light) chain"
+      },
+      "paper": "pmid:9636275",
+      "quote": "Interestingly, rEKL activated trypsinogen poorly relative to the native heterodimeric enzyme, but was superior in its ability to cleave artificial fusion proteins containing the (Asp)4-Lys recognition sequence.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant_DDDDR",
+      "type": "sequence_variant",
+      "says": "In two thioredoxin fusions (TRAIL and FGF-2), DDDDR needed 3-6 times less enteropeptidase catalytic subunit than DDDDK for 95% cleavage",
+      "value": {
+        "variant": "DDDDR",
+        "change": "K5R",
+        "enzyme_saving": "3-6-fold less enzyme for 95% cleavage",
+        "tested_on": ["Trx/TRAIL", "Trx/FGF-2"]
+      },
+      "paper": "pmid:21515380",
+      "quote": "We have demonstrated that 3-6-fold lower amounts of the catalytic subunit of human and bovine enteropeptidase is required for 95% cleavage of Trx/TRAIL and Trx/FGF-2 fusions with (Asp)(4)-Arg cleavage sequence in comparison to native sequence (Asp)(4)-Lys.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "off_target_caveat__v2",
+      "type": "caveat",
+      "says": "Enteropeptidase is promiscuous: it cuts substrates with the motif (D/E)RM substantially faster than the canonical DDDDK",
+      "value": {
+        "promiscuity": "documented",
+        "faster_motif": "(D/E)RM"
+      },
+      "paper": "pmid:16672368",
+      "quote": "Enteropeptidase was unexpectedly promiscuous, but exhibited a preference for substrates with the motif (D/E)RM, which were cleaved substantially faster than the canonical DDDDK recognition sequence, widely used for protein purification.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:5570436",
+    "pmid:2658218",
+    "pmid:8052624",
+    "pmid:9636275",
+    "pmid:9395456",
+    "pmid:16672368",
+    "pmid:17097793",
+    "pmid:21515380",
+    "pmid:23436726",
+    "pmid:36376282",
+    "pmid:11745150",
+    "pmid:21871965"
+  ],
+  "bibliography": {
+    "pmid:5570436": {
+      "authors": "Maroux S, Baratti J, Desnuelle P",
+      "title": "Purification and specificity of porcine enterokinase",
+      "journal": "J Biol Chem (1971)"
+    },
+    "pmid:2658218": {
+      "authors": "Light A, Janska H",
+      "title": "Enterokinase (enteropeptidase): comparative aspects",
+      "journal": "Trends Biochem Sci (1989)",
+      "doi": "10.1016/0968-0004(89)90133-3"
+    },
+    "pmid:8052624": {
+      "authors": "Kitamoto Y, Yuan X, Wu Q, McCourt DW, Sadler JE",
+      "title": "Enterokinase, the initiator of intestinal digestion, is a mosaic protease composed of a distinctive assortment of domains.",
+      "journal": "Proc Natl Acad Sci U S A. 1994;91(16):7588-92",
+      "doi": "10.1073/pnas.91.16.7588"
+    },
+    "pmid:9636275": {
+      "authors": "Collins-Racie LA, McColgan JM, Grant KL, DiBlasio-Smith EA, McCoy JM, LaVallie ER",
+      "title": "Production of recombinant bovine enterokinase catalytic subunit in Escherichia coli using the novel secretory fusion partner DsbA",
+      "journal": "Nature Biotechnology (1995)",
+      "doi": "10.1038/nbt0995-982"
+    },
+    "pmid:9395456": {
+      "authors": "Lu D, Yuan X, Zheng X, Sadler JE",
+      "title": "Bovine proenteropeptidase is activated by trypsin, and the specificity of enteropeptidase depends on the heavy chain",
+      "journal": "J Biol Chem (1997)",
+      "doi": "10.1074/jbc.272.50.31293"
+    },
+    "pmid:16672368": {
+      "authors": "Boulware KT, Daugherty PS",
+      "title": "Protease specificity determination by using cellular libraries of peptide substrates (CLiPS)",
+      "journal": "Proc Natl Acad Sci USA (2006)",
+      "doi": "10.1073/pnas.0511108103"
+    },
+    "pmid:17097793": {
+      "authors": "Liew OW, Chong JPC, Lim YZ, Ang CX, Lau YCA, Yandle TG, Brennan SO",
+      "title": "An SRLLR motif downstream of the scissile bond enhances enterokinase cleavage efficiency",
+      "journal": "Biochimie (2006)",
+      "doi": "10.1016/j.biochi.2006.10.005"
+    },
+    "pmid:21515380": {
+      "authors": "Gasparian ME, Bychkov ML, Dolgikh DA, Kirpichnikov MP",
+      "title": "Strategy for improvement of enteropeptidase efficiency in tag removal processes",
+      "journal": "Protein Expr Purif (2011)",
+      "doi": "10.1016/j.pep.2011.04.005"
+    },
+    "pmid:23436726": {
+      "authors": "Smith ET, Johnson DA",
+      "title": "Human enteropeptidase light chain: bioengineering of recombinants and kinetic investigations of structure and function",
+      "journal": "Protein Sci (2013)",
+      "doi": "10.1002/pro.2239"
+    },
+    "pmid:36376282": {
+      "authors": "Yang X, Ding Z, Peng L, Song Q, Zhang D, Cui F, Xia C, Li K, Yin H, Li S, Li Z, Huang H",
+      "title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase",
+      "journal": "Nat Commun (2022)",
+      "doi": "10.1038/s41467-022-34364-9"
+    },
+    "pmid:11745150": {
+      "authors": "Choi SI, Song HW, Moon JW, Seong BL",
+      "title": "Recombinant enterokinase light chain with affinity tag: expression from Saccharomyces cerevisiae and its utilities in fusion protein technology",
+      "journal": "Biotechnol Bioeng (2001)",
+      "doi": "10.1002/bit.10082"
+    },
+    "pmid:21871965": {
+      "authors": "Waugh DS",
+      "title": "An overview of enzymatic reagents for the removal of affinity tags.",
+      "journal": "Protein Expr Purif. 2011;80(2):283-93",
+      "doi": "10.1016/j.pep.2011.08.005"
+    }
+  }
+}

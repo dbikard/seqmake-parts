@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "streptavidin",
+  "name": "streptavidin",
+  "synonyms": ["Sav", "full-length streptavidin", "mature streptavidin"],
+  "description": "Protein that holds biotin extremely tightly, for catching biotinylated molecules or proteins with an SBP tag. It forms tetramers, which can cross-link their targets. RUSH plasmids fuse it to an ER retention signal to hold a cargo protein there until biotin is added.",
+  "type": "protein",
+  "hosts": ["any"],
+  "links": {
+    "component": ["core_streptavidin"]
+  },
+  "genbank_type": "CDS",
+  "note": "The whole mature protein of Streptomyces avidinii, 159 residues, without its signal peptide. Core streptavidin lacks the first 12 and the last 20 residues.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P22629"],
+  "molecule": "protein",
+  "sequence": "DPSKDSKAQVSAAEAGITGTWYNQLGSTFIVTAGADGALTGTYESAVGNAESRYVLTGRYDSAPATDGSGTALGWTVAWKNNYRNAHSATTWSGQYVGGAEARINTQWLLTSGTTEANAWKSTLVGHDTFTKVKPSAASIDAAKKAGVNNGNPLDAVQQ",
+  "sequence_source": "UniProt P22629, residues 25..183 (the mature chain), identical over 159 aa; coded by GenBank KT344129.1 (synthetic construct streptavidin gene) 4..480 and AF283893.1 1..477, both exact.",
+  "statements": [
+    {
+      "id": "biotin",
+      "type": "binding_affinity",
+      "says": "Wild-type streptavidin binds biotin with a dissociation constant of about 40 fM.",
+      "value": {
+        "ligand": "biotin",
+        "kd_M": "4.0e-14"
+      },
+      "paper": "pmid:16554831",
+      "quote": "the measured affinity for A4 was 4.4 × 10−14 ± 1.1 × 10−14 M (s.e.m.), similar to the wild-type affinity of 4.0 × 10−14 M",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "rush_hook",
+      "type": "application",
+      "says": "In the RUSH system, streptavidin with a KDEL signal holds a cargo with an SBP tag in the ER; biotin releases it.",
+      "value": {
+        "system": "RUSH",
+        "tag_on_cargo": "SBP",
+        "release": "biotin",
+        "cells": "HeLa"
+      },
+      "paper": "pmid:40432757",
+      "quote": "a hook construct consisting of streptavidin fused to the ER retention sequence KDEL. Time-lapse imaging was performed after the addition of biotin, which releases the captured GFP-labeled subviral particles from the ER.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "crosslinking",
+      "type": "caveat",
+      "says": "As a tetramer, wild-type streptavidin clustered a biotinylated membrane protein on neurons; a form with a single working site did not.",
+      "value": {
+        "target": "neuroligin-1"
+      },
+      "paper": "pmid:16554831",
+      "quote": "wild-type streptavidin aggregated neuroligin-1 and disrupted presynaptic contacts",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:3951999", "pmid:25582841", "pmid:40432757", "pmid:16554831"],
+  "bibliography": {
+    "pmid:3951999": {
+      "authors": "Argaraña CE, Kuntz ID, Birken S, Axel R, Cantor CR",
+      "title": "Molecular cloning and nucleotide sequence of the streptavidin gene.",
+      "journal": "Nucleic Acids Res. 1986;14(4):1871-82",
+      "doi": "10.1093/nar/14.4.1871"
+    },
+    "pmid:25582841": {
+      "authors": "Noda S, Matsumoto T, Tanaka T, Kondo A",
+      "title": "Secretory production of tetrameric native full-length streptavidin with thermostability using Streptomyces lividans as a host.",
+      "journal": "Microb Cell Fact. 2015;14:5",
+      "doi": "10.1186/s12934-014-0188-y"
+    },
+    "pmid:40432757": {
+      "authors": "Ishida K, Morita E",
+      "title": "Synchronized Visualization and Analysis of Intracellular Trafficking and Maturation of Orthoflavivirus Subviral Particles.",
+      "journal": "Bio Protoc. 2025;15(10):e5324",
+      "doi": "10.21769/bioprotoc.5324"
+    },
+    "pmid:16554831": {
+      "authors": "Howarth M, Chinnapen DJ, Gerrow K, Dorrestein PC, Grandy MR, Kelleher NL, El-Husseini A, Ting AY",
+      "title": "A monovalent streptavidin with a single femtomolar biotin binding site.",
+      "journal": "Nat Methods. 2006;3(4):267-73",
+      "doi": "10.1038/nmeth861"
+    }
+  }
+}

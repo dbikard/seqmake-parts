@@ -1,0 +1,79 @@
+{
+  "format": "2.0",
+  "slug": "TagRFP-T",
+  "name": "TagRFP-T",
+  "synonyms": ["TagRFP S158T", "TagRFPT"],
+  "description": "Monomeric red fluorescent protein made from TagRFP by one change, S158T. It bleaches much more slowly than TagRFP but is slightly less bright. It is excited at 555 nm and emits at 584 nm.",
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "links": {
+    "variant_of": ["TagRFP"]
+  },
+  "genbank_type": "CDS",
+  "note": "TagRFP with S158T, residue 162 here because this form has four more residues at the start. The end is GMDELYK, as in GFP. Excitation and emission from FPbase.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ACD03281.1"],
+  "molecule": "protein",
+  "sequence": "MVSKGEELIKENMHMKLYMEGTVNNHHFKCTSEGEGKPYEGTQTMRIKVVEGGPLPFAFDILATSFMYGSRTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTATQDTSLQDGCLIYNVKIRGVNFPSNGPVMQKKTLGWEANTEMLYPADGGLEGRTDMALKLVGGGHLICNFKTTYRSKKPAKNLKMPGVYYVDHRLERIKEADKETYVEQHEVAVARYCDLPSKLGHKLNGMDELYK",
+  "sequence_source": "NCBI protein ACD03281.1 (GenBank EU582019, monomeric red fluorescent protein TagRFP-T; Shaner et al. 2008), identical over 244 aa.",
+  "features": [
+    {
+      "name": "T158 (S in TagRFP)",
+      "type": "misc_feature",
+      "start": 161,
+      "end": 162,
+      "note": "Thr here, Ser in TagRFP. Residue 162 of this part; the number in the name counts as in the first published TagRFP, which is four residues shorter at the start."
+    }
+  ],
+  "statements": [
+    {
+      "id": "photostability",
+      "type": "biophysics",
+      "says": "TagRFP-T is 9-fold more photostable than TagRFP.",
+      "value": {
+        "improved": "photostability",
+        "fold": 9,
+        "relative_to": "TagRFP"
+      },
+      "paper": "pmid:18454154",
+      "quote": "The resulting variants, TagRFP-T and mOrange2, are 9-fold and 25-fold more photostable than their respective ancestors",
+      "section": "introduction",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tradeoff",
+      "type": "biophysics",
+      "says": "TagRFP-T is slightly less bright and more sensitive to acid than TagRFP.",
+      "value": {
+        "relative_to": "TagRFP",
+        "pKa": 4.6,
+        "TagRFP_pKa": 3.1
+      },
+      "paper": "pmid:18454154",
+      "quote": "the benefit of increased photostability should offset the small decrease in brightness and increase in acid sensitivity in most applications",
+      "section": "results",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:18454154", "pmid:17572680"],
+  "bibliography": {
+    "pmid:18454154": {
+      "authors": "Shaner NC, Lin MZ, McKeown MR, Steinbach PA, Hazelwood KL, Davidson MW, Tsien RY",
+      "title": "Improving the photostability of bright monomeric orange and red fluorescent proteins.",
+      "journal": "Nat Methods. 2008;5(6):545-51",
+      "doi": "10.1038/nmeth.1209"
+    },
+    "pmid:17572680": {
+      "authors": "Merzlyak EM, Goedhart J, Shcherbo D, Bulina ME, Shcheglov AS, Fradkov AF, Gaintzeva A, Lukyanov KA, Lukyanov S, Gadella TW, Chudakov DM",
+      "title": "Bright monomeric red fluorescent protein with an extended fluorescence lifetime.",
+      "journal": "Nat Methods. 2007;4(7):555-7",
+      "doi": "10.1038/nmeth1062"
+    }
+  }
+}

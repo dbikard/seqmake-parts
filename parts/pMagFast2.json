@@ -1,0 +1,109 @@
+{
+  "format": "2.0",
+  "slug": "pMagFast2",
+  "name": "pMagFast2",
+  "description": "One half of a light-controlled pair made from the fungal protein VVD. In blue light it binds the negative half nMagHigh1, and lets go fast in the dark. Mammalian cells must be kept at 28 °C to make it, unlike the eMag versions.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["VVD"],
+    "cognate": ["nMagHigh1"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "The positive Magnet with the Fast2 changes I74V and I85V, which make it let go faster. Numbers are those of full-length VVD.",
+  "residue_numbering": "1:+36",
+  "numbering_source": "Counted as in whole Vivid of Neurospora crassa (UniProt Q1K5Y8).",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "HTLYAPGGYDIMGYLRQIRNRPNPQVELGPVDTSCALVLCDLKQKDTPVVYASEAFLYMTGYSNAEVLGRNCRFLQSPDGMVKPKSTRKYVDSNTINTMRKAIDRNAEVQVEVVNFKKNGQRFVNFLTMIPVRDETGEYRYSMGFQCETE",
+  "sequence_source": "UniParc UPI0014273AA5, the whole 150 aa sequence, identical (patent sequences).",
+  "features": [
+    {
+      "name": "R52 (I in VVD)",
+      "type": "misc_feature",
+      "start": 15,
+      "end": 16,
+      "note": "Arg here, Ile in VVD (Neurospora crassa)."
+    },
+    {
+      "name": "R55 (M in VVD)",
+      "type": "misc_feature",
+      "start": 18,
+      "end": 19,
+      "note": "Arg here, Met in VVD (Neurospora crassa)."
+    },
+    {
+      "name": "V74 (I in VVD)",
+      "type": "misc_feature",
+      "start": 37,
+      "end": 38,
+      "note": "Val here, Ile in VVD (Neurospora crassa)."
+    },
+    {
+      "name": "V85 (I in VVD)",
+      "type": "misc_feature",
+      "start": 48,
+      "end": 49,
+      "note": "Val here, Ile in VVD (Neurospora crassa)."
+    }
+  ],
+  "statements": [
+    {
+      "id": "pairing",
+      "type": "mechanism",
+      "says": "Opposite charges make the two Magnets pair with each other, not with themselves, in light.",
+      "paper": "pmid:25708714",
+      "quote": "These new photoswitches were engineered to recognize each other based on the electrostatic interactions, thus preventing homodimerization and enhancing light-induced heterodimerization.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "cold",
+      "type": "conditions",
+      "says": "In mammalian cells the first Magnets need 12 hours at 28 °C to be made and to fold.",
+      "value": {
+        "temperature": "28 °C"
+      },
+      "paper": "pmid:33174843",
+      "quote": "When used in cultured mammalian cells they require a preincubation at low temperature (28°C) for 12 hr to allow expression and folding.",
+      "section": "main text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "kinetics",
+      "type": "induction_kinetics",
+      "says": "The Fast1 and Fast2 versions let go fast but pair weakly, so several copies are often joined.",
+      "paper": "pmid:33174843",
+      "quote": "especially the Fast1 and Fast2 variants with fast dissociation kinetics (Kawano et al., 2015), have weak dimerization efficiency",
+      "section": "main text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:25708714", "pmid:33174843"],
+  "bibliography": {
+    "pmid:25708714": {
+      "authors": "Kawano F, Suzuki H, Furuya A, Sato M",
+      "title": "Engineered pairs of distinct photoswitches for optogenetic control of cellular proteins.",
+      "journal": "Nat Commun. 2015;6:6256",
+      "doi": "10.1038/ncomms7256"
+    },
+    "pmid:33174843": {
+      "authors": "Benedetti L, Marvin JS, Falahati H, Guillén-Samander A, Looger LL, De Camilli P",
+      "title": "Optimized Vivid-derived Magnets photodimerizers for subcellular optogenetics in mammalian cells.",
+      "journal": "Elife. 2020;9",
+      "doi": "10.7554/elife.63230"
+    }
+  }
+}

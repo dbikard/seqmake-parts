@@ -1,0 +1,64 @@
+{
+  "format": "2.0",
+  "slug": "CMV_minimal_promoter",
+  "name": "minimal CMV promoter",
+  "synonyms": ["CMVmin", "CMV minimal promoter", "mini-CMV promoter", "miniCMV", "PminCMV"],
+  "description": "Core of the human cytomegalovirus promoter, without its enhancer. Vectors place binding sites in front of it, such as the tet operators of the TRE promoters. An activator protein that binds those sites then switches it on.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["CMV_with_TSS"],
+    "sub_region_of": ["TRE_promoter", "TRE-Tight_promoter"]
+  },
+  "genbank_type": "promoter",
+  "note": "Bases -53 to +4 of the immediate early promoter, counted from its transcription start. Both ends are a choice, not mapped by deletion: the start is where the minimal promoter begins in the parts TRE promoter and TRE-Tight promoter, the end is that of the part TRE promoter. Vectors continue with the viral 5' untranslated region for varying lengths. One base differs from the virus: AGGCCT, a StuI site, where the virus has AGGTCT. The TRE3G promoters have another minimal promoter, with the TATA box TATAAAA where this one has TATATAA.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AB236435"],
+  "molecule": "DNA",
+  "sequence": "GGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAG",
+  "sequence_source": "AB236435 (cloning vector p3216PCbeta, 2005; the oldest exact GenBank deposit found) 13486..13542, identical over 57 bp; also DQ349230 complement(8990..9046) and DQ520290 318..374.",
+  "features": [
+    {
+      "name": "TATA box",
+      "type": "regulatory",
+      "start": 24,
+      "end": 30,
+      "note": "The TATA box as the part CMV (with TSS) has it.",
+      "regulatory_class": "TATA_box"
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 53,
+      "end": 54,
+      "note": "Transcription start of the immediate early mRNA, as in the part CMV (with TSS).",
+      "role": "SO:0000315"
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "Behind tet operators, the minimal promoter is activated by the tetracycline-controlled transactivator tTA.",
+      "value": {
+        "activator": "tTA"
+      },
+      "paper": "pmid:1319065",
+      "quote": "This transactivator stimulates transcription from a minimal promoter sequence derived from the human cytomegalovirus promoter IE combined with tet operator sequences.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:1319065"],
+  "bibliography": {
+    "pmid:1319065": {
+      "authors": "Gossen M, Bujard H",
+      "title": "Tight control of gene expression in mammalian cells by tetracycline-responsive promoters.",
+      "journal": "Proc Natl Acad Sci U S A. 1992;89(12):5547-51",
+      "doi": "10.1073/pnas.89.12.5547"
+    }
+  }
+}

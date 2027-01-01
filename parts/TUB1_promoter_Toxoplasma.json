@@ -1,0 +1,107 @@
+{
+  "format": "2.0",
+  "slug": "TUB1_promoter_Toxoplasma",
+  "name": "TUB1 promoter (Toxoplasma gondii)",
+  "synonyms": ["TUB1 promoter", "pTUB1", "TgTUB1 promoter", "alpha-tubulin promoter (T. gondii)"],
+  "description": "Constitutive promoter from the alpha-tubulin gene of Toxoplasma gondii. Plasmids for this parasite use it to express reporters, tagged proteins and Cas9. It includes nearly all of the gene's untranslated leader, the first part of which was needed for uniform expression in a reporter study.",
+  "type": "promoter",
+  "genbank_type": "promoter",
+  "note": "The stretch that vectors of two groups share. It ends 8 bases before the start codon of TUB1 (the gene goes on TCGACAAA). Many vector records have an unread base (N) at position 289. The gene record M20024 begins inside this sequence, at base 113, and lacks one G near its start.",
+  "role": "SO:0000167",
+  "records": ["GenBank:M20024", "GenBank:MT345687"],
+  "molecule": "DNA",
+  "sequence": "ATGCATGTCCCGCGTTCGTGAAATTCTCTGCATCAGCGGAGTGATCAGGAATCATCGTCTCAGCGGGATGACGTTGCGGAGCAGGCCGGCTCGCGGTGGGCAGTCAGATGCCGAAGGCGTAACTCAGGACGGCTTGCGCTCATCGCAGAACAGGGGTGGTGCCTGCATTGGGTGCGGTTGGTGATCCTGGTTGGACCGGTGGAGATGCGCGCGCACGAAGGGGATGTGTCAGAAACATTTTGTTTGTTCTCTGTGAACTTTTAGATGTGTTAAAGGCGGCGAATATTAGCAGAGAGTCCTCCTTGTTGGATTCTCTCTTGAATTTCGCCCTTTCCTTCTCTTTGCGAGTCTCGTAGAGAACAAGCACTCGTTCGCCGTCCCTGACGACGCAACCCGCGCAGAAGACATCCACCAAACGGTGTTACACAATCACCTTGTGTGAAGTTCTTGCGGAAAACTACTCGTTGGCATTTTTTCTTGAATTCCCTTTT",
+  "sequence_source": "GenBank MT345687 (cloning vector pALH015) 699..1189, identical over 491 bp. Same bases in MN019112 (pBM065) 2574..3064, MN019113 (pBM064) 2574..3064, OM640002 (pSS014) 7806..8296 and MW161170 (pTubEYFP) 2227..2717.",
+  "features": [
+    {
+      "name": "+1 (TUB1)",
+      "type": "misc_feature",
+      "start": 230,
+      "end": 231,
+      "evidence": "experimental",
+      "note": "Start of the alpha-tubulin primary transcript as given in the gene record M20024 (base 118).",
+      "role": "SO:0000315",
+      "papers": ["pmid:3412377"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "The TUB1 promoter is used as a constitutive promoter in Toxoplasma gondii.",
+      "value": {
+        "host": "Toxoplasma gondii"
+      },
+      "paper": "pmid:40791393",
+      "quote": "The second cassette encodes monomeric Neon Green (mNG) driven by the constitutive TUB1 promoter",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "complementation",
+      "type": "application",
+      "says": "A knockout of the Toxoplasma gene DegP2 was complemented with an HA-tagged copy expressed from the TUB1 promoter.",
+      "value": {
+        "host": "Toxoplasma gondii",
+        "expressed": "DegP2-HA"
+      },
+      "paper": "pmid:32968076",
+      "quote": "We complemented this knockout with a C-terminally HA-tagged allele expressed from the TUB1 promoter",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "leader",
+      "type": "sequence_feature",
+      "says": "In a reporter construct, uniform mNeonGreen expression needed the first 50 bases of the TUB1 untranslated leader.",
+      "value": {
+        "element": "first 50 nt of the 5' UTR",
+        "reporter": "mNeonGreen",
+        "host": "Toxoplasma gondii"
+      },
+      "paper": "pmid:40791393",
+      "quote": "We found that uniform mNG expression required the first 50 nt of the TUB1 5′ UTR",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:3412377", "pmid:32968076", "pmid:40791393", "pmid:31955846"],
+  "bibliography": {
+    "pmid:3412377": {
+      "authors": "Nagel SD, Boothroyd JC",
+      "title": "The alpha- and beta-tubulins of Toxoplasma gondii are encoded by single copy genes containing multiple introns.",
+      "journal": "Mol Biochem Parasitol. 1988;29(2-3):261-73",
+      "doi": "10.1016/0166-6851(88)90081-3"
+    },
+    "pmid:32968076": {
+      "authors": "Harding CR, Sidik SM, Petrova B, Gnädig NF, Okombo J, Herneisen AL, Ward KE, Markus BM, Boydston EA, Fidock DA, Lourido S",
+      "title": "Genetic screens reveal a central role for heme metabolism in artemisinin susceptibility.",
+      "journal": "Nat Commun. 2020;11(1):4813",
+      "doi": "10.1038/s41467-020-18624-0"
+    },
+    "pmid:40791393": {
+      "authors": "Peters ML, Shukla A, Gotthold ZA, McCormick DM, Xiang K, Bartel DP, Lourido S",
+      "title": "5' untranslated regions tune Toxoplasma translation.",
+      "journal": "bioRxiv. 2025:2025.07.14.664749",
+      "doi": "10.1101/2025.07.14.664749"
+    },
+    "pmid:31955846": {
+      "authors": "Waldman BS, Schwarz D, Wadsworth MH 2nd, Saeij JP, Shalek AK, Lourido S",
+      "title": "Identification of a Master Regulator of Differentiation in Toxoplasma.",
+      "journal": "Cell. 2020;180(2):359-372.e16",
+      "doi": "10.1016/j.cell.2019.12.013"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "format": "2.0",
+  "slug": "HRas_tail",
+  "name": "HRas membrane tail",
+  "synonyms": ["HRas CAAX", "H-Ras CAAX", "CAAX (HRas)", "HRas membrane targeting sequence", "farnesylation signal of HRas"],
+  "description": "Membrane anchor from the end of human HRas. Fused to the end of a protein, such as a fluorescent protein, it takes that protein to the plasma membrane. Nothing may follow it, because the cell modifies its last four amino acids.",
+  "type": "localization",
+  "hosts": ["mammalian", "zebrafish"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 170-189 of HRas: the end of the hypervariable region, with two palmitoylated cysteines (181 and 184) and the CAAX box CVLS, whose cysteine 186 is farnesylated.",
+  "residue_numbering": "1:+169",
+  "numbering_source": "Counted as in whole human HRas (UniProt P01112).",
+  "role": "SO:0000417",
+  "records": ["UniProt:P01112"],
+  "molecule": "protein",
+  "sequence": "KLNPPDESGPGCMSCKCVLS",
+  "sequence_source": "UniProt P01112 (human GTPase HRas) residues 170..189, identical over 20 aa.",
+  "features": [
+    {
+      "name": "palmitoylation site C181",
+      "type": "misc_feature",
+      "start": 11,
+      "end": 12,
+      "note": "Cysteine 181 of HRas (UniProt P01112)."
+    },
+    {
+      "name": "palmitoylation site C184",
+      "type": "misc_feature",
+      "start": 14,
+      "end": 15,
+      "note": "Cysteine 184 of HRas (UniProt P01112)."
+    },
+    {
+      "name": "CAAX box",
+      "type": "misc_feature",
+      "start": 16,
+      "end": 20,
+      "note": "CVLS; its cysteine is farnesylated and the last three residues are removed (UniProt P01112)."
+    }
+  ],
+  "statements": [
+    {
+      "id": "targeting",
+      "type": "domain_function",
+      "says": "Palmitoylation sites in the tail of H-Ras, together with the CAAX motif, target the protein to the plasma membrane.",
+      "value": {
+        "location": "plasma membrane"
+      },
+      "paper": "pmid:2208277",
+      "quote": "contain sites for palmitoylation, which we now show must combine with the CAAX motif to target specific plasma membrane localization.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:2208277", "pmid:10412982"],
+  "bibliography": {
+    "pmid:2208277": {
+      "authors": "Hancock JF, Paterson H, Marshall CJ",
+      "title": "A polybasic domain or palmitoylation is required in addition to the CAAX motif to localize p21ras to the plasma membrane.",
+      "journal": "Cell. 1990;63(1):133-9",
+      "doi": "10.1016/0092-8674(90)90294-o"
+    },
+    "pmid:10412982": {
+      "authors": "Choy E, Chiu VK, Silletti J, Feoktistov M, Morimoto T, Michaelson D, Ivanov IE, Philips MR",
+      "title": "Endomembrane trafficking of ras: the CAAX motif targets proteins to the ER and Golgi.",
+      "journal": "Cell. 1999;98(1):69-80",
+      "doi": "10.1016/s0092-8674(00)80607-8"
+    }
+  }
+}

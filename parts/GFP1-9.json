@@ -1,0 +1,180 @@
+{
+  "format": "2.0",
+  "slug": "GFP1-9",
+  "name": "GFP1-9",
+  "synonyms": ["GFP 1-9", "GFP1-9 OPT", "GFP1-9 OPT1", "split GFP 1-9"],
+  "description": "The large piece of the tripartite split GFP, used to detect whether two proteins bind each other. It becomes fluorescent only when both short tags, GFP10 and its own GFP11, are brought together by the proteins they are fused to.",
+  "type": "fluorescent",
+  "hosts": ["e_coli", "mammalian", "plants"],
+  "links": {
+    "variant_of": ["sfGFP"],
+    "cognate": ["GFP10", "GFP11_tripartite"]
+  },
+  "genbank_type": "CDS",
+  "note": "Strands 1 to 9 of superfolder GFP, improved by directed evolution (Cabantous et al. 2013). It has nine substitutions against superfolder GFP and stops after Pro196. A related patent sequence, GFP1-9 OPT2, differs from it at four positions.",
+  "role": "SO:0000316",
+  "records": ["UniParc:UPI000B5ABD1D", "PDB:4KF5"],
+  "variant_rationale": "An evolved fragment of superfolder GFP: the changes are the point of the part.",
+  "molecule": "protein",
+  "sequence": "MRKGEELFTGVVPILIELDGDVNGHKFFVRGEGEGDATIGKLSLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTIYFKDDGTYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNFNSHKVYITADKQNNGIKANFTIRHNVEDGSVQLADHYQQNTPIGDGPVLLP",
+  "sequence_source": "UniParc UPI000B5ABD1D (sequence 2 of patent US 10782304, named GFP1-9 OPT1), the whole 196 aa. Chain A of PDB 4KF5 (GFP1-9 in complex with a GFP10-11 hairpin) is the same protein.",
+  "features": [
+    {
+      "name": "R2 (S in sfGFP)",
+      "type": "misc_feature",
+      "start": 1,
+      "end": 2,
+      "note": "Arg here, Ser in sfGFP."
+    },
+    {
+      "name": "I16 (V in sfGFP)",
+      "type": "misc_feature",
+      "start": 15,
+      "end": 16,
+      "note": "Ile here, Val in sfGFP."
+    },
+    {
+      "name": "F28 (S in sfGFP)",
+      "type": "misc_feature",
+      "start": 27,
+      "end": 28,
+      "note": "Phe here, Ser in sfGFP."
+    },
+    {
+      "name": "I39 (N in sfGFP)",
+      "type": "misc_feature",
+      "start": 38,
+      "end": 39,
+      "note": "Ile here, Asn in sfGFP."
+    },
+    {
+      "name": "S43 (T in sfGFP)",
+      "type": "misc_feature",
+      "start": 42,
+      "end": 43,
+      "note": "Ser here, Thr in sfGFP."
+    },
+    {
+      "name": "Y99 (S in sfGFP)",
+      "type": "misc_feature",
+      "start": 98,
+      "end": 99,
+      "note": "Tyr here, Ser in sfGFP."
+    },
+    {
+      "name": "K149 (N in sfGFP)",
+      "type": "misc_feature",
+      "start": 148,
+      "end": 149,
+      "note": "Lys here, Asn in sfGFP."
+    },
+    {
+      "name": "N158 (K in sfGFP)",
+      "type": "misc_feature",
+      "start": 157,
+      "end": 158,
+      "note": "Asn here, Lys in sfGFP."
+    },
+    {
+      "name": "T166 (K in sfGFP)",
+      "type": "misc_feature",
+      "start": 165,
+      "end": 166,
+      "note": "Thr here, Lys in sfGFP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "principle",
+      "type": "detection",
+      "says": "The three pieces give a fluorescent GFP when the two tagged proteins bind each other. This was shown in E. coli and in mammalian cells.",
+      "value": {
+        "pieces": ["GFP1-9", "GFP10", "GFP11"],
+        "hosts": ["E. coli", "mammalian cells"]
+      },
+      "paper": "pmid:24092409",
+      "quote": "When proteins interact, GFP10 and GFP11 self-associate with GFP1-9 to reconstitute a functional GFP.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "irreversible",
+      "type": "caveat",
+      "says": "Once the three pieces have joined they do not come apart, so the signal does not show that an interaction has ended.",
+      "value": {
+        "reversible": false
+      },
+      "paper": "pmid:24092409",
+      "quote": "Although association of the 3-body GFP fragments is currently irreversible",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "e_coli",
+      "type": "application",
+      "says": "A protocol describes the tripartite split GFP assay for protein-protein interactions in E. coli cells or in cell extracts.",
+      "value": {
+        "host": "E. coli"
+      },
+      "paper": "pmid:31267465",
+      "quote": "a protocol for monitoring protein-protein interactions in E. coli cells or in cell extracts using a tripartite split-GFP system",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "plants",
+      "type": "application",
+      "says": "The tripartite split GFP also works in plants, shown in leaves of Nicotiana benthamiana, with no background signal.",
+      "value": {
+        "host": "Nicotiana benthamiana"
+      },
+      "paper": "pmid:29451720",
+      "quote": "we demonstrate the utility of the tripartite split-GFP association in plant cells and affirm that the tripartite split-GFP system yields no spurious background signal",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:24092409", "pmid:31267465", "pmid:29451720", "pmid:24311592"],
+  "bibliography": {
+    "pmid:24092409": {
+      "authors": "Cabantous S, Nguyen HB, Pedelacq JD, Koraïchi F, Chaudhary A, Ganguly K, Lockard MA, Favre G, Terwilliger TC, Waldo GS",
+      "title": "A new protein-protein interaction sensor based on tripartite split-GFP association.",
+      "journal": "Sci Rep. 2013;3:2854",
+      "doi": "10.1038/srep02854"
+    },
+    "pmid:31267465": {
+      "authors": "Pedelacq JD, Waldo GS, Cabantous S",
+      "title": "High-Throughput Protein-Protein Interaction Assays Using Tripartite Split-GFP Complementation.",
+      "journal": "Methods Mol Biol. 2019;2025:423-437",
+      "doi": "10.1007/978-1-4939-9624-7_20"
+    },
+    "pmid:29451720": {
+      "authors": "Liu TY, Chou WC, Chen WY, Chu CY, Dai CY, Wu PY",
+      "title": "Detection of membrane protein-protein interaction in planta based on dual-intein-coupled tripartite split-GFP association.",
+      "journal": "Plant J. 2018;94(3):426-438",
+      "doi": "10.1111/tpj.13874"
+    },
+    "pmid:24311592": {
+      "authors": "Nguyen HB, Hung LW, Yeates TO, Terwilliger TC, Waldo GS",
+      "title": "Split green fluorescent protein as a modular binding partner for protein crystallization.",
+      "journal": "Acta Crystallogr D Biol Crystallogr. 2013;69(Pt 12):2513-23",
+      "doi": "10.1107/s0907444913024608"
+    }
+  }
+}

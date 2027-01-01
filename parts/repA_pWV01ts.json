@@ -1,0 +1,117 @@
+{
+  "format": "2.0",
+  "slug": "repA_pWV01ts",
+  "name": "repA (pWV01ts)",
+  "synonyms": ["RepA(ts)", "RepAts", "pWV01ts RepA", "pG+host RepA"],
+  "description": "Temperature-sensitive replication protein of the pWV01 plasmid family, found in pG+host and pIMAY vectors. Bacteria keep the plasmid at 28 °C; above 35 °C it stops replicating and is lost unless it has integrated into the chromosome.",
+  "type": "replication",
+  "hosts": ["bacillus", "staphylococcus", "bacteria"],
+  "links": {
+    "variant_of": ["repA"]
+  },
+  "genbank_type": "CDS",
+  "note": "Four changes within six residues. The abstract on the thermosensitive mutant pVE6002 reports four clustered mutations in this gene without listing them; which of the four changes matter is not known here.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AAC16051.1"],
+  "variant_rationale": "The temperature-sensitive form; its four changes are the point of the part.",
+  "molecule": "protein",
+  "sequence": "MAIKNTKARNFGFLLYPDSIPNDWKEKLESLGVSMAVSPLHDMDEKKDKDTWNNSNIIQNGKHYKKPHYHVIYIARNPVTIESVRNKIKRKLGNSSVAHVEILDYIKGSYEYLTHESKDAIAKNKHIYDKKDILNINDFDIDRYITLDESQKRELKNLLLDIVDDYNLVNTKDLMAFIRLRGAEFGILNTNDVKDIVSTNSSAFRLWFEGNYQCGYRASYAKVLDAETGEIK",
+  "sequence_source": "GenBank AF061336 (Tn917 delivery vector pAJ005, 1998) complement(7277..7975), protein AAC16051.1 (temperature-sensitive RepA), identical over 232 aa; the same protein is annotated RepA(ts) in JQ621981 (pIMAY).",
+  "features": [
+    {
+      "name": "N54 (S in repA (pWV01))",
+      "type": "misc_feature",
+      "start": 53,
+      "end": 54,
+      "note": "Asn here, Ser in repA."
+    },
+    {
+      "name": "N56 (D in repA (pWV01))",
+      "type": "misc_feature",
+      "start": 55,
+      "end": 56,
+      "note": "Asn here, Asp in repA."
+    },
+    {
+      "name": "I57 (V in repA (pWV01))",
+      "type": "misc_feature",
+      "start": 56,
+      "end": 57,
+      "note": "Ile here, Val in repA."
+    },
+    {
+      "name": "Q59 (R in repA (pWV01))",
+      "type": "misc_feature",
+      "start": 58,
+      "end": 59,
+      "note": "Gln here, Arg in repA."
+    }
+  ],
+  "statements": [
+    {
+      "id": "restrictive_temperature",
+      "type": "conditions",
+      "says": "The mutant replicon is fully thermosensitive above 35 °C in Gram-negative and Gram-positive bacteria.",
+      "value": {
+        "restrictive_temperature": "above 35 °C",
+        "plasmid": "pVE6002"
+      },
+      "paper": "pmid:1324906",
+      "quote": "The mutant pVE6002 is fully thermosensitive above 35 degrees C in both gram-negative and gram-positive bacteria.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "permissive_temperature",
+      "type": "temperature_sensitivity",
+      "says": "Plasmids with this protein replicate at 28 °C in Staphylococcus aureus and are lost at 37 °C.",
+      "value": {
+        "replicates_at_c": 28,
+        "lost_at_c": 37,
+        "host": "Staphylococcus aureus"
+      },
+      "paper": "pmid:22434850",
+      "quote": "The vector utilizes the plasmid pWV01ts replicon (21), which is highly temperature sensitive in staphylococci and thus allows plasmid integrants to be selected at 37°C. [...] A plasmid isolated from E. coli DC10B is transformed into staphylococci at 28°C, and single-crossover (SCO) integration was stimulated by growth at 37°C in the presence of chloramphenicol.",
+      "section": "Results; legend of Fig. 3",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_bacillus",
+      "type": "host_range",
+      "says": "A vector with a temperature-sensitive pWV01 replicon was used to deliver a transposon in Bacillus subtilis.",
+      "value": {
+        "hosts": ["Bacillus subtilis"]
+      },
+      "paper": "pmid:1324906",
+      "quote": "Using pVE6002 as the delivery vector for a transposon Tn10 derivative in Bacillus subtilis, we observed transposition frequencies of about 1%.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:1324906", "pmid:22434850"],
+  "bibliography": {
+    "pmid:1324906": {
+      "authors": "Maguin E, Duwat P, Hege T, Ehrlich D, Gruss A",
+      "title": "New thermosensitive plasmid for gram-positive bacteria.",
+      "journal": "J Bacteriol. 1992;174(17):5633-8",
+      "doi": "10.1128/jb.174.17.5633-5638.1992"
+    },
+    "pmid:22434850": {
+      "authors": "Monk IR, Shah IM, Xu M, Tan MW, Foster TJ",
+      "title": "Transforming the untransformable: application of direct transformation to manipulate genetically Staphylococcus aureus and Staphylococcus epidermidis.",
+      "journal": "mBio. 2012;3(2)",
+      "doi": "10.1128/mbio.00277-11"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "format": "2.0",
+  "slug": "CBP_tag",
+  "name": "CBP tag",
+  "synonyms": ["CBP_tag", "calmodulin-binding peptide", "CBP", "calmodulin binding peptide"],
+  "description": "Purification tag that binds calmodulin resin when calcium is present. Elution is gentle: EGTA removes the calcium and the protein comes off. It is the second purification step of the TAP tag.",
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["Calmodulin_human"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "26-aa calmodulin-binding peptide (CBP) from near the C-terminus of myosin light-chain kinase (UniProt P07313 residues 578-603); binds calmodulin in a Ca2+-dependent manner and is eluted with EGTA; second affinity step of the TAP tag.",
+  "role": "SO:0000417",
+  "papers": [
+    "pmid:3858814",
+    "pmid:3841496",
+    "pmid:1318232",
+    "pmid:9047344",
+    "pmid:10504710",
+    "pmid:11036652",
+    "pmid:26159704",
+    "pmid:33654794"
+  ],
+  "molecule": "protein",
+  "sequence": "KRRWKKNFIAVSAANRFKKISSSGAL",
+  "sequence_source": "UniProt:P07313 (MYLK2_RABIT, Swiss-Prot reviewed; Oryctolagus cuniculus skeletal/cardiac MLCK2), residues 578-603, identical over 26 aa",
+  "statements": [
+    {
+      "id": "ligand",
+      "type": "ligand",
+      "says": "Binds calmodulin in a Ca2+-dependent manner",
+      "value": {
+        "ligand": "calmodulin",
+        "cofactor_required": "Ca2+"
+      },
+      "paper": "pmid:9047344",
+      "quote": "Because the binding between CBP and calmodulin is calcium-dependent, the fusion protein can be eluted from the resin with virtually any buffer containing EGTA (2 mM) and used directly for many applications.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "affinity_matrix",
+      "type": "affinity_matrix",
+      "says": "CBP fusions bind calmodulin resin in the presence of calcium and are eluted with a buffer containing 2 mM EGTA",
+      "value": {
+        "matrix": "calmodulin resin",
+        "binding_condition": "Ca2+ present",
+        "elution": "EGTA (2 mM)"
+      },
+      "paper": "pmid:9047344",
+      "quote": "Because the binding between CBP and calmodulin is calcium-dependent, the fusion protein can be eluted from the resin with virtually any buffer containing EGTA (2 mM) and used directly for many applications.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "post_translational",
+      "type": "post_translational",
+      "says": "cAMP-dependent protein kinase (PKA) phosphorylates the tag as efficiently as histone IIa, so a purified fusion can be labelled directly with 32P",
+      "value": {
+        "enzyme": "cAMP-dependent protein kinase (PKA)",
+        "use": "direct labeling with [gamma-32P]ATP"
+      },
+      "paper": "pmid:9047344",
+      "quote": "as efficiently as histone IIa, the most widely used PKA substrate",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "expression_yield",
+      "type": "expression_yield",
+      "says": "One CBP fusion, CBP-JNK, was made in E. coli at about 10-20 mg per litre of culture, and about 11 mg per litre was recovered at over 95 % purity",
+      "value": {
+        "host": "Escherichia coli",
+        "example_yield_mg_per_L": "10-20",
+        "example_fusion": "CBP-JNK",
+        "purified_mg_per_L": 11
+      },
+      "paper": "pmid:9047344",
+      "quote": "expressed the CBP-JNK fusion protein at a level of about 10–20 mg/l",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "application",
+      "type": "application",
+      "says": "Second affinity step of the TAP tag: after capture on IgG and release with TEV protease, the protein is bound to calmodulin resin with calcium and eluted with EGTA",
+      "value": {
+        "use": "tandem affinity purification",
+        "tag_architecture": "protein A, TEV protease site and CBP (original TAP tag)"
+      },
+      "paper": "pmid:28250214",
+      "quote": "After capturing the Protein A epitope on an IgG resin, bound proteins are released by incubation with the TEV protease and then isolated on a calmodulin matrix in the presence of calcium; elution from this resin is achieved by chelating calcium with EGTA.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "sequence_variant__v2",
+      "type": "sequence_variant",
+      "says": "An N5A mutant of the 19-residue form (RWKKAFIAVSAANRFKKIS) is reported to bind calmodulin about 1000-fold more tightly, with a Kd of about 2 pM in the presence of Ca2+",
+      "value": {
+        "variant": "N5A",
+        "variant_sequence": "RWKKAFIAVSAANRFKKIS",
+        "maps_to_part_positions": "3-21, with Asn7 of the part changed to Ala",
+        "Kd_pM": 2,
+        "cofactor_required": "Ca2+",
+        "reversal": "EDTA"
+      },
+      "paper": "pmid:26159704",
+      "quote": "Introduction of some mutations (for eg: N5A) in the 19 amino acid residue peptide (RWKKNFIAVSAANRFKKIS) derived from wild type skeletal muscle myosin light-chain kinase (MLCK), increases the affinity 1000-fold",
+      "section": "discussion of the tag, full text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "origin__v2",
+      "type": "origin",
+      "says": "Residues 578-603 of rabbit skeletal muscle myosin light-chain kinase (UniProt P07313), near its C-terminus",
+      "value": {
+        "source_protein": "myosin light-chain kinase (MLCK)",
+        "tissue": "skeletal muscle",
+        "organism": "Oryctolagus cuniculus",
+        "uniprot": "P07313",
+        "residues": "578-603",
+        "length_aa": 26
+      },
+      "quote": "RecName: Full=Myosin light chain kinase 2, skeletal/cardiac muscle",
+      "section": "record",
+      "url": "https://www.uniprot.org/uniprotkb/P07313/entry",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binding_affinity__v2",
+      "type": "binding_affinity",
+      "says": "Binds calmodulin with nanomolar affinity, only when calcium is present",
+      "value": {
+        "partner": "calmodulin",
+        "Kd_qualitative": "nanomolar",
+        "cofactor_required": "Ca2+"
+      },
+      "paper": "pmid:9047344",
+      "quote": "Calmodulin-binding peptide (CBP), a peptide of 26 amino acids derived from muscle myosin light chain kinase (MLCK), binds to calmodulin with nanomolar affinity.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "placement__v2",
+      "type": "placement",
+      "says": "The vector pCAL-n places CBP at the N-terminus because its efficient translation in E. coli favours high-level synthesis of the fusion protein",
+      "value": {
+        "positions": ["N-terminal"],
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:9047344",
+      "quote": "The CBP coding sequence was positioned for fusion at the N-terminus, an advantage that ensures consistent high level synthesis of fusion proteins due to the efficient translation of the CBP in E. coli.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "CBP fusions are purified from crude E. coli lysates in a single step",
+      "value": {
+        "hosts": ["Escherichia coli"]
+      },
+      "paper": "pmid:9047344",
+      "quote": "CBP-JNK protein was purified from crude extract to apparent homogeneity",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": [
+    "pmid:3858814",
+    "pmid:3841496",
+    "pmid:1318232",
+    "pmid:9047344",
+    "pmid:10504710",
+    "pmid:11036652",
+    "pmid:26159704",
+    "pmid:33654794",
+    "pmid:28250214"
+  ],
+  "bibliography": {
+    "pmid:3858814": {
+      "authors": "Blumenthal DK, Takio K, Edelman AM, Charbonneau H, Titani K, Walsh KA, Krebs EG",
+      "title": "Identification of the calmodulin-binding domain of skeletal muscle myosin light chain kinase",
+      "journal": "Proc Natl Acad Sci USA (1985)",
+      "doi": "10.1073/pnas.82.10.3187"
+    },
+    "pmid:3841496": {
+      "authors": "Klevit RE, Blumenthal DK, Wemmer DE, Krebs EG",
+      "title": "Interaction of calmodulin and a calmodulin-binding peptide from myosin light chain kinase: major spectral changes in both occur as the result of complex formation",
+      "journal": "Biochemistry (1985)",
+      "doi": "10.1021/bi00348a047"
+    },
+    "pmid:1318232": {
+      "authors": "Stofko-Hahn RE, Carr DW, Scott JD",
+      "title": "A single step purification for recombinant proteins. Characterization of a microtubule associated protein (MAP 2) fragment which associates with the type II cAMP-dependent protein kinase",
+      "journal": "FEBS Lett (1992)",
+      "doi": "10.1016/0014-5793(92)80458-s"
+    },
+    "pmid:9047344": {
+      "authors": "Zheng CF, Simcox T, Xu L, Vaillancourt P",
+      "title": "A new expression vector for high level protein production, one step purification and direct isotopic labeling of calmodulin-binding peptide fusion proteins",
+      "journal": "Gene (1997)",
+      "doi": "10.1016/s0378-1119(96)00680-4"
+    },
+    "pmid:10504710": {
+      "authors": "Rigaut G, Shevchenko A, Rutz B, Wilm M, Mann M, Séraphin B",
+      "title": "A generic protein purification method for protein complex characterization and proteome exploration.",
+      "journal": "Nat Biotechnol. 1999;17(10):1030-2",
+      "doi": "10.1038/13732"
+    },
+    "pmid:11036652": {
+      "authors": "Vaillancourt P, Zheng CF, Hoang DQ, Breister L",
+      "title": "Affinity purification of recombinant proteins fused to calmodulin or to calmodulin-binding peptides",
+      "journal": "Methods Enzymol (2000)",
+      "doi": "10.1016/s0076-6879(00)26064-3"
+    },
+    "pmid:26159704": {
+      "authors": "Mukherjee S, Ura M, Hoey RJ, Kossiakoff AA",
+      "title": "A New Versatile Immobilization Tag Based on the Ultra High Affinity and Reversibility of the Calmodulin-Calmodulin Binding Peptide Interaction",
+      "journal": "J Mol Biol (2015)",
+      "doi": "10.1016/j.jmb.2015.06.018"
+    },
+    "pmid:33654794": {
+      "authors": "Berneking L, Schnapp M, Nauth T, Hentschke M",
+      "title": "Tandem Affinity Purification of SBP-CBP-tagged Type Three Secretion System Effectors",
+      "journal": "Bio Protoc (2019)",
+      "doi": "10.21769/bioprotoc.3277"
+    },
+    "pmid:28250214": {
+      "authors": "Zilio N, Boddy MN",
+      "title": "Improved Tandem Affinity Purification Tag and Methods for Isolation of Proteins and Protein Complexes from Schizosaccharomyces pombe.",
+      "journal": "Cold Spring Harb Protoc. 2017;2017(3):pdb.prot091611",
+      "doi": "10.1101/pdb.prot091611"
+    }
+  }
+}

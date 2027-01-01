@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "PsulA",
+  "name": "PsulA",
+  "synonyms": ["sulA promoter", "sfiA promoter"],
+  "description": "E. coli promoter switched on by DNA damage, used in tests for compounds that damage DNA, such as the SOS chromotest. The repressor LexA of the cell holds it off until the SOS response starts. The gene is also called sfiA.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["LexA_operator_sulA"],
+    "regulated_by": ["LexA"]
+  },
+  "genbank_type": "promoter",
+  "note": "From base -60 to the end of the LexA site, which covers the transcription start. The sulA gene and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "CGAGGCTCTTTCCGAAAATAGGGTTGATCTTTGTTGTCACTGGATGTACTGTACATCCATACAGTA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(1020942..1021007), identical over 66 bp.",
+  "features": [
+    {
+      "name": "LexA operator (sulA)",
+      "type": "protein_bind",
+      "start": 46,
+      "end": 66,
+      "note": "Binding site for LexA.",
+      "bound_moiety": "LexA",
+      "regulated_by": ["LexA"],
+      "role": "SO:0000057"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "DNA-damaging agents induce sfiA (sulA), the gene behind this promoter.",
+      "value": {
+        "inducer": "DNA damage",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:6821127",
+      "quote": "It is a colorimetric assay based on the induction by these agents of the SOS function sfiA, whose level of expression is monitored by means of a sfiA::lacZ operon fusion.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "lexa",
+      "type": "regulation",
+      "says": "In the test tube, purified LexA of Escherichia coli stops transcription from the sulA promoter.",
+      "value": {
+        "repressor": "LexA"
+      },
+      "paper": "pmid:6317868",
+      "quote": "Purified LexA protein completely abolishes this transcription",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chromotest",
+      "type": "application",
+      "says": "The SOS chromotest for DNA-damaging agents reads the sfiA (sulA) promoter of Escherichia coli through lacZ.",
+      "value": {
+        "inducer": "DNA damage"
+      },
+      "paper": "pmid:6821127",
+      "quote": "whose level of expression is monitored by means of a sfiA::lacZ operon fusion",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:6317868", "pmid:6821127"],
+  "bibliography": {
+    "pmid:6317868": {
+      "authors": "Mizusawa S, Court D, Gottesman S",
+      "title": "Transcription of the sulA gene and repression by LexA.",
+      "journal": "J Mol Biol. 1983;171(3):337-43",
+      "doi": "10.1016/0022-2836(83)90097-9"
+    },
+    "pmid:6821127": {
+      "authors": "Quillardet P, Huisman O, D'Ari R, Hofnung M",
+      "title": "SOS chromotest, a direct assay of induction of an SOS function in Escherichia coli K-12 to measure genotoxicity.",
+      "journal": "Proc Natl Acad Sci U S A. 1982;79(19):5971-5",
+      "doi": "10.1073/pnas.79.19.5971"
+    }
+  }
+}

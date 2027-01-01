@@ -1,0 +1,87 @@
+{
+  "format": "2.0",
+  "slug": "pBI143_ori",
+  "name": "pBI143 ori (Bacteroides)",
+  "synonyms": ["pBI143 origin", "pBI143 replicon"],
+  "description": "Origin of replication for Bacteroides, from a small natural plasmid of B. fragilis. Shuttle vectors pair it with an E. coli origin. The gene of its replication protein RepA is included.",
+  "type": "origin",
+  "hosts": ["bacteroides"],
+  "genbank_type": "rep_origin",
+  "note": "The stretch of pBI143 that shuttle vectors carry, with repA. Its ends are those of the shared stretch, not of a minimal origin mapped by deletion.",
+  "role": "SO:0000296",
+  "records": ["GenBank:PG238960"],
+  "papers": ["pmid:8825374", "pmid:2995313"],
+  "molecule": "DNA",
+  "sequence": "TCCCCGACCGATGATTTTTAAGTGACTGATTTTGTGCTGTTTTGGGGGTATATTAAGAATAAAAGAAATAGAATAAGTTAAGTACTTGATACACAATATAGGGCATTTTCCATATTGGAAATTCTCATTTTCCAATCTAGAAAATACCGATTTCCTAATATGATACTAAATAGGAAAATAATATTTCCCTTAATATTGTTTTTATGGAAAATAATAGTTTACTTTGTGGAGAATAATATTTCCCAAAAACATATCAAAATGGAAAATAAAAAAGCAGTTAAGTTAACCGATTTTCAAAAGAACGAAGAAAATCCTTTTATGAAACAAGCTATAGAAGGTATTGAAAATCATGTTGTTAAAAAGTATAAGAGTAATAGTGGTGGCGATAAGAGAGCTGTAGTAGCTTTAGCCGACACTGAAACTGGAGAAGTGTTTAAGACTTCGTTTATCCGTCAAATAGAAGTAGATGAAGAACAATTCACTAAATTGTATCTTTCTAACTTTGCTGCATTCTTTGACCTATCACAAGCAGCTATTCGGGTTTTTGGTTACTTTATGACCTGCATGAAACCCAAAAATGATTTAATCATTTTCAATAGAAAAAAATGCCTAGAATATACCAAATACAAAACAGACAAAGCCGTTTATAAAGGACTTGCAGAACTTGTAAAAGCTGAAATCATAGCCCGAGGACCAGCCGATAATCTTTGGTTTATTAATCCTCTGATAGTATTCAATGGTGACCGAGTGACATTTGCTAAAACATACGTTCGGAAAAAGACTTTAGCTGCCCAAAAGAAAGAAGAAGCAGAGAAACGACAATTATCACTTGGCTTTGATGAACAGTAACACTCCATTGAGTGAAGCTGCCGTTTGGTCGCTCCCCCTTTGGGGGCGGGGGGGGATAGATAAAGTTCCTCTATGTAAAGTTATAATGGGGGATGAAAGGCAAGGTTCGCTAACCTTACCCCGATTGTTTATGCTTCCCAGCATTCAATCTATCCCCGTTTATGGGTTTCTCTTTCACCCTACAAAGATAACCTCATGGGGGAAAAATGTCCAAGAATATGGGGTAAAAACTATCAAGTCGGTAGAAAATAAGTATCTTTGAAGTACATTTTTAGTAGAGGTACTGGTGTGCCTAGGCGAAGCAGATAGGCAAAAATAAAGCCGCTGGAGATGTCGGATGTCCGTCAATTAACTCCAGCGGCTTGTATTTTGGTAACTCTCCCGTATCGGTCAGCTACCGTTTGGTCAGCAACAAAGGTAGTACTTTATTATCGCAAATCCAAATGTTTTTCCCTTTATTTGTGCATTTACAAAACATTCACTAACTTCGCACCTATGCAGTATGGTGATAGCACACTAGCACCCTAAAGAGTGCGTGTGTAAGGGGACAAGCCCCCTTAACCCCCTGTCAGCCGGCTGTCACCGGCTGTTATC",
+  "sequence_source": "GenBank PG238960 (patent JP 2023507163, plasmid for genome editing in Bacteroides) complement(11595..13037), identical over 1443 bp.",
+  "closest_deposit": "GenBank U30316 (Bacteroides fragilis plasmid pBI143) 1309..2747 is 4 bases shorter over the same stretch: three base changes, 6 bases missing and 2 extra. The shuttle vector pFD1146 (JQ776640) has that form.",
+  "features": [
+    {
+      "name": "pBI143 repA",
+      "type": "CDS",
+      "start": 159,
+      "end": 849,
+      "note": "Replication protein; its start is that annotated in GenBank U30316. Single-base insertions and deletions give it a different end there (226 residues, 229 here).",
+      "role": "SO:0000316"
+    }
+  ],
+  "statements": [
+    {
+      "id": "shuttle",
+      "type": "application",
+      "says": "Plasmids that join pBI143 to pUC19 replicate in both B. fragilis and E. coli.",
+      "value": {
+        "hosts": ["Bacteroides fragilis", "E. coli"]
+      },
+      "paper": "pmid:2995313",
+      "quote": "Chimeric plasmids able to replicate in Bacteroides fragilis or in B. fragilis and Escherichia coli were constructed and used as molecular cloning vectors. The 2.7-kilobase pair (kb) cryptic Bacteroides plasmid pBI143 and the E. coli cloning vector pUC19 were the two replicons used for these constructions.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "says": "The natural plasmid pBI143 had on average about 5 copies per genome in cultures of Bacteroides fragilis; exposure to oxygen raises the number.",
+      "value": {
+        "copies": "about 5",
+        "unit": "per genome",
+        "plasmid": "pBI143 (the complete natural plasmid)",
+        "host": "Bacteroides fragilis",
+        "condition": "average over cultures, quantitative PCR"
+      },
+      "paper": "pmid:38428395",
+      "quote": "The copy number ratio of pBI143 to its B. fragilis host in culture calculated with qPCR primers was much lower (~5X on average) compared to its approximate copy number ratio in healthy metagenomes (~120X on average).",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:8825374", "pmid:2995313", "pmid:38428395"],
+  "bibliography": {
+    "pmid:8825374": {
+      "authors": "Smith CJ, Rollins LA, Parker AC",
+      "title": "Nucleotide sequence determination and genetic analysis of the Bacteroides plasmid, pBI143.",
+      "journal": "Plasmid. 1995;34(3):211-22",
+      "doi": "10.1006/plas.1995.0007"
+    },
+    "pmid:2995313": {
+      "authors": "Smith CJ",
+      "title": "Development and use of cloning systems for Bacteroides fragilis: cloning of a plasmid-encoded clindamycin resistance determinant.",
+      "journal": "J Bacteriol. 1985;164(1):294-301",
+      "doi": "10.1128/jb.164.1.294-301.1985"
+    },
+    "pmid:38428395": {
+      "authors": "Fogarty EC, Schechter MS, Lolans K, Sheahan ML, Veseli I, Moore RM, Kiefl E, Moody T, Rice PA, Yu MK, Mimee M, Chang EB, Ruscheweyh HJ, Sunagawa S, Mclellan SL, Willis AD, Comstock LE, Eren AM",
+      "title": "A cryptic plasmid is among the most numerous genetic elements in the human gut.",
+      "journal": "Cell. 2024;187(5):1206-1222.e16",
+      "doi": "10.1016/j.cell.2024.01.039"
+    }
+  }
+}

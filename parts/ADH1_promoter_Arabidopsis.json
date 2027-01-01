@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "ADH1_promoter_Arabidopsis",
+  "name": "ADH1 promoter (Arabidopsis)",
+  "synonyms": ["AtADH1 promoter", "Arabidopsis ADH1 promoter", "At1g77120 promoter", "Arabidopsis Adh promoter"],
+  "description": "Promoter of the Arabidopsis alcohol dehydrogenase gene, for expression in plants. Low oxygen, cold and dehydration switch it on; in seedlings grown horizontally on agar plates it is active only in the roots. It is not the yeast ADH1 promoter.",
+  "type": "promoter",
+  "hosts": ["plants"],
+  "genbank_type": "promoter",
+  "note": "Spans the 1 kb fragment (-964 to +53) that Dolferus et al. 1994 tested, and ends 3 bases before the start codon. Michniewicz et al. 2015 amplified this stretch from Columbia plants for the vector pADH1:YFP-GW.",
+  "role": "SO:0000167",
+  "records": ["GenBank:NC_003070.9"],
+  "molecule": "DNA",
+  "sequence": "CACACTGAAGAAAAAGATTACACCGGAGAAATTAAATGATCTATGAATAAAGAGGTCTGGAAATAGAGAAATGTGAGCTCTTAAGAGTTGTTCTTGAGGAGCTTGTGAGAAAGATTAATTAACGGTTAATTACATTGTTGAATCAAATTACTGGTAAATGGTTAGGTGAATAATTTAATTTTATGTATTTGATATCCAACATTGATCGACGTACGTACGTAGTGAGGTAGAGGCTTAGGTTAGGAATCAATCGTGAATACTATTTCAACGTTGATTCCCGCGAGCTGAATATTTTTTGTGATGTATAGTAAAACGCATATGATTATAGGAATCATCATAAAGATTCTTGTCATGAAGAACAATATTAAACCAAATTATGCATTACGAGCAAAATAATTATACAAAAATACTGATAATTATAACTTGGGTCATTGTATTTTCTGTGTAATGTCTACTATCCCTTAATTAGTCGGTTTAAATCAGGAAAAAGTATAATTAATGACACTCATAATTGTATCGTTAAGACTTGAAAGTGACGGCCAAGAATACAATTAAGAGCCAATTAGTGATCTTTCATAACTTTAAAAATCTCACAAAAGTAGAAAAAAAAAATTCCAACTTGATGACCAAGAATAATACTATTAAAGAGCTATTTAAGATGAAACCGCCCGAAACCAAAAGCATTCGATGGGTACACCGATTACTGCTTTTAGCAACACCACGGCGTGACCATCAAGACTAATTAACTAAGACCACATTTTAAAAAAACTATTAATAATTACTACAATTTGTAATTAAAAAGATCAACGAGAAATGCCACGTGGACGAATACTAGCAACGCCAAGTGGAAAGAGCGTTCGAGAGAACAAGGCAAAACCAAATACGCCCCTAGTATTCTACAGATGTCGACTGGATAATTACAAAAGATTTCAATAAACAGTACTAATTAATTTCTAGTGGTGAGTTTTTGTAAATATCTACTTCTTCCAATTACCAGCTGCTATATAAATCCCCTTCTCTGTTTCTCTTTTCTTACATCACAATCACACAAAACTAACAAAAGATCAAAAGCAAGTTCTTCACTGTTG",
+  "sequence_source": "NC_003070.9 (Arabidopsis thaliana chromosome 1, Columbia) 28974418..28975505, upstream of At1g77120, identical over 1088 bp. The two ends are those of the primers given by Michniewicz et al. 2015 (PMID 25884475). The map of their vector (Addgene 209372) has one more A in the run of ten A that ends at base 612.",
+  "features": [
+    {
+      "name": "G-box-1",
+      "type": "misc_feature",
+      "start": 816,
+      "end": 824,
+      "note": "Mutating it lowers induction by cold and, less, by dehydration, but not by low oxygen (Dolferus et al. 1994).",
+      "papers": ["pmid:7972489"]
+    },
+    {
+      "name": "G-box-2",
+      "type": "misc_feature",
+      "start": 840,
+      "end": 848,
+      "note": "Mutating it raises expression without stress and leaves the response to low oxygen unchanged (Dolferus et al. 1994).",
+      "papers": ["pmid:7972489"]
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 1033,
+      "end": 1034,
+      "note": "Transcription start as M12196.1 annotates it, 58 bases before the start codon.",
+      "role": "SO:0000315",
+      "papers": ["pmid:2937058"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "stress_induction",
+      "type": "inducer",
+      "says": "A 1 kb fragment of this promoter gave a reporter gene the induction by low oxygen, cold and dehydration of the native gene.",
+      "value": {
+        "inducer": ["hypoxia", "cold", "dehydration"],
+        "mode": "stress"
+      },
+      "paper": "pmid:7972489",
+      "quote": "A 1-kb promoter fragment (CADH: -964 to +53) is sufficient to confer the stress induction and tissue-specific developmental expression characteristics of the Adh gene to a beta-glucuronidase reporter gene",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "root_expression",
+      "type": "application",
+      "says": "In a Gateway vector it drove YFP only in the roots of Arabidopsis seedlings grown horizontally on agar plates.",
+      "value": {
+        "tissue": "root",
+        "condition": "horizontally grown seedlings"
+      },
+      "paper": "pmid:25884475",
+      "quote": "we could detect YFP signal only in roots of horizontally-grown seedlings expressing pADH1:YFP-GW",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:2937058", "pmid:7972489", "pmid:25884475"],
+  "bibliography": {
+    "pmid:2937058": {
+      "authors": "Chang C, Meyerowitz EM",
+      "title": "Molecular cloning and DNA sequence of the Arabidopsis thaliana alcohol dehydrogenase gene.",
+      "journal": "Proc Natl Acad Sci U S A. 1986;83(5):1408-12",
+      "doi": "10.1073/pnas.83.5.1408"
+    },
+    "pmid:7972489": {
+      "authors": "Dolferus R, Jacobs M, Peacock WJ, Dennis ES",
+      "title": "Differential interactions of promoter elements in stress responses of the Arabidopsis Adh gene.",
+      "journal": "Plant Physiol. 1994;105(4):1075-87",
+      "doi": "10.1104/pp.105.4.1075"
+    },
+    "pmid:25884475": {
+      "authors": "Michniewicz M, Frick EM, Strader LC",
+      "title": "Gateway-compatible tissue-specific vectors for plant transformation.",
+      "journal": "BMC Res Notes. 2015;8:63",
+      "doi": "10.1186/s13104-015-1010-6"
+    }
+  }
+}

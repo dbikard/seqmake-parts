@@ -1,0 +1,86 @@
+{
+  "format": "2.0",
+  "slug": "ChIEF",
+  "name": "ChIEF",
+  "synonyms": ["oChIEF"],
+  "description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light. Like ChR2, it needs the cofactor all-trans retinal.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["C1C2"]
+  },
+  "genbank_type": "CDS",
+  "note": "C1C2 (ChEF) with I170V. One more residue, a valine after the first methionine, puts the change at position 171 of the part. In vectors the protein runs on through NKGTGK before the fluorescent protein. oChIEF is the gene with mammalian codons.",
+  "role": "SO:0000316",
+  "records": ["GenBank:KF437396.1", "NCBI:AHA49647.1"],
+  "molecule": "protein",
+  "sequence": "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVVLIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
+  "sequence_source": "GenBank KF437396.1 (oChIEF gene) 4..1050, protein AHA49647.1 residues 1..349, identical over 349 aa.",
+  "features": [
+    {
+      "name": "V170 (I in C1C2)",
+      "type": "misc_feature",
+      "start": 170,
+      "end": 171,
+      "note": "Val here, Ile in C1C2. Residue 170 of C1C2 is residue 171 of this part. The change speeds up channel closure.",
+      "papers": ["pmid:19254539"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "kinetics",
+      "type": "biophysics",
+      "says": "The I170V change makes the channel close faster and keeps the low inactivation, so it follows stimulation above 25 Hz better.",
+      "value": {
+        "frequency_Hz": ">25",
+        "cells": ["HEK293", "hippocampal neurons"]
+      },
+      "paper": "pmid:19254539",
+      "quote": "accelerates the rate of channel closure while retaining reduced inactivation, leading to more consistent responses when stimulated above 25 Hz in both HEK293 cells and cultured hippocampal neurons",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "axons",
+      "type": "application",
+      "says": "Tested as oChIEF, it drove axons from the mouse visual cortex reliably at up to 60 Hz, whereas ChR2 was not reliable even at 10 to 40 Hz.",
+      "value": {
+        "frequency_Hz": 60,
+        "cells": "mouse cortical axons"
+      },
+      "paper": "pmid:27489370",
+      "quote": "By comparison, oChIEF and Chronos evoked photocurrents that inactivated minimally and could produce reliable axon stimulation at frequencies up to 60 Hz.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:19254539", "pmid:23995068", "pmid:27489370"],
+  "bibliography": {
+    "pmid:19254539": {
+      "authors": "Lin JY, Lin MZ, Steinbach P, Tsien RY",
+      "title": "Characterization of engineered channelrhodopsin variants with improved properties and kinetics.",
+      "journal": "Biophys J. 2009;96(5):1803-1814",
+      "doi": "10.1016/j.bpj.2008.11.034"
+    },
+    "pmid:23995068": {
+      "authors": "Lin JY, Knutsen PM, Muller A, Kleinfeld D, Tsien RY",
+      "title": "ReaChR: a red-shifted variant of channelrhodopsin enables deep transcranial optogenetic excitation.",
+      "journal": "Nat Neurosci. 2013;16(10):1499-1508",
+      "doi": "10.1038/nn.3502"
+    },
+    "pmid:27489370": {
+      "authors": "Hass CA, Glickfeld LL",
+      "title": "High-fidelity optical excitation of cortico-cortical projections at physiological frequencies.",
+      "journal": "J Neurophysiol. 2016;116(5):2056-2066",
+      "doi": "10.1152/jn.00456.2016"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "format": "2.0",
+  "slug": "Strep_tag",
+  "name": "Strep tag II",
+  "synonyms": ["Strep_tag", "Strep-tag II", "Strep tag", "Strep-tag", "WSHPQFEK", "Strep-tag II peptide"],
+  "description": "Eight-residue tag for one-step purification on Strep-Tactin, an engineered streptavidin. It binds in the biotin pocket, so desthiobiotin or biotin releases it under mild conditions. Unlike the original Strep-tag, it need not be at the C-terminus.",
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["streptavidin", "core_streptavidin"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Strep-tag II core affinity peptide, WSHPQFEK (8 aa). Synthetic engineered peptide that binds the biotin-binding pocket of streptavidin and of engineered high-affinity streptavidin (Strep-Tactin) in a 3-10-helical conformation; eluted competitively by desthiobiotin or biotin. The sequence is residues 3-10 of the peptide in PDB 1RSU.",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "WSHPQFEK",
+  "sequence_source": "PDB 1RSU chain P, the peptide SNWSHPQFEK bound to streptavidin: its residues 3-10 are this part, identical over 8 aa. Structure released in 1997 (Schmidt et al. 1996, PMID 8636976).",
+  "statements": [
+    {
+      "id": "purification_use",
+      "type": "affinity_matrix",
+      "says": "Strep-tag II fusions are purified in one step on Strep-Tactin, an engineered streptavidin, and eluted under mild conditions with biotin derivatives, preferably desthiobiotin.",
+      "value": {
+        "application": "recombinant-protein affinity purification",
+        "matrix": "Strep-Tactin (engineered streptavidin)",
+        "elution": ["biotin derivatives, preferably desthiobiotin"],
+        "conditions": "mild / physiological"
+      },
+      "paper": "pmid:24012791",
+      "quote": "by using physiological conditions within a rapid one-step protocol. The affinity receptor for Strep-tag®II is affinity engineered streptavidin, named Strep-Tactin®. [...] Strep-tag®II binds to the biotin binding pocket enabling mild competitive elution with biotin derivatives, preferably desthiobiotin",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "affinity",
+      "type": "binding_affinity",
+      "says": "Two engineered streptavidin mutants bind Strep-tag II more than ten times more tightly than wild-type streptavidin.",
+      "value": {
+        "engineered_partner": "two streptavidin mutants (residues 44-47)",
+        "fold_over_wild_type": ">10"
+      },
+      "paper": "pmid:9415448",
+      "quote": "two streptavidin mutants with significantly stronger binding activity for the Strep-tag II were thus identified [...] their affinities were found to be higher by more than one order of magnitude compared with wild-type streptavidin",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "low",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "position_flexibility",
+      "type": "placement",
+      "says": "Strep-tag II fusions, together with proteins bound to them, can be purified from bacterial and eukaryotic cell lysates on Strep-Tactin within 1 h.",
+      "value": {
+        "lysates": ["bacterial", "eukaryotic"],
+        "matrix": "Strep-Tactin",
+        "time": "within 1 h"
+      },
+      "paper": "pmid:17571060",
+      "quote": "Strep-tag II fusion proteins--including their complexes with interacting partners--both from bacterial and eukaryotic cell lysates using affinity chromatography on a matrix carrying an engineered streptavidin (Strep-Tactin), which can be accomplished within 1 h",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "low",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant__v2",
+      "type": "sequence_variant",
+      "says": "The Twin-Strep-tag, two Strep-tag II copies joined by a short linker, dissociates more slowly from tetrameric Strep-Tactin, but a competitor still elutes it efficiently.",
+      "value": {
+        "this_variant": "Strep-tag II (WSHPQFEK)",
+        "avidity_variant": "Twin-Strep-tag"
+      },
+      "paper": "pmid:24012791",
+      "quote": "the Twin-Strep-tag® consisting of two Strep-tag®II moieties connected by a short linker [...] reduces the off-rate for more steady binding under non-competitive conditions. The addition of a competitor, however, reverses the synergistic avidity effect and, hence, efficient elution capability is preserved.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "says": "Strep-tag II binds the biotin pocket of streptavidin. A glutamate side chain replaces a salt bridge made by the free C-terminus of the original Strep-tag, so the tag need not be C-terminal.",
+      "value": {
+        "mechanism": "binds the biotin-binding pocket of streptavidin",
+        "target": "streptavidin",
+        "salt_bridge": "glutamate side chain of the tag",
+        "structure": "PDB 1RSU (Strep-tag II:streptavidin complex, 1.70 A)"
+      },
+      "paper": "pmid:8636976",
+      "quote": "The Strep-tag was bound at the same surface pocket where biotin, the natural ligand of streptavidin, gets complexed. [...] This finding explained why the use of the Strep-tag in fusions with recombinant proteins was restricted to their carboxyl end. [...] the variant Strep-tag II was screened, which did not have this limitation. The isomorphous crystal structure of its complex with streptavidin revealed that a glutamate side-chain provided the salt bridge in this case, with an otherwise almost unchanged mode of binding.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binding_affinity_fusion",
+      "type": "binding_affinity",
+      "says": "Affinity for Strep-Tactin depends on the protein carrying the tag: Kd 130-300 nM on GFP, but about 17 µM at the C-terminus of cytochrome b562.",
+      "value": {
+        "partner": "Strep-Tactin",
+        "Kd_nM": {
+          "GFP": "130-300",
+          "cytochrome b562": 16700
+        },
+        "method": "surface plasmon resonance (Biacore)"
+      },
+      "paper": "pmid:24012791",
+      "quote": "Cytochrome b562 was found to significantly reduce Strep-tagII affinity for Strep-Tactin, by two orders of magnitude as compared to GFP.",
+      "section": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": [
+    "pmid:8433964",
+    "pmid:7921186",
+    "pmid:8636976",
+    "pmid:9415448",
+    "pmid:10796988",
+    "pmid:11036648",
+    "pmid:11910031",
+    "pmid:17571060",
+    "pmid:24012791",
+    "pmid:25749948",
+    "pmid:26900664",
+    "pmid:33639211"
+  ],
+  "bibliography": {
+    "pmid:8433964": {
+      "authors": "Schmidt TG, Skerra A",
+      "title": "The random peptide library-assisted engineering of a C-terminal affinity peptide, useful for the detection and purification of a functional Ig Fv fragment.",
+      "journal": "Protein Eng. 1993;6(1):109-22",
+      "doi": "10.1093/protein/6.1.109"
+    },
+    "pmid:7921186": {
+      "authors": "Schmidt TGM, Skerra A",
+      "title": "One-step affinity purification of bacterially produced proteins by means of the 'Strep tag' and immobilized recombinant core streptavidin",
+      "journal": "Journal of Chromatography A (1994)"
+    },
+    "pmid:8636976": {
+      "authors": "Schmidt TGM, Koepke J, Frank R, Skerra A",
+      "title": "Molecular interaction between the Strep-tag affinity peptide and its cognate target, streptavidin",
+      "journal": "Journal of Molecular Biology (1996)",
+      "doi": "10.1006/jmbi.1996.0061"
+    },
+    "pmid:9415448": {
+      "authors": "Voss S, Skerra A",
+      "title": "Mutagenesis of a flexible loop in streptavidin leads to higher affinity for the Strep-tag II peptide and improved performance in recombinant protein purification",
+      "journal": "Protein Engineering (1997)",
+      "doi": "10.1093/protein/10.8.975"
+    },
+    "pmid:10796988": {
+      "authors": "Skerra A, Schmidt TGM",
+      "title": "Applications of a peptide ligand for streptavidin: the Strep-tag",
+      "journal": "Biomolecular Engineering (1999)"
+    },
+    "pmid:11036648": {
+      "authors": "Skerra A, Schmidt TGM",
+      "title": "Use of the Strep-Tag and streptavidin for detection and purification of recombinant proteins",
+      "journal": "Methods in Enzymology (2000)"
+    },
+    "pmid:11910031": {
+      "authors": "Korndorfer IP, Skerra A",
+      "title": "Improved affinity of engineered streptavidin for the Strep-tag II peptide is due to a fixed open conformation of the lid-like loop at the binding site",
+      "journal": "Protein Science (2002)"
+    },
+    "pmid:17571060": {
+      "authors": "Schmidt TGM, Skerra A",
+      "title": "The Strep-tag system for one-step purification and high-affinity detection or capturing of proteins",
+      "journal": "Nature Protocols (2007)",
+      "doi": "10.1038/nprot.2007.209"
+    },
+    "pmid:24012791": {
+      "authors": "Schmidt TG, Batz L, Bonet L, Carl U, Holzapfel G, Kiem K, Matulewicz K, Niermeier D, Schuchardt I, Stanar K",
+      "title": "Development of the Twin-Strep-tag® and its application for purification of recombinant proteins from cell culture supernatants.",
+      "journal": "Protein Expr Purif. 2013;92(1):54-61",
+      "doi": "10.1016/j.pep.2013.08.021"
+    },
+    "pmid:25749948": {
+      "authors": "Schmidt TGM, Skerra A",
+      "title": "The Strep-tag system for one-step affinity purification of proteins from mammalian cell culture",
+      "journal": "Methods in Molecular Biology (2015)",
+      "doi": "10.1007/978-1-4939-2447-9_8"
+    },
+    "pmid:26900664": {
+      "authors": "Liu L, Sommermeyer D, Cabanov A, Kosasih P, Hill T, Riddell SR",
+      "title": "Inclusion of Strep-tag II in design of antigen receptors for T-cell immunotherapy",
+      "journal": "Nature Biotechnology (2016)",
+      "doi": "10.1038/nbt.3461"
+    },
+    "pmid:33639211": {
+      "authors": "Schmidt TGM, Eichinger A, Schneider M, Bonet L, Carl U, Karthaus D, Theobald I, Skerra A",
+      "title": "The Role of Changing Loop Conformations in Streptavidin Versions Engineered for High-affinity Binding of the Strep-tag II Peptide.",
+      "journal": "J Mol Biol. 2021;433(9):166893",
+      "doi": "10.1016/j.jmb.2021.166893"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "format": "2.0",
+  "slug": "HaloTag",
+  "name": "HaloTag",
+  "synonyms": ["HaloTag", "HaloTag H7", "Halo tag", "HaloTag7", "HaloTag 7", "HaloTag protein", "modified haloalkane dehalogenase"],
+  "description": "Protein tag that bonds permanently to synthetic ligands carrying a chloroalkane, such as dyes for imaging. One fusion can therefore be labelled in living cells, in fixed cells or in solution, with the ligand you choose.",
+  "type": "tag",
+  "subtypes": ["labeling"],
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "HaloTag7, an engineered haloalkane dehalogenase derived from Rhodococcus DhaA, carrying mutations that abolish the second hydrolytic step, so the covalent intermediate is trapped, and that improve the protein as a tag. It forms a rapid, essentially irreversible covalent ester bond with synthetic chloroalkane ligands. The ligand is attached to Asp106; the mutation H272N prevents hydrolysis of the bond.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ADN27525.1"],
+  "molecule": "protein",
+  "sequence": "MAEIGTGFPFDPHYVEVLGERMHYVDVGPRDGTPVLFLHGNPTSSYVWRNIIPHVAPTHRCIAPDLIGMGKSDKPDLGYFFDDHVRFMDAFIEALGLEEVVLVIHDWGSALGFHWAKRNPERVKGIAFMEFIRPIPTWDEWPEFARETFQAFRTTDVGRKLIIDQNVFIEGTLPMGVVRPLTEVEMDHYREPFLNPVDREPLWRFPNELPIAGEPANIVALVEEYMDWLHQSPVPKLLFWGTPGVLIPPAEAARLAKSLPNCKAVDIGPGLNLLQEDNPDLIGSEIARWLSTLEISG",
+  "sequence_source": "ADN27525.1 (HaloTag protein, Promega Corporation submission 28-APR-2010, identical over 297 aa (full length), encoded by HM157289.1:191..1084)",
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "HaloTag7 binds chloroalkane ligands through an ester with an active-site aspartate; the mutation H272N abolishes hydrolysis of this ester, so the ligand stays attached",
+      "value": {
+        "tag_class": "self-labeling protein tag",
+        "scaffold": "haloalkane dehalogenase (DhaA, Rhodococcus)",
+        "ligand": "synthetic chloroalkane linker",
+        "bond": "covalent ester",
+        "trapping_mutation": "H272N"
+      },
+      "paper": "pmid:34339177",
+      "quote": "Inactivating the second catalytic step of its enzymatic reaction (mutation H272N in HT7) abolished the hydrolysis of the ester formed with an active site aspartate residue and created an SLP.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "solubility_enhancement",
+      "type": "solubility",
+      "says": "Of 23 human proteins expressed in E. coli, 74% were soluble when fused to HaloTag7, against 52% with MBP, 39% with GST and 22% with a His6 tag",
+      "value": {
+        "property": "solubility enhancement",
+        "soluble_fraction_HaloTag7": "74%",
+        "soluble_fraction_MBP": "52%",
+        "soluble_fraction_GST": "39%",
+        "soluble_fraction_His6": "22%",
+        "n_proteins": 23,
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:19464373",
+      "quote": "Evaluation of HaloTag7 for expression of 23 human proteins in Escherichia coli relative to MBP, GST and His(6)Tag revealed that 74% of the proteins were produced in soluble form when fused to HaloTag7 compared to 52%, 39% and 22%, respectively, for the other tags.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "application_chemogenetic_degradation",
+      "type": "application",
+      "says": "HaloPROTAC3, a chloroalkane linked to a ligand of the E3 ligase VHL, degraded 90% of a GFP-HaloTag7 fusion in HEK 293 cells at 625 nM",
+      "value": {
+        "application": "targeted protein degradation (PROTAC)",
+        "bifunctional_molecule": "HaloPROTAC3 (chloroalkane - VHL ligand)",
+        "effect": "90% degradation of GFP-HaloTag7 at 625 nM",
+        "cells": "HEK 293"
+      },
+      "paper": "pmid:26070106",
+      "quote": "we observed that HaloPROTAC3 was able to induce 90 ± 1 % degradation of GFP-Halotag at 625 nM.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "conditions",
+      "says": "The 2008 description of HaloTag reports linking ligands to fusion proteins in solution, in living cells and in chemically fixed cells",
+      "value": {
+        "labelling_contexts": ["in solution", "living cells", "chemically fixed cells"]
+      },
+      "paper": "pmid:18533659",
+      "quote": "We have designed a modular protein tagging system that allows different functionalities to be linked onto a single genetic fusion, either in solution, in living cells, or in chemically fixed cells.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant__v2",
+      "type": "sequence_variant",
+      "says": "This part differs from the haloalkane dehalogenase DhaA (UniProt P0A3G3) by 22 substitutions, including H272N, and by four extra C-terminal residues (EISG)",
+      "value": {
+        "variant_name": "HaloTag7",
+        "parent": "DhaA haloalkane dehalogenase (UniProt P0A3G3)",
+        "substitutions_vs_P0A3G3": 22,
+        "c_terminal_extension": "EISG",
+        "length_aa": 297,
+        "derived_from": "alignment of the part sequence with UniProt P0A3G3"
+      },
+      "quote": "RecName: Full=Haloalkane dehalogenase",
+      "section": "record",
+      "url": "https://www.uniprot.org/uniprotkb/P0A3G3/entry",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "labeling_kinetics__v2",
+      "type": "conditions",
+      "says": "HaloTag7 labelling rates depend on the ligand, from 1.5 x 10^3 M^-1 s^-1 (acetate) to 1.4 x 10^8 (LIVE580); with TMR it is 44 times faster than SNAP-tag (1.9 x 10^7 against 4.3 x 10^5)",
+      "value": {
+        "kapp_CA-Ac": "1.53e3 M^-1 s^-1",
+        "kapp_CA-Alexa488": "2.57e4 M^-1 s^-1",
+        "kapp_CA-TMR": "1.88e7 M^-1 s^-1",
+        "kapp_CA-CPY": "9.44e7 M^-1 s^-1",
+        "kapp_CA-LIVE580": "1.39e8 M^-1 s^-1",
+        "fold_vs_SNAP_TMR": 44,
+        "fold_vs_SNAP_CPY": 435,
+        "source_table": "Table 3"
+      },
+      "paper": "pmid:34339177",
+      "quote": "CA-LIVE580 turned out to be the fastest substrate for HT7 with a k_app_ of (1.39 ± 0.03) × 10^8^ M^–1^ s^–1^",
+      "section": "results; Table 3",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:18533659",
+    "pmid:19464373",
+    "pmid:34916672",
+    "pmid:34339177",
+    "pmid:26070106",
+    "pmid:34746759",
+    "pmid:21129486",
+    "pmid:23115610"
+  ],
+  "bibliography": {
+    "pmid:18533659": {
+      "authors": "Los GV, Encell LP, McDougall MG, Hartzell DD, Karassina N, Zimprich C, Wood MG, Learish R, Ohana RF, Urh M, Simpson D, Mendez J, Zimmerman K, Otto P, Vidugiris G, Zhu J, Darzins A, Klaubert DH, Bulleit RF, Wood KV",
+      "title": "HaloTag: a novel protein labeling technology for cell imaging and protein analysis.",
+      "journal": "ACS Chemical Biology (2008)",
+      "doi": "10.1021/cb800025k"
+    },
+    "pmid:19464373": {
+      "authors": "Ohana RF, Encell LP, Zhao K, Simpson D, Slater MR, Urh M, Wood KV",
+      "title": "HaloTag7: a genetically engineered tag that enhances bacterial expression of soluble proteins and improves protein purification.",
+      "journal": "Protein Expr Purif. 2009;68(1):110-20",
+      "doi": "10.1016/j.pep.2009.05.010"
+    },
+    "pmid:34916672": {
+      "authors": "Frei MS, Tarnawski M, Roberti MJ, Koch B, Hiblot J, Johnsson K",
+      "title": "Engineered HaloTag variants for fluorescence lifetime multiplexing.",
+      "journal": "Nature Methods (2021)",
+      "doi": "10.1038/s41592-021-01341-x"
+    },
+    "pmid:34339177": {
+      "authors": "Wilhelm J, Kühn S, Tarnawski M, Gotthard G, Tünnermann J, Tänzer T, Karpenko J, Mertes N, Xue L, Uhrig U, Reinstein J, Hiblot J, Johnsson K",
+      "title": "Kinetic and Structural Characterization of the Self-Labeling Protein Tags HaloTag7, SNAP-tag, and CLIP-tag.",
+      "journal": "Biochemistry. 2021;60(33):2560-2575",
+      "doi": "10.1021/acs.biochem.1c00258"
+    },
+    "pmid:26070106": {
+      "authors": "Buckley DL, Raina K, Darricarrere N, Hines J, Gustafson JL, Smith IE, Miah AH, Harling JD, Crews CM",
+      "title": "HaloPROTACS: Use of Small Molecule PROTACs to Induce Degradation of HaloTag Fusion Proteins.",
+      "journal": "ACS Chemical Biology (2015)",
+      "doi": "10.1021/acschembio.5b00442"
+    },
+    "pmid:34746759": {
+      "authors": "Minner-Meinen R, Weber JN, Albrecht A, Matis R, Behnecke M, Tietge C, Frank S, Schulze J, Buschmann H, Walla PJ, Mendel RR, Hansch R, Kaufholdt D",
+      "title": "Split-HaloTag imaging assay for sophisticated microscopy of protein-protein interactions.",
+      "journal": "Plant Communications (2021)",
+      "doi": "10.1016/j.xplc.2021.100212"
+    },
+    "pmid:21129486": {
+      "authors": "Ohana RF, Hurst R, Vidugiriene J, Slater MR, Wood KV, Urh M",
+      "title": "HaloTag-based purification of functional human kinases from mammalian cells.",
+      "journal": "Protein Expression and Purification (2010)",
+      "doi": "10.1016/j.pep.2010.11.014"
+    },
+    "pmid:23115610": {
+      "authors": "Peterson SN, Kwon K",
+      "title": "The HaloTag: Improving Soluble Expression and Applications in Protein Functional Analysis.",
+      "journal": "Current Chemical Genomics (2012)",
+      "doi": "10.2174/1875397301206010008"
+    }
+  }
+}

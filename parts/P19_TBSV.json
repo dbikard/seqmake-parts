@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "P19_TBSV",
+  "name": "P19 (TBSV)",
+  "synonyms": ["P19", "TBSV P19", "p19 silencing suppressor", "RNA silencing suppressor P19"],
+  "description": "Viral protein that blocks RNA silencing in plants. It is co-expressed with a gene of interest in agroinfiltrated Nicotiana benthamiana leaves to raise protein yield. Leave it out of RNA knock-down experiments: it blocks RNAi, and Cas13 knock-down too.",
+  "type": "viral_protein",
+  "hosts": ["plants"],
+  "genbank_type": "CDS",
+  "note": "The 19 kDa silencing suppressor of tomato bushy stunt virus. It differs from UniProt P11690 (strain Cherry) at one residue: Gln here, Glu there at position 165; both forms are recorded from strain Cherry. Some plant vectors, such as pEAQ-HT, carry the Glu form.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AIN46616.1"],
+  "molecule": "protein",
+  "sequence": "MERAIQGNDAREQANSERWDGGSGGTTSPFKLPDESPSWTEWRLHNDETNSNQDNPLGFKESWGFGKVVFKRYLRYDRTEASLHRVLGSWTGDSVNYAASRFFGFDQIGCTYSIRFRGVSITVSGGSRTLQHLCEMAIRSKQELLQLAPIEVESNVSRGCPEGTQTFEKESE",
+  "sequence_source": "NCBI AIN46616.1 (binary vector pDOE-04, GenBank KM507045), identical over 172 aa.",
+  "statements": [
+    {
+      "id": "expression_boost",
+      "type": "application",
+      "says": "Co-expressed P19 of tomato bushy stunt virus raised transient expression of a recombinant protein in N. benthamiana leaves.",
+      "value": {
+        "host": "Nicotiana benthamiana",
+        "use": "transient expression by agroinfiltration"
+      },
+      "paper": "pmid:19523911",
+      "quote": "the post-transcriptional gene silencing suppressor p19 protein from tomato bushy stunt virus substantially enhanced the transient expression of recombinant SARS-CoV nucleocapsid (rN) protein in Nicotiana benthamiana",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "Tombusvirus P19 binds the 21-25 nt double-stranded RNAs made by silencing.",
+      "value": {
+        "binds": "21-25 nt dsRNA"
+      },
+      "paper": "pmid:12065420",
+      "quote": "In vitro, p19 binds PTGS-generated, 21–25 nt dsRNAs and 21-nt synthetic dsRNAs with 2-nt 3′ overhanging end(s), while it barely interacts with single-stranded (ss) RNAs, long dsRNAs or blunt-ended 21-nt dsRNAs.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "blocks_cas13",
+      "type": "caveat",
+      "says": "In N. benthamiana leaves P19 also blocked transcript knock-down by Cas13.",
+      "value": {
+        "incompatible_with": "Cas13 transcript knock-down",
+        "host": "Nicotiana benthamiana"
+      },
+      "paper": "pmid:42804049",
+      "quote": "expression of two viral suppressors of RNAi, HcPro and P19, unexpectedly blocked Cas13-mediated transcript silencing in addition to Cas13-independent RNAi-like silencing",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:12065420", "pmid:19523911", "pmid:42804049", "pmid:25187041"],
+  "bibliography": {
+    "pmid:12065420": {
+      "authors": "Silhavy D, Molnár A, Lucioli A, Szittya G, Hornyik C, Tavazza M, Burgyán J",
+      "title": "A viral protein suppresses RNA silencing and binds silencing-generated, 21- to 25-nucleotide double-stranded RNAs.",
+      "journal": "EMBO J. 2002;21(12):3070-80",
+      "doi": "10.1093/emboj/cdf312"
+    },
+    "pmid:19523911": {
+      "authors": "Zheng N, Xia R, Yang C, Yin B, Li Y, Duan C, Liang L, Guo H, Xie Q",
+      "title": "Boosted expression of the SARS-CoV nucleocapsid protein in tobacco and its immunogenicity in mice.",
+      "journal": "Vaccine. 2009;27(36):5001-7",
+      "doi": "10.1016/j.vaccine.2009.05.073"
+    },
+    "pmid:42804049": {
+      "authors": "Sharma VK, Marla S, Cook DE",
+      "title": "Plant viral suppressors HcPro and P19 inhibit CRISPR-Cas13-mediated transcript interference.",
+      "journal": "Stress Biol. 2026;6(1)",
+      "doi": "10.1007/s44154-026-00339-9"
+    },
+    "pmid:25187041": {
+      "authors": "Gookin TE, Assmann SM",
+      "title": "Significant reduction of BiFC non-specific assembly facilitates in planta assessment of heterotrimeric G-protein interactors.",
+      "journal": "Plant J. 2014;80(3):553-67",
+      "doi": "10.1111/tpj.12639"
+    }
+  }
+}

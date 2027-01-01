@@ -1,0 +1,106 @@
+{
+  "format": "2.0",
+  "slug": "GAL80",
+  "name": "GAL80",
+  "synonyms": ["Gal80", "Gal80p"],
+  "description": "Yeast protein that blocks the activator GAL4 by binding its activation domain. Flies that make it keep UAS transgenes off, as in the MARCM method. In yeast, galactose lifts the block through the protein Gal3.",
+  "type": "regulator",
+  "hosts": ["s_cerevisiae", "insect"],
+  "genbank_type": "CDS",
+  "note": "The temperature-sensitive form used in flies (GAL80ts) is a mutant of this protein.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P04387"],
+  "molecule": "protein",
+  "sequence": "MDYNKRSSVSTVPNAAPIRVGFVGLNAAKGWAIKTHYPAILQLSSQFQITALYSPKIETSIATIQRLKLSNATAFPTLESFASSSTIDMIVIAIQVASHYEVVMPLLEFSKNNPNLKYLFVEWALACSLDQAESIYKAAAERGVQTIISLQGRKSPYILRAKELISQGYIGDINSIEIAGNGGWYGYERPVKSPKYIYEIGNGVDLVTTTFGHTIDILQYMTSSYFSRINAMVFNNIPEQELIDERGNRLGQRVPKTVPDHLLFQGTLLNGNVPVSCSFKGGKPTKKFTKNLVIDIHGTKGDLKLEGDAGFAEISNLVLYYSGTRANDFPLANGQQAPLDPGYDAGKEIMEVYHLRNYNAIVGNIHRLYQSISDFHFNTKKIPELPSQFVMQGFDFEGFPTLMDALILHRLIESVYKSNMMGSTLNVSNISHYSL",
+  "sequence_source": "UniProt P04387 (GAL80_YEAST, GAL80 of Saccharomyces cerevisiae), the whole 435 aa.",
+  "statements": [
+    {
+      "id": "block",
+      "type": "function",
+      "says": "Without galactose, Gal80 binds the activation domain of Gal4 and keeps GAL genes off.",
+      "value": {
+        "blocks": "GAL4"
+      },
+      "paper": "pmid:15695361",
+      "quote": "In the absence of galactose, Gal80 binds to and inhibits the transcriptional activation domain (AD) of the GAL gene activator, Gal4, preventing GAL gene expression.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "marcm",
+      "type": "application",
+      "says": "In MARCM, cells that lose GAL80 switch on UAS transgenes.",
+      "value": {
+        "method": "MARCM"
+      },
+      "paper": "pmid:24048928",
+      "quote": "generates positively labeled, wild-type or mutant mitotic clones by unequally distributing a repressor of a cell lineage marker, originally tubP-driven GAL80 repressing the GAL4/UAS system",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "sources-pending",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "ts",
+      "type": "sequence_variant",
+      "says": "A temperature-sensitive GAL80 is used in Drosophila to control GAL4 in time.",
+      "value": {
+        "form": "GAL80ts"
+      },
+      "paper": "pmid:35363137",
+      "quote": "temporal control relies on a temperature-sensitive GAL80 (which inhibits GAL4) and drug-inducible systems",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:15695361", "pmid:24048928", "pmid:35363137"],
+  "uniprot_import": {
+    "fetched": "2026-12-27",
+    "accession": "UniProt:P04387",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 188
+  },
+  "uniprot_features": [
+    {
+      "type": "modified_residue",
+      "start": 0,
+      "end": 1,
+      "name": "Modified residue: N-acetylmethionine (M1)",
+      "role": "SO:0001089",
+      "description": "N-acetylmethionine",
+      "uniprot_type": "Modified residue"
+    }
+  ],
+  "bibliography": {
+    "pmid:15695361": {
+      "authors": "Pilauri V, Bewley M, Diep C, Hopper J",
+      "title": "Gal80 dimerization and the yeast GAL gene switch.",
+      "journal": "Genetics. 2005;169(4):1903-14",
+      "doi": "10.1534/genetics.104.036723"
+    },
+    "pmid:24048928": {
+      "authors": "Viktorin G",
+      "title": "Using MARCM to study Drosophila brain development.",
+      "journal": "Methods Mol Biol. 2014;1082:79-96",
+      "doi": "10.1007/978-1-62703-655-9_6"
+    },
+    "pmid:35363137": {
+      "authors": "McClure CD, Hassan A, Aughey GN, Butt K, Estacio-Gómez A, Duggal A, Ying Sia C, Barber AF, Southall TD",
+      "title": "An auxin-inducible, GAL4-compatible, gene expression system for Drosophila.",
+      "journal": "Elife. 2022;11",
+      "doi": "10.7554/elife.67598"
+    }
+  }
+}

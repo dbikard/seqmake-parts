@@ -1,0 +1,132 @@
+{
+  "format": "2.0",
+  "slug": "FKBP12_DD",
+  "name": "FKBP12 DD",
+  "synonyms": [
+    "FKBP12 destabilizing domain",
+    "FKBP12 destabilising domain",
+    "FKBP destabilizing domain",
+    "FKBP destabilization domain",
+    "FKBP12 destabilization domain",
+    "FKBP DD",
+    "FKBP12DD",
+    "ProteoTuner destabilization domain",
+    "FKBP12 F36V L106P",
+    "DD-FKBP",
+    "ddFKBP"
+  ],
+  "description": "Tag that lets you control a protein's level with the drug Shield-1. The cell degrades the fusion protein unless Shield-1 is present to stabilise it. If your protein is not destabilised, try the tag at the other end.",
+  "type": "degron",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["FKBP12"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "A destabilising domain made from human FKBP12 (residues 2-108, numbered without the first methionine, so F36 is residue 36 here): F36V, the background, with the destabilising mutation L106P. F36V alone is the stable control. Another version, E31G R71G K105E, is the better destabiliser at the C-terminus of a protein.",
+  "role": "SO:0000417",
+  "records": ["NCBI:MK913855"],
+  "molecule": "protein",
+  "sequence": "GVQVETISPGDGRTFPKRGQTCVVHYTGMLEDGKKVDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQRAKLTISPDYAYGATGHPGIIPPHATLVFDVELLKPE",
+  "sequence_source": "UniParc UPI00058419AD, the whole 107 aa sequence. GenBank MK913855 (7640..7960) and Addgene plasmid 236775 (1000..1320) encode the same residues.",
+  "features": [
+    {
+      "name": "V36 (F in FKBP12)",
+      "type": "misc_feature",
+      "start": 35,
+      "end": 36,
+      "note": "Val here, Phe in FKBP12."
+    },
+    {
+      "name": "P106 (L in FKBP12)",
+      "type": "misc_feature",
+      "start": 105,
+      "end": 106,
+      "note": "Pro here, Leu in FKBP12."
+    }
+  ],
+  "statements": [
+    {
+      "id": "ligand",
+      "type": "ligand",
+      "says": "Shield-1 was the most effective of the ligands tested at stabilising FKBP12 destabilising domains.",
+      "value": {
+        "ligand": "Shield-1"
+      },
+      "paper": "pmid:17603093",
+      "quote": "We evaluated several new FKBP12 ligands for their ability to stabilize these mutants and found that a cell-permeable molecule called Shield-1 is the most effective stabilizing ligand.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "Without ligand the destabilising domain and the protein fused to it are degraded; a ligand shields them.",
+      "value": {
+        "without_ligand": "degraded",
+        "with_ligand": "stable"
+      },
+      "paper": "pmid:16959577",
+      "quote": "Addition of a synthetic ligand that binds to the destabilizing domains shields them from degradation, allowing fused proteins to perform their cellular functions.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "placement",
+      "type": "placement",
+      "says": "The L106P domain destabilised yellow fluorescent protein from the N-terminus, the C-terminus or an internal position.",
+      "value": {
+        "position": "N-terminus, C-terminus or internal",
+        "tested_with": "yellow fluorescent protein"
+      },
+      "paper": "pmid:18815033",
+      "quote": "The L106P domain confers instability to yellow fluorescent protein when it is fused to the N-terminus, the C-terminus, or spliced into the middle of yellow fluorescent protein",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:16959577", "pmid:17603093", "pmid:20147107", "pmid:19657394", "pmid:18815033"],
+  "bibliography": {
+    "pmid:16959577": {
+      "authors": "Banaszynski LA, Chen LC, Maynard-Smith LA, Ooi AG, Wandless TJ",
+      "title": "A rapid, reversible, and tunable method to regulate protein function in living cells using synthetic small molecules.",
+      "journal": "Cell. 2006;126(5):995-1004",
+      "doi": "10.1016/j.cell.2006.07.025"
+    },
+    "pmid:17603093": {
+      "authors": "Maynard-Smith LA, Chen LC, Banaszynski LA, Ooi AG, Wandless TJ",
+      "title": "A directed approach for engineering conditional protein stability using biologically silent small molecules.",
+      "journal": "J Biol Chem. 2007;282(34):24866-72",
+      "doi": "10.1074/jbc.m703902200"
+    },
+    "pmid:20147107": {
+      "authors": "Hagan EL, Banaszynski LA, Chen LC, Maynard-Smith LA, Wandless TJ",
+      "title": "Regulating protein stability in mammalian cells using small molecules.",
+      "journal": "Cold Spring Harb Protoc. 2009;2009(3):pdb.prot5172",
+      "doi": "10.1101/pdb.prot5172"
+    },
+    "pmid:19657394": {
+      "authors": "Campeau E, Ruhl VE, Rodier F, Smith CL, Rahmberg BL, Fuss JO, Campisi J, Yaswen P, Cooper PK, Kaufman PD",
+      "title": "A versatile viral system for expression and depletion of proteins in mammalian cells.",
+      "journal": "PLoS One. 2009;4(8):e6529",
+      "doi": "10.1371/journal.pone.0006529"
+    },
+    "pmid:18815033": {
+      "authors": "Chu BW, Banaszynski LA, Chen LC, Wandless TJ",
+      "title": "Recent progress with FKBP-derived destabilizing domains.",
+      "journal": "Bioorg Med Chem Lett. 2008;18(22):5941-4",
+      "doi": "10.1016/j.bmcl.2008.09.043"
+    }
+  }
+}

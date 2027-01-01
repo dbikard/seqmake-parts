@@ -1,0 +1,106 @@
+{
+  "format": "2.0",
+  "slug": "jRGECO1a",
+  "name": "jRGECO1a",
+  "synonyms": ["jRGECO1a calcium indicator", "NES-jRGECO1a"],
+  "description": "Red calcium sensor used to follow the activity of neurons, the most sensitive of the red sensors compared in its paper. Blue light raises its fluorescence without calcium, which can mislead when it is combined with channelrhodopsin.",
+  "type": "reporter",
+  "hosts": ["mammalian", "zebrafish"],
+  "links": {
+    "component": ["T7_tag", "Xpress_tag", "enterokinase_site"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted mApple between the M13 calmodulin-binding peptide and calmodulin, tuned from R-GECO1 (Dana et al. 2016). The records begin with a nuclear export signal and a His-tag, which are not in this span; the paper added the export signal to keep the sensor in the cytoplasm. The leader kept here is the RCaMP1h one, without its His-tag.",
+  "role": "SO:0000316",
+  "records": ["UniParc:UPI0013E7D493"],
+  "molecule": "protein",
+  "sequence": "MASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKAGHAVRAIGRLSSPVVSERMYPEDGALKSEIKKGLRLKDGGHYAAEVKTTYKAKKPVQLPGAYIVDIKLDIVSHNEDYTIVEQCERAEGRHSTGGMDELYKGGTGGSLVSKGEEDNMAIIKEFMRFKVHMEGSVNGHEFEIEGEGEGRPYEAFQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYIKHPADIPDYFKLSFPEGFRWERVMNFEDGGIIHVNQDSSLQDGVFIYKVKLRGTNFPPDGPVMQKKTMGWEATRDDLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVFRSLGQNPTEAELQDMINEVDADGDGTFDFPEFLTMMARKMNDTDSEEEIREAFRVFDKDGNGYIGAAELRHVMTDLGEKLTDEEVDEMIRVADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "UniParc UPI0013E7D493 (sequence 3 of patent US 10053492) residues 30..470, identical over 441 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 294,
+      "end": 441,
+      "note": "Calmodulin without its first residues, with the changes made to tune the sensor."
+    }
+  ],
+  "statements": [
+    {
+      "id": "sensitivity",
+      "type": "detection",
+      "says": "jRGECO1a was the most sensitive red sensor in cultured rat neurons, with a response to a single impulse 8.5 times that of R-GECO1.",
+      "value": {
+        "host": "mammalian",
+        "fold": "8.5",
+        "compared_with": "R-GECO1"
+      },
+      "paper": "pmid:27011354",
+      "quote": "jRGECO1a is the most sensitive indicator, with 8.5-fold larger",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "photoswitching",
+      "type": "caveat",
+      "says": "Blue light makes jRGECO1a brighter for a moment without any calcium.",
+      "value": {
+        "photoswitching": true
+      },
+      "paper": "pmid:27011354",
+      "quote": "jRGECO1a and R-CaMP2, blue illumination induced a transient, calcium-independent increase in fluorescence intensity indicative of photoswitching",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "lysosomes",
+      "type": "caveat",
+      "says": "In mouse brain, jRGECO1a collects in lysosomes, where it glows without responding to calcium and weakens the signal.",
+      "value": {
+        "host": "mammalian",
+        "system": "mouse visual cortex"
+      },
+      "paper": "pmid:27011354",
+      "quote": "accumulation of fluorescent, non-responsive jRGECO1a in lysosomes reduces the signal-to-noise ratio for in vivo imaging.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "zebrafish",
+      "type": "detection",
+      "says": "jRGECO1a was also the most sensitive red sensor in zebrafish sensory neurons.",
+      "value": {
+        "host": "zebrafish"
+      },
+      "paper": "pmid:27011354",
+      "quote": "jRGECO1a was the most sensitive red GECI tested in this assay",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:27011354"],
+  "bibliography": {
+    "pmid:27011354": {
+      "authors": "Dana H, Mohar B, Sun Y, Narayan S, Gordus A, Hasseman JP, Tsegaye G, Holt GT, Hu A, Walpita D, Patel R, Macklin JJ, Bargmann CI, Ahrens MB, Schreiter ER, Jayaraman V, Looger LL, Svoboda K, Kim DS",
+      "title": "Sensitive red protein calcium indicators for imaging neural activity.",
+      "journal": "Elife. 2016;5",
+      "doi": "10.7554/elife.12727"
+    }
+  }
+}

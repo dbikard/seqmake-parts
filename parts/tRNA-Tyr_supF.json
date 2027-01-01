@@ -1,0 +1,59 @@
+{
+  "format": "2.0",
+  "slug": "tRNA-Tyr_supF",
+  "name": "tRNA-Tyr amber suppressor (E. coli)",
+  "synonyms": ["supF", "supF suppressor tRNA", "E. coli tRNA-Tyr(CUA)"],
+  "description": "Tyrosine transfer RNA of E. coli changed to read the stop codon UAG, better known as supF. In shuttle vectors such as pSP189 it is the target in which mutations are scored.",
+  "type": "rna",
+  "hosts": ["e_coli"],
+  "genbank_type": "misc_RNA",
+  "note": "The mature tRNA with its CCA end. The form that Jewel et al. 2023 use in human cells, to add unnatural amino acids, has two other bases in the variable loop (CA for TC) and is written without the CCA end.",
+  "role": "SO:0000655",
+  "records": ["GenBank:U14594.1"],
+  "molecule": "DNA",
+  "sequence": "GGTGGGGTTCCCGAGCGGCCAAAGGGAGCAGACTCTAAATCTGCCGTCATCGACTTCGAAGGTTCGAATCCTTCCCCCACCACCA",
+  "sequence_source": "GenBank U14594.1 (shuttle vector pSP189) 27..111, annotated there as the mature supF tRNA that reads TAG, identical over 85 bp; also LT727510.1 (pCDM8) on the minus strand.",
+  "features": [
+    {
+      "name": "anticodon",
+      "type": "misc_feature",
+      "start": 34,
+      "end": 37,
+      "note": "CTA, read as CUA in the tRNA."
+    }
+  ],
+  "statements": [
+    {
+      "id": "mutation_target",
+      "type": "application",
+      "says": "The shuttle vector pSP189 carries supF as the marker for mutations made while the plasmid replicates in human cells.",
+      "value": {
+        "vector": "pSP189",
+        "use": "mutagenesis marker"
+      },
+      "paper": "pmid:1644298",
+      "quote": "The plasmid also carries the Escherichia coli bacterial supF gene as a marker for mutagenesis",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:1644298", "pmid:36550276"],
+  "bibliography": {
+    "pmid:1644298": {
+      "authors": "Parris CN, Seidman MM",
+      "title": "A signature element distinguishes sibling and independent mutations in a shuttle vector plasmid.",
+      "journal": "Gene. 1992;117(1):1-5",
+      "doi": "10.1016/0378-1119(92)90482-5"
+    },
+    "pmid:36550276": {
+      "authors": "Jewel D, Kelemen RE, Huang RL, Zhu Z, Sundaresh B, Cao X, Malley K, Huang Z, Pasha M, Anthony J, van Opijnen T, Chatterjee A",
+      "title": "Virus-assisted directed evolution of enhanced suppressor tRNAs in mammalian cells.",
+      "journal": "Nat Methods. 2023;20(1):95-103",
+      "doi": "10.1038/s41592-022-01706-w"
+    }
+  }
+}

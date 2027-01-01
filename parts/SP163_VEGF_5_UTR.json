@@ -1,0 +1,62 @@
+{
+  "format": "2.0",
+  "slug": "SP163_VEGF_5_UTR",
+  "name": "SP163 (VEGF 5' UTR)",
+  "synonyms": ["SP163", "QBI SP163", "SP163 translational enhancer"],
+  "description": "Shortened 5' untranslated region of the VEGF mRNA, placed between promoter and start codon in mammalian vectors to raise translation. How much it helps depends on the gene and the cell line. It can also start translation inside an mRNA, as an IRES.",
+  "type": "rbs_utr",
+  "hosts": ["mammalian"],
+  "genbank_type": "misc_feature",
+  "note": "The 163 bases left when 851 internal bases of the 1,014-base VEGF 5' untranslated region are removed.",
+  "role": "SO:0000204",
+  "records": ["GenBank:MS829089"],
+  "molecule": "DNA",
+  "sequence": "AGCGCAGAGGCTTGGGGCAGCCGAGCGGCAGCCAGGCCCCGGCCCGGGCCTCGGTTCCAGAAGGGAGAGGAGCCCGCCAAGGCGCGCAAGAGAGCGGGCTGCCTCGCAGTCCGAGCCGGAGAGGGAGCGCGAGCCGCGCCGGCCCCGGACGGCCTCCGAAACC",
+  "sequence_source": "MS829089 (QBI SP163 translational enhancer, sequence 26 of patent WO 2017068142) 1..163, identical over 163 bp. Same bases in PP708881 (pcDNA3.1-SP163-H2B-tol2-EGFP) 888..1050.",
+  "statements": [
+    {
+      "id": "enhancer",
+      "type": "expression_yield",
+      "says": "The full VEGF 5' UTR and its shortened form both enhance translation of the mRNA they stand in front of.",
+      "paper": "pmid:9584152",
+      "quote": "Both the full-length 5'UTR and its truncated version function as translational enhancers in the context of a monocistronic mRNA.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "variable",
+      "type": "caveat",
+      "says": "Its effect in HEK293 and CHO K1 cells depends on the cell line and on the gene.",
+      "value": {
+        "cells": "HEK293, CHO K1"
+      },
+      "paper": "pmid:19899222",
+      "quote": "Except for the Hsp70 which has no effects, all other elements enhance expression but exhibit cell-specific and gene-specific effects.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:9584152", "pmid:19899222"],
+  "bibliography": {
+    "pmid:9584152": {
+      "authors": "Stein I, Itin A, Einat P, Skaliter R, Grossman Z, Keshet E",
+      "title": "Translation of vascular endothelial growth factor mRNA by internal ribosome entry: implications for translation under hypoxia.",
+      "journal": "Mol Cell Biol. 1998;18(6):3112-9",
+      "doi": "10.1128/mcb.18.6.3112"
+    },
+    "pmid:19899222": {
+      "authors": "Mariati, Ho SC, Yap MG, Yang Y",
+      "title": "Evaluating post-transcriptional regulatory elements for enhancing transient gene expression levels in CHO K1 and HEK293 cells.",
+      "journal": "Protein Expr Purif. 2010;69(1):9-15",
+      "doi": "10.1016/j.pep.2009.08.010"
+    }
+  }
+}

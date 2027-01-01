@@ -1,0 +1,131 @@
+{
+  "format": "2.0",
+  "slug": "Gateway_attR2",
+  "name": "Gateway attR2",
+  "synonyms": ["Gateway_attR2", "attR2"],
+  "description": "The second recombination site of a Gateway destination vector, on the other side of the cassette from attR1. The LR reaction recombines it with attL2 of the entry clone and leaves attB2 beside the insert.",
+  "type": "recombination_site",
+  "subtypes": ["gateway"],
+  "hosts": ["in_vitro"],
+  "links": {
+    "cognate": ["Gateway_attL2"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Gateway recombinational-cloning attR site, specificity 2; 125 bp destination-vector site. Positions 1-20 are attB2 positions 1-20 and positions 6-125 are attP2 positions 80-199 (the common core and the P arm with its arm-type Int and IHF sites). The LR reaction (lambda Int + IHF + Xis) recombines attR2 with attL2 to give attB2 + attP2.",
+  "role": "SO:0000945",
+  "records": ["GenBank:AF408413"],
+  "papers": ["pmid:11076863", "pmid:2528323", 3],
+  "molecule": "DNA",
+  "sequence": "ACCACTTTGTACAAGAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
+  "sequence_source": "AF408413 (binary vector pJawohl8-RNAi, 2002) complement(1609..1733), identical over 125 bp; the earliest GenBank deposit carrying this attR2 exactly (the record holds a second, inverted copy at 2076..2200).",
+  "features": [
+    {
+      "name": "att core / 7 bp overlap (specificity 2)",
+      "type": "misc_feature",
+      "start": 5,
+      "end": 20,
+      "note": "Common-core crossover region (TTTGTACAAGAAAGC) carrying the specificity-2 7 bp overlap (GTACAAG); strand exchange by lambda Int occurs across this overlap, and its sequence makes the site recombine only with partners of specificity 2.",
+      "role": "SO:0000342",
+      "papers": ["pmid:11076863"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "In the LR reaction, Int, IHF and Xis recombine attR2 of the destination vector with attL2 of the entry clone, leaving attB2 beside the insert.",
+      "value": {
+        "recombinase": "lambda Int (tyrosine recombinase)",
+        "host_factor": "IHF",
+        "excisionase": "Xis",
+        "reaction": "attL2 x attR2 -> attB2 + attP2",
+        "reaction_name": "LR"
+      },
+      "paper": "pmid:18424799",
+      "quote": "To transfer the insert into an expression vector, the attL1 and attL2 sites recombine with the attR1 and attR2 sites, generating the newly formed recombination sites attB1 and attB2. This reaction is mediated by an enzyme mixture containing Int, IHF and Xis.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "specificity",
+      "type": "recognition_specificity",
+      "says": "attR2 is one of six Gateway attR variants; attL2 recombines specifically with it in the LR reaction.",
+      "value": {
+        "specificity": "2"
+      },
+      "paper": "pmid:31454364",
+      "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "application",
+      "type": "application",
+      "says": "Destination vectors include a selection cassette flanked by attR sites; recombination with an entry clone gives an expression vector with the insert flanked by attB sites.",
+      "value": {
+        "role": "destination-vector (pDEST) site"
+      },
+      "paper": "pmid:17878951",
+      "quote": "Each entry clone can then be recombined with a variety of custom destination vectors that include a selection cassette flanked by attR feet. The resulting expression vectors contain the DNA of interest flanked by attB feet",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "low",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:11076863",
+    "pmid:2528323",
+    {
+      "authors": "Hartley JL, Brasch MA, Temple GF, Cheo D (inventors); Invitrogen Corp",
+      "title": "Compositions and methods for use in recombinational cloning of nucleic acids",
+      "journal": "Patent JP 2002537790-A (2002)",
+      "comment": "sequence listing in GenBank: BD263227 (attR1), BD263229 (attL1), BD263230 (attL2)"
+    },
+    "pmid:18424799",
+    "pmid:31454364",
+    "pmid:17878951"
+  ],
+  "bibliography": {
+    "pmid:11076863": {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination.",
+      "journal": "Genome Res. 2000;10(11):1788-95",
+      "doi": "10.1101/gr.143000"
+    },
+    "pmid:2528323": {
+      "authors": "Landy A",
+      "title": "Dynamic, structural, and regulatory aspects of lambda site-specific recombination",
+      "journal": "Annu Rev Biochem",
+      "doi": "10.1146/annurev.bi.58.070189.004405"
+    },
+    "pmid:18424799": {
+      "authors": "Fu C, Wehr DR, Edwards J, Hauge B",
+      "title": "Rapid one-step recombinational cloning.",
+      "journal": "Nucleic Acids Res. 2008;36(9):e54",
+      "doi": "10.1093/nar/gkn167"
+    },
+    "pmid:31454364": {
+      "authors": "Yoshimatsu S, Sone T, Nakajima M, Sato T, Okochi R, Ishikawa M, Nakamura M, Sasaki E, Shiozawa S, Okano H",
+      "title": "A versatile toolbox for knock-in gene targeting based on the Multisite Gateway technology.",
+      "journal": "PLoS One. 2019;14(8):e0221164",
+      "doi": "10.1371/journal.pone.0221164"
+    },
+    "pmid:17878951": {
+      "authors": "Roure A, Rothbächer U, Robin F, Kalmar E, Ferone G, Lamy C, Missero C, Mueller F, Lemaire P",
+      "title": "A multicassette Gateway vector set for high throughput and comparative analyses in ciona and vertebrate embryos.",
+      "journal": "PLoS One. 2007;2(9):e916",
+      "doi": "10.1371/journal.pone.0000916"
+    }
+  }
+}

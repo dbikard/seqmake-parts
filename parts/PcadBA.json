@@ -1,0 +1,107 @@
+{
+  "format": "2.0",
+  "slug": "PcadBA",
+  "name": "PcadBA",
+  "synonyms": ["cadBA promoter", "cad promoter (E. coli)", "Pcad"],
+  "description": "E. coli promoter switched on by acid medium together with lysine. It needs the activator CadC, a membrane protein that E. coli has. The upstream DNA where H-NS binds to keep it off at neutral pH is not included, so it may leak.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["CadC"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "TAAACATTAAATGTTTATCTTTTCATGATATCAACTTGCGATCCTGATGTGTTAATAAAAAACCTCAAGTTCTCACTTACAGAAACTTTTGTGTTATTTCACCTAATCTTTAGGATTAATCCTTTTTTCGTGAGTAATCTTATCGCCA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(4360106..4360253), identical over 148 bp.",
+  "features": [
+    {
+      "name": "CadC site",
+      "type": "protein_bind",
+      "start": 6,
+      "end": 39,
+      "note": "Binding site for CadC.",
+      "bound_moiety": "CadC",
+      "regulated_by": ["CadC"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:16491024"]
+    },
+    {
+      "name": "CadC site",
+      "type": "protein_bind",
+      "start": 61,
+      "end": 92,
+      "note": "Binding site for CadC.",
+      "bound_moiety": "CadC",
+      "regulated_by": ["CadC"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:16491024"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "acid",
+      "type": "inducer",
+      "says": "In Escherichia coli acid pH and lysine in the medium switch it on, and lack of oxygen makes it stronger.",
+      "value": {
+        "inducer": ["low pH", "lysine"]
+      },
+      "paper": "pmid:16491024",
+      "quote": "cadBA is induced under conditions of acidic external pH and exogenous lysine; anoxic conditions raise the expression level up to 10 times",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sites",
+      "type": "sequence_feature",
+      "says": "Both CadC sites are needed.",
+      "paper": "pmid:16491024",
+      "quote": "both sites, Cad1 and Cad2, are essential for activation of cadBA transcription",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In E. coli, CadC activates transcription of the cadBA operon from this promoter.",
+      "value": {
+        "activator": "CadC"
+      },
+      "paper": "pmid:16491024",
+      "quote": "Genetic analysis with promoter-lacZ fusions confirmed that both sites, Cad1 and Cad2, are essential for activation of cadBA transcription.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:16491024", "pmid:1370290"],
+  "bibliography": {
+    "pmid:16491024": {
+      "authors": "Kuper C, Jung K",
+      "title": "CadC-mediated activation of the cadBA promoter in Escherichia coli.",
+      "journal": "J Mol Microbiol Biotechnol. 2005;10(1):26-39",
+      "doi": "10.1159/000090346"
+    },
+    "pmid:1370290": {
+      "authors": "Watson N, Dunyak DS, Rosey EL, Slonczewski JL, Olson ER",
+      "title": "Identification of elements involved in transcriptional regulation of the Escherichia coli cad operon by external pH.",
+      "journal": "J Bacteriol. 1992;174(2):530-40",
+      "doi": "10.1128/jb.174.2.530-540.1992"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "format": "2.0",
+  "slug": "rSyn_promoter",
+  "name": "rSyn promoter",
+  "synonyms": ["rat synapsin I promoter", "rat synapsin 1 promoter", "rSynI promoter", "rat Syn1 promoter"],
+  "description": "Promoter of the rat synapsin I gene, used to express genes in neurons. Joined to a minimal CMV sequence, which is not part of this piece, it gave neuron-specific expression throughout the mouse central nervous system. The human synapsin promoter (hSyn) has a similar but different sequence.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "genbank_type": "promoter",
+  "note": "The 1.0 kb form, from base -941 to +105 of the rat synapsin I gene: 941 bases before the single mapped transcription start and 105 bases of the first exon. The region has no TATA or CAAT box. Without the minimal CMV sequence, in a lentiviral vector with 61 more bases of the gene in front, it was active in stellate and basket cells of the mouse cerebellum and not in granule cells. Shorter forms exist: one lentiviral vector has the part from base 510 to a BamHI site 6 bases past the end of this sequence.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AB921960"],
+  "papers": ["pmid:2118519", "pmid:24361760", 3],
+  "molecule": "DNA",
+  "sequence": "GAAGAGGCTGAATACACATCAGAGTTAGTGCTGCAGGAAATGCTTCTGCATTGCATACCCAGAGTTTCCTTGCTCATCTGAGAGCATGTGTTTTTTCCAGATGTGTGTACTTGTGTGAGATTCTCTGGGTGTGTGTCAATGTGTTGCCTGAACGTGCATTGCTCAATATGCTCATGTGTGTTACCCTGGGCTTGTACATCTACATATATACCTGGATGCCCGTGTGTTCTGTGATGTACATATACCCTGTGTCATTCCTTGTTTTTCTATTTGTGTTATTCCATGTGTTCCTTCAGGCTCTCACTACCCAAGTGTCCACCTCCGCCTGTCTGGTGATGTTTACGCTACCCCGTGCTCTTTTCTTTGCCTGACAGTGTTGTCGTGGAAGACATCTCGCCAGGAACACTGCAGTAAGGAGAATTTCTAGTTTTATGTTCCCCTCCGAGTATGCTTCTATCCCGACCCTCAACCCCAAAATGCCTTCAGAGGTGAAAATCAACACTGGAAACACAAGTATCTGGGAAGGGTAACAATGCAAGTTAGCCTGAGGATTTAGGAGGAGGCTGAAAAACAGAGTAGGAGCCTTACTACGGGTCCAGACCCTACGGACAAGAACCCCCACTCCCACTCCCCAAATTGCGCATTCCCTCCCCCATCAGAGGGGGAGGGGAAGAGGATGCAGCGCGGCGCGGCGCGTGCGCACTGTCGGATTTAGTACCGCGGACAGAGCCTTCGCCCCCGCTGCCGGCGCGCGCCACCACCTCCCCAGCACCAAAGGCGGGCTGACGTCACTCTCCAGCCCTCCCCAAACTCCCCTACCTCACCGCCTTGGTCGCGTCCGTGCAGCGGTGAGTCCAGTCGGGCCGCACCACAAGAGGTGCAAGATAGGGGGGTGCAGGCGCGACCATACGCTCTGCGGCGGCAGAGCCTCAGCGCTGCCTCAGTCTGCAGCGGGCAGCAGAGGAGTCGCGTCGTGCCAGAGAGCGCCGCCGTGCTCCTGAGCCCCTTGCGCTCCGCCCCCGCGGCCCACCGACCCACTGCCCCTT",
+  "sequence_source": "GenBank AB921960.1 (Rattus norvegicus synapsin I promoter region) 1..1046, the whole record, identical over 1046 bp; also MH119182.1 1..1046, from another laboratory. The rat gene record M55300.1 532..1577 differs at one base (base 28 of this part is G, there C).",
+  "features": [
+    {
+      "name": "minimal promoter region",
+      "type": "misc_feature",
+      "start": 716,
+      "end": 1046,
+      "note": "225 bases before the transcription start and 105 bases after it, enough for cell-type specific transcription in a reporter assay in neuroblastoma cells.",
+      "evidence": "experimental",
+      "role": "SO:0000110",
+      "papers": ["pmid:2118519"]
+    },
+    {
+      "name": "synapsin I 5' UTR",
+      "type": "misc_feature",
+      "start": 941,
+      "end": 1046,
+      "note": "Start of the first exon, from the mapped transcription start; untranslated.",
+      "evidence": "experimental",
+      "role": "SO:0000204",
+      "papers": ["pmid:2118519"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "neuron_specificity",
+      "type": "application",
+      "says": "With a minimal CMV sequence added, the 1.0 kb rat promoter was strong and neuron-specific across the mouse central nervous system.",
+      "value": {
+        "cells": "neurons",
+        "with": "minimal CMV sequence",
+        "host": "mouse"
+      },
+      "paper": "pmid:24361760",
+      "quote": "We observed that the 1.0 kb rat SynI promoter with minCMV [rSynI(1.0)-minCMV] exhibited robust promoter strength, excellent neuronal specificity and wide-ranging transgene expression throughout the CNS.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "sufficient_region",
+      "type": "sequence_feature",
+      "says": "In neuroblastoma cells, the last 330 bases were enough for cell-type specific transcription.",
+      "value": {
+        "upstream_nt": 225,
+        "untranslated_nt": 105
+      },
+      "paper": "pmid:2118519",
+      "quote": "225 nt of 5'-flanking sequence and 105 nt of 5'-untranslated sequence are sufficient for cell-type specific transcription in this assay.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": [
+    "pmid:2118519",
+    "pmid:24361760",
+    {
+      "authors": "Hirai H, Torashima T (inventors); Kanazawa University",
+      "title": "Method for gene expression specific in cerebellar stellate cells or basket cells",
+      "journal": "Patent WO 2007/018318 (2007)",
+      "comment": "sequence listing in GenBank: DD464830 (promoter), DD464831 and DD464832 (vectors)"
+    }
+  ],
+  "bibliography": {
+    "pmid:2118519": {
+      "authors": "Sauerwald A, Hoesche C, Oschwald R, Kilimann MW",
+      "title": "The 5'-flanking region of the synapsin I gene. A G+C-rich, TATA- and CAAT-less, phylogenetically conserved sequence with cell type-specific promoter function.",
+      "journal": "J Biol Chem. 1990;265(25):14932-7"
+    },
+    "pmid:24361760": {
+      "authors": "Matsuzaki Y, Oue M, Hirai H",
+      "title": "Generation of a neurodegenerative disease mouse model using lentiviral vectors carrying an enhanced synapsin I promoter.",
+      "journal": "J Neurosci Methods. 2014;223:133-43",
+      "doi": "10.1016/j.jneumeth.2013.12.004"
+    }
+  }
+}

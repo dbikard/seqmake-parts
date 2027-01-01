@@ -1,0 +1,93 @@
+{
+  "format": "2.0",
+  "slug": "split_TEV_N",
+  "name": "Split TEV protease, N-terminal half",
+  "synonyms": ["NTEV", "N-TEV", "split TEV N-terminal fragment"],
+  "description": "First half of TEV protease, inactive on its own. Fuse it and the other half to two proteins: if these meet in the cell, the protease works again and cuts a reporter. It carries two of the three catalytic residues.",
+  "type": "protein",
+  "hosts": ["any"],
+  "links": {
+    "sub_region_of": ["TEV_protease_S219V"],
+    "cognate": ["split_TEV_C"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-118 of the TEV protease, with His46 and Asp81 of the catalytic triad. The cut after residue 118 is that of the split TEV assay.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P04517", "NCBI:ABF71454.1"],
+  "molecule": "protein",
+  "sequence": "GESLFKGPRDYNPISSTICHLTNESDGHTTSLYGIGFGPFIITNKHLFRRNNGTLLVQSLHGVFKVKNTTTLQQHLIDGRDMIIIRMPKDFPPFPQKLKFREPQREERICLVTTNFQT",
+  "sequence_source": "GenBank ABF71454.1 (TEV protease encoded in DQ516974) residues 2..119, identical over 118 aa; same residues in the TEV polyprotein, UniProt P04517 2038..2155. Addgene plasmid 116097 (4431..4784) encodes this half as a fusion.",
+  "statements": [
+    {
+      "id": "reconstitution",
+      "type": "mechanism",
+      "says": "In living mammalian cells, the two inactive halves regained TEV protease activity when they were fused to proteins that interact.",
+      "value": {
+        "partner": "Split TEV protease, C-terminal half"
+      },
+      "paper": "pmid:17072307",
+      "quote": "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "rapamycin",
+      "type": "application",
+      "says": "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; with a C-terminal half that ran to residue 242 there was also activity without rapamycin.",
+      "value": {
+        "host": "293T cells",
+        "inducer": "rapamycin"
+      },
+      "paper": "pmid:20723762",
+      "quote": "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "ras",
+      "type": "application",
+      "says": "With its halves on Ras and the Ras-binding domain of Raf, the protease switched on an engineered caspase-3 and preferentially reduced Ras-activated HEK293 cells; background was fairly high.",
+      "value": {
+        "host": "HEK293 cells",
+        "input": "active Ras",
+        "output": "engineered caspase-3, fewer cells"
+      },
+      "paper": "pmid:30237357",
+      "quote": "Transfection of the core circuit reduced cell numbers, both in this SOS_CA_ cell line and in its parental control line that lacks ectopic SOS_CA_, but preferentially affected the SOS_CA_ cells [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:17072307", "pmid:20723762", "pmid:30237357"],
+  "bibliography": {
+    "pmid:17072307": {
+      "authors": "Wehr MC, Laage R, Bolz U, Fischer TM, Grünewald S, Scheek S, Bach A, Nave KA, Rossner MJ",
+      "title": "Monitoring regulated protein-protein interactions using split TEV.",
+      "journal": "Nat Methods. 2006;3(12):985-93",
+      "doi": "10.1038/nmeth967"
+    },
+    "pmid:20723762": {
+      "authors": "Gray DC, Mahrus S, Wells JA",
+      "title": "Activation of specific apoptotic caspases with an engineered small-molecule-activated protease.",
+      "journal": "Cell. 2010;142(4):637-46",
+      "doi": "10.1016/j.cell.2010.07.014"
+    },
+    "pmid:30237357": {
+      "authors": "Gao XJ, Chong LS, Kim MS, Elowitz MB",
+      "title": "Programmable protein circuits in living cells.",
+      "journal": "Science. 2018;361(6408):1252-1258",
+      "doi": "10.1126/science.aat5062"
+    }
+  }
+}

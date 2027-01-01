@@ -1,0 +1,208 @@
+{
+  "format": "2.0",
+  "slug": "Kozak_sequence",
+  "name": "Kozak sequence",
+  "synonyms": ["Kozak", "Kozak consensus", "Kozak consensus sequence"],
+  "description": "Sequence around the start codon that helps vertebrate ribosomes begin translation there: GCCACC before the ATG and G after it. The base three before the ATG matters most and should be A, as here, or G. The G after the ATG is also the first base of your second codon.",
+  "type": "rbs_utr",
+  "hosts": ["mammalian"],
+  "genbank_type": "RBS",
+  "note": "Positions -6 to +4 of the consensus GCCRCCATGG, with A at -3, the most common purine there.",
+  "anchor": "start_codon:-6",
+  "role": "SO:0000139",
+  "molecule": "DNA",
+  "sequence": "GCCACCATGG",
+  "sequence_source": "Kozak 1987 (PMID 3313277), abstract: the vertebrate consensus (GCC)GCCA/GCCATGG; this part is its -6 to +4 span read with A at -3. A consensus, not bases taken from a deposited record.",
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "Bases around the AUG modulate initiation by eukaryotic ribosomes; in tests on a preproinsulin gene, a purine at -3 had the dominant effect.",
+      "value": {
+        "optimal_context": "ACCATGG",
+        "dominant_position": "-3 (purine)",
+        "secondary_positions": ["-1", "-2", "+4"],
+        "note": "With a pyrimidine at -3, translation becomes more sensitive to changes at -1, -2 and +4"
+      },
+      "paper": "pmid:3943125",
+      "quote": "A purine in position -3 (i.e., 3 nucleotides upstream from the ATG codon) has a dominant effect; when a pyrimidine replaces the purine in position -3, translation becomes more sensitive to changes in positions -1, -2, and +4.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "strength",
+      "type": "sequence_variant",
+      "says": "In monkey COS cells, changing only positions -3 and +4 moved proinsulin yield over a 20-fold range. A at -3 worked better than G, and G better than T.",
+      "value": {
+        "range_fold": 20,
+        "readout": "proinsulin yield from a cloned preproinsulin gene",
+        "direction": "optimal context gives the highest yield",
+        "host": "monkey COS cells",
+        "order_at_minus3": "A > G > T",
+        "G_at_plus4_gain": "about 5-fold with T at -3, 4-fold with G, 2-fold with A"
+      },
+      "paper": "pmid:3943125",
+      "quote": "Single nucleotide changes in those positions modulate the yield of proinsulin over a 20-fold range (Figure 2). [...] shows that A functions better than G, and G better than T, in position -3.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "mechanism_plus4",
+      "type": "mechanism",
+      "says": "In a toeprinting assay, G at +4 strongly augmented selection of the AUG compared with A or C; changes at +5 and +6 generally had no effect.",
+      "value": {
+        "position": "+4",
+        "effect": "G strongly augments selection of the AUG compared with A or C at +4",
+        "positions_without_effect": ["+5", "+6"],
+        "assay": "primer-extension (toeprinting) assay of first- versus second-AUG selection"
+      },
+      "paper": "pmid:9171361",
+      "quote": "Six different flanking codons starting with G (GCG, GCU, GCC, GCA, GAU and GGA) strongly augmented selection of AUG#1 when compared with matched mRNAs that had A or C instead of G in position +4.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "caveat_plus5_u",
+      "type": "caveat",
+      "says": "In a toeprinting assay, the enhancement by G at +4 failed when U followed at +5 (augGUA).",
+      "value": {
+        "failure_context": "augGUA (U at +5)",
+        "assay": "primer extension (toeprinting)"
+      },
+      "paper": "pmid:9171361",
+      "quote": "Augmentation by G in position +4 failed only when it was combined with U in position +5, as in the sequence augGUA.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant",
+      "type": "sequence_variant",
+      "says": "In a survey of 699 vertebrate mRNAs the consensus was (GCC)GCC(A/G)CCATGG, and 97% had a purine at -3, most often A.",
+      "value": {
+        "consensus": "(GCC)GCCA/GCCATGG",
+        "this_part": "GCCACCATGG (-6 to +4, A at -3)",
+        "conservation": "97% of vertebrate mRNAs carry a purine at -3, most often A",
+        "survey_size": 699
+      },
+      "paper": "pmid:3313277",
+      "quote": "(GCC) GCCA/GCCATGG emerges as the consensus sequence for initiation of translation in vertebrates. The most highly conserved position in that motif is the purine in position -3 (three nucleotides upstream from the ATG codon); 97% of vertebrate mRNAs have a purine, most often A, in that position.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant_upstream_gcc",
+      "type": "sequence_variant",
+      "says": "Nucleotides upstream of -3 also contribute; the optimal context is (GCC)GCCA/GCCAUGG",
+      "value": {
+        "extended_form": "(GCC)GCCA/GCCAUGG",
+        "relation": "This part contains the -6 to +4 span. The extended form adds the upstream GCC (-9 to -7)."
+      },
+      "paper": "pmid:3681984",
+      "quote": "The analysis of a new set of mutants now reveals that sequences slightly farther upstream are also influential, the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "caveat_upstream_aug",
+      "type": "caveat",
+      "says": "An upstream out-of-frame ATG acts as a barrier to the intended start: in a very weak context it cut proinsulin only slightly, in better ones 5- to 10-fold.",
+      "value": {
+        "design_consequence": "Keep the 5' leader free of upstream ATGs, especially ones in a good context",
+        "reduction_fold": "5-10 in a favourable context"
+      },
+      "paper": "pmid:3943125",
+      "quote": "In F9, the upstream ATG codon lies in a very weak context and, as expected, synthesis of proinsulin was only slightly reduced. As the context around the upstream ATG codon improves, it becomes a more effective barrier",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "value": {
+        "hosts": ["mammalian cells"],
+        "organisms": ["mammalian cells"]
+      },
+      "paper": "pmid:3681984",
+      "quote": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "section": "title",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism_flanking_c",
+      "type": "sequence_variant",
+      "says": "With A at -3 and G at +4, putting C at -1, -2, -4 and -5 made no measurable difference; Cs at -1 and -2 helped at least 4-fold when both of those positions were T.",
+      "value": {
+        "effect_in_optimal_context": "none measured",
+        "effect_in_weak_context": "at least 4-fold (C at -1 and -2)"
+      },
+      "paper": "pmid:3943125",
+      "quote": "introducing C into positions -1, -2, -4, and -5 was without measurable effect in mutants that had the optimal A in position -3 plus G in position +4",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:3313277", "pmid:3943125", "pmid:3681984", "pmid:9171361"],
+  "bibliography": {
+    "pmid:3313277": {
+      "authors": "Kozak M",
+      "title": "An analysis of 5'-noncoding sequences from 699 vertebrate messenger RNAs.",
+      "journal": "Nucleic Acids Res. 1987;15(20):8125-48",
+      "doi": "10.1093/nar/15.20.8125"
+    },
+    "pmid:3943125": {
+      "authors": "Kozak M",
+      "title": "Point mutations define a sequence flanking the AUG initiator codon that modulates translation by eukaryotic ribosomes.",
+      "journal": "Cell. 1986;44(2):283-92",
+      "doi": "10.1016/0092-8674(86)90762-2"
+    },
+    "pmid:3681984": {
+      "authors": "Kozak M",
+      "title": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "journal": "J Mol Biol. 1987;196(4):947-50",
+      "doi": "10.1016/0022-2836(87)90418-9"
+    },
+    "pmid:9171361": {
+      "authors": "Kozak M",
+      "title": "Recognition of AUG and alternative initiator codons is augmented by G in position +4 but is not generally affected by the nucleotides in positions +5 and +6.",
+      "journal": "EMBO J. 1997;16(9):2482-92",
+      "doi": "10.1093/emboj/16.9.2482"
+    }
+  }
+}

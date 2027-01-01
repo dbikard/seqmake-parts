@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "proA",
+  "name": "proA promoter",
+  "synonyms": ["proA", "insulated promoter proA"],
+  "description": "Weak promoter for E. coli that is always on, about 3% as strong as proD of the same series. Fixed sequences around its core make its strength depend less on neighbouring DNA. Add your own ribosome binding site.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": ["proD"]
+  },
+  "genbank_type": "promoter",
+  "note": "Differs from proB, proC, proD only in the -10 box. Published without the BioBrick scars on either side.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MH026045.1"],
+  "molecule": "DNA",
+  "sequence": "CACAGCTAACACCACGTCGTCCCTATCTGCTGCCCTAGGTCTATGAGTGGTTGCTGGATAACTTTACGGGCATGCATAAGGCTCGTAGGCTATATTCAGGGAGACCACAACGGTTTCCCTCTACAAATAATTTTGTTTAACTTT",
+  "sequence_source": "GenBank MH026045.1 (cloning vector pCC-TM52) 2446..2589, identical over 144 bp; the same bases as proA in Davis et al. 2011 (PMID 20843779), which prints proD in full and gives the -10 box of proA in Table 1.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 62,
+      "end": 68,
+      "note": "-35 box as given by the authors.",
+      "regulatory_class": "minus_35_signal",
+      "role": "SO:0000176",
+      "papers": ["pmid:20843779"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 85,
+      "end": 91,
+      "note": "-10 box as given by the authors (TAGGCT).",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175",
+      "papers": ["pmid:20843779"]
+    },
+    {
+      "name": "bases GGC 88-90 (TAA in proD promoter)",
+      "type": "misc_feature",
+      "start": 87,
+      "end": 90,
+      "note": "GGC here, TAA in proD promoter."
+    }
+  ],
+  "statements": [
+    {
+      "id": "strength",
+      "type": "strength",
+      "says": "In E. coli DH5alpha, proA has 0.030 times the strength of proD, measured with GFP.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "proD",
+            "times": "0.030"
+          }
+        ],
+        "host": "Escherichia coli DH5alpha",
+        "readout": "GFP"
+      },
+      "paper": "pmid:20843779",
+      "quote": "proA tttacg taggct 0.030",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "predictable",
+      "type": "constitutive",
+      "says": "The promoters of the series are always on and act predictably in different sequence contexts in Escherichia coli.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:20843779",
+      "quote": "By testing these promoters in a variety of sequence contexts, both chromosomal and plasmid-based, we have demonstrated that their activity is highly predictable with minimal effects from the surround genetic context.",
+      "section": "Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:20843779"],
+  "bibliography": {
+    "pmid:20843779": {
+      "authors": "Davis JH, Rubin AJ, Sauer RT",
+      "title": "Design, construction and characterization of a set of insulated bacterial promoters.",
+      "journal": "Nucleic Acids Res. 2011;39(3):1131-41",
+      "doi": "10.1093/nar/gkq810"
+    }
+  }
+}

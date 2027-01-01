@@ -1,0 +1,151 @@
+{
+  "format": "2.0",
+  "slug": "Pmyc1tetO",
+  "name": "Pmyc1tetO",
+  "synonyms": ["Pmyc1_tetO", "Pmyc1tetO promoter", "UV15tetO promoter"],
+  "description": "Promoter for mycobacteria, controlled by the repressor TetR, which must be made in the same cell; without it the promoter is always on. Anhydrotetracycline switches it on with ordinary TetR, but off with a reverse TetR. Two TetR binding sites flank its -35 region.",
+  "type": "promoter",
+  "hosts": ["mycobacteria"],
+  "links": {
+    "component": ["tetO2"],
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "promoter",
+  "note": "Psmyc, a promoter from M. smegmatis, with two tet operators on either side of the -35. The part ends with the -10.",
+  "role": "SO:0000167",
+  "molecule": "DNA",
+  "sequence": "TGTGCGTTCGCACGCACAGGCCCGGTGTGAGAAGGGTCTCTGACGAGCGGGAGAACTCCCTATCAGTGATAGAGTTTGTCCTCCCTATCAGTGATAGATAGGCT",
+  "sequence_source": "GU459075 (cloning vector pMC1s::WT-HIV2Pr) 5205..5308, identical over 104 bp, within the tetracycline-inducible promoter the record annotates. Same bases in MF498902 (pAP322) 5205..5308 and MF467526 (pAP257) 212..315.",
+  "features": [
+    {
+      "name": "tetO2 (Pmyc1tetO form)",
+      "type": "protein_bind",
+      "start": 56,
+      "end": 75,
+      "note": "First tet operator, as the part tetO2 with one change at its end.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2 (Pmyc1tetO form)",
+      "type": "protein_bind",
+      "start": 81,
+      "end": 100,
+      "note": "Second tet operator, as the part tetO2 with one change near its end.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 98,
+      "end": 104,
+      "note": "The -10 hexamer TAGGCT.",
+      "regulatory_class": "minus_10_signal",
+      "role": "SO:0000175"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "In mycobacteria that make TetR, 50 ng/ml anhydrotetracycline induced a reporter 150-fold.",
+      "value": {
+        "inducer": "anhydrotetracycline",
+        "concentration": "50 ng/ml",
+        "host": "Mycobacterium smegmatis",
+        "repressor": "TetR",
+        "mode": "de-repression",
+        "fold": "150"
+      },
+      "paper": "pmid:15687379",
+      "quote": "Addition of 50 ng/ml ATc to M.smegmatis transformed with Pmyc1tetO and Psmyc-tetR resulted in 150-fold induction of GFP",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "design",
+      "type": "sequence_feature",
+      "says": "Two tet operators replace the bases on either side of the -35 of the mycobacterial promoter Psmyc.",
+      "paper": "pmid:15687379",
+      "quote": "The 17 nt upstream and downstream of the putative −35 consensus sequence of P_smyc_ were replaced with tet operators (tetO) to construct a P_smyc_ derivative, P_myc1_tetO",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "repression",
+      "type": "dynamic_range",
+      "says": "TetR lowered GFP made from the promoter about 200-fold in Mycobacterium smegmatis.",
+      "value": {
+        "fold": 200
+      },
+      "paper": "pmid:15687379",
+      "quote": "the expression of TetR led to efficient, 200-fold repression of GFP activity in M.smegmatis",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "strength",
+      "type": "strength",
+      "says": "Without TetR it is only about two times weaker than Psmyc.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "Psmyc",
+            "times": "about 0.5"
+          }
+        ],
+        "condition": "without TetR"
+      },
+      "paper": "pmid:15687379",
+      "quote": "P_myc1_tetO had only 2-fold lower activity than P_smyc_",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "The TetR systems of this study control genes in Mycobacterium smegmatis and M. tuberculosis.",
+      "value": {
+        "hosts": ["Mycobacterium smegmatis", "Mycobacterium tuberculosis"]
+      },
+      "paper": "pmid:15687379",
+      "quote": "These experiments demonstrated that the combination of Pmyc1tetO and Pimyc-tetR allows efficient gene repression and ATc concentration-dependent induction of gene expression in virulent M.tuberculosis.",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:15687379", "pmid:21368134"],
+  "bibliography": {
+    "pmid:15687379": {
+      "authors": "Ehrt S, Guo XV, Hickey CM, Ryou M, Monteleone M, Riley LW, Schnappinger D",
+      "title": "Controlling gene expression in mycobacteria with anhydrotetracycline and Tet repressor.",
+      "journal": "Nucleic Acids Res. 2005;33(2):e21",
+      "doi": "10.1093/nar/gni013"
+    },
+    "pmid:21368134": {
+      "authors": "Wei JR, Krishnamoorthy V, Murphy K, Kim JH, Schnappinger D, Alber T, Sassetti CM, Rhee KY, Rubin EJ",
+      "title": "Depletion of antibiotic targets has widely varying effects on growth.",
+      "journal": "Proc Natl Acad Sci U S A. 2011;108(10):4176-81",
+      "doi": "10.1073/pnas.1018301108"
+    }
+  }
+}

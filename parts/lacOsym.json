@@ -1,0 +1,93 @@
+{
+  "format": "2.0",
+  "slug": "lacOsym",
+  "name": "lacOsym",
+  "synonyms": ["symmetric lac operator", "ideal lac operator", "lacO sym", "Osym", "lacO (symmetric)"],
+  "description": "Artificial lac operator made of two mirror-image copies of the left half of the natural one. In two studies the repressor LacI bound slightly longer versions of it 8 and 10 times more tightly than the natural operator.",
+  "type": "operator",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["lacI"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Perfect 20 bp inverted repeat. Unlike lacO it has no central base pair between its halves.",
+  "role": "SO:0000057",
+  "records": ["GenBank:MT012365"],
+  "papers": ["pmid:6316325", "pmid:6369330"],
+  "molecule": "DNA",
+  "sequence": "AATTGTGAGCGCTCACAATT",
+  "sequence_source": "GenBank MT012365 (cloning vector pYFP-lacY) 109..128, identical over 20 bp; the central 20 bp of the symmetric operator synthesized by Simons et al. 1984 (PMID 6369330).",
+  "statements": [
+    {
+      "id": "affinity",
+      "type": "binding_affinity",
+      "says": "LacI bound a 22 bp symmetric operator, this one with one more base on each side, 8 times more tightly than the natural operator.",
+      "value": {
+        "fold_tighter": "8",
+        "compared_with": "natural lac operator"
+      },
+      "paper": "pmid:6369330",
+      "quote": "binds lac repressor 8-fold more tightly than does wild-type E. coli lac operator DNA",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "affinity_15bp_arms",
+      "type": "binding_affinity",
+      "says": "LacI bound a symmetric operator with 15 bp arms from the left half of the natural operator 10 times more tightly than the natural one.",
+      "value": {
+        "fold_tighter": "10",
+        "compared_with": "natural lac operator"
+      },
+      "paper": "pmid:6316325",
+      "quote": "A completely symmetric DNA segment has been constructed that binds the lactose repressor of Escherichia coli 10-fold more tightly than does the natural lactose operator sequence.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In E. coli, an ideal lac operator placed at the right distance from the natural operator O1 lets LacI repress the lacUV5 promoter up to 50-fold more.",
+      "value": {
+        "repressor": "lacI"
+      },
+      "paper": "pmid:8632456",
+      "quote": "Repression of a CAP-independent lac UV5 promoter by O1 at its natural position increased up to 50-fold in the presence of an optimally positioned auxiliary O(id))",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:6316325", "pmid:6369330", "pmid:8632456"],
+  "bibliography": {
+    "pmid:6316325": {
+      "authors": "Sadler JR, Sasmor H, Betz JL",
+      "title": "A perfectly symmetric lac operator binds the lac repressor very tightly.",
+      "journal": "Proc Natl Acad Sci U S A. 1983;80(22):6785-9",
+      "doi": "10.1073/pnas.80.22.6785"
+    },
+    "pmid:6369330": {
+      "authors": "Simons A, Tils D, von Wilcken-Bergmann B, Müller-Hill B",
+      "title": "Possible ideal lac operator: Escherichia coli lac operator-like sequences from eukaryotic genomes lack the central G X C pair.",
+      "journal": "Proc Natl Acad Sci U S A. 1984;81(6):1624-8",
+      "doi": "10.1073/pnas.81.6.1624"
+    },
+    "pmid:8632456": {
+      "authors": "Müller J, Oehler S, Müller-Hill B",
+      "title": "Repression of lac promoter as a function of distance, phase and quality of an auxiliary lac operator.",
+      "journal": "J Mol Biol. 1996;257(1):21-9",
+      "doi": "10.1006/jmbi.1996.0143"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "format": "2.0",
+  "slug": "S-tag",
+  "name": "S-tag",
+  "synonyms": ["S tag", "S Tag", "S-peptide", "S peptide", "S-tag", "S·Tag", "S15", "RNase A S-peptide (1-15)"],
+  "description": "Small tag from bovine ribonuclease A that binds tightly to a partner called S-protein. Fusions can be purified on immobilized S-protein. They can also be detected in a gel, because tag and S-protein together form an active ribonuclease.",
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Residues 1-15 of mature bovine RNase A (UniProt P61823, precursor positions 27-41); binds S-protein (residues 21-124) to give an active ribonuclease",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "KETAAAKFERQHMDS",
+  "sequence_source": "UniProt:P61823 (RNAS1_BOVIN, Ribonuclease pancreatic, Bos taurus), mature chain residues 1-15 (precursor positions 27-41), identical over 15 aa",
+  "statements": [
+    {
+      "id": "affinity_purification",
+      "type": "affinity_matrix",
+      "says": "A fusion protein with this tag was purified on immobilized S-protein under denaturing conditions; with the D14N variant of the tag, nondenaturing conditions could be used.",
+      "value": {
+        "application": "affinity_purification",
+        "matrix": "immobilized S-protein",
+        "conditions": "denaturing for this tag; nondenaturing for its D14N variant"
+      },
+      "paper": "pmid:8453373",
+      "quote": "The interaction between the S-peptide portion of the fusion protein and immobilized S-protein allowed for affinity purification of the fusion protein under denaturing (S15 as carrier) or nondenaturing (D14N S15 as carrier) conditions.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "human_variant",
+      "type": "sequence_variant",
+      "says": "The matching 15-residue peptide of human ribonuclease 1 binds human S-protein with high affinity, and was used to join an enzyme to an antibody.",
+      "value": {
+        "origin": "human ribonuclease 1, first 15 residues",
+        "partner": "human S-protein (residues 21-124)",
+        "application": "joining an enzyme to an antibody"
+      },
+      "paper": "pmid:15914191",
+      "quote": "The amino-terminal 15-amino-acid peptide derived from human ribonuclease 1 (human S*tag) can bind with high affinity to human S*protein (residues 21-124 of the same ribonuclease). [...] When these two fusion proteins were mixed, S*tag and S*protein interacted specifically and produced homogeneous antibody/PNP complexes",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binding_affinity__v2",
+      "type": "binding_affinity",
+      "says": "S-peptide tags bind S-protein (residues 21-124 of RNase A) with a tunable affinity: Kd of 10^-9 M or higher.",
+      "value": {
+        "partner": "S-protein (RNase A residues 21-124)",
+        "Kd": ">= 10^-9 M"
+      },
+      "paper": "pmid:8453373",
+      "quote": "S-peptide (residues 1-20) and S-protein (residues 21-124) are the enzymatically inactive products of the limited digestion of ribonuclease A by subtilisin. [...] a tunable affinity for ligand (Kd > or = 10(-9) M)",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "minimal_active_unit__v2",
+      "type": "sequence_variant",
+      "says": "Residues 1-15 of RNase A, the sequence of this tag, combine with S-protein (residues 21-124) to give a catalytically active complex.",
+      "value": {
+        "variant": "S15 (residues 1-15 of mature RNase A)",
+        "full_S_peptide_length": 20,
+        "activity": "ribonuclease activity on combining with S-protein"
+      },
+      "paper": "pmid:2383573",
+      "quote": "Two fragments of pancreatic ribonuclease A, a truncated version of S-peptide (residues 1-15) and S-protein (residues 21-124), combine to give a catalytically active complex designated ribonuclease S.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "detection_sensitivity__v2",
+      "type": "detection",
+      "says": "After SDS-PAGE, a tagged protein can be detected in the gel by its ribonuclease activity once S-protein is added, down to about 10^-16 mol.",
+      "value": {
+        "sensitivity_mol": "1e-16",
+        "assay": "in-gel ribonuclease activity after activation with S-protein"
+      },
+      "paper": "pmid:8453373",
+      "quote": "A sensitive method was developed to detect the fusion protein after sodium dodecyl sulfate-polyacrylamide gel electrophoresis by its ribonuclease activity following activation with S-protein. [...] a high sensitivity of detection (> or = 10(-16) mol in a gel)",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:8453373", "pmid:11036653", "pmid:13654398", "pmid:2383573", "pmid:15914191"],
+  "bibliography": {
+    "pmid:8453373": {
+      "authors": "Kim JS, Raines RT",
+      "title": "Ribonuclease S-peptide as a carrier in fusion proteins",
+      "journal": "Protein Science (1993)",
+      "doi": "10.1002/pro.5560020307"
+    },
+    "pmid:11036653": {
+      "authors": "Raines RT, McCormick M, Van Oosbree TR, Mierendorf RC",
+      "title": "The S·Tag fusion system for protein purification",
+      "journal": "Methods in Enzymology (2000)",
+      "doi": "10.1016/s0076-6879(00)26065-5"
+    },
+    "pmid:13654398": {
+      "authors": "Richards FM, Vithayathil PJ",
+      "title": "The preparation of subtilisin-modified ribonuclease and the separation of the peptide and protein components",
+      "journal": "Journal of Biological Chemistry (1959)",
+      "doi": "10.1016/s0021-9258(18)70031-8"
+    },
+    "pmid:2383573": {
+      "authors": "Connelly PR, Varadarajan R, Sturtevant JM, Richards FM",
+      "title": "Thermodynamics of protein-peptide interactions in the ribonuclease S system studied by titration calorimetry",
+      "journal": "Biochemistry (1990)",
+      "doi": "10.1021/bi00477a031"
+    },
+    "pmid:15914191": {
+      "authors": "Asai T, Wims LA, Morrison SL",
+      "title": "An interaction between S-tag and S-protein derived from human ribonuclease 1 allows site-specific conjugation of an enzyme to an antibody for targeted drug delivery",
+      "journal": "Journal of Immunological Methods (2005)",
+      "doi": "10.1016/j.jim.2005.01.020"
+    }
+  }
+}

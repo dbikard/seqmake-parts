@@ -1,0 +1,106 @@
+{
+  "format": "2.0",
+  "slug": "Pxyl_tet_core",
+  "name": "Pxyl/tet core",
+  "description": "Short version of the Pxyl/tet promoter of pRAB11, with one TetR operator instead of two. TetR keeps it off, and anhydrotetracycline releases it; xylose is not the inducer. The full Pxyl/tet promoter has a second operator just downstream.",
+  "type": "promoter",
+  "hosts": ["staphylococcus", "bacteria"],
+  "links": {
+    "sub_region_of": ["Pxyl_tet"],
+    "component": ["tetO1"],
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "promoter",
+  "note": "The first 29 bp of Pxyl/tet (the pRAB promoter, JN635500 4096..4124): its -35, the tet operator tetO1 in the -35/-10 spacer and its consensus -10 TATAAT, without the downstream operator tetO2. TetR-repressible through tetO1. Pxyl/tet-CATAAT core is this sequence with T24C.",
+  "role": "SO:0000167",
+  "papers": ["pmid:21921101"],
+  "molecule": "DNA",
+  "sequence": "TTGACACTCTATCATTGATAGAGTATAAT",
+  "sequence_source": "JN635500 (cloning vector pRAB11, Helle et al. 2011) 4096..4124, identical over 29 bp: the first 29 bp of the record's Pxyl/tet promoter.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "The -35 hexamer TTGACA, as on Pxyl/tet.",
+      "role": "SO:0000176",
+      "papers": ["pmid:21921101"]
+    },
+    {
+      "name": "tetO1",
+      "type": "protein_bind",
+      "start": 5,
+      "end": 24,
+      "note": "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), in the -35/-10 spacer, as on Pxyl/tet.",
+      "role": "SO:0000057",
+      "papers": ["pmid:21921101", "pmid:2835235"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "regulatory_class": "minus_10_signal",
+      "note": "The -10 hexamer TATAAT, consensus, as on Pxyl/tet.",
+      "role": "SO:0000175",
+      "papers": ["pmid:21921101"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "works_in_staphylococcus",
+      "type": "host_range",
+      "says": "Tight repression in Staphylococcus aureus was shown for pRAB11, whose Pxyl/tet promoter has a second tet operator; this short version has only one.",
+      "value": {
+        "hosts": ["Staphylococcus aureus"]
+      },
+      "paper": "pmid:21921101",
+      "quote": "Plasmid pRAB11 was generated from pRMC2 by adding a second tet operator within the TetR-regulated promoter P(xyl/tet). Pronounced repression was observed in the absence of anhydrotetracycline (ATc) combined with high induction in the presence of the drug",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In Bacillus subtilis, TetR represses a xyl promoter with one tet operator between its -35 and -10 boxes: it is about 100-fold inducible, with some expression left when off.",
+      "value": {
+        "repressor": "TetR"
+      },
+      "paper": "pmid:1369298",
+      "quote": "a tet operator sequence was placed between the -35 and -10 boxes of the B. subtilis-derived very strong xyl promoter. In the presence of a tetR gene this construct is about 100-fold inducible and has high promoter strength, but some basal expression.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:21921101", "pmid:2835235", "pmid:1369298"],
+  "bibliography": {
+    "pmid:21921101": {
+      "authors": "Helle L, Kull M, Mayer S, Marincola G, Zelder ME, Goerke C, Wolz C, Bertram R",
+      "title": "Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus.",
+      "journal": "Microbiology (Reading). 2011;157(Pt 12):3314-3323",
+      "doi": "10.1099/mic.0.052548-0"
+    },
+    "pmid:2835235": {
+      "authors": "Meier I, Wray LV, Hillen W",
+      "title": "Differential regulation of the Tn10-encoded tetracycline resistance genes tetA and tetR by the tandem tet operators O1 and O2.",
+      "journal": "EMBO J. 1988;7(2):567-72",
+      "doi": "10.1002/j.1460-2075.1988.tb02846.x"
+    },
+    "pmid:1369298": {
+      "authors": "Geissendörfer M, Hillen W",
+      "title": "Regulated expression of heterologous genes in Bacillus subtilis using the Tn10 encoded tet regulatory elements.",
+      "journal": "Appl Microbiol Biotechnol. 1990;33(6):657-63",
+      "doi": "10.1007/bf00604933"
+    }
+  }
+}

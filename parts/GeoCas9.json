@@ -1,0 +1,134 @@
+{
+  "format": "2.0",
+  "slug": "GeoCas9",
+  "name": "GeoCas9",
+  "description": "Cas9 from Geobacillus stearothermophilus that stays active up to 70 °C, for cutting DNA in the test tube. Reports on human cells disagree: the first found good editing, a later one hardly any, and made the improved form iGeoCas9. It needs its own guide RNA and cuts beside NNNNCRAA (R is A or G).",
+  "type": "editing",
+  "hosts": ["in_vitro", "mammalian"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:A0A150MP45", "NCBI:WP_033016936.1"],
+  "molecule": "protein",
+  "sequence": "MRYKIGLDIGITSVGWAVMNLDIPRIEDLGVRIFDRAENPQTGESLALPRRLARSARRRLRRRKHRLERIRRLVIREGILTKEELDKLFEEKHEIDVWQLRVEALDRKLNNDELARVLLHLAKRRGFKSNRKSERSNKENSTMLKHIEENRAILSSYRTVGEMIVKDPKFALHKRNKGENYTNTIARDDLEREIRLIFSKQREFGNMSCTEEFENEYITIWASQRPVASKDDIEKKVGFCTFEPKEKRAPKATYTFQSFIAWEHINKLRLISPSGARGLTDEERRLLYEQAFQKNKITYHDIRTLLHLPDDTYFKGIVYDRGESRKQNENIRFLELDAYHQIRKAVDKVYGKGKSSSFLPIDFDTFGYALTLFKDDADIHSYLRNEYEQNGKRMPNLANKVYDNELIEELLNLSFTKFGHLSLKALRSILPYMEQGEVYSSACERAGYTFTGPKKKQKTMLLPNIPPIANPVVMRALTQARKVVNAIIKKYGSPVSIHIELARDLSQTFDERRKTKKEQDENRKKNETAIRQLMEYGLTLNPTGHDIVKFKLWSEQNGRCAYSLQPIEIERLLEPGYVEVDHVIPYSRSLDDSYTNKVLVLTRENREKGNRIPAEYLGVGTERWQQFETFVLTNKQFSKKKRDRLLRLHYDENEETEFKNRNLNDTRYISRFFANFIREHLKFAESDDKQKVYTVNGRVTAHLRSRWEFNKNREESDLHHAVDAVIVACTTPSDIAKVTAFYQRREQNKELAKKTEPHFPQPWPHFADELRARLSKHPKESIKALNLGNYDDQKLESLQPVFVSRMPKRSVTGAAHQETLRRYVGIDERSGKIQTVVKTKLSEIKLDASGHFPMYGKESDPRTYEAIRQRLLEHNNDPKKAFQEPLYKPKKNGEPGPVIRTVKIIDTKNQVIPLNDGKTVAYNSNIVRVDVFEKDGKYYCVPVYTMDIMKGILPNKAIEPNKPYSEWKEMTEDYTFRFSLYPNDLIRIELPREKTVKTAAGEEINVKDVFVYYKTIDSANGGLELISHDHRFSLRGVGSRTLKRFEKYQVDVLGNIYKVRGEKRVGLASSAHSKPGKTIRPLQSTRD",
+  "sequence_source": "NCBI WP_033016936.1 (type II CRISPR RNA-guided endonuclease Cas9, Geobacillus stearothermophilus), the whole 1087 aa. The cryo-EM structure PDB 8UZA has the same sequence, apart from two changes that inactivate it.",
+  "statements": [
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "says": "GeoCas9 cuts DNA in the test tube up to 70 °C, SpCas9 only up to 45 °C.",
+      "value": {
+        "max_C": 70,
+        "SpCas9_max_C": 45
+      },
+      "paper": "pmid:29127284",
+      "quote": "In contrast, GeoCas9 activity increased to the maximum detection limit at 50 °C and maintained maximum detectable activity up to 70 °C, dropping to low levels at 75 °C.",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "says": "Its PAM is NNNNCRAA.",
+      "value": {
+        "PAM": "NNNNCRAA"
+      },
+      "paper": "pmid:29127284",
+      "quote": "revealing a complete PAM sequence of 5′-NNNNCRAA-3′",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rnp",
+      "type": "host_range",
+      "says": "The first report found editing in human HEK293T cells when the purified protein with its guide RNA was delivered.",
+      "value": {
+        "hosts": ["human HEK293T cells"],
+        "delivery": "ribonucleoprotein"
+      },
+      "paper": "pmid:29127284",
+      "quote": "These results demonstrate that GeoCas9 is an effective alternative to SpyCas9 for genome editing in mammalian cells.",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "human_cells",
+      "type": "caveat",
+      "says": "Later work found it almost inactive in cultured human cells; an improved form, iGeoCas9, carries eight changes, of which three in the WED domain matter most.",
+      "value": {
+        "improved_form": "iGeoCas9"
+      },
+      "paper": "pmid:38781968",
+      "quote": "Prior studies demonstrated that the three WED-domain mutations, E843K, E884G, and K908R, in iGeoCas9 had the biggest impact on promoting genome-editing activity",
+      "section": "Results, GeoCas9 molecular structures reveal unexpected WED domain-DNA interactions",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:29127284", "pmid:38781968"],
+  "uniprot_import": {
+    "fetched": "2026-12-31",
+    "accession": "UniProt:A0A150MP45",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 40
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 507,
+      "end": 663,
+      "name": "HNH Cas9-type",
+      "role": "SO:0000417",
+      "description": "HNH Cas9-type",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "misc_feature",
+      "start": 7,
+      "end": 8,
+      "name": "Active site: For RuvC-like nuclease domain (D8)",
+      "role": "SO:0000110",
+      "description": "For RuvC-like nuclease domain",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 581,
+      "end": 582,
+      "name": "Active site: Proton acceptor for HNH nuclease domain (H582)",
+      "role": "SO:0000110",
+      "description": "Proton acceptor for HNH nuclease domain",
+      "uniprot_type": "Active site"
+    }
+  ],
+  "bibliography": {
+    "pmid:29127284": {
+      "authors": "Harrington LB, Paez-Espino D, Staahl BT, Chen JS, Ma E, Kyrpides NC, Doudna JA",
+      "title": "A thermostable Cas9 with increased lifetime in human plasma.",
+      "journal": "Nat Commun. 2017;8(1):1424",
+      "doi": "10.1038/s41467-017-01408-4"
+    },
+    "pmid:38781968": {
+      "authors": "Eggers AR, Chen K, Soczek KM, Tuck OT, Doherty EE, Xu B, Trinidad MI, Thornton BW, Yoon PH, Doudna JA",
+      "title": "Rapid DNA unwinding accelerates genome editing by engineered CRISPR-Cas9.",
+      "journal": "Cell. 2024;187(13):3249-3261.e14",
+      "doi": "10.1016/j.cell.2024.04.031"
+    }
+  }
+}

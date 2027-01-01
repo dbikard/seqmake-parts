@@ -1,0 +1,122 @@
+{
+  "format": "2.0",
+  "slug": "ermE_star_promoter",
+  "name": "ermE* promoter",
+  "synonyms": ["ermEp*", "PermE*", "ermE*p"],
+  "description": "Strong promoter, always on, for expressing genes in Streptomyces. It is a mutant form of an erythromycin resistance gene promoter from Saccharopolyspora erythraea, in which losing three bases raises the activity. It was weak in Actinoplanes friuliensis, another actinomycete.",
+  "type": "promoter",
+  "hosts": ["streptomyces", "bacteria"],
+  "genbank_type": "promoter",
+  "note": "Holds two promoters in tandem, ermEp2 and then ermEp1. It is the natural ermE promoter region (GenBank M11200) with three bases, TGG, missing after base 87. They are the first half of the -35 box TGGACA of ermEp1; the loss was reported to raise its activity.",
+  "role": "SO:0000167",
+  "records": ["GenBank:PQ361717"],
+  "molecule": "DNA",
+  "sequence": "ACGCGGTCGATCTTGACGGCTGGCGAGAGGTGCGGGGAGGATCTGACCGACGCGGTCCACACGTGGCACCGCGATGCTGTTGTGGGCACAATCGTGCCGGTTGGTAGGATC",
+  "sequence_source": "GenBank PQ361717 (Cloning vector pIJ86, complete sequence) 165..275, identical over 111 bp. Same bases in GenBank KU523903 3170..3280.",
+  "features": [
+    {
+      "name": "-35 (ermEp2)",
+      "type": "regulatory",
+      "start": 12,
+      "end": 18,
+      "regulatory_class": "minus_35_signal",
+      "note": "As annotated in the authors' record of the natural promoter, GenBank M11200.",
+      "role": "SO:0000176",
+      "papers": ["pmid:2998943"]
+    },
+    {
+      "name": "-10 (ermEp2)",
+      "type": "regulatory",
+      "start": 36,
+      "end": 42,
+      "regulatory_class": "minus_10_signal",
+      "note": "As annotated in the authors' record of the natural promoter, GenBank M11200.",
+      "role": "SO:0000175",
+      "papers": ["pmid:2998943"]
+    },
+    {
+      "name": "-10 (ermEp1)",
+      "type": "regulatory",
+      "start": 104,
+      "end": 110,
+      "regulatory_class": "minus_10_signal",
+      "note": "As annotated in the authors' record of the natural promoter, GenBank M11200.",
+      "role": "SO:0000175",
+      "papers": ["pmid:2998943"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "deletion",
+      "type": "sequence_variant",
+      "says": "Loss of three bases in the ermEp1 region makes the promoter stronger.",
+      "paper": "pmid:34993191",
+      "quote": "ermEp* is a variant that is upregulated by the deletion of trinucleotides from the ermEp1 region",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "most_used",
+      "type": "constitutive",
+      "says": "The most widely used constitutive promoter for Streptomyces.",
+      "value": {
+        "host": "Streptomyces"
+      },
+      "paper": "pmid:37443029",
+      "quote": "is the most widely used constitutive promoter",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "weak_friuliensis",
+      "type": "caveat",
+      "says": "Has only low activity in Actinoplanes friuliensis.",
+      "paper": "pmid:19464328",
+      "quote": "only low activity in A. friuliensis",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:2998943", "pmid:7533884", "pmid:34993191", "pmid:37443029", "pmid:19464328"],
+  "bibliography": {
+    "pmid:2998943": {
+      "authors": "Bibb MJ, Janssen GR, Ward JM",
+      "title": "Cloning and analysis of the promoter region of the erythromycin resistance gene (ermE) of Streptomyces erythraeus.",
+      "journal": "Gene. 1985;38(1-3):215-226",
+      "doi": "10.1016/0378-1119(85)90220-3"
+    },
+    "pmid:7533884": {
+      "authors": "Bibb MJ, White J, Ward JM, Janssen GR",
+      "title": "The mRNA for the 23S rRNA methylase encoded by the ermE gene of Saccharopolyspora erythraea is translated in the absence of a conventional ribosome-binding site.",
+      "journal": "Mol Microbiol. 1994;14(3):533-545",
+      "doi": "10.1111/j.1365-2958.1994.tb02187.x"
+    },
+    "pmid:34993191": {
+      "authors": "Hwang S, Lee Y, Kim JH, Kim G, Kim H, Kim W, Cho S, Palsson BO, Cho BK",
+      "title": "Streptomyces as Microbial Chassis for Heterologous Protein Expression.",
+      "journal": "Front Bioeng Biotechnol. 2021;9:804295",
+      "doi": "10.3389/fbioe.2021.804295"
+    },
+    "pmid:37443029": {
+      "authors": "Guo W, Xiao Z, Huang T, Zhang K, Pan HX, Tang GL, Deng Z, Liang R, Lin S",
+      "title": "Identification and characterization of a strong constitutive promoter stnYp for activating biosynthetic genes and producing natural products in streptomyces.",
+      "journal": "Microb Cell Fact. 2023;22(1):127",
+      "doi": "10.1186/s12934-023-02136-9"
+    },
+    "pmid:19464328": {
+      "authors": "Wagner N, Osswald C, Biener R, Schwartz D",
+      "title": "Comparative analysis of transcriptional activities of heterologous promoters in the rare actinomycete Actinoplanes friuliensis.",
+      "journal": "J Biotechnol. 2009;142(3-4):200-204",
+      "doi": "10.1016/j.jbiotec.2009.05.002"
+    }
+  }
+}

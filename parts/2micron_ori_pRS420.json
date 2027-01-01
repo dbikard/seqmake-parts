@@ -1,0 +1,77 @@
+{
+  "format": "2.0",
+  "slug": "2micron_ori_pRS420",
+  "name": "2micron ori (pRS420)",
+  "synonyms": ["2u ori (pRS420)", "2 micron origin (pRS42x)"],
+  "description": "High-copy origin of replication for yeast plasmids, in the longer form that the pRS420 vectors carry. It needs the proteins Rep1 and Rep2, normally supplied by the yeast's own 2 micron plasmid. The piece added to the shorter origin holds an FRT site and a copy of the end of the FLP gene.",
+  "type": "origin",
+  "hosts": ["s_cerevisiae"],
+  "links": {
+    "variant_of": ["2micron_ori"],
+    "component": ["FRT"]
+  },
+  "genbank_type": "rep_origin",
+  "role": "SO:0000296",
+  "records": ["GenBank:J01347"],
+  "papers": ["pmid:1544568"],
+  "molecule": "DNA",
+  "sequence": "GTATGATCCAATATCAAAGGAAATGATAGCATTGAAGGATGAGACTAATCCAATTGAGGAGTGGCAGCATATAGAACAGCTAAAGGGTAGTGCTGAAGGAAGCATACGATACCCCGCATGGAATGGGATAATATCACAGGAGGTACTAGACTACCTTTCATCCTACATAAATAGACGCATATAAGTACGCATTTAAGCATAAACACGCACTATGCCGTTCTTCTCATGTATATATATATACAGGCAACACGCAGATATAGGTGCGACGTGAACAGTGAGCTGTATGTGCGCAGCTCGCGTTGCATTTTCGGAAGCGCTCGTTTTCGGAAACGCTTTGAAGTTCCTATTCCGAAGTTCCTATTCTCTAGAAAGTATAGGAACTTCAGAGCGCTTTTGAAAACCAAAAGCGCTCTGAAGACGCACTTTCAAAAAACCAAAAACGCACCGGACTGTAACGAGCTACTAAAATATTGCGAATACCGCTTCCACAAACATTGCTCAAAAGTATCTCTTTGCTATATATCTCTGTGCTATATCCCTATATAACCTACCCATCCACCTTTCGCTCCTTGAACTTGCATCTAAACTCGACCTCTACATTTTTTATGTTTATCTCTAGTATTACTCTTTAGACAAAAAAATTGTAGTAAGAACTATTCATAGAGTGAATCGAAAACAATACGAAAATGTAAACATTTCCTATACGTAGTATATAGAGACAAAATAGAAGAAACCGTTCATAATTTTCTGACCAATGAAGAATCATCAACGCTATCACTTTCTGTTCACAAAGTATGCGCAATCCACATCGGTATAGAATATAATCGGGGATGCCTTTATCTTGAAAAAATGCACCCGCAGCTTCGCTAGTAATCAGTAAACGCGGGAAGTGGAGTCAGGCTTTTTTTATGGAAGAGAAAATAGACACCAAAGTAGCCTTCTTCTAACCTTAACGGACCTACAGTGCAAAAAGTTATCAAGAGACTGCATTATAGAGCGCACAAAGGAGAAAAAAAGTAATCTAAGATGCTTTGTTAGAAAAATAGCGCTCTCGGGATGCATTTTTGTAGAACAAAAAAGAAGTATAGATTCTTTGTTGGTAAAATAGCGCTCTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTTTACAAAAATGAAGCACAGATTCTTCGTTGGTAAAATAGCGCTTTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTCTACAAAATGAAGCACAGATGCTTCGTT",
+  "sequence_source": "GenBank J01347 (S. cerevisiae 2 micron circle; Hartley & Donelson 1980) 2967..4313, reverse strand, identical over 1347 bp; the same bases are U03451 (pRS426) complement(4316..5662).",
+  "features": [
+    {
+      "name": "inverted repeat IR1",
+      "type": "repeat_region",
+      "start": 1,
+      "end": 600,
+      "strand": -1,
+      "rpt_type": ["inverted"],
+      "note": "Annotated as IR1 in J01347 (3714..4312). Its partner IR2 covers the last bases of the FLP gene, so this repeat carries a copy of them: a match to FLP here is not a gene fragment left by cloning.",
+      "role": "SO:0000294"
+    },
+    {
+      "name": "REP3",
+      "type": "repeat_region",
+      "start": 1050,
+      "end": 1347,
+      "note": "Region of tandem 62 bp repeats, from an AvaI to an HpaI site, that shares the plasmid out to mother and daughter cells with the proteins Rep1 and Rep2.",
+      "rpt_type": ["direct"],
+      "role": "SO:0000314",
+      "papers": ["pmid:3915543"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "copy_number",
+      "type": "copy_number",
+      "says": "The pRS420 series of 2 micron vectors has about 20 copies per cell.",
+      "value": {
+        "copies": "20",
+        "unit": "per cell",
+        "plasmid": "pRS420 series",
+        "host": "S. cerevisiae"
+      },
+      "paper": "pmid:1544568",
+      "quote": "The pRS420 plasmids have a copy number of about 20 per cell, equivalent to that of YEp24.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:1544568", "pmid:3915543"],
+  "bibliography": {
+    "pmid:1544568": {
+      "authors": "Christianson TW, Sikorski RS, Dante M, Shero JH, Hieter P",
+      "title": "Multifunctional yeast high-copy-number shuttle vectors.",
+      "journal": "Gene. 1992;110(1):119-22",
+      "doi": "10.1016/0378-1119(92)90454-w"
+    },
+    "pmid:3915543": {
+      "authors": "Jayaram M, Sutton A, Broach JR",
+      "title": "Properties of REP3: a cis-acting locus required for stable propagation of the Saccharomyces cerevisiae plasmid 2 microns circle.",
+      "journal": "Mol Cell Biol 1985;5(9):2466-75",
+      "doi": "10.1128/mcb.5.9.2466-2475.1985"
+    }
+  }
+}

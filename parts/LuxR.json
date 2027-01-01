@@ -1,0 +1,107 @@
+{
+  "format": "2.0",
+  "slug": "LuxR",
+  "name": "LuxR",
+  "synonyms": ["Vibrio fischeri LuxR", "luxR"],
+  "description": "Quorum-sensing activator of the Vibrio fischeri light genes, used as a sensor for a diffusible signal in synthetic circuits. Once it binds 3-oxo-C6-homoserine lactone (3OC6-HSL, AHL), it attaches to the lux box and turns on the lux promoter. The signal is added to the medium or made in the cell by LuxI.",
+  "type": "regulator",
+  "hosts": ["e_coli", "bacillus", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "LuxR of Vibrio fischeri, 250 aa, the acyl-homoserine lactone-responsive activator of the lux operon. The protein of strain ES114 (UniProt P35327) is a diverged ortholog, not this sequence.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P12746", "NCBI:AAA27540.1", "GenBank:M25751"],
+  "papers": ["pmid:2762291", "pmid:14729687", "pmid:18083819"],
+  "molecule": "protein",
+  "sequence": "MKNINADDTYRIINKIKACRSNNDINQCLSDMTKMVHCEYYLLAIIYPHSMVKSDISILDNYPKKWRQYYDDANLIKYDPIVDYSNSNHSPINWNIFENNAVNKKSPNVIKEAKTSGLITGFSFPIHTANNGFGMLSFAHSEKDNYIDSLFLHACMNIPLIVPSLVDNYRKINIANNKSNNDLTKREKECLAWACEGKSSWDISKILGCSERTVTFHLTNAQMKLNTTNRCQSISKAILTGAIDCPYFKN",
+  "sequence_source": "M25751 (V. fischeri luxR transcriptional activator gene; Devine et al. 1989) CDS 11..763, protein AAA27540.1, identical over 250 aa; the same protein is UniProt P12746 and AF170104 AAD48473.1.",
+  "statements": [
+    {
+      "id": "activation",
+      "type": "mechanism",
+      "says": "Purified LuxR binds lux box DNA only when 3OC6-HSL is added, and then enables E. coli RNA polymerase to start transcription at the luxI promoter.",
+      "value": {
+        "signal": "N-(3-oxohexanoyl) homoserine lactone",
+        "site": "lux box",
+        "effect": "activation of the luxI promoter"
+      },
+      "paper": "pmid:14729687",
+      "quote": "Purified LuxR binds specifically and with high affinity to DNA containing a lux box. This binding requires addition of 3OC6-HSL to the assay reactions [...] When bound to the lux box at the luxI promoter in vitro, LuxR-3OC6-HSL enables E. coli RNA polymerase to initiate transcription from the luxI promoter.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_bacillus",
+      "type": "host_range",
+      "says": "The Vibrio (Aliivibrio) fischeri quorum-sensing system, with LuxI, LuxR and the lux promoter, was rebuilt in Bacillus subtilis and switches genes on as the cells become dense.",
+      "value": {
+        "hosts": ["Bacillus subtilis"]
+      },
+      "paper": "pmid:39968680",
+      "quote": "LuxRI quorum sensing (QS) system from Aliivibrio fischeri was functionally reconstituted in B. subtilis for achieving coordinated protein overproduction with cell growth in a cell-density-dependent manner.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:2762291", "pmid:14729687", "pmid:18083819", "pmid:39968680"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P12746",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 125
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 175,
+      "end": 241,
+      "name": "HTH luxR-type",
+      "role": "SO:0000417",
+      "description": "HTH luxR-type",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 199,
+      "end": 219,
+      "name": "Helix-turn-helix DNA-binding motif",
+      "role": "SO:0000417",
+      "description": "H-T-H motif",
+      "uniprot_type": "DNA binding"
+    }
+  ],
+  "bibliography": {
+    "pmid:2762291": {
+      "authors": "Devine JH, Shadel GS, Baldwin TO",
+      "title": "Identification of the operator of the lux regulon from the Vibrio fischeri strain ATCC7744.",
+      "journal": "Proc Natl Acad Sci U S A. 1989;86(15):5688-92",
+      "doi": "10.1073/pnas.86.15.5688"
+    },
+    "pmid:14729687": {
+      "authors": "Urbanowski ML, Lostroh CP, Greenberg EP",
+      "title": "Reversible acyl-homoserine lactone binding to purified Vibrio fischeri LuxR protein.",
+      "journal": "J Bacteriol. 2004;186(3):631-7",
+      "doi": "10.1128/jb.186.3.631-637.2004"
+    },
+    "pmid:18083819": {
+      "authors": "Antunes LC, Ferreira RB, Lostroh CP, Greenberg EP",
+      "title": "A mutational analysis defines Vibrio fischeri LuxR binding sites.",
+      "journal": "J Bacteriol. 2008;190(13):4392-7",
+      "doi": "10.1128/jb.01443-07"
+    },
+    "pmid:39968680": {
+      "authors": "Hao W, Yang S, Sheng Y, Ye C, Han L, Zhou Z, Cui W",
+      "title": "Efficient expression of recombinant proteins in Bacillus subtilis using a rewired gene circuit of quorum sensing.",
+      "journal": "Biotechnol Prog. 2025;41(3):e70007",
+      "doi": "10.1002/btpr.70007"
+    }
+  }
+}

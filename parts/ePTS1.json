@@ -1,0 +1,74 @@
+{
+  "format": "2.0",
+  "slug": "ePTS1",
+  "name": "ePTS1",
+  "synonyms": ["enhanced PTS1", "LGRGRRSKL"],
+  "description": "Peptide that sends a protein into the peroxisomes of baker's yeast. It must be the very end of the protein, with the stop codon right behind it. It brings in more protein, and faster, than the plain signal Ser-Lys-Leu.",
+  "type": "localization",
+  "hosts": ["s_cerevisiae"],
+  "genbank_type": "protein_domain",
+  "note": "A linker, LGRGRR, in front of the natural signal SKL.",
+  "role": "SO:0000417",
+  "records": ["PMID:27025684"],
+  "molecule": "protein",
+  "sequence": "LGRGRRSKL",
+  "sequence_source": "DeLoache et al. 2016 (PMID 27025684), printed in its text as LGRGRR-SKL, the whole 9 aa.",
+  "statements": [
+    {
+      "id": "amount",
+      "type": "application",
+      "says": "In yeast (S. cerevisiae), at the same moderate expression, ePTS1 lowered the cytosolic activity of a test enzyme by 95%, plain PTS1 by 63%.",
+      "value": {
+        "ePTS1_percent": 95,
+        "PTS1_percent": 63,
+        "host": "S. cerevisiae"
+      },
+      "paper": "pmid:27025684",
+      "quote": "At the moderate pRPL18B expression level used earlier (Fig. 1), ePTS1 yielded a 95% reduction in PDV compared with a 63% reduction with PTS1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "speed",
+      "type": "induction_kinetics",
+      "says": "Cargo with ePTS1 is imported much faster than cargo with plain PTS1.",
+      "paper": "pmid:27025684",
+      "quote": "Our results showed the ePTS1-tagged cargo was imported much faster than cargo targeted via the canonical PTS1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "end",
+      "type": "placement",
+      "says": "The signal works at the C-terminus of a protein.",
+      "value": {
+        "terminus": "C"
+      },
+      "paper": "pmid:27025684",
+      "quote": "a PTS1 or ePTS1 tag fused to the C-terminus",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:27025684"],
+  "bibliography": {
+    "pmid:27025684": {
+      "authors": "DeLoache WC, Russ ZN, Dueber JE",
+      "title": "Towards repurposing the yeast peroxisome for compartmentalizing heterologous metabolic pathways.",
+      "journal": "Nat Commun. 2016;7:11152",
+      "doi": "10.1038/ncomms11152"
+    }
+  }
+}

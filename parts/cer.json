@@ -1,0 +1,129 @@
+{
+  "format": "2.0",
+  "slug": "cer",
+  "name": "cer",
+  "synonyms": ["cer region", "cer site", "ColE1 cer", "ColE1 multimer resolution site"],
+  "description": "DNA site from plasmid ColE1 that keeps multicopy plasmids stable. E. coli's own proteins recombine two copies of it to split plasmid dimers and multimers back into single plasmids. It is added to vectors that lack such a site.",
+  "type": "recombination_site",
+  "subtypes": ["recombinase_site"],
+  "hosts": ["e_coli"],
+  "genbank_type": "protein_bind",
+  "note": "ColE1 cer in the form vectors carry. XerC and XerD bind the two halves of the recombination core; the accessory region upstream binds ArgR and PepA.",
+  "role": "SO:0000342",
+  "records": ["GenBank:AY753576"],
+  "molecule": "DNA",
+  "sequence": "CCGGAAATACAGGAACGCACGCTGGATGGCCCTTCGCTGGGATGGTGAAACCATGAAAAATGGCAGCTTCAGTGGATTAAGTGGGGGTAATGTGGCCTGTACCCTCTGGTTGCATAGGTATTCATACGGTTAAAATTTATCAGGCGCGATTGCGGCAGTTTTTCGGGTGGTTTGTTGCCATTTTTACCTGTCTGCTGCCGTGATCGCGCTGAACGCGTTTTAGCGGTGCGTACAATTAAGGGATTATGGTAAATCCACTTACTGTCTGCCCTCGTAGCCATCGA",
+  "sequence_source": "AY753576 (Flexi Vector pF1A T7, 2004) 2676..2959, identical over 284 bp; the earliest GenBank deposit carrying this cer exactly, and the other Flexi vectors of the same series (AY753577-AY753581). The ColE1 plasmid record J01566 (3686..3968) differs at three positions (two substitutions and a 1-bp deletion within 151-164).",
+  "statements": [
+    {
+      "id": "multimer_resolution",
+      "type": "mechanism",
+      "says": "cer takes part in converting ColE1 dimers to monomers; uncontrolled accumulation of dimers and higher oligomers would otherwise make the plasmid unstable.",
+      "value": {
+        "function": "plasmid multimer resolution"
+      },
+      "paper": "pmid:3294000",
+      "quote": "Plasmid ColE1 specifies a recombination site (cer) which participates in the conversion of plasmid dimers to monomers. The uncontrolled accumulation of dimers (and higher oligomeric forms) would otherwise lead to plasmid instability.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "xer_halves",
+      "type": "mechanism",
+      "says": "XerC and XerD bind separate halves of the recombination site and both act catalytically.",
+      "value": {
+        "XerC": "one half-site",
+        "XerD": "other half-site"
+      },
+      "paper": "pmid:8402918",
+      "quote": "The XerC and XerD proteins show 37% identity and bind to separate halves of the recombination site. Both proteins act catalytically in the recombination reaction.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "argR",
+      "type": "mechanism",
+      "says": "The host arginine repressor, ArgR, is essential for recombination at cer, and it binds cer DNA in the presence of arginine.",
+      "value": {
+        "protein": "ArgR",
+        "cofactor": "arginine"
+      },
+      "paper": "pmid:3149585",
+      "quote": "The arginine repressor is essential for plasmid-stabilizing site-specific recombination at the ColE1 cer locus. ... The argR protein binds to cer DNA both in vivo and in vitro in the presence of arginine.",
+      "section": "title; abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "left_boundary",
+      "type": "caveat",
+      "says": "Deletions that remove up to 60 bp next to the left-hand boundary of cer no longer convert plasmid dimers to monomers, but still recombine with a wild-type site.",
+      "value": {
+        "region": "up to 60 bp adjacent to the left-hand boundary"
+      },
+      "paper": "pmid:3294000",
+      "quote": "Deletions which have lost up to 60 bp adjacent to the boundary no longer mediate the conversion of plasmid dimers to monomers, but still recombine with a wild-type site.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "proteins__v2",
+      "type": "mechanism",
+      "says": "cer is a 280 bp site acted on by four host proteins, the products of argR, pepA, xerC and xerD.",
+      "value": {
+        "proteins": ["ArgR", "PepA", "XerC", "XerD"],
+        "length_bp": 280
+      },
+      "paper": "pmid:7770060",
+      "quote": "In the case of the Escherichia coli plasmid ColE1, the recombination site, cer, is a 280 bp DNA sequence which is acted on by the products of the argR, pepA, xerC and xerD genes.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3294000", "pmid:7770060", "pmid:8402918", "pmid:3149585"],
+  "bibliography": {
+    "pmid:3294000": {
+      "authors": "Summers DK, Sherratt DJ",
+      "title": "Resolution of ColE1 dimers requires a DNA sequence implicated in the three-dimensional organization of the cer site.",
+      "journal": "EMBO J. 1988;7(3):851-8",
+      "doi": "10.1002/j.1460-2075.1988.tb02884.x"
+    },
+    "pmid:7770060": {
+      "authors": "Zakova N, Szatmari GB",
+      "title": "Site-specific recombination between ColE1 cer and NTP16 nmr sites in vivo.",
+      "journal": "Mol Gen Genet. 1995;247(4):509-14",
+      "doi": "10.1007/bf00293154"
+    },
+    "pmid:8402918": {
+      "authors": "Blakely G, May G, McCulloch R, Arciszewska LK, Burke M, Lovett ST, Sherratt DJ",
+      "title": "Two related recombinases are required for site-specific recombination at dif and cer in E. coli K12.",
+      "journal": "Cell. 1993;75(2):351-61",
+      "doi": "10.1016/0092-8674(93)80076-q"
+    },
+    "pmid:3149585": {
+      "authors": "Stirling CJ, Szatmari G, Stewart G, Smith MC, Sherratt DJ",
+      "title": "The arginine repressor is essential for plasmid-stabilizing site-specific recombination at the ColE1 cer locus.",
+      "journal": "EMBO J. 1988;7(13):4389-95",
+      "doi": "10.1002/j.1460-2075.1988.tb03338.x"
+    }
+  }
+}

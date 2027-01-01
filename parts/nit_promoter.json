@@ -1,0 +1,121 @@
+{
+  "format": "2.0",
+  "slug": "nit_promoter",
+  "name": "Pnit",
+  "synonyms": ["nit promoter", "pNit promoter"],
+  "description": "Constitutive form of the thiostrepton-inducible promoter PtipA, used in the pNit vectors for Rhodococcus. Four base changes in its -10 box make it active without thiostrepton, at about half the expression level of PtipA switched on with thiostrepton. Described by one lab so far.",
+  "type": "promoter",
+  "hosts": ["rhodococcus"],
+  "links": {
+    "variant_of": ["tipA_promoter"]
+  },
+  "genbank_type": "promoter",
+  "note": "PtipA with its -10 box CAGCGT replaced by TATAAT, which changes four bases.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AB127602"],
+  "variant_rationale": "Constitutive where PtipA is inducible; the four changes are the point of the part, so the variant sequence is kept.",
+  "molecule": "DNA",
+  "sequence": "GGGCTGAGGGAGCCGACGGCACGCGGCGGCTCACGGCGTGGCACGCGGAACGTCCGGGCTTGCACCTCACGTCACGTGAGGAGGTATAATGGACGGC",
+  "sequence_source": "GenBank AB127602 (Expression vector pNit-RC1), within complement(4096..4219), identical over 97 bp.",
+  "features": [
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 84,
+      "end": 90,
+      "regulatory_class": "minus_10_signal",
+      "note": "TATAAT, where PtipA has CAGCGT.",
+      "role": "SO:0000175",
+      "papers": ["pmid:15345444"]
+    },
+    {
+      "name": "base T85 (C in PtipA)",
+      "type": "misc_feature",
+      "start": 84,
+      "end": 85,
+      "note": "T here, C in PtipA.",
+      "papers": ["pmid:15345444"]
+    },
+    {
+      "name": "bases TAA 87-89 (GCG in PtipA)",
+      "type": "misc_feature",
+      "start": 86,
+      "end": 89,
+      "note": "TAA here, GCG in PtipA.",
+      "papers": ["pmid:15345444"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "In the pNit expression vectors for Rhodococcus it is active without an inducer.",
+      "value": {
+        "host": "Rhodococcus"
+      },
+      "paper": "pmid:42376770",
+      "quote": "pNit and pCpi utilize the nit and cpi promoters, respectively, both of which are constitutively active",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "minus10_change",
+      "type": "sequence_variant",
+      "says": "Replacing the -10 sequence CAGCGT of PtipA by TATAAT made the promoter constitutive.",
+      "paper": "pmid:15345444",
+      "quote": "the expression of the reporter protein was regulated in a TipAL-independent manner, indicating that the modified promoter is a constitutive promoter",
+      "section": "full text, p. 5561",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "half_of_ptipA",
+      "type": "strength",
+      "says": "In R. erythropolis its expression level is about half that of PtipA switched on with thiostrepton.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "PtipA switched on with thiostrepton",
+            "times": "about 0.5"
+          }
+        ],
+        "host": "Rhodococcus erythropolis JCM3201"
+      },
+      "paper": "pmid:15345444",
+      "quote": "The expression level from Pnit was always about half that from PtipA, even when different reporters were used (data not shown).",
+      "section": "full text, p. 5561",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:15788099", "pmid:42376770", "pmid:15345444"],
+  "bibliography": {
+    "pmid:15788099": {
+      "authors": "Nakashima N, Mitani Y, Tamura T",
+      "title": "Actinomycetes as host cells for production of recombinant proteins.",
+      "journal": "Microb Cell Fact. 2005;4(1):7",
+      "doi": "10.1186/1475-2859-4-7"
+    },
+    "pmid:42376770": {
+      "authors": "Akintubosun M, Higgins MA",
+      "title": "Recombinant Protein Expression in Rhodococcus species.",
+      "journal": "Curr Protoc. 2026;6(7):e70408",
+      "doi": "10.1002/cpz1.70408"
+    },
+    "pmid:15345444": {
+      "authors": "Nakashima N, Tamura T",
+      "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+      "journal": "Appl Environ Microbiol. 2004;70(9):5557-68",
+      "doi": "10.1128/aem.70.9.5557-5568.2004"
+    }
+  }
+}

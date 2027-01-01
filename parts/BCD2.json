@@ -1,0 +1,109 @@
+{
+  "format": "2.0",
+  "slug": "BCD2",
+  "name": "BCD2",
+  "synonyms": ["BCD2 bicistronic design", "bicistronic design 2", "BCD2 bicistronic linker"],
+  "description": "Translation start element for bacteria that gives strong expression with little influence from the gene placed behind it. Ribosomes first translate a short leader peptide whose stop codon overlaps the start codon of your gene. Put the ATG of your gene directly behind it, with no bases in between.",
+  "type": "rbs_utr",
+  "hosts": ["e_coli", "pseudomonas", "corynebacterium", "bacteria"],
+  "links": {
+    "component": ["Shine-Dalgarno_sequence"]
+  },
+  "genbank_type": "RBS",
+  "note": "85 bp placed directly before the start codon of the gene to be expressed. The leader ORF starts at the ATG at position 33 and encodes MKAIFVLKHLNHAKEVF; its TAA stop is completed by the first base of the downstream ATG (TAATG). AGGAG motifs lie at positions 21-25 (before the leader ATG) and 73-77 (in the leader). Translation of the leader is thought to unfold mRNA structure around the downstream start codon, making expression reliable across genes. Some records annotate BCD2 without its first two or last six bases (77 bp); the element is the same.",
+  "role": "SO:0000139",
+  "records": ["GenBank:KM234320"],
+  "papers": ["pmid:23474465"],
+  "molecule": "DNA",
+  "sequence": "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCTA",
+  "sequence_source": "KM234320 (Boolean integrase logic vector AND gate BCD-RFP, 2015) 605..689, identical over 85 bp; the earliest of about 50 exact GenBank deposits (2015 onward), among them the pBG vectors (KT192132) and pSEVA/pTn7 vectors.",
+  "features": [
+    {
+      "name": "Shine-Dalgarno sequence",
+      "type": "RBS",
+      "start": 70,
+      "end": 79,
+      "note": "The second Shine-Dalgarno sequence, inside the leader ORF, which initiates translation of the downstream gene.",
+      "role": "SO:0000139"
+    },
+    {
+      "name": "leader Shine-Dalgarno",
+      "type": "RBS",
+      "start": 20,
+      "end": 25,
+      "note": "The first Shine-Dalgarno sequence, which starts translation of the leader peptide.",
+      "role": "SO:0000139",
+      "papers": ["pmid:29891982"]
+    },
+    {
+      "name": "leader peptide",
+      "type": "misc_feature",
+      "start": 32,
+      "end": 85,
+      "note": "Encodes the 17-residue leader peptide MKAIFVLKHLNHAKEVF. Its TAA stop codon is completed by the A of the ATG placed behind.",
+      "role": "SO:0000236",
+      "papers": ["pmid:29891982"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "In Pseudomonas putida, BCD2 placed before the gene aroB raised the yield of the product made by its pathway, para-aminobenzoic acid.",
+      "value": {
+        "hosts": ["Pseudomonas putida KT2440"]
+      },
+      "paper": "pmid:41029715",
+      "quote": "controlling expression of aroB with BCD2 in strain S12-4 resulted in an increase of 78% in product titer normalized to culture density compared to S12",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "works_in_corynebacterium",
+      "type": "host_range",
+      "says": "BCD2 starts translation in Corynebacterium glutamicum, but there it was no stronger than BCD8 and BCD12, the weak and medium elements of E. coli.",
+      "value": {
+        "hosts": ["Corynebacterium glutamicum"]
+      },
+      "paper": "pmid:41543490",
+      "quote": "they all showed the same strength in C. glutamicum (Figure 3b)",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:23474465", "pmid:29891982", "pmid:41029715", "pmid:41543490"],
+  "bibliography": {
+    "pmid:23474465": {
+      "authors": "Mutalik VK, Guimaraes JC, Cambray G, Lam C, Christoffersen MJ, Mai QA, Tran AB, Paull M, Keasling JD, Arkin AP, Endy D",
+      "title": "Precise and reliable gene expression via standard transcription and translation initiation elements.",
+      "journal": "Nat Methods. 2013;10(4):354-60",
+      "doi": "10.1038/nmeth.2404"
+    },
+    "pmid:29891982": {
+      "authors": "Jang SH, Cha JW, Han NS, Jeong KJ",
+      "title": "Development of bicistronic expression system for the enhanced and reliable production of recombinant proteins in Leuconostoc citreum.",
+      "journal": "Sci Rep 2018;8(1):8852",
+      "doi": "10.1038/s41598-018-27091-z"
+    },
+    "pmid:41029715": {
+      "authors": "Campos-Magaña MA, Moreno-Paz S, Martin-Pascual M, Martins Dos Santos VA, Garcia-Morales L, Suarez-Diez M",
+      "title": "Combinatorial engineering pinpoints shikimate pathway bottlenecks in para-aminobenzoic acid production in Pseudomonas putida.",
+      "journal": "J Biol Eng. 2025;19(1):81",
+      "doi": "10.1186/s13036-025-00553-5"
+    },
+    "pmid:41543490": {
+      "authors": "Matamouros S, Tenhaef J, Bida A, Noack S, Bott M",
+      "title": "Rapid Identification of Superior Endogenous Signal Peptides for Heterologous Protein Secretion by Corynebacterium glutamicum Through Modular Cloning and Automation.",
+      "journal": "Microb Biotechnol. 2026;19(1):e70299",
+      "doi": "10.1111/1751-7915.70299"
+    }
+  }
+}

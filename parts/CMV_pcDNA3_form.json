@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "CMV_pcDNA3_form",
+  "name": "CMV (pcDNA3 form)",
+  "synonyms": ["CMV promoter (pcDNA3)", "pCMV (pcDNA3)"],
+  "description": "Strong constitutive promoter for mammalian cells, in the form carried by pcDNA3 and its many derivatives. It is the usual CMV promoter plus a short leader that ends at the T7 promoter and becomes the start of the mRNA.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["CMV"],
+    "component": ["CMV_enhancer"]
+  },
+  "genbank_type": "promoter",
+  "note": "The 44 bp leader begins with a 29 bp piece of the HIV-1 R region (the 3' arm of TAR) and ends in a short linker.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AF053406"],
+  "papers": ["pmid:2985280", "pmid:25170953"],
+  "molecule": "DNA",
+  "sequence": "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCTCTCTGGCTAACTAGAGAACCCACTGCTTACTGGCTTATCGAAAT",
+  "sequence_source": "GenBank AF053406 (pUK-S; 1998) 3303..3930, identical over 628 bp, the oldest exact deposit (with AF053407-AF053409 of the same submission). Older near deposits: pcDNA3ZEO X90639 (1995) differs at one base (G206C); phGFP-S65T U43284 (1996) has G206C and a one-base insertion. Bases 1-584 are identical to the CMV part (K03104 140..723).",
+  "features": [
+    {
+      "name": "CMV enhancer",
+      "type": "regulatory",
+      "start": 0,
+      "end": 380,
+      "regulatory_class": "enhancer",
+      "note": "The catalog part CMV enhancer (K03104 140..519), the 380 bp form vectors also carry on its own and in the CAG promoter."
+    },
+    {
+      "name": "HCMV IE enhancer region",
+      "type": "regulatory",
+      "start": 74,
+      "end": 481,
+      "regulatory_class": "enhancer",
+      "note": "The HCMV major immediate-early enhancer as Boshart et al.'s deposit annotates it (K03104 214..620, 'HCMV IE enhancer region'); Boshart et al. 1985 place the enhancer 'between nucleotides -118 and -524' of the IE transcription start.",
+      "evidence": "experimental",
+      "papers": ["pmid:2985280"]
+    },
+    {
+      "name": "TATA box",
+      "type": "regulatory",
+      "start": 569,
+      "end": 575,
+      "regulatory_class": "TATA_box",
+      "note": "TATA box, X03922 1113..1118 as the record annotates it (K03104 709..714), 29 bp upstream of the transcription start.",
+      "evidence": "experimental",
+      "papers": ["pmid:3015602"]
+    },
+    {
+      "name": "HIV-1 R fragment",
+      "type": "misc_feature",
+      "start": 584,
+      "end": 613,
+      "note": "29 bp of the HIV-1 R region, the 3' arm of TAR (HXB2 K03455 492..520, one difference).",
+      "role": "SO:0000001"
+    }
+  ],
+  "statements": [
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "Used as a constitutive promoter in human cell lines.",
+      "value": {
+        "host": "Homo sapiens (cell lines)"
+      },
+      "paper": "pmid:25170953",
+      "quote": "AAV vectors, in which enhanced GFP expression was directed by one of the six constitutive promoters (human β-actin, human elongation factor-1α, chicken β-actin combined with cytomegalovirus early enhancer, cytomegalovirus (CMV), simian virus 40, and herpes simplex virus thymidine kinase), were constructed and introduced into the HCT116, DLD-1, HT-1080, and MCF-10A cell lines",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:2985280", "pmid:3015602", "pmid:25170953"],
+  "bibliography": {
+    "pmid:2985280": {
+      "authors": "Boshart M, Weber F, Jahn G, Dorsch-Häsler K, Fleckenstein B, Schaffner W",
+      "title": "A very strong enhancer is located upstream of an immediate early gene of human cytomegalovirus.",
+      "journal": "Cell. 1985;41(2):521-30",
+      "doi": "10.1016/s0092-8674(85)80025-8"
+    },
+    "pmid:3015602": {
+      "authors": "Hennighausen L, Fleckenstein B",
+      "title": "Nuclear factor 1 interacts with five DNA elements in the promoter region of the human cytomegalovirus major immediate early gene.",
+      "journal": "EMBO J. 1986;5(6):1367-71",
+      "doi": "10.1002/j.1460-2075.1986.tb04368.x"
+    },
+    "pmid:25170953": {
+      "authors": "Damdindorj L, Karnan S, Ota A, Hossain E, Konishi Y, Hosokawa Y, Konishi H",
+      "title": "A comparative analysis of constitutive promoters located in adeno-associated viral vectors.",
+      "journal": "PLoS One. 2014;9(8):e106472",
+      "doi": "10.1371/journal.pone.0106472"
+    }
+  }
+}

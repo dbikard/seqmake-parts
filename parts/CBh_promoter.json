@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "CBh_promoter",
+  "name": "CBh promoter",
+  "synonyms": ["CBh", "CBA hybrid promoter"],
+  "description": "Compact promoter for expression in mammalian cells, used in Cas9 plasmids such as PX458. It joins the CMV enhancer, the chicken beta-actin promoter and a short hybrid intron, and is about half as long as the CAG promoter.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["CBA_promoter", "CBh_hybrid_intron"]
+  },
+  "genbank_type": "promoter",
+  "note": "Its CMV enhancer lacks 18 bp of the usual vector form and has one base changed. The number of G in the G tract of the beta-actin promoter varies between deposits, and the sequence Addgene gives for pX330 (42230) differs from this one there and at a few more positions.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MG550105"],
+  "molecule": "DNA",
+  "sequence": "CGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTGTGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTCGAGGTGAGCCCCACGTTCTGCTTCACTCTCCCCATCTCCCCCCCCTCCCCACCCCCAATTTTGTATTTATTTATTTTTTAATTATTTTGTGCAGCGATGGGGGCGGGGGGGGGGGGGGGGCGCGCGCCAGGCGGGGCGGGGCGGGGCGAGGGGCGGGGCGGGGCGAGGCGGAGAGGTGCGGCGGCAGCCAATCAGAGCGGCGCGCTCCGAAAGTTTCCTTTTATGGCGAGGCGGCGGCGGCGGCGGCCCTATAAAAAGCGAAGCGCGCGGCGGGCGGGAGTCGCTGCGCGCTGCCTTCGCCCCGTGCCCCGCTCCGCCGCCGCCTCGCGCCGCCCGCCCCGGCTCTGACTGACCGCGTTACTCCCACAGGTGAGCGGGCGGGACGGCCCTTCTCCTCCGGGCTGTAATTAGCTGAGCAAGAGGTAAGGGTTTAAGGGATGGTTGGTTGGTGGGGTATTAATGTTTAATTACCTGGAGCACCTGCCTGAAATCACTTTTTTTCAG",
+  "sequence_source": "GenBank MG550105 (cloning vector pCMV-CBA-Cas9-Rosa26gRNAs) 939..1731, identical over 793 bp.",
+  "features": [
+    {
+      "name": "CMV enhancer, CBh form",
+      "type": "regulatory",
+      "start": 0,
+      "end": 286,
+      "regulatory_class": "enhancer",
+      "role": "SO:0000165"
+    },
+    {
+      "name": "CBA promoter",
+      "type": "promoter",
+      "start": 287,
+      "end": 565,
+      "role": "SO:0000167",
+      "papers": ["pmid:21476867"]
+    },
+    {
+      "name": "CBh hybrid intron",
+      "type": "intron",
+      "start": 658,
+      "end": 793,
+      "role": "SO:0000188",
+      "papers": ["pmid:21476867"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "cns",
+      "type": "strength",
+      "says": "Delivered by AAV9 to mice, the CBh promoter gives strong expression in neurons, motor neurons included, and in astrocytes. In spinal cord and dorsal root ganglia it was unchanged from 3 to 10 weeks, while the CMV promoter lost much of its expression.",
+      "value": {
+        "level": "strong",
+        "host": "mouse central nervous system"
+      },
+      "paper": "pmid:21476867",
+      "quote": "expression of GFP with the scAAV9/CMV vectors was significantly reduced, but the scAAV9/CBh vectors showed unchanged levels of expression",
+      "section": "results, Fig. 4",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "A constitutive promoter; delivered by AAV to the marmoset brain, it was active mostly in neurons.",
+      "value": {
+        "host": "Callithrix jacchus"
+      },
+      "paper": "pmid:39391837",
+      "quote": "The CBh, CMV, and CAG promoters are constitutive promoters active in a variety of cell types. [...] However, regardless of serotype, AAV-mediated transgene expression driven by these promoters was largely detected in neurons, with sparse expression in glial cells in the cerebral cortex of marmosets.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:21476867", "pmid:39391837"],
+  "bibliography": {
+    "pmid:21476867": {
+      "authors": "Gray SJ, Foti SB, Schwartz JW, Bachaboina L, Taylor-Blake B, Coleman J, Ehlers MD, Zylka MJ, McCown TJ, Samulski RJ",
+      "title": "Optimizing promoters for recombinant adeno-associated virus-mediated gene expression in the peripheral and central nervous system using self-complementary vectors.",
+      "journal": "Hum Gene Ther. 2011;22(9):1143-53",
+      "doi": "10.1089/hum.2010.245"
+    },
+    "pmid:39391837": {
+      "authors": "Matsuzaki Y, Fukai Y, Konno A, Hirai H",
+      "title": "Optimal different adeno-associated virus capsid/promoter combinations to target specific cell types in the common marmoset cerebral cortex.",
+      "journal": "Mol Ther Methods Clin Dev. 2024;32(4):101337",
+      "doi": "10.1016/j.omtm.2024.101337"
+    }
+  }
+}

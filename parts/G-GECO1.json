@@ -1,0 +1,103 @@
+{
+  "format": "2.0",
+  "slug": "G-GECO1",
+  "name": "G-GECO1",
+  "synonyms": ["G-GECO1.0", "G-GECO1 calcium indicator"],
+  "description": "Green calcium sensor: it glows brighter when calcium rises. G-GECO1.1 and G-GECO1.2 are close relatives; G-GECO1.2 binds calcium more weakly.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["M13_peptide", "cpEGFP"],
+    "related": ["Calmodulin_human", "jGCaMP7f"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted protein derived from GFP, between the M13 calmodulin-binding peptide and calmodulin.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AEO16868.1"],
+  "molecule": "protein",
+  "sequence": "MVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSILSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPIQVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNTRDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYIGAAELRHVMTNLGEKLTDEEVDEMIRVADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI AEO16868.1 (G-GECO1 [synthetic construct]; protein of the deposit by its authors), the whole 416 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 270,
+      "end": 416,
+      "note": "Calmodulin with the changes made to tune the sensor."
+    }
+  ],
+  "statements": [
+    {
+      "id": "kd",
+      "type": "binding_affinity",
+      "says": "It binds calcium with a dissociation constant of 0.75 µM.",
+      "value": {
+        "ligand": "Ca2+",
+        "kd": "0.75",
+        "unit": "µM"
+      },
+      "paper": "pmid:25505381",
+      "quote": "G-GECO1 GCaMP3 496*/512 496*/512 26 0.75 3",
+      "section": "results",
+      "table": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "diatom",
+      "type": "application",
+      "says": "G-GECO1 was also made in the chloroplast of the diatom Phaeodactylum tricornutum, to follow calcium there.",
+      "value": {
+        "organism": "Phaeodactylum tricornutum"
+      },
+      "paper": "pmid:39515781",
+      "quote": "We expressed the intensiometric reporters G-GECO1 and R-GECO1 and the ratiometric reporter G-GECO1-mApple in the chloroplast stroma of P. tricornutum",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "series",
+      "type": "application",
+      "says": "The GECO series was used to image calcium in neurons, in HeLa cells and in the worm C. elegans.",
+      "value": {
+        "host": "mammalian"
+      },
+      "paper": "pmid:21903779",
+      "quote": "This series enables improved single-color Ca(2+) imaging in neurons and transgenic Caenorhabditis elegans. In HeLa cells, Ca(2+) was imaged in three subcellular compartments",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21903779", "pmid:25505381", "pmid:39515781"],
+  "bibliography": {
+    "pmid:21903779": {
+      "authors": "Zhao Y, Araki S, Wu J, Teramoto T, Chang YF, Nakano M, Abdelfattah AS, Fujiwara M, Ishihara T, Nagai T, Campbell RE",
+      "title": "An expanded palette of genetically encoded Ca²⁺ indicators.",
+      "journal": "Science. 2011;333(6051):1888-91",
+      "doi": "10.1126/science.1208592"
+    },
+    "pmid:25505381": {
+      "authors": "Nagai T, Horikawa K, Saito K, Matsuda T",
+      "title": "Genetically encoded Ca(2+) indicators; expanded affinity range, color hue and compatibility with optogenetics.",
+      "journal": "Front Mol Neurosci. 2014;7:90",
+      "doi": "10.3389/fnmol.2014.00090"
+    },
+    "pmid:39515781": {
+      "authors": "Flori S, Dickenson J, Gaikwad T, Cole I, Smirnoff N, Helliwell KE, Brownlee C, Wheeler GL",
+      "title": "Diatoms exhibit dynamic chloroplast calcium signals in response to high light and oxidative stress.",
+      "journal": "Plant Physiol. 2024;197(1)",
+      "doi": "10.1093/plphys/kiae591"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": "2.0",
+  "slug": "TOM20_membrane_anchor",
+  "name": "TOM20 membrane anchor",
+  "synonyms": ["TOM20 outer membrane anchor", "TOM20 mitochondrial targeting sequence", "TOMM20 anchor"],
+  "description": "Start of the human protein TOM20, which anchors a fused protein in the outer membrane of mitochondria, facing the cytosol. Place it at the N-terminus of your protein. Keep the positively charged residues behind the membrane span, or the protein goes to the ER instead.",
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "protein_domain",
+  "note": "The membrane span and the charged residues on both sides.",
+  "role": "SO:0000417",
+  "records": ["UniProt:Q15388"],
+  "molecule": "protein",
+  "sequence": "MVGRNSAIAAGVCGALFIGYCIYFDRKRRS",
+  "sequence_source": "UniProt Q15388 (TOM20_HUMAN, Mitochondrial import receptor subunit TOM20 homolog) residues 1..30, identical over 30 aa.",
+  "statements": [
+    {
+      "id": "use",
+      "type": "application",
+      "says": "Residues 1-30 of human TOM20 were used to put the BioID2 ligase and ARL8 on mitochondria.",
+      "paper": "pmid:35314674",
+      "quote": "cDNA sequences encoding the mitochondrial-targeting sequence (MTS) of human TOM20 (amino acids 1–30, MVGRNSAIAAGVCGALFIGYCIYFDRKRRS)",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "charge",
+      "type": "placement",
+      "says": "A moderately hydrophobic span and a net positive charge right behind it are both needed (rat Tom20 in COS-7 cells).",
+      "paper": "pmid:11038175",
+      "quote": "Moderate TMD hydrophobicity and a net positive charge within five residues of the COOH-terminal flanking region were both critical for mitochondria targeting",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "er",
+      "type": "caveat",
+      "says": "Without the positive charge the fusion goes to the ER and Golgi.",
+      "paper": "pmid:11038175",
+      "quote": "Constructs without net positive charges within the flanking region, as well as those with high TMD hydrophobicity, were targeted to the ER-Golgi compartments",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:35314674", "pmid:11038175"],
+  "bibliography": {
+    "pmid:35314674": {
+      "authors": "Keren-Kaplan T, Sarić A, Ghosh S, Williamson CD, Jia R, Li Y, Bonifacino JS",
+      "title": "RUFY3 and RUFY4 are ARL8 effectors that promote coupling of endolysosomes to dynein-dynactin.",
+      "journal": "Nat Commun. 2022;13(1):1506",
+      "doi": "10.1038/s41467-022-28952-y"
+    },
+    "pmid:11038175": {
+      "authors": "Kanaji S, Iwahashi J, Kida Y, Sakaguchi M, Mihara K",
+      "title": "Characterization of the signal that directs Tom20 to the mitochondrial outer membrane.",
+      "journal": "J Cell Biol. 2000;151(2):277-88",
+      "doi": "10.1083/jcb.151.2.277"
+    }
+  }
+}

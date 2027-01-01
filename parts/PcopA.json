@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "PcopA",
+  "name": "PcopA",
+  "synonyms": ["copA promoter"],
+  "description": "E. coli promoter switched on by copper, used in copper biosensors. Silver switches it on too. It needs the activator CueR, which E. coli has.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["CueR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "ACCCGCCTGGTTTATTAATTTCTTGACCTTCCCCTTGCTGGAAGGTTTAACCTTTATCACA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(511411..511471), identical over 61 bp.",
+  "features": [
+    {
+      "name": "CueR site",
+      "type": "protein_bind",
+      "start": 26,
+      "end": 45,
+      "note": "Binding site for CueR.",
+      "bound_moiety": "CueR",
+      "regulated_by": ["CueR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:11136469"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "metals",
+      "type": "inducer",
+      "says": "In Escherichia coli copper and silver ions both raise its activity.",
+      "value": {
+        "inducer": "copper"
+      },
+      "paper": "pmid:11136469",
+      "quote": "Expression of a lacZ reporter gene under the control of the copA promoter was approximately proportional to the concentration of cupric ions in the medium, but increased more rapidly in response to silver ion concentrations.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sensor",
+      "type": "application",
+      "says": "With lux genes behind it, it measures copper and silver in Escherichia coli.",
+      "paper": "pmid:12832075",
+      "quote": "Using a luminescent biosensor based of the Vibrio fischeri lux gene cluster under the control of the Escherichia coli copA promoter/CueR metal-responsive regulator",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In E. coli, copA is not expressed without CueR.",
+      "value": {
+        "activator": "CueR"
+      },
+      "paper": "pmid:11136469",
+      "quote": "disruption of cueR caused loss of copA expression and that copA gene expression was regulated by cueR and by copper or silver ions",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:11136469", "pmid:12832075"],
+  "bibliography": {
+    "pmid:11136469": {
+      "authors": "Stoyanov JV, Hobman JL, Brown NL",
+      "title": "CueR (YbbI) of Escherichia coli is a MerR family regulator controlling expression of the copper exporter CopA.",
+      "journal": "Mol Microbiol. 2001;39(2):502-11",
+      "doi": "10.1046/j.1365-2958.2001.02264.x"
+    },
+    "pmid:12832075": {
+      "authors": "Stoyanov JV, Magnani D, Solioz M",
+      "title": "Measurement of cytoplasmic copper, silver, and gold with a lux biosensor shows copper and silver, but not gold, efflux by the CopA ATPase of Escherichia coli.",
+      "journal": "FEBS Lett. 2003;546(2-3):391-4",
+      "doi": "10.1016/s0014-5793(03)00640-9"
+    }
+  }
+}

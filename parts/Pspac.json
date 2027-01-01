@@ -1,0 +1,145 @@
+{
+  "format": "2.0",
+  "slug": "Pspac",
+  "name": "Pspac",
+  "synonyms": ["spac promoter", "P-spac", "Pspac promoter", "SPAC promoter"],
+  "description": "IPTG-inducible promoter for Bacillus subtilis. It joins a promoter of the phage SPO1 to the lac operator of E. coli, so control by IPTG needs the Lac repressor in the cell. The pMUTIN vectors use it to control the genes that follow their insertion site.",
+  "type": "promoter",
+  "hosts": ["bacillus", "staphylococcus"],
+  "links": {
+    "component": ["lacO"],
+    "regulated_by": ["lacI"]
+  },
+  "genbank_type": "promoter",
+  "note": "The first 255 bases are SPO1 phage DNA (FJ230960); the rest, with the lac operator, is as in the E. coli lac promoter. The -35 and -10 boxes are read from the sequence; no mapped transcription start was found.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AF072806"],
+  "papers": ["pmid:6420789", "pmid:9846745"],
+  "molecule": "DNA",
+  "sequence": "TACACAGCCCAGTCCAGACTATTCGGCACTGAAATTATGGGTGAAGTGGTCAAGACCTCACTAGGCACCTTAAAAATAGCGCACCCTGAAGAAGATTTATTTGAGGTAGCCCTTGCCTACCTAGCTTCCAAGAAAGATATCCTAACAGCACAAGAGCGGAAAGATGTTTTGTTCTACATCCAGAACAACCTCTGCTAAAATTCCTGAAAAATTTTGCAAAAAGTTGTTGACTTTATCTACAAGGTGTGGCATAATGTGTGGAATTGTGAGCGGATAACAATT",
+  "sequence_source": "GenBank AF072806 (integrational vector pMUTIN2) 8..289, identical over 282 bp. The same bases are in the vectors OP889290 (pSGC4iN-Pmapr), OR754211 (pTD-Spac-gfp+), EU864234 (pTSC) and CP157215 (a pDG148 derivative).",
+  "features": [
+    {
+      "name": "-35 (predicted)",
+      "type": "regulatory",
+      "start": 226,
+      "end": 232,
+      "regulatory_class": "minus_35_signal",
+      "evidence": "predicted",
+      "role": "SO:0000176"
+    },
+    {
+      "name": "-10 (predicted)",
+      "type": "regulatory",
+      "start": 249,
+      "end": 255,
+      "regulatory_class": "minus_10_signal",
+      "evidence": "predicted",
+      "role": "SO:0000175"
+    },
+    {
+      "name": "lacO",
+      "type": "protein_bind",
+      "start": 261,
+      "end": 282,
+      "note": "lac operator, as the catalog part lacO.",
+      "role": "SO:0000057",
+      "papers": ["pmid:6420789"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "In the pMUTIN vectors the promoter is tightly regulated and is induced about 1000-fold.",
+      "value": {
+        "fold": "about 1000",
+        "plasmid": "pMUTIN",
+        "host": "Bacillus subtilis"
+      },
+      "paper": "pmid:9846745",
+      "quote": "All the pMUTIN plasmids carry a lacZ reporter gene and an inducible Pspac promoter, which is tightly regulated and can be induced about 1000-fold.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "A promoter of phage SPO1 with the lac operator gave expression controlled by IPTG in B. subtilis.",
+      "value": {
+        "inducer": "IPTG",
+        "host": "Bacillus subtilis"
+      },
+      "paper": "pmid:6420789",
+      "quote": "A similar system was constructed from a promoter of the B. subtilis phage SPO-1 and the leukocyte interferon A gene, which allowed the controlled expression of interferon in B. subtilis.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "works_in_staphylococcus",
+      "type": "caveat",
+      "says": "IPTG sensors built with the Pspac promoter in Staphylococcus aureus gave no more than 3-fold induction in one study.",
+      "value": {
+        "host": "Staphylococcus aureus"
+      },
+      "paper": "pmid:38064657",
+      "quote": "Attempts were made to engineer an isopropyl β-D-1-thiogalactopyranoside (IPTG) sensor containing the P_Spac_ promoter using promoter engineering and the same approach used for the tetracycline sensor, but no designed sensor showed greater than 3-fold induction",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In Bacillus subtilis, the Lac repressor controls this promoter: with the secY region of the chromosome behind it, growth depended strongly on IPTG.",
+      "value": {
+        "repressor": "LacI"
+      },
+      "paper": "pmid:8071801",
+      "quote": "A proximal segment of B. subtilis secY gene was placed under the control of the inducible spac promoter/Lac repressor system. [...] The growth of the resulting strain was strongly IPTG dependent.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:6420789", "pmid:9846745", "pmid:38064657", "pmid:8071801"],
+  "bibliography": {
+    "pmid:6420789": {
+      "authors": "Yansura DG, Henner DJ",
+      "title": "Use of the Escherichia coli lac repressor and operator to control gene expression in Bacillus subtilis.",
+      "journal": "Proc Natl Acad Sci U S A. 1984;81(2):439-43",
+      "doi": "10.1073/pnas.81.2.439"
+    },
+    "pmid:9846745": {
+      "authors": "Vagner V, Dervyn E, Ehrlich SD",
+      "title": "A vector for systematic gene inactivation in Bacillus subtilis.",
+      "journal": "Microbiology (Reading). 1998;144 ( Pt 11):3097-3104",
+      "doi": "10.1099/00221287-144-11-3097"
+    },
+    "pmid:38064657": {
+      "authors": "Rondthaler SN, Sarker B, Howitz N, Shah I, Andrews LB",
+      "title": "Toolbox of Characterized Genetic Parts for Staphylococcus aureus.",
+      "journal": "ACS Synth Biol. 2024;13(1):103-118",
+      "doi": "10.1021/acssynbio.3c00325"
+    },
+    "pmid:8071801": {
+      "authors": "Breitling R, Schlott B, Behnke D",
+      "title": "Modulation of the spc operon affects growth and protein secretion in Bacillus subtilis.",
+      "journal": "J Basic Microbiol. 1994;34(3):145-55",
+      "doi": "10.1002/jobm.3620340303"
+    }
+  }
+}

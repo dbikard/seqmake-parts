@@ -1,0 +1,123 @@
+{
+  "format": "2.0",
+  "slug": "DinG_type_IV-A3",
+  "name": "DinG (K. pneumoniae type IV-A3)",
+  "synonyms": ["Csf4 (type IV-A3)", "CasDinG (type IV-A3)"],
+  "description": "Helicase of the type IV-A3 CRISPR system. The other Cas proteins find the target with a guide RNA and DinG then joins them, which silences genes around the target without cutting the DNA. Without DinG, only targets in or close to a promoter are repressed well.",
+  "type": "editing",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "cognate": [
+      "Cas8_type_IV-A3",
+      "Cas6_type_IV-A3",
+      "Cas5_type_IV-A3",
+      "Cas7_type_IV-A3",
+      "CRISPR_repeat_type_IV-A3",
+      "CRISPR_leader_type_IV-A3"
+    ]
+  },
+  "genbank_type": "CDS",
+  "note": "PDB 8S35 holds the same protein. It is distinct from the DinG helicase of the bacterial chromosome.",
+  "role": "SO:0000316",
+  "records": ["GenBank:JBDIXN010000002", "NCBI:WP_347074575.1", "UniParc:UPI00321BC4DD"],
+  "molecule": "protein",
+  "sequence": "MNTSAVFESAGLSLRKVQQDYIEAAAGALTQDHKVALISAETGVGKTLGYLVPALLILLKNPEAKFVIATNSHALMHQIFRSDRPLLEQIAEQCGIKVTFSRLMGKANYVSLEKVRGLLLMDEFTDLDTVKVLEKLANWSKPLVEFEEEYGELPAQITPEMVTYSIWDDIQDIDDIRLNALSANFIVTTHAMVMVDCMCNHRILGDKENMYLIIDEADIFVDMLEVWKQRRFNLRELTSAFNEHIPRNGVHVIDQLMNDVTSIAGDLHFCSTPAAVALFDNSFNALSKVGREIKNEAARKAFFDCIYSWEMLGLSGGQKGVGVSNKRREPALIAVNPFIGMNVGRYCTQWRSALLTSATLSITSTPETGMEWLCKALGLTSDTISIRKIFSPDVYGSMKLTIAGADFPKVFNDPKEQIFSGQWLKAVVEQLSCIQGPALVLTASHYETRMIANQLGEVSQPVYIQKAGQALSEIIKQYQEKPGILISAGASVGVSPRGENGEQIFQDLIITRIPFLPPDRMKAESLYGYLKERGYSRTFEAVNRNIYLENLRKVIRKAKQSVGRGIRSENDTVRIIILDPRFPEPTDLSSKHRSLEHIIPVRFRREYRSCEILSPAYFEEDIQC",
+  "sequence_source": "GenBank JBDIXN010000002 (Klebsiella pneumoniae plasmid p1530) 26109..27983, protein WP_347074575.1, the whole 624 aa. The protein in CP006799 (K. pneumoniae plasmid) differs at 2 positions: N412D and Q435H.",
+  "statements": [
+    {
+      "id": "recruitment",
+      "type": "mechanism",
+      "says": "DinG is held by Cas7: changing tyrosine 527 to alanine at that contact abolishes gene silencing.",
+      "paper": "pmid:39468082",
+      "quote": "substitutions at the DinG HD2 to Cas7.1 and Cas7.2 palm interfaces (Y527A and R537A/T538W/F539A) abrogated interference, similarly to the non-targeting guide",
+      "section": "full text",
+      "figure": "Fig 8b",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "distinct",
+      "type": "structure",
+      "says": "Unlike the DinG of type IV-A1 systems, it has no extra N-terminal domain.",
+      "paper": "pmid:39468082",
+      "quote": "type IV-A3 DinG features no additional domains, such as the accessory N-terminal domain of type IV-A1 DinG",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "silencing",
+      "type": "application",
+      "says": "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:41414668",
+      "quote": "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R",
+      "section": "full text",
+      "figure": "Fig 2D",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "without_ding",
+      "type": "caveat",
+      "says": "Without DinG the complex represses strongly only when it is aimed at the promoter; targets inside the gene give moderate, low or no repression.",
+      "paper": "pmid:41414668",
+      "quote": "The IV-A3_ΔdinG system strongly suppressed GFP expression when targeting protospacers located in the promoter region. In contrast, targeting the coding strand in a region that partially overlaps with the promoter, as well as protospacers located in the first half of the gene on the forward strand, resulted in only moderate to low GFP downregulation. The remaining protospacers did not affect GFP expression",
+      "section": "full text",
+      "figure": "Fig 2F",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "The type IV-A3 system this part belongs to takes up new spacers with the type I-E machinery of its host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages.",
+      "value": {
+        "hosts": ["Klebsiella pneumoniae"]
+      },
+      "paper": "pmid:38754416",
+      "quote": "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:38754416", "pmid:39468082", "pmid:41414668"],
+  "bibliography": {
+    "pmid:38754416": {
+      "authors": "Benz F, Camara-Wilpert S, Russel J, Wandera KG, Čepaitė R, Ares-Arroyo M, Gomes-Filho JV, Englert F, Kuehn JA, Gloor S, Mestre MR, Cuénod A, Aguilà-Sans M, Maccario L, Egli A, Randau L, Pausch P, Rocha EPC, Beisel CL, Madsen JS, Bikard D, Hall AR, Sørensen SJ, Pinilla-Redondo R",
+      "title": "Type IV-A3 CRISPR-Cas systems drive inter-plasmid conflicts by acquiring spacers in trans.",
+      "journal": "Cell Host Microbe. 2024;32(6):875-886.e9",
+      "doi": "10.1016/j.chom.2024.04.016"
+    },
+    "pmid:39468082": {
+      "authors": "Čepaitė R, Klein N, Mikšys A, Camara-Wilpert S, Ragožius V, Benz F, Skorupskaitė A, Becker H, Žvejytė G, Steube N, Hochberg GKA, Randau L, Pinilla-Redondo R, Malinauskaitė L, Pausch P",
+      "title": "Structural variation of types IV-A1- and IV-A3-mediated CRISPR interference.",
+      "journal": "Nat Commun. 2024;15(1):9306",
+      "doi": "10.1038/s41467-024-53778-1"
+    },
+    "pmid:41414668": {
+      "authors": "Semsey S, Søndberg E, Røen M, Hallström B, Petersen AØ, Alfastsen L, Bosch BR, Wohl B, Clube J, van der Helm E, Groendahl C, Mougiakos I",
+      "title": "Characterization and engineering of a type IV-A3 CRISPR-Cas system for genome editing in Escherichia coli.",
+      "journal": "Nucleic Acids Res. 2025;53(22)",
+      "doi": "10.1093/nar/gkaf1394"
+    }
+  }
+}

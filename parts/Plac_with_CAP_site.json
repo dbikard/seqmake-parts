@@ -1,0 +1,148 @@
+{
+  "format": "2.0",
+  "slug": "Plac_with_CAP_site",
+  "name": "Plac",
+  "synonyms": ["lac promoter"],
+  "description": "The natural E. coli lac promoter as most cloning vectors carry it, pUC19 among them, with its operator and the binding site for the activator CAP. The repressor LacI holds it off and IPTG turns it on. CAP raises expression about 22-fold.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["lac_CAP_site", "lacO"],
+    "regulated_by": ["lacI", "CRP"]
+  },
+  "genbank_type": "promoter",
+  "note": "CAP site, -35, -10, +1 and the complete LacI operator O1.",
+  "role": "SO:0000167",
+  "molecule": "DNA",
+  "sequence": "TAATGTGAGTTAGCTCACTCATTAGGCACCCCAGGCTTTACACTTTATGCTTCCGGCTCGTATGTTGTGTGGAATTGTGAGCGGATAACAATT",
+  "sequence_source": "U00096 (E. coli K-12 MG1655 genome), complement(366323..366415), 100% over 93 bp; L09137 (pUC19) holds the same bases at complement(487..579)",
+  "features": [
+    {
+      "name": "lac CAP site",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 22,
+      "note": "Binding site of the activator CAP (also called CRP), as the catalog part lac CAP site (22 bp).",
+      "bound_moiety": "CAP",
+      "role": "SO:0000057",
+      "papers": ["pmid:1088926"]
+    },
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 36,
+      "end": 42,
+      "regulatory_class": "minus_35_signal",
+      "note": "Wild-type lac -35 hexamer TTTACA.",
+      "role": "SO:0000176",
+      "papers": ["pmid:1088926"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 60,
+      "end": 66,
+      "regulatory_class": "minus_10_signal",
+      "note": "Wild-type lac -10 (Pribnow) box TATGTT, weak/non-consensus.",
+      "role": "SO:0000175",
+      "papers": ["pmid:1088926"]
+    },
+    {
+      "name": "+1 TSS",
+      "type": "misc_feature",
+      "start": 72,
+      "end": 73,
+      "note": "Transcription start site: the first A of the lac operator, the 7th base after the -10 box.",
+      "role": "SO:0000315",
+      "papers": ["pmid:1088926"]
+    },
+    {
+      "name": "lacO",
+      "type": "protein_bind",
+      "start": 72,
+      "end": 93,
+      "note": "lac operator O1, as the catalog part lacO (21 bp; J01636 1246..1266), overlapping the +1. Gilbert & Maxam 1973 published 24 bp of the protected region, the operator with 3 more bases upstream (TGG).",
+      "role": "SO:0000057",
+      "papers": ["pmid:4587255", "pmid:1088926"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "inducer",
+      "says": "IPTG induces the lac promoter by relieving repression by LacI.",
+      "value": {
+        "inducer": "IPTG",
+        "host": "Escherichia coli",
+        "repressor": "LacI",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:1385795",
+      "quote": "from the P(lac) promoter, controlled by the IPTG-inducible LacI repressor",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cap_activation",
+      "type": "regulation",
+      "says": "In vivo, CAP stimulates the wild-type lac promoter 22-fold.",
+      "value": {
+        "regulation": "activated",
+        "activator": "CAP (CRP)",
+        "fold_change": 22,
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:8990294",
+      "quote": "Mutant promoters varied in their ability to be stimulated by CAP in vivo, with levels ranging from 2-fold to the wild-type level of 22-fold.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-26"
+    }
+  ],
+  "references": ["pmid:1088926", "pmid:4587255", "pmid:2254929", "pmid:4587256", "pmid:8990294", "pmid:1385795"],
+  "bibliography": {
+    "pmid:1088926": {
+      "authors": "Dickson RC, Abelson J, Barnes WM, Reznikoff WS",
+      "title": "Genetic regulation: the Lac control region.",
+      "journal": "Science. 1975;187(4171):27-35",
+      "doi": "10.1126/science.1088926"
+    },
+    "pmid:4587255": {
+      "authors": "Gilbert W, Maxam A",
+      "title": "The nucleotide sequence of the lac operator.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3581-4",
+      "doi": "10.1073/pnas.70.12.3581"
+    },
+    "pmid:2254929": {
+      "authors": "Lorimer DD, Cao JL, Revzin A",
+      "title": "Specific sequences downstream from -6 are not essential for proper and efficient in vitro utilization of the Escherichia coli lactose promoter.",
+      "journal": "J Mol Biol. 1990;216(2):275-87",
+      "doi": "10.1016/s0022-2836(05)80319-5"
+    },
+    "pmid:4587256": {
+      "authors": "Maizels NM",
+      "title": "The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3585-9",
+      "doi": "10.1073/pnas.70.12.3585"
+    },
+    "pmid:8990294": {
+      "authors": "Czarniecki D, Noel RJ Jr, Reznikoff WS",
+      "title": "The -45 region of the Escherichia coli lac promoter: CAP-dependent and CAP-independent transcription.",
+      "journal": "J Bacteriol. 1997;179(2):423-9",
+      "doi": "10.1128/jb.179.2.423-429.1997"
+    },
+    "pmid:1385795": {
+      "authors": "Zdanovsky AG, Kulaeva OI, Yankovsky NK",
+      "title": "Construction and expression of diphtheria toxin-encoding gene derivatives in Escherichia coli.",
+      "journal": "Gene. 1992;116(1):81-6",
+      "doi": "10.1016/0378-1119(92)90632-y"
+    }
+  }
+}

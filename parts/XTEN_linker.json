@@ -1,0 +1,73 @@
+{
+  "format": "2.0",
+  "slug": "XTEN_linker",
+  "name": "XTEN linker (16 aa)",
+  "synonyms": ["XTEN linker", "XTEN", "XTEN16", "SGSETPGTSESATPES"],
+  "description": "Linker placed between two fused proteins. Cas9 base editors use it between the deaminase and Cas9. It is based on XTEN, a long unstructured polypeptide made to extend the life of protein drugs in blood.",
+  "type": "linker_cleavage",
+  "subtypes": ["linker"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "16 residues. Base editors often carry it with two SGGS repeats on each side, as a 32-residue linker.",
+  "role": "SO:0000417",
+  "records": ["GenBank:OM472563"],
+  "molecule": "protein",
+  "sequence": "SGSETPGTSESATPES",
+  "sequence_source": "GenBank OM472563 (vector hyABE8e-SpRY, 2022) 5534..5581, which encodes these 16 aa exactly.",
+  "statements": [
+    {
+      "id": "application",
+      "type": "application",
+      "says": "Between FokI and dCas9, the 16-residue XTEN linker was among those giving the highest activity.",
+      "value": {
+        "fusion": "FokI-dCas9"
+      },
+      "paper": "pmid:24770324",
+      "quote": "For linker between the FokI domain and dCas9 the highest levels of genomic GFP modification was observed for the proteins with a flexible 18-residue linker (GGS)_6_ and a 16-residue “XTEN” linker",
+      "section": "Results, Optimizing and validating the NLS-FokI-dCas9 architecture",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "base_editor",
+      "type": "application",
+      "says": "Between APOBEC1 and dCas9 it gave efficient deamination in vitro, within a window of about five nucleotides (protospacer positions 4 to 8).",
+      "value": {
+        "fusion": "APOBEC1-dCas9",
+        "window_nt": 5
+      },
+      "paper": "pmid:27096365",
+      "quote": "The 16-residue XTEN linker[13] offered a promising balance between these two characteristics, with an efficient deamination window of approximately five nt, typically from positions 4 to 8 within the protospacer",
+      "section": "Main text; Extended Data Fig. 1c-f",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-31"
+    }
+  ],
+  "references": ["pmid:24770324", "pmid:27096365", "pmid:19915550"],
+  "bibliography": {
+    "pmid:24770324": {
+      "authors": "Guilinger JP, Thompson DB, Liu DR",
+      "title": "Fusion of catalytically inactive Cas9 to FokI nuclease improves the specificity of genome modification.",
+      "journal": "Nat Biotechnol. 2014;32(6):577-582",
+      "doi": "10.1038/nbt.2909"
+    },
+    "pmid:27096365": {
+      "authors": "Komor AC, Kim YB, Packer MS, Zuris JA, Liu DR",
+      "title": "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage.",
+      "journal": "Nature. 2016;533(7603):420-4",
+      "doi": "10.1038/nature17946"
+    },
+    "pmid:19915550": {
+      "authors": "Schellenberger V, Wang CW, Geething NC, Spink BJ, Campbell A, To W, Scholle MD, Yin Y, Yao Y, Bogin O, Cleland JL, Silverman J, Stemmer WP",
+      "title": "A recombinant polypeptide extends the in vivo half-life of peptides and proteins in a tunable manner.",
+      "journal": "Nat Biotechnol. 2009;27(12):1186-90",
+      "doi": "10.1038/nbt.1588"
+    }
+  }
+}

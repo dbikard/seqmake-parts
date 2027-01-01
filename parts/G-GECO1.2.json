@@ -1,0 +1,147 @@
+{
+  "format": "2.0",
+  "slug": "G-GECO1.2",
+  "name": "G-GECO1.2",
+  "synonyms": ["G-GECO1.2 calcium indicator"],
+  "description": "Green calcium sensor: it glows brighter when calcium rises. It binds calcium more weakly than G-GECO1 and G-GECO1.1, so it responds at higher calcium levels.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["G-GECO1"],
+    "component": ["M13_peptide", "cpEGFP"],
+    "related": ["Calmodulin_human"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted protein derived from GFP, between the M13 calmodulin-binding peptide and calmodulin.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AEO16870.1"],
+  "molecule": "protein",
+  "sequence": "MVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADEQKNGIKAYFKIRHNIEGGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSMLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSESMVSKGEELFTGVVPIQVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKGDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNTRDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYIGAAELRHVMTNLGEKLTDEEVDEMIRVADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI AEO16870.1 (G-GECO1.2 [synthetic construct]; protein of the deposit by its authors), the whole 418 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 272,
+      "end": 418,
+      "note": "Calmodulin with the changes made to tune the sensor."
+    },
+    {
+      "name": "E34 (K in G-GECO1)",
+      "type": "misc_feature",
+      "start": 33,
+      "end": 34,
+      "note": "Glu here, Lys in G-GECO1."
+    },
+    {
+      "name": "Y42 (N in G-GECO1)",
+      "type": "misc_feature",
+      "start": 41,
+      "end": 42,
+      "note": "Tyr here, Asn in G-GECO1."
+    },
+    {
+      "name": "G51 (D in G-GECO1)",
+      "type": "misc_feature",
+      "start": 50,
+      "end": 51,
+      "note": "Gly here, Asp in G-GECO1."
+    },
+    {
+      "name": "M84 (I in G-GECO1)",
+      "type": "misc_feature",
+      "start": 83,
+      "end": 84,
+      "note": "Met here, Ile in G-GECO1."
+    },
+    {
+      "name": "extra SE (not in G-GECO1)",
+      "type": "misc_feature",
+      "start": 121,
+      "end": 123,
+      "note": "Ser-Glu is not in G-GECO1."
+    },
+    {
+      "name": "G227 (D in G-GECO1)",
+      "type": "misc_feature",
+      "start": 226,
+      "end": 227,
+      "note": "Gly here, Asp in G-GECO1."
+    }
+  ],
+  "statements": [
+    {
+      "id": "kd",
+      "type": "binding_affinity",
+      "says": "It binds calcium with a dissociation constant of 1.15 µM.",
+      "value": {
+        "ligand": "Ca2+",
+        "kd": "1.15",
+        "unit": "µM"
+      },
+      "paper": "pmid:25505381",
+      "quote": "G-GECO1.2 GCaMP3 x f-pericam x mApple 498*/513 498*/513 24 1.15 2.1",
+      "section": "results",
+      "table": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "channel",
+      "type": "application",
+      "says": "Fused to the calcium channel Orai1, G-GECO1.2 reports calcium entering near the channel in HeLa cells, including through neighbouring TRPC1 channels.",
+      "value": {
+        "host": "HeLa",
+        "fusion": "Orai1"
+      },
+      "paper": "pmid:34988680",
+      "quote": "These findings indicate that Ca2+ entry via TRPC1 influences the fluorescence of G-GECO1.2 associated to Orai1α, which confirms that Orai1α and TRPC1 are adjacent.",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "series",
+      "type": "application",
+      "says": "The GECO series was used to image calcium in neurons, in HeLa cells and in the worm C. elegans.",
+      "value": {
+        "host": "mammalian"
+      },
+      "paper": "pmid:21903779",
+      "quote": "This series enables improved single-color Ca(2+) imaging in neurons and transgenic Caenorhabditis elegans. In HeLa cells, Ca(2+) was imaged in three subcellular compartments",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21903779", "pmid:25505381", "pmid:34988680"],
+  "bibliography": {
+    "pmid:21903779": {
+      "authors": "Zhao Y, Araki S, Wu J, Teramoto T, Chang YF, Nakano M, Abdelfattah AS, Fujiwara M, Ishihara T, Nagai T, Campbell RE",
+      "title": "An expanded palette of genetically encoded Ca²⁺ indicators.",
+      "journal": "Science. 2011;333(6051):1888-91",
+      "doi": "10.1126/science.1208592"
+    },
+    "pmid:25505381": {
+      "authors": "Nagai T, Horikawa K, Saito K, Matsuda T",
+      "title": "Genetically encoded Ca(2+) indicators; expanded affinity range, color hue and compatibility with optogenetics.",
+      "journal": "Front Mol Neurosci. 2014;7:90",
+      "doi": "10.3389/fnmol.2014.00090"
+    },
+    "pmid:34988680": {
+      "authors": "Sanchez-Collado J, Lopez JJ, Jardin I, Berna-Erro A, Camello PJ, Cantonero C, Smani T, Salido GM, Rosado JA",
+      "title": "Orai1α, but not Orai1β, co-localizes with TRPC1 and is required for its plasma membrane location and activation in HeLa cells.",
+      "journal": "Cell Mol Life Sci. 2022;79(1):33",
+      "doi": "10.1007/s00018-021-04098-w"
+    }
+  }
+}

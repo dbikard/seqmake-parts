@@ -1,0 +1,90 @@
+{
+  "format": "2.0",
+  "slug": "jGCaMP7f",
+  "name": "jGCaMP7f",
+  "synonyms": ["GCaMP7f", "GCaMP7f calcium indicator"],
+  "description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It was developed from the GCaMP6 sensors to detect single nerve impulses better.",
+  "type": "reporter",
+  "hosts": ["mammalian", "insect", "zebrafish"],
+  "links": {
+    "variant_of": ["GCaMP6f"],
+    "component": ["6xHis", "T7_tag", "Xpress_tag", "enterokinase_site", "M13_peptide", "cpEGFP"]
+  },
+  "genbank_type": "CDS",
+  "note": "A jGCaMP7 sensor (Dana et al. 2019), optimized from GCaMP6: a circularly permuted EGFP between the M13 calmodulin-binding peptide and calmodulin. The changes are listed against GCaMP6f. This form carries the N-terminal His-tag, T7 tag and Xpress/enterokinase leader of the GCaMP constructs.",
+  "role": "SO:0000316",
+  "records": ["NCBI:QCW12732.1"],
+  "molecule": "protein",
+  "sequence": "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKELFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI protein QCW12732.1 (calcium indicator jGCaMP7f; coded by GenBank MK749392.1 1..1353, deposited by its authors), the whole 450 aa.",
+  "features": [
+    {
+      "name": "cpEGFP",
+      "type": "CDS",
+      "start": 60,
+      "end": 301,
+      "note": "Circularly permuted EGFP: the end of EGFP (from Asn150) joined to its start (up to Asn145; residues of EGFP counted from its first Met) by the linker GGTGGS."
+    },
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 303,
+      "end": 450,
+      "note": "Calmodulin without its first two residues, with the changes made to tune the sensor."
+    },
+    {
+      "name": "L317 (E in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 316,
+      "end": 317,
+      "note": "Leu here, Glu in GCaMP6f."
+    },
+    {
+      "name": "T381 (R in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 380,
+      "end": 381,
+      "note": "Thr here, Arg in GCaMP6f."
+    },
+    {
+      "name": "S383 (T in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 382,
+      "end": 383,
+      "note": "Ser here, Thr in GCaMP6f."
+    },
+    {
+      "name": "R392 (G in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 391,
+      "end": 392,
+      "note": "Arg here, Gly in GCaMP6f."
+    }
+  ],
+  "statements": [
+    {
+      "id": "spikes",
+      "type": "detection",
+      "says": "jGCaMP7f improves the detection of individual spikes.",
+      "value": {
+        "use": "individual spikes"
+      },
+      "paper": "pmid:31209382",
+      "quote": "The resulting jGCaMP7 sensors provide improved detection of individual spikes (jGCaMP7s,f)",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:31209382"],
+  "bibliography": {
+    "pmid:31209382": {
+      "authors": "Dana H, Sun Y, Mohar B, Hulse BK, Kerlin AM, Hasseman JP, Tsegaye G, Tsang A, Wong A, Patel R, Macklin JJ, Chen Y, Konnerth A, Jayaraman V, Looger LL, Schreiter ER, Svoboda K, Kim DS",
+      "title": "High-performance calcium sensors for imaging activity in neuronal populations and microcompartments.",
+      "journal": "Nat Methods. 2019;16(7):649-657",
+      "doi": "10.1038/s41592-019-0435-6"
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "format": "2.0",
+  "slug": "TEV_site",
+  "name": "TEV site",
+  "synonyms": ["TEV_site", "TEV", "TEV cleavage site", "TEV protease site", "ENLYFQG", "ENLYFQ-G"],
+  "description": "Cutting site for TEV protease, placed between a protein and its tag so that the tag can be removed. The protease cuts just before the final glycine, so that glycine stays on the released protein. The virus's own site ends in serine instead.",
+  "type": "linker_cleavage",
+  "subtypes": ["protease_site"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["TEV_protease_S219V"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Tobacco Etch Virus (TEV) NIa protease recognition site, ENLYFQG (Glu-Asn-Leu-Tyr-Phe-Gln-Gly). TEV protease cleaves the scissile peptide bond between the P1 Gln and the P1' residue, i.e. after the Q (ENLYFQ|G), leaving a single non-native Gly on the released downstream product. Whole-part feature spanning all 7 residues. The polyprotein sequence ENLYFQS (UniProt P04517 2786-2792) has Ser at P1'.",
+  "role": "SO:0000417",
+  "papers": ["pmid:3409865", "pmid:3285343", "pmid:8179197", "pmid:11809930", "pmid:12074568", "pmid:12377789"],
+  "molecule": "protein",
+  "sequence": "ENLYFQG",
+  "sequence_source": "Engineered P1'-Gly variant of the Tobacco Etch Virus NIa protease cleavage site. ENLYFQG is the de-facto standard recombinant tag-removal TEV site (single non-native Gly scar). Defining literature: Parks et al. 1994 (Anal Biochem, PMID 8179197; founding use of the TEV site for fusion-tag removal) and Kapust et al. 2002 (Biochem Biophys Res Commun, PMID 12074568; P1' specificity characterizing the Gly form).",
+  "derived_from": "The natural NIb|CP junction is ENLYFQS (UniProt P04517 aa 2786-2792); ENLYFQG differs only at P1' (S->G), captured in the sequence_variant claim.",
+  "statements": [
+    {
+      "id": "sequence_variant",
+      "type": "sequence_variant",
+      "says": "The natural TEV NIb/capsid protein cleavage site is ENLYFQS; this part is the variant with Gly in place of the final Ser (ENLYFQG)",
+      "value": {
+        "stored_sequence": "ENLYFQG",
+        "natural_sequence": "ENLYFQS",
+        "variant": "P1' Ser->Gly (S->G at position 7)",
+        "natural_origin": "TEV genome polyprotein, NIb/capsid protein cleavage site (UniProt P04517 residues 2786-2792)"
+      },
+      "quote": "SITE 2791..2792 /note=\"Cleavage; by NIa-pro\"",
+      "section": "record",
+      "url": "https://rest.uniprot.org/uniprotkb/P04517.txt",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "p1prime_specificity",
+      "type": "recognition_specificity",
+      "says": "TEV protease accepts many residues at P1': Ser, Ala and Gly are cut best, then Met. Arg, Ile and Val are cut poorly, and a site with Pro is not cut at all.",
+      "value": {
+        "position": "P1'",
+        "best": ["Ser", "Ala", "Gly"],
+        "poor": ["Arg", "Ile", "Val"],
+        "not_cleaved": ["Pro"],
+        "kcat_over_Km_mM-1_s-1": {
+          "Ser": 4.51,
+          "Gly": 3.08,
+          "Ala": 3.01,
+          "Met": 2.37
+        }
+      },
+      "paper": "pmid:12074568",
+      "quote": "except for the fusion protein with Pro in the P1' position, even the least efficient substrates for TEV protease (the Arg, Ile, and Val variants) were processed to a considerable extent (>50%) after only 3.5 h at an enzyme to substrate ratio of 1:2 [...] The most efficient substrates tended to be those with the shortest side chains (e.g., Ser, Ala, and Gly)",
+      "section": "results; discussion; Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "function",
+      "type": "tag_removal",
+      "says": "A TEV protease site between a protein and its affinity tag lets recombinant TEV protease release the protein from the fusion",
+      "value": {
+        "function": "site_specific_protease_cleavage_site",
+        "use": "tag_removal_from_fusion_protein",
+        "protease": "TEV protease"
+      },
+      "paper": "pmid:8179197",
+      "quote": "The peptide or protein of interest is purified as a fusion protein with a TEV proteinase cleavage site sequence located between it and an affinity carrier portion of the fusion. Incubation with the recombinant TEV proteinase mediates release of the peptide or protein of interest.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "structural_basis",
+      "type": "mechanism",
+      "says": "Crystal structures of TEV protease mutants with a substrate and with a product peptide show how the enzyme recognises its site",
+      "value": {
+        "structures": "TEV protease C151A with a substrate; S219D with a product peptide",
+        "resolution_angstrom": {
+          "C151A": 2.2,
+          "S219D": 1.8
+        }
+      },
+      "paper": "pmid:12377789",
+      "quote": "The crystal structures of two TEV protease mutants, inactive C151A and autolysis-resistant S219D, have now been solved at 2.2- and 1.8-A resolution as complexes with a substrate and product peptide, respectively. [...] Analysis of the protein-ligand interactions helps to delineate the structural determinants of substrate specificity",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "recognition_specificity__v2",
+      "type": "recognition_specificity",
+      "says": "TEV protease cuts between Gln and Ser or Gly at sites defined by the heptapeptide E-X-X-Y-X-Q-(S/G), which ENLYFQG matches; the conserved residues are strongly preferred.",
+      "value": {
+        "protease": "Tobacco etch virus 49 kDa proteinase",
+        "consensus": "E-X-X-Y-X-Q-(S/G)",
+        "cleavage_position": "between P1 Gln and P1' Ser/Gly"
+      },
+      "paper": "pmid:3409865",
+      "quote": "The 346 kd Mr polyprotein is cleaved by a 49 kd Mr virus-encoded proteinase at five different sites between the dipeptides Gln-Ser or Gln-Gly. These cleavage sites or gene product boundaries are defined by the heptapeptide sequence...Glu-Xaa-Xaa-Tyr-Xaa-Gln-Ser or Gly.... [...] Single amino acid substitutions made at the different positions reveal a strong preference for the naturally conserved amino acids.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3409865", "pmid:3285343", "pmid:8179197", "pmid:11809930", "pmid:12074568", "pmid:12377789", "pmid:21871965"],
+  "bibliography": {
+    "pmid:3409865": {
+      "authors": "Dougherty WG, Carrington JC, Cary SM, Parks TD",
+      "title": "Biochemical and mutational analysis of a plant virus polyprotein cleavage site",
+      "journal": "EMBO J (1988)",
+      "doi": "10.1002/j.1460-2075.1988.tb02942.x"
+    },
+    "pmid:3285343": {
+      "authors": "Carrington JC, Dougherty WG",
+      "title": "A viral cleavage site cassette: identification of amino acid sequences required for tobacco etch virus polyprotein processing.",
+      "journal": "Proc Natl Acad Sci U S A. 1988;85(10):3391-5",
+      "doi": "10.1073/pnas.85.10.3391"
+    },
+    "pmid:8179197": {
+      "authors": "Parks TD, Leuther KK, Howard ED, Johnston SA, Dougherty WG",
+      "title": "Release of proteins and peptides from fusion proteins using a recombinant plant virus proteinase",
+      "journal": "Anal Biochem (1994)",
+      "doi": "10.1006/abio.1994.1060"
+    },
+    "pmid:11809930": {
+      "authors": "Kapust RB, Tözsér J, Fox JD, Anderson DE, Cherry S, Copeland TD, Waugh DS",
+      "title": "Tobacco etch virus protease: mechanism of autolysis and rational design of stable mutants with wild-type catalytic proficiency.",
+      "journal": "Protein Eng. 2001;14(12):993-1000",
+      "doi": "10.1093/protein/14.12.993"
+    },
+    "pmid:12074568": {
+      "authors": "Kapust RB, Tözsér J, Copeland TD, Waugh DS",
+      "title": "The P1' specificity of tobacco etch virus protease.",
+      "journal": "Biochem Biophys Res Commun. 2002;294(5):949-55",
+      "doi": "10.1016/s0006-291x(02)00574-0"
+    },
+    "pmid:12377789": {
+      "authors": "Phan J, Zdanov A, Evdokimov AG, Tropea JE, Peters HK 3rd, Kapust RB, Li M, Wlodawer A, Waugh DS",
+      "title": "Structural basis for the substrate specificity of tobacco etch virus protease",
+      "journal": "J Biol Chem (2002)",
+      "doi": "10.1074/jbc.m207224200"
+    },
+    "pmid:21871965": {
+      "authors": "Waugh DS",
+      "title": "An overview of enzymatic reagents for the removal of affinity tags.",
+      "journal": "Protein Expr Purif. 2011;80(2):283-93",
+      "doi": "10.1016/j.pep.2011.08.005"
+    }
+  }
+}

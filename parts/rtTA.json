@@ -1,0 +1,180 @@
+{
+  "format": "2.0",
+  "slug": "rtTA",
+  "name": "rtTA",
+  "synonyms": ["reverse tetracycline-controlled transactivator", "reverse tTA", "original rtTA"],
+  "description": "Activator of the first Tet-On system: with doxycycline it binds tet operators and switches on TRE promoters. It needs about ten times more doxycycline than rtTA-Advanced, and some expression can remain without doxycycline. tTA works the other way round: doxycycline switches it off.",
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["tTA"],
+    "component": ["tetR", "VP16_AD"]
+  },
+  "genbank_type": "CDS",
+  "note": "The reverse tet repressor (TetR with E71K, D95N, L101S and G102D) fused to the C-terminal activation domain of herpes simplex virus VP16. Maps also write rtTA for later versions such as rtTA-Advanced and rtTA3, which carry other changes and shorter activation domains.",
+  "role": "SO:0000316",
+  "records": ["NCBI:QJX60184.1"],
+  "variant_rationale": "tTA with four changes in the tet repressor that reverse its answer to doxycycline.",
+  "molecule": "protein",
+  "sequence": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLKGESWQDFLRNNAKSFRCALLSHRNGAKVHSDTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGSAYSRARTKNNYGSTIEGLLDLPDDDAPEEAGLAAPRLSFLPAGHTRRLSTAPPTDVSLGDELHLDGEDVAMAHADALDDFDLDMLGDGDSPGPGFTPHDSAPYGALDMADFEFEQMFTDALGIDEYGG",
+  "sequence_source": "NCBI QJX60184.1 (rtTA; coded by GenBank MN996841.1 965..1972, cloning vector pB-rtTA), the whole 335 aa; AIU94979.1 (KM457489.1, vector pLDUNB) is the same protein.",
+  "features": [
+    {
+      "name": "K71 (E in tTA)",
+      "type": "misc_feature",
+      "start": 70,
+      "end": 71,
+      "note": "Lys here, Glu in tTA."
+    },
+    {
+      "name": "N95 (D in tTA)",
+      "type": "misc_feature",
+      "start": 94,
+      "end": 95,
+      "note": "Asn here, Asp in tTA."
+    },
+    {
+      "name": "S101 (L in tTA)",
+      "type": "misc_feature",
+      "start": 100,
+      "end": 101,
+      "note": "Ser here, Leu in tTA."
+    },
+    {
+      "name": "D102 (G in tTA)",
+      "type": "misc_feature",
+      "start": 101,
+      "end": 102,
+      "note": "Asp here, Gly in tTA."
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold. Anhydrotetracycline also works well; tetracycline itself is less effective.",
+      "value": {
+        "inducer": "doxycycline",
+        "mode": "activates",
+        "fold": "more than 1000",
+        "system": "HeLa cells, stably integrated reporter"
+      },
+      "paper": "pmid:7792603",
+      "quote": "addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "background",
+      "type": "leakiness",
+      "says": "rtTA keeps some affinity for tet operators without doxycycline, which raises the background of the target promoter.",
+      "value": {
+        "without_doxycycline": "residual binding, elevated background"
+      },
+      "paper": "pmid:10859354",
+      "quote": "its residual affinity to tetO in absence of Dox, leading to elevated background activities of the target promoter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dose",
+      "type": "inducer",
+      "says": "Full induction of rtTA takes 100-fold more doxycycline than full shut-off of tTA.",
+      "value": {
+        "inducer": "doxycycline",
+        "fold_more_than_tTA_shutoff": 100
+      },
+      "paper": "pmid:27216914",
+      "quote": "rtTA was only poorly activated by Tc and required 100-fold more dox for maximal induction than what is needed for complete tTA inhibition",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dose_response",
+      "type": "inducer",
+      "says": "In HeLa cells doxycycline did nothing below 10 ng/mL; above that expression rose steadily, up to a maximum at 1 µg/mL. Above 3 µg/mL doxycycline is slightly toxic to the cells.",
+      "value": {
+        "inducer": "doxycycline",
+        "threshold": "10 ng/mL",
+        "maximum": "1 µg/mL",
+        "toxic_above": "3 µg/mL",
+        "cells": "HeLa"
+      },
+      "paper": "pmid:7792603",
+      "quote": "doxycycline was apparently ineffective at concentrations below 10 ng/ml",
+      "section": "results, Fig. 4B",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "induction_speed",
+      "type": "induction_kinetics",
+      "says": "After doxycycline is added, expression rises 100-fold in 5.5 hours and is complete in less than 24 hours (luciferase in HeLa cells).",
+      "value": {
+        "fold_at_5.5_h": 100,
+        "complete": "under 24 h",
+        "cells": "HeLa"
+      },
+      "paper": "pmid:7792603",
+      "quote": "erase activity was induced 100-fold after 5.5 hours and reached fully induced levels in less than 24 hours",
+      "section": "results, Fig. 4C",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "four_changes",
+      "type": "origin",
+      "says": "rtTA comes from a random mutant of the Tet repressor with four changed amino acids, E71K, D95N, L101S and G102D, which make it bind DNA with doxycycline instead of without.",
+      "value": {
+        "changes": ["E71K", "D95N", "L101S", "G102D"]
+      },
+      "paper": "pmid:7792603",
+      "quote": "One mutant that exhibits a dependence on Tc for repression has four amino acid exchanges in TetR",
+      "section": "text and Fig. 2",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    }
+  ],
+  "references": ["pmid:7792603", "pmid:27216914", "pmid:10859354"],
+  "bibliography": {
+    "pmid:7792603": {
+      "authors": "Gossen M, Freundlieb S, Bender G, Müller G, Hillen W, Bujard H",
+      "title": "Transcriptional activation by tetracyclines in mammalian cells.",
+      "journal": "Science. 1995;268(5218):1766-9",
+      "doi": "10.1126/science.7792603"
+    },
+    "pmid:27216914": {
+      "authors": "Das AT, Tenenbaum L, Berkhout B",
+      "title": "Tet-On Systems For Doxycycline-inducible Gene Expression.",
+      "journal": "Curr Gene Ther. 2016;16(3):156-67",
+      "doi": "10.2174/1566523216666160524144041"
+    },
+    "pmid:10859354": {
+      "authors": "Urlinger S, Baron U, Thellmann M, Hasan MT, Bujard H, Hillen W",
+      "title": "Exploring the sequence space for tetracycline-dependent transcriptional activators: novel mutations yield expanded range and sensitivity.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(14):7963-8",
+      "doi": "10.1073/pnas.130192197"
+    }
+  }
+}

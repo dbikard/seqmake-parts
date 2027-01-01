@@ -1,0 +1,74 @@
+{
+  "format": "2.0",
+  "slug": "mGreenLantern",
+  "name": "mGreenLantern",
+  "synonyms": ["mGL"],
+  "description": "Monomeric green fluorescent protein, up to six times brighter in cells than EGFP and developed to show the shape of neurons. It works with the usual GFP filters and is recognized by antibodies against EGFP.",
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "Engineered from Clover by adding mutations that improve folding (Campbell et al. 2020). Excitation 503 nm, emission 514 nm.",
+  "residue_numbering": "3:-1",
+  "numbering_source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted, so the chromophore, residues 65 to 67 of GFP, is at 66 to 68.",
+  "role": "SO:0000316",
+  "records": ["NCBI:UZP65127.1", "GenBank:OP373690.1"],
+  "molecule": "protein",
+  "sequence": "MVSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLGYGVACFARYPDHMKQHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIVLKGIDFKEDGNILGHKLEYNFNSHKVYITADKQKNGIKANFKTRHNVEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSHQSKLSKDPNEKRDHMVLKERVTAAGITHDMDELYK",
+  "sequence_source": "NCBI UZP65127.1 (GenBank OP373690 1..717, the authors' own record), the whole 239 aa. FPbase mGreenLantern is identical over 239 aa.",
+  "statements": [
+    {
+      "id": "spectra",
+      "type": "fluorescence",
+      "says": "mGreenLantern has its excitation peak at 503 nm and its emission peak at 514 nm.",
+      "value": {
+        "excitation_nm": 503,
+        "emission_nm": 514
+      },
+      "paper": "pmid:33208539",
+      "quote": "Its excitation and emission peaks of 503/514 nm",
+      "section": "Results",
+      "confidence": "high",
+      "status": "pending",
+      "by": "Claude"
+    },
+    {
+      "id": "brightness",
+      "type": "biophysics",
+      "says": "mGreenLantern is up to six times brighter in cells than EGFP.",
+      "value": {
+        "fold": "up to 6",
+        "relative_to": "EGFP"
+      },
+      "paper": "pmid:33208539",
+      "quote": "a fluorescent protein having up to sixfold greater brightness in cells than EGFP",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "replaces_egfp",
+      "type": "detection",
+      "says": "GFP filter sets and EGFP antibodies work with mGreenLantern, so it can replace EGFP directly.",
+      "value": {
+        "filters": "GFP",
+        "antibodies": "EGFP"
+      },
+      "paper": "pmid:33208539",
+      "quote": "mGreenLantern can directly replace EGFP/EYFP in diverse systems due to its compatibility with GFP filter sets, recognition by EGFP antibodies",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:33208539"],
+  "bibliography": {
+    "pmid:33208539": {
+      "authors": "Campbell BC, Nabel EM, Murdock MH, Lao-Peregrin C, Tsoulfas P, Blackmore MG, Lee FS, Liston C, Morishita H, Petsko GA",
+      "title": "mGreenLantern: a bright monomeric fluorescent protein with rapid expression and cell filling properties for neuronal imaging.",
+      "journal": "Proc Natl Acad Sci U S A. 2020;117(48):30710-30721",
+      "doi": "10.1073/pnas.2000942117"
+    }
+  }
+}

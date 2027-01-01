@@ -1,0 +1,134 @@
+{
+  "format": "2.0",
+  "slug": "cHS4_insulator_core",
+  "name": "cHS4 insulator core",
+  "synonyms": ["cHS4", "cHS4 insulator", "chicken HS4 insulator", "5'HS4 insulator", "chicken beta-globin insulator", "HS4 insulator"],
+  "description": "Core of an insulator from the chicken beta-globin locus. It shields a gene from an enhancer when placed between them, and from silencing by the surrounding chromatin when placed on both sides. In lentiviral vectors the core alone insulates poorly.",
+  "type": "enhancer_insulator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The core of the 1.2 kb insulator fragment, as vectors carry it: the SacI-HindIII core (bases 1-244 of U78775) without its first 9 and last 5 bases. It holds the CTCF site, which blocks enhancers, and the USF site, needed for protection from silencing. The published measurements were made on the SacI-HindIII core, which the papers call 250 bp.",
+  "regulatory_class": "insulator",
+  "role": "SO:0000627",
+  "records": ["GenBank:U78775"],
+  "molecule": "DNA",
+  "sequence": "GGGACAGCCCCCCCCCAAAGCCCCCAGGGATGTAATTACGTCCCTCCCCCGCTAGGGGGCAGCAGCGAGCCGCCCGGGGCTCCGCTCCGGTCCGGCGCTCCCCCCGCATCCCCGAGCCGGCAGCGTGCGGGGACAGCCCGGGCACGGGGAAGGTGGCACGGGATCGCTTTCCTCTGAACGCTTCTCGCTGCTCTTTGAGCCTGCAGACACCTGGGGGGATACGGGGAAAA",
+  "sequence_source": "U78775 (Gallus gallus HS4 insulator) 10..239, identical over 230 bp.",
+  "features": [
+    {
+      "name": "CTCF binding site",
+      "type": "protein_bind",
+      "start": 23,
+      "end": 75,
+      "note": "Footprint II, U78775 33..84 as the record annotates it.",
+      "bound_moiety": "CTCF"
+    },
+    {
+      "name": "USF binding site",
+      "type": "protein_bind",
+      "start": 153,
+      "end": 170,
+      "note": "Footprint IV, U78775 163..179 as the record annotates it.",
+      "bound_moiety": "USF"
+    }
+  ],
+  "statements": [
+    {
+      "id": "core",
+      "type": "function",
+      "says": "Most of the insulating activity of the chicken beta-globin insulator lies in its core of about 250 bp.",
+      "value": {
+        "core_bp": 250
+      },
+      "paper": "pmid:9012826",
+      "quote": "most of the insulating activity lies in a 250-bp CpG island (core element), which contains the constitutive DNase I-hypersensitive site (5'HS4).",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "barrier",
+      "type": "function",
+      "says": "The 250 bp core fragment protects integrated genes against silencing by position effects.",
+      "value": {
+        "activity": "barrier"
+      },
+      "paper": "pmid:12011446",
+      "quote": "a 250-bp \"core\" element from within 5'HS4 is sufficient to confer protection against silencing of transgenes caused by CPE.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copies",
+      "type": "placement",
+      "says": "Tandem copies of the core shield a reporter from an enhancer better than one copy, in human K562 cells.",
+      "value": {
+        "arrangement": "tandem copies",
+        "assay": "enhancer blocking",
+        "cells": "K562"
+      },
+      "paper": "pmid:9012826",
+      "quote": "The insulating activity of the core element is multiplied when tandem copies are used.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "viral_vectors",
+      "type": "function",
+      "says": "In lentiviral vectors the core alone does not insulate effectively; full activity also needs the last 400 bp of the 1.2 kb insulator.",
+      "value": {
+        "vector": "lentiviral",
+        "effective": false
+      },
+      "paper": "pmid:19746166",
+      "quote": "Unique insulator activity resided in the distal 400 bp cHS4 sequences, which when combined with the core, restored full insulator activity",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:8348617", "pmid:9012826", "pmid:12011446", "pmid:15525517", "pmid:19746166"],
+  "bibliography": {
+    "pmid:8348617": {
+      "authors": "Chung JH, Whiteley M, Felsenfeld G",
+      "title": "A 5' element of the chicken beta-globin domain serves as an insulator in human erythroid cells and protects against position effect in Drosophila.",
+      "journal": "Cell. 1993;74(3):505-14",
+      "doi": "10.1016/0092-8674(93)80052-g"
+    },
+    "pmid:9012826": {
+      "authors": "Chung JH, Bell AC, Felsenfeld G",
+      "title": "Characterization of the chicken beta-globin insulator.",
+      "journal": "Proc Natl Acad Sci U S A. 1997;94(2):575-80",
+      "doi": "10.1073/pnas.94.2.575"
+    },
+    "pmid:12011446": {
+      "authors": "Recillas-Targa F, Pikaart MJ, Burgess-Beusse B, Bell AC, Litt MD, West AG, Gaszner M, Felsenfeld G",
+      "title": "Position-effect protection and enhancer blocking by the chicken beta-globin insulator are separable activities.",
+      "journal": "Proc Natl Acad Sci U S A. 2002;99(10):6883-8",
+      "doi": "10.1073/pnas.102179399"
+    },
+    "pmid:15525517": {
+      "authors": "West AG, Huang S, Gaszner M, Litt MD, Felsenfeld G",
+      "title": "Recruitment of histone modifications by USF proteins at a vertebrate barrier element.",
+      "journal": "Mol Cell. 2004;16(3):453-63",
+      "doi": "10.1016/j.molcel.2004.10.005"
+    },
+    "pmid:19746166": {
+      "authors": "Arumugam PI, Urbinati F, Velu CS, Higashimoto T, Grimes HL, Malik P",
+      "title": "The 3' region of the chicken hypersensitive site-4 insulator has properties similar to its core and is required for full insulator activity.",
+      "journal": "PLoS One. 2009;4(9):e6995",
+      "doi": "10.1371/journal.pone.0006995"
+    }
+  }
+}

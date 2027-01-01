@@ -1,0 +1,370 @@
+{
+  "format": "2.0",
+  "slug": "SARS-CoV-2_spike",
+  "name": "SARS-CoV-2 spike",
+  "synonyms": ["SARS-CoV-2 S protein", "SARS-CoV-2 spike (Wuhan-Hu-1)"],
+  "description": "Spike protein of the first SARS-CoV-2 isolate, used for pseudotyped viruses, vaccines and antibody tests. It enters cells through the receptor ACE2, helped by the protease TMPRSS2. Later variants carry many changes in it.",
+  "type": "viral_protein",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["SARS-CoV-2_RBD"],
+    "cognate": ["ACE2_human"]
+  },
+  "genbank_type": "CDS",
+  "note": "Full-length spike of the first isolate, Wuhan-Hu-1, with D at residue 614.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P0DTC2"],
+  "papers": ["pmid:32155444", "pmid:32142651"],
+  "molecule": "protein",
+  "sequence": "MFVFLVLLPLVSSQCVNLTTRTQLPPAYTNSFTRGVYYPDKVFRSSVLHSTQDLFLPFFSNVTWFHAIHVSGTNGTKRFDNPVLPFNDGVYFASTEKSNIIRGWIFGTTLDSKTQSLLIVNNATNVVIKVCEFQFCNDPFLGVYYHKNNKSWMESEFRVYSSANNCTFEYVSQPFLMDLEGKQGNFKNLREFVFKNIDGYFKIYSKHTPINLVRDLPQGFSALEPLVDLPIGINITRFQTLLALHRSYLTPGDSSSGWTAGAAAYYVGYLQPRTFLLKYNENGTITDAVDCALDPLSETKCTLKSFTVEKGIYQTSNFRVQPTESIVRFPNITNLCPFGEVFNATRFASVYAWNRKRISNCVADYSVLYNSASFSTFKCYGVSPTKLNDLCFTNVYADSFVIRGDEVRQIAPGQTGKIADYNYKLPDDFTGCVIAWNSNNLDSKVGGNYNYLYRLFRKSNLKPFERDISTEIYQAGSTPCNGVEGFNCYFPLQSYGFQPTNGVGYQPYRVVVLSFELLHAPATVCGPKKSTNLVKNKCVNFNFNGLTGTGVLTESNKKFLPFQQFGRDIADTTDAVRDPQTLEILDITPCSFGGVSVITPGTNTSNQVAVLYQDVNCTEVPVAIHADQLTPTWRVYSTGSNVFQTRAGCLIGAEHVNNSYECDIPIGAGICASYQTQTNSPRRARSVASQSIIAYTMSLGAENSVAYSNNSIAIPTNFTISVTTEILPVSMTKTSVDCTMYICGDSTECSNLLLQYGSFCTQLNRALTGIAVEQDKNTQEVFAQVKQIYKTPPIKDFGGFNFSQILPDPSKPSKRSFIEDLLFNKVTLADAGFIKQYGDCLGDIAARDLICAQKFNGLTVLPPLLTDEMIAQYTSALLAGTITSGWTFGAGAALQIPFAMQMAYRFNGIGVTQNVLYENQKLIANQFNSAIGKIQDSLSSTASALGKLQDVVNQNAQALNTLVKQLSSNFGAISSVLNDILSRLDKVEAEVQIDRLITGRLQSLQTYVTQQLIRAAEIRASANLAATKMSECVLGQSKRVDFCGKGYHLMSFPQSAPHGVVFLHVTYVPAQEKNFTTAPAICHDGKAHFPREGVFVSNGTHWFVTQRNFYEPQIITTDNTFVSGNCDVVIGIVNNTVYDPLQPELDSFKEELDKYFKNHTSPDVDLGDISGINASVVNIQKEIDRLNEVAKNLNESLIDLQELGKYEQYIKWPWYIWLGFIAGLIAIVMVTIMLCCMTSCCSCLKGCCSCGSCCKFDEDDSEPVLKGVKLHYT",
+  "sequence_source": "UniProt P0DTC2 (SPIKE_SARS2, Swiss-Prot reviewed), the whole 1273 aa sequence.",
+  "features": [
+    {
+      "name": "SARS-CoV-2 RBD",
+      "type": "protein_domain",
+      "start": 318,
+      "end": 541,
+      "note": "Receptor-binding domain, residues 319-541, which binds ACE2.",
+      "role": "SO:0000417"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ace2",
+      "type": "binding_affinity",
+      "says": "The spike uses human ACE2 to enter cells.",
+      "value": {
+        "partner": "ACE2"
+      },
+      "paper": "pmid:32155444",
+      "quote": "To confirm these results, we evaluated entry into BHK cells and observed that transient transfection with hACE2 rendered them susceptible to transduction with SARS-CoV-2 S-MLV (Figure 1B).",
+      "section": "Results: ACE2 Is an Entry Receptor for SARS-CoV-2",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "tmprss2",
+      "type": "mechanism",
+      "says": "The spike uses ACE2 as its receptor and can be primed by the protease TMPRSS2.",
+      "paper": "pmid:32142651",
+      "quote": "Moreover, directed expression of TMPRSS2 rescued SARS-2-S-driven entry from inhibition by E-64d (Figure 4B), confirming that SARS-2-S can employ TMPRSS2 for S protein priming.",
+      "section": "Results: The Cellular Serine Protease TMPRSS2 Primes SARS-2-S for Entry",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "vlp",
+      "type": "application",
+      "says": "In 293T cells, plasmids for the viral structural proteins, the spike among them, make virus-like particles.",
+      "value": {
+        "host": "293T"
+      },
+      "paper": "pmid:34735219",
+      "quote": "We tested for SC2-VLP production by cotransfecting the transfer plasmid into packaging cells (293T cells) along with plasmids that encode the viral structural proteins",
+      "section": "main text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:32155444", "pmid:32142651", "pmid:34735219"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P0DTC2",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 32
+  },
+  "uniprot_features": [
+    {
+      "type": "sig_peptide",
+      "start": 0,
+      "end": 13,
+      "name": "Signal",
+      "role": "SO:0000418",
+      "description": "",
+      "uniprot_type": "Signal"
+    },
+    {
+      "type": "protein_domain",
+      "start": 13,
+      "end": 303,
+      "name": "BetaCoV S1-NTD",
+      "role": "SO:0000417",
+      "description": "BetaCoV S1-NTD",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 333,
+      "end": 527,
+      "name": "BetaCoV S1-CTD",
+      "role": "SO:0000417",
+      "description": "BetaCoV S1-CTD",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 318,
+      "end": 541,
+      "name": "Receptor-binding domain (RBD)",
+      "role": "SO:0000417",
+      "description": "Receptor-binding domain (RBD)",
+      "uniprot_type": "Region"
+    },
+    {
+      "type": "protein_domain",
+      "start": 815,
+      "end": 837,
+      "name": "Fusion peptide 1",
+      "role": "SO:0000417",
+      "description": "Fusion peptide 1",
+      "uniprot_type": "Region"
+    },
+    {
+      "type": "protein_domain",
+      "start": 834,
+      "end": 855,
+      "name": "Fusion peptide 2",
+      "role": "SO:0000417",
+      "description": "Fusion peptide 2",
+      "uniprot_type": "Region"
+    },
+    {
+      "type": "protein_domain",
+      "start": 919,
+      "end": 970,
+      "name": "Heptad repeat 1",
+      "role": "SO:0000417",
+      "description": "Heptad repeat 1",
+      "uniprot_type": "Region"
+    },
+    {
+      "type": "protein_domain",
+      "start": 1162,
+      "end": 1202,
+      "name": "Heptad repeat 2",
+      "role": "SO:0000417",
+      "description": "Heptad repeat 2",
+      "uniprot_type": "Region"
+    },
+    {
+      "type": "protein_domain",
+      "start": 1236,
+      "end": 1241,
+      "name": "Motif: Binding to host endocytosis trafficking protein SNX27",
+      "role": "SO:0000417",
+      "description": "Binding to host endocytosis trafficking protein SNX27",
+      "uniprot_type": "Motif"
+    },
+    {
+      "type": "protein_domain",
+      "start": 1256,
+      "end": 1262,
+      "name": "Motif: Diacidic ER export motif (host COPII)",
+      "role": "SO:0000417",
+      "description": "Diacidic ER export motif (host COPII)",
+      "uniprot_type": "Motif"
+    },
+    {
+      "type": "protein_domain",
+      "start": 1260,
+      "end": 1267,
+      "name": "Motif: Binding to host plasma membrane localising/FERM domain proteins",
+      "role": "SO:0000417",
+      "description": "Binding to host plasma membrane localising/FERM domain proteins",
+      "uniprot_type": "Motif"
+    },
+    {
+      "type": "protein_domain",
+      "start": 1268,
+      "end": 1273,
+      "name": "Motif: KxHxx, ER retrieval signal (COPI)",
+      "role": "SO:0000417",
+      "description": "KxHxx, ER retrieval signal (COPI)",
+      "uniprot_type": "Motif"
+    },
+    {
+      "type": "misc_feature",
+      "start": 684,
+      "end": 686,
+      "name": "Site: Cleavage; by host furin (685-686)",
+      "role": "SO:0000110",
+      "description": "Cleavage; by host furin",
+      "uniprot_type": "Site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 814,
+      "end": 816,
+      "name": "Site: Cleavage; by host TMPRSS2 or CTSL (815-816)",
+      "role": "SO:0000110",
+      "description": "Cleavage; by host TMPRSS2 or CTSL",
+      "uniprot_type": "Site"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 14,
+      "end": 136,
+      "name": "Disulfide bond (C15-C136)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 130,
+      "end": 166,
+      "name": "Disulfide bond (C131-C166)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 290,
+      "end": 301,
+      "name": "Disulfide bond (C291-C301)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 335,
+      "end": 361,
+      "name": "Disulfide bond (C336-C361)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 378,
+      "end": 432,
+      "name": "Disulfide bond (C379-C432)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 390,
+      "end": 525,
+      "name": "Disulfide bond (C391-C525)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 479,
+      "end": 488,
+      "name": "Disulfide bond (C480-C488)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 537,
+      "end": 590,
+      "name": "Disulfide bond (C538-C590)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 616,
+      "end": 649,
+      "name": "Disulfide bond (C617-C649)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 661,
+      "end": 671,
+      "name": "Disulfide bond (C662-C671)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 737,
+      "end": 760,
+      "name": "Disulfide bond (C738-C760)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 742,
+      "end": 749,
+      "name": "Disulfide bond (C743-C749)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 839,
+      "end": 851,
+      "name": "Disulfide bond (C840-C851)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 1031,
+      "end": 1043,
+      "name": "Disulfide bond (C1032-C1043)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 1081,
+      "end": 1126,
+      "name": "Disulfide bond (C1082-C1126)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    }
+  ],
+  "bibliography": {
+    "pmid:32155444": {
+      "authors": "Walls AC, Park YJ, Tortorici MA, Wall A, McGuire AT, Veesler D",
+      "title": "Structure, Function, and Antigenicity of the SARS-CoV-2 Spike Glycoprotein.",
+      "journal": "Cell. 2020;181(2):281-292.e6",
+      "doi": "10.1016/j.cell.2020.02.058"
+    },
+    "pmid:32142651": {
+      "authors": "Hoffmann M, Kleine-Weber H, Schroeder S, Krüger N, Herrler T, Erichsen S, Schiergens TS, Herrler G, Wu NH, Nitsche A, Müller MA, Drosten C, Pöhlmann S",
+      "title": "SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Protease Inhibitor.",
+      "journal": "Cell. 2020;181(2):271-280.e8",
+      "doi": "10.1016/j.cell.2020.02.052"
+    },
+    "pmid:34735219": {
+      "authors": "Syed AM, Taha TY, Tabata T, Chen IP, Ciling A, Khalid MM, Sreekumar B, Chen PY, Hayashi JM, Soczek KM, Ott M, Doudna JA",
+      "title": "Rapid assessment of SARS-CoV-2-evolved variants using virus-like particles.",
+      "journal": "Science. 2021;374(6575):1626-1632",
+      "doi": "10.1126/science.abl6184"
+    }
+  }
+}

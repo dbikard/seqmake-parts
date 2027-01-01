@@ -1,0 +1,60 @@
+{
+  "format": "2.0",
+  "slug": "B0015_terminator",
+  "name": "B0015 terminator",
+  "synonyms": ["B0015_terminator", "BBa_B0015", "B0015", "double terminator", "B0010-B0012"],
+  "description": "Double transcription terminator for E. coli from the iGEM parts collection, made of rrnB T1 and the phage T7 terminator TE. Avoid using it twice in one construct: the cells may delete the DNA between the two copies.",
+  "type": "terminator",
+  "hosts": ["e_coli", "cyanobacteria"],
+  "links": {
+    "component": ["T7Te", "rrnBT1"]
+  },
+  "genbank_type": "terminator",
+  "note": "rrnB T1 (B0010) and T7 TE (B0012) joined by the 8 bp scar TACTAGAG. Despite its phage origin, the TE half is a terminator for E. coli RNA polymerase.",
+  "molecule": "DNA",
+  "sequence": "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA",
+  "sequence_source": "iGEM Registry of Standard Biological Parts, BBa_B0015 'double terminator (B0010-B0012)' (parts.igem.org; created 2003), 100% over 129 bp",
+  "features": [
+    {
+      "name": "T7Te",
+      "type": "terminator",
+      "start": 88,
+      "end": 128,
+      "note": "The T7 early terminator TE (catalog part T7Te), identical: the 3' terminator of this B0010-B0012 double terminator."
+    },
+    {
+      "name": "rrnBT1",
+      "type": "terminator",
+      "start": 8,
+      "end": 80,
+      "note": "The rrnB T1 terminator (catalog part rrnBT1), identical: inside the B0010 half of this B0010-B0012 double terminator."
+    }
+  ],
+  "statements": [
+    {
+      "id": "works_in_cyanobacteria",
+      "type": "host_range",
+      "says": "In the cyanobacterium Synechocystis it lowers expression of the gene behind it but does not abolish it.",
+      "value": {
+        "hosts": ["Synechocystis sp. PCC 6803"]
+      },
+      "paper": "pmid:31426276",
+      "quote": "At 96 h, no significant difference in fluorescence was observed between wild-type cells and twelve of the terminator-plasmid transformants, with pAS007, pAS009, pAS013, pAS016, pAS017, pAS018 and pAS020 transformants showing significant differences",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:31426276"],
+  "bibliography": {
+    "pmid:31426276": {
+      "authors": "Kelly CL, Taylor GM, Šatkutė A, Dekker L, Heap JT",
+      "title": "Transcriptional Terminators Allow Leak-Free Chromosomal Integration of Genetic Constructs in Cyanobacteria.",
+      "journal": "Microorganisms. 2019;7(8)",
+      "doi": "10.3390/microorganisms7080263"
+    }
+  }
+}

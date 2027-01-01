@@ -1,0 +1,260 @@
+{
+  "format": "2.0",
+  "slug": "DHFR-TS_Toxoplasma",
+  "name": "DHFR-TS (Toxoplasma gondii)",
+  "synonyms": [
+    "TgDHFR-TS",
+    "DHFR-TS*",
+    "dhfr-ts",
+    "pyrimethamine-resistant DHFR-TS",
+    "bifunctional dihydrofolate reductase-thymidylate synthase (T. gondii)"
+  ],
+  "description": "Pyrimethamine resistance marker for the parasite Toxoplasma gondii. It is the parasite's own DHFR-TS enzyme with resistance mutations modelled on those of drug-resistant malaria parasites.",
+  "type": "resistance",
+  "marker": "PyrR",
+  "genbank_type": "CDS",
+  "note": "The resistant form with S36R, T83N and F245S; the wild-type protein is UniProt Q07422.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q07422"],
+  "variant_rationale": "Pyrimethamine-resistant allele of the T. gondii enzyme: S36R, T83N, F245S against UniProt Q07422.",
+  "molecule": "protein",
+  "sequence": "MQKPVCLVVAMTPKRGIGINNGLPWPHLTTDFKHFRRVTKTTPEEASRLNGWLPRKFAKTGDSGLPSPSVGKRFNAVVMGRKNWESMPRKFRPLVDRLNIVVSSSLKEEDIAAEKPQAEGQQRVRVCASLPAALSLLEEEYKDSVDQIFVVGGAGLYEAALSLGVASHLYITRVAREFPCDVFFPAFPGDDILSNKSTAAQAAAPAESVFVPFCPELGREKDNEATYRPIFISKTFSDNGVPYDSVVLEKRRKTDDAATAEPSNAMSSLTSTRETTPVHGLQAPSSAAAIAPVLAWMDEEDRKKREQKELIRAVPHVHFRGHEEFQYLDLIADIINNGRTMDDRTGVGVISKFGCTMRYSLDQAFPLLTTKRVFWKGVLEELLWFIRGDTNANHLSEKGVKIWDKNVTREFLDSRNLPHREVGDIGPGYGFQWRHFGAAYKDMHTDYTGQGVDQLKNVIQMLRTNPTDRRMLMTAWNPAALDEMALPPCHLLCQFYVNDQKELSCIMYQRSCDVGLGVPFNIASYSLLTLMVAHVCNLKPKEFIHFMGNTHVYTNHVEALKEQLRREPRPFPIVNILNKERIKEIDDFTAEDFEVVGYVPHGRIQMEMAV",
+  "sequence_source": "GenBank OM640001 (cloning vector pTS020) 869..2701, translated, 610 aa; UniProt Q07422 with S36R, T83N and F245S (UniParc UPI00204D2C54).",
+  "features": [
+    {
+      "name": "R36 (S in UniProt Q07422)",
+      "type": "misc_feature",
+      "start": 35,
+      "end": 36,
+      "note": "Differs from UniProt Q07422."
+    },
+    {
+      "name": "N83 (T in UniProt Q07422)",
+      "type": "misc_feature",
+      "start": 82,
+      "end": 83,
+      "note": "Differs from UniProt Q07422."
+    },
+    {
+      "name": "S245 (F in UniProt Q07422)",
+      "type": "misc_feature",
+      "start": 244,
+      "end": 245,
+      "note": "Differs from UniProt Q07422."
+    }
+  ],
+  "statements": [
+    {
+      "id": "selection",
+      "type": "selection_marker",
+      "says": "Resistance mutations placed in the DHFR coding region, by analogy with resistant malaria parasites, make Toxoplasma resistant to pyrimethamine.",
+      "value": {
+        "drug": "pyrimethamine",
+        "host": "Toxoplasma gondii"
+      },
+      "paper": "pmid:8265612",
+      "quote": "Mutations introduced into the DHFR coding region by analogy with pyrimethamine-resistant malaria confer drug resistance to Toxoplasma",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "mutations",
+      "type": "sequence_variant",
+      "says": "According to a review, T83N probably gives the pyrimethamine resistance, and S36R and F245S together with it increase it.",
+      "value": {
+        "mutations": ["S36R", "T83N", "F245S"],
+        "drug": "pyrimethamine"
+      },
+      "paper": "pmid:30420849",
+      "quote": "Resistance is even increased when T83N mutation is associated with mutation of S36R and F245S",
+      "section": "review text on pyrimethamine resistance",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:8265612", "pmid:30420849"],
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:Q07422",
+    "status": "variant",
+    "identity": 0.9951,
+    "sequence_match": false,
+    "variants": [
+      {
+        "pos": 36,
+        "part": "R",
+        "uniprot": "S"
+      },
+      {
+        "pos": 83,
+        "part": "N",
+        "uniprot": "T"
+      },
+      {
+        "pos": 245,
+        "part": "S",
+        "uniprot": "F"
+      }
+    ],
+    "variant_rationale": "Pyrimethamine-resistant allele of the T. gondii enzyme: S36R, T83N, F245S against UniProt Q07422.",
+    "uniprot_entry_version": 135
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 3,
+      "end": 250,
+      "name": "DHFR",
+      "role": "SO:0000417",
+      "description": "DHFR",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "misc_feature",
+      "start": 488,
+      "end": 489,
+      "name": "Active site (C489)",
+      "role": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "binding",
+      "start": 7,
+      "end": 8,
+      "name": "Binds dihydrofolate (V8)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 9,
+      "end": 10,
+      "name": "Binds NADP+ (A10)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 15,
+      "end": 22,
+      "name": "Binds NADP+ (16-22)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 30,
+      "end": 31,
+      "name": "Binds dihydrofolate (D31)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 101,
+      "end": 105,
+      "name": "Binds NADP+ (102-105)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 151,
+      "end": 159,
+      "name": "Binds NADP+ (152-159)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 156,
+      "end": 157,
+      "name": "Binds dihydrofolate (Y157)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 171,
+      "end": 172,
+      "name": "Binds dihydrofolate (T172)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 343,
+      "end": 344,
+      "name": "Binds dUMP (R344)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 489,
+      "end": 490,
+      "name": "Binds dUMP (H490)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 508,
+      "end": 513,
+      "name": "Binds dUMP (509-513)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 520,
+      "end": 521,
+      "name": "Binds dUMP (N521)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 550,
+      "end": 553,
+      "name": "Binds dUMP (551-553)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    }
+  ],
+  "bibliography": {
+    "pmid:8265612": {
+      "authors": "Donald RG, Roos DS",
+      "title": "Stable molecular transformation of Toxoplasma gondii: a selectable dihydrofolate reductase-thymidylate synthase marker based on drug-resistance mutations in malaria.",
+      "journal": "Proc Natl Acad Sci U S A. 1993;90(24):11703-7",
+      "doi": "10.1073/pnas.90.24.11703"
+    },
+    "pmid:30420849": {
+      "authors": "Montazeri M, Mehrzadi S, Sharif M, Sarvi S, Tanzifi A, Aghayan SA, Daryani A",
+      "title": "Drug Resistance in Toxoplasma gondii.",
+      "journal": "Front Microbiol. 2018;9:2587",
+      "doi": "10.3389/fmicb.2018.02587"
+    }
+  }
+}

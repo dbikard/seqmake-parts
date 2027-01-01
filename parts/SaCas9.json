@@ -1,0 +1,230 @@
+{
+  "format": "2.0",
+  "slug": "SaCas9",
+  "name": "SaCas9",
+  "synonyms": ["Staphylococcus aureus Cas9", "Sa Cas9", "saCas9", "cas9 (S. aureus)", "SauCas9"],
+  "description": "Compact Cas9 from Staphylococcus aureus, small enough to fit in one AAV vector together with its guide RNA. It cuts next to an NNGRRT PAM and needs its own guide RNA scaffold, not the SpCas9 one.",
+  "type": "editing",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "RNA-guided endonuclease, more than 1 kb shorter in coding length than SpCas9.",
+  "role": "SO:0000316",
+  "records": ["UniProt:J7RUA5", "NCBI:CCK74173.1"],
+  "papers": ["pmid:25830891"],
+  "molecule": "protein",
+  "sequence": "MKRNYILGLDIGITSVGYGIIDYETRDVIDAGVRLFKEANVENNEGRRSKRGARRLKRRRRHRIQRVKKLLFDYNLLTDHSELSGINPYEARVKGLSQKLSEEEFSAALLHLAKRRGVHNVNEVEEDTGNELSTKEQISRNSKALEEKYVAELQLERLKKDGEVRGSINRFKTSDYVKEAKQLLKVQKAYHQLDQSFIDTYIDLLETRRTYYEGPGEGSPFGWKDIKEWYEMLMGHCTYFPEELRSVKYAYNADLYNALNDLNNLVITRDENEKLEYYEKFQIIENVFKQKKKPTLKQIAKEILVNEEDIKGYRVTSTGKPEFTNLKVYHDIKDITARKEIIENAELLDQIAKILTIYQSSEDIQEELTNLNSELTQEEIEQISNLKGYTGTHNLSLKAINLILDELWHTNDNQIAIFNRLKLVPKKVDLSQQKEIPTTLVDDFILSPVVKRSFIQSIKVINAIIKKYGLPNDIIIELAREKNSKDAQKMINEMQKRNRQTNERIEEIIRTTGKENAKYLIEKIKLHDMQEGKCLYSLEAIPLEDLLNNPFNYEVDHIIPRSVSFDNSFNNKVLVKQEENSKKGNRTPFQYLSSSDSKISYETFKKHILNLAKGKGRISKTKKEYLLEERDINRFSVQKDFINRNLVDTRYATRGLMNLLRSYFRVNNLDVKVKSINGGFTSFLRRKWKFKKERNKGYKHHAEDALIIANADFIFKEWKKLDKAKKVMENQMFEEKQAESMPEIETEQEYKEIFITPHQIKHIKDFKDYKYSHRVDKKPNRELINDTLYSTRKDDKGNTLIVNNLNGLYDKDNDKLKKLINKSPEKLLMYHHDPQTYQKLKLIMEQYGDEKNPLYKYYEETGNYLTKYSKKDNGPVIKKIKYYGNKLNAHLDITDDYPNSRNKVVKLSLKPYRFDVYLDNGVYKFVTVKNLDVIKKENYYEVNSKCYEEAKKLKKISNQAEFIASFYNNDLIKINGELYRVIGVNNDLLNRIEVNMIDITYREYLENMNDKRPPRIIKTIASKTQSIKKYSTDILGNLYEVKSKKHPQIIKKG",
+  "sequence_source": "UniProt:J7RUA5 (CAS9_STAAU, Swiss-Prot reviewed, 1053 aa), identical over 1053 aa; the protein CCK74173.1 of EMBL HE980450 (Staphylococcus aureus, deposited 2012), the deposit behind the UniProt entry, is identical.",
+  "statements": [
+    {
+      "id": "aav_size_editing",
+      "type": "application",
+      "says": "SaCas9 edits the genome with efficiencies similar to SpCas9 while being more than 1 kb shorter, and fits with its sgRNA expression cassette in a single AAV vector.",
+      "value": {
+        "comparator": "SpCas9",
+        "delivery": "single AAV vector"
+      },
+      "paper": "pmid:25830891",
+      "quote": "Cas9 from Staphylococcus aureus (SaCas9) can edit the genome with efficiencies similar to those of SpCas9, while being more than 1 kilobase shorter. We packaged SaCas9 and its single guide RNA expression cassette into a single AAV vector",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "says": "SaCas9 cleaves genomic targets most efficiently next to an NNGRRT PAM, though all NNGRR PAMs can be cleaved.",
+      "value": {
+        "pam": "NNGRRT (NNGRR tolerated)"
+      },
+      "paper": "pmid:25830891",
+      "quote": "We therefore tested the base preference for this position and determined that although SaCas9 cleaves genomic targets most efficiently with NNGRRT, all NNGRR PAMs can be cleaved and should be considered as potential targets",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:25830891", "pmid:26317473"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:J7RUA5",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 60
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 40,
+      "name": "RuvC-I",
+      "role": "SO:0000417",
+      "description": "RuvC-I",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 9,
+      "end": 10,
+      "name": "RuvC catalytic residue (D10)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 40,
+      "end": 425,
+      "name": "REC lobe",
+      "role": "SO:0000417",
+      "description": "REC lobe",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 40,
+      "end": 73,
+      "name": "Bridge helix",
+      "role": "SO:0000417",
+      "description": "Bridge helix",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 434,
+      "end": 480,
+      "name": "RuvC-II",
+      "role": "SO:0000417",
+      "description": "RuvC-II",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 476,
+      "end": 477,
+      "name": "RuvC catalytic residue (E477)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 519,
+      "end": 628,
+      "name": "HNH",
+      "role": "SO:0000417",
+      "description": "HNH",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "misc_feature",
+      "start": 555,
+      "end": 556,
+      "name": "HNH catalytic residue (D556)",
+      "role": "SO:0000110",
+      "description": "HNH catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "misc_feature",
+      "start": 556,
+      "end": 557,
+      "name": "HNH catalytic residue (H557)",
+      "role": "SO:0000110",
+      "description": "HNH catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "misc_feature",
+      "start": 579,
+      "end": 580,
+      "name": "HNH catalytic residue (N580)",
+      "role": "SO:0000110",
+      "description": "HNH catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 649,
+      "end": 774,
+      "name": "RuvC-III",
+      "role": "SO:0000417",
+      "description": "RuvC-III",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 700,
+      "end": 701,
+      "name": "RuvC catalytic residue (H701)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "misc_feature",
+      "start": 703,
+      "end": 704,
+      "name": "RuvC catalytic residue (D704)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 787,
+      "end": 909,
+      "name": "Wedge domain (WED)",
+      "role": "SO:0000417",
+      "description": "Wedge domain (WED)",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473"
+    },
+    {
+      "type": "protein_domain",
+      "start": 909,
+      "end": 1053,
+      "name": "PAM-interacting domain",
+      "role": "SO:0000417",
+      "description": "PAM-interacting domain",
+      "uniprot_type": "Domain",
+      "source": "PMID:26317473"
+    }
+  ],
+  "bibliography": {
+    "pmid:25830891": {
+      "authors": "Ran FA, Cong L, Yan WX, Scott DA, Gootenberg JS, Kriz AJ, Zetsche B, Shalem O, Wu X, Makarova KS, Koonin EV, Sharp PA, Zhang F",
+      "title": "In vivo genome editing using Staphylococcus aureus Cas9.",
+      "journal": "Nature. 2015;520(7546):186-91",
+      "doi": "10.1038/nature14299"
+    },
+    "pmid:26317473": {
+      "authors": "Nishimasu H, Cong L, Yan WX, Ran FA, Zetsche B, Li Y, Kurabayashi A, Ishitani R, Zhang F, Nureki O",
+      "title": "Crystal Structure of Staphylococcus aureus Cas9.",
+      "journal": "Cell. 2015;162(5):1113-26",
+      "doi": "10.1016/j.cell.2015.08.007"
+    }
+  }
+}

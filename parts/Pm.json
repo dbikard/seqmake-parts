@@ -1,0 +1,194 @@
+{
+  "format": "2.0",
+  "slug": "Pm",
+  "name": "Pm",
+  "synonyms": ["Pm", "Pm promoter"],
+  "description": "Promoter that you switch on with m-toluate or related benzoates, in E. coli and other bacteria. The dose sets the level of expression. It needs the activator XylS, so your plasmid or strain must also carry the xylS gene.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "component": ["XylS_distal_site", "XylS_proximal_site"],
+    "regulated_by": ["XylS"]
+  },
+  "genbank_type": "promoter",
+  "note": "Promoter of the meta operon of the Pseudomonas putida TOL plasmid pWW0, in the SEVA vector form: one base differs from pWW0, which removes an XbaI site.",
+  "role": "SO:0000167",
+  "records": ["GenBank:JX560387"],
+  "papers": ["pmid:28276630", "pmid:9023917", "pmid:23180763"],
+  "molecule": "DNA",
+  "sequence": "AGTCCAGCCTTGCAAGAAGCGGATACAGGAGTGCAAAAAATGGCTATCTCTAGTAAGGCCTACCCCTTAGGCTTTATGCAA",
+  "sequence_source": "JX560387 (cloning vector pSEVA128, the XylS/Pm expression cargo of the Standard European Vector Architecture; Silva-Rocha et al. 2013) 1884..1964, identical over 81 bp; the oldest of 30 exact deposits, all SEVA x28 vectors. It differs from the native TOL plasmid pWW0 (AJ344068, 56137..56217, reverse strand) at one base: part position 54 is T where pWW0 has A, so the XbaI site TCTAGA of pWW0 reads TCTAGT.",
+  "features": [
+    {
+      "name": "XylS distal site",
+      "type": "protein_bind",
+      "start": 10,
+      "end": 25,
+      "note": "XylS distal site, as the catalog part (15 bp, TGCAAGAAGCGGATA at -70/-56): box A TGCA and box B GGATA, one XylS monomer's site (Domínguez-Cuevas et al. 2010, Fig. 1).",
+      "role": "SO:0000057",
+      "papers": ["pmid:12023029", "pmid:7969028", "pmid:20363935"]
+    },
+    {
+      "name": "XylS proximal site",
+      "type": "protein_bind",
+      "start": 31,
+      "end": 46,
+      "note": "XylS proximal site, as the catalog part (15 bp, TGCAAAAAATGGCTA at -49/-35): box A TGCA and box B GGCTA, overlapping the -35; bound first by XylS (Domínguez-Cuevas et al. 2010, Fig. 1).",
+      "role": "SO:0000057",
+      "papers": ["pmid:12023029", "pmid:7969028", "pmid:20363935"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 67,
+      "end": 73,
+      "regulatory_class": "minus_10_signal",
+      "note": "TAGGCT, the -10 element defined by single mutants between -7 and -18 (Domínguez-Cuevas et al. 2005, PMID 16230361); recognised by RNA polymerase with sigma-32 or sigma-38.",
+      "role": "SO:0000175",
+      "papers": ["pmid:19201973"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "The activator XylS switches Pm on when a benzoate derivative such as m-toluate (3-methylbenzoate) is present.",
+      "value": {
+        "regulation": "inducible",
+        "inducer": "benzoate derivatives such as m-toluate (3-methylbenzoate)",
+        "activator": "XylS"
+      },
+      "paper": "pmid:28276630",
+      "quote": "XylS is a positively regulating transcription factor belonging to the AraC‐XylS family, and when activated by a benzoate‐derived inducer, it binds to an operator sequence and initiates transcription from the Pm promoter [...] 3‐methylbenzoate (m‐toluate)",
+      "section": "review; table of inducers",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "In Pseudomonas putida, a Pm-lacI fusion with an activator of the XylS type made Lac repressor when m-methylbenzoate was added, which shut off a lac-controlled promoter.",
+      "value": {
+        "hosts": ["Pseudomonas putida KT2440"]
+      },
+      "paper": "pmid:8285679",
+      "quote": "In the presence of a XylS effector, such as m-methylbenzoate, the LacI protein is synthesized, preventing the expression of the killing function.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "m-Toluate switches it on by activating XylS, which binds a region upstream of the promoter.",
+      "value": {
+        "inducer": "m-toluate",
+        "activator": "XylS",
+        "mode": "activation",
+        "host": "Zymomonas mobilis"
+      },
+      "paper": "pmid:42098833",
+      "quote": "A shows induction via m-toluate (m-Tol), activating XylS, which binds to a region upstream of Pm.",
+      "section": "figure legend",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": [
+    "pmid:28276630",
+    "pmid:9023917",
+    "pmid:12023029",
+    "pmid:7969028",
+    "pmid:20363935",
+    "pmid:19201973",
+    "pmid:10096078",
+    "pmid:23180763",
+    "pmid:16230361",
+    "pmid:8285679",
+    "pmid:42098833",
+    "pmid:18296514"
+  ],
+  "bibliography": {
+    "pmid:28276630": {
+      "authors": "Gawin A, Valla S, Brautaset T",
+      "title": "The XylS/Pm regulator/promoter system and its use in fundamental studies of bacterial gene expression, recombinant protein production and metabolic engineering.",
+      "journal": "Microb Biotechnol. 2017;10(4):702-718",
+      "doi": "10.1111/1751-7915.12701"
+    },
+    "pmid:9023917": {
+      "authors": "Blatny JM, Brautaset T, Winther-Larsen HC, Haugan K, Valla S",
+      "title": "Construction and use of a versatile set of broad-host-range cloning and expression vectors based on the RK2 replicon.",
+      "journal": "Appl Environ Microbiol. 1997;63(2):370-9",
+      "doi": "10.1128/aem.63.2.370-379.1997"
+    },
+    "pmid:12023029": {
+      "authors": "González-Pérez MM, Marqués S, Domínguez-Cuevas P, Ramos JL",
+      "title": "XylS activator and RNA polymerase binding sites at the Pm promoter overlap.",
+      "journal": "FEBS Lett. 2002;519(1-3):117-22",
+      "doi": "10.1016/s0014-5793(02)02730-8"
+    },
+    "pmid:7969028": {
+      "authors": "Kessler B, Timmis KN, de Lorenzo V",
+      "title": "The organization of the Pm promoter of the TOL plasmid reflects the structure of its cognate activator protein XylS",
+      "journal": "Molecular and General Genetics, 1994;244(6):596-605",
+      "doi": "10.1007/bf00282749"
+    },
+    "pmid:20363935": {
+      "authors": "Domínguez-Cuevas P, Ramos JL, Marqués S",
+      "title": "Sequential XylS-CTD binding to the Pm promoter induces DNA bending prior to activation.",
+      "journal": "J Bacteriol. 2010;192(11):2682-90",
+      "doi": "10.1128/jb.00165-10"
+    },
+    "pmid:19201973": {
+      "authors": "Bakke I, Berg L, Aune TE, Brautaset T, Sletta H, Tøndervik A, et al.",
+      "title": "Random mutagenesis of the PM promoter as a powerful strategy for improvement of recombinant-gene expression.",
+      "journal": "Appl Environ Microbiol. 2009;75(7):2002-11",
+      "doi": "10.1128/aem.02315-08"
+    },
+    "pmid:10096078": {
+      "authors": "Marqués S, Manzanera M, González-Pérez MM, Gallegos MT, Ramos JL",
+      "title": "The XylS-dependent Pm promoter is transcribed in vivo by RNA polymerase with sigma 32 or sigma 38 depending on the growth phase",
+      "journal": "Molecular Microbiology, 1999;31(4):1105-1113",
+      "doi": "10.1046/j.1365-2958.1999.01249.x"
+    },
+    "pmid:23180763": {
+      "authors": "Silva-Rocha R, Martínez-García E, Calles B, Chavarría M, Arce-Rodríguez A, de Las Heras A, Páez-Espino AD, Durante-Rodríguez G, Kim J, Nikel PI, Platero R, de Lorenzo V",
+      "title": "The Standard European Vector Architecture (SEVA): a coherent platform for the analysis and deployment of complex prokaryotic phenotypes.",
+      "journal": "Nucleic Acids Res. 2013;41(Database issue):D666-75",
+      "doi": "10.1093/nar/gks1119"
+    },
+    "pmid:16230361": {
+      "authors": "Domínguez-Cuevas P, Marín P, Ramos JL, Marqués S",
+      "title": "RNA polymerase holoenzymes can share a single transcription start site for the Pm promoter. Critical nucleotides in the -7 to -18 region are needed to select between RNA polymerase with sigma38 or sigma32.",
+      "journal": "J Biol Chem. 2005;280(50):41315-23",
+      "doi": "10.1074/jbc.m505415200"
+    },
+    "pmid:8285679": {
+      "authors": "Jensen LB, Ramos JL, Kaneva Z, Molin S",
+      "title": "A substrate-dependent biological containment system for Pseudomonas putida based on the Escherichia coli gef gene.",
+      "journal": "Appl Environ Microbiol. 1993;59(11):3713-7",
+      "doi": "10.1128/aem.59.11.3713-3717.1993"
+    },
+    "pmid:42098833": {
+      "authors": "Behrendt G",
+      "title": "Seven inducible promoters for Zymomonas mobilis.",
+      "journal": "Microb Cell Fact. 2026;25(1)",
+      "doi": "10.1186/s12934-026-03013-x"
+    },
+    "pmid:18296514": {
+      "authors": "Domínguez-Cuevas P, Marín P, Busby S, Ramos JL, Marqués S",
+      "title": "Roles of effectors in XylS-dependent transcription activation: intramolecular domain derepression and DNA binding.",
+      "journal": "J Bacteriol. 2008;190(9):3118-28",
+      "doi": "10.1128/jb.01784-07"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "2.0",
+  "slug": "ParsR",
+  "name": "ParsR",
+  "synonyms": ["ars promoter (E. coli)", "arsR promoter", "Pars"],
+  "description": "E. coli promoter switched on by arsenite, used in arsenic biosensors. The repressor ArsR, which E. coli has, holds it off until arsenite is there.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["ArsR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "CATTCGTTAAGTCATATATGTTTTTGACTTATCCGCTTCGAAGAGAGACACTACCTGCAAC",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 3648452..3648512, identical over 61 bp.",
+  "features": [
+    {
+      "name": "ArsR site",
+      "type": "protein_bind",
+      "start": 7,
+      "end": 31,
+      "note": "Binding site for ArsR. Core of the ArsR site; the protein covers 33 bases.",
+      "bound_moiety": "ArsR",
+      "regulated_by": ["ArsR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:8576202"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "induction",
+      "type": "inducer",
+      "says": "In Escherichia coli arsenite switches the operon on quickly, and ArsR holds it off.",
+      "value": {
+        "inducer": "sodium arsenite",
+        "repressor": "ArsR"
+      },
+      "paper": "pmid:8764681",
+      "quote": "the operon was rapidly induced by sodium arsenite and negatively regulated by the trans-acting arsR gene product",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "site",
+      "type": "sequence_feature",
+      "says": "ArsR covers 33 bases of the promoter, the -35 box included.",
+      "paper": "pmid:8576202",
+      "quote": "The specific binding site, as determined by DNase I footprint analysis, spans 33 nucleotides in the promoter region, including the putative -35 promoter element.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:8576202", "pmid:8764681"],
+  "bibliography": {
+    "pmid:8576202": {
+      "authors": "Xu C, Shi W, Rosen BP",
+      "title": "The chromosomal arsR gene of Escherichia coli encodes a trans-acting metalloregulatory protein.",
+      "journal": "J Biol Chem. 1996;271(5):2427-32",
+      "doi": "10.1074/jbc.271.5.2427"
+    },
+    "pmid:8764681": {
+      "authors": "Cai J, DuBow MS",
+      "title": "Expression of the Escherichia coli chromosomal ars operon.",
+      "journal": "Can J Microbiol. 1996;42(7):662-71",
+      "doi": "10.1139/m96-091"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": "2.0",
+  "slug": "RCaMP1h",
+  "name": "RCaMP1h",
+  "synonyms": ["RCaMP1h calcium indicator"],
+  "description": "Red calcium sensor used to follow the activity of neurons and other cells: its fluorescence rises when calcium binds. Blue light does not switch it, so it can be combined with channelrhodopsin. Its improved forms jRCaMP1a and jRCaMP1b are more sensitive.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["6xHis", "T7_tag", "Xpress_tag", "enterokinase_site", "M13_peptide", "Calmodulin_human"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted mRuby between the M13 calmodulin-binding peptide and calmodulin (Akerboom et al. 2013), behind an N-terminal His-tag, T7 tag and Xpress/enterokinase leader.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AGG76568.1", "GenBank:KC572547"],
+  "molecule": "protein",
+  "sequence": "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSAINTEMMYPADGGLRGYTHMALKVDGGGHLSCSFVTTYRSKKTVGNIKMPAIHYVSHRLERLEESDNEMFVVQREHAVAKFVGLGGGGGTGGSMNSLIKENMRMKVVLEGSVNGHQFKCTGEGEGNPYMGTQTMRIKVIEGGPLPFAFDILATSFMYGSRTFIKYPKGIPDFFKQSFPEGFTWERVTRYEDGGVITVMQDTSLEDGCLVYHVQVRGVNFPSNGAVMQKKTKGWEPTDSQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLIMMARKMKYTDSEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADSDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI AGG76568.1 (GenBank KC572547, red fluorescent calcium-binding protein RCaMP1h, the authors' own record), the whole 442 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 295,
+      "end": 442,
+      "note": "Calmodulin without its first residues, with the changes made to tune the sensor."
+    }
+  ],
+  "statements": [
+    {
+      "id": "no_photoswitching",
+      "type": "caveat",
+      "says": "RCaMP sensors do not switch in light, while R-GECO1 is strongly activated by blue and green light.",
+      "value": {
+        "photoswitching": false,
+        "compared_with": "R-GECO1"
+      },
+      "paper": "pmid:23459413",
+      "quote": "R-GECO1 displays higher Ca(2+) affinity and larger dynamic range than RCaMP, but exhibits significant photoactivation with blue and green light, suggesting that integrated channelrhodopsin-based optogenetics using R-GECO1 may be subject to artifact.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "neurons",
+      "type": "detection",
+      "says": "RCaMP1f and RCaMP1h were about twice as bright in cultured rat neurons as the other RCaMP sensors.",
+      "value": {
+        "host": "mammalian",
+        "cells": "cultured rat hippocampal neurons"
+      },
+      "paper": "pmid:23459413",
+      "quote": "RCaMP1f and RCaMP1h were approximately twice as bright in cultured neurons as the other RCaMPs, and displayed almost identical ΔF/F and SNR.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "localization",
+      "type": "caveat",
+      "says": "RCaMP fills the nucleus as well as the cytoplasm. A nuclear export signal in front restricts it to the cytoplasm.",
+      "value": {
+        "cells": "HEK293 and neurons"
+      },
+      "paper": "pmid:23459413",
+      "quote": "In both HEK293 cells and neurons, the RCaMP and R-GECO1 sensors were expressed in both the cytoplasm and nucleus",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "successors",
+      "type": "detection",
+      "says": "jRCaMP1a and jRCaMP1b were made from RCaMP1h and are much more sensitive.",
+      "value": {
+        "more_sensitive": ["jRCaMP1a", "jRCaMP1b"]
+      },
+      "paper": "pmid:27011354",
+      "quote": "jRCaMP1a and jRCaMP1b exhibited large improvements in sensitivity over their parent indicator, RCaMP1h",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:23459413", "pmid:27011354"],
+  "bibliography": {
+    "pmid:23459413": {
+      "authors": "Akerboom J, Carreras Calderón N, Tian L, Wabnig S, Prigge M, Tolö J, Gordus A, Orger MB, Severi KE, Macklin JJ, Patel R, Pulver SR, Wardill TJ, Fischer E, Schüler C, Chen TW, Sarkisyan KS, Marvin JS, Bargmann CI, Kim DS, Kügler S, Lagnado L, Hegemann P, Gottschalk A, Schreiter ER, Looger LL",
+      "title": "Genetically encoded calcium indicators for multi-color neural activity imaging and combination with optogenetics.",
+      "journal": "Front Mol Neurosci. 2013;6:2",
+      "doi": "10.3389/fnmol.2013.00002"
+    },
+    "pmid:27011354": {
+      "authors": "Dana H, Mohar B, Sun Y, Narayan S, Gordus A, Hasseman JP, Tsegaye G, Holt GT, Hu A, Walpita D, Patel R, Macklin JJ, Bargmann CI, Ahrens MB, Schreiter ER, Jayaraman V, Looger LL, Svoboda K, Kim DS",
+      "title": "Sensitive red protein calcium indicators for imaging neural activity.",
+      "journal": "Elife. 2016;5",
+      "doi": "10.7554/elife.12727"
+    }
+  }
+}

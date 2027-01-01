@@ -1,0 +1,93 @@
+{
+  "format": "2.0",
+  "slug": "ASV_deg_tag",
+  "name": "ASV deg tag",
+  "synonyms": ["ASV degradation tag", "ssrA(ASV) tag", "ssrA ASV"],
+  "description": "Degradation tag for bacteria: a variant of the E. coli ssrA tag that ends in ASV instead of LAA. At the C-terminus of a protein such as GFP it makes the cell's proteases destroy it, so the signal follows changes in expression. In E. coli it acts more slowly than the LAA, LVA and AAV endings.",
+  "type": "degron",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "variant_of": ["LAA_deg_tag"]
+  },
+  "genbank_type": "protein_domain",
+  "role": "SO:0000417",
+  "records": ["GenBank:AF286459"],
+  "variant_rationale": "A designed variant of the ssrA tag; its last residues are the point of the part.",
+  "molecule": "protein",
+  "sequence": "AANDENYAASV",
+  "sequence_source": "GenBank AF286459 (promoter-probe vector pPROBE-gfp[ASV]; Miller et al. 2000) protein AAG29478.1, its last 11 residues, identical over 11 aa.",
+  "features": [
+    {
+      "name": "A9 (L in LAA deg tag)",
+      "type": "misc_feature",
+      "start": 8,
+      "end": 9,
+      "note": "Ala here, Leu in LAA deg tag."
+    },
+    {
+      "name": "S10 (A in LAA deg tag)",
+      "type": "misc_feature",
+      "start": 9,
+      "end": 10,
+      "note": "Ser here, Ala in LAA deg tag."
+    },
+    {
+      "name": "V11 (A in LAA deg tag)",
+      "type": "misc_feature",
+      "start": 10,
+      "end": 11,
+      "note": "Val here, Ala in LAA deg tag."
+    }
+  ],
+  "statements": [
+    {
+      "id": "gfp_half_life",
+      "type": "application",
+      "says": "GFP carrying the ASV tag had a half-life of about 110 min in E. coli.",
+      "value": {
+        "half_life": "about 110 min",
+        "protein": "GFPmut3*",
+        "host": "E. coli"
+      },
+      "paper": "pmid:9603842",
+      "quote": "Gfp(AAV) and Gfp(ASV) appear to have half-lives of approximately 60 and 110 min, respectively",
+      "section": "Results",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "In Pseudomonas putida, GFP with the ASV tag had a half-life of about 190 min at 30 °C, against about 110 min in E. coli at 37 °C.",
+      "value": {
+        "hosts": ["Pseudomonas putida"],
+        "half_life": "about 190 min",
+        "half_life_E_coli": "about 110 min"
+      },
+      "paper": "pmid:9603842",
+      "quote": "Gfp(LAA), Gfp(AAV), and Gfp(ASV), all displayed similar degradation rates of -0.0037 min-1 (corresponding to a half-life of approximately 190 min) [...] Gfp(AAV) and Gfp(ASV) appear to have half-lives of approximately 60 and 110 min, respectively",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:9603842", "pmid:11059491"],
+  "bibliography": {
+    "pmid:9603842": {
+      "authors": "Andersen JB, Sternberg C, Poulsen LK, Bjorn SP, Givskov M, Molin S",
+      "title": "New unstable variants of green fluorescent protein for studies of transient gene expression in bacteria.",
+      "journal": "Appl Environ Microbiol. 1998;64(6):2240-6",
+      "doi": "10.1128/aem.64.6.2240-2246.1998"
+    },
+    "pmid:11059491": {
+      "authors": "Miller WG, Leveau JH, Lindow SE",
+      "title": "Improved gfp and inaZ broad-host-range promoter-probe vectors.",
+      "journal": "Mol Plant Microbe Interact. 2000;13(11):1243-50",
+      "doi": "10.1094/mpmi.2000.13.11.1243"
+    }
+  }
+}

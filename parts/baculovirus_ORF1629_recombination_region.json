@@ -1,0 +1,90 @@
+{
+  "format": "2.0",
+  "slug": "baculovirus_ORF1629_recombination_region",
+  "name": "ORF1629 recombination region (baculovirus)",
+  "synonyms": [
+    "baculovirus ORF1629 recombination region",
+    "baculovirus recombination region (ORF1629)",
+    "ORF1629",
+    "AcMNPV polyhedrin downstream flank"
+  ],
+  "description": "One of the two homology arms of baculovirus transfer vectors, on the far side of your gene. It holds the end of ORF1629, a gene the virus needs. With viral DNA cut to lack this end, only viruses that recombined with the vector grow well.",
+  "type": "recombination_site",
+  "subtypes": ["homology_arm"],
+  "hosts": ["insect"],
+  "links": {
+    "component": ["polyhedrin_3_UTR"],
+    "cognate": ["baculovirus_lef2_ORF603_recombination_region"]
+  },
+  "genbank_type": "misc_recomb",
+  "note": "Region of the AcMNPV genome downstream of polyhedrin: the end of the polyhedrin gene and, on the other strand, the 3' part of ORF1629 (protein p78/83). Other transfer vectors carry a longer piece.",
+  "role": "SO:0000298",
+  "records": ["GenBank:EF372394"],
+  "molecule": "DNA",
+  "sequence": "GGAGGAAATTCTCCTTGAAGTTTCCCTGGTGTTCAAAGTAAAGGAGTTTGCACCAGACGCACCTCTGTTCACTGGTCCGGCGTATTAAAACACGATACATTGTTATTAGTACATTTATTAAGCGCTAGATTCTGTGCGTTGTTGATTTACAGACAATTGTTGTACGTATTTTAATAATTCATTAAATTTATAATCTTTAGGGTGGTATGTTAGAGCGAAAATCAAATGATTTTCAGCGTCTTTATATCTGAATTTAAATATTAAATCCTCAATAGATTTGTAAAATAGGTTTCGATTAGTTTCAAACAAGGGTTGTTTTTCCGAACCGATGGCTGGACTATCTAATGGATTTTCGCTCAACGCCACAAAACTTGCCAAATCTTGTAGCAGCAATCTAGCTTTGTCGATATTCGTTTGTGTTTTGTTTTGTAATAAAGGTTCGACGTCGTTCAAAATATTATGCGCTTTTGTATTTCTTTCATCACTGTCGTTAGTGTACAATTGACTCGACGTAAACACGTTAAATAGAGCTTGGACATATTTAACATCGGGCGTGTTAGCTTTATTAGGCCGATTATCGTCGTCGTCCCAACCCTCGTCGTTAGAAGTTGCTTCCGAAGACGATTTTGCCATAGCCACACGACGCCTATTAATTGTGTCGGCTAACACGTCCGCGATCAAATTTGTAGTTGAGCTTTTTGGAATT",
+  "sequence_source": "GenBank EF372394 (expression vector pOPING, 2007) 3157..3862, identical over 706 bp; NC_001623 (AcMNPV) 5170..5875 differs at one base.",
+  "features": [
+    {
+      "name": "polyhedrin 3' UTR",
+      "type": "misc_feature",
+      "start": 88,
+      "end": 461,
+      "note": "The part polyhedrin 3' UTR, in the direction of polyhedrin.",
+      "role": "SO:0000205"
+    },
+    {
+      "name": "3' part of ORF1629",
+      "type": "misc_feature",
+      "start": 117,
+      "end": 706,
+      "strand": -1,
+      "note": "End of the coding sequence, read on the opposite strand; the start of the gene lies beyond this region."
+    }
+  ],
+  "statements": [
+    {
+      "id": "rescue",
+      "type": "application",
+      "says": "Recombination with the vector repairs the essential gene next to polyhedrin, so recombinant viruses have the advantage.",
+      "value": {
+        "selects": "recombinant virus"
+      },
+      "paper": "pmid:8512707",
+      "quote": "recombination between a transfer vector and the restricted viral DNA can restore the integrity of the essential gene",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "product",
+      "type": "origin",
+      "says": "ORF1629 encodes a phosphoprotein of the viral nucleocapsid.",
+      "value": {
+        "protein": "p78/83"
+      },
+      "paper": "pmid:8371345",
+      "quote": "encodes a nucleocapsid-associated phosphoprotein",
+      "section": "title",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:8512707", "pmid:8371345"],
+  "bibliography": {
+    "pmid:8512707": {
+      "authors": "Kitts PA, Possee RD",
+      "title": "A method for producing recombinant baculovirus expression vectors at high frequency.",
+      "journal": "Biotechniques. 1993;14(5):810-7"
+    },
+    "pmid:8371345": {
+      "authors": "Vialard JE, Richardson CD",
+      "title": "The 1,629-nucleotide open reading frame located downstream of the Autographa californica nuclear polyhedrosis virus polyhedrin gene encodes a nucleocapsid-associated phosphoprotein.",
+      "journal": "J Virol. 1993;67(10):5859-66",
+      "doi": "10.1128/jvi.67.10.5859-5866.1993"
+    }
+  }
+}

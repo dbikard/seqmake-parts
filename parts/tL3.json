@@ -1,0 +1,71 @@
+{
+  "format": "2.0",
+  "slug": "tL3",
+  "name": "tL3",
+  "synonyms": ["tL3", "tL3 terminator", "lambda tL3 terminator", "λ tL3 terminator"],
+  "description": "Transcription terminator from phage lambda that works without the Rho factor. It is found in pKD13, the template plasmid for deleting E. coli genes with PCR products, and in the CRIM plasmids.",
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "genbank_type": "terminator",
+  "note": "Terminator of the major leftward (pL) operon, just downstream of exo: from the exo stop codon to the mapped termination point, with a GC-rich hairpin (8 bp stem, 5 nt loop) followed by the sequence of the CCUUUCU 3' end.",
+  "role": "SO:0000141",
+  "records": ["GenBank:J02459", "GenBank:AY048744"],
+  "molecule": "DNA",
+  "sequence": "CGCATCCTCACGATAATATCCGGGTAGGCGCAATCACTTTCGTCTCTACTCCGTTACAAAGCGAGGCTGGGTATTTCCCGGCCTTTCT",
+  "sequence_source": "AY048744 (template plasmid pKD13; Datsenko & Wanner 2000) 1386..1473, identical over 88 bp, the 2 bp absent from the lambda reference included; the oldest of 86 exact deposits (pKD13 and the CRIM plasmids among them).",
+  "closest_deposit": "Bacteriophage lambda tL3; lambda (J02459 / NC_001416) 31262-31347, complement, plus 2 bp (part 43-44) not in the lambda reference but present in pKD13 (GenBank AY048744 1386..1473, identical to the part over all 88 bp). The 3' end is base 31262, where NC_001416 ends the tL3-terminated pL mRNA.",
+  "features": [
+    {
+      "name": "tL3 hairpin",
+      "type": "stem_loop",
+      "start": 63,
+      "end": 84,
+      "note": "GC-rich hairpin of tL3: two 8-bp arms (AGGCUGGG / CCCGGCCU, one G-U pair) around a 5-nt loop (UAUUU), as described by Luk & Szybalski 1982 (\"2X8-bp symmetry ... with a 5-bp intervening loop\"). Arms located on the sequence by that description.",
+      "role": "SO:0000313",
+      "papers": ["pmid:6213446"]
+    },
+    {
+      "name": "tL3 3' end (CCUUUCU)",
+      "type": "misc_feature",
+      "start": 81,
+      "end": 88,
+      "note": "Pyrimidine-rich tract transcribed into the CCUUUCU-OH 3' end of the terminated RNA; the termination point follows the last U (S1-mapped, Luk & Szybalski 1982). It overlaps the hairpin's second arm by 3 bp.",
+      "role": "SO:0000110",
+      "papers": ["pmid:6213446"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "boundaries__v2",
+      "type": "sequence_feature",
+      "says": "The part ends at the tL3 termination point, just after the last U of the CCUUUCU 3' end of the RNA, as mapped with S1 nuclease.",
+      "value": {
+        "end": "termination point (S1-mapped)",
+        "rna_3_end": "CCUUUCU"
+      },
+      "paper": "pmid:6213446",
+      "quote": "a sequence transcribed into the pyrimidine-rich CCUUUCU-OH 3' terminus of the RNA. The termination point that follows the last U was determined by the S1 mapping technique.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:6213446", "pmid:10829079"],
+  "bibliography": {
+    "pmid:6213446": {
+      "authors": "Luk KC, Szybalski W",
+      "title": "Transcription termination: sequence and function of the rho-independent tL3 terminator in the major leftward operon of bacteriophage lambda.",
+      "journal": "Gene. 1982;17(3):247-58",
+      "doi": "10.1016/0378-1119(82)90140-8"
+    },
+    "pmid:10829079": {
+      "authors": "Datsenko KA, Wanner BL",
+      "title": "One-step inactivation of chromosomal genes in Escherichia coli K-12 using PCR products.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(12):6640-5",
+      "doi": "10.1073/pnas.120163297"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format": "2.0",
+  "slug": "EFS_vector_form",
+  "name": "EFS (vector form)",
+  "description": "Short version of the human EF1a promoter, without the intron, for constitutive expression in mammalian cells. This is the form most vectors carry; it differs from the natural human sequence, EFS, by a single base.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["EFS"],
+    "sub_region_of": ["EF1a_lentiGuide"]
+  },
+  "genbank_type": "promoter",
+  "note": "EF1a bases 1-231 with T for A at position 79, upstream of the TATA box.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MW560964"],
+  "molecule": "DNA",
+  "sequence": "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGATCCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG",
+  "sequence_source": "MW560964 (expression vector RFP; 2021, the oldest exact GenBank deposit) 2630..2860, identical over 231 bp; it differs from EFS at one position (T for A at 79).",
+  "features": [
+    {
+      "name": "TATA box",
+      "type": "regulatory",
+      "start": 168,
+      "end": 175,
+      "regulatory_class": "TATA_box",
+      "note": "TATA box, J04617 546..552 as the record annotates it; Uetsuki et al. 1989 find a TATA box 24 bp upstream of the transcription start.",
+      "papers": ["pmid:2564392"]
+    },
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 198,
+      "end": 199,
+      "note": "Transcription start, a C residue (J04617 576, the record's primary transcript start; Uetsuki et al. 1989).",
+      "role": "SO:0000315",
+      "papers": ["pmid:2564392"]
+    },
+    {
+      "name": "exon 1",
+      "type": "exon",
+      "start": 198,
+      "end": 231,
+      "note": "The 33 bp first, non-coding exon (Uetsuki et al. 1989).",
+      "role": "SO:0000147",
+      "papers": ["pmid:2564392"]
+    },
+    {
+      "name": "base T79 (A in EFS)",
+      "type": "misc_feature",
+      "start": 78,
+      "end": 79,
+      "note": "T here, A in EFS."
+    }
+  ],
+  "statements": [
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "Used as a constitutive promoter in human T cells.",
+      "value": {
+        "host": "Homo sapiens (T cells)"
+      },
+      "paper": "pmid:35316028",
+      "quote": "In this module, the constitutive EFS promoter drives the expression of truncated CD271 (tCD271) to mark transduced cells.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:2564392", "pmid:2210382", "pmid:35316028"],
+  "bibliography": {
+    "pmid:2564392": {
+      "authors": "Uetsuki T, Naito A, Nagata S, Kaziro Y",
+      "title": "Isolation and characterization of the human chromosomal gene for polypeptide chain elongation factor-1 alpha.",
+      "journal": "J Biol Chem. 1989;264(10):5791-8",
+      "doi": "10.1016/s0021-9258(18)83619-5"
+    },
+    "pmid:2210382": {
+      "authors": "Kim DW, Uetsuki T, Kaziro Y, Yamaguchi N, Sugano S",
+      "title": "Use of the human elongation factor 1 alpha promoter as a versatile and efficient expression system.",
+      "journal": "Gene. 1990;91(2):217-23",
+      "doi": "10.1016/0378-1119(90)90091-5"
+    },
+    "pmid:35316028": {
+      "authors": "Guo T, Ma D, Lu TK",
+      "title": "Sense-and-Respond Payload Delivery Using a Novel Antigen-Inducible Promoter Improves Suboptimal CAR-T Activation.",
+      "journal": "ACS Synth Biol. 2022;11(4):1440-1453",
+      "doi": "10.1021/acssynbio.1c00236"
+    }
+  }
+}

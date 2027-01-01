@@ -1,0 +1,68 @@
+{
+  "format": "2.0",
+  "slug": "GAL7_promoter",
+  "name": "GAL7 promoter",
+  "synonyms": ["pGAL7", "PGAL7", "GAL7p"],
+  "description": "Promoter for budding yeast, from the GAL7 gene of the galactose cluster. Galactose switches it on and glucose represses it. The yeast protein GAL4 activates it.",
+  "type": "promoter",
+  "hosts": ["s_cerevisiae"],
+  "links": {
+    "regulated_by": ["GAL4"]
+  },
+  "genbank_type": "promoter",
+  "note": "The 361 bases upstream of the GAL7 start codon. The upstream end is where vectors cut it, not a mapped boundary.",
+  "role": "SO:0000167",
+  "records": ["GenBank:KM216416", "GenBank:MT321296"],
+  "papers": ["pmid:9707436"],
+  "molecule": "DNA",
+  "sequence": "AAGTAGAGGGGGTAATTTTTCCCCTTTATTTTGTTCATACATTCTTAAATTGCTTTGCCTCTCCTTTTGGAAAGCTATACTTCGGAGCACTGTTGAGCGAAGGCTCATTAGATATATTTTCTGTCATTTTCCTTAACCCAAAAATAAGGGAAAGGGTCCAAAAAGCGCTCGGACAACTGTTGACCGTGATCCGAAGGACTGGCTATACAGTGTTCACAAAATAGCCAAGCTGAAAATAATGTGTAGCTATGTTCAGTTAGTTTGGCTAGCAAAGATATAAAAGCAGGTCGGAAATATTTATGGGCATTATTATGCAGAGCATCAACATGATAAAAAAAAACAGTTGAATATTCCCTCAAAA",
+  "sequence_source": "GenBank KM216416 2000..2360, identical over 361 bp. The same bases are in GenBank MT321296 9225..9585, Addgene plasmid 184976 1918..2278. Also identical to the S. cerevisiae S288C genome, NC_001134.8 complement(275528..275888), ending just before the start codon of GAL7.",
+  "statements": [
+    {
+      "id": "galactose",
+      "type": "inducer",
+      "says": "The GAL genes, GAL7 among them, are activated to high levels by galactose.",
+      "value": {
+        "inducer": "galactose"
+      },
+      "paper": "pmid:9707436",
+      "quote": "Both genes are part of the galactose (GAL) gene cluster which is transcriptionally activated to high levels in the presence of galactose.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In budding yeast, GAL4 activates GAL7, and two sequences upstream of the gene appear to be where it acts.",
+      "value": {
+        "activator": "GAL4"
+      },
+      "paper": "pmid:3023825",
+      "quote": "Analysis with host regulatory mutants delta gal14 and delta gal180 suggests that these sequences are the site at which the GAL4 product exerts its action to activate the GAL7 gene.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:9707436", "pmid:3023825"],
+  "bibliography": {
+    "pmid:9707436": {
+      "authors": "Greger IH, Proudfoot NJ",
+      "title": "Poly(A) signals control both transcriptional termination and initiation between the tandem GAL10 and GAL7 genes of Saccharomyces cerevisiae.",
+      "journal": "EMBO J. 1998;17(16):4771-9",
+      "doi": "10.1093/emboj/17.16.4771"
+    },
+    "pmid:3023825": {
+      "authors": "Tajima M, Nogi Y, Fukasawa T",
+      "title": "Duplicate upstream activating sequences in the promoter region of the Saccharomyces cerevisiae GAL7 gene.",
+      "journal": "Mol Cell Biol. 1986;6(1):246-56",
+      "doi": "10.1128/mcb.6.1.246-256.1986"
+    }
+  }
+}

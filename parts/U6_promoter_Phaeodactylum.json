@@ -1,0 +1,98 @@
+{
+  "format": "2.0",
+  "slug": "U6_promoter_Phaeodactylum",
+  "name": "U6 promoter (Phaeodactylum)",
+  "synonyms": ["P. tricornutum U6 snRNA promoter", "Phaeodactylum tricornutum U6 promoter"],
+  "description": "Promoter of the diatom Phaeodactylum tricornutum, used there to make CRISPR guide RNAs. Transcription starts two bases before its end. In a test on one gene, guides that start at that point edited far better than guides that start two bases later.",
+  "type": "promoter",
+  "genbank_type": "promoter",
+  "note": "The end is the one annotated in MH143578. Nymark et al. 2016 and GenBank PV959483 give one more base, a G. The last two bases here, GA, are already transcribed: base 278 is the start mapped by 5' RACE.",
+  "role": "SO:0000167",
+  "records": ["GenBank:MH143578.1"],
+  "papers": ["pmid:27108533", "pmid:29928285", "pmid:42308031"],
+  "molecule": "DNA",
+  "sequence": "GTTGGCTCGGAAGTTGGTGTTGACGGTGAGCTGGAAATTGGTTGTCGGTCACTGCTAGCGAGAAGAAAACGGAGGACAGAAGGAAGTGAAACTCGGTTCGTTCTCGACAGCCTCACTGTCAATATGCTCATTTTCAATCCTTAGCGCTTTTAATGTCGAATTGACGGTAAATTGAATAGGATCTATAATATCTACAAGGTACTTTGACACGCCAAGTATTCATTGTTAGTCAACAATATTTTAGAGCTTTATAAGGTCAAAAAACACCTTCAAAGTCGA",
+  "sequence_source": "GenBank MH143578 (shuttle vector ptCC9) 5010..5288, identical over 279 bp. Same bases in CM000611.1 (P. tricornutum chromosome 8) complement(239708..239986), PV959482 8111..8389 and PV959483 7486..7764. The ends are those annotated in MH143578.",
+  "features": [
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 277,
+      "end": 278,
+      "evidence": "experimental",
+      "note": "Transcription start of the native U6 gene, mapped by 5' RACE (Extended Data Fig. 1b of the preprint).",
+      "role": "SO:0000315",
+      "papers": ["pmid:42308031", "doi:10.1101/2025.09.15.676419"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "guide_rna",
+      "type": "application",
+      "says": "Used to express the single guide RNA for CRISPR/Cas9 gene editing in Phaeodactylum tricornutum.",
+      "paper": "pmid:27108533",
+      "quote": "the single guide RNA (sgRNA) was under control of the P. tricornutum U6 promoter",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "transcription_start",
+      "type": "sequence_feature",
+      "says": "In Phaeodactylum tricornutum, transcription starts two bases before the end of this sequence, not at the site used earlier for guide RNAs.",
+      "paper": "pmid:42308031",
+      "quote": "we identified the start site of the native P. tricornutum U6 promoter (+1) using 5’-RACE and showed that it is different than the +3 site previously used for sgRNA expression in P. tricornutum",
+      "section": "full text",
+      "figure": "SI Appendix, Fig. S1B",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "guide_position",
+      "type": "caveat",
+      "says": "With guides against the ZEP1 gene, starting the guide RNA at the native start gave about 80% of colonies partly or fully edited, against under 5% two bases later.",
+      "paper": "pmid:42308031",
+      "quote": "sgRNA expression using the native U6 start site (+1) drastically increased gene editing efficiency, resulting in ~80% of colonies with partial or complete disruption of ZEP1 compared to <5% using the previously annotated +3 site",
+      "section": "full text",
+      "figure": "Fig. 1B",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-29"
+    }
+  ],
+  "references": ["pmid:27108533", "pmid:29928285", "pmid:42308031", "doi:10.1101/2025.09.15.676419"],
+  "bibliography": {
+    "pmid:27108533": {
+      "authors": "Nymark M, Sharma AK, Sparstad T, Bones AM, Winge P",
+      "title": "A CRISPR/Cas9 system adapted for gene editing in marine algae.",
+      "journal": "Sci Rep. 2016;6:24951",
+      "doi": "10.1038/srep24951"
+    },
+    "pmid:29928285": {
+      "authors": "Stukenberg D, Zauner S, Dell'Aquila G, Maier UG",
+      "title": "Optimizing CRISPR/Cas9 for the Diatom Phaeodactylum tricornutum.",
+      "journal": "Front Plant Sci. 2018;9:740",
+      "doi": "10.3389/fpls.2018.00740"
+    },
+    "pmid:42308031": {
+      "authors": "Doenier J, Tolleter D, Frail S, Finazzi G, Burlacot A, Yeh E",
+      "title": "A genome-wide CRISPR screen reveals how diatoms thrive in dynamic light.",
+      "journal": "Proc Natl Acad Sci U S A. 2026;123(25):e2532811123",
+      "doi": "10.1073/pnas.2532811123"
+    },
+    "doi:10.1101/2025.09.15.676419": {
+      "authors": "Doenier J, Tolleter D, Frail S, Finazzi G, Burlacot A, Yeh E",
+      "title": "A genome-wide CRISPR screen reveals how diatoms thrive in dynamic light.",
+      "journal": "bioRxiv 2025 (preprint)",
+      "doi": "10.1101/2025.09.15.676419"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format": "2.0",
+  "slug": "PA1lacO-1",
+  "name": "PA1lacO-1",
+  "synonyms": [
+    "PA1lacO-1 promoter",
+    "PA1/lacO-1",
+    "PA1lacO1",
+    "A1/lacO-1 promoter",
+    "PA1/04/03",
+    "PA1/O4/O3",
+    "PA1-04/03",
+    "PA1_04_03"
+  ],
+  "description": "IPTG-inducible promoter for bacteria, made from the A1 promoter of phage T7 and two lac operators. The lac repressor LacI must be present to keep it off until you add IPTG. Some vectors call it PA1/04/03.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas"],
+  "links": {
+    "component": ["lacO"],
+    "regulated_by": ["lacI"]
+  },
+  "genbank_type": "promoter",
+  "note": "Coliphage T7 A1 promoter (-35 TTGACT, -10 GATACT) carrying two lac operators, one in the -35/-10 spacer (lacO with a2c and t21g at its outer bases) and one downstream of the -10 (lacO, the 21 bp O1); LacI binds both, IPTG relieves repression. The same 84 bp are annotated as PA1/04/03 in the mini-Tn7 vector DQ493878.",
+  "records": ["GenBank:U66310"],
+  "papers": ["pmid:9092630", "pmid:8285679"],
+  "molecule": "DNA",
+  "sequence": "AAAATTTATCAAAAAGAGTGTTGACTTGTGAGCGGATAACAATGATACTTAGATTCAATTGTGAGCGGATAACAATTTCACACA",
+  "sequence_source": "U66310 (Expression vector pZE1PA1lacO-1 luc, complete sequence; Lutz et al. 1997) 7..90, identical over 84 bp. The same 84 bp is in the vectors that label it 'PA1/04/03 promoter', e.g. the mini-Tn7 delivery vectors DQ493878 (2006) and pKJK5::csg OP921802.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 20,
+      "end": 26,
+      "regulatory_class": "minus_35_signal",
+      "note": "T7 A1 promoter -35 hexamer TTGACT, one base from the sigma-70 consensus TTGACA.",
+      "role": "SO:0000176",
+      "papers": ["pmid:9092630"]
+    },
+    {
+      "name": "lacO (PA1lacO-1 form)",
+      "type": "protein_bind",
+      "start": 23,
+      "end": 44,
+      "note": "lac operator O1 (catalog part lacO) with a2c and t21g at its outer bases, in the -35/-10 spacer; the 17 bp core is intact.",
+      "role": "SO:0000057",
+      "papers": ["pmid:9092630"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 43,
+      "end": 49,
+      "regulatory_class": "minus_10_signal",
+      "note": "T7 A1 promoter -10 hexamer GATACT.",
+      "role": "SO:0000175",
+      "papers": ["pmid:9092630"]
+    },
+    {
+      "name": "lacO",
+      "type": "protein_bind",
+      "start": 56,
+      "end": 77,
+      "note": "lac operator O1, as the catalog part lacO (21 bp), downstream of the -10.",
+      "role": "SO:0000057",
+      "papers": ["pmid:9092630"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Adding 1 mM IPTG switches it on strongly; without IPTG the repressor LacI keeps it low.",
+      "value": {
+        "inducer": "IPTG",
+        "concentration": "1 mM",
+        "host": "Escherichia coli",
+        "repressor": "LacI",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:24467947",
+      "quote": "in 96-well plates supplemented with relevant antibiotics and 0 mM or 1 mM IPTG, for non-induced and induced conditions, respectively. [...] PA1lacO-1, which contains a core and a proximal lacO, displays strong repression yet highly inducible expression",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "In Pseudomonas putida, production of LacI prevented the expression of a gene placed behind this promoter (called PA1-04/03 there).",
+      "value": {
+        "regulation": "repressible",
+        "repressor": "LacI",
+        "host": "Pseudomonas putida"
+      },
+      "paper": "pmid:8285679",
+      "quote": "One element carries a fusion between a synthetic lac promoter (PA1-04/03) and the gef gene, which encodes a killing function. [...] the LacI protein is synthesized, preventing the expression of the killing function. In the absence of effectors, expression of the PA1-04/03::gef cassette is no longer prevented and a high rate of cell killing is observed.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:9092630", "pmid:3057497", "pmid:8285679", "pmid:24467947"],
+  "bibliography": {
+    "pmid:9092630": {
+      "authors": "Lutz R, Bujard H",
+      "title": "Independent and tight regulation of transcriptional units in Escherichia coli via the LacR/O, the TetR/O and AraC/I1-I2 regulatory elements.",
+      "journal": "Nucleic Acids Res. 1997;25(6):1203-10",
+      "doi": "10.1093/nar/25.6.1203"
+    },
+    "pmid:3057497": {
+      "authors": "Lanzer M, Bujard H",
+      "title": "Promoters largely determine the efficiency of repressor action.",
+      "journal": "Proc Natl Acad Sci U S A. 1988;85(23):8973-7",
+      "doi": "10.1073/pnas.85.23.8973"
+    },
+    "pmid:8285679": {
+      "authors": "Jensen LB, Ramos JL, Kaneva Z, Molin S",
+      "title": "A substrate-dependent biological containment system for Pseudomonas putida based on the Escherichia coli gef gene.",
+      "journal": "Appl Environ Microbiol. 1993;59(11):3713-7",
+      "doi": "10.1128/aem.59.11.3713-3717.1993"
+    },
+    "pmid:24467947": {
+      "authors": "Camsund D, Heidorn T, Lindblad P",
+      "title": "Design and analysis of LacI-repressed promoters and DNA-looping in a cyanobacterium.",
+      "journal": "J Biol Eng. 2014;8(1):4",
+      "doi": "10.1186/1754-1611-8-4"
+    }
+  }
+}

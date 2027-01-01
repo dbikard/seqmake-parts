@@ -1,0 +1,173 @@
+{
+  "format": "2.0",
+  "slug": "cpEGFP",
+  "name": "cpEGFP",
+  "synonyms": ["circularly permuted EGFP", "cpGFP", "circularly permuted GFP"],
+  "description": "Green fluorescent protein cut open beside its chromophore, with its old ends joined by a short linker. Sensors such as GCaMP and dLight place it between or inside other proteins, so that a change of their shape changes its brightness.",
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "EGFP from Asn149 to its end, the linker GGTGGS, then EGFP from its start to Asn144 (numbers of GFP); the four residues in between are missing. It has seven changes from EGFP. This is the form of GCaMP3, GCaMP6f and dLight; GCaMP6s has His at residue 18.",
+  "role": "SO:0000316",
+  "records": ["GenBank:HM143847.1"],
+  "molecule": "protein",
+  "sequence": "NVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYN",
+  "sequence_source": "GenBank HM143847.1 (GCaMP3 gene, Tian and Looger, 2010) 181..903, encoding the 241 aa exactly; also MH244549.1 (dLight1.1).",
+  "features": [
+    {
+      "name": "EGFP C-terminal part",
+      "type": "misc_feature",
+      "start": 0,
+      "end": 90,
+      "note": "EGFP from Asn149 to its last residue."
+    },
+    {
+      "name": "GGTGGS linker",
+      "type": "misc_feature",
+      "start": 90,
+      "end": 96,
+      "note": "Joins the old ends of EGFP."
+    },
+    {
+      "name": "EGFP N-terminal part",
+      "type": "misc_feature",
+      "start": 96,
+      "end": 241,
+      "note": "EGFP from its first Met to Asn144."
+    },
+    {
+      "name": "K153 (M in EGFP)",
+      "type": "misc_feature",
+      "start": 4,
+      "end": 5,
+      "note": "Lys here, Met in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "A163 (V in EGFP)",
+      "type": "misc_feature",
+      "start": 14,
+      "end": 15,
+      "note": "Ala here, Val in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "G175 (S in EGFP)",
+      "type": "misc_feature",
+      "start": 26,
+      "end": 27,
+      "note": "Gly here, Ser in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "Y180 (D in EGFP)",
+      "type": "misc_feature",
+      "start": 31,
+      "end": 32,
+      "note": "Tyr here, Asp in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "V203 (T in EGFP)",
+      "type": "misc_feature",
+      "start": 54,
+      "end": 55,
+      "note": "Val here, Thr in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "K206 (A in EGFP)",
+      "type": "misc_feature",
+      "start": 57,
+      "end": 58,
+      "note": "Lys here, Ala in EGFP. The number is that of GFP."
+    },
+    {
+      "name": "I93 (V in EGFP)",
+      "type": "misc_feature",
+      "start": 189,
+      "end": 190,
+      "note": "Ile here, Val in EGFP. The number is that of GFP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "architecture",
+      "type": "structure",
+      "says": "The old ends of EGFP are joined by the linker GGTGGS, and new ends are opened next to the chromophore.",
+      "value": {
+        "linker": "GGTGGS",
+        "missing_residues": "145-148"
+      },
+      "paper": "pmid:19098007",
+      "quote": "circularly permuted by connecting the native N and C termini with a flexible linker (GGTGGS), and by opening one of the β-strands of the EGFP barrel by elimination of amino acids 145-148",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "gpcr_sensors",
+      "type": "application",
+      "says": "Put in place of the third intracellular loop of a dopamine receptor, it reports dopamine by its fluorescence.",
+      "value": {
+        "sensor": "dLight1",
+        "insertion": "third intracellular loop"
+      },
+      "paper": "pmid:29853555",
+      "quote": "We did this by replacing the third intracellular loop (IL3) of the human Dopamine D1 (DRD1), D2 (DRD2) and D4 receptors (DRD4) with a cpGFP module from GCaMP6",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "dim_alone",
+      "type": "caveat",
+      "says": "The cpEGFP of GCaMP2 is dim on its own; it differs from the form here at two residues, 153 and 203.",
+      "value": {
+        "absorbance_max_nm": 399
+      },
+      "paper": "pmid:19081058",
+      "quote": "cpEGFP displays Ca2+-independent absorbance and emission properties and resided in a constitutively protonated state with an absorbance maximum at 399 nm and low fluorescence intensity",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:19098007", "pmid:19898485", "pmid:29853555", "pmid:19081058", "pmid:10500161"],
+  "bibliography": {
+    "pmid:19098007": {
+      "authors": "Akerboom J, Rivera JD, Guilbe MM, Malavé EC, Hernandez HH, Tian L, Hires SA, Marvin JS, Looger LL, Schreiter ER",
+      "title": "Crystal structures of the GCaMP calcium sensor reveal the mechanism of fluorescence signal change and aid rational design.",
+      "journal": "J Biol Chem. 2009;284(10):6455-64",
+      "doi": "10.1074/jbc.m807657200"
+    },
+    "pmid:19898485": {
+      "authors": "Tian L, Hires SA, Mao T, Huber D, Chiappe ME, Chalasani SH, Petreanu L, Akerboom J, McKinney SA, Schreiter ER, Bargmann CI, Jayaraman V, Svoboda K, Looger LL",
+      "title": "Imaging neural activity in worms, flies and mice with improved GCaMP calcium indicators.",
+      "journal": "Nat Methods. 2009;6(12):875-81",
+      "doi": "10.1038/nmeth.1398"
+    },
+    "pmid:29853555": {
+      "authors": "Patriarchi T, Cho JR, Merten K, Howe MW, Marley A, Xiong WH, Folk RW, Broussard GJ, Liang R, Jang MJ, Zhong H, Dombeck D, von Zastrow M, Nimmerjahn A, Gradinaru V, Williams JT, Tian L",
+      "title": "Ultrafast neuronal imaging of dopamine dynamics with designed genetically encoded sensors.",
+      "journal": "Science. 2018;360(6396):eaat4422",
+      "doi": "10.1126/science.aat4422"
+    },
+    "pmid:19081058": {
+      "authors": "Wang Q, Shui B, Kotlikoff MI, Sondermann H",
+      "title": "Structural basis for calcium sensing by GCaMP2.",
+      "journal": "Structure. 2008;16(12):1817-27",
+      "doi": "10.1016/j.str.2008.10.008"
+    },
+    "pmid:10500161": {
+      "authors": "Baird GS, Zacharias DA, Tsien RY",
+      "title": "Circular permutation and receptor insertion within green fluorescent proteins.",
+      "journal": "Proc Natl Acad Sci U S A. 1999;96(20):11241-6",
+      "doi": "10.1073/pnas.96.20.11241"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "format": "2.0",
+  "slug": "5xQUAS",
+  "name": "5xQUAS",
+  "synonyms": ["QUAS", "5X QUAS", "QF upstream activating sequence"],
+  "description": "Five binding sites for the fungal activator QF, in a row. Placed in front of a minimal promoter, they switch a transgene on where QF, or another form of it such as QF2, is present. GAL4 barely acts on them, so the Q system and GAL4 can be used together.",
+  "type": "operator",
+  "hosts": ["insect", "mammalian"],
+  "links": {
+    "regulated_by": ["QF2"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "The five 16 bp sites of the fly vector pQUAST with the bases between them; the second site differs from the other four at four bases.",
+  "role": "SO:0000410",
+  "records": ["GenBank:HM068613"],
+  "molecule": "DNA",
+  "sequence": "GGGTAATCGCTTATCCTCGGATAAACAATTATCCTCACGGGTAATCGCTTATCCGCTCGGGTAATCGCTTATCCTCGGGTAATCGCTTATCC",
+  "sequence_source": "HM068613 (cloning vector pQUAST, Potter et al. 2010) 3047..3138, identical over 92 bp, inside the span the record annotates as 5XQUAS; also MK424955 5289..5380.",
+  "features": [
+    {
+      "name": "QF binding site",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 16,
+      "note": "GGGTAATCGCTTATCC, one of the five copies.",
+      "bound_moiety": "QF",
+      "role": "SO:0000410"
+    },
+    {
+      "name": "QF binding site",
+      "type": "protein_bind",
+      "start": 18,
+      "end": 34,
+      "note": "GGATAAACAATTATCC, one of the five copies.",
+      "bound_moiety": "QF",
+      "role": "SO:0000410"
+    },
+    {
+      "name": "QF binding site",
+      "type": "protein_bind",
+      "start": 38,
+      "end": 54,
+      "note": "GGGTAATCGCTTATCC, one of the five copies.",
+      "bound_moiety": "QF",
+      "role": "SO:0000410"
+    },
+    {
+      "name": "QF binding site",
+      "type": "protein_bind",
+      "start": 58,
+      "end": 74,
+      "note": "GGGTAATCGCTTATCC, one of the five copies.",
+      "bound_moiety": "QF",
+      "role": "SO:0000410"
+    },
+    {
+      "name": "QF binding site",
+      "type": "protein_bind",
+      "start": 76,
+      "end": 92,
+      "note": "GGGTAATCGCTTATCC, one of the five copies.",
+      "bound_moiety": "QF",
+      "role": "SO:0000410"
+    }
+  ],
+  "statements": [
+    {
+      "id": "activation",
+      "type": "dynamic_range",
+      "says": "In human HeLa cells QF raised expression from QUAS about 24,000-fold.",
+      "value": {
+        "fold": 24000,
+        "activator": "QF",
+        "host": "HeLa"
+      },
+      "paper": "pmid:20434990",
+      "quote": "QF induced expression from QUAS by ∼24,000-fold, compared to ∼1000-fold induction of UAS by GAL4",
+      "section": "Results",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cross_talk",
+      "type": "orthogonality",
+      "says": "GAL4 activated QUAS about 200-fold less than UAS in fly S2 cells.",
+      "value": {
+        "activator": "GAL4",
+        "fold_less_than_UAS": 200
+      },
+      "paper": "pmid:20434990",
+      "quote": "GAL4 activation of QUAS was ∼200 fold less than that of UAS",
+      "section": "Results",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "site",
+      "type": "sequence_feature",
+      "says": "The activator binds a conserved 16 bp sequence, found at 13 sites of the qa gene cluster.",
+      "value": {
+        "site_bp": 16
+      },
+      "paper": "pmid:2951591",
+      "quote": "The activator binds to 13 sites in the gene cluster that are characterized by a conserved 16-base-pair sequence of partial dyad symmetry.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:20434990", "pmid:2951591"],
+  "bibliography": {
+    "pmid:20434990": {
+      "authors": "Potter CJ, Tasic B, Russler EV, Liang L, Luo L",
+      "title": "The Q system: a repressible binary system for transgene expression, lineage tracing, and mosaic analysis.",
+      "journal": "Cell. 2010;141(3):536-48",
+      "doi": "10.1016/j.cell.2010.02.025"
+    },
+    "pmid:2951591": {
+      "authors": "Baum JA, Geever R, Giles NH",
+      "title": "Expression of qa-1F activator protein: identification of upstream binding sites in the qa gene cluster and localization of the DNA-binding domain.",
+      "journal": "Mol Cell Biol. 1987;7(3):1256-66",
+      "doi": "10.1128/mcb.7.3.1256-1266.1987"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "format": "2.0",
+  "slug": "RiboJ57",
+  "name": "RiboJ57",
+  "synonyms": ["RiboJ57 insulator", "RiboJ57 ribozyme insulator"],
+  "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. In one large circuit RiboJ57 cut poorly and was judged nonfunctional, while RiboJ10 and RiboJ53 cut well.",
+  "type": "rna",
+  "hosts": ["e_coli", "bacteria"],
+  "genbank_type": "misc_RNA",
+  "note": "Ribozyme-based insulator of the RiboJ kind: a self-cleaving ribozyme followed by the 23-nt hairpin sequence common to these insulators (last 23 bases).",
+  "role": "SO:0000655",
+  "records": ["GenBank:MN956903"],
+  "molecule": "DNA",
+  "sequence": "AGAAGTCAATTAATGTGCTTTTAATTCTGATGAGTCGGTGACGACGAAACTTCCTCTACAAATAATTTTGTTTAA",
+  "sequence_source": "MN956903 (Cloning vector JS_segA_C, complete sequence) 6007..6081, identical over 75 bp, which its record labels RiboJ57.",
+  "features": [
+    {
+      "name": "RiboJ57 hairpin",
+      "type": "stem_loop",
+      "start": 52,
+      "end": 75,
+      "note": "23-nt hairpin sequence shared by the RiboJ-type insulators.",
+      "role": "SO:0000313",
+      "papers": ["pmid:33020480"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "nonfunctional",
+      "type": "caveat",
+      "says": "RiboJ57 was nonfunctional in the BetI gate of a large circuit under all conditions; it is AU-rich and folds weakly.",
+      "value": {
+        "context": "BetI gate"
+      },
+      "paper": "pmid:33020480",
+      "quote": "The exception is riboJ57 in the BetI gate, which we find to be nonfunctional under all conditions. This ribozyme differs from the others in that it is AU-rich and has a smaller folding ΔG and is thus vulnerable to context effects",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cleavage_efficiency",
+      "type": "mechanism",
+      "says": "RiboJ57 cleaved with an efficiency of 0.48 in a large genetic circuit in E. coli (RiboJ 0.89).",
+      "value": {
+        "efficiency": 0.48,
+        "host": "E. coli",
+        "context": "genetic circuit, RNA-seq"
+      },
+      "paper": "pmid:33020480",
+      "quote": "Ribozymes Cleavage efficiency (ηi)c ... riboJ57 0.48",
+      "section": "table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "antisense_promoter",
+      "type": "caveat",
+      "says": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+      "value": {
+        "location": "23-nt hairpin",
+        "direction": "antisense"
+      },
+      "paper": "pmid:33020480",
+      "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a σ70 binding motif",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:33020480", "pmid:23034349", "pmid:32141239"],
+  "bibliography": {
+    "pmid:33020480": {
+      "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+      "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+      "journal": "Nat Commun. 2020;11(1):5001",
+      "doi": "10.1038/s41467-020-18630-2"
+    },
+    "pmid:23034349": {
+      "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+      "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+      "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+      "doi": "10.1038/nbt.2401"
+    },
+    "pmid:32141239": {
+      "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+      "title": "Programming Escherichia coli to function as a digital display.",
+      "journal": "Mol Syst Biol. 2020;16(3):e9401",
+      "doi": "10.15252/msb.20199401"
+    }
+  }
+}

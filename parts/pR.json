@@ -1,0 +1,92 @@
+{
+  "format": "2.0",
+  "slug": "pR",
+  "name": "pR core",
+  "synonyms": ["pR without OR2"],
+  "description": "Core of the early rightward promoter of phage lambda. Only one repressor site, OR1, is complete here, while the repressor normally binds OR1 and OR2 together. The longer pR has both sites; choose that one for a heat switch with the repressor cI857.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "sub_region_of": ["pR_with_OR1_OR2"],
+    "component": ["lambda_OR1"],
+    "regulated_by": ["cI"]
+  },
+  "genbank_type": "promoter",
+  "note": "Runs from the -35 to the -10 box of pR, which transcribes cro. It holds operator OR1 but only the edge of OR2.",
+  "records": ["GenBank:J02459"],
+  "papers": ["pmid:6221115", "pmid:159452"],
+  "molecule": "DNA",
+  "sequence": "TTGACTATTTTACCTCTGGCGGTGATAAT",
+  "sequence_source": "J02459 (bacteriophage lambda genome; Sanger et al. 1982) 37988..38016, identical over 29 bp, inside the rightward operator (OR2 37974..37990, OR1 37998..38014 as annotated).",
+  "features": [
+    {
+      "name": "-35 (predicted)",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "note": "TTGACT, 5 of 6 consensus bases.",
+      "regulatory_class": "minus_35_signal",
+      "evidence": "predicted",
+      "role": "SO:0000176"
+    },
+    {
+      "name": "-10 (predicted)",
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "note": "GATAAT, 5 of 6 consensus bases, 17 bp after the -35.",
+      "regulatory_class": "minus_10_signal",
+      "evidence": "predicted",
+      "role": "SO:0000175"
+    },
+    {
+      "name": "lambda OR1",
+      "type": "protein_bind",
+      "start": 10,
+      "end": 27,
+      "note": "Binding site of the lambda repressor, as the part lambda OR1 (17 bp).",
+      "bound_moiety": "lambda repressor cI",
+      "role": "SO:0000057",
+      "papers": ["pmid:6221115"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "The lambda repressor cI bound to OR1, the one complete site in this part, is enough to repress PR: it keeps RNA polymerase from binding.",
+      "value": {
+        "repressor": "cI"
+      },
+      "paper": "pmid:27670714",
+      "quote": "CI binding to O_R_1 prevents RNA polymerase (RNAP) from binding to P_R_",
+      "section": "Review and Introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:6221115", "pmid:159452", "pmid:27670714"],
+  "bibliography": {
+    "pmid:6221115": {
+      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+      "journal": "J Mol Biol. 1982;162(4):729-73",
+      "doi": "10.1016/0022-2836(82)90546-0"
+    },
+    "pmid:159452": {
+      "authors": "Johnson AD, Meyer BJ, Ptashne M",
+      "title": "Interactions between DNA-bound repressors govern regulation by the lambda phage repressor.",
+      "journal": "Proc Natl Acad Sci U S A 1979;76(10):5061-5",
+      "doi": "10.1073/pnas.76.10.5061"
+    },
+    "pmid:27670714": {
+      "authors": "Lewis DEA, Gussin GN, Adhya S",
+      "title": "New Insights into the Phage Genetic Switch: Effects of Bacteriophage Lambda Operator Mutations on DNA Looping and Regulation of P(R), P(L), and P(RM).",
+      "journal": "J Mol Biol. 2016;428(22):4438-4456",
+      "doi": "10.1016/j.jmb.2016.08.027"
+    }
+  }
+}

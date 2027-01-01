@@ -1,0 +1,152 @@
+{
+  "format": "2.0",
+  "slug": "T7_lysozyme",
+  "name": "T7 lysozyme",
+  "synonyms": ["T7 endolysin", "T7 gp3.5", "LysS"],
+  "description": "Phage T7 enzyme that binds T7 RNA polymerase and holds it back. Plasmids such as pLysS and pLysE make it to lower expression from T7 promoters before induction. It also cuts the bacterial cell wall.",
+  "type": "protein",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Product of T7 gene 3.5, an amidase.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P00806"],
+  "molecule": "protein",
+  "sequence": "MARVQFKQRESTDAIFVHCSATKPSQNVGVREIRQWHKEQGWLDVGYHFIIKRDGTVEAGRDEMAVGSHAKGYNHNSIGVCLVGGIDDKGKFDANFTPAQMQSLRSLLVTLLAKYEGAVLRAHHEVAPKACPSFDLKRWWEKNELVTSDRG",
+  "sequence_source": "UniProt P00806 (ENLYS_BPT7, endolysin of phage T7), the whole 151 aa.",
+  "statements": [
+    {
+      "id": "inhibition",
+      "type": "mechanism",
+      "says": "T7 lysozyme forms a complex with T7 RNA polymerase and inhibits transcription; it also cuts a bond in the cell wall.",
+      "value": {
+        "target": "T7 RNA polymerase"
+      },
+      "paper": "pmid:3568126",
+      "quote": "We now find that T7 lysozyme, which is known to cut a bond in the peptidoglycan layer of the cell wall, forms a specific complex with T7 RNA polymerase and inhibits transcription.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "stage",
+      "type": "mechanism",
+      "says": "It blocks the polymerase at the start; an enzyme that has already made about 15 nucleotides resists it.",
+      "value": {
+        "resistant_after": "15 nt"
+      },
+      "paper": "pmid:9192997",
+      "quote": "Extension of stalled transcription complexes suggested that a transcribing polymerase becomes resistant to lysozyme inhibition after synthesis of an RNA chain as short as 15 nucleotides.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "plys",
+      "type": "application",
+      "says": "pLysS makes low levels, enough to stabilize many target plasmids while keeping high expression; pLysE makes more and lowers the induced level.",
+      "value": {
+        "low": "pLysS",
+        "high": "pLysE"
+      },
+      "paper": "pmid:2023259",
+      "quote": "Low levels of T7 lysozyme supplied by plasmids pLysS or pLysL, which are compatible with the pET vectors for expressing genes from a T7 promoter, are sufficient to stabilize many target plasmids and yet allow high levels of target protein to be produced upon induction of T7 RNA polymerase.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:3568126", "pmid:9192997", "pmid:2023259"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P00806",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 152
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 9,
+      "end": 132,
+      "name": "N-acetylmuramoyl-L-alanine amidase",
+      "role": "SO:0000417",
+      "description": "N-acetylmuramoyl-L-alanine amidase",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "binding",
+      "start": 17,
+      "end": 18,
+      "name": "Binds Zn2+ (H18)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 122,
+      "end": 123,
+      "name": "Binds Zn2+ (H123)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 130,
+      "end": 131,
+      "name": "Binds Zn2+ (C131)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 46,
+      "end": 47,
+      "name": "Site: Essential for amidase activity and zinc hydrate coordination (Y47)",
+      "role": "SO:0000110",
+      "description": "Essential for amidase activity and zinc hydrate coordination",
+      "uniprot_type": "Site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 128,
+      "end": 129,
+      "name": "Site: Important for catalytic activity (K129)",
+      "role": "SO:0000110",
+      "description": "Important for catalytic activity",
+      "uniprot_type": "Site"
+    }
+  ],
+  "bibliography": {
+    "pmid:3568126": {
+      "authors": "Moffatt BA, Studier FW",
+      "title": "T7 lysozyme inhibits transcription by T7 RNA polymerase.",
+      "journal": "Cell. 1987;49(2):221-7",
+      "doi": "10.1016/0092-8674(87)90563-0"
+    },
+    "pmid:9192997": {
+      "authors": "Zhang X, Studier FW",
+      "title": "Mechanism of inhibition of bacteriophage T7 RNA polymerase by T7 lysozyme.",
+      "journal": "J Mol Biol. 1997;269(1):10-27",
+      "doi": "10.1006/jmbi.1997.1016"
+    },
+    "pmid:2023259": {
+      "authors": "Studier FW",
+      "title": "Use of bacteriophage T7 lysozyme to improve an inducible T7 expression system.",
+      "journal": "J Mol Biol. 1991;219(1):37-44",
+      "doi": "10.1016/0022-2836(91)90855-z"
+    }
+  }
+}

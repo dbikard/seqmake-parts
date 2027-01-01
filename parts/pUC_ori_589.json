@@ -1,0 +1,178 @@
+{
+  "format": "2.0",
+  "slug": "pUC_ori_589",
+  "name": "pUC ori (589 bp form)",
+  "synonyms": ["pUC_ori_589", "pUC origin (589 bp form)"],
+  "description": "Shorter form of the high-copy pUC origin for E. coli, the stretch that vector maps label ori. It includes the base change behind the high copy number and stops where DNA synthesis starts. Many vectors, AAV and lentiviral backbones among them, carry only part of what follows.",
+  "type": "origin",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": ["ColE1_589"],
+    "sub_region_of": ["pUC_ori"]
+  },
+  "genbank_type": "rep_origin",
+  "note": "ColE1 (589 bp form) with C148T in RNA II, from the RNA II promoter -35 to the replication start, without the DnaA box and pas. Contained in every vector that carries pUC ori. The commonest ColE1-type origin form without the pas: many pUC-type origins lack the whole pas, and many of those the DnaA box too, often in AAV and lentiviral backbones and Golden Gate level-0 plasmids. Most end a little past the replication start, not at 589 (pX330, PX459 and pAAV-hSyn-EGFP at base 650, pMD2.G at 765).",
+  "role": "SO:0000296",
+  "records": ["GenBank:M77789"],
+  "papers": ["pmid:1283002", "pmid:2985470"],
+  "molecule": "DNA",
+  "sequence": "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA",
+  "sequence_source": "M77789 (cloning vector pUC19; Yanisch-Perron et al. 1985) 1916..2504, identical over 589 bp; also L09137 (pUC19c) complement(867..1455). It is J01749 (pBR322) complement(2534..3122) with one change, G2975A.",
+  "features": [
+    {
+      "name": "RNA II promoter -35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "Top-strand -35 hexamer (TTGAGA) of the RNA II promoter, which drives the ColE1/pMB1 replication pre-primer transcript.",
+      "role": "SO:0000176",
+      "papers": ["pmid:6156450", "pmid:2434459"]
+    },
+    {
+      "name": "RNA II",
+      "type": "misc_RNA",
+      "start": 36,
+      "end": 589,
+      "note": "RNA II, the replication primer, from its transcription start (base 37, pBR322 3086) to the RNA-to-DNA transition (pBR322 2534). The transcript runs on past the origin; RNase H cleaves the longer transcript there, leaving the primer's 3' end at the part's last base (589) or one or two bases past it, the base before one of the three alternative DNA starts (pBR322 2533-2531). The start is the ColE1 deposit's (J01566 misc_RNA 641, 'II RNA'), mapped by alignment: J01566 and this sequence align without gaps over bases 1-200, and J01566 641 is base 37. Itoh & Tomizawa place the start 555 nucleotides upstream of the origin; J01566 puts it 556 bases before its origin (1197). The feature follows the deposit.",
+      "role": "SO:0000655",
+      "papers": ["pmid:6156450", "pmid:325558"]
+    },
+    {
+      "name": "RNA I",
+      "type": "misc_RNA",
+      "start": 40,
+      "end": 147,
+      "strand": -1,
+      "note": "RNA I, the antisense RNA that inhibits primer formation, transcribed from the bottom strand within the 5' region of RNA II: 5' end at base 147 (pBR322 2976), 3' end at base 41 (pBR322 3082). The coordinates are the ColE1 deposit's (J01566 misc_RNA complement(645..751), 3' end +/- 1 bp), mapped by a gapless alignment; pBR322 differs from ColE1 at one base inside RNA I (base 62). That makes it 107 nt; Tomizawa et al. 1981 give about 108 nt and Morita & Oka 1979 about 110. The feature follows the deposit.",
+      "role": "SO:0000644",
+      "papers": ["pmid:6165011", "pmid:380993"]
+    },
+    {
+      "name": "pUC high-copy base T148 (C in pBR322)",
+      "type": "misc_feature",
+      "start": 147,
+      "end": 148,
+      "note": "Every plasmid with the pUC origin has this base. It is T here and C in the pBR322 origin (ColE1), and it raises the copy number at 37 °C in plasmids without the rop gene. It lies in RNA II, one base past the 5' end of RNA I. In pBR322 it is base 2975, a G changed to A on the other strand.",
+      "papers": ["pmid:1283002"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "says": "A pUC-origin plasmid averaged 61 copies per cell in E. coli NEB 10-beta growing exponentially at 37 °C in M9 medium.",
+      "value": {
+        "copies": "61",
+        "unit": "per cell",
+        "plasmid": "a test plasmid with the pUC origin",
+        "host": "E. coli NEB 10-beta",
+        "condition": "37 °C, M9 with glucose and casamino acids, exponential phase (OD600 about 0.1)",
+        "without_parts": ["rop"]
+      },
+      "paper": "pmid:33674569",
+      "quote": "Then, the mean plasmid copy number per cell is calculated for each backbone: 4 (pSC101), 9 (p15A), 18 (pColE1), and 61 (pUC)",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number_measured_2",
+      "type": "copy_number",
+      "says": "A pUC19 derivative had about 270 copies per genome in E. coli in rich medium at OD600 1.0; the authors report that standard pUC19 agrees.",
+      "value": {
+        "copies": "about 270",
+        "unit": "per genome",
+        "plasmid": "pUC19 derivative with a second, uninduced copy of RNA I",
+        "host": "E. coli",
+        "condition": "37 °C, TB or H medium, OD600 of 1.0",
+        "without_parts": ["rop"]
+      },
+      "paper": "pmid:35798738",
+      "quote": "When no IPTG was added to the cells we measured ~ 270 plasmids/genome, a number that agrees with what we have measured for the standard pUC19 plasmid",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:6156450",
+    "pmid:2434459",
+    "pmid:6165011",
+    "pmid:6279609",
+    "pmid:325558",
+    "pmid:1283002",
+    "pmid:2985470",
+    "pmid:380993",
+    "pmid:33674569",
+    "pmid:35798738"
+  ],
+  "bibliography": {
+    "pmid:6156450": {
+      "authors": "Itoh T, Tomizawa J",
+      "title": "Formation of an RNA primer for initiation of replication of ColE1 DNA by ribonuclease H.",
+      "journal": "Proc Natl Acad Sci U S A. 1980;77(5):2450-4",
+      "doi": "10.1073/pnas.77.5.2450"
+    },
+    "pmid:2434459": {
+      "authors": "Lin-Chao S, Bremer H",
+      "title": "Activities of the RNAI and RNAII promoters of plasmid pBR322.",
+      "journal": "J Bacteriol. 1987;169(3):1217-22",
+      "doi": "10.1128/jb.169.3.1217-1222.1987"
+    },
+    "pmid:6165011": {
+      "authors": "Tomizawa J, Itoh T, Selzer G, Som T",
+      "title": "Inhibition of ColE1 RNA primer formation by a plasmid-specified small RNA.",
+      "journal": "Proc Natl Acad Sci U S A. 1981;78(3):1421-5",
+      "doi": "10.1073/pnas.78.3.1421"
+    },
+    "pmid:6279609": {
+      "authors": "Marians KJ, Soeller W, Zipursky SL",
+      "title": "Maximal limits of the Escherichia coli replication factor Y effector site sequences in pBR322 DNA.",
+      "journal": "J Biol Chem. 1982;257(10):5656-62",
+      "doi": "10.1016/s0021-9258(19)83828-0"
+    },
+    "pmid:325558": {
+      "authors": "Tomizawa JI, Ohmori H, Bird RE",
+      "title": "Origin of replication of colicin E1 plasmid DNA.",
+      "journal": "Proc Natl Acad Sci U S A. 1977;74(5):1865-9",
+      "doi": "10.1073/pnas.74.5.1865"
+    },
+    "pmid:1283002": {
+      "authors": "Lin-Chao S, Chen WT, Wong TT",
+      "title": "High copy number of the pUC plasmid results from a Rom/Rop-suppressible point mutation in RNA II.",
+      "journal": "Mol Microbiol. 1992;6(22):3385-93",
+      "doi": "10.1111/j.1365-2958.1992.tb02206.x"
+    },
+    "pmid:2985470": {
+      "authors": "Yanisch-Perron C, Vieira J, Messing J",
+      "title": "Improved M13 phage cloning vectors and host strains: nucleotide sequences of the M13mp18 and pUC19 vectors.",
+      "journal": "Gene. 1985;33(1):103-19",
+      "doi": "10.1016/0378-1119(85)90120-9"
+    },
+    "pmid:380993": {
+      "authors": "Morita M, Oka A",
+      "title": "The structure of a transcriptional unit on colicin E1 plasmid.",
+      "journal": "Eur J Biochem. 1979;97(2):435-43",
+      "doi": "10.1111/j.1432-1033.1979.tb13131.x"
+    },
+    "pmid:33674569": {
+      "authors": "Shao B, Rammohan J, Anderson DA, Alperovich N, Ross D, Voigt CA",
+      "title": "Single-cell measurement of plasmid copy number and promoter activity.",
+      "journal": "Nat Commun. 2021;12(1):1475",
+      "doi": "10.1038/s41467-021-21734-y"
+    },
+    "pmid:35798738": {
+      "authors": "Rouches MV, Xu Y, Cortes LBG, Lambert G",
+      "title": "A plasmid system with tunable copy number.",
+      "journal": "Nat Commun. 2022;13(1):3908",
+      "doi": "10.1038/s41467-022-31422-0"
+    }
+  }
+}

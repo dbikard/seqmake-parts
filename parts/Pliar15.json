@@ -1,0 +1,58 @@
+{
+  "format": "2.0",
+  "slug": "Pliar15",
+  "name": "Pliar15",
+  "synonyms": ["Pliar15", "synthetic Pliar15 promoter"],
+  "description": "Low-strength synthetic promoter that switches on by itself when the medium is depleted of phosphate. It is weak in both E. coli W and Pseudomonas putida KT2440, and leaks little in E. coli W.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas"],
+  "genbank_type": "promoter",
+  "note": "Synthetic promoter: a variable PHO box placed at the −35 region of the constitutive promoter BG42 (Torres-Bacete et al. 2021).",
+  "molecule": "DNA",
+  "sequence": "GGTGTCACTAACCGGTCATCGCGGCCAGGTATAATTGCACGA",
+  "sequence_source": "Torres-Bacete et al. 2021, Supplementary Figure S8 (sequence in pSEVA2137 vectors): the Pliar 15 variable region plus the shared core, 100% over 42 bp; the leading G is the vector base between the flanking PacI site (ttaattaa) and the promoter's variable region",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Phosphate depletion switches it on; above 0.2 mM phosphate only its basal activity is left.",
+      "value": {
+        "inducer": "phosphate starvation",
+        "host": "Escherichia coli W"
+      },
+      "paper": "pmid:33783967",
+      "quote": "All of them showed peak activity in the absence of extracellular phosphate, (Fig. 4A, Fig. S3). Similar to PphoA, at extracellular Pi concentrations higher than 0.2 mM all of them were repressed, showing only basal activity.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "Its activity was measured in Pseudomonas putida KT2440 as well as in E. coli W.",
+      "value": {
+        "hosts": ["Pseudomonas putida KT2440"]
+      },
+      "paper": "pmid:33783967",
+      "quote": "The selected synthetic Pliar promoters were: 1, 10, 15, 17, 51, 52, 53, 59, 68 and 70",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:33783967"],
+  "bibliography": {
+    "pmid:33783967": {
+      "authors": "Torres-Bacete J, Luís García J, Nogales J",
+      "title": "A portable library of phosphate-depletion based synthetic promoters for customable and automata control of gene expression in bacteria.",
+      "journal": "Microb Biotechnol. 2021;14(6):2643-2658",
+      "doi": "10.1111/1751-7915.13808"
+    }
+  }
+}

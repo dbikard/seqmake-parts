@@ -1,0 +1,152 @@
+{
+  "format": "2.0",
+  "slug": "klaC",
+  "name": "klaC",
+  "synonyms": ["telB", "telB (RK2)"],
+  "description": "One of three genes from the broad-host-range plasmid RK2 (RP4) that together make bacteria resistant to tellurite; klaA and klaB are needed too. This form has the change S125C, which made the natural plasmid resistant. The three are used as a marker when an antibiotic is not wanted.",
+  "type": "resistance",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "Third gene of the RK2 klaABC (kilA) operon, in the form of the tellurite-resistant mutant RK2Te-r: Cys125 where wild-type RK2 (GenBank BN000925.1) has Ser. The product is a hydrophobic protein that appears to sit in the inner membrane (Walter et al. 1991).",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q52327", "GenBank:M62846.1"],
+  "molecule": "protein",
+  "sequence": "MNATNTDVFAQVGGLEARGAKMKKRGTRFLIAALAVLAIAGIGAVTGWAISPSATPGSIDVPQVLASTFSDQVPGSEGGGLGGGLPFTSAVGAFTDFMAGPAIFTLGILGIVVAGAVLVFGGEFCGFVRSVCMMVIAVSMIFVSSNLVKGILGGDHDAGPAEPSPRARFMAAVEAKDFARVQELIEARGAKSAADYVLAQLAVAEGLDRKPGARVVVGKAAGSMAMPPAALGFTPRGEAAYAIERSAYGEPRSSIAKQYQQEWNRKAATWWAMAGVAGIIGAILAAAATGFVGLAVSIRNRVKRVRDLLVMEPGAEP",
+  "sequence_source": "GenBank M62846.1 (tellurite resistance genes of plasmid RK2Te-r), CDS 1999..2952 of telB, translated, identical over 317 aa; the same protein is UniProt Q52327.",
+  "features": [
+    {
+      "name": "C125 (S in wild-type RK2)",
+      "type": "misc_feature",
+      "start": 124,
+      "end": 125,
+      "note": "Serine in wild-type RK2. This change turned RK2 into a tellurite-resistant plasmid (Walter et al. 1991).",
+      "papers": ["pmid:8081496", "pmid:1846856"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "needs_all_three",
+      "type": "selection_marker",
+      "says": "Resistance to potassium tellurite needs all three genes: klaA, klaB and klaC.",
+      "value": {
+        "selects_for": "resistance to potassium tellurite",
+        "needs": ["klaA", "klaB", "klaC"]
+      },
+      "paper": "pmid:8081496",
+      "quote": "all three genes within the kilAtelAB operon are required for cells to show resistance to potassium tellurite",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "S125C_activates",
+      "type": "sequence_variant",
+      "says": "One change in this protein, serine to cysteine, turned the plasmid RK2 into a tellurite-resistant one.",
+      "value": {
+        "change": "S125C",
+        "effect": "tellurite resistance"
+      },
+      "paper": "pmid:1846856",
+      "quote": "A single Ser-to-Cys missense mutation in telB was found to be responsible for mutation of RK2 to Ter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "natural_operon",
+      "type": "caveat",
+      "says": "In one study the kilA operon cloned from RK2, which contains klaA, klaB and klaC, gave tellurite resistance, and all three genes were needed.",
+      "value": {
+        "operon": "kilA operon cloned from RK2",
+        "effect": "tellurite resistance"
+      },
+      "paper": "pmid:2045366",
+      "quote": "The cloned kilA operon was found to express both phenotypes, even in the presence of korA and korB, whose functions are known to regulate the kilA promoter. In addition, mutant and complementation analyses showed that the kilA promoter and the products of all three kla genes are necessary for expression of both phenotypes.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "cysteines",
+      "type": "sequence_variant",
+      "says": "Changing cysteine 125 or cysteine 132 to serine or alanine lowers the resistance.",
+      "value": {
+        "changes": ["C125S", "C125A", "C132S", "C132A"],
+        "effect": "lower tellurite resistance"
+      },
+      "paper": "pmid:8081496",
+      "quote": "Changing either Cys125 or Cys132 to a Ser or Ala residue decreased the resistance mediated by the operon.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "marker_pseudomonas",
+      "type": "application",
+      "says": "The three genes together, in the activated form, were used as a selection marker in transposon vectors and plasmids for Pseudomonas.",
+      "value": {
+        "host": "Pseudomonas",
+        "with_parts": ["klaA", "klaB", "klaC"]
+      },
+      "paper": "pmid:9758838",
+      "quote": "has been employed as a selection marker built into a set of transposon vectors and broad-host-range plasmids tailored for genetic manipulations of Pseudomonas strains",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:8081496", "pmid:1846856", "pmid:2045366", "pmid:7893473", "pmid:9758838", "pmid:19376905"],
+  "bibliography": {
+    "pmid:8081496": {
+      "authors": "Turner RJ, Weiner JH, Taylor DE",
+      "title": "In vivo complementation and site-specific mutagenesis of the tellurite resistance determinant kilAtelAB from IncP alpha plasmid RK2Ter.",
+      "journal": "Microbiology (Reading). 1994;140 ( Pt 6):1319-26",
+      "doi": "10.1099/00221287-140-6-1319"
+    },
+    "pmid:1846856": {
+      "authors": "Walter EG, Thomas CM, Ibbotson JP, Taylor DE",
+      "title": "Transcriptional analysis, translational analysis, and sequence of the kilA-tellurite resistance region of plasmid RK2Ter.",
+      "journal": "J Bacteriol. 1991;173(3):1111-9",
+      "doi": "10.1128/jb.173.3.1111-1119.1991"
+    },
+    "pmid:2045366": {
+      "authors": "Goncharoff P, Saadi S, Chang CH, Saltman LH, Figurski DH",
+      "title": "Structural, molecular, and genetic analysis of the kilA operon of broad-host-range plasmid RK2.",
+      "journal": "J Bacteriol. 1991;173(11):3463-77",
+      "doi": "10.1128/jb.173.11.3463-3477.1991"
+    },
+    "pmid:7893473": {
+      "authors": "Turner RJ, Weiner JH, Taylor DE",
+      "title": "Characterization of the growth inhibition phenotype of the kilAtelAB operon from IncP alpha plasmid RK2Ter.",
+      "journal": "Biochem Cell Biol. 1994;72(7-8):333-42",
+      "doi": "10.1139/o94-046"
+    },
+    "pmid:9758838": {
+      "authors": "Sanchez-Romero JM, Diaz-Orejas R, De Lorenzo V",
+      "title": "Resistance to tellurite as a selection marker for genetic manipulations of Pseudomonas strains.",
+      "journal": "Appl Environ Microbiol. 1998;64(10):4040-6",
+      "doi": "10.1128/aem.64.10.4040-4046.1998"
+    },
+    "pmid:19376905": {
+      "authors": "Kang Y, Norris MH, Barrett AR, Wilcox BA, Hoang TT",
+      "title": "Engineering of tellurite-resistant genetic tools for single-copy chromosomal analysis of Burkholderia spp. and characterization of the Burkholderia thailandensis betBA operon.",
+      "journal": "Appl Environ Microbiol. 2009;75(12):4015-27",
+      "doi": "10.1128/aem.02733-08"
+    }
+  }
+}

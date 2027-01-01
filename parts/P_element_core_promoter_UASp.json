@@ -1,0 +1,69 @@
+{
+  "format": "2.0",
+  "slug": "P_element_core_promoter_UASp",
+  "name": "P element core promoter (UASp)",
+  "synonyms": ["UASp core promoter", "P transposase core promoter", "P-transposase promoter"],
+  "description": "Core promoter of the Drosophila P element, which stands behind GAL4 binding sites in UASp vectors. There it needs a GAL4 driver. UASp works in the female germline, where the first GAL4 vectors failed.",
+  "type": "promoter",
+  "hosts": ["insect"],
+  "links": {
+    "related": ["P_element_5_end"]
+  },
+  "genbank_type": "promoter",
+  "note": "The P element's transcription start and part of its untranslated leader are included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:AY831681"],
+  "molecule": "DNA",
+  "sequence": "AGCCGAAGCTTACCGAAGTATACACTTAAATTCAGTGCACGTTTGCTTGTTGAGAGGAAAGGTTGTGTGCGGACGAATTTTTTTTTGAAAACCGGTGATAGAGCCTGAACCAGAAAAGATAAAAGAAGGCTATACCAGTGGGAGTACACAAACAGAGTAAGTTTGAATAGTAAAAAAAATCATTTATGTAAACAATAACGTGACTGTGCGTTAGGTCCTGTTCATT",
+  "sequence_source": "AY831681 (P-element transposon vector UASp) 457..682, identical over 226 bp: the transposase promoter that the record annotates, up to the KpnI site where the cloning site begins.",
+  "statements": [
+    {
+      "id": "germline",
+      "type": "host_range",
+      "says": "UASp, with this basal promoter and another 3' UTR, lets GAL4 work in the female germline.",
+      "value": {
+        "hosts": ["Drosophila"],
+        "tissue": "female germline"
+      },
+      "paper": "pmid:9858703",
+      "quote": "To achieve germline expression, it was critical to change the basal promoter and 3'-UTR in the Gal4-responsive expression vector (generating UASp).",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "somatic",
+      "type": "caveat",
+      "says": "UASp expression is generally lower than that of UASt in somatic tissues.",
+      "value": {
+        "tissue": "somatic"
+      },
+      "paper": "pmid:29669732",
+      "quote": "Consistent with previous reports, UASt drove significantly stronger expression than UASp in all somatic tissues examined, while UASp drove significantly stronger expression in the female germline",
+      "section": "Results and Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:9858703", "pmid:29669732"],
+  "bibliography": {
+    "pmid:9858703": {
+      "authors": "Rørth P",
+      "title": "Gal4 in the Drosophila female germline.",
+      "journal": "Mech Dev. 1998;78(1-2):113-8",
+      "doi": "10.1016/s0925-4773(98)00157-9"
+    },
+    "pmid:29669732": {
+      "authors": "DeLuca SZ, Spradling AC",
+      "title": "Efficient Expression of Genes in the Drosophila Germline Using a UAS Promoter Free of Interference by Hsp70 piRNAs.",
+      "journal": "Genetics. 2018;209(2):381-387",
+      "doi": "10.1534/genetics.118.300874"
+    }
+  }
+}

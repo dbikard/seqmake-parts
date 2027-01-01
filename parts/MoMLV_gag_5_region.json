@@ -1,0 +1,67 @@
+{
+  "format": "2.0",
+  "slug": "MoMLV_gag_5_region",
+  "name": "MoMLV gag 5' region",
+  "synonyms": ["gag (truncated)", "MLV gag (truncated)", "MMLV gag (truncated)", "MoMLV gag (truncated)", "psi+ gag region"],
+  "description": "Start of the gag gene of Moloney murine leukemia virus, kept in retroviral vectors because it extends the packaging signal. It raises the titer by helping the vector RNA get into virus particles. The vectors make no Gag protein from it.",
+  "type": "viral_element",
+  "hosts": ["mammalian"],
+  "genbank_type": "misc_feature",
+  "note": "Gag part of the MoMLV extended packaging signal (psi+): MoMLV J02255 624-1040, the codon after the gag start codon (621-623) to the NarI site GGCGCC at 1035-1040; covers the matrix (p15) coding region and the start of p12. Vectors place it downstream of a MoMLV, MoMuSV or MESV packaging signal; vectors change the gag start codon just upstream (to the stop codon TAG in most, to CCG in the pCX series), so no Gag is made.",
+  "role": "SO:0000715",
+  "records": ["GenBank:J02255"],
+  "molecule": "DNA",
+  "sequence": "GGCCAGACTGTTACCACTCCCTTAAGTTTGACCTTAGGTCACTGGAAAGATGTCGAGCGGATCGCTCACAACCAGTCGGTAGATGTCAAGAAGAGACGTTGGGTTACCTTCTGCTCTGCAGAATGGCCAACCTTTAACGTCGGATGGCCGCGAGACGGCACCTTTAACCGAGACCTCATCACCCAGGTTAAGATCAAGGTCTTTTCACCTGGCCCGCATGGACACCCAGACCAGGTCCCCTACATCGTGACCTGGGAAGCCTTGGCTTTTGACCCCCCTCCCTGGGTCAAGCCCTTTGTACACCCTAAGCCTCCGCCTCCTCTTCCTCCATCCGCCCCGTCTCTCCCCCTTGAACCTCCTCGTTCGACCCCGCCTCGATCCTCCCTTTATCCAGCCCTCACTCCTTCTCTAGGCGCC",
+  "sequence_source": "J02255 (Moloney murine leukemia virus genome; Shinnick et al. 1981) 624..1040, identical over 417 bp. The same 417 bp are in the LN-series retroviral vectors (M28245 pLN, M28248 pLXSN; Miller & Rosman 1989), the pCX vectors (AB041927) and the MoMLV RefSeq NC_001501 (360..776).",
+  "statements": [
+    {
+      "id": "packaging",
+      "type": "mechanism",
+      "says": "Gag sequences downstream of the MoMLV packaging signal raise vector titer by making packaging of the vector RNA more efficient, independent of Gag protein synthesis: the packaging signal extends into gag.",
+      "value": {
+        "effect": "increased titer",
+        "basis": "RNA packaging, not protein synthesis"
+      },
+      "paper": "pmid:3502707",
+      "quote": "inclusion of a portion of the gag region from Moloney murine leukemia virus markedly increases the titer of virus derived from these vectors. We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region. We conclude that the retrovirus packaging signal extends into the gag region.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mature_peptide",
+      "type": "sequence_feature",
+      "says": "The region starts at the first codon of the matrix protein p15 (J02255 624, right after the gag start codon at 621-623) and covers p15 (624-1013) and the first 27 bp of p12.",
+      "value": {
+        "start": "J02255 624",
+        "p15_MA": "J02255 624-1013"
+      },
+      "quote": "mat_peptide 624..1013 /product=\"protein p15\"",
+      "section": "record",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/J02255",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3502707", "pmid:6169994"],
+  "bibliography": {
+    "pmid:3502707": {
+      "authors": "Bender MA, Palmer TD, Gelinas RE, Miller AD",
+      "title": "Evidence that the packaging signal of Moloney murine leukemia virus extends into the gag region.",
+      "journal": "J Virol. 1987;61(5):1639-46",
+      "doi": "10.1128/jvi.61.5.1639-1646.1987"
+    },
+    "pmid:6169994": {
+      "authors": "Shinnick TM, Lerner RA, Sutcliffe JG",
+      "title": "Nucleotide sequence of Moloney murine leukaemia virus.",
+      "journal": "Nature. 1981;293(5833):543-8",
+      "doi": "10.1038/293543a0"
+    }
+  }
+}

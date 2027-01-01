@@ -1,0 +1,149 @@
+{
+  "format": "2.0",
+  "slug": "JEDI-1P",
+  "name": "JEDI-1P",
+  "description": "Voltage sensor for ordinary (one-photon) fluorescence microscopy: a green fluorescent protein that gets dimmer when the membrane of the cell depolarizes. It is brighter and faster than ASAP2s and ASAP3 and can image the whole cortex of a mouse. For two-photon microscopes, JEDI-2P bleaches less.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["ASAP2s"],
+    "related": ["JEDI-2P"]
+  },
+  "genbank_type": "CDS",
+  "note": "Five residues differ from ASAP2s. One of them, Arg415, is as in ASAP1.",
+  "role": "SO:0000316",
+  "records": ["NCBI:WFG82821.1", "GenBank:OP342601.1"],
+  "variant_rationale": "A named sensor evolved for one-photon light.",
+  "molecule": "protein",
+  "sequence": "METTVRYEQGSELTKTSSSPTADEPTIKIDDGRDEGNEQDSCSNTIRRKISPFVMSFGFRVFGVVLIIVDIIVVIVDLAISEKKRGIREILEGVSLAIALFFLVDVLMRVFVEGFKNYFRSKLVTLDAVIVVGTLLINMTYSFSDLAAFNSENVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYGGTGGSASQGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNTDQMPHMVTLLRVLKIVILIRIFRLASQKKQLEVVT",
+  "sequence_source": "NCBI WFG82821.1 (CDS of GenBank OP342601.1, JEDI-1P), the whole 427 aa.",
+  "features": [
+    {
+      "name": "V124 (N in ASAP2s)",
+      "type": "misc_feature",
+      "start": 123,
+      "end": 124,
+      "note": "Val here, Asn in ASAP2s.",
+      "papers": ["pmid:37828037"]
+    },
+    {
+      "name": "E152 (H in ASAP2s)",
+      "type": "misc_feature",
+      "start": 151,
+      "end": 152,
+      "note": "Glu here, His in ASAP2s.",
+      "papers": ["pmid:37828037"]
+    },
+    {
+      "name": "H397 (Q in ASAP2s)",
+      "type": "misc_feature",
+      "start": 396,
+      "end": 397,
+      "note": "His here, Gln in ASAP2s.",
+      "papers": ["pmid:37828037"]
+    },
+    {
+      "name": "K406 (R in ASAP2s)",
+      "type": "misc_feature",
+      "start": 405,
+      "end": 406,
+      "note": "Lys here, Arg in ASAP2s.",
+      "papers": ["pmid:37828037"]
+    },
+    {
+      "name": "R415 (Q in ASAP2s)",
+      "type": "misc_feature",
+      "start": 414,
+      "end": 415,
+      "note": "Arg here, Gln in ASAP2s.",
+      "papers": ["pmid:37828037"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "use",
+      "type": "application",
+      "says": "For wide-field imaging with one-photon light, JEDI-1P is preferred over JEDI-2P.",
+      "value": {
+        "light": "one-photon"
+      },
+      "paper": "pmid:37828037",
+      "quote": "JEDI-1P is preferred over JEDI-2P, a 2P-optimized indicator, for 1P widefield experiments.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "pending",
+      "by": "add-part"
+    },
+    {
+      "id": "spectra",
+      "type": "fluorescence",
+      "says": "Excitation peaks at 487 nm and emission at 509 nm.",
+      "value": {
+        "excitation_nm": 487,
+        "emission_nm": 509
+      },
+      "paper": "pmid:37828037",
+      "quote": "JEDI-1P has an excitation peak at 487 nm and an emission peak at 509 nm.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "two_photon",
+      "type": "caveat",
+      "says": "Under two-photon light it is like JEDI-2P but bleaches faster.",
+      "value": {
+        "light": "two-photon"
+      },
+      "paper": "pmid:37828037",
+      "quote": "Under laser-scanning 2P, JEDI-1P displayed similar properties to JEDI-2P except for a lower photostability",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mouse",
+      "type": "host_range",
+      "says": "Its soma-targeted form, JEDI-1P-Kv, gave stable voltage imaging across the cortex of awake mice.",
+      "value": {
+        "hosts": ["mouse"]
+      },
+      "paper": "pmid:37828037",
+      "quote": "After more than 5 h of imaging over 19 days—10 imaging sessions of one hundred 20-s trials—JEDI-1P-Kv conserved 77.4 ± 1.3% of its fluorescence",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:37828037", "pmid:28749338", "pmid:35985322"],
+  "bibliography": {
+    "pmid:37828037": {
+      "authors": "Lu X, Wang Y, Liu Z, Gou Y, Jaeger D, St-Pierre F",
+      "title": "Widefield imaging of rapid pan-cortical voltage dynamics with an indicator evolved for one-photon microscopy.",
+      "journal": "Nat Commun. 2023;14(1):6423",
+      "doi": "10.1038/s41467-023-41975-3"
+    },
+    "pmid:28749338": {
+      "authors": "Chamberland S, Yang HH, Pan MM, Evans SW, Guan S, Chavarha M, Yang Y, Salesse C, Wu H, Wu JC, Clandinin TR, Toth K, Lin MZ, St-Pierre F",
+      "title": "Fast two-photon imaging of subcellular voltage dynamics in neuronal tissue with genetically encoded indicators.",
+      "journal": "Elife. 2017;6",
+      "doi": "10.7554/elife.25690"
+    },
+    "pmid:35985322": {
+      "authors": "Liu Z, Lu X, Villette V, Gou Y, Colbert KL, Lai S, Guan S, Land MA, Lee J, Assefa T, Zollinger DR, Korympidou MM, Vlasits AL, Pang MM, Su S, Cai C, Froudarakis E, Zhou N, Patel SS, Smith CL, Ayon A, Bizouard P, Bradley J, Franke K, Clandinin TR, Giovannucci A, Tolias AS, Reimer J, Dieudonné S, St-Pierre F",
+      "title": "Sustained deep-tissue voltage recording using a fast indicator evolved for two-photon microscopy.",
+      "journal": "Cell. 2022;185(18):3408-3425.e29",
+      "doi": "10.1016/j.cell.2022.07.013"
+    }
+  }
+}

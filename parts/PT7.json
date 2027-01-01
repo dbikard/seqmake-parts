@@ -1,0 +1,68 @@
+{
+  "format": "2.0",
+  "slug": "PT7",
+  "name": "PT7",
+  "synonyms": ["T7 promoter"],
+  "description": "Promoter for the RNA polymerase of phage T7, used for very strong expression in E. coli or for making RNA in vitro. Express your gene in a strain that makes T7 RNA polymerase, such as BL21(DE3). T7lac is the version that LacI can repress.",
+  "type": "promoter",
+  "hosts": ["e_coli", "in_vitro"],
+  "links": {
+    "cognate": ["T7_RNAP"]
+  },
+  "genbank_type": "promoter",
+  "note": "Positions -17 to +3 of the T7 phi10 promoter.",
+  "records": ["GenBank:V01146"],
+  "papers": ["pmid:6864790"],
+  "molecule": "DNA",
+  "sequence": "TAATACGACTCACTATAGGG",
+  "sequence_source": "V01146 (bacteriophage T7 genome; Dunn & Studier 1983) 22887..22906, the phi10 promoter (annotated start 22904), identical over 20 bp. The same 20 bp also occur at the phi6.5, phi9, phi13 and other class III promoters of the genome.",
+  "features": [
+    {
+      "name": "+1",
+      "type": "misc_feature",
+      "start": 17,
+      "end": 18,
+      "note": "T7 transcription start site"
+    }
+  ],
+  "statements": [
+    {
+      "id": "needs_t7rnap",
+      "type": "host_range",
+      "says": "T7 RNA polymerase reads this promoter and is highly selective for it. E. coli does not make that polymerase unless it is given the gene, for example as a copy in the chromosome.",
+      "value": {
+        "hosts": ["Escherichia coli"],
+        "requires": "T7 RNA polymerase"
+      },
+      "paper": "pmid:3537305",
+      "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli. [...] We have used two ways to deliver active T7 RNA polymerase to the cell; infection by a lambda derivative that carries gene 1, or induction of a chromosomal copy of gene 1 under control of the lacUV5 promoter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:6864790", "pmid:3537305", "pmid:3315856"],
+  "bibliography": {
+    "pmid:6864790": {
+      "authors": "Dunn JJ, Studier FW",
+      "title": "Complete nucleotide sequence of bacteriophage T7 DNA and the locations of T7 genetic elements.",
+      "journal": "J Mol Biol. 1983;166(4):477-535",
+      "doi": "10.1016/s0022-2836(83)80282-4"
+    },
+    "pmid:3537305": {
+      "authors": "Studier FW, Moffatt BA",
+      "title": "Use of bacteriophage T7 RNA polymerase to direct selective high-level expression of cloned genes.",
+      "journal": "J Mol Biol. 1986;189(1):113-30",
+      "doi": "10.1016/0022-2836(86)90385-2"
+    },
+    "pmid:3315856": {
+      "authors": "Rosenberg AH, Lade BN, Chui DS, Lin SW, Dunn JJ, Studier FW",
+      "title": "Vectors for selective expression of cloned DNAs by T7 RNA polymerase.",
+      "journal": "Gene. 1987;56(1):125-35",
+      "doi": "10.1016/0378-1119(87)90165-x"
+    }
+  }
+}

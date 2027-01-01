@@ -1,0 +1,73 @@
+{
+  "format": "2.0",
+  "slug": "Eco47IR_pJET",
+  "name": "Eco47IR (pJET1.2)",
+  "synonyms": ["eco47IR", "Eco47I/T7", "Eco47I (pJET)"],
+  "description": "Toxic restriction enzyme that makes pJET1.2 a positive-selection cloning vector: it kills E. coli unless an insert interrupts its gene. A plasmid made with this vector therefore carries the gene in two pieces.",
+  "type": "marker",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Eco47I with 15 added residues, encoded by a T7 promoter inserted into the gene, and two residues changed from the natural enzyme.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ABR53874.1", "GenBank:EF694056"],
+  "molecule": "protein",
+  "sequence": "MSKETSFVKNAEELAKQKMDAINPELSSKFKFLIKFLSQFPEACSKPRSKKMQNKVGQEEHIEYLARSFHESRLPRKPTPPTTVPDEVVSIVLNISFNIQPENLERIKEEHRFSMAAENIVGDLLERYLAEKLEPSGRSGGRSPYSESYYAGWIWCSGTSVKAVDFIHYDEKNNEWNLLQVKNRDNTENSSSSKIRDNTTIKKWFRTYSQRDATNWDNFPDEVSSKNLNEEDFRAFVKNYLAKII",
+  "sequence_source": "GenBank EF694056 (cloning vector pJET1.2, complete sequence) complement(16..753), identical over 245 aa.",
+  "closest_deposit": "UniProt P50194 (T2E7_ECOLX), 230 aa: lacks the 15 residues 138-152 and differs at two others (Phe113 and Ala242 here).",
+  "features": [
+    {
+      "name": "F113 (L in the natural enzyme)",
+      "type": "misc_feature",
+      "start": 112,
+      "end": 113,
+      "note": "Phe here, Leu in the natural enzyme (UniProt P50194)."
+    },
+    {
+      "name": "pJET1.2 inserted segment",
+      "type": "misc_feature",
+      "start": 137,
+      "end": 152,
+      "note": "The 15 residues that the natural enzyme lacks, encoded by an inserted T7 promoter."
+    },
+    {
+      "name": "A227 (V in the natural enzyme)",
+      "type": "misc_feature",
+      "start": 241,
+      "end": 242,
+      "note": "Ala here, Val in the natural enzyme (UniProt P50194), residue 227 there."
+    }
+  ],
+  "statements": [
+    {
+      "id": "positive_selection",
+      "type": "mechanism",
+      "says": "In pJET1.2 an insert in the cloning site disrupts this toxic gene, so clones with an insert grow without blue/white screening.",
+      "value": {
+        "vector": "pJET1.2/blunt"
+      },
+      "paper": "pmid:25745516",
+      "quote": "Inserted PCR product disrupts the toxic gene eco47IR, no need for blue/white screen",
+      "section": "Table 2",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:7607524", "pmid:25745516"],
+  "bibliography": {
+    "pmid:7607524": {
+      "authors": "Stankevicius K, Povilionis P, Lubys A, Menkevicius S, Janulaitis A",
+      "title": "Cloning and characterization of the unusual restriction-modification system comprising two restriction endonucleases and one methyltransferase.",
+      "journal": "Gene. 1995;157(1-2):49-53",
+      "doi": "10.1016/0378-1119(94)00796-u"
+    },
+    "pmid:25745516": {
+      "authors": "Hoseini SS, Sauer MG",
+      "title": "Molecular cloning using polymerase chain reaction, an educational guide for cellular engineering.",
+      "journal": "J Biol Eng. 2015;9:2",
+      "doi": "10.1186/1754-1611-9-2"
+    }
+  }
+}

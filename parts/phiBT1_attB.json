@@ -1,0 +1,118 @@
+{
+  "format": "2.0",
+  "slug": "phiBT1_attB",
+  "name": "phiBT1 attB",
+  "synonyms": ["phiBT1_attB", "phi-BT1 attB"],
+  "description": "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein.",
+  "type": "recombination_site",
+  "subtypes": ["att"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["phiBT1_attP"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "The 36 bp minimal phiBT1 attB of Zhang L et al. (2008). Its ends are those of the attB underlined in the primers of the same group (Zhang B et al. 2013, Table S1) and of the minimal attB underlined by Herisse et al. (2018, Fig. 2B). Xu et al. (2013) used a 60 bp form with 8 more chromosomal bases on the left and 16 more on the right. In Streptomyces coelicolor it lies within the gene SCO4848.",
+  "role": "SO:0000943",
+  "records": ["GenBank:PX209995"],
+  "molecule": "DNA",
+  "sequence": "CCAGGTTTTTGACGAAAGTGATCCAGATGATCCAGC",
+  "sequence_source": "PX209995 (synthetic construct pNA24D, attB landing pad) 1023..1058, identical over 36 bp; also AL939121 (Streptomyces coelicolor A3(2) chromosome, segment 18) complement(201955..201990); ends from Zhang et al. 2013 (PMID 23409083, Table S1).",
+  "features": [
+    {
+      "name": "common core",
+      "type": "misc_feature",
+      "start": 16,
+      "end": 25,
+      "note": "The 9 bp that attP and attB share, where they cross over. The GT in it is the central dinucleotide of the exchange.",
+      "papers": ["pmid:29740520"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors.",
+      "value": {
+        "recombinase": "phiBT1 integrase",
+        "reaction": "attP x attB -> attL + attR",
+        "cofactors": "none"
+      },
+      "paper": "pmid:18689469",
+      "quote": "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "minimal_site",
+      "type": "sequence_feature",
+      "says": "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp.",
+      "value": {
+        "minimal_attB_bp": 36,
+        "minimal_attP_bp": 48,
+        "assay": "in vitro recombination"
+      },
+      "paper": "pmid:18689469",
+      "quote": "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "excision",
+      "type": "recognition_specificity",
+      "says": "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency.",
+      "value": {
+        "reaction": "attL x attR",
+        "level": "low"
+      },
+      "paper": "pmid:18689469",
+      "quote": "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the φBT1 integrase alone",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:12923110", "pmid:18689469", "pmid:24139482", "pmid:23409083", "pmid:29740520"],
+  "bibliography": {
+    "pmid:12923110": {
+      "authors": "Gregory MA, Till R, Smith MC",
+      "title": "Integration site for Streptomyces phage phiBT1 and development of site-specific integrating vectors.",
+      "journal": "J Bacteriol. 2003;185(17):5320-3",
+      "doi": "10.1128/jb.185.17.5320-5323.2003"
+    },
+    "pmid:18689469": {
+      "authors": "Zhang L, Ou X, Zhao G, Ding X",
+      "title": "Highly efficient in vitro site-specific recombination system based on streptomyces phage phiBT1 integrase.",
+      "journal": "J Bacteriol. 2008;190(19):6392-7",
+      "doi": "10.1128/jb.00777-08"
+    },
+    "pmid:24139482": {
+      "authors": "Xu Z, Thomas L, Davies B, Chalmers R, Smith M, Brown W",
+      "title": "Accuracy and efficiency define Bxb1 integrase as the best of fifteen candidate serine recombinases for the integration of DNA into the human genome.",
+      "journal": "BMC Biotechnol. 2013;13():87",
+      "doi": "10.1186/1472-6750-13-87"
+    },
+    "pmid:23409083": {
+      "authors": "Zhang B, Zhang L, Dai R, Yu M, Zhao G, Ding X",
+      "title": "An efficient procedure for marker-free mutagenesis of S. coelicolor by site-specific recombination for secondary metabolite overproduction.",
+      "journal": "PLoS One. 2013;8(2):e55906",
+      "doi": "10.1371/journal.pone.0055906"
+    },
+    "pmid:29740520": {
+      "authors": "Herisse M, Porter JL, Guerillot R, Tomita T, Goncalves Da Silva A, Seemann T, et al.",
+      "title": "The ΦBT1 large serine recombinase catalyzes DNA integration at pseudo-attB sites in the genus Nocardia.",
+      "journal": "PeerJ. 2018;6:e4784",
+      "doi": "10.7717/peerj.4784"
+    }
+  }
+}

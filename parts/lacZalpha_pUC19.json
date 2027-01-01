@@ -1,0 +1,112 @@
+{
+  "format": "2.0",
+  "slug": "lacZalpha_pUC19",
+  "name": "lacZα (pUC19)",
+  "synonyms": ["lacZα (pUC19)", "pUC19 lacZ alpha", "pUC19 lacZ-alpha"],
+  "description": "The blue/white screening gene of pUC19, with its cloning sites inside. An insert that breaks it leaves colonies white on X-gal; without an insert they turn blue. pUC18 has the same cloning sites in the opposite direction.",
+  "type": "reporter",
+  "hosts": ["e_coli"],
+  "links": {
+    "variant_of": ["lacZalpha"]
+  },
+  "genbank_type": "CDS",
+  "note": "The pUC19 multiple cloning site is read in frame after lacZ codon 5. Residues 1-5 and 25-78 are beta-galactosidase residues 1-5 and 7-60. In pUC19 the reading frame goes on for 29 more residues of vector DNA before it stops; they are not part of lacZ and not included here.",
+  "role": "SO:0000316",
+  "records": ["GenBank:L09137"],
+  "papers": ["pmid:1093175"],
+  "molecule": "protein",
+  "sequence": "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR",
+  "sequence_source": "L09137 (cloning vector pUC19c), complement(236..469): the 78 aa are the translation of those bases, identical; the reading frame goes on to the stop codon complement(146..148).",
+  "features": [
+    {
+      "name": "lacZ residues 1-5",
+      "type": "misc_feature",
+      "start": 0,
+      "end": 5,
+      "note": "Identical to E. coli beta-galactosidase residues 1-5 (J01636).",
+      "role": "SO:0000110",
+      "papers": ["pmid:2985470"]
+    },
+    {
+      "name": "lacZ residues 7-60",
+      "type": "misc_feature",
+      "start": 24,
+      "end": 78,
+      "note": "Identical to E. coli beta-galactosidase residues 7-60 (J01636).",
+      "role": "SO:0000110",
+      "papers": ["pmid:2985470"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "says": "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41.",
+      "value": {
+        "mechanism": "alpha-complementation",
+        "acceptor": "M15 beta-galactosidase (lacks residues 11-41)",
+        "donor_tested": "CNBr peptide, residues 3-92",
+        "note": "The pUC19 peptide, which includes residues 11-41, was not itself tested."
+      },
+      "paper": "pmid:1093175",
+      "quote": "find that it lacks residues 11-41 of betal-galactosidase. ... We conclude that the alpha-donor peptide restores the region missing in the M15 protein.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "structure",
+      "type": "structure",
+      "says": "In intact beta-galactosidase the first 50 or so residues are largely extended; residues 13-21 contribute to a subunit interface and 29-33 pass through a tunnel formed by a domain interface.",
+      "value": {
+        "n_terminal_conformation": "about 50 N-terminal residues largely extended across the protein surface",
+        "subunit_interface_segment": "lacZ residues 13-21",
+        "domain_interface_tunnel_segment": "lacZ residues 29-33"
+      },
+      "paper": "pmid:11045615",
+      "quote": "The 50 or so residues at the amino terminus have a largely extended conformation and mostly lie across the surface of the protein. At the same time, however, segment 13-21 contributes to a subunit interface, and residues 29-33 pass through a \"tunnel\" formed by a domain interface. Taken together, the overall arrangement provides a structural basis for the phenomenon of alpha-complementation.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:2985470", "pmid:6295879", "pmid:1093175", "pmid:11045615", "pmid:5339877"],
+  "bibliography": {
+    "pmid:2985470": {
+      "authors": "Yanisch-Perron C, Vieira J, Messing J",
+      "title": "Improved M13 phage cloning vectors and host strains: nucleotide sequences of the M13mp18 and pUC19 vectors.",
+      "journal": "Gene. 1985;33(1):103-19",
+      "doi": "10.1016/0378-1119(85)90120-9"
+    },
+    "pmid:6295879": {
+      "authors": "Vieira J, Messing J",
+      "title": "The pUC plasmids, an M13mp7-derived system for insertion mutagenesis and sequencing with synthetic universal primers.",
+      "journal": "Gene. 1982;19(3):259-68",
+      "doi": "10.1016/0378-1119(82)90015-4"
+    },
+    "pmid:1093175": {
+      "authors": "Langley KE, Villarejo MR, Fowler AV, Zamenhof PJ, Zabin I",
+      "title": "Molecular basis of beta-galactosidase alpha-complementation.",
+      "journal": "Proc Natl Acad Sci U S A. 1975;72(4):1254-7",
+      "doi": "10.1073/pnas.72.4.1254"
+    },
+    "pmid:11045615": {
+      "authors": "Juers DH, Jacobson RH, Wigley D, Zhang XJ, Huber RE, Tronrud DE, Matthews BW",
+      "title": "High resolution refinement of beta-galactosidase in a new crystal form reveals multiple metal-binding sites and provides a structural basis for alpha-complementation.",
+      "journal": "Protein Sci. 2000;9(9):1685-99",
+      "doi": "10.1110/ps.9.9.1685"
+    },
+    "pmid:5339877": {
+      "authors": "Ullmann A, Jacob F, Monod J",
+      "title": "Characterization by in vitro complementation of a peptide corresponding to an operator-proximal segment of the beta-galactosidase structural gene of Escherichia coli.",
+      "journal": "J Mol Biol. 1967;24(2):339-43",
+      "doi": "10.1016/0022-2836(67)90341-5"
+    }
+  }
+}

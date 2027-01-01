@@ -1,0 +1,77 @@
+{
+  "format": "2.0",
+  "slug": "tTA-Advanced",
+  "name": "tTA-Advanced",
+  "synonyms": ["tTA2", "tTA2S", "tTA2(S)", "Tet-Off Advanced", "tTA Advanced"],
+  "description": "Activator of the Tet-Off system: it switches on TRE promoters when there is no doxycycline, and adding doxycycline switches them off. Do not confuse it with rtTA-Advanced, which looks almost the same but works only with doxycycline. Cells tolerate more of it than of the original tTA.",
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["tTA"],
+    "component": ["tetR", "VP48"]
+  },
+  "genbank_type": "CDS",
+  "note": "The tet repressor followed by three minimal activation domains of herpes simplex virus VP16, in place of the longer VP16 domain of tTA. It has Ser12, Glu19, Ala56, Asp148 and His179, as TetR does; rtTA-Advanced has S12G, E19G, A56P, D148E and H179R and is otherwise identical. Residue 207 is Gly here and Ser in TetR.",
+  "role": "SO:0000316",
+  "records": ["NCBI:WOZ44747.1"],
+  "variant_rationale": "The Tet-Off activator with three minimal VP16 activation domains in place of the longer VP16 domain of tTA.",
+  "molecule": "protein",
+  "sequence": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGGPADALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG",
+  "sequence_source": "NCBI WOZ44747.1 (tTA advanced; coded by GenBank OR725557.1 2128..2874, cloning vector pAAV-CamK2-tTA), the whole 248 aa; WOZ44745.1 (OR725555.1, pAAV-dlx-tTA) is the same protein.",
+  "statements": [
+    {
+      "id": "tolerated",
+      "type": "caveat",
+      "says": "tTA versions with minimal VP16 activation domains are tolerated at higher concentrations in the cell than the original tTA.",
+      "value": {
+        "compared_with": "tTA",
+        "effect": "tolerated at higher intracellular concentrations"
+      },
+      "paper": "pmid:9207017",
+      "quote": "When compared with the originally described tTA, these new transactivators are tolerated at higher intracellular concentrations.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tet_off",
+      "type": "mechanism",
+      "says": "Tetracycline or doxycycline stops tTA from binding tet operators, which switches the gene off.",
+      "value": {
+        "mechanism": "binds tetO without effector; released by tetracycline or doxycycline"
+      },
+      "paper": "pmid:27216914",
+      "quote": "Binding of Tc or dox induces a conformational change in the TetR domain of tTA, which prevents tetO binding and switches gene expression off.",
+      "section": "figure legend",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:9207017", "pmid:10859354", "pmid:27216914"],
+  "bibliography": {
+    "pmid:9207017": {
+      "authors": "Baron U, Gossen M, Bujard H",
+      "title": "Tetracycline-controlled transcription in eukaryotes: novel transactivators with graded transactivation potential.",
+      "journal": "Nucleic Acids Res. 1997;25(14):2723-9",
+      "doi": "10.1093/nar/25.14.2723"
+    },
+    "pmid:10859354": {
+      "authors": "Urlinger S, Baron U, Thellmann M, Hasan MT, Bujard H, Hillen W",
+      "title": "Exploring the sequence space for tetracycline-dependent transcriptional activators: novel mutations yield expanded range and sensitivity.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(14):7963-8",
+      "doi": "10.1073/pnas.130192197"
+    },
+    "pmid:27216914": {
+      "authors": "Das AT, Tenenbaum L, Berkhout B",
+      "title": "Tet-On Systems For Doxycycline-inducible Gene Expression.",
+      "journal": "Curr Gene Ther. 2016;16(3):156-67",
+      "doi": "10.2174/1566523216666160524144041"
+    }
+  }
+}

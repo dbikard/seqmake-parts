@@ -1,0 +1,79 @@
+{
+  "format": "2.0",
+  "slug": "Sindbis_subgenomic_promoter",
+  "name": "Sindbis subgenomic promoter",
+  "synonyms": ["SINV subgenomic promoter", "Sindbis virus subgenomic promoter", "Sindbis 26S promoter"],
+  "description": "Promoter from which Sindbis virus makes its second, shorter RNA. On replicon plasmids the gene to be expressed sits behind it. It works on RNA copied by the viral replicase, not as an ordinary DNA promoter.",
+  "type": "promoter",
+  "hosts": ["mammalian", "insect"],
+  "genbank_type": "promoter",
+  "note": "Positions -98 to +14 around the start of the subgenomic (26S) RNA, the span described as fully active. The first base of the RNA is part position 99. The upstream part also encodes the end of nsP4.",
+  "role": "SO:0000167",
+  "records": ["GenBank:J02363"],
+  "molecule": "DNA",
+  "sequence": "ATTACACCTGTCCTACTGGCATTGAGAACTTTTGCCCAGAGCAAAAGAGCATTCCAAGCCATCAGAGGGGAAATAAAGCATCTCTACGGTGGTCCTAAATAGTCAGCATAGT",
+  "sequence_source": "GenBank J02363 (Sindbis virus complete genome) 7500..7611, identical over 112 bp; the 26S subgenomic mRNA is annotated there from 7598.",
+  "features": [
+    {
+      "name": "minimal subgenomic promoter",
+      "type": "promoter",
+      "start": 79,
+      "end": 103,
+      "note": "Positions -19 to +5. Enough for transcription, but three to six times less active than the whole promoter.",
+      "evidence": "experimental",
+      "role": "SO:0000167",
+      "papers": ["pmid:2319651", "pmid:11264340"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "full_and_minimal",
+      "type": "sequence_variant",
+      "says": "The minimal promoter (-19 to +5) is about three to six times less active than the fully active region from -98 to +14.",
+      "value": {
+        "full": "-98 to +14",
+        "minimal": "-19 to +5",
+        "fold": "3-6"
+      },
+      "paper": "pmid:11264340",
+      "quote": "The Sindbis virus minimal subgenomic mRNA promoter (spanning positions -19 to +5 relative to the subgenomic mRNA start site) is approximately three- to sixfold less active than the fully active -98 to +14 promoter region.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "minimal",
+      "type": "sequence_feature",
+      "says": "Deletions showed that the smallest region that still gave detectable transcription runs from 18 or 19 bases before the start of the subgenomic RNA to 5 bases after it.",
+      "value": {
+        "minimal": "18 or 19 upstream, 5 downstream"
+      },
+      "paper": "pmid:2319651",
+      "quote": "Deletion analysis showed that the minimal region required to detect transcription of a subgenomic RNA from the negative-strand template of a DI RNA was 18 or 19 nucleotides upstream and 5 nucleotides downstream from the start of the subgenomic RNA.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:2319651", "pmid:11264340"],
+  "bibliography": {
+    "pmid:2319651": {
+      "authors": "Levis R, Schlesinger S, Huang HV",
+      "title": "Promoter for Sindbis virus RNA-dependent subgenomic RNA transcription.",
+      "journal": "J Virol. 1990;64(4):1726-33",
+      "doi": "10.1128/jvi.64.4.1726-1733.1990"
+    },
+    "pmid:11264340": {
+      "authors": "Wielgosz MM, Raju R, Huang HV",
+      "title": "Sequence requirements for Sindbis virus subgenomic mRNA promoter function in cultured cells.",
+      "journal": "J Virol. 2001;75(8):3509-19",
+      "doi": "10.1128/jvi.75.8.3509-3519.2001"
+    }
+  }
+}

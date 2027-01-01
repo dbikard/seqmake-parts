@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "Csy4",
+  "name": "Csy4",
+  "synonyms": ["Cas6f", "Csy4 endoribonuclease", "Csy4 ribonuclease", "CRISPR-associated endonuclease Csy4"],
+  "description": "RNA-cutting enzyme from the bacterium Pseudomonas aeruginosa. It cuts a long transcript into separate guide RNAs when each guide is flanked by Csy4 sites. The cell must make this protein as well as the transcript.",
+  "type": "editing",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["Csy4_site"]
+  },
+  "genbank_type": "CDS",
+  "note": "CRISPR-associated endoribonuclease of the type I-F system of P. aeruginosa UCBPP-PA14. It cuts after the last base of the Csy4 site hairpin.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q02MM2"],
+  "molecule": "protein",
+  "sequence": "MDHYLDIRLRPDPEFPPAQLMSVLFGKLHQALVAQGGDRIGVSFPDLDESRSRLGERLRIHASADDLRALLARPWLEGLRDHLQFGEPAVVPHPTPYRQVSRVQAKSNPERLRRRLMRRHDLSEEEARKRIPDTVARALDLPFVTLRSQSTGQHFRLFIRHGPLQVTAEEGGFTCYGLSKGGFVPWF",
+  "sequence_source": "UniProt Q02MM2 (CAS6_PSEAB, CRISPR-associated endonuclease Cas6/Csy4 of Pseudomonas aeruginosa UCBPP-PA14), the whole 187 aa.",
+  "statements": [
+    {
+      "id": "recognition",
+      "type": "mechanism",
+      "says": "Csy4 contacts the stem-loop of the CRISPR repeat in its major groove, sequence-specifically, and cleaves the RNA with conserved serine and histidine residues.",
+      "value": {
+        "substrate": "CRISPR repeat stem-loop"
+      },
+      "paper": "pmid:20829488",
+      "quote": "A 1.8 angstrom crystal structure of Csy4 bound to its cognate RNA reveals that Csy4 makes sequence-specific interactions in the major groove of the crRNA repeat stem-loop. Together with electrostatic contacts to the phosphate backbone, these enable Csy4 to bind selectively and cleave pre-crRNAs using phylogenetically conserved serine and histidine residues in the active site.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "multiplex_grna",
+      "type": "application",
+      "says": "In human cells, two guide RNAs flanked by Csy4 sites and expressed with Csy4 and Cas9 gave indels at both targets and deletion of the DNA between them.",
+      "value": {
+        "application": "multiplexed gRNA expression",
+        "host": "human cells"
+      },
+      "paper": "pmid:24770325",
+      "quote": "Co-expression of these two gRNAs (each flanked by Csy4 recognition sites) together with Csy4 and wild-type Cas9 nuclease in human cells led to the introduction of indel mutations at both EGFP target sites as well as deletion of the sequence between these",
+      "section": "full text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:20829488", "pmid:24770325"],
+  "uniprot_import": {
+    "fetched": "2026-12-29",
+    "accession": "UniProt:Q02MM2",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 82
+  },
+  "uniprot_features": [
+    {
+      "type": "misc_feature",
+      "start": 28,
+      "end": 29,
+      "name": "Active site: Proton acceptor (H29)",
+      "role": "SO:0000110",
+      "description": "Proton acceptor",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 147,
+      "end": 148,
+      "name": "Binds pre-crRNA (S148)",
+      "role": "SO:0000110",
+      "description": "Substrate binding",
+      "uniprot_type": "Site"
+    }
+  ],
+  "bibliography": {
+    "pmid:20829488": {
+      "authors": "Haurwitz RE, Jinek M, Wiedenheft B, Zhou K, Doudna JA",
+      "title": "Sequence- and structure-specific RNA processing by a CRISPR endonuclease.",
+      "journal": "Science. 2010;329(5997):1355-8",
+      "doi": "10.1126/science.1192272"
+    },
+    "pmid:24770325": {
+      "authors": "Tsai SQ, Wyvekens N, Khayter C, Foden JA, Thapar V, Reyon D, Goodwin MJ, Aryee MJ, Joung JK",
+      "title": "Dimeric CRISPR RNA-guided FokI nucleases for highly specific genome editing.",
+      "journal": "Nat Biotechnol. 2014;32(6):569-76",
+      "doi": "10.1038/nbt.2908"
+    }
+  }
+}

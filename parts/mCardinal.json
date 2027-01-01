@@ -1,0 +1,110 @@
+{
+  "format": "2.0",
+  "slug": "mCardinal",
+  "name": "mCardinal",
+  "synonyms": ["mCardinal far-red fluorescent protein"],
+  "description": "Far-red fluorescent protein, excited at 604 nm and emitting at 659 nm. Common red lasers near 635 nm excite it well, which suits imaging in living animals and next to orange-red proteins. Later work found it to be a dimer, which can matter in fusions; mKelly2 is a monomeric form.",
+  "type": "fluorescent",
+  "hosts": ["any"],
+  "links": {
+    "variant_of": ["mNeptune2"]
+  },
+  "genbank_type": "CDS",
+  "note": "mNeptune2 with S28T, G41Q and S143T (Chu et al. 2014, whose numbers are four less than the residue in this sequence).",
+  "role": "SO:0000316",
+  "records": ["NCBI:AHL19967.1", "GenBank:KJ131552.1"],
+  "molecule": "protein",
+  "sequence": "MVSKGEELIKENMHMKLYMEGTVNNHHFKCTTEGEGKPYEGTQTQRIKVVEGGPLPFAFDILATCFMYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTVTQDTSLQDGCLIYNVKLRGVNFPSNGPVMQKKTLGWEATTETLYPADGGLEGRCDMALKLVGGGHLHCNLKTTYRSKKPAKNLKMPGVYFVDRRLERIKEADNETYVEQHEVAVARYCDLPSKLGHKLNGMDELYK",
+  "sequence_source": "NCBI AHL19967.1 (GenBank KJ131552 1..732, the authors' own record), the whole 244 aa.",
+  "features": [
+    {
+      "name": "T28 (S in mNeptune2)",
+      "type": "misc_feature",
+      "start": 31,
+      "end": 32,
+      "note": "Thr here, Ser in mNeptune2. Residue 32 of this part; the number in the name is the one Chu et al. 2014 use.",
+      "papers": ["pmid:24633408"]
+    },
+    {
+      "name": "Q41 (G in mNeptune2)",
+      "type": "misc_feature",
+      "start": 44,
+      "end": 45,
+      "note": "Gln here, Gly in mNeptune2. Residue 45 of this part; the number in the name is the one Chu et al. 2014 use.",
+      "papers": ["pmid:24633408"]
+    },
+    {
+      "name": "T143 (S in mNeptune2)",
+      "type": "misc_feature",
+      "start": 146,
+      "end": 147,
+      "note": "Thr here, Ser in mNeptune2. Residue 147 of this part; the number in the name is the one Chu et al. 2014 use.",
+      "papers": ["pmid:24633408"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "spectrum",
+      "type": "fluorescence",
+      "says": "Excitation 604 nm and emission 659 nm, with the brightness of the original mNeptune.",
+      "value": {
+        "excitation_nm": 604,
+        "emission_nm": 659
+      },
+      "paper": "pmid:24633408",
+      "quote": "The second protein is red-shifted in excitation and emission (peak ex/em, 604/659 nm, Fig. 1b) while retaining the brightness of mNeptune1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "hela",
+      "type": "detection",
+      "says": "In HeLa cells mCardinal was about 50% brighter than the original mNeptune.",
+      "value": {
+        "cells": "HeLa",
+        "percent_brighter": 50,
+        "relative_to": "mNeptune1"
+      },
+      "paper": "pmid:24633408",
+      "quote": "We observed that mNeptune2 and mCardinal were approximately 20% and 50% brighter, respectively, than mNeptune1 in HeLa cells",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "dimer",
+      "type": "caveat",
+      "says": "mCardinal is a dimer; monomeric variants were made from it later.",
+      "paper": "pmid:30425172",
+      "quote": "we report the generation of monomeric variants of HcRed and mCardinal, both far-red dimers",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:24633408", "pmid:30425172"],
+  "bibliography": {
+    "pmid:24633408": {
+      "authors": "Chu J, Haynes RD, Corbel SY, Li P, González-González E, Burg JS, Ataie NJ, Lam AJ, Cranfill PJ, Baird MA, Davidson MW, Ng HL, Garcia KC, Contag CH, Shen K, Blau HM, Lin MZ",
+      "title": "Non-invasive intravital imaging of cellular differentiation with a bright red-excitable fluorescent protein.",
+      "journal": "Nat Methods. 2014;11(5):572-8",
+      "doi": "10.1038/nmeth.2888"
+    },
+    "pmid:30425172": {
+      "authors": "Wannier TM, Gillespie SK, Hutchins N, McIsaac RS, Wu SY, Shen Y, Campbell RE, Brown KS, Mayo SL",
+      "title": "Monomerization of far-red fluorescent proteins.",
+      "journal": "Proc Natl Acad Sci U S A. 2018;115(48):E11294-E11301",
+      "doi": "10.1073/pnas.1807449115"
+    }
+  }
+}

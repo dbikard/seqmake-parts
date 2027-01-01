@@ -1,0 +1,105 @@
+{
+  "format": "2.0",
+  "slug": "NisR",
+  "name": "NisR",
+  "synonyms": ["NisR response regulator"],
+  "description": "Regulator that turns on the nisA promoter when nisin is added, in the nisin-controlled expression system. It acts only with its sensor, NisK. Use a strain or plasmid that makes both, such as Lactococcus lactis NZ3900.",
+  "type": "regulator",
+  "hosts": ["lactic_acid_bacteria", "streptococcus", "bacillus"],
+  "links": {
+    "cognate": ["NisK"]
+  },
+  "genbank_type": "CDS",
+  "note": "Response regulator of the nisin gene cluster of Lactococcus lactis.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q07597"],
+  "molecule": "protein",
+  "sequence": "MVYKILIVDDDQEILKLMKTALEMRNYEVATHQNISLPLDITDFQGFDLILLDIMMSNIEGTEICKRIRREISTPIIFVSAKDTEEDIINGLGIGGDDYITKPFSLKQLVAKVEANIKREERNKHAVHVFSEIRRDLGPITFYLEERRVCVNGQTIPLTCREYDILELLSQRTSKVYTREDIYDDVYDEYSNALFRSISEYIYQIRSKFAPYDINPIKTVRGLGYQWHG",
+  "sequence_source": "UniProt Q07597 (NISR_LACLL, nisin biosynthesis regulatory protein of Lactococcus lactis), the whole 229 aa.",
+  "statements": [
+    {
+      "id": "induction",
+      "type": "regulation",
+      "says": "The nisA promoter needs both NisR and NisK, a two-component system that responds to nisin outside the cell; it works in Streptococcus, Enterococcus and Bacillus subtilis.",
+      "value": {
+        "inducer": "nisin"
+      },
+      "paper": "pmid:9687428",
+      "quote": "nisA promoter activity was dependent on the proteins NisR and NisK, which constitute a two-component signal transduction system that responds to the extracellular inducer nisin.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "strain",
+      "type": "application",
+      "says": "Lactococcus lactis NZ3900 carries single copies of nisR and nisK and responds to nisin.",
+      "value": {
+        "strain": "NZ3900"
+      },
+      "paper": "pmid:8655538",
+      "quote": "A similar regulation was found in L. lactis NZ3900, which contains a single copy of the nisR and nisK genes but no other genes of the nisin gene cluster.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:9687428", "pmid:8655538"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q07597",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 108
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 3,
+      "end": 117,
+      "name": "Response regulatory",
+      "role": "SO:0000417",
+      "description": "Response regulatory",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 131,
+      "end": 229,
+      "name": "OmpR/PhoB-type DNA-binding domain",
+      "role": "SO:0000417",
+      "description": "OmpR/PhoB-type",
+      "uniprot_type": "DNA binding"
+    },
+    {
+      "type": "modified_residue",
+      "start": 52,
+      "end": 53,
+      "name": "Modified residue: 4-aspartylphosphate (D53)",
+      "role": "SO:0001089",
+      "description": "4-aspartylphosphate",
+      "uniprot_type": "Modified residue"
+    }
+  ],
+  "bibliography": {
+    "pmid:9687428": {
+      "authors": "Eichenbaum Z, Federle MJ, Marra D, de Vos WM, Kuipers OP, Kleerebezem M, Scott JR",
+      "title": "Use of the lactococcal nisA promoter to regulate gene expression in gram-positive bacteria: comparison of induction level and promoter strength.",
+      "journal": "Appl Environ Microbiol. 1998;64(8):2763-9",
+      "doi": "10.1128/aem.64.8.2763-2769.1998"
+    },
+    "pmid:8655538": {
+      "authors": "de Ruyter PG, Kuipers OP, Beerthuyzen MM, van Alen-Boerrigter I, de Vos WM",
+      "title": "Functional analysis of promoters in the nisin gene cluster of Lactococcus lactis.",
+      "journal": "J Bacteriol. 1996;178(12):3434-9",
+      "doi": "10.1128/jb.178.12.3434-3439.1996"
+    }
+  }
+}

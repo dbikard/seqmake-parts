@@ -1,0 +1,78 @@
+{
+  "format": "2.0",
+  "slug": "HSE_sites_pGL4",
+  "name": "HSE sites (pGL4.41)",
+  "synonyms": ["heat shock element", "heat shock elements", "heat shock response element", "HSF1 binding sites"],
+  "description": "Heat shock elements, bound by the transcription factor HSF1. In front of a minimal promoter they switch a reporter on when proteins misfold in the cell, after heat shock or heavy metals such as cadmium.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JQ858520"],
+  "molecule": "DNA",
+  "sequence": "CTGGAAGATTCTAGAACGTTCTGGAAGATTCTAGAACGTTC",
+  "sequence_source": "JQ858520 (reporter vector pGL4.41[luc2P/HSE/Hygro]) 285..325, identical over 41 bp.",
+  "statements": [
+    {
+      "id": "hsf1",
+      "type": "regulation",
+      "says": "The vector carries four heat shock elements that bind HSF1 and switch luciferase on under heat shock or heavy metals.",
+      "value": {
+        "copies": 4,
+        "factor": "HSF1"
+      },
+      "paper": "pmid:26978617",
+      "quote": "pGL4.41 contains four mammalian heat shock elements (HSEs) that serve as binding sites for HSF1",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "cadmium",
+      "type": "inducer",
+      "says": "Cadmium chloride at 30 µM was used to induce the stress that switches the reporter on.",
+      "value": {
+        "inducer": "cadmium chloride",
+        "concentration": "30 µM"
+      },
+      "paper": "pmid:26978617",
+      "quote": "24h after transfection the cells were treated with 30 μM CdCl2 to induce proteotoxic stress.",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "cos1",
+      "type": "host_range",
+      "says": "The reporter was used in monkey COS-1 cells.",
+      "value": {
+        "hosts": ["monkey COS-1 cells"]
+      },
+      "paper": "pmid:26978617",
+      "quote": "we performed co-transfection experiments in Cos-1 cells using Daphnia Sir2 expression construct and a luciferase reporter pGL4.41 (Promega), which is regulated transcriptionally by proteotoxic stress.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:26978617"],
+  "bibliography": {
+    "pmid:26978617": {
+      "authors": "Schumpert CA, Anderson C, Dudycha JL, Patel RC",
+      "title": "Involvement of Daphnia pulicaria Sir2 in regulating stress response and lifespan.",
+      "journal": "Aging (Albany NY). 2016;8(2):402-17",
+      "doi": "10.18632/aging.100909"
+    }
+  }
+}

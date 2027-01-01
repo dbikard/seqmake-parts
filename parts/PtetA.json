@@ -1,0 +1,175 @@
+{
+  "format": "2.0",
+  "slug": "PtetA",
+  "name": "PtetA",
+  "synonyms": ["ptet"],
+  "description": "The tetracycline-inducible promoter of transposon Tn10. The repressor TetR, which the cell must also make, sits between its -35 and -10 boxes and blocks it until tetracycline or anhydrotetracycline is added. Anhydrotetracycline suits this better: it is a weaker antibiotic and a much stronger inducer.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "sub_region_of": ["tetR_tetA_promoters"],
+    "component": ["tetO1"],
+    "regulated_by": ["tetR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the -35 to the -10 of the Tn10 tetA promoter, as Bertrand et al. 1983 assign them; the spacer holds the TetR operator O1. The tetA transcript starts at the 6th base after the -10 (J01830 1581, by S1 mapping), outside this span.",
+  "role": "SO:0000167",
+  "records": ["GenBank:J01830"],
+  "papers": ["pmid:6311683", "pmid:2995683"],
+  "molecule": "DNA",
+  "sequence": "TTGACACTCTATCATTGATAGAGTTATTTT",
+  "sequence_source": "J01830 (transposon Tn10 tetA/tetR region; Bertrand et al. 1983 sequenced bases 1458-1659) 1546..1575, identical over 30 bp: the tetA promoter from its -35 (TTGACA, Fig. 2 bp 88-93) to its -10 (TATTTT, bp 112-117) as that paper assigns them, with the tetA transcription start mapped by S1 nuclease at bp 123 (J01830 1581).",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "evidence": "experimental",
+      "note": "TTGACA, identical to the sigma-70 -35 consensus (J01830 1546-1551).",
+      "role": "SO:0000176",
+      "papers": ["pmid:6311683", "pmid:2995683"]
+    },
+    {
+      "name": "tetO1",
+      "type": "protein_bind",
+      "start": 5,
+      "end": 24,
+      "evidence": "experimental",
+      "note": "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), filling the -35/-10 spacer.",
+      "role": "SO:0000057",
+      "papers": ["pmid:6311683", "pmid:2835235"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 24,
+      "end": 30,
+      "regulatory_class": "minus_10_signal",
+      "evidence": "experimental",
+      "note": "TATTTT, the -10 region of tetA in J01830 (1570-1575); the tetA transcript starts at the 6th base after it (1581).",
+      "role": "SO:0000175",
+      "papers": ["pmid:6311683", "pmid:2995683"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Tetracycline or anhydrotetracycline (aTc) makes TetR leave its operator tetO, which relieves repression; aTc is the more potent inducer.",
+      "value": {
+        "inducer": ["tetracycline", "anhydrotetracycline"],
+        "mode": "de-repression",
+        "repressor": "TetR"
+      },
+      "paper": "pmid:21261817",
+      "quote": "In the presence of tc, TetR is induced and detaches from its cognate DNA sequence tetO, so that a tc antiporter protein is expressed. [...] atc, which has a decreased antibiotic activity and is a much more potent inducer of TetR",
+      "section": "abstract; review text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "induction_fold",
+      "type": "dynamic_range",
+      "says": "Anhydrotetracycline induces tetA mRNA 270- to 430-fold (Tn10 tet genes on a multicopy plasmid in E. coli).",
+      "value": {
+        "fold_change": "270-430",
+        "inducer": "anhydrotetracycline",
+        "readout": "pulse-labeled tetA mRNA",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:2995683",
+      "quote": "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "relative_strength",
+      "type": "strength",
+      "says": "Judged by mRNA synthesis under maximal induction, the Tn10 tetA promoter is 7 to 11 times more active than the two tetR promoters combined.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "tetPR1 + tetPR2",
+            "times": "7-11"
+          }
+        ],
+        "host": "Escherichia coli",
+        "readout": "mRNA"
+      },
+      "paper": "pmid:2995683",
+      "quote": "As judged by the relative molar amounts of tetA and tetR mRNA synthesized under maximally inducing conditions, the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "box_mutations",
+      "type": "sequence_feature",
+      "says": "Single-base changes at -35, -34, -32, -31, -11 or -6 reduce tetA mRNA synthesis 150- to 600-fold in E. coli; a change at -13 reduces it only fourfold.",
+      "value": {
+        "reduction": "150- to 600-fold",
+        "positions": ["-35", "-34", "-32", "-31", "-11", "-6"],
+        "assay": "tetA mRNA synthesis under full induction, Escherichia coli"
+      },
+      "paper": "pmid:2995683",
+      "quote": "Changes in the strongly conserved nucleotides at positions -35, -34, -32, -31, -11 and -6 all result in very substantial reductions (150- to 600-fold) in tetPA activity as judged by the relative rate of tetA mRNA synthesis under maximally inducing conditions (Table 2).",
+      "section": "Results (Table 2)",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:6311683", "pmid:21261817", "pmid:2835235", "pmid:9092630", "pmid:2995683", "pmid:1929330"],
+  "bibliography": {
+    "pmid:6311683": {
+      "authors": "Bertrand KP, Postle K, Wray LV Jr, Reznikoff WS",
+      "title": "Overlapping divergent promoters control expression of Tn10 tetracycline resistance.",
+      "journal": "Gene. 1983;23(2):149-56",
+      "doi": "10.1016/0378-1119(83)90046-x"
+    },
+    "pmid:21261817": {
+      "authors": "Bertram R, Hillen W",
+      "title": "The application of Tet repressor in prokaryotic gene regulation and expression.",
+      "journal": "Microb Biotechnol. 2008;1(1):2-16",
+      "doi": "10.1111/j.1751-7915.2007.00001.x"
+    },
+    "pmid:2835235": {
+      "authors": "Meier I, Wray LV, Hillen W",
+      "title": "Differential regulation of the Tn10-encoded tetracycline resistance genes tetA and tetR by the tandem tet operators O1 and O2.",
+      "journal": "EMBO J. 1988;7(2):567-72",
+      "doi": "10.1002/j.1460-2075.1988.tb02846.x"
+    },
+    "pmid:9092630": {
+      "authors": "Lutz R, Bujard H",
+      "title": "Independent and tight regulation of transcriptional units in Escherichia coli via the LacR/O, the TetR/O and AraC/I1-I2 regulatory elements.",
+      "journal": "Nucleic Acids Res. 1997;25(6):1203-10",
+      "doi": "10.1093/nar/25.6.1203"
+    },
+    "pmid:2995683": {
+      "authors": "Daniels DW, Bertrand KP",
+      "title": "Promoter mutations affecting divergent transcription in the Tn10 tetracycline resistance determinant.",
+      "journal": "J Mol Biol. 1985;184(4):599-610",
+      "doi": "10.1016/0022-2836(85)90306-7"
+    },
+    "pmid:1929330": {
+      "authors": "Degenkolb J, Takahashi M, Ellestad GA, Hillen W",
+      "title": "Structural requirements of tetracycline-Tet repressor interaction: determination of equilibrium binding constants for tetracycline analogs with the Tet repressor",
+      "journal": "Antimicrobial Agents and Chemotherapy 1991;35(8):1591-1595",
+      "doi": "10.1128/aac.35.8.1591"
+    }
+  }
+}

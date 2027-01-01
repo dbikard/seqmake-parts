@@ -1,0 +1,110 @@
+{
+  "format": "2.0",
+  "slug": "nisA_promoter",
+  "name": "nisA promoter",
+  "synonyms": ["PnisA", "nisin A promoter", "PnisA promoter", "nisin-inducible promoter", "Pnis"],
+  "description": "Promoter switched on by adding nisin, an antimicrobial peptide, to produce proteins in Lactococcus lactis. The cells must also make the regulatory proteins NisK and NisR, as strain NZ3900 does.",
+  "type": "promoter",
+  "hosts": ["lactic_acid_bacteria"],
+  "links": {
+    "regulated_by": ["NisR"]
+  },
+  "genbank_type": "promoter",
+  "note": "The region upstream of nisA with its ribosome binding site, up to two bases before the start codon; expression vectors often change those two bases to CC to make an NcoI site at the start codon.",
+  "role": "SO:0000167",
+  "records": ["GenBank:X68307"],
+  "papers": ["pmid:8837421", "pmid:9361443"],
+  "molecule": "DNA",
+  "sequence": "AGTCTTATAACTATACTGACAATAGAAACATTAACAAATCTAAAACAGTCTTAATTCTATCTTGAGAAAGTATTGGTAATAATATTATTGTCGATAACGCGAGCATAATAAACGGCTCTGATTAAATTCTGAAGTTTGTTAGATACAATGATTTCGTTCGAAGGAACTACAAAATAAATTATAAGGAGGCACTCA",
+  "sequence_source": "GenBank X68307 (Lactococcus lactis nisin genes) 962..1156, identical over 195 bp.",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Nisin induces it: expression rises in line with the amount of nisin added, and there is none without it.",
+      "value": {
+        "inducer": "nisin",
+        "host": "Lactococcus lactis"
+      },
+      "paper": "pmid:8837421",
+      "quote": "In both strains, beta-glucuronidase activity was linearly dependent on the amount of nisin added to the medium. Without nisin, no beta-glucuronidase production was observed.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "dynamic_range",
+      "type": "dynamic_range",
+      "says": "With the reporter gene fused to the start codon of nisA, nisin controls expression over a range of more than 1,000-fold.",
+      "value": {
+        "fold": ">1000",
+        "inducer": "nisin",
+        "host": "Lactococcus lactis"
+      },
+      "paper": "pmid:8837421",
+      "quote": "In this way, gene expression can be achieved in a dynamic range of more than 1,000-fold.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "other_hosts",
+      "type": "host_range",
+      "says": "As a system of two plasmids, nisin-inducible expression also works in Leuconostoc lactis and Lactobacillus helveticus.",
+      "value": {
+        "hosts": ["Lactococcus lactis", "Leuconostoc lactis", "Lactobacillus helveticus"]
+      },
+      "paper": "pmid:9361443",
+      "quote": "Introduction of the two plasmids allowed nisin-inducible gene expression in Lactococcus lactis MG1363, Leuconostoc lactis NZ6091, and Lactobacillus helveticus CNRZ32.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "This promoter is active only with NisR and NisK, the two proteins that sense nisin; shown in streptococci, Enterococcus faecalis and Bacillus subtilis.",
+      "value": {
+        "activator": "NisR"
+      },
+      "paper": "pmid:9687428",
+      "quote": "nisA promoter activity was dependent on the proteins NisR and NisK, which constitute a two-component signal transduction system that responds to the extracellular inducer nisin.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:8837421", "pmid:9361443", "pmid:9687428"],
+  "bibliography": {
+    "pmid:8837421": {
+      "authors": "de Ruyter PG, Kuipers OP, de Vos WM",
+      "title": "Controlled gene expression systems for Lactococcus lactis with the food-grade inducer nisin.",
+      "journal": "Appl Environ Microbiol. 1996;62(10):3662-7",
+      "doi": "10.1128/aem.62.10.3662-3667.1996"
+    },
+    "pmid:9361443": {
+      "authors": "Kleerebezem M, Beerthuyzen MM, Vaughan EE, de Vos WM, Kuipers OP",
+      "title": "Controlled gene expression systems for lactic acid bacteria: transferable nisin-inducible expression cassettes for Lactococcus, Leuconostoc, and Lactobacillus spp.",
+      "journal": "Appl Environ Microbiol. 1997;63(11):4581-4",
+      "doi": "10.1128/aem.63.11.4581-4584.1997"
+    },
+    "pmid:9687428": {
+      "authors": "Eichenbaum Z, Federle MJ, Marra D, de Vos WM, Kuipers OP, Kleerebezem M, Scott JR",
+      "title": "Use of the lactococcal nisA promoter to regulate gene expression in gram-positive bacteria: comparison of induction level and promoter strength.",
+      "journal": "Appl Environ Microbiol. 1998;64(8):2763-9",
+      "doi": "10.1128/aem.64.8.2763-2769.1998"
+    }
+  }
+}

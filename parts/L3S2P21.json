@@ -1,0 +1,86 @@
+{
+  "format": "2.0",
+  "slug": "L3S2P21",
+  "name": "L3S2P21",
+  "description": "Synthetic transcription terminator for E. coli, from a published library of 582 natural and synthetic terminators. It has the same two ends as L3S2P11 but a different middle.",
+  "type": "terminator",
+  "hosts": ["e_coli", "cyanobacteria", "streptomyces"],
+  "genbank_type": "terminator",
+  "note": "Shares its first 25 and last 18 bp with L3S2P11.",
+  "role": "SO:0000141",
+  "papers": ["pmid:23727987"],
+  "molecule": "DNA",
+  "sequence": "CTCGGTACCAAATTCCAGAAAAGAGGCCTCCCGAAAGGGGGGCCTTTTTTCGTTTTGGTCC",
+  "sequence_source": "Chen et al. 2013 (PMID 23727987), Supplementary Table 3 (synthetic terminators), L3S2P21, identical over 61 bp: an engineered terminator, sequence from the defining publication.",
+  "statements": [
+    {
+      "id": "terminator_strength",
+      "type": "termination_efficiency",
+      "says": "Average terminator strength 382 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong.",
+      "value": {
+        "TS": "382.1 ± 18.4 (s.d.)",
+        "reference": "reporter without terminator, TS = 1"
+      },
+      "paper": "pmid:23727987",
+      "quote": "L3S2P21; Average Strength 382.1298770602813; Standard Deviation of Strength 18.423991254532112",
+      "section": "Supplementary Table 3",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "works_in_cyanobacteria",
+      "type": "host_range",
+      "says": "Strong terminator in the cyanobacterium Synechocystis: placed in front of a reporter gene, it brought fluorescence down to the level of cells without the reporter.",
+      "value": {
+        "hosts": ["Synechocystis sp. PCC 6803"]
+      },
+      "paper": "pmid:31426276",
+      "quote": "twelve of the nineteen terminators tested in Synechocystis are strong transcriptional terminators, as they lead to YFP levels that are similar to those found in cells lacking YFP altogether.",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "works_in_streptomyces",
+      "type": "host_range",
+      "says": "Among the three best of ten synthetic terminators retested by one laboratory, which then used it in multigene constructs built for Streptomyces.",
+      "value": {
+        "hosts": ["Streptomyces"]
+      },
+      "paper": "pmid:37801665",
+      "quote": "Terminators L3S1P13, L3S1P47, and L3S2P21 exhibited the best performance and were employed further for multigene constructs (Figure S2).",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:23727987", "pmid:31426276", "pmid:37801665"],
+  "bibliography": {
+    "pmid:23727987": {
+      "authors": "Chen YJ, Liu P, Nielsen AA, Brophy JA, Clancy K, Peterson T, Voigt CA",
+      "title": "Characterization of 582 natural and synthetic terminators and quantification of their design constraints.",
+      "journal": "Nat Methods. 2013;10(7):659-64",
+      "doi": "10.1038/nmeth.2515"
+    },
+    "pmid:31426276": {
+      "authors": "Kelly CL, Taylor GM, Šatkutė A, Dekker L, Heap JT",
+      "title": "Transcriptional Terminators Allow Leak-Free Chromosomal Integration of Genetic Constructs in Cyanobacteria.",
+      "journal": "Microorganisms. 2019;7(8)",
+      "doi": "10.3390/microorganisms7080263"
+    },
+    "pmid:37801665": {
+      "authors": "Bai C, van Wezel GP",
+      "title": "CUBIC: A Versatile Cumate-Based Inducible CRISPRi System in Streptomyces.",
+      "journal": "ACS Synth Biol. 2023;12(10):3143-3147",
+      "doi": "10.1021/acssynbio.3c00464"
+    }
+  }
+}

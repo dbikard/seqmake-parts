@@ -1,0 +1,64 @@
+{
+  "format": "2.0",
+  "slug": "QF2",
+  "name": "QF2",
+  "synonyms": ["QF2 transactivator", "QF2 activator"],
+  "description": "Transcription activator of the Q system, used like GAL4 to switch on genes placed behind QUAS sites. It is the fungal activator QF without its middle domain, which made QF toxic to flies. In flies the repressor QS blocks it, and quinic acid lifts the block.",
+  "type": "regulator",
+  "hosts": ["insect"],
+  "genbank_type": "CDS",
+  "note": "Residues 1-183 (DNA-binding domain) and 650-816 (activation domain) of Neurospora crassa QA-1F, UniProt P11638, joined directly; residue 812 is Asn here, Ser in UniProt.",
+  "role": "SO:0000316",
+  "records": ["NCBI:UOF75596.1"],
+  "molecule": "protein",
+  "sequence": "MPPKRKTLNAAAEANAHADGHADGNADGHVANTAASSNNARFADLTNIDTPGLGPTTTTLLVEPARSKRQRVSRACDQCRAAREKCDGIQPACFPCVSQGRSCTYQASPKKRGVQTGYIRTLELALAWMFENVARSEDALHNLLVRDAGQGSALLVGKDSPAAERLHARWATSRVNKSITRLLRQLELPPTATATASIMPHVMEQPLSTSINPVNDRFNGIPNPTPYNSDAALDAITQTNDYGSVNTHGILSTYPPPATHLNEASVALAPGGAPPRPPPPYVDSTTNHPPYHSNLVPMANFGYSTVDYDAMVDDLASIEYTDAVDVDPQFMTNLGFVPGCNFSDINTYEQ",
+  "sequence_source": "NCBI protein UOF75596.1 (GenBank MW266121 1..1053, Q-system transcription factor), identical over 350 aa.",
+  "statements": [
+    {
+      "id": "toxicity",
+      "type": "caveat",
+      "says": "Removing the QF middle domain keeps full activity and removes the main cause of QF toxicity in flies.",
+      "value": {
+        "removed": "middle domain"
+      },
+      "paper": "pmid:25581800",
+      "quote": "the QF middle domain is dispensable for full QF activity, yet is the major source of QF toxicity in vivo",
+      "section": "main text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "repressor",
+      "type": "repressor",
+      "says": "QS suppresses QF2 in flies.",
+      "value": {
+        "repressor": "QS",
+        "host": "Drosophila"
+      },
+      "paper": "pmid:25581800",
+      "quote": "QF2 and QF2w are efficiently suppressed by QS in vivo",
+      "section": "main text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:25581800", "pmid:20434990"],
+  "bibliography": {
+    "pmid:25581800": {
+      "authors": "Riabinina O, Luginbuhl D, Marr E, Liu S, Wu MN, Luo L, Potter CJ",
+      "title": "Improved and expanded Q-system reagents for genetic manipulations.",
+      "journal": "Nat Methods. 2015;12(3):219-22, 5 p following 222",
+      "doi": "10.1038/nmeth.3250"
+    },
+    "pmid:20434990": {
+      "authors": "Potter CJ, Tasic B, Russler EV, Liang L, Luo L",
+      "title": "The Q system: a repressible binary system for transgene expression, lineage tracing, and mosaic analysis.",
+      "journal": "Cell. 2010;141(3):536-48",
+      "doi": "10.1016/j.cell.2010.02.025"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "PlasI",
+  "name": "PlasI",
+  "synonyms": ["Plas", "pLas", "lasI promoter", "las promoter"],
+  "description": "Promoter of the Pseudomonas aeruginosa lasI gene, used in quorum-sensing circuits. The activator LasR switches it on when it binds the signal 3-oxo-C12-HSL, so the cell must also make LasR.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas"],
+  "links": {
+    "regulated_by": ["LasR"]
+  },
+  "genbank_type": "promoter",
+  "note": "It ends at the main transcription start mapped by S1 nuclease, 25 bases before the lasI start codon. One base differs from the P. aeruginosa PAO1 genome. In P. aeruginosa the repressor RsaL also binds the lasI promoter, partly over the LasR site.",
+  "role": "SO:0000167",
+  "records": ["GenBank:NC_002516"],
+  "papers": ["pmid:7836299", "pmid:16385073"],
+  "molecule": "DNA",
+  "sequence": "TTCGAGCCTAGCAAGGGTCCGGGTTCACCGAAATCTATCTCATTTGCTAGTTATAAAATTATGAAATTTGCGTAAATTCTTCA",
+  "sequence_source": "Addgene 189573 (reporter for Las activation), identical over 83 bp; the same bases are in Addgene 85155, 106900, 193630 and 204463. The P. aeruginosa PAO1 genome (NC_002516) has A instead of G at position 72.",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "The signal 3OC12-HSL, bound to the activator LasR, raises transcription from it.",
+      "value": {
+        "inducer": "3OC12-HSL",
+        "host": "Pseudomonas aeruginosa",
+        "activator": "LasR",
+        "mode": "activation"
+      },
+      "paper": "pmid:37843294",
+      "quote": "PlasI was selected as this promoter is directly controlled by both the LasR/3OC12-HSL complex and RsaL (32, 33), and the LasR/3OC12-HSL-dependent increase of lasI transcription is generally considered as the triggering event for QS activation",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "activation",
+      "type": "regulation",
+      "says": "With LasR and its autoinducer, a lasI-lacZ fusion in E. coli rose about 60-fold.",
+      "value": {
+        "fold": 60,
+        "host": "E. coli",
+        "regulator": "LasR"
+      },
+      "paper": "pmid:7836299",
+      "quote": "a lysogen in which lasR was supplied in trans and which was grown in the presence of exogenous PAI exhibited a 60-fold increase.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "Transcription starts from this promoter were mapped in Pseudomonas aeruginosa as well as in E. coli.",
+      "value": {
+        "hosts": ["Pseudomonas aeruginosa"]
+      },
+      "paper": "pmid:7836299",
+      "quote": "The transcriptional start points of lasI in Escherichia coli and P. aeruginosa were determined by S1 nuclease mapping.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:7836299", "pmid:16385073", "pmid:37843294"],
+  "bibliography": {
+    "pmid:7836299": {
+      "authors": "Seed PC, Passador L, Iglewski BH",
+      "title": "Activation of the Pseudomonas aeruginosa lasI gene by LasR and the Pseudomonas autoinducer PAI: an autoinduction regulatory hierarchy.",
+      "journal": "J Bacteriol. 1995;177(3):654-9",
+      "doi": "10.1128/jb.177.3.654-659.1995"
+    },
+    "pmid:16385073": {
+      "authors": "Rampioni G, Bertani I, Zennaro E, Polticelli F, Venturi V, Leoni L",
+      "title": "The quorum-sensing negative regulator RsaL of Pseudomonas aeruginosa binds to the lasI promoter.",
+      "journal": "J Bacteriol. 2006;188(2):815-9",
+      "doi": "10.1128/jb.188.2.815-819.2006"
+    },
+    "pmid:37843294": {
+      "authors": "Mellini M, Letizia M, Caruso L, Guiducci A, Meneghini C, Heeb S, Williams P, Cámara M, Visca P, Imperi F, Leoni L, Rampioni G",
+      "title": "RsaL-driven negative regulation promotes heterogeneity in Pseudomonas aeruginosa quorum sensing.",
+      "journal": "mBio. 2023;14(6):e0203923",
+      "doi": "10.1128/mbio.02039-23"
+    }
+  }
+}

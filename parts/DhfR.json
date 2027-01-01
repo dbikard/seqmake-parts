@@ -1,0 +1,92 @@
+{
+  "format": "2.0",
+  "slug": "DhfR",
+  "name": "dfrA1",
+  "synonyms": ["DHFR", "DfrA", "TmpR", "dihydrofolate reductase", "trimethoprim resistance", "DhfR", "dhfrI"],
+  "description": "Trimethoprim resistance gene from transposon Tn7. It encodes a dihydrofolate reductase that keeps working when the drug blocks the cell's own. Another marker, dfrB2, is an unrelated, much smaller enzyme.",
+  "type": "resistance",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "marker": "TmpR",
+  "genbank_type": "CDS",
+  "note": "DfrA1, the type I trimethoprim-resistant dihydrofolate reductase of Tn7: a FolA-fold enzyme (EC 1.5.1.3) whose sequence resembles the chromosomal E. coli enzyme, unlike the 78 aa type II enzyme DfrB2.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P00382"],
+  "molecule": "protein",
+  "sequence": "MKLSLMVAISKNGVIGNGPDIPWSAKGEQLLFKAITYNQWLLVGRKTFESMGALPNRKYAVVTRSSFTSDNENVLIFPSIKDALTNLKKITDHVIVSGGGEIYKSLIDQVDTLHISTIDIEPEGDVYFPEIPSNFRPVFTQDFASNINYSYQIWQKG",
+  "sequence_source": "UniProt:P00382 (DYR1_ECOLX, Dihydrofolate reductase type 1, Escherichia coli; Swiss-Prot reviewed, 157 aa), identical over 157 aa.",
+  "statements": [
+    {
+      "id": "function",
+      "type": "selection_marker",
+      "says": "DfrA1 is a dihydrofolate reductase that trimethoprim inhibits poorly: with purified enzymes, the drug was about 1000-fold less potent against it than against the E. coli enzyme, and about 200-fold less than against that of Klebsiella pneumoniae.",
+      "value": {
+        "function": "antibiotic resistance",
+        "resists": "trimethoprim",
+        "measured": "IC50, purified enzymes",
+        "fold_less_potent_than_against": {
+          "E. coli DHFR": "1000",
+          "K. pneumoniae DHFR": "~200"
+        }
+      },
+      "paper": "pmid:27624966",
+      "quote": "the inhibition data show that TMP is ~200- or 1000-fold less potent against the DfrA1 enzyme relative to its value against K. pneumoniae or E. coli wild-type DHFR, respectively.",
+      "section": "Results and Discussion > Propargyl-linked Antifolates are Active against the A1 ",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "The trimethoprim resistance of Tn7, which this gene encodes, is selected in Pseudomonas aeruginosa.",
+      "value": {
+        "hosts": ["Pseudomonas aeruginosa"]
+      },
+      "paper": "pmid:110782",
+      "quote": "Conjugal crosses with Pseudomonas aeruginosa donors carrying the CAM-OCT and RP4::Tn7 plasmids result in transfer of the Tn7 trimethoprim resistance (Tp(r)) determinant independently of RP4 markers.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:35562546", "pmid:27624966", "pmid:6308574", "pmid:110782"],
+  "uniprot_import": {
+    "fetched": "2026-12-01",
+    "accession": "UniProt:P00382",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 147
+  },
+  "bibliography": {
+    "pmid:35562546": {
+      "authors": "Krucinska J, Lombardo MN, Erlandsen H, Estrada A, Si D, Viswanathan K, Wright DL",
+      "title": "Structure-guided functional studies of plasmid-encoded dihydrofolate reductases reveal a common mechanism of trimethoprim resistance in Gram-negative pathogens.",
+      "journal": "Commun Biol 5:459 (2022)",
+      "doi": "10.1038/s42003-022-03384-y"
+    },
+    "pmid:27624966": {
+      "authors": "Lombardo MN, G-Dayanandan N, Wright DL, Anderson AC",
+      "title": "Crystal Structures of Trimethoprim-Resistant DfrA1 Rationalize Potent Inhibition by Propargyl-Linked Antifolates.",
+      "journal": "ACS Infect Dis 2(2):149-156 (2016)",
+      "doi": "10.1021/acsinfecdis.5b00129"
+    },
+    "pmid:6308574": {
+      "authors": "Fling ME, Richards C",
+      "title": "The nucleotide sequence of the trimethoprim-resistant dihydrofolate reductase gene harbored by Tn7.",
+      "journal": "Nucleic Acids Res 11(15):5147-5158 (1983)",
+      "doi": "10.1093/nar/11.15.5147"
+    },
+    "pmid:110782": {
+      "authors": "Fennewald MA, Shapiro JA",
+      "title": "Transposition of Tn7 in Pseudomonas aeruginosa and isolation of alk::Tn7 mutations.",
+      "journal": "J Bacteriol. 1979;139(1):264-9",
+      "doi": "10.1128/jb.139.1.264-269.1979"
+    }
+  }
+}

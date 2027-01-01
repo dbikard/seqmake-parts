@@ -1,0 +1,59 @@
+{
+  "format": "2.0",
+  "slug": "HiBiT",
+  "name": "HiBiT",
+  "synonyms": ["HiBiT tag", "HiBiT peptide", "VSGWRLFKKIS"],
+  "description": "Tag of eleven amino acids that makes a protein measurable by light. It binds LgBiT, the large piece of NanoLuc luciferase, tightly, and the two together glow when the substrate is added.",
+  "type": "reporter",
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["LgBiT"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Eleven-residue peptide that completes LgBiT to an active luciferase. It binds LgBiT tightly, unlike SmBiT, which binds it weakly and is used to detect interactions.",
+  "role": "SO:0000417",
+  "records": ["GenBank:LC437023.1"],
+  "molecule": "protein",
+  "sequence": "VSGWRLFKKIS",
+  "sequence_source": "GenBank LC437023.1 (HiBiT-tagged UBB gene), bases 25..57, translated, 11 aa. Identical in GenBank PZ713660.1 (vector pcDNA3.4-EGFP-HiBiT) 1490..1522.",
+  "statements": [
+    {
+      "id": "affinity",
+      "type": "binding_affinity",
+      "says": "HiBiT binds LgBiT with a dissociation constant of 700 pM.",
+      "value": {
+        "kd": "700 pM",
+        "partner": "LgBiT"
+      },
+      "paper": "pmid:28892606",
+      "quote": "HiBiT is a 1.3 kDa peptide (11 amino acids) capable of producing bright and quantitative luminescence through high affinity complementation (KD = 700 pM)",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "endogenous_tagging",
+      "type": "application",
+      "says": "Inserted into the genome with CRISPR/Cas9 as a reporter tag for endogenous proteins.",
+      "value": {
+        "method": "CRISPR/Cas9 knock-in"
+      },
+      "paper": "pmid:28892606",
+      "quote": "HiBiT can be rapidly and efficiently integrated into the genome to serve as a reporter tag for endogenous proteins",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:28892606"],
+  "bibliography": {
+    "pmid:28892606": {
+      "authors": "Schwinn MK, Machleidt T, Zimmerman K, Eggers CT, Dixon AS, Hurst R, Hall MP, Encell LP, Binkowski BF, Wood KV",
+      "title": "CRISPR-Mediated Tagging of Endogenous Proteins with a Luminescent Peptide.",
+      "journal": "ACS Chem Biol. 2018;13(2):467-474",
+      "doi": "10.1021/acschembio.7b00549"
+    }
+  }
+}

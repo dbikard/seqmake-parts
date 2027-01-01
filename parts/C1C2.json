@@ -1,0 +1,96 @@
+{
+  "format": "2.0",
+  "slug": "C1C2",
+  "name": "C1C2",
+  "synonyms": ["ChRWR", "C1C2/ChRWR", "ChEF", "C1C2 channelrhodopsin"],
+  "description": "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it, and it needs the cofactor all-trans retinal. The same chimera is also called ChRWR or ChEF.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Residues 1-245 of ChR1 followed by residues 207-309 of ChR2. ChRWR joins the same residues and runs on to ChR2 residue 315 (NKGTGK); one ChRWR plasmid has alanine at position 2. ChEF crosses over in the same VPKG motif, and ChIEF is ChEF with I170V. These proteins differ from C1C2 only at the ends.",
+  "role": "SO:0000316",
+  "records": ["PDB:7E6Y"],
+  "molecule": "protein",
+  "sequence": "MSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVILIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
+  "sequence_source": "PDB 7E6Y chain A (NCBI 7E6Y_A; UniParc UPI001AD9518E), residues 1..348 of 356, identical over 348 aa. PDB 3UG9 chain A holds residues 24..348.",
+  "statements": [
+    {
+      "id": "composition",
+      "type": "sequence_variant",
+      "says": "It joins helices 1-5 of ChR1 to helices 6-7 of ChR2.",
+      "value": {
+        "ChR1": "1-245",
+        "ChR2": "207-315"
+      },
+      "paper": "pmid:33173715",
+      "quote": "consists of 1–245 amino acids (TM1-5) from ChR1 and 207–315 amino acids (TM6-7) from ChR2",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "wavelength",
+      "type": "biophysics",
+      "says": "It responds best to blue light of about 449 nm.",
+      "value": {
+        "peak_nm": 449,
+        "cells": "ND7/23"
+      },
+      "paper": "pmid:33173715",
+      "quote": "The estimated action maxima were 449±1 nm (n=6) for the naïve hWR",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "inactivation",
+      "type": "biophysics",
+      "says": "Under steady light the current of this chimera, measured under the name ChEF, drops by 33%, against 77% for ChR2.",
+      "value": {
+        "inactivation_percent": 33,
+        "ChR2_percent": 77
+      },
+      "paper": "pmid:19254539",
+      "quote": "ChEF undergoes only 33% inactivation, compared with 77% for ChR2.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:19103605", "pmid:19254539", "pmid:22266941", "pmid:33173715"],
+  "bibliography": {
+    "pmid:19103605": {
+      "authors": "Wang H, Sugiyama Y, Hikima T, Sugano E, Tomita H, Takahashi T, Ishizuka T, Yawo H",
+      "title": "Molecular determinants differentiating photocurrent properties of two channelrhodopsins from chlamydomonas.",
+      "journal": "J Biol Chem. 2009;284(9):5685-5696",
+      "doi": "10.1074/jbc.m807632200"
+    },
+    "pmid:19254539": {
+      "authors": "Lin JY, Lin MZ, Steinbach P, Tsien RY",
+      "title": "Characterization of engineered channelrhodopsin variants with improved properties and kinetics.",
+      "journal": "Biophys J. 2009;96(5):1803-1814",
+      "doi": "10.1016/j.bpj.2008.11.034"
+    },
+    "pmid:22266941": {
+      "authors": "Kato HE, Zhang F, Yizhar O, Ramakrishnan C, Nishizawa T, Hirata K, Ito J, Aita Y, Tsukazaki T, Hayashi S, Hegemann P, Maturana AD, Ishitani R, Deisseroth K, Nureki O",
+      "title": "Crystal structure of the channelrhodopsin light-gated cation channel.",
+      "journal": "Nature. 2012;482(7385):369-374",
+      "doi": "10.1038/nature10870"
+    },
+    "pmid:33173715": {
+      "authors": "Nagasaka Y, Hososhima S, Kubo N, Nagata T, Kandori H, Inoue K, Yawo H",
+      "title": "Gate-keeper of ion transport-a highly conserved helix-3 tryptophan in a channelrhodopsin chimera, C1C2/ChRWR.",
+      "journal": "Biophys Physicobiol. 2020;17:59-70",
+      "doi": "10.2142/biophysico.bsj-2020007"
+    }
+  }
+}

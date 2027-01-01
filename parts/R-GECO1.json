@@ -1,0 +1,125 @@
+{
+  "format": "2.0",
+  "slug": "R-GECO1",
+  "name": "R-GECO1",
+  "synonyms": ["R-GECO", "R-GECO1 calcium indicator"],
+  "description": "Red calcium sensor: it glows brighter when calcium rises. Use it beside green reporters. Blue light can brighten it by itself, which looks like a calcium signal, so take care when you combine it with channelrhodopsin.",
+  "type": "reporter",
+  "hosts": ["mammalian", "plants"],
+  "links": {
+    "related": ["Calmodulin_human", "jRGECO1a"]
+  },
+  "genbank_type": "CDS",
+  "note": "A circularly permuted mApple between the M13 calmodulin-binding peptide and calmodulin.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AEO16866.1"],
+  "molecule": "protein",
+  "sequence": "MVDSSRRKWNKAGHAVRAIGRLSSPVVSERMYPEDGALKSEIKKGLRLKDGGHYAAEVKTTYKAKKPVQLPGAYIVDIKLDIVSHNEDYTIVEQCERAEGRHSTGGMDELYKGGTGGSLVSKGEEDNMAIIKEFMRFKVHMEGSVNGHEFEIEGEGEGRPYEAFQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYIKHPADIPDYFKLSFPEGFRWERVMNFEDGGIIHVNQDSSLQDGVFIYKVKLRGTNFPPDGPVMQKKTMGWEATRDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTFDFPEFLTMMARKMNDTDSEEEIREAFRVFDKDGNGYIGAAELRHVMTDLGEKLTDEEVDEMIRVADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI AEO16866.1 (R-GECO1 [synthetic construct]; protein of the deposit by its authors), the whole 417 aa.",
+  "features": [
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 271,
+      "end": 417,
+      "note": "Calmodulin with the changes made to tune the sensor."
+    }
+  ],
+  "statements": [
+    {
+      "id": "kd",
+      "type": "binding_affinity",
+      "says": "It binds calcium with a dissociation constant of 0.48 µM.",
+      "value": {
+        "ligand": "Ca2+",
+        "kd": "0.48",
+        "unit": "µM"
+      },
+      "paper": "pmid:25505381",
+      "quote": "R-GECO cp146mApple 577*/600 561*/589 17 0.48 2",
+      "section": "results",
+      "table": "Table 1",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "photoactivation",
+      "type": "caveat",
+      "says": "Red calcium sensors, the group R-GECO1 belongs to, can be activated by blue light, which gives false calcium signals with channelrhodopsin-2.",
+      "value": {
+        "photoactivation": true
+      },
+      "paper": "pmid:23452507",
+      "quote": "we discovered a photoactivation phenomenon in red fluorescent Ca(2+) indicators that, if not appreciated and accounted for, can cause false-positive artifacts in Ca(2+) imaging traces during optogenetic activation with ChR2",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "arabidopsis",
+      "type": "application",
+      "says": "In Arabidopsis, R-GECO1 gave a larger signal change than the FRET sensor NES-YC3.6.",
+      "value": {
+        "host": "Arabidopsis",
+        "compared_with": "NES-YC3.6"
+      },
+      "paper": "pmid:26002145",
+      "quote": "We observed that, in response to 1 mM ATP, R-GECO1 showed a 17-fold increased maximum signal change compared with NES-YC3.6",
+      "section": "Results and Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "series",
+      "type": "application",
+      "says": "The GECO series was used to image calcium in neurons, in HeLa cells and in the worm C. elegans.",
+      "value": {
+        "host": "mammalian"
+      },
+      "paper": "pmid:21903779",
+      "quote": "This series enables improved single-color Ca(2+) imaging in neurons and transgenic Caenorhabditis elegans. In HeLa cells, Ca(2+) was imaged in three subcellular compartments",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21903779", "pmid:25505381", "pmid:23452507", "pmid:26002145"],
+  "bibliography": {
+    "pmid:21903779": {
+      "authors": "Zhao Y, Araki S, Wu J, Teramoto T, Chang YF, Nakano M, Abdelfattah AS, Fujiwara M, Ishihara T, Nagai T, Campbell RE",
+      "title": "An expanded palette of genetically encoded Ca²⁺ indicators.",
+      "journal": "Science. 2011;333(6051):1888-91",
+      "doi": "10.1126/science.1208592"
+    },
+    "pmid:25505381": {
+      "authors": "Nagai T, Horikawa K, Saito K, Matsuda T",
+      "title": "Genetically encoded Ca(2+) indicators; expanded affinity range, color hue and compatibility with optogenetics.",
+      "journal": "Front Mol Neurosci. 2014;7:90",
+      "doi": "10.3389/fnmol.2014.00090"
+    },
+    "pmid:23452507": {
+      "authors": "Wu J, Liu L, Matsuda T, Zhao Y, Rebane A, Drobizhev M, Chang YF, Araki S, Arai Y, March K, Hughes TE, Sagou K, Miyata T, Nagai T, Li WH, Campbell RE",
+      "title": "Improved orange and red Ca²± indicators and photophysical considerations for optogenetic applications.",
+      "journal": "ACS Chem Neurosci. 2013;4(6):963-72",
+      "doi": "10.1021/cn400012b"
+    },
+    "pmid:26002145": {
+      "authors": "Keinath NF, Waadt R, Brugman R, Schroeder JI, Grossmann G, Schumacher K, Krebs M",
+      "title": "Live Cell Imaging with R-GECO1 Sheds Light on flg22- and Chitin-Induced Transient [Ca(2+)]cyt Patterns in Arabidopsis.",
+      "journal": "Mol Plant. 2015;8(8):1188-200",
+      "doi": "10.1016/j.molp.2015.05.006"
+    }
+  }
+}

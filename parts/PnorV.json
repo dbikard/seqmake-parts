@@ -1,0 +1,125 @@
+{
+  "format": "2.0",
+  "slug": "PnorV",
+  "name": "PnorV",
+  "synonyms": ["norV promoter", "norVW promoter"],
+  "description": "E. coli promoter switched on by nitric oxide, used in biosensors for inflammation. It needs the activator NorR and sigma factor 54, both present in E. coli.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["NorR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "TGTCAATTTGACTATAGATATTGTCATATCGACCATTTGATTGATAGTCATTTTGACTACTCATTAATGGGCATAATTTTATTTATAGAGTAAAAACAATCAGATAAAAAACTGGCACGCAATCTGCAATTAGCAAGAC",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 2832301..2832439, identical over 139 bp.",
+  "features": [
+    {
+      "name": "NorR site",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 13,
+      "note": "Binding site for NorR.",
+      "bound_moiety": "NorR",
+      "regulated_by": ["NorR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:15667300"]
+    },
+    {
+      "name": "NorR site",
+      "type": "protein_bind",
+      "start": 21,
+      "end": 34,
+      "note": "Binding site for NorR.",
+      "bound_moiety": "NorR",
+      "regulated_by": ["NorR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:15667300"]
+    },
+    {
+      "name": "NorR site",
+      "type": "protein_bind",
+      "start": 45,
+      "end": 58,
+      "note": "Binding site for NorR.",
+      "bound_moiety": "NorR",
+      "regulated_by": ["NorR"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:15667300"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "sensor",
+      "type": "inducer",
+      "says": "With NorR it responds to nitric oxide, which serves for sensors in E. coli Nissle 1917.",
+      "value": {
+        "inducer": "nitric oxide",
+        "host": "Escherichia coli Nissle 1917",
+        "activator": "NorR",
+        "mode": "activation"
+      },
+      "paper": "pmid:34551261",
+      "quote": "we engineered a set of NO-responsive biosensors based on the PnorV promoter and its NorR regulator in the norRVW operon",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "sites",
+      "type": "sequence_feature",
+      "says": "NorR of Escherichia coli binds three sites far upstream of the transcription start.",
+      "paper": "pmid:15667300",
+      "quote": "it binds to three sites in the norVW promoter region, located 75-140 bp upstream of the experimentally verified transcription start site",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "norr_level",
+      "type": "caveat",
+      "says": "Too much NorR lowers the response to nitric oxide.",
+      "paper": "pmid:34551261",
+      "quote": "a strong expression of the NorR regulator resulted in a low amplitude of NO-inducible gene expression",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:15667300", "pmid:12142437", "pmid:34551261"],
+  "bibliography": {
+    "pmid:15667300": {
+      "authors": "Tucker N, D'autréaux B, Spiro S, Dixon R",
+      "title": "DNA binding properties of the Escherichia coli nitric oxide sensor NorR: towards an understanding of the regulation of flavorubredoxin expression.",
+      "journal": "Biochem Soc Trans. 2005;33(Pt 1):181-3",
+      "doi": "10.1042/bst0330181"
+    },
+    "pmid:12142437": {
+      "authors": "Hutchings MI, Mandhana N, Spiro S",
+      "title": "The NorR protein of Escherichia coli activates expression of the flavorubredoxin gene norV in response to reactive nitrogen species.",
+      "journal": "J Bacteriol. 2002;184(16):4640-3",
+      "doi": "10.1128/jb.184.16.4640-4643.2002"
+    },
+    "pmid:34551261": {
+      "authors": "Chen XJ, Wang B, Thompson IP, Huang WE",
+      "title": "Rational Design and Characterization of Nitric Oxide Biosensors in E. coli Nissle 1917 and Mini SimCells.",
+      "journal": "ACS Synth Biol. 2021;10(10):2566-2578",
+      "doi": "10.1021/acssynbio.1c00223"
+    }
+  }
+}

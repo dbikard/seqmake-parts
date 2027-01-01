@@ -1,0 +1,125 @@
+{
+  "format": "2.0",
+  "slug": "hM3D_Gq",
+  "name": "hM3D(Gq)",
+  "synonyms": ["hM3Dq", "hM3D", "Gq DREADD", "hM3Dq DREADD"],
+  "description": "Designer receptor (DREADD) that switches neurons on when clozapine-N-oxide (CNO) is given: the human M3 muscarinic receptor with two amino acids changed. In animals CNO turns into clozapine, which enters the brain and acts on the receptor. Its counterpart hM4D(Gi) silences neurons.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Human muscarinic acetylcholine receptor M3 (UniProt P20309) with Y149C and A239G. It signals through Gq. Vectors often fuse it to mCherry or add an HA tag in front.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P20309"],
+  "variant_rationale": "DREADD: the two designed changes Y149C and A239G make the receptor respond to clozapine-N-oxide.",
+  "molecule": "protein",
+  "sequence": "MTLHNNSTTSPLFPNISSSWIHSPSDAGLPPGTVTHFGSYNVSRAAGNFSSPDGTTDDPLGGHTVWQVVFIAFLTGILALVTIIGNILVIVSFKVNKQLKTVNNYFLLSLACADLIIGVISMNLFTTYIIMNRWALGNLACDLWLAIDCVASNASVMNLLVISFDRYFSITRPLTYRAKRTTKRAGVMIGLAWVISFVLWAPAILFWQYFVGKRTVPPGECFIQFLSEPTITFGTAIAGFYMPVTIMTILYWRIYKETEKRTKELAGLQASGTEAETENFVHPTGSSRSCSSYELQQQSMKRSNRRKYGRCHFWFTTKSWKPSSEQMDQDHSSSDSWNNNDAAASLENSASSDEEDIGSETRAIYSIVLKLPGHSTILNSTKLPSSDNLQVPEEELGMVDLERKADKLQAQKSVDDGGSFPKSFSKLPIQLESAVDTAKTSDVNSSVGKSTATLPLSFKEATLAKRFALKTRSQITKRKRMSLVKEKKAAQTLSAILLAFIITWTPYNIMVLVNTFCDSCIPKTFWNLGYWLCYINSTVNPVCYALCNKTFRTTFKMLLLCQCDKKKRRKQQYQQRQSVIFHKRAPEQAL",
+  "sequence_source": "GenBank MP241632 304..2073, translated, identical over 590 aa; also UniParc UPI00085F12B3 and MP241636 277..2046. UniProt P20309 differs at the two designed positions only.",
+  "features": [
+    {
+      "name": "C149 (Y in the natural receptor)",
+      "type": "misc_feature",
+      "start": 148,
+      "end": 149,
+      "note": "Cys here, Tyr in the natural human receptor (UniProt P20309)."
+    },
+    {
+      "name": "G239 (A in the natural receptor)",
+      "type": "misc_feature",
+      "start": 238,
+      "end": 239,
+      "note": "Gly here, Ala in the natural human receptor (UniProt P20309)."
+    }
+  ],
+  "statements": [
+    {
+      "id": "activation",
+      "type": "ligand",
+      "says": "Clozapine-N-oxide activates hippocampal neurons in mice that express hM3Dq.",
+      "value": {
+        "ligand": "clozapine-N-oxide",
+        "effect": "activation"
+      },
+      "paper": "pmid:19607790",
+      "quote": "peripheral administration of CNO activated hippocampal neurons selectively in hM3Dq-expressing mice.",
+      "section": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:17360345", "pmid:19607790"],
+  "uniprot_import": {
+    "fetched": "2026-12-22",
+    "accession": "UniProt:P20309",
+    "status": "variant",
+    "identity": 0.9966,
+    "sequence_match": false,
+    "variants": [
+      {
+        "pos": 149,
+        "part": "C",
+        "uniprot": "Y"
+      },
+      {
+        "pos": 239,
+        "part": "G",
+        "uniprot": "A"
+      }
+    ],
+    "variant_rationale": "DREADD: the two designed changes Y149C and A239G make the receptor respond to clozapine-N-oxide.",
+    "uniprot_entry_version": 229
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 274,
+      "end": 281,
+      "name": "Motif: Basolateral sorting signal",
+      "role": "SO:0000417",
+      "description": "Basolateral sorting signal",
+      "uniprot_type": "Motif"
+    },
+    {
+      "type": "modified_residue",
+      "start": 384,
+      "end": 385,
+      "name": "Modified residue: Phosphoserine (S385)",
+      "role": "SO:0001089",
+      "description": "Phosphoserine",
+      "uniprot_type": "Modified residue"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 140,
+      "end": 221,
+      "name": "Disulfide bond (C141-C221)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    },
+    {
+      "type": "disulfide_bond",
+      "start": 516,
+      "end": 520,
+      "name": "Disulfide bond (C517-C520)",
+      "role": "SO:0001088",
+      "description": "",
+      "uniprot_type": "Disulfide bond"
+    }
+  ],
+  "bibliography": {
+    "pmid:17360345": {
+      "authors": "Armbruster BN, Li X, Pausch MH, Herlitze S, Roth BL",
+      "title": "Evolving the lock to fit the key to create a family of G protein-coupled receptors potently activated by an inert ligand.",
+      "journal": "Proc Natl Acad Sci U S A. 2007;104(12):5163-8",
+      "doi": "10.1073/pnas.0700293104"
+    },
+    "pmid:19607790": {
+      "authors": "Alexander GM, Rogan SC, Abbas AI, Armbruster BN, Pei Y, Allen JA, Nonneman RJ, Hartmann J, Moy SS, Nicolelis MA, McNamara JO, Roth BL",
+      "title": "Remote control of neuronal activity in transgenic mice expressing evolved G protein-coupled receptors.",
+      "journal": "Neuron. 2009;63(1):27-39",
+      "doi": "10.1016/j.neuron.2009.06.014"
+    }
+  }
+}

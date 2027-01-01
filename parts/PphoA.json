@@ -1,0 +1,103 @@
+{
+  "format": "2.0",
+  "slug": "PphoA",
+  "name": "PphoA",
+  "synonyms": ["phoA promoter", "alkaline phosphatase promoter (E. coli)"],
+  "description": "E. coli promoter that switches on when phosphate runs out, used to produce proteins in medium with little phosphate. The regulator PhoB of the cell activates it; rich medium keeps it off until the phosphate is used up.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["PhoB"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "AAAGTTAATCTTTTCAACAGCTGTCATAAAGTTGTCACGGCCGAGACTTATAGTCGCTTTG",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) 401647..401707, identical over 61 bp.",
+  "features": [
+    {
+      "name": "pho box",
+      "type": "protein_bind",
+      "start": 20,
+      "end": 39,
+      "note": "Binding site for PhoB.",
+      "bound_moiety": "PhoB",
+      "regulated_by": ["PhoB"],
+      "role": "SO:0000057"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Running out of phosphate induces the gene placed behind it.",
+      "value": {
+        "inducer": "phosphate starvation",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:1369014",
+      "quote": "The parB locus in combination with the phoA promoter ensures both (i) plasmid stabilization due to the post-segregational killing of plasmid-free cells during growth and (ii) killing of the cells induced by the potential environmental signal phosphate limitation.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "production",
+      "type": "application",
+      "says": "In Escherichia coli it produced a human P450 enzyme in medium with limited phosphate.",
+      "value": {
+        "inducer": "phosphate limitation"
+      },
+      "paper": "pmid:11162432",
+      "quote": "Induction of the hemoprotein by heterologous expression in E. coli following growth in a phosphate-limited medium resulted in abundant synthesis of recombinant CYP1A1",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "phob",
+      "type": "regulation",
+      "says": "PhoB of Escherichia coli activates the genes of the phosphate regulon, which phosphate starvation switches on.",
+      "value": {
+        "activator": "PhoB"
+      },
+      "paper": "pmid:2676981",
+      "quote": "The phoB gene product of Escherichia coli is the transcriptional activator for the genes in the phosphate regulon as well as for phoB itself, all of which are induced by phosphate starvation.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:11162432", "pmid:1369014", "pmid:2676981"],
+  "bibliography": {
+    "pmid:11162432": {
+      "authors": "Kaderbhai MA, Ugochukwu CC, Lamb DC, Kelly SL",
+      "title": "Targeting of active human cytochrome P4501A1 (CYP1A1) to the periplasmic space of Escherichia coli.",
+      "journal": "Biochem Biophys Res Commun. 2000;279(3):803-7",
+      "doi": "10.1006/bbrc.2000.4001"
+    },
+    "pmid:1369014": {
+      "authors": "Schweder T, Schmidt I, Herrmann H, Neubauer P, Hecker M, Hofmann K",
+      "title": "An expression vector system providing plasmid stability and conditional suicide of plasmid-containing cells.",
+      "journal": "Appl Microbiol Biotechnol. 1992;38(1):91-3",
+      "doi": "10.1007/bf00169425"
+    },
+    "pmid:2676981": {
+      "authors": "Yamada M, Makino K, Amemura M, Shinagawa H, Nakata A",
+      "title": "Regulation of the phosphate regulon of Escherichia coli: analysis of mutant phoB and phoR genes causing different phenotypes.",
+      "journal": "J Bacteriol. 1989;171(10):5601-6",
+      "doi": "10.1128/jb.171.10.5601-5606.1989"
+    }
+  }
+}

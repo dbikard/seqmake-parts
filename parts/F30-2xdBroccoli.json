@@ -1,0 +1,92 @@
+{
+  "format": "2.0",
+  "slug": "F30-2xdBroccoli",
+  "name": "F30-2xdBroccoli",
+  "synonyms": ["F30-2xdBroccoli RNA tag", "F30-2xdBroccoli mRNA-tag"],
+  "description": "Fluorescent RNA tag: the folded RNA scaffold F30 with two dimeric Broccoli aptamers, one on each arm. It makes the dye DFHBI-1T fluoresce green, so the dye must be added. About four times as bright in cells as a single Broccoli.",
+  "type": "rna",
+  "hosts": ["mammalian", "e_coli"],
+  "links": {
+    "component": ["dBroccoli_aptamer", "Broccoli_aptamer"]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "The F30 scaffold is a three-way RNA junction; each of its two free arms carries a dimeric Broccoli.",
+  "role": "SO:0000655",
+  "records": ["GenBank:MG210576"],
+  "molecule": "DNA",
+  "sequence": "TTGCCATGTGTATGTGGGAGACGGTCGGGTCCATCTGAGACGGTCGGGTCCAGATATTCGTATCTGTCGAGTAGAGTGTGGGCTCAGATGTCGAGTAGAGTGTGGGCTCCCACATACTCTGATGATCCAGACGGTCGGGTCCATCTGAGACGGTCGGGTCCAGATATTCGTATCTGTCGAGTAGAGTGTGGGCTCAGATGTCGAGTAGAGTGTGGGCTGGATCATTCATGGCAA",
+  "sequence_source": "GenBank MG210576 (cloning vector pTRA) 126..359, the span annotated there as F30-2xdBroccoli mRNA-tag, identical over 234 bp, and again at 735..968.",
+  "features": [
+    {
+      "name": "dBroccoli aptamer",
+      "type": "misc_RNA",
+      "start": 17,
+      "end": 109,
+      "note": "On the first arm of the scaffold.",
+      "role": "SO:0000655"
+    },
+    {
+      "name": "Broccoli aptamer",
+      "type": "misc_RNA",
+      "start": 36,
+      "end": 85,
+      "note": "Inner unit of a dimeric Broccoli.",
+      "role": "SO:0000655"
+    },
+    {
+      "name": "Broccoli aptamer",
+      "type": "misc_RNA",
+      "start": 146,
+      "end": 195,
+      "note": "Inner unit of a dimeric Broccoli.",
+      "role": "SO:0000655"
+    }
+  ],
+  "statements": [
+    {
+      "id": "brightness",
+      "type": "strength",
+      "says": "In mammalian cells it is about four times as fluorescent as a single Broccoli.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "Broccoli",
+            "times": "about 4"
+          }
+        ],
+        "host": "mammalian cells",
+        "readout": "fluorescence"
+      },
+      "paper": "pmid:26000751",
+      "quote": "we generated highly fluorescent F30-2xdBroccoli and 2x(F30-2xBroccoli) tags which have approximately 4 times the fluorescence of a single Broccoli",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "scaffold",
+      "type": "mechanism",
+      "says": "The F30 scaffold suits aptamer expression in mammalian cells and in bacteria (tested in E. coli).",
+      "paper": "pmid:26000751",
+      "quote": "F30 is a bioorthogonal scaffold with potentially beneficial properties for aptamer expression in both bacterial and mammalian cells",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:26000751"],
+  "bibliography": {
+    "pmid:26000751": {
+      "authors": "Filonov GS, Kam CW, Song W, Jaffrey SR",
+      "title": "In-gel imaging of RNA processing using broccoli reveals optimal aptamer expression strategies.",
+      "journal": "Chem Biol. 2015;22(5):649-60",
+      "doi": "10.1016/j.chembiol.2015.04.018"
+    }
+  }
+}

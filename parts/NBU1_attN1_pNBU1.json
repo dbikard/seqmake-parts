@@ -1,0 +1,87 @@
+{
+  "format": "2.0",
+  "slug": "NBU1_attN1_pNBU1",
+  "name": "NBU1 attN1 (pNBU1)",
+  "synonyms": ["attN1 (pNBU1)", "attN1 G-2C"],
+  "description": "Attachment site of pNBU1-type integration vectors for Bacteroides. The NBU1 integrase, IntN1, must be present: it recombines this site with one at the end of a leucine tRNA gene in the chromosome. One base differs from the natural site, which raises the integration frequency.",
+  "type": "recombination_site",
+  "subtypes": ["att"],
+  "hosts": ["bacteroides"],
+  "links": {
+    "variant_of": ["NBU1_attN1"],
+    "cognate": ["IntN1"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Taketani et al. (2020) call the change G to C at position -2 of attN1.",
+  "role": "SO:0000942",
+  "records": ["GenBank:MN991282"],
+  "molecule": "DNA",
+  "sequence": "CTACGTTCAACCAAAAGAAATAATGACTTACTGCTATATTTTTTGCACGTGTGGGGAAAATGTGGGGAAAATTCAAGCAAAAGAAAAAGCTAAGTATTGAACTATCAAATACTTAGCTTTCTTTCTTGTACCCAGACCCCGCATTTGAAATAATTAAAGTGGGGAAAATGTGGGTAAAAAGAAAAATGCGGAAAAACGCCACAATTACACTGTATTTCAATATGTTATAATCCTATTAAATTTTAATCCAAGTTTAATCGAATTGCAAAATATTTAGCAGATGTGGGGAAAATGCTGGGGAAAATATTTATATTTGCAGCAGAGTAAAAT",
+  "sequence_source": "GenBank MN991282 (cloning vector pMT451) 5488..5817, identical over 330 bp; the same bases are in ON060751 (pBH506) complement(7969..8298).",
+  "features": [
+    {
+      "name": "common core (14 bp)",
+      "type": "misc_feature",
+      "start": 127,
+      "end": 141,
+      "note": "Common core annotated in GenBank MN991282.",
+      "role": "SO:0000342",
+      "papers": ["pmid:16556227"]
+    },
+    {
+      "name": "base C140 (G in NBU1 attN1)",
+      "type": "misc_feature",
+      "start": 139,
+      "end": 140,
+      "note": "C here, G in NBU1 attN1."
+    }
+  ],
+  "statements": [
+    {
+      "id": "integration_frequency",
+      "type": "sequence_variant",
+      "says": "The attN1 site of pNBU1 has a G to C change at the -2 site, reported to increase integration frequency.",
+      "value": {
+        "change": "G to C at -2"
+      },
+      "paper": "pmid:32231334",
+      "quote": "pNBU1 contains a mutated attN1 where the −2 site has been changed from a G to a C, which has been shown to increase integration frequency.",
+      "section": "methods",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "works_in_bacteroides",
+      "type": "host_range",
+      "says": "IntN1 recombines the attN1 site of pNBU1 with the attBT1-1 site in the genome of Bacteroides thetaiotaomicron.",
+      "value": {
+        "hosts": ["Bacteroides thetaiotaomicron"]
+      },
+      "paper": "pmid:32231334",
+      "quote": "containing intN1 that mediates site specific recombination of the attN1 site of pNBU1 and the attBT1-1 site in the B. thetaiotaomicron genome",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:32231334", "pmid:16556227"],
+  "bibliography": {
+    "pmid:32231334": {
+      "authors": "Taketani M, Zhang J, Zhang S, Triassi AJ, Huang YJ, Griffith LG, Voigt CA",
+      "title": "Genetic circuit design automation for the gut resident species Bacteroides thetaiotaomicron.",
+      "journal": "Nat Biotechnol. 2020;38(8):962-969",
+      "doi": "10.1038/s41587-020-0468-5"
+    },
+    "pmid:16556227": {
+      "authors": "Schmidt JW, Rajeev L, Salyers AA, Gardner JF",
+      "title": "NBU1 integrase: evidence for an altered recombination mechanism.",
+      "journal": "Mol Microbiol. 2006;60(1):152-64",
+      "doi": "10.1111/j.1365-2958.2006.05073.x"
+    }
+  }
+}

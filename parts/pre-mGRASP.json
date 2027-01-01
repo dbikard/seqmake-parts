@@ -1,0 +1,88 @@
+{
+  "format": "2.0",
+  "slug": "pre-mGRASP",
+  "name": "pre-mGRASP",
+  "synonyms": ["presynaptic mGRASP"],
+  "description": "Presynaptic half of mGRASP, which lights up synapses between two chosen groups of mammalian neurons. It carries GFP11 on the outside of the axon terminal. Green fluorescence appears only where it meets the other half, post-mGRASP, on the partner neuron.",
+  "type": "reporter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["GFP11"],
+    "cognate": ["post-mGRASP"]
+  },
+  "genbank_type": "CDS",
+  "note": "A signal peptide, GFP11, part of CD4 with its membrane helix, and the end of rat neurexin-1 beta. In the original construct mCerulean follows, to show the axons.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AET86809.1", "GenBank:JN898961.1"],
+  "molecule": "protein",
+  "sequence": "MPPSTSLLLLAALLPFALPASDWKTGEVTASRDHMVLHEYVNAAGITGGGGSGGGGSVDFQKASSIVYKKEGEQVEFSFPLAFTVEKLTGSGELWWQAERASSSKSWITFDLKNKEVSVKRVTQDPKLQMGKKLPLHLTLPQALPQYAGSGNLTLALEAKTGKLHQEVNLVVMRATQLQKNLTCEVWGPTSPKLMLSLKLENKEAKVSKREKAVWVLNPEAGMWQCLLSDSGQVLLESNIKVLPTWSTPVQPMALIVLGGVAGLLLFIGLGIFFCVRYKYRNRDEGSYHVDESRNYISNSAQSNGAVVKEKQPSSAKSANKNKKNKDKEYYV",
+  "sequence_source": "NCBI AET86809.1 (CDS of GenBank JN898961.1, pre-mGRASP; Kim et al. 2012) residues 1..332, identical over 332 aa; the fluorescent protein mCerulean follows in the record.",
+  "features": [
+    {
+      "name": "GFP11 piece",
+      "type": "misc_feature",
+      "start": 31,
+      "end": 47,
+      "note": "Pairs with GFP1-10 of post-mGRASP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "partners",
+      "type": "detection",
+      "says": "The two halves of GFP are dark; they become fluorescent together where the two neurons touch.",
+      "value": {
+        "halves": "GFP1-10 and GFP11"
+      },
+      "paper": "pmid:22138823",
+      "quote": "GRASP is based on functional complementation between two nonfluorescent split-GFP fragments (called GFP1–10 and GFP11) tethered to the synaptic membranes in two separate neuronal populations",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "specific",
+      "type": "application",
+      "says": "Pairs of mouse neurons known not to form synapses gave little or no signal.",
+      "value": {
+        "control": "CA3-OLM pairs"
+      },
+      "paper": "pmid:22138823",
+      "quote": "in the case of the negative synaptic CA3-OLM connections, we detected little or no reconstituted mGRASP puncta",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "anchor",
+      "type": "structure",
+      "says": "The end of rat neurexin-1 beta inside the cell sends it to presynaptic sites.",
+      "value": {
+        "domain": "C-terminus of neurexin-1 beta, 55 residues"
+      },
+      "paper": "pmid:22138823",
+      "quote": "To target and maintain this construct specifically in presynaptic sites, we included as an intracellular domain the 55-residue C terminus of the rat neurexin-1β",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:22138823"],
+  "bibliography": {
+    "pmid:22138823": {
+      "authors": "Kim J, Zhao T, Petralia RS, Yu Y, Peng H, Myers E, Magee JC",
+      "title": "mGRASP enables mapping mammalian synaptic connectivity with light microscopy.",
+      "journal": "Nat Methods. 2011;9(1):96-102",
+      "doi": "10.1038/nmeth.1784"
+    }
+  }
+}

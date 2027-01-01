@@ -1,0 +1,152 @@
+{
+  "format": "2.0",
+  "slug": "CRISPR_repeat_type_IV-A3",
+  "name": "CRISPR repeat (K. pneumoniae type IV-A3)",
+  "synonyms": ["type IV-A3 CRISPR repeat"],
+  "description": "Repeat of the type IV-A3 CRISPR arrays found on Klebsiella plasmids. A 32-letter spacer between two copies becomes a guide RNA that silences the matching gene. It works with the five Cas proteins of the system, and the target must follow a short motif such as AAG.",
+  "type": "rna",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "cognate": [
+      "Cas8_type_IV-A3",
+      "Cas6_type_IV-A3",
+      "DinG_type_IV-A3",
+      "Cas5_type_IV-A3",
+      "Cas7_type_IV-A3",
+      "CRISPR_leader_type_IV-A3"
+    ]
+  },
+  "genbank_type": "misc_RNA",
+  "note": "Copies in one array differ at a few bases (GTGTGC or GCATGC in the middle); this is the form of the first repeats after the leader.",
+  "role": "SO:0000655",
+  "records": ["GenBank:JBDIXN010000002"],
+  "molecule": "DNA",
+  "sequence": "GTATTCCCCCCGTGTGCGGGGGTTATCGG",
+  "sequence_source": "GenBank JBDIXN010000002 (Klebsiella pneumoniae plasmid p1530) 29786..29814, identical over 29 bp. Same bases in CP006799 (K. pneumoniae plasmid) and JN420336 (pNDM-MAR).",
+  "statements": [
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "says": "The target needs a short motif (PAM) directly before it, on the 5' side; AAG works, and a library test also found other motifs such as AHN and KAG.",
+      "value": {
+        "pam": ["AHN", "KAG", "AGG", "GAC", "GTG"],
+        "side": "5'"
+      },
+      "paper": "pmid:41414668",
+      "quote": "we considered the 5′-AHN-3′, 5′-KAG-3′, 5′-AGG-3′, 5′-GAC-3′, and 5′-GTG-3′ motifs, which were comparatively depleted from the former strain, as type IV-A3 PAMs",
+      "section": "full text",
+      "figure": "Fig 1D",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "spacer_length",
+      "type": "sequence_feature",
+      "says": "The full-length spacers of a type IV-A3 array are 32 bp long.",
+      "value": {
+        "spacer_bp": 32
+      },
+      "paper": "pmid:41414668",
+      "quote": "carry the first four full-length spacers (32 bp each) of the native CRISPR array as targeted protospacers with the 5′-AAG-3′ motif at their 5′ end",
+      "section": "full text",
+      "figure": "Fig 1B",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "five_prime_tag",
+      "type": "sequence_feature",
+      "says": "Each guide RNA keeps 7 letters of the repeat in front of its spacer.",
+      "value": {
+        "tag_nt": 7
+      },
+      "paper": "pmid:39468082",
+      "quote": "7 nucleotides (positions −6 to 0) in type IV-A3, agrees with our previous RNAseq analysis of both complexes",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "new_spacers",
+      "type": "mechanism",
+      "says": "The system has no Cas1 or Cas2 of its own; it takes up new spacers with those of the type I-E system of its host.",
+      "paper": "pmid:38754416",
+      "quote": "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "silencing",
+      "type": "application",
+      "says": "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:41414668",
+      "quote": "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R",
+      "section": "full text",
+      "figure": "Fig 2D",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "The type IV-A3 system this part belongs to takes up new spacers with the type I-E machinery of its host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages.",
+      "value": {
+        "hosts": ["Klebsiella pneumoniae"]
+      },
+      "paper": "pmid:38754416",
+      "quote": "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:38754416", "pmid:39468082", "pmid:41414668", "pmid:32903441"],
+  "bibliography": {
+    "pmid:38754416": {
+      "authors": "Benz F, Camara-Wilpert S, Russel J, Wandera KG, Čepaitė R, Ares-Arroyo M, Gomes-Filho JV, Englert F, Kuehn JA, Gloor S, Mestre MR, Cuénod A, Aguilà-Sans M, Maccario L, Egli A, Randau L, Pausch P, Rocha EPC, Beisel CL, Madsen JS, Bikard D, Hall AR, Sørensen SJ, Pinilla-Redondo R",
+      "title": "Type IV-A3 CRISPR-Cas systems drive inter-plasmid conflicts by acquiring spacers in trans.",
+      "journal": "Cell Host Microbe. 2024;32(6):875-886.e9",
+      "doi": "10.1016/j.chom.2024.04.016"
+    },
+    "pmid:39468082": {
+      "authors": "Čepaitė R, Klein N, Mikšys A, Camara-Wilpert S, Ragožius V, Benz F, Skorupskaitė A, Becker H, Žvejytė G, Steube N, Hochberg GKA, Randau L, Pinilla-Redondo R, Malinauskaitė L, Pausch P",
+      "title": "Structural variation of types IV-A1- and IV-A3-mediated CRISPR interference.",
+      "journal": "Nat Commun. 2024;15(1):9306",
+      "doi": "10.1038/s41467-024-53778-1"
+    },
+    "pmid:41414668": {
+      "authors": "Semsey S, Søndberg E, Røen M, Hallström B, Petersen AØ, Alfastsen L, Bosch BR, Wohl B, Clube J, van der Helm E, Groendahl C, Mougiakos I",
+      "title": "Characterization and engineering of a type IV-A3 CRISPR-Cas system for genome editing in Escherichia coli.",
+      "journal": "Nucleic Acids Res. 2025;53(22)",
+      "doi": "10.1093/nar/gkaf1394"
+    },
+    "pmid:32903441": {
+      "authors": "Newire E, Aydin A, Juma S, Enne VI, Roberts AP",
+      "title": "Identification of a Type IV-A CRISPR-Cas System Located Exclusively on IncHI1B/IncFIB Plasmids in Enterobacteriaceae.",
+      "journal": "Front Microbiol. 2020;11:1937",
+      "doi": "10.3389/fmicb.2020.01937"
+    }
+  }
+}

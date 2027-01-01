@@ -1,0 +1,107 @@
+{
+  "format": "2.0",
+  "slug": "CIB1",
+  "name": "CIB1",
+  "synonyms": ["CIB1 (full length)", "cryptochrome-interacting bHLH 1", "bHLH63"],
+  "description": "Whole CIB1 protein of Arabidopsis, a transcription factor that binds the light sensor CRY2 in blue light. Many tools use CIBN, its first half, instead. The whole protein also binds DNA and pairs with itself.",
+  "type": "switch",
+  "hosts": ["s_cerevisiae", "mammalian"],
+  "links": {
+    "component": ["CIBN"],
+    "cognate": ["CRY2PHR"]
+  },
+  "genbank_type": "CDS",
+  "note": "The fragment CIBN is residues 1-170. Not the human protein CIB1 (calcium and integrin-binding protein 1), which has the same short name.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q8GY61"],
+  "molecule": "protein",
+  "sequence": "MNGAIGGDLLLNFPDMSVLERQRAHLKYLNPTFDSPLAGFFADSSMITGGEMDSYLSTAGLNLPMMYGETTVEGDSRLSISPETTLGTGNFKKRKFDTETKDCNEKKKKMTMNRDDLVEEGEEEKSKITEQNNGSTKSIKKMKHKAKKEENNFSNDSSKVTKELEKTDYIHVRARRGQATDSHSIAERVRREKISERMKFLQDLVPGCDKITGKAGMLDEIINYVQSLQRQIEFLSMKLAIVNPRPDFDMDDIFAKEVASTPMTVVPSPEMVLSGYSHEMVHSGYSSEMVNSGYLHVNPMQQVNTSSDPLSCFNNGEAPSMWDSHVQNLYGNLGV",
+  "sequence_source": "UniProt Q8GY61 (BH063_ARATH, CIB1), the whole 335 aa.",
+  "statements": [
+    {
+      "id": "light",
+      "type": "domain_function",
+      "says": "In yeast, CIB1 bound CRY2 and its light-sensing domain CRY2PHR in blue light, as did the fragment CIBN.",
+      "value": {
+        "partner": "CRY2",
+        "signal": "blue light",
+        "host": "S. cerevisiae"
+      },
+      "paper": "pmid:21037589",
+      "quote": "Reporter levels of CRY2-CIB1 and CRY2-CIBN were indistinguishable from controls in the dark, but showed clear activation upon blue light stimulation",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "domains",
+      "type": "structure",
+      "says": "The fragment CIBN lacks the domain with which CIB1 pairs with itself and binds DNA.",
+      "value": {
+        "missing_in_CIBN": "bHLH domain"
+      },
+      "paper": "pmid:21037589",
+      "quote": "a truncated version (CIBN, aa 1–170) missing the conserved bHLH domain which mediates dimerization and DNA binding",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "split_cre",
+      "type": "caveat",
+      "says": "In a light-controlled split Cre in mammalian cells, whole CIB1 in place of CIBN gave more recombination in light, but also much more in the dark.",
+      "value": {
+        "light_percent": 23.6,
+        "dark_percent": 12.7
+      },
+      "paper": "pmid:27065233",
+      "quote": "yielded significantly higher levels of recombination in response to a single flash of light (23.6 ± 1.25%), but also much higher levels of recombination in dark",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:21037589", "pmid:27065233"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q8GY61",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 143
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 177,
+      "end": 228,
+      "name": "bHLH",
+      "role": "SO:0000417",
+      "description": "bHLH",
+      "uniprot_type": "Domain"
+    }
+  ],
+  "bibliography": {
+    "pmid:21037589": {
+      "authors": "Kennedy MJ, Hughes RM, Peteya LA, Schwartz JW, Ehlers MD, Tucker CL",
+      "title": "Rapid blue-light-mediated induction of protein interactions in living cells.",
+      "journal": "Nat Methods. 2010;7(12):973-5",
+      "doi": "10.1038/nmeth.1524"
+    },
+    "pmid:27065233": {
+      "authors": "Taslimi A, Zoltowski B, Miranda JG, Pathak GP, Hughes RM, Tucker CL",
+      "title": "Optimized second-generation CRY2-CIB dimerizers and photoactivatable Cre recombinase.",
+      "journal": "Nat Chem Biol. 2016;12(6):425-30",
+      "doi": "10.1038/nchembio.2063"
+    }
+  }
+}

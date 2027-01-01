@@ -1,0 +1,78 @@
+{
+  "format": "2.0",
+  "slug": "pRM",
+  "name": "pRM",
+  "synonyms": ["pRM", "pRM promoter"],
+  "description": "Phage lambda promoter that makes the lambda repressor cI. In the phage, cI turns up its own promoter, and at high concentration shuts it off. The site needed for the activation, OR2, is not included here.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["lambda_OR3"],
+    "regulated_by": ["cI"]
+  },
+  "genbank_type": "promoter",
+  "note": "Runs from the -35 to the -10 box of pRM. CI bound at OR2 activates it; at high concentration CI bound at OR3 represses it. The sequence contains OR3 but not OR2.",
+  "records": ["GenBank:NC_001416"],
+  "papers": ["pmid:1055375"],
+  "molecule": "DNA",
+  "sequence": "TAGATATTTATCCCTTGCGGTGATAGATT",
+  "sequence_source": "NC_001416 (Enterobacteria phage lambda, complete genome; Maniatis et al. 1975) 37947..37975, reverse strand, identical over 29 bp; the oldest of 1000 exact deposits.",
+  "features": [
+    {
+      "name": "lambda OR3",
+      "type": "protein_bind",
+      "start": 8,
+      "end": 25,
+      "strand": -1,
+      "note": "Binding site of the lambda repressor, as the part lambda OR3 (17 bp).",
+      "bound_moiety": "lambda repressor cI",
+      "role": "SO:0000057",
+      "papers": ["pmid:6221115"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulator",
+      "type": "regulation",
+      "says": "In the phage, the lambda repressor cI at high concentration represses PRM from OR3, the site inside this part. Activation by cI needs OR2, which is not in this part.",
+      "value": {
+        "repressor": "cI"
+      },
+      "paper": "pmid:27670714",
+      "quote": "As expected, in this system, CI at low concentrations activates P_RM_ and represses P_L_ and P_R_, and at higher concentrations, it represses P_RM_",
+      "section": "Results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:1055375", "pmid:35708251", "pmid:6221115", "pmid:27670714"],
+  "bibliography": {
+    "pmid:1055375": {
+      "authors": "Maniatis T, Jeffrey A, Kleid DG",
+      "title": "Nucleotide sequence of the rightward operator of phage lambda.",
+      "journal": "Proc Natl Acad Sci U S A. 1975;72(3):1184-8",
+      "doi": "10.1073/pnas.72.3.1184"
+    },
+    "pmid:35708251": {
+      "authors": "Xiong LL, Garrett MA, Buss MT, Kornfield JA, Shapiro MG",
+      "title": "Tunable Temperature-Sensitive Transcriptional Activation Based on Lambda Repressor.",
+      "journal": "ACS Synth Biol. 2022;11(7):2518-2522",
+      "doi": "10.1021/acssynbio.2c00093"
+    },
+    "pmid:6221115": {
+      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+      "journal": "J Mol Biol. 1982;162(4):729-73",
+      "doi": "10.1016/0022-2836(82)90546-0"
+    },
+    "pmid:27670714": {
+      "authors": "Lewis DEA, Gussin GN, Adhya S",
+      "title": "New Insights into the Phage Genetic Switch: Effects of Bacteriophage Lambda Operator Mutations on DNA Looping and Regulation of P(R), P(L), and P(RM).",
+      "journal": "J Mol Biol. 2016;428(22):4438-4456",
+      "doi": "10.1016/j.jmb.2016.08.027"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "format": "2.0",
+  "slug": "SUMO3_human",
+  "name": "SUMO3 (human)",
+  "synonyms": ["human SUMO3", "hSUMO3", "SUMO-3", "SMT3A"],
+  "description": "Human SUMO3 in its mature form, used as a removable tag in front of proteins made in E. coli. The human protease SENP2 cuts it off. It is almost identical to human SUMO2.",
+  "type": "tag",
+  "subtypes": ["solubility"],
+  "hosts": ["any"],
+  "genbank_type": "CDS",
+  "note": "Mature human SUMO3: residues 1-92 of the 103 aa precursor, ending in Gly-Gly. Some tag vectors have Leu-Gln in place of the first two residues. Some older papers use the names SUMO-2 and SUMO-3 the other way round.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P55854"],
+  "molecule": "protein",
+  "sequence": "MSEEKPKEGVKTENDHINLKVAGQDGSVVQFKIKRHTPLSKLMKAYCERQGLSMRQIRFRFDGQPINETDTPAQLEMEDEDTIDVFQQQTGG",
+  "sequence_source": "UniProt P55854 (SUMO3_HUMAN) residues 1..92, identical over 92 aa. Same residues in the proteins encoded by the cloning vector KJ633124 (pSUMO3_ck4) and the Gateway entry clone LT733206 (pENTR223-SUMO3). Residues 3..92 are in the tags of the cloning vectors KJ633125 (pSUMO3_ck5) and PZ530652 and in the proteins ANW06329 and ANW06330.",
+  "statements": [
+    {
+      "id": "bmp2",
+      "type": "solubility",
+      "says": "With SUMO3 at its N-terminus, about 40 % of human BMP2 was soluble in E. coli; BMP2 became insoluble again once the tag was cut off.",
+      "value": {
+        "protein": "human BMP2",
+        "soluble_fraction_pct_approx": 40,
+        "host": "E. coli"
+      },
+      "paper": "pmid:29574511",
+      "quote": "SUMO3 was tagged at the N-terminus of hBMP2 gene (pET21a/SUMO3-hBMP2), transferred in BL21 codon+, and ~ 40% soluble expression was obtained on induction with IPTG. [...] The cleavage of SUMO3 tag from hBMP2 converted it to an insoluble form.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "senp2",
+      "type": "tag_removal",
+      "says": "The protease SENP2 is used to remove a human SUMO3 tag.",
+      "value": {
+        "protease": "SENP2"
+      },
+      "paper": "pmid:28470603",
+      "quote": "a protocol has been developed and optimized using the human version of small ubiquitin-like modifier 3 (SUMO3) protein and its corresponding protease SenP2",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "sumoylation",
+      "type": "application",
+      "says": "A vector is available that makes His-tagged SUMO3 in E. coli together with the human SUMO-activating and conjugating enzymes, to attach it to a co-expressed target protein; the paper shows the reaction with SUMO1.",
+      "value": {
+        "host": "E. coli",
+        "enzymes": ["SAE1/SAE2", "Ubc9"]
+      },
+      "paper": "pmid:25007328",
+      "quote": "As the vector systems are available for SUMO1, SUMO2 and SUMO3, modified proteins with the variant forms can be produced to analyze and compare SUMO-specific functional properties and consequences.",
+      "section": "Discussion",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:29574511", "pmid:28470603", "pmid:25007328", "pmid:15487983"],
+  "bibliography": {
+    "pmid:29574511": {
+      "authors": "Hanif MU, Yaseen A, Gul R, Mirza MU, Nawaz MH, Ahmed SS, Aziz S, Chaudhary S, Khan AA, Shoaib M",
+      "title": "Small Ubiquitin-Like Modifier Protein 3 Enhances the Solubilization of Human Bone Morphogenetic Protein 2 in E. coli.",
+      "journal": "Appl Biochem Biotechnol. 2018;186(1):256-270",
+      "doi": "10.1007/s12010-018-2736-0"
+    },
+    "pmid:28470603": {
+      "authors": "Besir H",
+      "title": "A Generic Protocol for Purifying Disulfide-Bonded Domains and Random Protein Fragments Using Fusion Proteins with SUMO3 and Cleavage by SenP2 Protease.",
+      "journal": "Methods Mol Biol. 2017;1586:141-154",
+      "doi": "10.1007/978-1-4939-6887-9_9"
+    },
+    "pmid:25007328": {
+      "authors": "Weber AR, Schuermann D, Schär P",
+      "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+      "journal": "PLoS One. 2014;9(7):e102157",
+      "doi": "10.1371/journal.pone.0102157"
+    },
+    "pmid:15487983": {
+      "authors": "Xu Z, Au SW",
+      "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+      "journal": "Biochem J. 2005;386(Pt 2):325-30",
+      "doi": "10.1042/bj20041210"
+    }
+  }
+}

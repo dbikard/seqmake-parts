@@ -1,0 +1,76 @@
+{
+  "format": "2.0",
+  "slug": "GCaMP6s",
+  "name": "GCaMP6s",
+  "synonyms": ["GCaMP6 slow", "GCaMP6s calcium indicator"],
+  "description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It is the most sensitive and slowest of the three GCaMP6 sensors; GCaMP6f is the fastest.",
+  "type": "reporter",
+  "hosts": ["mammalian", "insect", "zebrafish"],
+  "links": {
+    "variant_of": ["GCaMP6f"],
+    "component": ["6xHis", "T7_tag", "Xpress_tag", "enterokinase_site", "M13_peptide", "cpEGFP_GCaMP6s_form"]
+  },
+  "genbank_type": "CDS",
+  "note": "The slow member of the GCaMP6 family (Chen et al. 2013): a circularly permuted EGFP between the M13 calmodulin-binding peptide and calmodulin. The changes are listed against GCaMP6f, its sibling, not its parent. This form carries the N-terminal His-tag, T7 tag and Xpress/enterokinase leader of the original construct.",
+  "role": "SO:0000316",
+  "records": ["NCBI:BFI92434.1"],
+  "molecule": "protein",
+  "sequence": "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+  "sequence_source": "NCBI protein BFI92434.1 (coded by GenBank LC806969.1 3364..4716, expression vector pAoLCE-mch-AoHCE2-GCaMP6s-tol2), identical over 450 aa; also UniParc UPI00085ECE3A.",
+  "features": [
+    {
+      "name": "cpEGFP (GCaMP6s form)",
+      "type": "CDS",
+      "start": 60,
+      "end": 301,
+      "note": "Circularly permuted EGFP: the end of EGFP (from Asn150) joined to its start (up to Asn145; residues of EGFP counted from its first Met) by the linker GGTGGS."
+    },
+    {
+      "name": "calmodulin",
+      "type": "misc_feature",
+      "start": 303,
+      "end": 450,
+      "note": "Calmodulin without its first two residues, with the changes made to tune the sensor."
+    },
+    {
+      "name": "H78 (K in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 77,
+      "end": 78,
+      "note": "His here, Lys in GCaMP6f."
+    },
+    {
+      "name": "A317 (E in GCaMP6f)",
+      "type": "misc_feature",
+      "start": 316,
+      "end": 317,
+      "note": "Ala here, Glu in GCaMP6f."
+    }
+  ],
+  "statements": [
+    {
+      "id": "kinetics",
+      "type": "detection",
+      "says": "GCaMP6s is the GCaMP6 sensor with slow kinetics.",
+      "value": {
+        "kinetics": "slow"
+      },
+      "paper": "pmid:23868258",
+      "quote": "we chose three ultrasensitive GCaMP6 sensors (GCaMP6s, 6m, 6f; for slow, medium and fast kinetics, respectively) for characterization in vivo.",
+      "section": "results",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:23868258"],
+  "bibliography": {
+    "pmid:23868258": {
+      "authors": "Chen TW, Wardill TJ, Sun Y, Pulver SR, Renninger SL, Baohan A, Schreiter ER, Kerr RA, Orger MB, Jayaraman V, Looger LL, Svoboda K, Kim DS",
+      "title": "Ultrasensitive fluorescent proteins for imaging neuronal activity.",
+      "journal": "Nature. 2013;499(7458):295-300",
+      "doi": "10.1038/nature12354"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "format": "2.0",
+  "slug": "TetOn3G",
+  "name": "Tet-On 3G",
+  "synonyms": ["Tet-On 3G transactivator", "TetOn3G", "rtTA-V10", "rtTA3G", "Tet3G"],
+  "description": "Activator of third-generation Tet-On vectors: with doxycycline it binds tet operators and switches on promoters such as TRE3G in mammalian cells. It is more active than rtTA-Advanced and gave no background without doxycycline in transiently transfected cells.",
+  "type": "regulator",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["rtTA3"],
+    "component": ["tetR", "VP48"]
+  },
+  "genbank_type": "CDS",
+  "note": "rtTA with the changes F67S, F86Y, R171K and A209T, selected by viral evolution (rtTA-V10 of the literature). Against rtTA3 it has F67S and R171K besides, and Ser at position 12 where rtTA3 has Gly.",
+  "role": "SO:0000316",
+  "records": ["NCBI:QHJ90342.1"],
+  "variant_rationale": "rtTA variant V10 (Tet-On 3G); its changes from rtTA3 are the point of the part.",
+  "molecule": "protein",
+  "sequence": "MSRLDKSKVINSALELLNGVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALPIEMLDRHHTHSCPLEGESWQDFLRNNAKSYRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEEQEHQVAKEERETPTTDSMPPLLKQAIELFDRQGAEPAFLFGLELIICGLEKQLKCESGGPTDALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG",
+  "sequence_source": "NCBI QHJ90342.1 (Xenopus transgenesis vector pDXTR, GenBank MN044710), identical over 248 aa, which its record names Tet-On 3G.",
+  "features": [
+    {
+      "name": "S12 (G in rtTA3)",
+      "type": "misc_feature",
+      "start": 11,
+      "end": 12,
+      "note": "Ser here, Gly in rtTA3."
+    },
+    {
+      "name": "S67 (F in rtTA3)",
+      "type": "misc_feature",
+      "start": 66,
+      "end": 67,
+      "note": "Ser here, Phe in rtTA3."
+    },
+    {
+      "name": "K171 (R in rtTA3)",
+      "type": "misc_feature",
+      "start": 170,
+      "end": 171,
+      "note": "Lys here, Arg in rtTA3."
+    }
+  ],
+  "statements": [
+    {
+      "id": "v10_identity",
+      "type": "sequence_variant",
+      "says": "Tet-On 3G is the rtTA variant V10: F67S and R171K added to rtTA with F86Y and A209T.",
+      "value": {
+        "mutations": ["F67S", "F86Y", "R171K", "A209T"]
+      },
+      "paper": "pmid:27216914",
+      "quote": "The rtTA activity and dox-sensitivity of rtTAF86Y+A209T (named rtTA-V1; Fig. 2) ... A combination of F67S and R171K was also observed (V10). ... V10 (a.k.a. Tet-On 3G)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "no_background",
+      "type": "leakiness",
+      "says": "In transient transfection Tet-On 3G gave no background without doxycycline and better fold induction than rtTA-Advanced or the V16 variant.",
+      "value": {
+        "context": "transient transfection",
+        "background": "none detected"
+      },
+      "paper": "pmid:27216914",
+      "quote": "The V10 variant did not show any background activity and, as a consequence, showed superior fold-induction rates (Fig. 5C).",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "activity_vs_advanced",
+      "type": "strength",
+      "says": "Stably integrated, Tet-On 3G drives more expression than rtTA-Advanced (M2) and less than the V16 variant.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "rtTA-Advanced",
+            "is": "stronger"
+          },
+          {
+            "name": "V16 variant",
+            "is": "weaker"
+          }
+        ],
+        "condition": "lentiviral integration"
+      },
+      "paper": "pmid:27216914",
+      "quote": "V16 demonstrated highest, V10 intermediate and M2 lowest dox-induced activity (Fig. 5E)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:27216914", "pmid:16724096"],
+  "bibliography": {
+    "pmid:27216914": {
+      "authors": "Das AT, Tenenbaum L, Berkhout B",
+      "title": "Tet-On Systems For Doxycycline-inducible Gene Expression.",
+      "journal": "Curr Gene Ther. 2016;16(3):156-67",
+      "doi": "10.2174/1566523216666160524144041"
+    },
+    "pmid:16724096": {
+      "authors": "Zhou X, Vink M, Klaver B, Berkhout B, Das AT",
+      "title": "Optimization of the Tet-On system for regulated gene expression through viral evolution.",
+      "journal": "Gene Ther. 2006;13(19):1382-90",
+      "doi": "10.1038/sj.gt.3302780"
+    }
+  }
+}

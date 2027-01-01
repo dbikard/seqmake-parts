@@ -1,0 +1,85 @@
+{
+  "format": "2.0",
+  "slug": "xrRNA_MVEV",
+  "name": "xrRNA (Murray Valley encephalitis virus)",
+  "synonyms": ["MVE xrRNA", "MVEV xrRNA", "MVE virus xrRNA element", "Xrn1-resistant RNA (MVE)"],
+  "description": "RNA structure from Murray Valley encephalitis virus that stops the exonuclease XRN1. Placed behind a reporter gene, it leaves a fragment that reports mRNA decay from the 5' end, a use described by one lab so far. Both of its xrRNA folds are needed.",
+  "type": "rna",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The element holds two xrRNAs in a row, from the viral 3' UTR.",
+  "regulatory_class": "other",
+  "role": "SO:0001979",
+  "records": ["GenBank:NC_000943.1"],
+  "molecule": "DNA",
+  "sequence": "CTTGATAGTCAGGCCAGCCGGTTAGGCTGCCACCGAAGGTTGGTAGACGGTGCTGCCTGCGACCAACCCCAGGAGGACTGGGTTACCAAAGCTGATTCTCCACGGTTGGAAAGCCTCCCAGAACCGTCTCGGAAGAGGAGTCCCTGCCAACAATGGAGATGAAGCCCGTGTCAGATCGCGAAAGCGCCACTTCGCCGAGGAGTGCAATCTGTGAGGCCCCAGGAGGACTGGGTAAACA",
+  "sequence_source": "NC_000943.1 (Murray Valley encephalitis virus, complete genome) 10488..10725, identical over 238 bp: the element as Boehm et al. 2016 give it.",
+  "features": [
+    {
+      "name": "xrRNA1",
+      "type": "misc_feature",
+      "start": 5,
+      "end": 83,
+      "note": "First XRN1-resistant RNA.",
+      "papers": ["pmid:27917860"]
+    },
+    {
+      "name": "xrRNA2",
+      "type": "misc_feature",
+      "start": 167,
+      "end": 233,
+      "note": "Second XRN1-resistant RNA; its crystal structure was solved with a few changes (Chapman et al. 2014).",
+      "papers": ["pmid:27917860", "pmid:24744377"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "needs_both",
+      "type": "caveat",
+      "says": "A reporter mRNA with only one of the two xrRNAs gave no detectable XRN1-resistant fragment; both together are needed.",
+      "value": {
+        "xrRNA1_alone": "no fragment detected",
+        "xrRNA2_alone": "no fragment detected"
+      },
+      "paper": "pmid:27917860",
+      "quote": "no xrFrags were detected from reporter mRNAs with single xrRNA sequences (xrRNA1 or xrRNA2), establishing that two xrRNA structures (constituting one complete xrRNA element) are required for efficient XRN1 resistance",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "decay_reporter",
+      "type": "application",
+      "says": "In reporter mRNAs in HeLa cells, the fragments it protects accumulate and serve as a readout of 5'-3' mRNA decay.",
+      "value": {
+        "readout": "XRN1-resistant decay fragment"
+      },
+      "paper": "pmid:27917860",
+      "quote": "The resulting XRN1-resistant decay fragments (henceforth called xrFrag) accumulate and can be used as a readout for mRNA degradation pathways involving 5′–3′ decay",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:27917860", "pmid:24744377"],
+  "bibliography": {
+    "pmid:27917860": {
+      "authors": "Boehm V, Gerbracht JV, Marx MC, Gehring NH",
+      "title": "Interrogating the degradation pathways of unstable mRNAs with XRN1-resistant sequences.",
+      "journal": "Nat Commun. 2016;7:13691",
+      "doi": "10.1038/ncomms13691"
+    },
+    "pmid:24744377": {
+      "authors": "Chapman EG, Costantino DA, Rabe JL, Moon SL, Wilusz J, Nix JC, Kieft JS",
+      "title": "The structural basis of pathogenic subgenomic flavivirus RNA (sfRNA) production.",
+      "journal": "Science. 2014;344(6181):307-10",
+      "doi": "10.1126/science.1250897"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": "2.0",
+  "slug": "HDV_ribozyme_genomic",
+  "name": "HDV ribozyme (genomic)",
+  "synonyms": ["genomic HDV ribozyme", "full-length HDV ribozyme", "genomic hepatitis delta virus ribozyme", "HDV ribozyme 84 nt"],
+  "description": "Self-cutting RNA from hepatitis delta virus, in its natural form. It cuts right in front of itself, so the RNA before it gets a defined 3' end, as plasmids that make viral genomes need. The HDV ribozyme of many guide RNA vectors is a shortened form.",
+  "type": "rna",
+  "hosts": ["any"],
+  "genbank_type": "misc_RNA",
+  "note": "The first 84 bases after the genomic cleavage site. It differs from the short vector form in the P4 stem-loop, which is 16 bases longer here.",
+  "role": "SO:0000655",
+  "records": ["GenBank:M21012"],
+  "molecule": "DNA",
+  "sequence": "GGCCGGCATGGTCCCAGCCTCCTCGCTGGCGCCGGCTGGGCAACATTCCGAGGGGACCGTCCCCTCGGTAATGGCGAATGGGAC",
+  "sequence_source": "GenBank M21012 (hepatitis delta virus genome, Kuo et al. 1988), bases 686..769, 84 bp. The same 84 bp are in the virus rescue plasmids GenBank KF623542 (11101..11184) and MN172168 (15419..15502).",
+  "statements": [
+    {
+      "id": "minimal_length",
+      "type": "sequence_feature",
+      "says": "Self-cleavage of the genomic RNA needs fewer than 85 nucleotides and a divalent cation.",
+      "value": {
+        "max_length_nt": 84,
+        "cofactor": "divalent cation"
+      },
+      "paper": "pmid:2011192",
+      "quote": "Self-cleavage requires only a divalent cation and is mediated at the genomic site by a sequence of less than 85 nucleotides.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "virus_rescue",
+      "type": "application",
+      "says": "Placed behind an influenza virus RNA made by human RNA polymerase I, the genomic HDV ribozyme gives that RNA its correct 3' end.",
+      "value": {
+        "use": "influenza A virus rescue",
+        "promoter": "human RNA polymerase I"
+      },
+      "paper": "pmid:10516084",
+      "quote": "The sequence of the hepatitis delta virus genomic ribozyme was positioned downstream of the vRNA-coding region in order to ensure that RNA processing gave the correct 3′ end of the vRNA.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "pending",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:2011192", "pmid:10516084"],
+  "bibliography": {
+    "pmid:2011192": {
+      "authors": "Perrotta AT, Been MD",
+      "title": "A pseudoknot-like structure required for efficient self-cleavage of hepatitis delta virus RNA.",
+      "journal": "Nature. 1991;350(6317):434-6",
+      "doi": "10.1038/350434a0"
+    },
+    "pmid:10516084": {
+      "authors": "Fodor E, Devenish L, Engelhardt OG, Palese P, Brownlee GG, García-Sastre A",
+      "title": "Rescue of influenza A virus from recombinant DNA.",
+      "journal": "J Virol. 1999;73(11):9679-82",
+      "doi": "10.1128/jvi.73.11.9679-9682.1999"
+    }
+  }
+}

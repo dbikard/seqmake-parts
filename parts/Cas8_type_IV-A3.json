@@ -1,0 +1,169 @@
+{
+  "format": "2.0",
+  "slug": "Cas8_type_IV-A3",
+  "name": "Cas8 (K. pneumoniae type IV-A3)",
+  "synonyms": ["Csf1 (type IV-A3)", "Cas8 (type IV-A3)", "Cas8-like protein (type IV-A3)"],
+  "description": "Small Cas8 subunit of the type IV-A3 CRISPR complex, which silences genes instead of cutting DNA. It helps to recognize the short motif next to the target and to bring in the helicase DinG. Silencing also takes the other Cas proteins of the system and a guide RNA.",
+  "type": "editing",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "cognate": [
+      "Cas6_type_IV-A3",
+      "DinG_type_IV-A3",
+      "Cas5_type_IV-A3",
+      "Cas7_type_IV-A3",
+      "CRISPR_repeat_type_IV-A3",
+      "CRISPR_leader_type_IV-A3"
+    ]
+  },
+  "genbank_type": "CDS",
+  "note": "The gene starts with TTG. PDB 8S35 holds the same protein.",
+  "role": "SO:0000316",
+  "records": ["GenBank:JBDIXN010000002", "NCBI:WP_029505550.1", "UniProt:A0A7Z7WW72"],
+  "molecule": "protein",
+  "sequence": "MNHPVESVYSALTSILLPYMGEPVPVQRNCSCCGRAPSEFDGVGFELVNAYRERVVHCRPCQTFFVSAPELMGVENPKKPTTGQKFGMWSGVGAVINVEDNSSVLLAPQGVVNKLPEHFFDHVEVITATSGQHLEYLFNTELKFPLIYIQNFGVKTYELVRSLRVSLSADAIYTCADQLLTRQNEVLYMLDLKKAKELHQEIKNYSKKEMDIFIRTVTLLAYSRITPEAASNEFKKNNLIPLLLLLPTDPHQRLSILHLLKKV",
+  "sequence_source": "GenBank JBDIXN010000002 (Klebsiella pneumoniae plasmid p1530) 24746..25537, protein WP_029505550.1, the whole 263 aa. The start codon is TTG, read as Met.",
+  "statements": [
+    {
+      "id": "pam",
+      "type": "mechanism",
+      "says": "Cas8 and Cas5 together hold the motif next to the target (PAM); a zinc-finger loop of Cas8 reads it.",
+      "paper": "pmid:39468082",
+      "quote": "the dsDNA 3’-TTN-5’ PAM (ref. 12) is recognized by a bipartite interface involving the Znf-containing N-terminal domain of Cas8 and the thumb motif of Cas5",
+      "section": "full text",
+      "figure": "Fig 2b",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "without_cas8",
+      "type": "caveat",
+      "says": "Without Cas8 the complex still binds DNA but represses the target gene less.",
+      "paper": "pmid:41414668",
+      "quote": "this binding does not suppress GFP expression as strongly as in the presence of Cas8",
+      "section": "full text",
+      "figure": "Fig 2G",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "silencing",
+      "type": "application",
+      "says": "A type IV-A3 system from another K. pneumoniae plasmid switched off a gfp gene in the E. coli chromosome when its guide RNA matched the gene or up to 200 bp on either side; one guide of those tested failed.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:41414668",
+      "quote": "The IV-A3 system reduced GFP expression to negative control levels for protospacers within or in proximity (i.e. 200 bp upstream or downstream) to the gfp open reading frame (ORF; Fig. 2D), with the exception of protospacer 6R",
+      "section": "full text",
+      "figure": "Fig 2D",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "nuclease_fusion",
+      "type": "application",
+      "says": "With the nuclease domain of I-TevI fused to its N-terminus, Cas8 makes the system cut the E. coli chromosome, if DinG is left out and an I-TevI site (CNNNG) lies 30 to 32 bp before the PAM.",
+      "paper": "pmid:41414668",
+      "quote": "We enabled the IV-A3 CRISPR–Cas system to introduce lethal, sequence-specific double-stranded (ds)DNA breaks in the E. coli chromosome by fusing the nuclease domain of the I-TevI nuclease to the Cas8 N-terminus",
+      "section": "abstract; conditions from Results, Fig 4A and 4F",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "The type IV-A3 system this part belongs to takes up new spacers with the type I-E machinery of its host, Klebsiella pneumoniae, and blocks conjugative plasmids and phages.",
+      "value": {
+        "hosts": ["Klebsiella pneumoniae"]
+      },
+      "paper": "pmid:38754416",
+      "quote": "a plasmid-encoded type IV-A3 system co-opts the type I-E adaptation machinery from its host, Klebsiella pneumoniae (K. pneumoniae), to update its CRISPR array. Furthermore, we reveal that robust interference of conjugative plasmids and phages is elicited through CRISPR RNA-dependent transcriptional repression",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    }
+  ],
+  "references": ["pmid:38754416", "pmid:39468082", "pmid:41414668"],
+  "uniprot_import": {
+    "fetched": "2026-12-30",
+    "accession": "UniProt:A0A7Z7WW72",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 22
+  },
+  "uniprot_features": [
+    {
+      "type": "binding",
+      "start": 29,
+      "end": 30,
+      "name": "Binds Zn2+ (C30)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 32,
+      "end": 33,
+      "name": "Binds Zn2+ (C33)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 57,
+      "end": 58,
+      "name": "Binds Zn2+ (C58)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 60,
+      "end": 61,
+      "name": "Binds Zn2+ (C61)",
+      "role": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    }
+  ],
+  "bibliography": {
+    "pmid:38754416": {
+      "authors": "Benz F, Camara-Wilpert S, Russel J, Wandera KG, Čepaitė R, Ares-Arroyo M, Gomes-Filho JV, Englert F, Kuehn JA, Gloor S, Mestre MR, Cuénod A, Aguilà-Sans M, Maccario L, Egli A, Randau L, Pausch P, Rocha EPC, Beisel CL, Madsen JS, Bikard D, Hall AR, Sørensen SJ, Pinilla-Redondo R",
+      "title": "Type IV-A3 CRISPR-Cas systems drive inter-plasmid conflicts by acquiring spacers in trans.",
+      "journal": "Cell Host Microbe. 2024;32(6):875-886.e9",
+      "doi": "10.1016/j.chom.2024.04.016"
+    },
+    "pmid:39468082": {
+      "authors": "Čepaitė R, Klein N, Mikšys A, Camara-Wilpert S, Ragožius V, Benz F, Skorupskaitė A, Becker H, Žvejytė G, Steube N, Hochberg GKA, Randau L, Pinilla-Redondo R, Malinauskaitė L, Pausch P",
+      "title": "Structural variation of types IV-A1- and IV-A3-mediated CRISPR interference.",
+      "journal": "Nat Commun. 2024;15(1):9306",
+      "doi": "10.1038/s41467-024-53778-1"
+    },
+    "pmid:41414668": {
+      "authors": "Semsey S, Søndberg E, Røen M, Hallström B, Petersen AØ, Alfastsen L, Bosch BR, Wohl B, Clube J, van der Helm E, Groendahl C, Mougiakos I",
+      "title": "Characterization and engineering of a type IV-A3 CRISPR-Cas system for genome editing in Escherichia coli.",
+      "journal": "Nucleic Acids Res. 2025;53(22)",
+      "doi": "10.1093/nar/gkaf1394"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": "2.0",
+  "slug": "MphR_A",
+  "name": "MphR(A)",
+  "synonyms": ["MphR", "mphR(A)", "macrolide repressor MphR"],
+  "description": "Repressor that keeps promoters such as PMph off until erythromycin or a similar macrolide is added. It is used as an erythromycin switch and to screen for macrolides made by cells. At high doses erythromycin kills E. coli without a resistance gene.",
+  "type": "regulator",
+  "hosts": ["e_coli"],
+  "links": {
+    "cognate": ["mphO", "PMph"]
+  },
+  "genbank_type": "CDS",
+  "note": "Some vectors carry the change A192P. The Marionette form MphR-AM has the change N94D.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9EVJ6", "NCBI:WP_001137892.1"],
+  "molecule": "protein",
+  "sequence": "MPRPKLKSDDEVLEAATVVLKRCGPIEFTLSGVAKEVGLSRAALIQRFTNRDTLLVRMMERGVEQVRHYLNAIPIGAGPQGLWEFLQVLVRSMNTRNDFSVNYLISWYELQVPELRTLAIQRNRAVVEGIRKRLPPGAPAAAELLLHSVIAGATMQWAVDPDGELADHVLAQIAAILCLMFPEHDDFQLLQAHA",
+  "sequence_source": "UniProt Q9EVJ6 (Mph(A) regulator MphR(A), Escherichia coli), the whole 194 aa. NCBI WP_001137892.1 has the same sequence.",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Erythromycin releases MphR(A) from its 35 bp operator.",
+      "value": {
+        "inducer": "erythromycin"
+      },
+      "paper": "pmid:19265703",
+      "quote": "via binding to a 35-bp DNA operator upstream of the start codon and is de-repressed by the presence of erythromycin",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ecoli",
+      "type": "mechanism",
+      "says": "In E. coli, MphR(A) represses the mph(A) promoter until erythromycin is present.",
+      "paper": "pmid:10960087",
+      "quote": "transcription of the mph(A)-mrx-mphR(A) operon is negatively regulated by the binding of a repressor protein, MphR(A), to the promoter of the mph(A) gene",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sensitivity",
+      "type": "detection",
+      "says": "An optimized MphR biosensor in E. coli detects erythromycin down to 13 nM.",
+      "paper": "pmid:33555859",
+      "quote": "our optimized biosensor can detect erythromycin concentrations as low as 13 nM",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:19265703", "pmid:10960087", "pmid:33555859"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q9EVJ6",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 181
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 5,
+      "end": 66,
+      "name": "HTH tetR-type",
+      "role": "SO:0000417",
+      "description": "HTH tetR-type",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 28,
+      "end": 48,
+      "name": "Helix-turn-helix DNA-binding motif",
+      "role": "SO:0000417",
+      "description": "H-T-H motif",
+      "uniprot_type": "DNA binding"
+    }
+  ],
+  "bibliography": {
+    "pmid:19265703": {
+      "authors": "Zheng J, Sagar V, Smolinsky A, Bourke C, LaRonde-LeBlanc N, Cropp TA",
+      "title": "Structure and function of the macrolide biosensor protein, MphR(A), with and without erythromycin.",
+      "journal": "J Mol Biol. 2009;387(5):1250-60",
+      "doi": "10.1016/j.jmb.2009.02.058"
+    },
+    "pmid:10960087": {
+      "authors": "Noguchi N, Takada K, Katayama J, Emura A, Sasatsu M",
+      "title": "Regulation of transcription of the mph(A) gene for macrolide 2'-phosphotransferase I in Escherichia coli: characterization of the regulatory gene mphR(A).",
+      "journal": "J Bacteriol. 2000;182(18):5052-8",
+      "doi": "10.1128/jb.182.18.5052-5058.2000"
+    },
+    "pmid:33555859": {
+      "authors": "Miller CA, Ho JM, Parks SE, Bennett MR",
+      "title": "Macrolide Biosensor Optimization through Cellular Substrate Sequestration.",
+      "journal": "ACS Synth Biol. 2021;10(2):258-264",
+      "doi": "10.1021/acssynbio.0c00572"
+    }
+  }
+}

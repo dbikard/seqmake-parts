@@ -1,0 +1,195 @@
+{
+  "format": "2.0",
+  "slug": "rrnBT1T2",
+  "name": "rrnBT1T2",
+  "synonyms": ["rrnBT1T2", "rrnB T1T2", "rrnB T1-T2 double terminator", "rrnB T1T2 terminator", "T1T2"],
+  "description": "Double terminator from the end of the E. coli ribosomal RNA operon rrnB, used to stop transcription in E. coli. Each half, T1 and T2, also works alone. This vector form differs from the E. coli genome at three bases.",
+  "type": "terminator",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["rrnBT1", "rrnBT2"]
+  },
+  "genbank_type": "terminator",
+  "note": "rrnB T1+T2 tandem double terminator: the T1-T2 intrinsic (Rho-independent) transcription terminator cluster that lies downstream of the 5S rRNA gene in the E. coli rrnB ribosomal RNA operon (Brosius et al. 1981). These 211 bp are the form found in the cloning vector pAZ1 (AY219701); the operon itself (J01695 6366-6576) differs at three bases, A25, C113 and T173 for G, T and C here (catalog part rrnBT1T2 (genomic)). bp 1-72 are the T1 terminator (catalog part rrnBT1, which reads A at base 25); bp 163-211 hold the T2 terminator. Each terminator works on its own in vivo (Brosius 1984; Orosz et al. 1991).",
+  "role": "SO:0000141",
+  "papers": ["pmid:7028991", "pmid:6202587", "pmid:1718749", "pmid:1719220", "pmid:23511967"],
+  "molecule": "DNA",
+  "sequence": "CAAATAAAACGAAAGGCTCAGTCGGAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTGAGTAGGACAAATCCGCCGGGAGCGGATTTGAACGTTGTGAAGCAACGGCCCGGAGGGTGGCGGGCAGGACGCCCGCCATAAACTGCCAGGCATCAAACTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGT",
+  "sequence_source": "AY219701 (cloning vector pAZ1, a Gateway entry vector; Zweifel, Viney & Hu, direct submission 2003) complement(68..278), identical over 211 bp; the oldest exact deposit.",
+  "features": [
+    {
+      "name": "T1 terminator",
+      "type": "terminator",
+      "start": 0,
+      "end": 72,
+      "note": "The T1 terminator; the catalog part rrnBT1 (J01695 6366-6437) is the same 72 bp with A at base 25 (G here, in the loop of the T1 hairpin).",
+      "role": "SO:0000141",
+      "papers": ["pmid:7028991", "pmid:6202587", "pmid:1718749", "pmid:23511967"]
+    },
+    {
+      "name": "rrnB T2 terminator",
+      "type": "terminator",
+      "start": 162,
+      "end": 211,
+      "note": "The T2 terminator, bases 163-211: a hairpin with a 10-bp stem followed by U. T2 terminates on its own in vivo (Brosius 1984; Orosz et al. 1991) and less well when inverted (Orosz et al. 1991).",
+      "role": "SO:0000141",
+      "papers": ["pmid:7028991", "pmid:6202587", "pmid:1718749"]
+    },
+    {
+      "name": "T1 GC-rich hairpin (class I intrinsic terminator stem-loop)",
+      "type": "stem_loop",
+      "start": 9,
+      "end": 41,
+      "note": "The T1 hairpin with its extended stem, as predicted and drawn by Cambray et al. 2013 (Fig. 4C): CGAAAGGCUCAGUC (bases 10-23) pairs with GACUGGGCCUUUCG (bases 28-41) around a loop that reads GGAA here and GAAA in the operon. It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005).",
+      "role": "SO:0000313",
+      "papers": ["pmid:7028991", "pmid:9192998", "pmid:12840000"]
+    },
+    {
+      "name": "poly-U tract (rrnB T1)",
+      "type": "misc_feature",
+      "start": 41,
+      "end": 45,
+      "note": "Run of four U in the transcript, immediately 3' of the T1 hairpin. In vitro, NusA raises termination at T1 to about the efficiency estimated in vivo (Schmidt & Chamberlin 1987).",
+      "role": "SO:0000110",
+      "papers": ["pmid:7028991", "pmid:2821282"]
+    },
+    {
+      "name": "class II conserved sequence (TATCTGTT) — phage RNAP termination signal",
+      "type": "misc_feature",
+      "start": 44,
+      "end": 52,
+      "note": "TATCTGTT, the conserved sequence of the class II termination signal of rrnB T1. Together with the T-rich stretch that follows, it terminates the phage T7 and SP6 RNA polymerases without an RNA hairpin (Sohn & Kang 2005).",
+      "role": "SO:0000110",
+      "papers": ["pmid:9192998", "pmid:15615852"]
+    },
+    {
+      "name": "T2 GC-rich hairpin (intrinsic terminator stem-loop)",
+      "type": "stem_loop",
+      "start": 180,
+      "end": 204,
+      "note": "The T2 hairpin: a perfect 10-bp stem (AAGGCCATCC / GGATGGCCTT) around a 4-nt loop (TGAC), found from the sequence.",
+      "role": "SO:0000313",
+      "papers": ["pmid:7028991", "pmid:1718749", "pmid:9192998"]
+    },
+    {
+      "name": "poly-U tract (rrnB T2)",
+      "type": "misc_feature",
+      "start": 202,
+      "end": 207,
+      "note": "Run of five U in the transcript at the 3' end of the T2 hairpin; the first two are the last two bases of the stem.",
+      "role": "SO:0000110",
+      "papers": ["pmid:7028991", "pmid:23511967"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "The rrnB T1 and T2 terminators are each efficient in E. coli in vivo (galK reporter assay); translation reading through them sharply lowers their efficiency.",
+      "value": {
+        "hosts": ["Escherichia coli"],
+        "assay": "galK reporter, in vivo",
+        "reduced_by": "readthrough translation"
+      },
+      "paper": "pmid:1718749",
+      "quote": "(a) T1 and T2 are both efficient terminators in isolated forms. [...] (d) Translation radically decreases the efficiency of the terminators.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tandem_unit__v2",
+      "type": "caveat",
+      "says": "RNA polymerase modified by phage lambda N or Q reads through T1-T2 quite efficiently, whereas the antitermination of the rrn operons does not overcome it",
+      "value": {
+        "read_through_by": ["lambda N", "lambda Q"],
+        "not_read_through_by": "rrn leader antitermination"
+      },
+      "paper": "pmid:1719220",
+      "quote": "This antitermination mechanism is unable to overcome the T1-T2 terminator cluster located at the end of an rrn operon, such as rrnB. [...] Measurement of downstream gene expression shows that RNA polymerase modified by either N or Q reads through the T1-T2 terminators quite efficiently.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:7028991",
+    "pmid:6202587",
+    "pmid:2821282",
+    "pmid:1718749",
+    "pmid:1719220",
+    "pmid:9192998",
+    "pmid:12840000",
+    "pmid:15615852",
+    "pmid:23511967",
+    "pmid:3069586"
+  ],
+  "bibliography": {
+    "pmid:7028991": {
+      "authors": "Brosius J, Dull TJ, Sleeter DD, Noller HF",
+      "title": "Gene organization and primary structure of a ribosomal RNA operon from Escherichia coli.",
+      "journal": "J Mol Biol. 1981;148(2):107-27",
+      "doi": "10.1016/0022-2836(81)90508-8"
+    },
+    "pmid:6202587": {
+      "authors": "Brosius J",
+      "title": "Toxicity of an overproduced foreign gene product in Escherichia coli and its use in plasmid vectors for the selection of transcription terminators.",
+      "journal": "Gene. 1984;27(2):161-72",
+      "doi": "10.1016/0378-1119(84)90137-9"
+    },
+    "pmid:2821282": {
+      "authors": "Schmidt MC, Chamberlin MJ",
+      "title": "nusA protein of Escherichia coli is an efficient transcription termination factor for certain terminator sites.",
+      "journal": "J Mol Biol. 1987;195(4):809-18",
+      "doi": "10.1016/0022-2836(87)90486-4"
+    },
+    "pmid:1718749": {
+      "authors": "Orosz A, Boros I, Venetianer P",
+      "title": "Analysis of the complex transcription termination region of the Escherichia coli rrnB gene.",
+      "journal": "Eur J Biochem. 1991;201(3):653-9",
+      "doi": "10.1111/j.1432-1033.1991.tb16326.x"
+    },
+    "pmid:1719220": {
+      "authors": "Ghosh B, Grzadzielska E, Bhattacharya P, Peralta E, DeVito J, Das A",
+      "title": "Specificity of antitermination mechanisms. Suppression of the terminator cluster T1-T2 of Escherichia coli ribosomal RNA operon, rrnB, by phage lambda antiterminators",
+      "journal": "Journal of Molecular Biology",
+      "doi": "10.1016/0022-2836(91)90737-q"
+    },
+    "pmid:9192998": {
+      "authors": "Lyakhov DL, He B, Zhang X, Studier FW, Dunn JJ, McAllister WT",
+      "title": "Mutant bacteriophage T7 RNA polymerases with altered termination properties",
+      "journal": "Journal of Molecular Biology",
+      "doi": "10.1006/jmbi.1997.1015"
+    },
+    "pmid:12840000": {
+      "authors": "Schwartz A, Rahmouni AR, Boudvillain M",
+      "title": "The functional anatomy of an intrinsic transcription terminator",
+      "journal": "The EMBO Journal",
+      "doi": "10.1093/emboj/cdg310"
+    },
+    "pmid:15615852": {
+      "authors": "Sohn Y, Kang C",
+      "title": "Sequential multiple functions of the conserved sequence in sequence-specific termination by T7 RNA polymerase.",
+      "journal": "Proc Natl Acad Sci U S A. 2005;102(1):75-80",
+      "doi": "10.1073/pnas.0406581101"
+    },
+    "pmid:23511967": {
+      "authors": "Cambray G, Guimaraes JC, Mutalik VK, Lam C, Mai QA, Thimmaiah T, Carothers JM, Arkin AP, Endy D",
+      "title": "Measurement and modeling of intrinsic transcription terminators.",
+      "journal": "Nucleic Acids Res. 2013;41(9):5139-48",
+      "doi": "10.1093/nar/gkt163"
+    },
+    "pmid:3069586": {
+      "authors": "Amann E, Ochs B, Abel KJ",
+      "title": "Tightly regulated tac promoter vectors useful for the expression of unfused and fused proteins in Escherichia coli.",
+      "journal": "Gene. 1988;69(2):301-15",
+      "doi": "10.1016/0378-1119(88)90440-4"
+    }
+  }
+}

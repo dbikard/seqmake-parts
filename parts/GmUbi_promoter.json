@@ -1,0 +1,156 @@
+{
+  "format": "2.0",
+  "slug": "GmUbi_promoter",
+  "name": "GmUbi promoter",
+  "synonyms": ["soybean polyubiquitin promoter", "soybean ubiquitin promoter", "GmUbi"],
+  "description": "Promoter of a soybean ubiquitin gene, used for strong expression in soybean. It was over five times stronger than CaMV 35S in lima bean cotyledons. It includes an intron, and was weaker without it, so keep the intron when you subclone.",
+  "type": "promoter",
+  "hosts": ["plants"],
+  "genbank_type": "promoter",
+  "note": "Promoter, 5' untranslated region and leader intron of a soybean polyubiquitin gene, as deposited by Chiera et al. The longer GmubiXL promoter (2.4 kb) of the pFLHC, pFLHD, pFLINT and pFLGA plasmids contains this whole sequence.",
+  "role": "SO:0000167",
+  "records": ["GenBank:EU310508"],
+  "molecule": "DNA",
+  "sequence": "GGGCCCAATATAACAACGACGTCGTAACAGATAAAGCGAAGCTTGAAGGTGCATGTGACTCCGTCAAGATTACGAAACCGCCAACTACCACGCAAATTGCAATTCTCAATTTCCTAGAAGGACTCTCCGAAAATGCATCCAATACCAAATATTACCCGTGTCATAGGCACCAAGTGACACCATACATGAACACGCGTCACAATATGACTGGAGAAGGGTTCCACACCTTATGCTATAAAACGCCCCACACCCCTCCTCCTTCCTTCGCAGTTCAATTCCAATATATTCCATTCTCTCTGTGTATTTCCCTACCTCTCCCTTCAAGGTTAGTCGATTTCTTCTGTTTTTCTTCTTCGTTCTTTCCATGAATTGTGTATGTTCTTTGATCAATACGATGTTGATTTGATTGTGTTTTGTTTGGTTTCATCGATCTTCAATTTTCATAATCAGATTCAGCTTTTATTATCTTTACAACAACGTCCTTAATTTGATGATTCTTTAATCGTAGATTTGCTCTAATTAGAGCTTTTTCATGTCAGATCCCTTTACAACAAGCCTTAATTGTTGATTCATTAATCGTAGATTAGGGCTTTTTTCATTGATTACTTCAGATCCGTTAAACGTAACCATAGATCAGGGCTTTTTCATGAATTACTTCAGATCCGTTAAACAACAGCCTTATTTTTTATACTTCTGTGGTTTTTCAAGAAATTGTTCAGATCCGTTGACAAAAAGCCTTATTCGTTGATTCTATATCGTTTTTCGAGAGATATTGCTCAGATCTGTTAGCAACTGCCTTGTTTGTTGATTCTATTGCCGTGGATTAGGGTTTTTTTTCACGAGATTGCTTCAGATCCGTACTTAAGATTACGTAATGGATTTTGATTCTGATTTATCTGTGATTGTTGACTCGACAG",
+  "sequence_source": "GenBank EU310508 (soybean polyubiquitin gene, promoter and 5' UTR; Chiera et al. 2007) 1..917, identical over 917 bp. Same bases in MN043933 (pFLINT-base) 4207..5123 and MN043927 (pFLHD) 4251..5167.",
+  "features": [
+    {
+      "name": "TATA box",
+      "type": "regulatory",
+      "start": 233,
+      "end": 240,
+      "regulatory_class": "TATA_box",
+      "note": "As annotated in the gene record EU310508.",
+      "role": "SO:0000174",
+      "papers": ["pmid:17503049"]
+    },
+    {
+      "name": "GmUbi 5' UTR intron",
+      "type": "intron",
+      "start": 325,
+      "end": 917,
+      "note": "As annotated in the gene record EU310508. Without it the promoter is weaker.",
+      "role": "SO:0000188",
+      "papers": ["pmid:17503049"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "strength",
+      "type": "strength",
+      "says": "In bombarded lima bean cotyledons, the GmUbi promoter with its intron gave over five times more GFP expression than the CaMV 35S promoter.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "CaMV 35S promoter",
+            "times": "over 5"
+          }
+        ],
+        "host": "lima bean cotyledons",
+        "readout": "GFP"
+      },
+      "paper": "pmid:17503049",
+      "quote": "The Gmubi promoter, with its intronic region intact, showed the highest expression that was over five times stronger than the CaMV35S promoter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "intron_effect",
+      "type": "caveat",
+      "says": "Without its intron, the GmUbi promoter gave less expression, though still over twice that of the CaMV 35S promoter.",
+      "value": {
+        "change": "intron removed",
+        "relative_to": "CaMV 35S",
+        "fold": ">2"
+      },
+      "paper": "pmid:17503049",
+      "quote": "When an intronic region was removed from the Gmubi promoter, GFP expression was reduced, but was still over two times greater than with the CaMV35S promoter.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "soybean_expression",
+      "type": "regulation",
+      "says": "In whole transgenic soybean plants, GFP behind the GmUbi promoter was seen in roots, cotyledons, leaf veins, petioles, petals, pollen, pods and developing seeds.",
+      "value": {
+        "host": "soybean",
+        "pattern": "constitutive",
+        "reporter": "GFP"
+      },
+      "paper": "pmid:19229538",
+      "quote": "In whole transgenic plants, GFP expression was observed in root tips, main and lateral roots, cotyledons and plumules in young plants as well as in leaf veins, petioles, flower petals, pollen, pods and developing seeds in mature plants.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "longer_version",
+      "type": "strength",
+      "says": "Adding 1.5 kb of upstream sequence (GmubiXL) doubled the strength of the promoter.",
+      "value": {
+        "compared_with": [
+          {
+            "name": "GmubiXL, with 1.5 kb more upstream",
+            "times": "0.5"
+          }
+        ]
+      },
+      "paper": "pmid:25292438",
+      "quote": "A twofold increase in promoter strength was obtained when Gmubi was extended 1.5 kb upstream to generate GmubiXL (2.4 kb total length).",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "Constitutive in soybean.",
+      "value": {
+        "host": "Glycine max"
+      },
+      "paper": "pmid:19229538",
+      "quote": "The Gmubi promoter showed high levels of constitutive expression",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:17503049", "pmid:19229538", "pmid:25292438"],
+  "bibliography": {
+    "pmid:17503049": {
+      "authors": "Chiera JM, Bouchard RA, Dorsey SL, Park E, Buenrostro-Nava MT, Ling PP, Finer JJ",
+      "title": "Isolation of two highly active soybean (Glycine max (L.) Merr.) promoters and their characterization using a new automated image collection and analysis system.",
+      "journal": "Plant Cell Rep. 2007;26(9):1501-9",
+      "doi": "10.1007/s00299-007-0359-y"
+    },
+    "pmid:19229538": {
+      "authors": "Hernandez-Garcia CM, Martinelli AP, Bouchard RA, Finer JJ",
+      "title": "A soybean (Glycine max) polyubiquitin promoter gives strong constitutive expression in transgenic soybean.",
+      "journal": "Plant Cell Rep. 2009;28(5):837-49",
+      "doi": "10.1007/s00299-009-0681-7"
+    },
+    "pmid:25292438": {
+      "authors": "De La Torre CM, Finer JJ",
+      "title": "The intron and 5' distal region of the soybean Gmubi promoter contribute to very high levels of gene expression in transiently and stably transformed tissues.",
+      "journal": "Plant Cell Rep. 2015;34(1):111-20",
+      "doi": "10.1007/s00299-014-1691-7"
+    }
+  }
+}

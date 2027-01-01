@@ -1,0 +1,96 @@
+{
+  "format": "2.0",
+  "slug": "PchnB",
+  "name": "PchnB",
+  "synonyms": ["PchnB", "chnB promoter", "cyclohexanone-inducible promoter", "chnB promoter region"],
+  "description": "Promoter that you switch on with cyclohexanone, from an Acinetobacter that grows on cyclohexanol. It needs the activator ChnR, so your plasmid or strain must also carry the chnR gene.",
+  "type": "promoter",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "regulated_by": ["ChnR"]
+  },
+  "genbank_type": "promoter",
+  "note": "From Acinetobacter johnsonii NCIMB 9871; ChnR, an AraC/XylS-family regulator, activates it in trans.",
+  "role": "SO:0000167",
+  "records": ["GenBank:OP293348"],
+  "papers": ["pmid:10543838", "pmid:26870759"],
+  "molecule": "DNA",
+  "sequence": "GCAACTAAAAGAGATTGTTTGGATCAGTTACCCAAAATCGTTGAAAAGATTTTAACTCTTCGATTTTTATTTTTTAGGTAATCCTAGCCCTCTCGGGGGCTAGGATTAAAAATTTTAAGTTATTCCAACACGAATGACAAATTGTTCAATGCAAAATAAAAACATACAATATATAAATATATTTTTTAAATAAAACATAAGATTACAATAAAATAAGAATTTTTATTTGGAGTTTGTTTTTTTTCTACAATGATCATTATGTACAATTTTTAGGTTCACCCCATCCAAGCCTTGTGATTGCATTCCTGCGATTCTTTATTCAATGAATAAGCAATGCTATTAATCAGCAATGAATAACCAGCAGTGCAGATTTTGAATAAATTCACATGTCGTAAT",
+  "sequence_source": "GenBank OP293348.1 (Vector pSEVA6511-GIIi) 1261..1656, 396 bp, identical. The region is Acinetobacter sp. NCIMB 9871 DNA, AB006902.2 132..527, with two bases changed (190 and 364).",
+  "features": [
+    {
+      "name": "chnA/chnB conserved 11-mer",
+      "type": "misc_feature",
+      "start": 14,
+      "end": 25,
+      "note": "TTGTTTGGATC, a stretch of 11 nucleotides identical in the regions upstream of chnA and chnB (Cheng et al. 2000), about 390 bp upstream of chnB. Not a defined ChnR binding site: 'Whether the stretch of conserved nucleotides is involved in the binding of the activator ChnR remains to be tested' (Cheng et al. 2000).",
+      "role": "SO:0000110",
+      "papers": ["pmid:10940013"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "inducer",
+      "says": "Cyclohexanone induces expression of chnB in E. coli, about 22-fold; the activator ChnR is needed.",
+      "value": {
+        "inducer": "cyclohexanone",
+        "host": "Escherichia coli",
+        "activator": "ChnR",
+        "mode": "activation",
+        "fold": "22"
+      },
+      "paper": "pmid:10543838",
+      "quote": "Inducible expression of cloned chnB in Escherichia coli depended upon the presence of chnR. A transcriptional chnB::lacZ fusion experiment revealed that cyclohexanone induces chnB expression in E. coli, in which a 22-fold increase in activity was observed.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "The ChnR/PchnB system was used in Pseudomonas fluorescens, together with XylS/Pm, to control the composition of the alginate it makes.",
+      "value": {
+        "hosts": ["Pseudomonas fluorescens"]
+      },
+      "paper": "pmid:17950643",
+      "quote": "we show that the system can be used in combination with another similar expression cassette (Pm/xylS) to control the monomer composition of the industrially widely used exopolysaccharide alginate, produced by Pseudomonas fluorescens.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:10543838", "pmid:26870759", "pmid:10940013", "pmid:17950643"],
+  "bibliography": {
+    "pmid:10543838": {
+      "authors": "Iwaki H, Hasegawa Y, Teraoka M, Tokuyama T, Bergeron H, Lau PC",
+      "title": "Identification of a transcriptional activator (ChnR) and a 6-oxohexanoate dehydrogenase (ChnE) in the cyclohexanol catabolic pathway in Acinetobacter sp. Strain NCIMB 9871 and localization of the genes that encode them.",
+      "journal": "Appl Environ Microbiol. 1999;65(11):5158-62",
+      "doi": "10.1128/aem.65.11.5158-5162.1999"
+    },
+    "pmid:26870759": {
+      "authors": "Benedetti I, Nikel PI, de Lorenzo V",
+      "title": "Data on the standardization of a cyclohexanone-responsive expression system for Gram-negative bacteria.",
+      "journal": "Data Brief. 2016;6:738-44",
+      "doi": "10.1016/j.dib.2016.01.022"
+    },
+    "pmid:10940013": {
+      "authors": "Cheng Q, Thomas SM, Kostichka K, Valentine JR, Nagarajan V",
+      "title": "Genetic Analysis of a Gene Cluster for Cyclohexanol Oxidation in Acinetobacter sp. Strain SE19 by In Vitro Transposition",
+      "journal": "Journal of Bacteriology 182(17):4744-4751 (2000)",
+      "doi": "10.1128/jb.182.17.4744-4751.2000"
+    },
+    "pmid:17950643": {
+      "authors": "Steigedal M, Valla S",
+      "title": "The Acinetobacter sp. chnB promoter together with its cognate positive regulator ChnR is an attractive new candidate for metabolic engineering applications in bacteria.",
+      "journal": "Metab Eng. 2008;10(2):121-9",
+      "doi": "10.1016/j.ymben.2007.08.002"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "2.0",
+  "slug": "ddFP-B",
+  "name": "ddFP-B",
+  "synonyms": ["ddFP B", "ddFP copy B", "ddRFP-B"],
+  "description": "The dark partner of the dimerization-dependent fluorescent proteins. It does not glow by itself: when it pairs with ddGFP-A or ddRFP-A, that partner becomes bright green or red. Use it to show that two proteins meet.",
+  "type": "fluorescent",
+  "hosts": ["mammalian"],
+  "links": {
+    "cognate": ["ddRFP-A", "ddGFP-A"]
+  },
+  "genbank_type": "CDS",
+  "note": "Copy B of the dimerization-dependent fluorescent proteins, the form most deposits carry. What stands before Met1 differs between constructs.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AJE29626.1"],
+  "molecule": "protein",
+  "sequence": "MATIKEFMRFKVRMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSEAYVRHPADIPDYKKLPFPEGFKWERVMNFEDGGLVTVTQDSSLQDGTLICKVKMRGTNFPPDGPVMQKKTMGWEASTEMLYPEDGVLKGHSYQALKLKDGGHYLVEFETIYMAKKPVQLPGDYCVDTKLDITSHNEDYTIVEQYGRSEGRHRLGMDERYK",
+  "sequence_source": "NCBI AJE29626.1 (GenBank KM979350, a ratiometric sensor), residues 434..659, identical over 226 aa. Same residues in AJE29628.1 (GenBank KP030817, M13-B). GenBank KF976779 and KP030819 encode a copy B with a few other residues.",
+  "statements": [
+    {
+      "id": "partners",
+      "type": "mechanism",
+      "says": "Copy A holds the chromophore but is dim alone. Copy B has no chromophore and makes copy A bright when the two pair.",
+      "value": {
+        "copy_A": "dim alone",
+        "copy_B": "dark, brightens copy A"
+      },
+      "paper": "pmid:25622108",
+      "quote": "The second monomer (copy B) does not form a chromophore and only acts to substantially increase the fluorescence of copy A upon formation of the AB heterodimer.",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "shared_b",
+      "type": "mechanism",
+      "says": "The same copy B works with the green and the red copy A.",
+      "value": {
+        "copy_B_partners": ["ddGFP-A", "ddRFP-A"]
+      },
+      "paper": "pmid:25622108",
+      "quote": "the B variants can interchangeably complement both GA and RA",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hela",
+      "type": "application",
+      "says": "In HeLa cells, the binding of calmodulin to M13 moved copy B from the green to the red partner, so the color changed with calcium.",
+      "value": {
+        "host": "mammalian",
+        "cells": "HeLa"
+      },
+      "paper": "pmid:25622108",
+      "quote": "Fluorescence imaging of HeLa cells transfected with genes encoding RA-CaM, M13-B, and free GA revealed that histamine stimulated Ca2+ oscillations were associated with increases in red, and decreases in green, fluorescence",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:25622108", "pmid:22444590", "pmid:23656278"],
+  "bibliography": {
+    "pmid:25622108": {
+      "authors": "Ding Y, Li J, Enterina JR, Shen Y, Zhang I, Tewson PH, Mo GC, Zhang J, Quinn AM, Hughes TE, Maysinger D, Alford SC, Zhang Y, Campbell RE",
+      "title": "Ratiometric biosensors based on dimerization-dependent fluorescent protein exchange.",
+      "journal": "Nat Methods. 2015;12(3):195-8",
+      "doi": "10.1038/nmeth.3261"
+    },
+    "pmid:22444590": {
+      "authors": "Alford SC, Abdelfattah AS, Ding Y, Campbell RE",
+      "title": "A fluorogenic red fluorescent protein heterodimer.",
+      "journal": "Chem Biol. 2012;19(3):353-60",
+      "doi": "10.1016/j.chembiol.2012.01.006"
+    },
+    "pmid:23656278": {
+      "authors": "Alford SC, Ding Y, Simmen T, Campbell RE",
+      "title": "Dimerization-dependent green and yellow fluorescent proteins.",
+      "journal": "ACS Synth Biol. 2012;1(12):569-75",
+      "doi": "10.1021/sb300050j"
+    }
+  }
+}

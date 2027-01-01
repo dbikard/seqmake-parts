@@ -1,0 +1,90 @@
+{
+  "format": "2.0",
+  "slug": "VanR-AM",
+  "name": "VanR-AM",
+  "synonyms": ["VanRAM", "VanR (Marionette)"],
+  "description": "Improved form of the repressor VanR, made for E. coli. It keeps the promoter PVanCC off until vanillate (vanillic acid) is added. It also works in Zymomonas and is part of the Marionette strains, which carry it in their genome.",
+  "type": "regulator",
+  "hosts": ["e_coli", "bacteria"],
+  "links": {
+    "variant_of": ["VanR"],
+    "cognate": ["PVanCC"]
+  },
+  "genbank_type": "CDS",
+  "note": "VanR with three changes, evolved for a better sensor.",
+  "role": "SO:0000316",
+  "records": ["NCBI:AYJ72236.1", "GenBank:MH101730"],
+  "variant_rationale": "VanR-AM is the evolved form that E. coli vectors and the Marionette strains carry; its three changes set it apart from the natural repressor.",
+  "molecule": "protein",
+  "sequence": "MDMPRIKPGQRVMMALRKMIASGEIKSGERIAEIPTAAALGVSRMPVRIALRSLEQEGLVVRLGARGYAARGVSSDQIRDAIEVRGVLEGFAARRLAERGMTAETHARFVVLIAEGEALFAAGRLNGEDLDRYAAYNQAFHDTLVSAAGNGAVESALARNGFEPFAAAGALALDLMDLSAEYEHLLAAHRQHQAVLDAVSCGDAEGAERIMRDHALAAIRNAKVFEAAASAGAPLGAAWSIRAD",
+  "sequence_source": "GenBank MH101730 (cloning vector pAJM.773) 1092..1826, protein AYJ72236.1, the whole 244 aa.",
+  "features": [
+    {
+      "name": "I49 (T in VanR)",
+      "type": "misc_feature",
+      "start": 48,
+      "end": 49,
+      "note": "Ile here, Thr in VanR."
+    },
+    {
+      "name": "V111 (A in VanR)",
+      "type": "misc_feature",
+      "start": 110,
+      "end": 111,
+      "note": "Val here, Ala in VanR."
+    },
+    {
+      "name": "S179 (P in VanR)",
+      "type": "misc_feature",
+      "start": 178,
+      "end": 179,
+      "note": "Ser here, Pro in VanR."
+    }
+  ],
+  "statements": [
+    {
+      "id": "ecoli",
+      "type": "application",
+      "says": "It belongs to the Marionette set of 12 sensors for E. coli with more than 100-fold induction.",
+      "paper": "pmid:30478458",
+      "quote": "12 high-performance sensors that exhibit >100-fold induction with low background and cross-reactivity",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "zymomonas",
+      "type": "host_range",
+      "says": "VanR-AM with PVanCC works in Zymomonas mobilis.",
+      "value": {
+        "hosts": ["Zymomonas mobilis"]
+      },
+      "paper": "pmid:42098833",
+      "quote": "VanRAM-PvanCC and CinRAM-Pcin are particularly promising for broad use in the Z. mobilis community",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:30478458", "pmid:42098833"],
+  "bibliography": {
+    "pmid:30478458": {
+      "authors": "Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA",
+      "title": "Escherichia coli \"Marionette\" strains with 12 highly optimized small-molecule sensors.",
+      "journal": "Nat Chem Biol. 2019;15(2):196-204",
+      "doi": "10.1038/s41589-018-0168-3"
+    },
+    "pmid:42098833": {
+      "authors": "Behrendt G",
+      "title": "Seven inducible promoters for Zymomonas mobilis.",
+      "journal": "Microb Cell Fact. 2026;25(1)",
+      "doi": "10.1186/s12934-026-03013-x"
+    }
+  }
+}

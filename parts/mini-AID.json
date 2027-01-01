@@ -1,0 +1,72 @@
+{
+  "format": "2.0",
+  "slug": "mini-AID",
+  "name": "mini-AID",
+  "synonyms": ["mAID", "miniAID", "mini auxin-inducible degron", "mAID degron"],
+  "description": "Tag of 7 kDa that lets you destroy a protein on demand by adding the plant hormone auxin. The cells must also make a plant TIR1 protein. It is longer than the 44-residue AID degron and used the same way.",
+  "type": "degron",
+  "hosts": ["any"],
+  "links": {
+    "component": ["AID_degron"],
+    "cognate": ["OsTIR1"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Residues 66-133 of Arabidopsis thaliana IAA17, 68 residues, as vectors for Toxoplasma carry it.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P93830"],
+  "molecule": "protein",
+  "sequence": "EKSACPKDPAKPPAKAQVVGWPPVRSYRKNVMVSCQKSSGGPEAAAFVKVSMDGAPYLRKIDLRMYKS",
+  "sequence_source": "UniProt P93830 (IAA17_ARATH) residues 66-133, identical over 68 aa. The same 68 aa are encoded by GenBank OM640001 (cloning vector pTS020), 7042..7245, annotated there as mini-AID.",
+  "features": [
+    {
+      "name": "AID* degron",
+      "type": "protein_domain",
+      "start": 5,
+      "end": 49,
+      "role": "SO:0000417"
+    }
+  ],
+  "statements": [
+    {
+      "id": "degradation",
+      "type": "application",
+      "says": "In human HCT116 cells given the ligand, RAD21 tagged with mini-AID had a half-life of 26.5 minutes with OsTIR1 and 11.7 minutes with OsTIR1(F74G).",
+      "value": {
+        "half_life_min": "26.5 (OsTIR1), 11.7 (OsTIR1 F74G)",
+        "host": "human HCT116 cells",
+        "partner": "OsTIR1 or OsTIR1(F74G)"
+      },
+      "paper": "pmid:33177522",
+      "quote": "RAD21-mAC disappeared rapidly after the addition of the indicated ligand in both cases. However, the T1/2 for OsTIR1(WT) and OsTIR1(F74G) was 26.5 and 11.7 min, respectively, indicating that RAD21-mAC was degraded more quickly by the AID2 system, consistent with the case in Fig. 1d.",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:33177522", "pmid:32456235"],
+  "uniprot_import": {
+    "accession": "UniProt:P93830",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 177,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 68,
+    "uniprot_len": 229
+  },
+  "bibliography": {
+    "pmid:33177522": {
+      "authors": "Yesbolatova A, Saito Y, Kitamoto N, Makino-Itou H, Ajima R, Nakano R, Nakaoka H, Fukui K, Gamo K, Tominari Y, Takeuchi H, Saga Y, Hayashi KI, Kanemaki MT",
+      "title": "The auxin-inducible degron 2 technology provides sharp degradation control in yeast, mammalian cells, and mice.",
+      "journal": "Nat Commun. 2020;11(1):5701",
+      "doi": "10.1038/s41467-020-19532-z"
+    },
+    "pmid:32456235": {
+      "authors": "Yesbolatova A, Saito Y, Kanemaki MT",
+      "title": "Constructing Auxin-Inducible Degron Mutants Using an All-in-One Vector.",
+      "journal": "Pharmaceuticals (Basel). 2020;13(5)",
+      "doi": "10.3390/ph13050103"
+    }
+  }
+}

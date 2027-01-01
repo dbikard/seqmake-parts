@@ -1,0 +1,239 @@
+{
+  "format": "2.0",
+  "slug": "ThermoCas9",
+  "name": "ThermoCas9",
+  "synonyms": ["GtCas9"],
+  "description": "Cas9 from a heat-loving Geobacillus, active from 20 to 70 °C, for editing bacteria that grow hot. It also edits human cells. It needs its own guide RNA, not that of SpCas9, and cuts best beside NNNNCNAA or NNNNCMCA (M is A or C).",
+  "type": "editing",
+  "hosts": ["mammalian", "bacillus", "pseudomonas", "in_vitro"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["NCBI:ARP41326.1"],
+  "papers": ["pmid:29162801", "pmid:37134217"],
+  "molecule": "protein",
+  "sequence": "MKYKIGLDIGITSIGWAVINLDIPRIEDLGVRIFDRAENPKTGESLALPRRLARSARRRLRRRKHRLERIRRLFVREGILTKEELNKLFEKKHEIDVWQLRVEALDRKLNNDELARILLHLAKRRGFRSNRKSERTNKENSTMLKHIEENQSILSSYRTVAEMVVKDPKFSLHKRNKEDNYTNTVARDDLEREIKLIFAKQREYGNIVCTEAFEHEYISIWASQRPFASKDDIEKKVGFCTFEPKEKRAPKATYTFQSFTVWEHINKLRLVSPGGIRALTDDERRLIYKQAFHKNKITFHDVRTLLNLPDDTRFKGLLYDRNTTLKENEKVRFLELGAYHKIRKAIDSVYGKGAAKSFRPIDFDTFGYALTMFKDDTDIRSYLRNEYEQNGKRMENLADKVYDEELIEELLNLSFSKFGHLSLKALRNILPYMEQGEVYSTACERAGYTFTGPKKKQKTVLLPNIPPIANPVVMRALTQARKVVNAIIKKYGSPVSIHIELARELSQSFDERRKMQKEQEGNRKKNETAIRQLVEYGLTLNPTGLDIVKFKLWSEQNGKCAYSLQPIEIERLLEPGYTEVDHVIPYSRSLDDSYTNKVLVLTKENREKGNRTPAEYLGLGSERWQQFETFVLTNKQFSKKKRDRLLRLHYDENEENEFKNRNLNDTRYISRFLANFIREHLKFADSDDKQKVYTVNGRITAHLRSRWNFNKNREESNLHHAVDAAIVACTTPSDIARVTAFYQRREQNKELSKKTDPQFPQPWPHFADELQARLSKNPKESIKALNLGNYDNEKLESLQPVFVSRMPKRSITGAAHQETLRRYIGIDERSGKIQTVVKKKLSEIQLDKTGHFPMYGKESDPRTYEAIRQRLLEHNNDPKKAFQEPLYKPKKNGELGPIIRTIKIIDTTNQVIPLNDGKTVAYNSNIVRVDVFEKDGKYYCVPIYTIDMMKGILPNKAIEPNKPYSEWKEMTEDYTFRFSLYPNDLIRIEFPREKTIKTAVGEEIKIKDLFAYYQTIDSSNGGLSLVSHDNNFSLRSIGSRTLKRFEKYQVDVLGNIYKVRGEKRVGVASSSHSKAGETIRPL",
+  "sequence_source": "NCBI ARP41326.1 (Cas9 of Geobacillus thermodenitrificans T12), the whole 1082 aa. Same protein in WP_087959824.1.",
+  "statements": [
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "says": "In the test tube ThermoCas9 cuts from 20 to 70 °C, but at 20 °C only next to its best PAMs, and at 70 °C when the guide RNA was bound beforehand.",
+      "value": {
+        "min_C": 20,
+        "max_C": 70
+      },
+      "paper": "pmid:29162801",
+      "quote": "Finally, at 20 °C only the DNA substrates with (fifth to eighth PAM positions) 5′-CVAA-3′ and 5′-CCCA-3′ PAM sequences were targeted (Supplementary Fig. 3), making these sequences the most preferred PAMs.",
+      "section": "Results, ThermoCas9 PAM determination",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "says": "The best targets have CNAA or CMCA at positions 5 to 8 after the target sequence.",
+      "value": {
+        "PAM": "NNNNCNAA, NNNNCMCA"
+      },
+      "paper": "pmid:29162801",
+      "quote": "the most digested target fragments consisted of PAM sequences (fifth to eighth PAM positions) 5′-CNAA-3′ and 5′-CMCA-3′",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "bacteria",
+      "type": "host_range",
+      "says": "It served to delete a gene in Bacillus smithii at 55 °C and in Pseudomonas putida at 37 °C; its catalytically dead mutant (D8A, H582A) silenced a gene in B. smithii at 55 °C.",
+      "value": {
+        "hosts": ["Bacillus smithii", "Pseudomonas putida"]
+      },
+      "paper": "pmid:29162801",
+      "quote": "Toward the development of a ThermodCas9-based CRISPRi tool, we aimed for the transcriptional silencing of the highly expressed ldhL gene from the genome of B. smithii ET 138.",
+      "section": "Results, ThermoCas9-based gene silencing",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "human",
+      "type": "host_range",
+      "says": "It edits the genome of human cells.",
+      "value": {
+        "hosts": ["human cells"]
+      },
+      "paper": "pmid:37134217",
+      "quote": "is active in human cells, and it can be used as an efficient genome editing tool, especially for gene disruption",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:29162801", "pmid:37134217", "pmid:41986708"],
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 44,
+      "name": "RuvC-I",
+      "role": "SO:0000417",
+      "description": "RuvC-I",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 7,
+      "end": 8,
+      "name": "RuvC catalytic residue (D8)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 44,
+      "end": 77,
+      "name": "Bridge helix",
+      "role": "SO:0000417",
+      "description": "Bridge helix",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 77,
+      "end": 225,
+      "name": "REC1",
+      "role": "SO:0000417",
+      "description": "REC1",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 225,
+      "end": 458,
+      "name": "REC2",
+      "role": "SO:0000417",
+      "description": "REC2",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 458,
+      "end": 509,
+      "name": "RuvC-II",
+      "role": "SO:0000417",
+      "description": "RuvC-II",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 499,
+      "end": 500,
+      "name": "RuvC catalytic residue (E500)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 509,
+      "end": 663,
+      "name": "HNH",
+      "role": "SO:0000417",
+      "description": "HNH",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "misc_feature",
+      "start": 580,
+      "end": 581,
+      "name": "HNH catalytic residue (D581)",
+      "role": "SO:0000110",
+      "description": "HNH catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "misc_feature",
+      "start": 604,
+      "end": 605,
+      "name": "HNH catalytic residue (N605)",
+      "role": "SO:0000110",
+      "description": "HNH catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 663,
+      "end": 811,
+      "name": "RuvC-III",
+      "role": "SO:0000417",
+      "description": "RuvC-III",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708",
+      "domain_group": "RuvC"
+    },
+    {
+      "type": "misc_feature",
+      "start": 719,
+      "end": 720,
+      "name": "RuvC catalytic residue (H720)",
+      "role": "SO:0000110",
+      "description": "RuvC catalytic residue",
+      "uniprot_type": "Active site",
+      "source": "PMID:41986708"
+    },
+    {
+      "type": "protein_domain",
+      "start": 811,
+      "end": 1082,
+      "name": "PAM-interacting domain",
+      "role": "SO:0000417",
+      "description": "PAM-interacting domain",
+      "uniprot_type": "Domain",
+      "source": "PMID:41986708"
+    }
+  ],
+  "bibliography": {
+    "pmid:29162801": {
+      "authors": "Mougiakos I, Mohanraju P, Bosma EF, Vrouwe V, Finger Bou M, Naduthodi MIS, Gussak A, Brinkman RBL, van Kranenburg R, van der Oost J",
+      "title": "Characterizing a thermostable Cas9 for bacterial genome editing and silencing.",
+      "journal": "Nat Commun. 2017;8(1):1647",
+      "doi": "10.1038/s41467-017-01591-4"
+    },
+    "pmid:37134217": {
+      "authors": "Trasanidou D, Barendse P, Bouzetos E, de Haan L, Bouwmeester H, Staals RHJ, Mougiakos I, van der Oost J",
+      "title": "Efficient Genome and Base Editing in Human Cells Using ThermoCas9.",
+      "journal": "CRISPR J. 2023;6(3):278-288",
+      "doi": "10.1089/crispr.2023.0005"
+    },
+    "pmid:41986708": {
+      "authors": "Roth MO, Shu Y, Zhao Y, Trasanidou D, Hoffman RD, Südfeld C, Bouzetos E, Trasanidis N, Zawrotny M, Gelasco MK, Medina ML, Das A, Rai J, Goswami HN, Wang B, van der Oost J, Li H",
+      "title": "Molecular basis for methylation-sensitive editing by Cas9.",
+      "journal": "Nature. 2026;653(8116):1229-1239",
+      "doi": "10.1038/s41586-026-10384-z"
+    }
+  }
+}

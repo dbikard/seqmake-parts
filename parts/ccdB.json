@@ -1,0 +1,82 @@
+{
+  "format": "2.0",
+  "slug": "ccdB",
+  "name": "ccdB",
+  "synonyms": ["ccdB", "toxin CcdB"],
+  "description": "Toxin gene that kills ordinary E. coli, so that only plasmids whose insert has replaced or broken it give colonies. Do not select in strains with an F' episome, such as XL1-Blue: they can make the antitoxin CcdA, which weakens the selection. To grow the empty vector, use a resistant strain such as a gyrA462 one, or a strain that makes CcdA.",
+  "type": "marker",
+  "hosts": ["e_coli"],
+  "genbank_type": "CDS",
+  "note": "Toxin of the F plasmid; it poisons DNA gyrase.",
+  "records": ["UniProt:P62554", "NCBI:CAA25244.1"],
+  "papers": ["pmid:6327993"],
+  "molecule": "protein",
+  "sequence": "MQFKVYTYKRESRYRLFVDVQSDIIDTPGRRMVIPLASARLLSDKVSRELYPVVHIGDESWRMMTTDMASVPVSVIGEEVADLSHRENDIKNAINLMFWGI",
+  "sequence_source": "X00594 (F plasmid 42.84-43.6 F segment; Miki et al. 1984), protein CAA25244.1, identical over 101 aa; also the complete F plasmid (AP001918, BAA97913.1). UniProt:P62554 has the same sequence.",
+  "statements": [
+    {
+      "id": "toxic",
+      "type": "mechanism",
+      "says": "CcdB kills E. coli by poisoning its DNA gyrase, which leaves double-strand breaks in the DNA, unless the antitoxin CcdA is present.",
+      "value": {
+        "target": "DNA gyrase (GyrA)",
+        "antitoxin": "CcdA"
+      },
+      "paper": "pmid:1324324",
+      "quote": "In Escherichia coli, the miniF plasmid CcdB protein is responsible for cell death when its action is not prevented by polypeptide CcdA. [...] This indicates that the CcdB protein is responsible for gyrase-mediated double-stranded DNA breakage.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "resistant_strain",
+      "type": "host_range",
+      "says": "Strains with the gyrA462 mutation resist CcdB, so vectors with an active ccdB can be grown in them. CcdB blocks the growth of strains with normal gyrase.",
+      "value": {
+        "hosts": ["Escherichia coli with the gyrA462 mutation"],
+        "resistant": "gyrA462 strains",
+        "sensitive": "gyrA+ strains"
+      },
+      "paper": "pmid:7926841",
+      "quote": "When an Escherichia coli wild-type gyrA+ strain is transformed by such vectors, the ccdB gene product blocks bacterial growth. [...] the gyrA462 mutation confers total resistance to CcdB",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:6327993", "pmid:1324324", "pmid:7926841"],
+  "uniprot_import": {
+    "fetched": "2026-12-01",
+    "accession": "UniProt:P62554",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 117
+  },
+  "bibliography": {
+    "pmid:6327993": {
+      "authors": "Miki T, Yoshioka K, Horiuchi T",
+      "title": "Control of cell division by sex factor F in Escherichia coli. I. The 42.84-43.6 F segment couples cell division of the host bacteria with replication of plasmid DNA.",
+      "journal": "J Mol Biol. 1984;174(4):605-625",
+      "doi": "10.1016/0022-2836(84)90086-x"
+    },
+    "pmid:1324324": {
+      "authors": "Bernard P, Couturier M",
+      "title": "Cell killing by the F plasmid CcdB protein involves poisoning of DNA-topoisomerase II complexes.",
+      "journal": "J Mol Biol. 1992;226(3):735-45",
+      "doi": "10.1016/0022-2836(92)90629-x"
+    },
+    "pmid:7926841": {
+      "authors": "Bernard P, Gabant P, Bahassi EM, Couturier M",
+      "title": "Positive-selection vectors using the F plasmid ccdB killer gene.",
+      "journal": "Gene. 1994;148(1):71-4",
+      "doi": "10.1016/0378-1119(94)90235-6"
+    }
+  }
+}

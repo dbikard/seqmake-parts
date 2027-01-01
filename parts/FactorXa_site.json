@@ -1,0 +1,186 @@
+{
+  "format": "2.0",
+  "slug": "FactorXa_site",
+  "name": "Factor Xa site",
+  "synonyms": ["FactorXa_site", "Factor Xa cleavage site", "FXa site", "IEGR"],
+  "description": "Cutting site for the protease factor Xa, used to remove a tag from a fusion protein. The enzyme cuts right after the site and leaves no extra amino acids behind. It can also cut inside your protein, so check the product.",
+  "type": "linker_cleavage",
+  "subtypes": ["protease_site"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Coagulation Factor Xa protease recognition site (IEGR; Ile-Glu-Gly-Arg). Factor Xa cleaves the peptide bond on the C-terminal (carboxyl) side of the P1 Arg, i.e. after the terminal R (IEGR|...). Whole-part feature spanning all 4 residues; this is a single atomic functional element and has no functional sub-features.",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "IEGR",
+  "sequence_source": "UniProt P00734 (THRB_HUMAN, Prothrombin, Homo sapiens; reviewed Swiss-Prot), residues 311-314, identical over 4 aa; IEGR is the Factor Xa P4-P1 recognition tetrapeptide immediately preceding the documented cleavage site at Arg-314.",
+  "statements": [
+    {
+      "id": "recognition_specificity",
+      "type": "recognition_specificity",
+      "says": "Factor Xa recognises IEGR and cuts after the arginine",
+      "value": {
+        "protease": "Factor Xa",
+        "recognition_motif": "Ile-Glu-Gly-Arg (IEGR)",
+        "cleavage_position": "after the Arg (IEGR|X)"
+      },
+      "paper": "pmid:6330564",
+      "quote": "We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain. As factor Xa is specific for the tetrapeptide Ile-Glu-Gly-Arg",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "function",
+      "type": "tag_removal",
+      "says": "IEGR inserted between a lambda cII protein fragment and human beta-globin let factor Xa release authentic beta-globin from the hybrid protein made in E. coli",
+      "value": {
+        "function": "site_specific_protease_cleavage_site",
+        "use": "tag_removal_from_fusion_protein",
+        "protease": "Factor Xa",
+        "founding_demonstration": "sequence-specific proteolysis of a hybrid protein to release a native-N-terminus product (beta-globin) produced in E. coli"
+      },
+      "paper": "pmid:6330564",
+      "quote": "we have inserted the sequence Ile-Glu-Gly-Arg between the 31 amino-terminal residues of lambda cII protein and Val 1 of human beta-globin, and produced this hybrid in high yield in E. coli. We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "natural_origin",
+      "type": "origin",
+      "says": "In prothrombin, IEGR ends at R271, one of the two residues cut by prothrombinase (factor Xa with cofactor Va) to make thrombin",
+      "value": {
+        "origin_protein": "human prothrombin (UniProt P00734)",
+        "residues": "311-314 of the precursor",
+        "cleavage_residue": "R271 (mature numbering)"
+      },
+      "paper": "pmid:34265300",
+      "quote": "Activation of prothrombin requires cleavage at two residues, R271 and R320 ... the sequences 261DEDSDRAIEGRTATSEYQT279 and 310RELLESYIDGRIVEGSDAE328 were swapped between the R271 and R320 sites.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "context_dependence__v2",
+      "type": "caveat",
+      "says": "Factor Xa can also cut inside the protein of interest: in one fusion with the membrane protein RbsC it also cut after the sequence VSGR, and a change of buffer reduced this second cut to a trace. Check the size of the product.",
+      "value": {
+        "limitation": "secondary_cleavage",
+        "mitigation": "adjust the buffer; check the mass of the product",
+        "example": "RbsC, cut after VSGR"
+      },
+      "paper": "pmid:12963335",
+      "quote": "there was also cleavage at site in the RbsC protein at a VSGR (residues 6–9) sequence",
+      "section": "review text, on Zaitseva et al.",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "site_can_be_hidden",
+      "type": "caveat",
+      "says": "Some fusions resist factor Xa, probably because the folded protein hides the site. A fusion of maltose-binding protein to a domain of CFTR was cut only after treatment with a little SDS.",
+      "value": {
+        "limitation": "site_inaccessible",
+        "examples": ["GST fused to rat hydroxy acid oxidase", "maltose-binding protein fused to CFTR NBF1"]
+      },
+      "paper": "pmid:12963335",
+      "quote": "It was suggested that the factor Xa cleavage site between the two proteins was inaccessible to factor Xa.",
+      "section": "review text, on Belmouden et al. and Ko et al.",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "reaction_conditions",
+      "type": "conditions",
+      "says": "Factor Xa needs calcium: add CaCl2 to the reaction, at pH 7 to 8 with about 0.1 to 0.15 M NaCl.",
+      "value": {
+        "pH": "7.0 to 8.0",
+        "NaCl": "0.1 to 0.15 M",
+        "additive": "CaCl2"
+      },
+      "paper": "pmid:12963335",
+      "quote": "Due to its metal ion-dependent conformation, CaCl2 should be included in factor Xa mediated cleavage reactions.",
+      "section": "comment",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-25"
+    }
+  ],
+  "references": [
+    "pmid:6330564",
+    "pmid:12963335",
+    "pmid:18296445",
+    "pmid:2185034",
+    "pmid:8427626",
+    "pmid:21871965",
+    "pmid:34265300",
+    "pmid:7827058"
+  ],
+  "bibliography": {
+    "pmid:6330564": {
+      "authors": "Nagai K, Thøgersen HC",
+      "title": "Generation of beta-globin by sequence-specific proteolysis of a hybrid protein produced in Escherichia coli",
+      "journal": "Nature (1984)",
+      "doi": "10.1038/309810a0"
+    },
+    "pmid:12963335": {
+      "authors": "Jenny RJ, Mann KG, Lundblad RL",
+      "title": "A critical review of the methods for cleavage of fusion proteins with thrombin and factor Xa",
+      "journal": "Protein Expression and Purification (2003)",
+      "doi": "10.1016/s1046-5928(03)00168-2"
+    },
+    "pmid:18296445": {
+      "authors": "Hsu HJ, Tsai KC, Sun YK, Chang HJ, Huang YJ, Yu HM, Lin CH, Mao SS, Yang AS",
+      "title": "Factor Xa active site substrate specificity with substrate phage display and computational molecular modeling",
+      "journal": "Journal of Biological Chemistry (2008)",
+      "doi": "10.1074/jbc.m708843200"
+    },
+    "pmid:2185034": {
+      "authors": "Wearne SJ",
+      "title": "Factor Xa cleavage of fusion proteins. Elimination of non-specific cleavage by reversible acylation",
+      "journal": "FEBS Letters (1990)",
+      "doi": "10.1016/0014-5793(90)80696-g"
+    },
+    "pmid:8427626": {
+      "authors": "He M, Jin L, Austen B",
+      "title": "Specificity of factor Xa in the cleavage of fusion proteins",
+      "journal": "Journal of Protein Chemistry (1993)",
+      "doi": "10.1007/bf01024906"
+    },
+    "pmid:21871965": {
+      "authors": "Waugh DS",
+      "title": "An overview of enzymatic reagents for the removal of affinity tags.",
+      "journal": "Protein Expr Purif. 2011;80(2):283-93",
+      "doi": "10.1016/j.pep.2011.08.005"
+    },
+    "pmid:34265300": {
+      "authors": "Stojanovski BM, Di Cera E",
+      "title": "Role of sequence and position of the cleavage sites in prothrombin activation",
+      "journal": "Journal of Biological Chemistry (2021)",
+      "doi": "10.1016/j.jbc.2021.100955"
+    },
+    "pmid:7827058": {
+      "authors": "Sahin-Tóth M, Dunten RL, Kaback HR",
+      "title": "Design of a membrane protein for site-specific proteolysis: properties of engineered factor Xa protease sites in the lactose permease of Escherichia coli",
+      "journal": "Biochemistry (1995)",
+      "doi": "10.1021/bi00004a001"
+    }
+  }
+}

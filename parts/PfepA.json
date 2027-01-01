@@ -1,0 +1,78 @@
+{
+  "format": "2.0",
+  "slug": "PfepA",
+  "name": "PfepA",
+  "synonyms": ["fepA promoter"],
+  "description": "E. coli promoter that is on when iron is scarce and off when there is iron, through the repressor Fur of the cell. The promoter of the gene fes overlaps it on the other strand, so transcription may also start backwards.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["Fur"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "CCATGTTTACTGTGCAATTTTTCATTGATTGCAGAAATATATTGATAATATTATTGATAACTATTTGCATTTGCAATA",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(612650..612727), identical over 78 bp.",
+  "features": [
+    {
+      "name": "Fur site",
+      "type": "protein_bind",
+      "start": 33,
+      "end": 78,
+      "note": "Binding site for Fur.",
+      "bound_moiety": "Fur",
+      "regulated_by": ["Fur"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:9573216"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "fur",
+      "type": "regulation",
+      "says": "In vitro, Fur with manganese keeps RNA polymerase of Escherichia coli off the promoter, but does not displace polymerase already bound.",
+      "value": {
+        "repressor": "Fur"
+      },
+      "paper": "pmid:9573216",
+      "quote": "access of the RNA polymerase to the principal -35/-10 hexamers was fully prevented by Fur-Mn2+ bound to its target site within the divergent promoter region",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "two_way",
+      "type": "caveat",
+      "says": "In Escherichia coli it overlaps the promoter of fes, which points the other way.",
+      "paper": "pmid:2974033",
+      "quote": "thereby revealing a novel, extensively overlapping bidirectional promoter as well as long dual leader transcripts",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:9573216", "pmid:2974033"],
+  "bibliography": {
+    "pmid:9573216": {
+      "authors": "Escolar L, Pérez-Martín J, de Lorenzo V",
+      "title": "Coordinated repression in vitro of the divergent fepA-fes promoters of Escherichia coli by the iron uptake regulation (Fur) protein.",
+      "journal": "J Bacteriol. 1998;180(9):2579-82",
+      "doi": "10.1128/jb.180.9.2579-2582.1998"
+    },
+    "pmid:2974033": {
+      "authors": "Pettis GS, Brickman TJ, McIntosh MA",
+      "title": "Transcriptional mapping and nucleotide sequence of the Escherichia coli fepA-fes enterobactin region. Identification of a unique iron-regulated bidirectional promoter.",
+      "journal": "J Biol Chem. 1988;263(35):18857-63"
+    }
+  }
+}

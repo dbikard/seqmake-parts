@@ -1,0 +1,109 @@
+{
+  "format": "2.0",
+  "slug": "CRE_sites_pGL4",
+  "name": "CRE sites (pGL4.29)",
+  "synonyms": ["cAMP response element", "cAMP response elements", "CRE-luc element"],
+  "description": "Response element that switches a reporter on when cAMP rises in a mammalian cell. It is used to follow receptors that act through cAMP. It works in front of a minimal promoter.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector. The second site ends in T instead of the A of the full palindrome TGACGTCA.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:DQ904461"],
+  "molecule": "DNA",
+  "sequence": "GCACCAGACAGTGACGTCAGCTGCCAGATCCCATGGCCGTCATACTGTGACGTCTTTCAGACACCCCATTGACGTCAATGGGAGAAC",
+  "sequence_source": "DQ904461 (reporter vector pGL4.29[luc2P/CRE/Hygro]) 33..119, identical over 87 bp.",
+  "features": [
+    {
+      "name": "CRE 1",
+      "type": "regulatory",
+      "start": 11,
+      "end": 19,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "CRE 2",
+      "type": "regulatory",
+      "start": 47,
+      "end": 55,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    },
+    {
+      "name": "CRE 3",
+      "type": "regulatory",
+      "start": 69,
+      "end": 77,
+      "regulatory_class": "response_element",
+      "role": "SO:0002205"
+    }
+  ],
+  "statements": [
+    {
+      "id": "camp",
+      "type": "regulation",
+      "says": "A luciferase reporter with this element is used to follow increases in cAMP.",
+      "value": {
+        "signal": "cAMP"
+      },
+      "paper": "pmid:26258013",
+      "quote": "designed to monitor increases in cAMP levels through a cAMP response element (CRE) that drives transcription of a luciferase reporter gene.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "b2_receptor",
+      "type": "inducer",
+      "says": "In HEK293 cells, isoproterenol acting on the β2-adrenergic receptor switches on the CRE reporter, but not the NFAT, SRE and SRF reporters.",
+      "value": {
+        "inducer": "isoproterenol",
+        "receptor": "β2-adrenergic receptor"
+      },
+      "paper": "pmid:21331312",
+      "quote": "activation of β2-adrenergic receptors by isoproterenol showed dose-dependent response in CRE-reporter assay, but not in NFAT-RE-, SRE- and SRF-RE- reporter assays",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hek293",
+      "type": "host_range",
+      "says": "The reporter was used in human HEK293 cells to follow cAMP signalling.",
+      "value": {
+        "hosts": ["human HEK293 cells"]
+      },
+      "paper": "pmid:21331312",
+      "quote": "We showed that we can decipher G protein activation profiles for exogenous m3 muscarinic receptor and endogenous β2-adrenergic receptors in HEK293 cells by using these four reporter assays.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:26258013", "pmid:21331312"],
+  "bibliography": {
+    "pmid:26258013": {
+      "authors": "Job F, Settele F, Lorey S, Rundfeldt C, Baumann L, Beck-Sickinger AG, Haupts U, Lilie H, Bosse-Doenecke E",
+      "title": "Ubiquitin is a versatile scaffold protein for the generation of molecules with de novo binding and advantageous drug-like properties.",
+      "journal": "FEBS Open Bio. 2015;5:579-93",
+      "doi": "10.1016/j.fob.2015.07.002"
+    },
+    "pmid:21331312": {
+      "authors": "Cheng Z, Garvin D, Paguio A, Stecha P, Wood K, Fan F",
+      "title": "Luciferase Reporter Assay System for Deciphering GPCR Pathways.",
+      "journal": "Curr Chem Genomics. 2010;4:84-91",
+      "doi": "10.2174/1875397301004010084"
+    }
+  }
+}

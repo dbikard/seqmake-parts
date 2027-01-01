@@ -1,0 +1,106 @@
+{
+  "format": "2.0",
+  "slug": "Pbla",
+  "name": "Pbla",
+  "synonyms": ["Pbla", "AmpR promoter", "bla promoter", "P3", "beta-lactamase promoter"],
+  "description": "The promoter that drives ampicillin resistance (bla) in pBR322. It is always on in E. coli and comes originally from transposon Tn3.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "genbank_type": "promoter",
+  "note": "Constitutive sigma-70 promoter (P3) of the beta-lactamase gene (bla / AmpR) from pBR322; 70 bp, minus strand of J01749. Drives bla transcription in the direction opposite the conventional pBR322 numbering. Neither its -35 nor its -10 hexamer matches the sigma-70 consensus.",
+  "role": "SO:0000167",
+  "papers": ["pmid:358200", "pmid:9003304"],
+  "molecule": "DNA",
+  "sequence": "CGCGGAACCCCTATTTGTTTATTTTTCTAAATACATTCAAATATGTATCCGCTCATGAGACAATAACCCT",
+  "sequence_source": "pBR322 (J01749), bla (AmpR) promoter region, minus strand, identical over 70 bp",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 35,
+      "end": 41,
+      "regulatory_class": "minus_35_signal",
+      "note": "sigma-70 -35 hexamer (TTCAAA); matches consensus TTGACA at 4/6 positions. 17 bp before the -10.",
+      "role": "SO:0000176",
+      "papers": ["pmid:6178738", "pmid:6269053"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 58,
+      "end": 64,
+      "regulatory_class": "minus_10_signal",
+      "note": "sigma-70 -10 hexamer (GACAAT); matches the consensus TATAAT at 4/6 positions, 17 bp after the -35.",
+      "role": "SO:0000175",
+      "papers": ["pmid:6178738", "pmid:6269053"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "tss",
+      "type": "sequence_feature",
+      "says": "Transcription from this promoter starts 35 bases before the ATG of bla in pBR322 (S1 mapping); the part ends one base before that start.",
+      "value": {
+        "feature": "TSS",
+        "note": "35 bases before the bla ATG in pBR322; just outside this part"
+      },
+      "paper": "pmid:6178738",
+      "quote": "The natural promoter lies near the coding sequence of the beta-lactamase gene, initiating transcription at -35 bases before the ATG initiation codon",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "constitutive",
+      "type": "constitutive",
+      "says": "Used as a constitutive promoter in E. coli.",
+      "value": {
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:9003304",
+      "quote": "by replacing the cya promoter with the constitutive bla promoter",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:358200", "pmid:6178738", "pmid:6269053", "pmid:6326054", "pmid:9003304"],
+  "bibliography": {
+    "pmid:358200": {
+      "authors": "Sutcliffe JG",
+      "title": "Nucleotide sequence of the ampicillin resistance gene of Escherichia coli plasmid pBR322",
+      "journal": "Proceedings of the National Academy of Sciences USA",
+      "doi": "10.1073/pnas.75.8.3737"
+    },
+    "pmid:6178738": {
+      "authors": "Brosius J, Cate RL, Perlmutter AP",
+      "title": "Precise location of two promoters for the beta-lactamase gene of pBR322. S1 mapping of ribonucleic acid isolated from Escherichia coli or synthesized in vitro.",
+      "journal": "J Biol Chem. 1982;257(15):9205-10",
+      "doi": "10.1016/s0021-9258(18)34261-3"
+    },
+    "pmid:6269053": {
+      "authors": "Russell DR, Bennett GN",
+      "title": "Characterization of the beta-lactamase promoter of pBR322",
+      "journal": "Nucleic Acids Research",
+      "doi": "10.1093/nar/9.11.2517"
+    },
+    "pmid:6326054": {
+      "authors": "Chen ST, Clowes RC",
+      "title": "Two improved promoter sequences for the beta-lactamase expression arising from a single base-pair substitution",
+      "journal": "Nucleic Acids Research",
+      "doi": "10.1093/nar/12.7.3219"
+    },
+    "pmid:9003304": {
+      "authors": "Inada T, Takahashi H, Mizuno T, Aiba H",
+      "title": "Down regulation of cAMP production by cAMP receptor protein in Escherichia coli: an assessment of the contributions of transcriptional and posttranscriptional control of adenylate cyclase.",
+      "journal": "Mol Gen Genet. 1996;253(1-2):198-204",
+      "doi": "10.1007/s004380050313"
+    }
+  }
+}

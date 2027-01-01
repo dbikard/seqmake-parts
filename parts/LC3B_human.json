@@ -1,0 +1,89 @@
+{
+  "format": "2.0",
+  "slug": "LC3B_human",
+  "name": "LC3B (human)",
+  "synonyms": ["LC3B", "MAP1LC3B", "LC3"],
+  "description": "Human protein that is attached to the membranes of autophagosomes, so a fluorescent fusion shows them as dots. Put the tag at the N-terminus: the glycine near the other end is where it is attached. Overexpressed fusions can also clump without autophagy.",
+  "type": "localization",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9GZQ8"],
+  "molecule": "protein",
+  "sequence": "MPSEKTFKQRRTFEQRVEDVRLIREQHPTKIPVIIERYKGEKQLPVLDKTKFLVPDHVNMSELIKIIRRRLQLNANQAFFLLVNGHSMVSVSTPISEVYESEKDEDGFLYMVYASQETFGMKLSV",
+  "sequence_source": "UniProt Q9GZQ8 (MLP3B_HUMAN), the whole 125 aa.",
+  "statements": [
+    {
+      "id": "gly120",
+      "type": "mechanism",
+      "says": "Glycine 120 is essential for the attachment of LC3 to lipid; LC3 without it is a negative control.",
+      "value": {
+        "residue": "Gly120"
+      },
+      "paper": "pmid:18000393",
+      "quote": "a mutant human LC3DeltaG protein in which the C-terminal Gly(120) essential for LC3-lipidation is deleted",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "aggregates",
+      "type": "caveat",
+      "says": "GFP-LC3 can aggregate without being attached to lipid, above all in transient expression.",
+      "paper": "pmid:18000393",
+      "quote": "GFP-LC3 can aggregate without being conjugated to phosphatidylethanolamine, especially when GFP-LC3 is transiently expressed",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:18000393", "pmid:11060023"],
+  "uniprot_import": {
+    "fetched": "2026-12-26",
+    "accession": "UniProt:Q9GZQ8",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 225
+  },
+  "uniprot_features": [
+    {
+      "type": "propeptide",
+      "start": 120,
+      "end": 125,
+      "name": "Propeptide: Removed in mature form",
+      "role": "SO:0001062",
+      "description": "Removed in mature form",
+      "uniprot_type": "Propeptide"
+    },
+    {
+      "type": "misc_feature",
+      "start": 119,
+      "end": 121,
+      "name": "Site: Cleavage; by ATG4B (120-121)",
+      "role": "SO:0000110",
+      "description": "Cleavage; by ATG4B",
+      "uniprot_type": "Site"
+    }
+  ],
+  "bibliography": {
+    "pmid:18000393": {
+      "authors": "Tanida I, Yamaji T, Ueno T, Ishiura S, Kominami E, Hanada K",
+      "title": "Consideration about negative controls for LC3 and expression vectors for four colored fluorescent protein-LC3 negative controls.",
+      "journal": "Autophagy. 2008;4(1):131-4",
+      "doi": "10.4161/auto.5233"
+    },
+    "pmid:11060023": {
+      "authors": "Kabeya Y, Mizushima N, Ueno T, Yamamoto A, Kirisako T, Noda T, Kominami E, Ohsumi Y, Yoshimori T",
+      "title": "LC3, a mammalian homologue of yeast Apg8p, is localized in autophagosome membranes after processing.",
+      "journal": "EMBO J. 2000;19(21):5720-8",
+      "doi": "10.1093/emboj/19.21.5720"
+    }
+  }
+}

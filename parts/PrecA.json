@@ -1,0 +1,99 @@
+{
+  "format": "2.0",
+  "slug": "PrecA",
+  "name": "PrecA",
+  "synonyms": ["recA promoter (E. coli)", "precA"],
+  "description": "E. coli promoter switched on by DNA damage, used in biosensors for compounds that damage DNA. The repressor LexA of the cell holds it down until the SOS response starts.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "regulated_by": ["LexA"]
+  },
+  "genbank_type": "promoter",
+  "note": "From the outermost regulator site or base -60, whichever is further, to the transcription start. The gene that follows and its ribosome binding site are not included.",
+  "role": "SO:0000167",
+  "records": ["GenBank:U00096.3"],
+  "molecule": "DNA",
+  "sequence": "CTTGTGGCAACAATTTCTACAAAACACTTGATACTGTATGAGCATACAGTATAATTGCTTC",
+  "sequence_source": "GenBank U00096.3 (E. coli K-12 MG1655 genome) complement(2823819..2823879), identical over 61 bp.",
+  "features": [
+    {
+      "name": "SOS box",
+      "type": "protein_bind",
+      "start": 31,
+      "end": 51,
+      "note": "Binding site for LexA.",
+      "bound_moiety": "LexA",
+      "regulated_by": ["LexA"],
+      "evidence": "experimental",
+      "role": "SO:0000057",
+      "papers": ["pmid:7027255"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "DNA damage, for example by mitomycin or UV light, induces it, and the response grows with the dose.",
+      "value": {
+        "inducer": "DNA damage",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:9212407",
+      "quote": "Plasmids were constructed in which DNA damage-inducible promoters recA, uvrA, and alkA from Escherichia coli were fused to the Vibrio fischeri luxCDABE operon. Introduction of these plasmids into E. coli allowed the detection of a dose-dependent response to DNA-damaging agents, such as mitomycin and UV irradiation.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "damage",
+      "type": "application",
+      "says": "With lux genes behind it, it reports DNA damage in Escherichia coli.",
+      "value": {
+        "inducer": "DNA damage"
+      },
+      "paper": "pmid:9212407",
+      "quote": "The fusion of the recA promoter to luxCDABE showed the most dramatic and sensitive responses.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "lexa",
+      "type": "regulation",
+      "says": "LexA of Escherichia coli binds about 20 bases of the promoter and represses recA.",
+      "value": {
+        "repressor": "LexA"
+      },
+      "paper": "pmid:7027255",
+      "quote": "We show here that lexA protein is a repressor of at least two genes, recA and lexA.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:7027255", "pmid:9212407"],
+  "bibliography": {
+    "pmid:7027255": {
+      "authors": "Little JW, Mount DW, Yanisch-Perron CR",
+      "title": "Purified lexA protein is a repressor of the recA and lexA genes.",
+      "journal": "Proc Natl Acad Sci U S A. 1981;78(7):4199-203",
+      "doi": "10.1073/pnas.78.7.4199"
+    },
+    "pmid:9212407": {
+      "authors": "Vollmer AC, Belkin S, Smulski DR, Van Dyk TK, LaRossa RA",
+      "title": "Detection of DNA damage by use of Escherichia coli carrying recA'::lux, uvrA'::lux, or alkA'::lux reporter plasmids.",
+      "journal": "Appl Environ Microbiol. 1997;63(7):2566-71",
+      "doi": "10.1128/aem.63.7.2566-2571.1997"
+    }
+  }
+}

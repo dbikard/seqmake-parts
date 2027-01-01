@@ -1,0 +1,100 @@
+{
+  "format": "2.0",
+  "slug": "PL",
+  "name": "PL",
+  "synonyms": ["PL", "lambda PL", "PL promoter", "lambda PL promoter"],
+  "description": "Leftward promoter of phage lambda, used in E. coli for expression that you switch on with heat. The heat-sensitive repressor cI857 keeps it off at 28-32 °C and releases it above 37 °C. Without a source of lambda repressor it stays on.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["lambda_OL3", "lambda_OL2", "lambda_OL1"],
+    "regulated_by": ["cI", "cI_ind1", "cI857", "cI857_ind1"]
+  },
+  "genbank_type": "promoter",
+  "note": "The major leftward promoter of phage lambda with its three operators, oL1 to oL3.",
+  "records": ["GenBank:NC_001416"],
+  "papers": ["pmid:6219041"],
+  "molecule": "DNA",
+  "sequence": "TAACCCGGCCTCAGCGCCGGGTTTTCTTTGCCTCACGATCGCCCCCAAAACACATAACCAATTGTATTTATTGAAAAATAAATAGATACAACTCACTAAACATAGCAATTCAGATCTCTCACCTACCAAACAATGCCCCCCTGCAAAAAATAAATTCATATAAAAAACATACAGATAACCATCTGCGGTGATAAATTATCTCTGGCGGTGTTGACATAAATACCACTGGCGGTGATACTGAGCACATCAGCAGGACGCACTGACCACCATGAAGGTGACGCTCTTAAAAATTAAGCCCTGAAGAAGGGCAGCATTCAAAGCAGAAGGCTTTGGGGTGTGTGATACGAAACGAAGCATTGGCCGTAAGTGCGATTCCGGATTA",
+  "sequence_source": "NC_001416 (Enterobacteria phage lambda, complete genome; Landsmann et al. 1982) 35446..35827, reverse strand, identical over 382 bp; the oldest of 112 exact deposits.",
+  "features": [
+    {
+      "name": "lambda OL3",
+      "type": "protein_bind",
+      "start": 176,
+      "end": 193,
+      "note": "Binding site of the lambda repressor, as the part lambda OL3 (17 bp).",
+      "bound_moiety": "lambda repressor cI",
+      "role": "SO:0000057",
+      "papers": ["pmid:6221115"]
+    },
+    {
+      "name": "lambda OL2",
+      "type": "protein_bind",
+      "start": 196,
+      "end": 213,
+      "note": "Binding site of the lambda repressor, as the part lambda OL2 (17 bp).",
+      "bound_moiety": "lambda repressor cI",
+      "role": "SO:0000057",
+      "papers": ["pmid:6221115"]
+    },
+    {
+      "name": "lambda OL1",
+      "type": "protein_bind",
+      "start": 220,
+      "end": 237,
+      "note": "Binding site of the lambda repressor, as the part lambda OL1 (17 bp).",
+      "bound_moiety": "lambda repressor cI",
+      "role": "SO:0000057",
+      "papers": ["pmid:6221115"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "With the heat-sensitive repressor cI857, moving the culture from 32 to 42 °C switches it on.",
+      "value": {
+        "inducer": "heat",
+        "host": "Escherichia coli",
+        "repressor": "cI857",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:8451297",
+      "quote": "Induction of transcription from the lambda PL promotor is achieved by shifting the growth temperature from 32 to 42 degrees C.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:6219041", "pmid:6271633", "pmid:6221115", "pmid:8451297"],
+  "bibliography": {
+    "pmid:6219041": {
+      "authors": "Landsmann J, Kröger M, Hobom G",
+      "title": "The rex region of bacteriophage lambda: two genes under three-way control.",
+      "journal": "Gene. 1982;20(1):11-24",
+      "doi": "10.1016/0378-1119(82)90083-x"
+    },
+    "pmid:6271633": {
+      "authors": "Remaut E, Stanssens P, Fiers W",
+      "title": "Plasmid vectors for high-efficiency expression controlled by the PL promoter of coliphage lambda.",
+      "journal": "Gene. 1981;15(1):81-93",
+      "doi": "10.1016/0378-1119(81)90106-2"
+    },
+    "pmid:6221115": {
+      "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+      "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+      "journal": "J Mol Biol. 1982;162(4):729-73",
+      "doi": "10.1016/0022-2836(82)90546-0"
+    },
+    "pmid:8451297": {
+      "authors": "Ghosh R, Cornacchia L, Bachofen R",
+      "title": "Gene expression of the B875 light-harvesting prepolypeptides from Rhodospirillum rubrum in Escherichia coli.",
+      "journal": "Photochem Photobiol. 1993;57(2):352-5",
+      "doi": "10.1111/j.1751-1097.1993.tb02299.x"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "format": "2.0",
+  "slug": "AAV-PHP_eB_cap",
+  "name": "AAV-PHP.eB cap",
+  "synonyms": ["PHP.eB cap", "AAV-PHP.eB capsid", "PHP.eB VP1", "AAV-PHP.eB VP1"],
+  "description": "Engineered AAV9 capsid protein for reaching the brain from the blood in mice. Injected into a vein of adult mice, its vector reached over half of the cortical neurons. Check the strain: its parent PHP.B does not work in some, such as BALB/c.",
+  "type": "viral_protein",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["AAV9_cap"],
+    "cognate": ["AAV2_Rep78", "AAV2_Rep52"]
+  },
+  "genbank_type": "CDS",
+  "note": "The sequence is that of VP1, from the packaging plasmid pUCmini-iCAP-PHP.eB. Another version of this capsid keeps the AAV9 residue K449 in place of R449.",
+  "role": "SO:0000316",
+  "records": ["NCBI:ASK12222.1"],
+  "molecule": "protein",
+  "sequence": "MAADGYLPDWLEDNLSEGIREWWALKPGAPQPKANQQHQDNARGLVLPGYKYLGPGNGLDKGEPVNAADAAALEHDKAYDQQLKAGDNPYLKYNHADAEFQERLKEDTSFGGNLGRAVFQAKKRLLEPLGLVEEAAKTAPGKKRPVEQSPQEPDSSAGIGKSGAQPAKKRLNFGQTGDTESVPDPQPIGEPPAAPSGVGSLTMASGGGAPVADNNEGADGVGSSSGNWHCDSQWLGDRVITTSTRTWALPTYNNHLYKQISNSTSGGSSNDNAYFGYSTPWGYFDFNRFHCHFSPRDWQRLINNNWGFRPKRLNFKLFNIQVKEVTDNNGVKTIANNLTSTVQVFTDSDYQLPYVLGSAHEGCLPPFPADVFMIPQYGYLTLNDGSQAVGRSSFYCLEYFPSQMLRTGNNFQFSYEFENVPFHSSYAHSQSLDRLMNPLIDQYLYYLSRTINGSGQNQQTLKFSVAGPSNMAVQGRNYIPGPSYRQQRVSTTVTQNNNSEFAWPGASSWALNGRNSLMNPGPAMASHKEGEDRFFPLSGSLIFGKQGTGRDNVDADKVMITNEEEIKTTNPVATESYGQVATNHQSDGTLAVPFKAQAQTGWVQNQGILPGMVWQDRDVYLQGPIWAKIPHTDGNFHPSPLMGGFGMKHPPPQILIKNTPVPADPPTAFNKDKLNSFITQYSTGQVSVEIEWELQKENSKRWNPEIQYTSNYYKSNNVEFAVNTEGVYSEPRPIGTRYLTRNL",
+  "sequence_source": "MF187357 (synthetic construct, capsid protein gene; Chan et al. 2017), protein ASK12222.1, identical over 743 aa; Addgene 103005 (pUCmini-iCAP-PHP.eB) encodes it.",
+  "features": [
+    {
+      "name": "R449 (K in AAV9 cap)",
+      "type": "misc_feature",
+      "start": 448,
+      "end": 449,
+      "note": "Arg here, Lys in AAV9 cap."
+    },
+    {
+      "name": "D587 (A in AAV9 cap)",
+      "type": "misc_feature",
+      "start": 586,
+      "end": 587,
+      "note": "Asp here, Ala in AAV9 cap."
+    },
+    {
+      "name": "G588 (Q in AAV9 cap)",
+      "type": "misc_feature",
+      "start": 587,
+      "end": 588,
+      "note": "Gly here, Gln in AAV9 cap."
+    },
+    {
+      "name": "extra TLAVPFK (not in AAV9 cap)",
+      "type": "misc_feature",
+      "start": 588,
+      "end": 595,
+      "note": "Thr-Leu-Ala-Val-Pro-Phe-Lys is not in AAV9 cap."
+    }
+  ],
+  "statements": [
+    {
+      "id": "cns",
+      "type": "application",
+      "says": "In adult mice, 1e11 vector genomes of AAV-PHP.eB given intravenously transduced 69% of cortical and 55% of striatal neurons.",
+      "value": {
+        "route": "intravenous",
+        "species": "mouse",
+        "dose_vg": "1e11",
+        "cortical_neurons": "69%",
+        "striatal_neurons": "55%"
+      },
+      "paper": "pmid:28671695",
+      "quote": "In the adult mouse, intravenous administration of 1 × 1011 vector genomes (vg) of AAV-PHP.eB transduced 69% of cortical and 55% of striatal neurons",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "strain",
+      "type": "caveat",
+      "says": "AAV-PHP.B, the parent capsid, does not deliver genes to the brain in several inbred mouse strains, including BALB/c, but does in C57BL/6J.",
+      "value": {
+        "capsid": "AAV-PHP.B",
+        "ineffective": ["BALB/cJ", "BALB/cByJ", "A/J", "NOD/ShiLtJ", "NZO/HILtJ", "C3H/HeJ", "CBA/J"],
+        "effective": ["C57BL/6J", "FVB/NJ", "DBA/2J"]
+      },
+      "paper": "pmid:31696742",
+      "quote": "AAV-PHP.B is ineffective for systemic CNS gene transfer in the inbred strains BALB/cJ, BALB/cByJ, A/J, NOD/ShiLtJ, NZO/HILtJ, C3H/HeJ, and CBA/J mice, but it is highly potent in C57BL/6J",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant"
+    }
+  ],
+  "references": ["pmid:28671695", "pmid:31696742"],
+  "bibliography": {
+    "pmid:28671695": {
+      "authors": "Chan KY, Jang MJ, Yoo BB, Greenbaum A, Ravi N, Wu WL, Sánchez-Guardado L, Lois C, Mazmanian SK, Deverman BE, Gradinaru V",
+      "title": "Engineered AAVs for efficient noninvasive gene delivery to the central and peripheral nervous systems.",
+      "journal": "Nat Neurosci. 2017;20(8):1172-1179",
+      "doi": "10.1038/nn.4593"
+    },
+    "pmid:31696742": {
+      "authors": "Batista AR, King OD, Reardon CP, Davis C, Shankaracharya, Philip V, Gray-Edwards H, Aronin N, Lutz C, Landers J, Sena-Esteves M",
+      "title": "Ly6a Differential Expression in Blood-Brain Barrier Is Responsible for Strain Specific Central Nervous System Transduction Profile of AAV-PHP.B.",
+      "journal": "Hum Gene Ther. 2020;31(1-2):90-102",
+      "doi": "10.1089/hum.2019.186"
+    }
+  }
+}

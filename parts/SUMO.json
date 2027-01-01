@@ -1,0 +1,187 @@
+{
+  "format": "2.0",
+  "slug": "SUMO",
+  "name": "SUMO",
+  "synonyms": ["SUMO", "SMT3", "Smt3", "SUMO tag", "small ubiquitin-related modifier", "Smt3p"],
+  "description": "Yeast protein Smt3, fused in front of a protein of interest to improve its expression and solubility in E. coli. The protease Ulp1 then removes it without leaving any extra amino acid, provided your protein does not start with proline. In eukaryotic cells the cell's own enzymes can cut the tag off too early; SUMOstar is made to resist them.",
+  "type": "tag",
+  "subtypes": ["solubility"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["Ulp1"]
+  },
+  "genbank_type": "CDS",
+  "note": "Small ubiquitin-related modifier (Smt3 / SUMO), Saccharomyces cerevisiae SMT3; UniProt Q12306, residues 1–98. Ubiquitin-like (UBL) protein with a beta-grasp fold. This is the mature, processed form retaining the initiator Met (M1) for use as a recombinant N-terminal fusion tag and ending at the conserved C-terminal Gly-Gly (G97-G98), the Ulp1 cleavage site. The full precursor is 101 aa; the C-terminal propeptide (residues 99–101, ATY) is removed by the SUMO protease Ulp1 to expose the Gly-Gly. Widely deployed as a SUMO-fusion partner that enhances soluble expression of difficult passengers and, upon Ulp1 cleavage at the Gly-Gly, releases the passenger with a native N-terminus.",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q12306"],
+  "molecule": "protein",
+  "sequence": "MSDSEVNQEAKPEVKPEVKPETHINLKVSDGSSEIFFKIKKTTPLRRLMEAFAKRQGKEMDSLRFLYDGIRIQADQTPEDLDMEDNDIIEAHREQIGG",
+  "sequence_source": "UniProt:Q12306 (SUMO_YEAST / SMT3, S. cerevisiae), residues 1–98 of 101, identical over 98 aa. Residues 99–101 (ATY) are the annotated C-terminal propeptide, cleaved off by Ulp1; the part ends at G98, the Ulp1 cleavage site.",
+  "statements": [
+    {
+      "id": "solubility_partner",
+      "type": "solubility",
+      "says": "Fused in front of poorly expressed proteins, SUMO raised their expression and solubility in E. coli: MMP13 was insoluble with a His tag alone and mostly soluble behind His-SUMO.",
+      "value": {
+        "function": "solubility_and_expression_enhancement",
+        "tag_position": "N-terminal",
+        "applies_to": "under-expressed proteins",
+        "example": "MMP13 (residues 20-274 and 104-274)"
+      },
+      "paper": "pmid:15263846",
+      "quote": "it was always insoluble whereas the 6xHis-SUMO-fused versions of MMP13 were mostly soluble",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "cleavage_specificity__v2",
+      "type": "recognition_specificity",
+      "says": "Ulp1 still cuts Smt3 when one glycine of its final Gly-Gly is changed to Ala, Ser or Cys (29-99 % cleavage), but hardly or not at all when it is changed to Trp.",
+      "value": {
+        "determinant": "small residues at P2-P1, and the P1' residue",
+        "single_substitution_cleavage_pct": {
+          "P1": {
+            "Ala": 94.65,
+            "Ser": 46.07,
+            "Cys": 29.04,
+            "Thr": 8.6,
+            "Trp": 2.59
+          },
+          "P2": {
+            "Ala": 99.39,
+            "Ser": 99.42,
+            "Cys": 96.98,
+            "Thr": "not detectable",
+            "Trp": "not detectable"
+          }
+        },
+        "p1prime_residue": "Ala"
+      },
+      "paper": "pmid:36293045",
+      "quote": "Ulp1 presented a high activity of 94.65% against the Smt3P–GA↓A substrate [...] showing a cleavage efficiency of 46.07%, 29.04%, 8.60% and 2.59% for Smt3P–GS↓A, Smt3P–GC↓A, Smt3P–GT↓A and Smt3P–GW↓A substrates, respectively [...] against the Smt3P–AG↓A, Smt3P–SG↓A and Smt3P–CG↓A substrates were, respectively, measured to 99.39%, 99.42% and 96.98% [...] Ulp1 presented no detectable cleavage against Smt3 with Thr or Trp at the P2 position",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "strength__v2",
+      "type": "solubility",
+      "says": "Of six fusion tags tested with three proteins in E. coli, SUMO and NusA gave the highest expression and solubility; the NusA fusions were more soluble than the SUMO fusions.",
+      "value": {
+        "compared_tags": ["SUMO", "NusA", "MBP", "GST", "TRX", "Ub"],
+        "soluble_fraction_pct_approx": {
+          "SUMO": {
+            "eGFP": 90,
+            "MMP13": 40,
+            "GDF8": 50
+          },
+          "NusA": {
+            "eGFP": 100,
+            "MMP13": 80,
+            "GDF8": 95
+          }
+        },
+        "conditions": "E. coli, induction at 20 C overnight"
+      },
+      "paper": "pmid:16322573",
+      "quote": "The SUMO‐ and NUS A‐tags produced the highest expression levels and solubility among the fusion proteins tested. [...] (∼90% and 100% soluble, respectively) [...] (∼40% and 80% fusion MMP13 in the soluble fraction, respectively) [...] NUS A produced almost entirely soluble protein (∼95%) with the SUMO fusion less successful at retaining recombinant protein solubility (∼50%)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tag_removal__v2",
+      "type": "tag_removal",
+      "says": "SUMO proteases recognize the folded structure of SUMO. They leave no extra residues on a protein fused directly to its C-terminus, but do not cut if that protein starts with proline.",
+      "value": {
+        "protease": "SUMO proteases, e.g. yeast Ulp1",
+        "recognition": "tertiary structure of SUMO",
+        "product": "no extra N-terminal residues if the target is fused directly to the C-terminus of SUMO",
+        "p1prime_constraint": "not proline"
+      },
+      "paper": "pmid:16084395",
+      "quote": "When the target protein is fused directly to the C-terminus of SUMO or Ub, cleavage will not result in extraneous residues at the N-terminus of the target protein [...] SUMO proteases recognize the tertiary structure of the SUMO tag [...] SUMO protease is not able to cleave target proteins which contain an N-terminal proline",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "placement_n_terminal",
+      "type": "placement",
+      "says": "SUMO goes in front of the protein: placed after it, as in GFP-SUMO, it did not enhance expression in E. coli.",
+      "value": {
+        "positions": ["N-terminal"],
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:15263846",
+      "quote": "expression of alternative configurations of the fusion (i.e. GFP-SUMO) was not enhanced in E. coli.",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:10882122", "pmid:15263846", "pmid:16084395", "pmid:16322573", "pmid:18467498", "pmid:36293045"],
+  "uniprot_import": {
+    "accession": "UniProt:Q12306",
+    "fetched": "2026-12-01",
+    "uniprot_entry_version": 217,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 98,
+    "uniprot_len": 101
+  },
+  "bibliography": {
+    "pmid:10882122": {
+      "authors": "Mossessova E, Lima CD",
+      "title": "Ulp1-SUMO crystal structure and genetic analysis reveal conserved interactions and a regulatory element essential for cell growth in yeast",
+      "journal": "Molecular Cell (2000)",
+      "doi": "10.1016/s1097-2765(00)80326-3"
+    },
+    "pmid:15263846": {
+      "authors": "Malakhov MP, Mattern MR, Malakhova OA, Drinker M, Weeks SD, Butt TR",
+      "title": "SUMO fusions and SUMO-specific protease for efficient expression and purification of proteins",
+      "journal": "Journal of Structural and Functional Genomics (2004)",
+      "doi": "10.1023/b:jsfg.0000029237.70316.52"
+    },
+    "pmid:16084395": {
+      "authors": "Butt TR, Edavettal SC, Hall JP, Mattern MR",
+      "title": "SUMO fusion technology for difficult-to-express proteins",
+      "journal": "Protein Expression and Purification (2005)",
+      "doi": "10.1016/j.pep.2005.03.016"
+    },
+    "pmid:16322573": {
+      "authors": "Marblestone JG, Edavettal SC, Lim Y, Lim P, Zuo X, Butt TR",
+      "title": "Comparison of SUMO fusion technology with traditional gene fusion systems: enhanced expression and solubility with SUMO.",
+      "journal": "Protein Sci. 2006;15(1):182-9",
+      "doi": "10.1110/ps.051812706"
+    },
+    "pmid:18467498": {
+      "authors": "Lee CD, Sun HC, Hu SM, Chiu CF, Homhuan A, Liang SM, Leng CH, Wang TF",
+      "title": "An improved SUMO fusion protein system for effective production of native proteins",
+      "journal": "Protein Science (2008)",
+      "doi": "10.1110/ps.035188.108"
+    },
+    "pmid:36293045": {
+      "authors": "Zhang F, Zheng H, Xian Y, Song H, Wang S, Yun Y, Yi L, Zhang G",
+      "title": "Profiling Substrate Specificity of the SUMO Protease Ulp1 by the YESS-PSSC System to Advance the Conserved Mechanism for Substrate Cleavage",
+      "journal": "International Journal of Molecular Sciences (2022)",
+      "doi": "10.3390/ijms232012188"
+    }
+  }
+}

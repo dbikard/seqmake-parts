@@ -1,0 +1,73 @@
+{
+  "format": "2.0",
+  "slug": "PLlacO-1",
+  "name": "PLlacO-1",
+  "synonyms": ["PLlacO-1 promoter", "PllacO-1", "PLlacO1", "lac/PL hybrid promoter"],
+  "description": "IPTG-inducible promoter for E. coli, built from the lambda PL promoter with lac operators in place of the lambda ones. It needs a strain or plasmid that makes LacI. Its sibling PLtetO-1 is the version induced with anhydrotetracycline.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "links": {
+    "component": ["lacO"],
+    "regulated_by": ["lacI"]
+  },
+  "genbank_type": "promoter",
+  "note": "Sequence from Lutz & Bujard 1997 (Nucleic Acids Res 25:1203, PMID 9092630), Figure 1. Lambda PL scaffold (-35 TTGACA / -10 GATACT) with two lac operators (LacI-repressible, IPTG-inducible).",
+  "records": ["GenBank:U66311"],
+  "papers": ["pmid:9092630"],
+  "molecule": "DNA",
+  "sequence": "AATTGTGAGCGGATAACAATTGACATTGTGAGCGGATAACAAGATACTGAGCACATCAGCAGGACGCACTGACC",
+  "sequence_source": "U66311 (expression vector pZE1PLlacO-1 luc; Lutz & Bujard 1997) 7..80, identical over 74 bp: the PLlacO-1 promoter as Lutz & Bujard deposited it, between the vector's XhoI site and its 3' end (the same span as PLtetO-1 in U66309).",
+  "features": [
+    {
+      "name": "lacO",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 21,
+      "note": "lac operator O1, as the catalog part lacO (21 bp), where lambda PL's upstream cI operator was.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "lacO (PLlacO-1 form)",
+      "type": "protein_bind",
+      "start": 23,
+      "end": 44,
+      "note": "lac operator O1 (catalog part lacO) with a1c, t20g and t21a at its outer bases: Lutz & Bujard's copy in the -35/-10 spacer, the 17 bp core intact.",
+      "role": "SO:0000057"
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "IPTG induces it.",
+      "value": {
+        "inducer": "IPTG",
+        "repressor": "LacI",
+        "mode": "de-repression"
+      },
+      "paper": "pmid:39324814",
+      "quote": "Our initial construct contained synthetic, IPTG-inducible PLlacO-1 promoters upstream of the sgRNA and dcas9 genes",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:9092630", "pmid:39324814"],
+  "bibliography": {
+    "pmid:9092630": {
+      "authors": "Lutz R, Bujard H",
+      "title": "Independent and tight regulation of transcriptional units in Escherichia coli via the LacR/O, the TetR/O and AraC/I1-I2 regulatory elements.",
+      "journal": "Nucleic Acids Res. 1997;25(6):1203-10",
+      "doi": "10.1093/nar/25.6.1203"
+    },
+    "pmid:39324814": {
+      "authors": "Hall AN, Hall BW, Kinney KJ, Olsen GG, Banta AB, Noguera DR, Donohue TJ, Peters JM",
+      "title": "Tools for genetic engineering and gene expression control in Novosphingobium aromaticivorans and Rhodobacter sphaeroides.",
+      "journal": "Appl Environ Microbiol. 2024;90(10):e0034824",
+      "doi": "10.1128/aem.00348-24"
+    }
+  }
+}

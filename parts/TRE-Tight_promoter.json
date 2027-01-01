@@ -1,0 +1,128 @@
+{
+  "format": "2.0",
+  "slug": "TRE-Tight_promoter",
+  "name": "TRE-Tight promoter",
+  "synonyms": ["TRE-Tight", "Ptight", "TREtight", "PTRE-Tight", "TRE-Tight promoter (Ptight)"],
+  "description": "Tet-On/Tet-Off promoter for mammalian cells with less background than the original TRE. The cells must also make the activator tTA or rtTA. With rtTA, doxycycline turns it on; with tTA, it turns it off.",
+  "type": "promoter",
+  "hosts": ["mammalian"],
+  "links": {
+    "component": ["tetO2", "CMV_minimal_promoter"],
+    "regulated_by": ["tTA", "tTA-Advanced", "rtTA", "rtTA-Advanced", "rtTA3", "TetOn3G"]
+  },
+  "genbank_type": "promoter",
+  "note": "TRE-Tight (Ptight), a tetracycline-responsive promoter: seven tet operators (the tetO2 sequence) about 36 bp apart, upstream of a minimal CMV promoter. The tetracycline-controlled transactivators tTA (Tet-Off) and rtTA (Tet-On) bind the operators and activate it; Bäckman et al. 2004 found it tighter, with lower background, than the original TRE.",
+  "role": "SO:0000167",
+  "records": ["GenBank:DQ349230"],
+  "papers": ["pmid:15488239", "pmid:1319065"],
+  "molecule": "DNA",
+  "sequence": "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTATCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCC",
+  "sequence_source": "DQ349230 (expression vector pe2TetOn/FKNF(PacI), Bäckman et al.; 2006, the oldest exact GenBank deposit) complement(8984..9298), identical over 315 bp; over 40 exact GenBank deposits.",
+  "features": [
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 8,
+      "end": 27,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 1 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 44,
+      "end": 63,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 2 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 79,
+      "end": 98,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 3 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 115,
+      "end": 134,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 4 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 151,
+      "end": 170,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 5 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 186,
+      "end": 205,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 6 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "tetO2",
+      "type": "protein_bind",
+      "start": 222,
+      "end": 241,
+      "note": "Tn10 tet operator O2, as the catalog part tetO2 (TCCCTATCAGTGATAGAGA): copy 7 of the 7 in the tetracycline response element.",
+      "role": "SO:0000057"
+    },
+    {
+      "name": "minimal CMV promoter",
+      "type": "promoter",
+      "start": 252,
+      "end": 309,
+      "note": "The minimal promoter behind the tet operators, identical to the catalog part."
+    }
+  ],
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "In mice that make the activator rtTA, doxycycline in the food switches on a gene behind it.",
+      "value": {
+        "inducer": "doxycycline",
+        "host": "mouse",
+        "activator": "rtTA",
+        "mode": "activation"
+      },
+      "paper": "pmid:38274405",
+      "quote": "a mouse strain expressing hAGPAT2 driven by TRE-tight/PminCMV promoter system [...] a mouse strain expressing rtTA driven by an adiponectin promoter5 [...] which, when fed a dox-diet, will express hAGPAT2",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    }
+  ],
+  "references": ["pmid:15488239", "pmid:1319065", "pmid:38274405"],
+  "bibliography": {
+    "pmid:15488239": {
+      "authors": "Bäckman CM, Zhang Y, Hoffer BJ, Tomac AC",
+      "title": "Tetracycline-inducible expression systems for the generation of transgenic animals: a comparison of various inducible systems carried in a single vector.",
+      "journal": "J Neurosci Methods. 2004;139(2):257-62",
+      "doi": "10.1016/j.jneumeth.2004.05.012"
+    },
+    "pmid:1319065": {
+      "authors": "Gossen M, Bujard H",
+      "title": "Tight control of gene expression in mammalian cells by tetracycline-responsive promoters.",
+      "journal": "Proc Natl Acad Sci U S A. 1992;89(12):5547-51",
+      "doi": "10.1073/pnas.89.12.5547"
+    },
+    "pmid:38274405": {
+      "authors": "Agarwal AK, Tunison K, Vale G, McDonald JG, Li X, Horton JD, Garg A",
+      "title": "Adipose-specific overexpression of human AGPAT2 in mice causes increased adiposity and mild hepatic dysfunction.",
+      "journal": "iScience. 2024;27(1):108653",
+      "doi": "10.1016/j.isci.2023.108653"
+    }
+  }
+}

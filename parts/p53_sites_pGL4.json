@@ -1,0 +1,88 @@
+{
+  "format": "2.0",
+  "slug": "p53_sites_pGL4",
+  "name": "p53 sites (pGL4.38)",
+  "synonyms": ["p53 response element", "p53-RE", "TP53 response element"],
+  "description": "Two binding sites for the tumour suppressor p53. In front of a minimal promoter they switch a reporter on when p53 is active, for example after DNA damage by doxorubicin. Cells without working p53 give no such response.",
+  "type": "operator",
+  "hosts": ["mammalian"],
+  "genbank_type": "regulatory",
+  "note": "The insert between the cloning sites of the vector.",
+  "regulatory_class": "response_element",
+  "role": "SO:0002205",
+  "records": ["GenBank:JQ858522"],
+  "molecule": "DNA",
+  "sequence": "TACAGAACATGTCTAAGCATGCTGTGCCTTGCCTGGACTTGCCTGGCCTTGCCTTGGG",
+  "sequence_source": "JQ858522 (reporter vector pGL4.38[luc2P/p53 RE/Hygro]) 285..342, identical over 58 bp.",
+  "statements": [
+    {
+      "id": "sites",
+      "type": "sequence_feature",
+      "says": "The reporter sequence contains two p53 binding sites.",
+      "value": {
+        "copies": 2
+      },
+      "paper": "pmid:37650627",
+      "quote": "consists of a genomic TP53 response element containing two TP53 BSs.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "doxorubicin",
+      "type": "inducer",
+      "says": "Doxorubicin was used to induce p53 in human stem cells that carry the reporter.",
+      "value": {
+        "inducer": "doxorubicin"
+      },
+      "paper": "pmid:35615005",
+      "quote": "were initially transfected with the pGL4.38 [luc2P/p53 RE/Hygro] vector (p53 promoter reporter plasmid) and then treated with the p53 inducer doxorubicin.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "mammals",
+      "type": "host_range",
+      "says": "The reporter was used in fibroblasts of elephants and other mammals.",
+      "value": {
+        "hosts": ["mammalian fibroblasts"]
+      },
+      "paper": "pmid:27642012",
+      "quote": "dermal fibroblasts with a luciferase reporter vector containing two TP53 response elements (pGL4.38[luc2p/p53 RE/Hygro])",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:37650627", "pmid:35615005", "pmid:27642012"],
+  "bibliography": {
+    "pmid:37650627": {
+      "authors": "Trauernicht M, Rastogi C, Manzo SG, Bussemaker HJ, van Steensel B",
+      "title": "Optimisation of TP53 reporters by systematic dissection of synthetic TP53 response elements.",
+      "journal": "Nucleic Acids Res. 2023;51(18):9690-9702",
+      "doi": "10.1093/nar/gkad718"
+    },
+    "pmid:35615005": {
+      "authors": "Park SB, Uchida T, Tilson S, Hu Z, Ma CD, Leek M, Eichner M, Hong SG, Liang TJ",
+      "title": "A dual conditional CRISPR-Cas9 system to activate gene editing and reduce off-target effects in human stem cells.",
+      "journal": "Mol Ther Nucleic Acids. 2022;28:656-669",
+      "doi": "10.1016/j.omtn.2022.04.013"
+    },
+    "pmid:27642012": {
+      "authors": "Sulak M, Fong L, Mika K, Chigurupati S, Yon L, Mongan NP, Emes RD, Lynch VJ",
+      "title": "TP53 copy number expansion is associated with the evolution of increased body size and an enhanced DNA damage response in elephants.",
+      "journal": "Elife. 2016;5",
+      "doi": "10.7554/elife.11994"
+    }
+  }
+}

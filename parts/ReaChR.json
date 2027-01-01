@@ -1,0 +1,81 @@
+{
+  "format": "2.0",
+  "slug": "ReaChR",
+  "name": "ReaChR",
+  "synonyms": ["red-activatable channelrhodopsin", "VCOMET-ReaChR"],
+  "description": "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well. Like ChR2, it needs the cofactor all-trans retinal.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "genbank_type": "CDS",
+  "note": "Start of ChIEF, helices A to E and G of VChR1, helix F of VChR2, and the change L171I (Lin et al. 2013).",
+  "role": "SO:0000316",
+  "records": ["GenBank:KF448069.1", "NCBI:AGT48260.1"],
+  "molecule": "protein",
+  "sequence": "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWVVFALSVACLGWYAYQAWRATCGWEEVYVALIEMMKSIIEAFHEFDSPATLWLSSGNGVVWMRYGEWLLTCPVILIHLSNLTGLKDDYSKRTMGLLVSDVGCIVWGATSAMCTGWTKILFFLISLSYGMYTYFHAAKVYIEAFHTVPKGLCRQLVRAMAWLFFVSWGMFPVLFLLGPEGFGHISPYGSAIGHSILDLIAKNMWGVLGNYLRVKIHEHILLYGDIRKKQKITIAGQEMEVETLVAEEEDKYESS",
+  "sequence_source": "GenBank KF448069.1 (VCOMET-ReaChR gene) 4..1053, protein AGT48260.1, the whole 350 aa.",
+  "statements": [
+    {
+      "id": "wavelength",
+      "type": "biophysics",
+      "says": "Its response peaks near 590 nm, and near 630 nm under lasting light, but blue light (470 nm) also excites it.",
+      "value": {
+        "wavelength_nm": "590-630"
+      },
+      "paper": "pmid:23995068",
+      "quote": "Blue light at 470 nm was also effective to achieve suprathreshold depolarization of ReaChR-expressing cells",
+      "section": "Results, Comparison of ChR variants in cultured neurons",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "deep_tissue",
+      "type": "application",
+      "says": "In mice, red light through the intact skull excited neurons that carry it.",
+      "value": {
+        "host": "mouse"
+      },
+      "paper": "pmid:23995068",
+      "quote": "Removal of skin and bone was not required to evoke these movements, and placing the stimulating LEDs 10 mm above the fur line was sufficient in all cases",
+      "section": "Results, Excitation of ReaChR expressing neurons in vivo",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "two_photon",
+      "type": "application",
+      "says": "In brain slices, two-photon light made single neurons that carry it fire reliably.",
+      "value": {
+        "illumination": "two-photon"
+      },
+      "paper": "pmid:27803649",
+      "quote": "We demonstrated reliable action potential generation in ReaChR-expressing neurons",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:23995068", "pmid:27803649"],
+  "bibliography": {
+    "pmid:23995068": {
+      "authors": "Lin JY, Knutsen PM, Muller A, Kleinfeld D, Tsien RY",
+      "title": "ReaChR: a red-shifted variant of channelrhodopsin enables deep transcranial optogenetic excitation.",
+      "journal": "Nat Neurosci. 2013;16(10):1499-1508",
+      "doi": "10.1038/nn.3502"
+    },
+    "pmid:27803649": {
+      "authors": "Chaigneau E, Ronzitti E, Gajowa MA, Soler-Llavina GJ, Tanese D, Brureau AY, Papagiakoumou E, Zeng H, Emiliani V",
+      "title": "Two-Photon Holographic Stimulation of ReaChR.",
+      "journal": "Front Cell Neurosci. 2016;10:234",
+      "doi": "10.3389/fncel.2016.00234"
+    }
+  }
+}

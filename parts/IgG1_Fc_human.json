@@ -1,0 +1,90 @@
+{
+  "format": "2.0",
+  "slug": "IgG1_Fc_human",
+  "name": "IgG1 Fc (human)",
+  "synonyms": ["human IgG1 Fc", "hIgG1 Fc", "hFc", "Fc (human IgG1)", "human Fc tag", "IgG1 Fc fragment"],
+  "description": "Constant tail of a human IgG1 antibody. Fused to a protein, it makes the protein a dimer, lets you purify it on protein A or G resin and lengthens its time in the blood. It also binds Fc receptors on immune cells, so a fusion can stick to them through this tail.",
+  "type": "protein",
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "Part of the hinge, CH2 and CH3 of human immunoglobulin gamma-1, from the hinge Asp of DKTHTCPPCP to the last Lys. It has Glu and Met in the REEMTK stretch of CH3; the other common allotype, the one in UniProt P01857, has Asp and Leu there (RDELTK). Many vectors begin five residues earlier, with EPKSC or EPKSS, and some lack the last Lys.",
+  "residue_numbering": "1:+220",
+  "numbering_source": "EU numbering, the one antibody papers use for constant regions. K326 and E333 (PMID 11160318) are residues 106 and 113 here.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P01857", "GenBank:LT615368.1"],
+  "molecule": "protein",
+  "sequence": "DKTHTCPPCPAPELLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVKFNWYVDGVEVHNAKTKPREEQYNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKALPAPIEKTISKAKGQPREPQVYTLPPSREEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK",
+  "sequence_source": "GenBank LT615368.1 (cloning vector AbVec2.0-IGHG1), bases 1533..2213, translated, 227 aa. Identical in GenBank PP445015.1 (NISTmAb expression vector) 3782..4462 and in the Fc fusion plasmid Addgene 145163.",
+  "features": [
+    {
+      "name": "CH2",
+      "type": "protein_domain",
+      "start": 11,
+      "end": 121,
+      "note": "CH2 region, with the bounds UniProt P01857 gives.",
+      "role": "SO:0000417"
+    },
+    {
+      "name": "CH3",
+      "type": "protein_domain",
+      "start": 121,
+      "end": 225,
+      "note": "CH3 region, with the bounds UniProt P01857 gives.",
+      "role": "SO:0000417"
+    }
+  ],
+  "statements": [
+    {
+      "id": "purification",
+      "type": "affinity_matrix",
+      "says": "Fc fusions are purified by affinity chromatography on protein G or protein A.",
+      "value": {
+        "matrix": "protein A or protein G"
+      },
+      "paper": "pmid:22837174",
+      "quote": "the Fc region allows for easy cost-effective purification by protein-G/A affinity chromatography during manufacture",
+      "section": "main text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "half_life",
+      "type": "application",
+      "says": "The Fc domain lengthens the plasma half-life of the protein fused to it, through the neonatal Fc receptor.",
+      "value": {
+        "effect": "longer plasma half-life",
+        "receptor": "FcRn"
+      },
+      "paper": "pmid:22837174",
+      "quote": "the presence of the Fc domain markedly increases their plasma half-life, which prolongs therapeutic activity, owing to its interaction with the salvage neonatal Fc-receptor",
+      "section": "main text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    },
+    {
+      "id": "dimer",
+      "type": "structure",
+      "says": "Most Fc fusions are made as homodimers.",
+      "value": {
+        "oligomeric_state": "homodimer"
+      },
+      "paper": "pmid:22837174",
+      "quote": "most Fc-fusions are expressed as homodimers",
+      "section": "main text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part"
+    }
+  ],
+  "references": ["pmid:22837174"],
+  "bibliography": {
+    "pmid:22837174": {
+      "authors": "Czajkowsky DM, Hu J, Shao Z, Pleass RJ",
+      "title": "Fc-fusion proteins: new developments and future perspectives.",
+      "journal": "EMBO Mol Med. 2012;4(10):1015-28",
+      "doi": "10.1002/emmm.201201379"
+    }
+  }
+}

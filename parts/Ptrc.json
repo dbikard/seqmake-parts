@@ -1,0 +1,85 @@
+{
+  "format": "2.0",
+  "slug": "Ptrc",
+  "name": "Ptrc",
+  "synonyms": ["Ptrc", "trc promoter"],
+  "description": "Core of the trc promoter, a synthetic trp/lac hybrid for expression in E. coli. The trc promoter is on average about 90% as active as tac. The lac operator is not included in this core, and without one LacI and IPTG do not control it.",
+  "type": "promoter",
+  "hosts": ["e_coli"],
+  "genbank_type": "promoter",
+  "note": "Consensus -35 and -10 boxes separated by a 17 bp spacer.",
+  "role": "SO:0000167",
+  "records": ["GenBank:M22744"],
+  "papers": ["pmid:3069586"],
+  "molecule": "DNA",
+  "sequence": "TTGACAATTAATCATCCGGCTCGTATAATG",
+  "sequence_source": "M22744 (Cloning vector pTrc99A, complete sequence; Amann et al. 1988) 193..222, identical over 30 bp.",
+  "features": [
+    {
+      "name": "-35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "Perfect-consensus -35 hexamer (TTGACA) opening the trc promoter core, derived from the trp promoter in the tac/trc hybrid.",
+      "role": "SO:0000176",
+      "papers": ["pmid:6337371"]
+    },
+    {
+      "name": "-10",
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "regulatory_class": "minus_10_signal",
+      "note": "Perfect-consensus Pribnow (-10) box (TATAAT), derived from the lac UV5 promoter in the trc/tac hybrid, located 17 bp downstream of the -35 box.",
+      "role": "SO:0000175",
+      "papers": ["pmid:6337371"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "says": "The trc promoter is on average about 90% as active as the tac promoter in vivo; this part is its core only, without a lac operator.",
+      "value": {
+        "relative_activity": "about 90% of the tac promoter, in vivo",
+        "note": "promoter core only; LacI repression and IPTG induction need a lac operator to be added"
+      },
+      "paper": "pmid:2579077",
+      "quote": "The activities of the three promoters were compared in vivo by fusion to the chloramphenicol acetyltransferase or to the Escherichia coli 4.5 S RNA gene. Both measurements gave consistent results. The trc and tic promoters are on average about 90% and 65% as active as the tac promoter, respectively.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3069586", "pmid:6337371", "pmid:3007288", "pmid:2579077"],
+  "bibliography": {
+    "pmid:3069586": {
+      "authors": "Amann E, Ochs B, Abel KJ",
+      "title": "Tightly regulated tac promoter vectors useful for the expression of unfused and fused proteins in Escherichia coli.",
+      "journal": "Gene. 1988;69(2):301-15",
+      "doi": "10.1016/0378-1119(88)90440-4"
+    },
+    "pmid:6337371": {
+      "authors": "de Boer HA, Comstock LJ, Vasser M",
+      "title": "The tac promoter: a functional hybrid derived from the trp and lac promoters.",
+      "journal": "Proc Natl Acad Sci U S A. 1983;80(1):21-5",
+      "doi": "10.1073/pnas.80.1.21"
+    },
+    "pmid:3007288": {
+      "authors": "Amann E, Brosius J",
+      "title": "'ATG vectors' for regulated high-level expression of cloned genes in Escherichia coli",
+      "journal": "Gene. 1985;40(2-3):183-190",
+      "doi": "10.1016/0378-1119(85)90041-1"
+    },
+    "pmid:2579077": {
+      "authors": "Brosius J, Erfle M, Storella J",
+      "title": "Spacing of the -10 and -35 regions in the tac promoter. Effect on its in vivo activity.",
+      "journal": "J Biol Chem. 1985;260(6):3539-41",
+      "doi": "10.1016/s0021-9258(19)83655-4"
+    }
+  }
+}

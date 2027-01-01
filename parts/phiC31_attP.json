@@ -1,0 +1,140 @@
+{
+  "format": "2.0",
+  "slug": "phiC31_attP",
+  "name": "phiC31 attP",
+  "synonyms": ["phiC31_attP", "phi-C31 attP", "phiC31 attachment site"],
+  "description": "The phage half of the phiC31 integration system, in its shortest fully active form. The phiC31 integrase recombines it with attB and needs no other protein, in E. coli as in human cells. The enzyme alone does not reverse the reaction.",
+  "type": "recombination_site",
+  "subtypes": ["att"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["phiC31_attB", "phiC31_integrase"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "The 39 bp minimal phiC31 attP, the shortest site that kept full recombination activity in the truncation series of Groth et al. (2000, Fig. 3, attP39B); 38 bp sites fell to about 73%. Identical to X57036 bases 1621-1659, drawn in the orientation of that record and of the phiC31 attB part so the TTG crossover reads the same way in both sites.",
+  "role": "SO:0000942",
+  "papers": ["pmid:1656389", "pmid:10801973"],
+  "molecule": "DNA",
+  "sequence": "CCCCAACTGGGGTAACCTTTGAGTTCTCTCAGTTGGGGG",
+  "sequence_source": "X57036.1 (bacteriophage phiC31 attP crossover region, Rausch & Lehmann 1991), bases 1621-1659, identical over 39 bp.",
+  "features": [
+    {
+      "name": "phiC31 Int binding -- left half-site",
+      "type": "protein_bind",
+      "start": 0,
+      "end": 9,
+      "note": "Left arm (CCCCAACTG) of the imperfect inverted repeat of phiC31 attP; the right arm (bases 30-38) is its inverted copy. Groth et al. (2000) note that the 38 bp attP encompasses this major inverted repeat and that sites cutting into it lose function (Fig. 3). Treating each arm as one integrase half-site follows the serine-integrase model and is not a footprint.",
+      "role": "SO:0000410",
+      "papers": ["pmid:10801973"]
+    },
+    {
+      "name": "phiC31 Int binding -- right half-site",
+      "type": "protein_bind",
+      "start": 29,
+      "end": 38,
+      "strand": -1,
+      "note": "Right arm of the attP inverted repeat: CAGTTGGGG on the plus strand, CCCCAACTG on the minus strand, the mirror of the left arm (Groth et al. 2000, Fig. 3). Treating each arm as one integrase half-site follows the serine-integrase model and is not a footprint.",
+      "role": "SO:0000410",
+      "papers": ["pmid:10801973"]
+    },
+    {
+      "name": "TTG crossover region",
+      "type": "misc_feature",
+      "start": 18,
+      "end": 21,
+      "note": "The 3 bp TTG that phiC31 attP shares with the centre of attB (GCCCTTGGGC in the 34 bp attB), where the integrase exchanges strands: annotated as the experimentally determined attP crossover region at X57036 1639-1641 (Rausch & Lehmann 1991) and underlined in both att sites in Groth et al. (2000, Fig. 3).",
+      "role": "SO:0000342",
+      "papers": ["pmid:1656389", "pmid:10801973"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "mechanism",
+      "type": "recognition_specificity",
+      "says": "In vitro, phiC31 integrase alone recombines attP with attB; it does not recombine attL with attR.",
+      "value": {
+        "recombinase": "phiC31 integrase",
+        "recombinase_family": "resolvase/invertase family",
+        "reaction": "attP x attB -> attL + attR",
+        "host_factors_required": "none in vitro"
+      },
+      "paper": "pmid:9576912",
+      "quote": "In the in vitro assay only buffer, purified integrase, and DNAs encoding attP and attB were required. ... No recombination was observed between attB/attB, attP/attP, attL/R, or any combination of attB or attP with attL or attR",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "minimal_site",
+      "type": "sequence_feature",
+      "says": "The minimal phiC31 attP is 39 bp and the minimal attB 34 bp, as defined in a plasmid assay of intramolecular integration.",
+      "value": {
+        "minimal_attP_bp": 39,
+        "minimal_attB_bp": 34,
+        "assay": "intramolecular integration, plasmid assay"
+      },
+      "paper": "pmid:10801973",
+      "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. ... This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "phiC31 integrase recombines attP with attB in E. coli (100% efficiency) and in human cells (>50%) in a plasmid assay",
+      "value": {
+        "hosts": ["Escherichia coli", "human cells"],
+        "native_host": "Streptomyces",
+        "demonstrated_hosts": ["Escherichia coli", "human cells"]
+      },
+      "paper": "pmid:10801973",
+      "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. This assay was used to demonstrate that in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-workflow",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:1656389", "pmid:9576912", "pmid:10219087", "pmid:10801973", "pmid:24050148"],
+  "bibliography": {
+    "pmid:1656389": {
+      "authors": "Rausch H, Lehmann M",
+      "title": "Structural analysis of the actinophage phi C31 attachment site.",
+      "journal": "Nucleic Acids Res. 1991;19(19):5187-9",
+      "doi": "10.1093/nar/19.19.5187"
+    },
+    "pmid:9576912": {
+      "authors": "Thorpe HM, Smith MC",
+      "title": "In vitro site-specific integration of bacteriophage DNA catalyzed by a recombinase of the resolvase/invertase family.",
+      "journal": "Proc Natl Acad Sci U S A. 1998;95(10):5505-10",
+      "doi": "10.1073/pnas.95.10.5505"
+    },
+    "pmid:10219087": {
+      "authors": "Smith MC, Burns RN, Wilson SE, Gregory MA",
+      "title": "The complete genome sequence of the Streptomyces temperate phage phiC31: evolutionary relationships to other viruses",
+      "journal": "Nucleic Acids Res",
+      "doi": "10.1093/nar/27.10.2145"
+    },
+    "pmid:10801973": {
+      "authors": "Groth AC, Olivares EC, Thyagarajan B, Calos MP",
+      "title": "A phage integrase directs efficient site-specific integration in human cells.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(11):5995-6000",
+      "doi": "10.1073/pnas.090527097"
+    },
+    "pmid:24050148": {
+      "authors": "St-Pierre F, Cui L, Priest DG, Endy D, Dodd IB, Shearwin KE",
+      "title": "One-step cloning and chromosomal integration of DNA.",
+      "journal": "ACS Synth Biol. 2013;2(9):537-41",
+      "doi": "10.1021/sb400021j"
+    }
+  }
+}

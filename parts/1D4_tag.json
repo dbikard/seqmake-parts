@@ -1,0 +1,82 @@
+{
+  "format": "2.0",
+  "slug": "1D4_tag",
+  "name": "1D4 tag",
+  "synonyms": ["Rho1D4 tag", "rho 1D4 epitope", "C9 tag", "TETSQVAPA"],
+  "description": "Tag of nine amino acids recognised by the monoclonal antibody Rho 1D4. It is used to detect and purify proteins, including membrane proteins. It works only at the very end of a protein, so put nothing after it.",
+  "type": "tag",
+  "subtypes": ["epitope", "purification"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "The last nine residues of bovine rhodopsin. A rhodopsin gene with the same ending carries it too, as part of the natural protein, so look at what stands before it.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P02699"],
+  "molecule": "protein",
+  "sequence": "TETSQVAPA",
+  "sequence_source": "UniProt P02699 (OPSD_BOVIN, bovine rhodopsin) residues 340-348, identical over 9 aa.",
+  "statements": [
+    {
+      "id": "c_terminal",
+      "type": "placement",
+      "says": "The antibody needs the last alanine of the epitope: rhodopsin peptides without it did not compete for binding.",
+      "value": {
+        "position": "C-terminus"
+      },
+      "paper": "pmid:6529569",
+      "quote": "Antibody rho 1D4 binding was not inhibited by peptides 2'-13' or 3'-18', indicating that the C-terminal alanine residue of rhodopsin was required.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "free_end",
+      "type": "placement",
+      "says": "The tag has to be at the C-terminus: the antibody needs a free carboxylate, and amidating it lowers recognition over 100-fold.",
+      "value": {
+        "position": "C-terminus"
+      },
+      "paper": "pmid:24943310",
+      "quote": "A limitation of the 1D4 tag, however, is that it has to be placed at the C-terminus of a protein. This is because the Rho1D4 monoclonal antibody requires a free carboxylate group for high affinity binding",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "uses",
+      "type": "application",
+      "says": "With the Rho 1D4 antibody the tag serves for western blots, immunofluorescence, co-immunoprecipitation and immunoaffinity purification.",
+      "value": {
+        "antibody": "Rho 1D4"
+      },
+      "paper": "pmid:24943310",
+      "quote": "This peptide tag together with the Rho1D4 monoclonal antibody can be used to detect proteins in complex mixtures by western blotting and ELISA assays, localize proteins in cells by immunofluorescence and immunoelectron microscopic labeling techniques, identify subunits and interacting proteins by co-immunoprecipitation, and purify functionally active proteins including membrane proteins by immunoaffinity chromatography.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:6529569", "pmid:24943310"],
+  "bibliography": {
+    "pmid:6529569": {
+      "authors": "MacKenzie D, Arendt A, Hargrave P, McDowell JH, Molday RS",
+      "title": "Localization of binding sites for carboxyl terminal specific anti-rhodopsin monoclonal antibodies using synthetic peptides.",
+      "journal": "Biochemistry. 1984;23(26):6544-9",
+      "doi": "10.1021/bi00321a041"
+    },
+    "pmid:24943310": {
+      "authors": "Molday LL, Molday RS",
+      "title": "1D4: a versatile epitope tag for the purification and characterization of expressed membrane and soluble proteins.",
+      "journal": "Methods Mol Biol. 2014;1177:1-15",
+      "doi": "10.1007/978-1-4939-1034-2_1"
+    }
+  }
+}

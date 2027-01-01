@@ -1,0 +1,81 @@
+{
+  "format": "2.0",
+  "slug": "CPMV-HT_5_UTR",
+  "name": "CPMV-HT 5' UTR",
+  "synonyms": ["CPMV RNA-2 5' UTR", "modified CPMV RNA-2 5' UTR", "CPMV 5' UTR", "Cowpea mosaic virus RNA-2 5' UTR"],
+  "description": "Modified leader of a cowpea mosaic virus RNA, placed in front of a gene in the pEAQ plant expression vectors. The viral start codons ahead of your gene were removed, and losing one of them greatly raised protein yield. Used with the matching 3' UTR for transient expression in leaves.",
+  "type": "rbs_utr",
+  "hosts": ["plants"],
+  "genbank_type": "misc_feature",
+  "note": "Modified 5' leader of cowpea mosaic virus RNA-2, 511 nt as in the virus, where the first codon of the main reading frame follows at 512. Against the RNA-2 reference (NC_003550) it differs at A115G and U162C, which remove the upstream start codons at 115 and 161, and at base 68 (C for U); its last six bases are TTCGCG (part of a cloning site, NruI) in place of TTTGAA. Some Gateway pEAQ vectors carry only the first 505 to 509 bases.",
+  "role": "SO:0000204",
+  "records": ["GenBank:GQ497234"],
+  "molecule": "DNA",
+  "sequence": "TATTAAAATCTTAATAGGTTTTGATAAAAGCGAACGTGGGGAAACCCGAACCAAACCTTCTTCTAAACTCTCTCTCATCTCTCTTAAAGCAAACTTCTCTCTTGTCTTTCTTGCGTGAGCGATCTTCAACGTTGTCAGATCGTGCTTCGGCACCAGTACAACGTTTTCTTTCACTGAAGCGAAATCAAAGATCTCTTTGTGGACACGTAGTGCGGCGCCATTAAATAACGTGTACTTGTCCTATTCTTGTCGGTGTGGTCTTGGGAAAAGAAAGCTTGCTGGAGGCTGCTGTTCAGCCCCATACATTACTTGTTACGATTCTGCTGACTTTCGGCGGGTGCAATATCTCTACTTCTGCTTGACGAGGTATTGTTGCCTGTACTTCTTTCTTCTTCTTCTTGCTGATTGGTTCTATAAGAAATCTAGTATTTTCTTTGAAACAGAGTTTTCCCGTGGTTTTCGAACTTGGAGAAAGATTGTTAAGCTTCTGTATATTCTGCCCAAATTCGCG",
+  "sequence_source": "GenBank GQ497234 (binary vector pEAQ-HT, Sainsbury et al. 2009) 784..1294, the span the record annotates as the modified 5' UTR. Identical in GQ497236, MT270497, MT270498, OR636129, PX927304, PX927311 and PZ562717.",
+  "features": [
+    {
+      "name": "base G115 (A in NC_003550)",
+      "type": "misc_feature",
+      "start": 114,
+      "end": 115,
+      "note": "G here, A in the RNA-2 reference NC_003550; removes the upstream start codon at 115.",
+      "role": "SO:1000002",
+      "papers": ["pmid:22559055"]
+    },
+    {
+      "name": "base C162 (U in NC_003550)",
+      "type": "misc_feature",
+      "start": 161,
+      "end": 162,
+      "note": "C here, T in the RNA-2 reference NC_003550; removes the upstream start codon at 161.",
+      "role": "SO:1000002",
+      "papers": ["pmid:22559055"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "upstream_aug",
+      "type": "mechanism",
+      "says": "Removing a start codon upstream of the main one in the leader greatly raised protein yield.",
+      "value": {
+        "mechanism": "upstream in-frame start codon removed"
+      },
+      "paper": "pmid:18775971",
+      "quote": "Deletion of an in-frame start codon upstream of the main translation initiation site led to a massive increase in foreign protein accumulation.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:19627561", "pmid:18775971", "pmid:24618146", "pmid:22559055"],
+  "bibliography": {
+    "pmid:19627561": {
+      "authors": "Sainsbury F, Thuenemann EC, Lomonossoff GP",
+      "title": "pEAQ: versatile expression vectors for easy and quick transient expression of heterologous proteins in plants.",
+      "journal": "Plant Biotechnol J. 2009;7(7):682-93",
+      "doi": "10.1111/j.1467-7652.2009.00434.x"
+    },
+    "pmid:18775971": {
+      "authors": "Sainsbury F, Lomonossoff GP",
+      "title": "Extremely high-level and rapid transient protein production in plants without the use of viral replication.",
+      "journal": "Plant Physiol. 2008;148(3):1212-8",
+      "doi": "10.1104/pp.108.126284"
+    },
+    "pmid:24618146": {
+      "authors": "Meshcheriakova YA, Saxena P, Lomonossoff GP",
+      "title": "Fine-tuning levels of heterologous gene expression in plants by orthogonal variation of the untranslated regions of a nonreplicating transient expression system.",
+      "journal": "Plant Biotechnol J. 2014;12(6):718-27",
+      "doi": "10.1111/pbi.12175"
+    },
+    "pmid:22559055": {
+      "authors": "Larsen JS, Curtis WR",
+      "title": "RNA viral vectors for improved Agrobacterium-mediated transient expression of heterologous proteins in Nicotiana benthamiana cell suspensions and hairy roots.",
+      "journal": "BMC Biotechnol. 2012;12:21",
+      "doi": "10.1186/1472-6750-12-21"
+    }
+  }
+}

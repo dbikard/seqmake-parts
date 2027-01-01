@@ -1,0 +1,85 @@
+{
+  "format": "2.0",
+  "slug": "Cfa_C-intein",
+  "name": "Cfa C-intein",
+  "synonyms": ["CfaC", "Cfa DnaE C-intein", "Cfa intein C-terminal fragment"],
+  "description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out; as with the Npu intein, the second piece should begin with a cysteine. It splices faster than the Npu intein and tolerates denaturants.",
+  "type": "linker_cleavage",
+  "subtypes": ["split_intein"],
+  "hosts": ["any"],
+  "genbank_type": "protein_domain",
+  "note": "The C-terminal fragment of Cfa, a consensus of 73 DnaE split inteins predicted to be fast (Stevens et al. 2016), without a start methionine.",
+  "role": "SO:0000417",
+  "records": ["NCBI:YCW68327.1"],
+  "molecule": "protein",
+  "sequence": "VKIISRKSLGTQNVYDIGVEKDHNFLLKNGLVASN",
+  "sequence_source": "NCBI protein YCW68327.1 (sequence 8 of patent US 12297230, there named CfaC, 38 aa), residues 1-35, identical over 35 aa.",
+  "statements": [
+    {
+      "id": "rate",
+      "type": "biophysics",
+      "says": "Cfa splices 2.5 times faster than Npu at 30 °C, with a half-life of 20 s against 50 s.",
+      "value": {
+        "half_life": "20 s",
+        "half_life_Npu": "50 s",
+        "temperature": "30 °C"
+      },
+      "paper": "pmid:26854538",
+      "quote": "the Cfa intein splices 2.5-fold faster at 30 °C than Npu (t1/2 20 s vs 50 s)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "denaturants",
+      "type": "conditions",
+      "says": "Cfa still splices in up to 4 M guanidine hydrochloride, where Npu is inactive from 3 M.",
+      "value": {
+        "guanidine_hydrochloride": "up to 4 M"
+      },
+      "paper": "pmid:26854538",
+      "quote": "the Cfa intein can splice in the presence of up to 4 M GuHCl (with little decrease in activity seen up to 3 M), while no activity was observed for Npu in ≥3 M GuHCl",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "extein_preference",
+      "type": "caveat",
+      "says": "Cfa prefers a bulky hydrophobic residue at the second position after the C-intein, as the natural DnaE inteins do.",
+      "value": {
+        "position": "+2 of the C-extein",
+        "preference": "bulky hydrophobic"
+      },
+      "paper": "pmid:26854538",
+      "quote": "in line with parent DnaE inteins, Cfa retains the preference for a bulky hydrophobic residue at the +2 position of the C-extein",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:26854538", "pmid:37445701"],
+  "bibliography": {
+    "pmid:26854538": {
+      "authors": "Stevens AJ, Brown ZZ, Shah NH, Sekar G, Cowburn D, Muir TW",
+      "title": "Design of a Split Intein with Exceptional Protein Splicing Activity.",
+      "journal": "J Am Chem Soc. 2016;138(7):2162-5",
+      "doi": "10.1021/jacs.5b13528"
+    },
+    "pmid:37445701": {
+      "authors": "Ferreira MV, Fernandes S, Almeida AI, Neto S, Mendes JP, Silva RJS, et al.",
+      "title": "Extending AAV Packaging Cargo through Dual Co-Transduction: Efficient Protein Trans-Splicing at Low Vector Doses.",
+      "journal": "Int J Mol Sci. 2023;24(13):ijms241310524",
+      "doi": "10.3390/ijms241310524"
+    }
+  }
+}

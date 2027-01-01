@@ -1,0 +1,188 @@
+{
+  "format": "2.0",
+  "slug": "SBP_tag",
+  "name": "SBP tag",
+  "synonyms": ["SBP_tag", "streptavidin-binding peptide", "SBP", "SBP-Tag", "streptavidin binding peptide"],
+  "description": "Tag for one-step purification on streptavidin, from which it is gently released with biotin. It is a synthetic peptide, picked from a library, that holds streptavidin with nanomolar affinity.",
+  "type": "tag",
+  "subtypes": ["purification"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["streptavidin", "core_streptavidin"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "Streptavidin-binding peptide (SBP-Tag), 38 aa (MDEKTTGWRGGHVVEGLAGELEQLRARLEHHPQGQREP). Synthetic peptide isolated by mRNA display that binds streptavidin with Kd ~2.5 nM; used for one-step affinity purification with mild competitive elution by biotin. The peptide binds bivalently, contacting the biotin-binding pockets of two separate streptavidin subunits via an N-terminal HVV motif (residues 12-14) and a C-terminal HPQ motif (residues 31-33) bridged by a central alpha-helix (residues 17-28).",
+  "role": "SO:0000417",
+  "molecule": "protein",
+  "sequence": "MDEKTTGWRGGHVVEGLAGELEQLRARLEHHPQGQREP",
+  "sequence_source": "4JO6_Z (PDB/NCBI protein, Chain Z \"SBP-Tag\", deposited 2013-03-17), identical over 38 aa (full length); AAK55118.1 (pTAG2K fusion, Keefe et al. 2001, PMID 11722181) carries the same 38 aa at residues 373-410.",
+  "statements": [
+    {
+      "id": "binding_affinity",
+      "type": "binding_affinity",
+      "says": "The SBP-Tag binds streptavidin with an equilibrium dissociation constant of about 2.5 nM.",
+      "value": {
+        "Kd": "2.5 nM",
+        "target": "streptavidin"
+      },
+      "paper": "pmid:11722181",
+      "quote": "The SBP-tag sequence is 38 amino acids long and binds to streptavidin with an equilibrium dissociation constant of 2.5 nM.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "affinity_matrix",
+      "type": "affinity_matrix",
+      "says": "SBP-tagged proteins are purified in one step on immobilized streptavidin and eluted mildly with biotin in the wash buffer; the matrix holds about 0.5 mg of tagged protein per mL.",
+      "value": {
+        "matrix": "immobilized streptavidin",
+        "elution": "biotin (in wash buffer)",
+        "capacity": "~0.5 mg per mL of matrix"
+      },
+      "paper": "pmid:11722181",
+      "quote": "The capacity of the immobilized streptavidin used to purify SBP-tagged proteins is about 0.5 mg per milliliter of matrix [...] the elution conditions from the streptavidin column are very mild and specific, consisting of the wash buffer plus biotin.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "application",
+      "type": "application",
+      "says": "A single-step purification of SBP-tagged proteins from bacterial extract gave purer samples than purification with maltose-binding protein or the His-tag.",
+      "value": {
+        "application": "one-step affinity purification",
+        "comparison": "purer than single-step MBP or His-tag purification, from bacterial extract"
+      },
+      "paper": "pmid:11722181",
+      "quote": "We demonstrate that a single-step purification of SBP-tagged proteins from bacterial extract yields samples that are more pure than those purified using maltose-binding protein or the His-tag.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism",
+      "type": "structure",
+      "says": "One SBP-Tag occupies biotin-binding pockets of two streptavidin subunits, through HVV (residues 12-14) and HPQ (residues 31-33); most of the stretch between them (17-28) is an alpha-helix.",
+      "value": {
+        "mechanism": "bivalent binding to two streptavidin subunits",
+        "n_terminal_motif": "HVV (residues 12-14)",
+        "c_terminal_motif": "HPQ (residues 31-33)",
+        "scaffold": "central alpha-helix (residues 17-28), three leucine contacts",
+        "structure": "PDB 4JO6 (SBP-Tag:streptavidin complex, 1.75 A)"
+      },
+      "paper": "pmid:23633599",
+      "quote": "the SBP-Tag binds to streptavidin in an unprecedented manner by simultaneously interacting with biotin-binding pockets from two separate subunits. An N-terminal HVV peptide sequence (residues 12-14) and a C-terminal HPQ sequence (residues 31-33) form the bulk of the direct interactions between the SBP-Tag and the two biotin-binding pockets. Surprisingly, most of the peptide spanning these two sites (residues 17-28) adopts a regular α-helical structure that projects three leucine side chains into a groove formed at the interface between two streptavidin protomers.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "sequence_variant",
+      "type": "sequence_variant",
+      "says": "A shorter peptide of residues 11-34 (SBP-Tag2) binds streptavidin with very similar affinity and kinetics; residues 1-10 and 35-38 do not appear to contact streptavidin.",
+      "value": {
+        "this_variant": "SBP-Tag (38 aa, full length)",
+        "minimal_variant": "SBP-Tag2 (residues 11-34)",
+        "dispensable_residues": "1-10 and 35-38",
+        "binding": "SBP-Tag2 binding affinity comparable to full-length"
+      },
+      "paper": "pmid:23633599",
+      "quote": "The crystal structure shows that residues 1-10 and 35-38 of the original SBP-Tag identified through in vitro selection and deletion analysis do not appear to contact streptavidin [...] A 25-residue peptide comprising residues 11-34 (SBP-Tag2) was synthesized and shown using surface plasmon resonance to bind streptavidin with very similar affinity and kinetics when compared with the SBP-Tag.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "origin",
+      "type": "origin",
+      "says": "The SBP-Tag is a 38-aa truncation of SB19, a streptavidin-binding peptide isolated from a peptide library by mRNA display.",
+      "value": {
+        "method": "mRNA display selection from a peptide library",
+        "lead": "SB19",
+        "final_tag": "38-aa SBP-Tag, obtained by N- and C-terminal deletions"
+      },
+      "paper": "pmid:21194474",
+      "quote": "The SBP tag was originally isolated using mRNA display from an 88-amino peptide library designed to identify small peptides that bind streptavidin with high affinity [...] Through N- and C- terminal deletion mutants the original streptavidin binding peptide, SB19, was truncated to a minimal 38 amino acid SBP tag (MDEKTTGWRGGHVVEGLAGELEQLRARLEHHPQGQREP)",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "says": "In chicken DT40 cells an SBP-tagged SMC2 is functional and allows single-step purification of the condensin complex on streptavidin, and detection with streptavidin conjugates in cells and on blots",
+      "value": {
+        "hosts": ["chicken DT40 cells"],
+        "fusion": "SMC2-SBP",
+        "uses": ["affinity purification", "streptavidin-Alexa 488 fluorescence", "streptavidin blotting"],
+        "enrichment": "about 2000-fold"
+      },
+      "paper": "pmid:21194474",
+      "quote": "We have previously shown that SBP-tagged SMC2 protein of the condensin complex fully rescues function when stably expressed in conditional SMC2 knockout chicken DT40 cells [...] SBP-tagged condensin was isolated from DT40 cells using streptavidin-sepharose beads [...] giving approximately 2000-fold enrichment in SBP-tagged protein after purification",
+      "section": "introduction; methods; results",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:11274392", "pmid:11722181", "pmid:23633599", "pmid:21194474", "pmid:17060908", "pmid:27924562"],
+  "bibliography": {
+    "pmid:11274392": {
+      "authors": "Wilson DS, Keefe AD, Szostak JW",
+      "title": "The use of mRNA display to select high-affinity protein-binding peptides",
+      "journal": "Proc Natl Acad Sci USA (2001)",
+      "doi": "10.1073/pnas.061028198"
+    },
+    "pmid:11722181": {
+      "authors": "Keefe AD, Wilson DS, Seelig B, Szostak JW",
+      "title": "One-step purification of recombinant proteins using a nanomolar-affinity streptavidin-binding peptide, the SBP-Tag",
+      "journal": "Protein Expr Purif (2001)",
+      "doi": "10.1006/prep.2001.1515"
+    },
+    "pmid:23633599": {
+      "authors": "Barrette-Ng IH, Wu SC, Tjia WM, Wong SL, Ng KKS",
+      "title": "The structure of the SBP-Tag-streptavidin complex reveals a novel helical scaffold bridging binding pockets on separate subunits",
+      "journal": "Acta Crystallogr D Biol Crystallogr (2013)",
+      "doi": "10.1107/s0907444913002576"
+    },
+    "pmid:21194474": {
+      "authors": "Kim JH, Chang TM, Graham AN, Choo KHA, Kalitsis P, Hudson DF",
+      "title": "Streptavidin-Binding Peptide (SBP)-tagged SMC2 allows single-step affinity fluorescence, blotting or purification of the condensin complex",
+      "journal": "BMC Biochemistry (2010)",
+      "doi": "10.1186/1471-2091-11-50"
+    },
+    "pmid:17060908": {
+      "authors": "Burckstummer T, Bennett KL, Preradovic A, et al.",
+      "title": "An efficient tandem affinity purification procedure for interaction proteomics in mammalian cells",
+      "journal": "Nat Methods (2006)",
+      "doi": "10.1038/nmeth968"
+    },
+    "pmid:27924562": {
+      "authors": "Yang L, Veraksa A",
+      "title": "Single-Step Affinity Purification of ERK Signaling Complexes Using the Streptavidin-Binding Peptide (SBP) Tag",
+      "journal": "Methods Mol Biol (2017)",
+      "doi": "10.1007/978-1-4939-6424-6_8"
+    }
+  }
+}

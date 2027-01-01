@@ -1,0 +1,89 @@
+{
+  "format": "2.0",
+  "slug": "PrhaBAD",
+  "name": "PrhaBAD",
+  "synonyms": ["rhaBAD promoter", "rhaB promoter", "PrhaB", "P_rhaBAD", "rhamnose promoter"],
+  "description": "Rhamnose-inducible promoter from E. coli. The activator RhaS turns it on when L-rhamnose is present, so the cell must make RhaS; E. coli has its own rhaS gene. Induction is slow: expect 40 to 50 minutes to reach full rate.",
+  "type": "promoter",
+  "hosts": ["e_coli", "cyanobacteria"],
+  "links": {
+    "regulated_by": ["rhaS"]
+  },
+  "genbank_type": "promoter",
+  "note": "Native rhaS-rhaB intergenic sequence upstream of the rhaB leader. Egan and Schleif (1993) mapped by deletion the binding site of the rhamnose-specific activator, RhaS, to a region overlapping position -70 relative to the rhaBAD transcription start, with a CRP site just upstream; RhaR does not act on this promoter directly but induces rhaSR, so induction is slow (40-50 min to steady state). The 119 bp boundaries follow the vector form, not a mapped minimal promoter. A rare vector form carries A instead of T at position 57.",
+  "role": "SO:0000167",
+  "records": ["GenBank:X60472"],
+  "papers": ["pmid:8396120", "pmid:8230210", "pmid:3316663"],
+  "molecule": "DNA",
+  "sequence": "CACCACAATTCAGCAAATTGTGAACATCATCACGTTCATCTTTCCCTGGTTGCCAATGGCCCATTTTCCTGTCAGTAACGAGAAGGTCGCGAATTCAGGCGCTTTTTAGACTGGTCGTA",
+  "sequence_source": "X60472 (E. coli rhaBAD genes, Moralejo et al. 1993) 32..150, identical over 119 bp; the same bases are in the E. coli K-12 MG1655 genome (U00096.3, complement(4097472..4097590)).",
+  "statements": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "says": "Rhamnose switches it on through the activator RhaS.",
+      "value": {
+        "inducer": "rhamnose",
+        "host": "Escherichia coli",
+        "activator": "RhaS",
+        "mode": "activation"
+      },
+      "paper": "pmid:40210244",
+      "quote": "Activation of PRha is controlled by the binding of rhamnose-bound RhaS to the rhaI1 and rhaI2 half-sites. The absence of l-rhamnose results in no binding of RhaS",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "works_in_cyanobacteria",
+      "type": "host_range",
+      "says": "Rhamnose switches it on from the Synechocystis chromosome; a strong terminator placed upstream lowered the uninduced background to that of cells without the reporter.",
+      "value": {
+        "hosts": ["Synechocystis sp. PCC 6803"]
+      },
+      "paper": "pmid:31426276",
+      "quote": "In the absence of inducer, the introduction of each of the four terminators reduced the YFP fluorescence of these cells by 1.7–2.1 times compared to pCK306 fluorescence",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:8396120", "pmid:8230210", "pmid:3316663", "pmid:40210244", "pmid:31426276"],
+  "bibliography": {
+    "pmid:8396120": {
+      "authors": "Moralejo P, Egan SM, Hidalgo E, Aguilar J",
+      "title": "Sequencing and characterization of a gene cluster encoding the enzymes for L-rhamnose metabolism in Escherichia coli.",
+      "journal": "J Bacteriol. 1993;175(17):5585-94",
+      "doi": "10.1128/jb.175.17.5585-5594.1993"
+    },
+    "pmid:8230210": {
+      "authors": "Egan SM, Schleif RF",
+      "title": "A regulatory cascade in the induction of rhaBAD.",
+      "journal": "J Mol Biol. 1993;234(1):87-98",
+      "doi": "10.1006/jmbi.1993.1565"
+    },
+    "pmid:3316663": {
+      "authors": "Tobin JF, Schleif RF",
+      "title": "Positive regulation of the Escherichia coli L-rhamnose operon is mediated by the products of tandemly repeated regulatory genes.",
+      "journal": "J Mol Biol. 1987;196(4):789-99",
+      "doi": "10.1016/0022-2836(87)90405-0"
+    },
+    "pmid:40210244": {
+      "authors": "Kim NM, Peng D, Sandoval NR",
+      "title": "Nucleotide-level characterization and improvement of l-arabinose- and l-rhamnose-inducible systems in E. coli using a high-throughput approach.",
+      "journal": "Nucleic Acids Res. 2025;53(7)",
+      "doi": "10.1093/nar/gkaf224"
+    },
+    "pmid:31426276": {
+      "authors": "Kelly CL, Taylor GM, Šatkutė A, Dekker L, Heap JT",
+      "title": "Transcriptional Terminators Allow Leak-Free Chromosomal Integration of Genetic Constructs in Cyanobacteria.",
+      "journal": "Microorganisms. 2019;7(8)",
+      "doi": "10.3390/microorganisms7080263"
+    }
+  }
+}

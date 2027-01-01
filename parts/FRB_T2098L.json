@@ -1,0 +1,106 @@
+{
+  "format": "2.0",
+  "slug": "FRB_T2098L",
+  "name": "FRB (T2098L)",
+  "synonyms": ["FRB T2098L", "FRB(T2098L)", "FRBT2098L", "FRB-T2098L", "FRBL"],
+  "description": "Domain of human mTOR that binds an FKBP12 fusion when you add a rapalog, a relative of rapamycin. Use it to bring two proteins together with a drug. One mutation lets it accept rapalogs such as AP21967, which spare the cell's own mTOR; rapamycin itself works too.",
+  "type": "switch",
+  "hosts": ["mammalian"],
+  "links": {
+    "variant_of": ["FRB_wild_type"],
+    "cognate": ["FKBP12"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "The FRB domain (mTOR residues 2021-2113, UniProt P42345) with leucine at position 2098 (position 78 of the part). Rapamycin derivatives bulky at C16 lose binding to wild-type FRB; mutations in the rapamycin-binding pocket, T2098L among them, restore it (Liberles et al. 1997), and rapalog and FRB-mutant pairs with distinct specificities allow orthogonal control of FRB fusions (Bayle et al. 2006). T2098L alone binds AP21967 and AP23102, and still binds rapamycin (Jullien et al. 2007). The name FRB* is used both for this form and for the triple mutant K2095P, T2098L, W2101F.",
+  "residue_numbering": "1:+2020",
+  "numbering_source": "Counted as in whole human mTOR (UniProt P42345).",
+  "role": "SO:0000417",
+  "records": ["GenBank:MG437038.1", "NCBI:QJX60194.1"],
+  "molecule": "protein",
+  "sequence": "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLLQAWDLYYHVFRRISK",
+  "sequence_source": "GenBank MG437038.1 (expression vector pTS1000, submitted 2017) 767..1045, which encodes the 93 aa exactly; NCBI protein QJX60194.1 (from GenBank MN996851.1) residues 1041-1133 is identical.",
+  "features": [
+    {
+      "name": "L2098 (T in FRB)",
+      "type": "misc_feature",
+      "start": 77,
+      "end": 78,
+      "note": "Leu here, Thr in wild-type FRB. Residue 2098 of mTOR is residue 78 of this part. The change lets the domain bind rapalogs such as AP21967 and makes it less stable.",
+      "papers": ["pmid:18159238", "pmid:17525916"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "rapalog",
+      "type": "sequence_variant",
+      "says": "With T2098L, FRB binds the rapalogs AP23102 and AP21967 tightly, and rapamycin still works.",
+      "value": {
+        "change": "T2098L",
+        "ligands": ["AP21967", "AP23102", "rapamycin"]
+      },
+      "paper": "pmid:18159238",
+      "quote": "While this mutation conserves the capacity of FRB to be dimerized also by rapamycin, it binds with high affinity these rapalogs, such as the AP23102 or AP21967 compounds",
+      "section": "discussion",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "stability",
+      "type": "caveat",
+      "says": "T2098L makes the domain less stable; unstable FRB mutants gave low protein levels in cells until rapamycin was added.",
+      "value": {
+        "change": "T2098L"
+      },
+      "paper": "pmid:17525916",
+      "quote": "Our results implicate the T2098L point mutation as a key determinant of instability.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:9223271", "pmid:16426976", "pmid:7539137", "pmid:18159238", "pmid:26750734", "pmid:17525916"],
+  "bibliography": {
+    "pmid:9223271": {
+      "authors": "Liberles SD, Diver ST, Austin DJ, Schreiber SL",
+      "title": "Inducible gene expression and protein translocation using nontoxic ligands identified by a mammalian three-hybrid screen.",
+      "journal": "Proc Natl Acad Sci U S A. 1997;94(15):7825-30",
+      "doi": "10.1073/pnas.94.15.7825"
+    },
+    "pmid:16426976": {
+      "authors": "Bayle JH, Grimley JS, Stankunas K, Gestwicki JE, Wandless TJ, Crabtree GR",
+      "title": "Rapamycin analogs with differential binding specificity permit orthogonal control of protein activity.",
+      "journal": "Chem Biol. 2006;13(1):99-107",
+      "doi": "10.1016/j.chembiol.2005.10.017"
+    },
+    "pmid:7539137": {
+      "authors": "Chen J, Zheng XF, Brown EJ, Schreiber SL",
+      "title": "Identification of an 11-kDa FKBP12-rapamycin-binding domain within the 289-kDa FKBP12-rapamycin-associated protein and characterization of a critical serine residue.",
+      "journal": "Proc Natl Acad Sci U S A. 1995;92(11):4947-51",
+      "doi": "10.1073/pnas.92.11.4947"
+    },
+    "pmid:18159238": {
+      "authors": "Jullien N, Goddard I, Selmi-Ruby S, Fina JL, Cremer H, Herman JP",
+      "title": "Conditional transgenesis using Dimerizable Cre (DiCre).",
+      "journal": "PLoS One. 2007;2(12):e1355",
+      "doi": "10.1371/journal.pone.0001355"
+    },
+    "pmid:26750734": {
+      "authors": "Juillerat A, Marechal A, Filhol JM, Valton J, Duclert A, Poirot L, Duchateau P",
+      "title": "Design of chimeric antigen receptors with integrated controllable transient functions.",
+      "journal": "Sci Rep. 2016;6:18950",
+      "doi": "10.1038/srep18950"
+    },
+    "pmid:17525916": {
+      "authors": "Stankunas K, Bayle JH, Havranek JJ, Wandless TJ, Baker D, Crabtree GR, Gestwicki JE",
+      "title": "Rescue of degradation-prone mutants of the FK506-rapamycin binding (FRB) protein with chemical ligands.",
+      "journal": "Chembiochem. 2007;8(10):1162-1169",
+      "doi": "10.1002/cbic.200700087"
+    }
+  }
+}

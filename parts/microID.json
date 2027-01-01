@@ -1,0 +1,95 @@
+{
+  "format": "2.0",
+  "slug": "microID",
+  "name": "microID",
+  "synonyms": ["µID", "microID biotin ligase"],
+  "description": "Shortened BioID2 for finding the neighbors of a protein in living cells. It labels nearby proteins within 10 minutes of adding biotin, when BioID2 has hardly started. Described by one lab so far; ultraID is its more active form.",
+  "type": "tag",
+  "subtypes": ["proximity"],
+  "hosts": ["mammalian", "s_cerevisiae", "e_coli"],
+  "links": {
+    "variant_of": ["BioID2"],
+    "sub_region_of": ["BioID2"]
+  },
+  "genbank_type": "CDS",
+  "note": "The catalytic part of BioID2 (residues 2-171, counted from its first Met) without the C-terminal domain. It carries the R40G change of BioID2. MicroID2, made by another laboratory, is a different enzyme with more changes.",
+  "role": "SO:0000316",
+  "records": ["GenBank:MQ048429.1"],
+  "molecule": "protein",
+  "sequence": "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEK",
+  "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984, BioID2) 1..510, encoding the 170 aa exactly. Kubitz et al. 2022 (PMID 35788163) define microID as residues 2-171 of BioID2.",
+  "statements": [
+    {
+      "id": "definition",
+      "type": "sequence_variant",
+      "says": "microID is BioID2 cut after residue 171; it still labels its neighbors.",
+      "value": {
+        "parent": "BioID2",
+        "residues": "2-171",
+        "name_in_paper": "NBioID2, then microID"
+      },
+      "paper": "pmid:35788163",
+      "quote": "The resulting fragments NBioID2 (BioID2 [2–171]) and CBioID2 (BioID2 [172–233]) were then, respectively, fused to the proteins FKBP (12-kDa FK506-binding protein) and FRB",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "speed",
+      "type": "conditions",
+      "says": "After 10 minutes with biotin, microID labeled clearly and BioID2 hardly at all.",
+      "value": {
+        "minutes": 10,
+        "cells": "HeLa"
+      },
+      "paper": "pmid:35788163",
+      "quote": "With a 10 min labeling time, hardly any biotinylation over background levels was observed for BioID and BioID2 whereas BASU and microID still showed a clear activity.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "says": "microID and ultraID work in bacteria, yeast and mammalian cells.",
+      "value": {
+        "hosts": ["E. coli", "S. cerevisiae", "mammalian cells"]
+      },
+      "paper": "pmid:35788163",
+      "quote": "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture.",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:35788163", "pmid:26912792", "pmid:35688383"],
+  "bibliography": {
+    "pmid:35788163": {
+      "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, Béthune J",
+      "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+      "journal": "Commun Biol. 2022;5(1):657",
+      "doi": "10.1038/s42003-022-03604-5"
+    },
+    "pmid:26912792": {
+      "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+      "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+      "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+      "doi": "10.1091/mbc.e15-12-0844"
+    },
+    "pmid:35688383": {
+      "authors": "Johnson BS, Chafin L, Farkas D, Adair J, Elhance A, Farkas L, Bednash JS, Londino JD",
+      "title": "MicroID2: A Novel Biotin Ligase Enables Rapid Proximity-Dependent Proteomics.",
+      "journal": "Mol Cell Proteomics. 2022;21(7):100256",
+      "doi": "10.1016/j.mcpro.2022.100256"
+    }
+  }
+}

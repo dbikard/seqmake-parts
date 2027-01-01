@@ -1,0 +1,130 @@
+{
+  "format": "2.0",
+  "slug": "lox511",
+  "name": "lox511",
+  "synonyms": ["loxP511", "lox 511", "loxP 511"],
+  "description": "Variant loxP site for Cre recombinase, used together with loxP in BAC vectors and in the original FLEX switch. Reports differ on how often it recombines with loxP, from hardly ever to frequently; the amount of Cre may matter.",
+  "type": "recombination_site",
+  "subtypes": ["recombinase_site"],
+  "hosts": ["any"],
+  "links": {
+    "variant_of": ["loxP"],
+    "cognate": ["Cre"]
+  },
+  "genbank_type": "protein_bind",
+  "note": "Spacer mutant of loxP with one base changed, spacer ATGTATAC. The inverted repeats are those of loxP.",
+  "role": "SO:0000346",
+  "molecule": "DNA",
+  "sequence": "ATAACTTCGTATAATGTATACTATACGAAGTTAT",
+  "sequence_source": "U75991 (BAC vector pBACe4, 1996, the earliest exact deposit found) 15995..16028, identical over 34 bp, annotated as mutant loxP site loxP511; also U80929 (pBACe3.6) 11408..11441, complement. Missirlis et al. 2006 (PMID 16595017, Table 1) print the same sequence for lox511.",
+  "features": [
+    {
+      "name": "inverted repeat",
+      "type": "repeat_region",
+      "start": 0,
+      "end": 13,
+      "rpt_type": ["inverted"],
+      "note": "13 bp inverted repeat (Cre binding).",
+      "role": "SO:0000294"
+    },
+    {
+      "name": "spacer",
+      "type": "misc_feature",
+      "start": 13,
+      "end": 21,
+      "note": "8 bp asymmetric spacer, where strand exchange occurs and which sets the site's orientation."
+    },
+    {
+      "name": "inverted repeat",
+      "type": "repeat_region",
+      "start": 21,
+      "end": 34,
+      "rpt_type": ["inverted"],
+      "note": "13 bp inverted repeat (Cre binding).",
+      "role": "SO:0000294"
+    },
+    {
+      "name": "base A20 (G in loxP)",
+      "type": "misc_feature",
+      "start": 19,
+      "end": 20,
+      "note": "A here, G in loxP."
+    }
+  ],
+  "statements": [
+    {
+      "id": "cross_recombination",
+      "type": "recognition_specificity",
+      "says": "With Cre supplied by phage P1 infection, lox511 recombined with loxP at 0.1 to 0.5% of the rate of two loxP sites, judged by how well P1 transduced a plasmid carrying it.",
+      "value": {
+        "partner": "loxP",
+        "relative_rate": "0.1-0.5%",
+        "cre_source": "phage P1 infection",
+        "host": "E. coli"
+      },
+      "paper": "pmid:16061933",
+      "quote": "Comparing parallel transductions we find that the loxP511 plasmid is transduced 0.1–0.5% as efficiently as the wild-type.",
+      "section": "Results > Estimating recombination cross-reactivity between wild-type and mutant",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "cross_recombination_range",
+      "type": "caveat",
+      "says": "Other studies reported 5 to 100% cross-recombination between lox511 and loxP.",
+      "value": {
+        "partner": "loxP",
+        "range": "5-100%"
+      },
+      "paper": "pmid:16061933",
+      "quote": "have been reported to range from 5 to 100% in a variety of settings",
+      "section": "introduction",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "flex",
+      "type": "application",
+      "says": "The FLEX switch uses loxP and lox511 sites to turn one gene off and another on with Cre.",
+      "value": {
+        "system": "FLEX",
+        "partner": "loxP"
+      },
+      "paper": "pmid:17415672",
+      "quote": "the use of wild-type loxP and variant lox511 sites, we devised an efficient and reliable Cre-mediated genetic switch, called FLEX, through which expression of a given gene can be turned off, while expression of another one can be simultaneously turned on",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": ["pmid:3457367", "pmid:16061933", "pmid:17415672"],
+  "bibliography": {
+    "pmid:3457367": {
+      "authors": "Hoess RH, Wierzbicki A, Abremski K",
+      "title": "The role of the loxP spacer region in P1 site-specific recombination.",
+      "journal": "Nucleic Acids Res. 1986;14(5):2287-300",
+      "doi": "10.1093/nar/14.5.2287"
+    },
+    "pmid:16061933": {
+      "authors": "Shakes LA, Garland DM, Srivastava DK, Harewood KR, Chatterjee PK",
+      "title": "Minimal cross-recombination between wild-type and loxP511 sites in vivo facilitates truncating both ends of large DNA inserts in pBACe3.6 and related vectors.",
+      "journal": "Nucleic Acids Res. 2005;33(13):e118",
+      "doi": "10.1093/nar/gni119"
+    },
+    "pmid:17415672": {
+      "authors": "Schnütgen F, Ghyselinck NB",
+      "title": "Adopting the good reFLEXes when generating conditional alterations in the mouse genome.",
+      "journal": "Transgenic Res. 2007;16(4):405-13",
+      "doi": "10.1007/s11248-007-9089-8"
+    }
+  }
+}

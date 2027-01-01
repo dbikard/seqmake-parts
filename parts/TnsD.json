@@ -1,0 +1,110 @@
+{
+  "format": "2.0",
+  "slug": "TnsD",
+  "name": "TnsD",
+  "synonyms": ["Tn7 transposition protein TnsD"],
+  "description": "The Tn7 protein that chooses the insertion site: it recognises attTn7, next to the glmS gene in bacteria such as Pseudomonas. TnsA, TnsB and TnsC, which do the cutting and joining, must be supplied with it.",
+  "type": "recombinase",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "links": {
+    "cognate": ["Tn7L", "Tn7R"]
+  },
+  "genbank_type": "CDS",
+  "note": "Encoded by tnsD of transposon Tn7.",
+  "role": "SO:0000316",
+  "records": ["UniProt:P13991"],
+  "molecule": "protein",
+  "sequence": "MRNFPVPYSNELIYSTIARAGVYQGIVSPKQLLDEVYGNRKVVATLGLPSHLGVIARHLHQTGRYAVQQLIYEHTLFPLYAPFVGKERRDEAIRLMEYQAQGAVHLMLGVAASRVKSDNRFRYCPDCVALQLNRYGEAFWQRDWYLPALPYCPKHGALVFFDRAVDDHRHQFWALGHTELLSDYPKDSLSQLTALAAYIAPLLDAPRAQELSPSLEQWTLFYQRLAQDLGLTKSKHIRHDLVAERVRQTFSDEALEKLDLKLAENKDTCWLKSIFRKHRKAFSYLQHSIVWQALLPKLTVIEALQQASALTEHSITTRPVSQSVQPNSEDLSVKHKDWQQLVHKYQGIKAARQSLEGGVLYAWLYRHDRDWLVHWNQQHQQERLAPAPRVDWNQRDRIAVRQLLRIIKRLDSSLDHPRATSSWLLKQTPNGTSLAKNLQKLPLVALCLKRYSESVEDYQIRRISQAFIKLKQEDVELRRWRLLRSATLSKERITEEAQRFLEMVYGEE",
+  "sequence_source": "UniProt P13991 (TNSD_ECOLX, Tn7 transposition protein TnsD), the whole 508 aa.",
+  "statements": [
+    {
+      "id": "core",
+      "type": "mechanism",
+      "says": "TnsA, TnsB and TnsC together recognise the transposon ends and cut and join the DNA; TnsD recognises the target site attTn7.",
+      "value": {
+        "core": ["TnsA", "TnsB", "TnsC"],
+        "target_selector": "TnsD"
+      },
+      "paper": "pmid:8384534",
+      "quote": "TnsA+TnsB+TnsC form a \"core\" recombination machine that recognizes the transposon ends and executes DNA breakage and joining; TnsD specifically recognizes attTn7.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "site",
+      "type": "application",
+      "says": "With a helper plasmid for the site-specific pathway, mini-Tn7 inserts in one orientation at the attTn7 site downstream of glmS in Pseudomonas aeruginosa and Pseudomonas putida.",
+      "value": {
+        "site": "attTn7, downstream of glmS"
+      },
+      "paper": "pmid:15908923",
+      "quote": "In bacteria with a single chromosome, including Pseudomonas aeruginosa, Pseudomonas putida and Yersinia pestis, and in the presence of a helper plasmid encoding the site-specific transposition pathway, site- and orientation-specific Tn7 insertions occurred at a single attTn7 site downstream of the glmS gene.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "bacmid",
+      "type": "application",
+      "says": "With the Tns proteins supplied by a helper plasmid, a cassette between Tn7 ends moves into a bacmid carrying attTn7 in E. coli.",
+      "value": {
+        "target": "attTn7 on a bacmid"
+      },
+      "paper": "pmid:8392598",
+      "quote": "Expression cassettes comprising a baculovirus promoter driving expression of a foreign gene that is flanked by the left and right ends of Tn7 can transpose to the target bacmid in E. coli when Tn7 transposition functions are provided in trans by a helper plasmid.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-27"
+    }
+  ],
+  "references": ["pmid:8384534", "pmid:15908923", "pmid:8392598"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:P13991",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 91
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 221,
+      "end": 241,
+      "name": "Helix-turn-helix DNA-binding motif",
+      "role": "SO:0000417",
+      "description": "H-T-H motif",
+      "uniprot_type": "DNA binding"
+    }
+  ],
+  "bibliography": {
+    "pmid:8384534": {
+      "authors": "Bainton RJ, Kubo KM, Feng JN, Craig NL",
+      "title": "Tn7 transposition: target DNA recognition is mediated by multiple Tn7-encoded proteins in a purified in vitro system.",
+      "journal": "Cell. 1993;72(6):931-43",
+      "doi": "10.1016/0092-8674(93)90581-a"
+    },
+    "pmid:15908923": {
+      "authors": "Choi KH, Gaynor JB, White KG, Lopez C, Bosio CM, Karkhoff-Schweizer RR, Schweizer HP",
+      "title": "A Tn7-based broad-range bacterial cloning and expression system.",
+      "journal": "Nat Methods. 2005;2(6):443-8",
+      "doi": "10.1038/nmeth765"
+    },
+    "pmid:8392598": {
+      "authors": "Luckow VA, Lee SC, Barry GF, Olins PO",
+      "title": "Efficient generation of infectious recombinant baculoviruses by site-specific transposon-mediated insertion of foreign genes into a baculovirus genome propagated in Escherichia coli.",
+      "journal": "J Virol. 1993;67(8):4566-79",
+      "doi": "10.1128/jvi.67.8.4566-4579.1993"
+    }
+  }
+}

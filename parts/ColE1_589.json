@@ -1,0 +1,257 @@
+{
+  "format": "2.0",
+  "slug": "ColE1_589",
+  "name": "ColE1 (589 bp form)",
+  "synonyms": ["ColE1_589", "ColE1 ori (589 bp form)", "pMB1 (589 bp form)"],
+  "description": "Shorter form of the pBR322 origin of replication for E. coli, the stretch that vector maps label ori. It stops where DNA synthesis starts. Deleting sites beyond that point did not change the copy number of pBR322 in cells growing at 30 °C.",
+  "type": "origin",
+  "hosts": ["e_coli"],
+  "links": {
+    "sub_region_of": ["ColE1"]
+  },
+  "genbank_type": "rep_origin",
+  "note": "The first 589 bp of ColE1, from the RNA II promoter -35 to the replication start, without the DnaA box and pas. Contained in every vector that carries ColE1. With the pUC base at position 148 it is the part pUC ori (589 bp form). In pBR322, deleting the DnaA site and the primosome assembly sites did not change the copy number (Chiang et al. 1991).",
+  "role": "SO:0000296",
+  "records": ["GenBank:J01749"],
+  "molecule": "DNA",
+  "sequence": "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA",
+  "sequence_source": "pBR322, GenBank J01749 (4361 bp; Sutcliffe 1979, revised Watson 1988) complement(2534..3122), 589 bp. From the RNA II promoter -35 (3122) to the base before the DNA replication start (2533-2531). It is a part of its own because vectors commonly carry it without the DnaA box and the lagging-strand pas that ColE1 (2352..3122) includes.",
+  "features": [
+    {
+      "name": "RNA II promoter -35",
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "regulatory_class": "minus_35_signal",
+      "note": "Top-strand -35 hexamer (TTGAGA) of the RNA II promoter, which drives the ColE1/pMB1 replication pre-primer transcript.",
+      "role": "SO:0000176",
+      "papers": ["pmid:6156450", "pmid:2434459"]
+    },
+    {
+      "name": "RNA II",
+      "type": "misc_RNA",
+      "start": 36,
+      "end": 589,
+      "note": "RNA II, the replication primer, from its transcription start (base 37, pBR322 3086) to the RNA-to-DNA transition (pBR322 2534). The transcript runs on past the origin; RNase H cleaves the longer transcript there, leaving the primer's 3' end at the part's last base (589) or one or two bases past it, the base before one of the three alternative DNA starts (pBR322 2533-2531). The start is the ColE1 deposit's (J01566 misc_RNA 641, 'II RNA'), mapped by alignment: J01566 and this sequence align without gaps over bases 1-200, and J01566 641 is base 37. Itoh & Tomizawa place the start 555 nucleotides upstream of the origin; J01566 puts it 556 bases before its origin (1197). The feature follows the deposit.",
+      "role": "SO:0000655",
+      "papers": ["pmid:6156450", "pmid:325558"]
+    },
+    {
+      "name": "RNA I",
+      "type": "misc_RNA",
+      "start": 40,
+      "end": 147,
+      "strand": -1,
+      "note": "RNA I, the antisense RNA that inhibits primer formation, transcribed from the bottom strand within the 5' region of RNA II: 5' end at base 147 (pBR322 2976), 3' end at base 41 (pBR322 3082). The coordinates are the ColE1 deposit's (J01566 misc_RNA complement(645..751), 3' end +/- 1 bp), mapped by a gapless alignment; pBR322 differs from ColE1 at one base inside RNA I (base 62). That makes it 107 nt; Tomizawa et al. 1981 give about 108 nt and Morita & Oka 1979 about 110. The feature follows the deposit.",
+      "role": "SO:0000644",
+      "papers": ["pmid:6165011", "pmid:380993"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "says": "pGEX-6p-1 (pBR322 origin) had 51 ± 8 copies per cell in E. coli DH5α in exponential phase, by qPCR against one chromosomal gene.",
+      "value": {
+        "copies": "51 ± 8",
+        "unit": "per cell",
+        "plasmid": "pGEX-6p-1",
+        "host": "E. coli DH5α",
+        "condition": "exponential phase (OD600 0.55-0.65), nonselective medium",
+        "without_parts": ["rop"]
+      },
+      "paper": "pmid:23110063",
+      "quote": "When converted to number of copies per cell transformed with a single plasmid, the copy numbers of pSAM, pACYCDuet, and pGEX-6p-1 individually were 18±4, 21±2, and 51±8, respectively",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number_measured_2",
+      "type": "copy_number",
+      "says": "pBR322 had 39 copies per cell in E. coli growing slowly (0.6 doublings/h) and 55 in fast growth (2.5 doublings/h).",
+      "value": {
+        "copies": "39 to 55",
+        "unit": "per cell",
+        "plasmid": "pBR322",
+        "host": "E. coli",
+        "condition": "39 at 0.6 doublings per hour, 55 at 2.5",
+        "with_parts": ["rop"]
+      },
+      "paper": "pmid:2423846",
+      "quote": "At growth rates between 0.6 and 2.5 doubling/h, the copy number (number of plasmids per genome equivalent of chromosomal DNA) decreased from 32 to 15, the number of plasmids per cell increased from 39 to 55",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number_measured_3",
+      "type": "copy_number",
+      "says": "pBR322 had 32 copies per genome equivalent in E. coli growing slowly (0.6 doublings/h) and 15 in fast growth (2.5 doublings/h).",
+      "value": {
+        "copies": "15 to 32",
+        "unit": "per genome",
+        "plasmid": "pBR322",
+        "host": "E. coli",
+        "condition": "32 at 0.6 doublings per hour, 15 at 2.5",
+        "with_parts": ["rop"]
+      },
+      "paper": "pmid:2423846",
+      "quote": "At growth rates between 0.6 and 2.5 doubling/h, the copy number (number of plasmids per genome equivalent of chromosomal DNA) decreased from 32 to 15, the number of plasmids per cell increased from 39 to 55",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number_measured_4",
+      "type": "copy_number",
+      "says": "pBR322 in log-phase E. coli DH5α read 7.3 copies per chromosome after bead-beating, but 20.5 after column extraction, which loses more chromosomal than plasmid DNA.",
+      "value": {
+        "copies": "7.3 or 20.5",
+        "unit": "per chromosome",
+        "plasmid": "pBR322",
+        "host": "E. coli DH5α",
+        "condition": "37 °C, logarithmic phase; 7.3 with bead-beating, 20.5 with column extraction",
+        "with_parts": ["rop"]
+      },
+      "paper": "pmid:28085908",
+      "quote": "lead to determination of an average of 20.5 or 7.3 plasmid copies per chromosome, respectively",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "boundaries",
+      "type": "sequence_feature",
+      "says": "This part is bases 2534-3122 of pBR322 (GenBank J01749), minus strand; it ends one base before the three nucleotides (dA, dA, dC) at which DNA synthesis starts",
+      "value": {
+        "reference": "GenBank J01749",
+        "span": "2534-3122 (complement)",
+        "length_bp": 589
+      },
+      "paper": "pmid:325558",
+      "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "in_vivo_without_pas",
+      "type": "caveat",
+      "says": "Deleting the DnaA site and primosome assembly sites downstream of the pBR322 origin, which this part lacks, did not affect copy number in E. coli during exponential growth at 30 °C",
+      "value": {
+        "requirement": "in vivo",
+        "effect_on_copy_number": "none detected",
+        "host": "Escherichia coli"
+      },
+      "paper": "pmid:1708087",
+      "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "mechanism",
+      "says": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
+      "value": {
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
+      },
+      "paper": "pmid:6165011",
+      "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "medium",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-22"
+    }
+  ],
+  "references": [
+    "pmid:6156450",
+    "pmid:2434459",
+    "pmid:6165011",
+    "pmid:325558",
+    "pmid:1708087",
+    "pmid:380993",
+    "pmid:23110063",
+    "pmid:2423846",
+    "pmid:28085908"
+  ],
+  "bibliography": {
+    "pmid:6156450": {
+      "authors": "Itoh T, Tomizawa J",
+      "title": "Formation of an RNA primer for initiation of replication of ColE1 DNA by ribonuclease H.",
+      "journal": "Proc Natl Acad Sci U S A. 1980;77(5):2450-4",
+      "doi": "10.1073/pnas.77.5.2450"
+    },
+    "pmid:2434459": {
+      "authors": "Lin-Chao S, Bremer H",
+      "title": "Activities of the RNAI and RNAII promoters of plasmid pBR322.",
+      "journal": "J Bacteriol. 1987;169(3):1217-22",
+      "doi": "10.1128/jb.169.3.1217-1222.1987"
+    },
+    "pmid:6165011": {
+      "authors": "Tomizawa J, Itoh T, Selzer G, Som T",
+      "title": "Inhibition of ColE1 RNA primer formation by a plasmid-specified small RNA.",
+      "journal": "Proc Natl Acad Sci U S A. 1981;78(3):1421-5",
+      "doi": "10.1073/pnas.78.3.1421"
+    },
+    "pmid:325558": {
+      "authors": "Tomizawa JI, Ohmori H, Bird RE",
+      "title": "Origin of replication of colicin E1 plasmid DNA.",
+      "journal": "Proc Natl Acad Sci U S A. 1977;74(5):1865-9",
+      "doi": "10.1073/pnas.74.5.1865"
+    },
+    "pmid:1708087": {
+      "authors": "Chiang CS, Xu YC, Bremer H",
+      "title": "Role of DnaA protein during replication of plasmid pBR322 in Escherichia coli.",
+      "journal": "Mol Gen Genet. 1991;225(3):435-42",
+      "doi": "10.1007/bf00261684"
+    },
+    "pmid:380993": {
+      "authors": "Morita M, Oka A",
+      "title": "The structure of a transcriptional unit on colicin E1 plasmid.",
+      "journal": "Eur J Biochem. 1979;97(2):435-43",
+      "doi": "10.1111/j.1432-1033.1979.tb13131.x"
+    },
+    "pmid:23110063": {
+      "authors": "Sathiamoorthy S, Shin JA",
+      "title": "Boundaries of the origin of replication: creation of a pET-28a-derived vector with p15A copy control allowing compatible coexistence with pET vectors.",
+      "journal": "PLoS One. 2012;7(10):e47259",
+      "doi": "10.1371/journal.pone.0047259"
+    },
+    "pmid:2423846": {
+      "authors": "Lin-Chao S, Bremer H",
+      "title": "Effect of the bacterial growth rate on replication control of plasmid pBR322 in Escherichia coli.",
+      "journal": "Mol Gen Genet. 1986;203(1):143-9",
+      "doi": "10.1007/bf00330395"
+    },
+    "pmid:28085908": {
+      "authors": "Plotka M, Wozniak M, Kaczorowski T",
+      "title": "Quantification of Plasmid Copy Number with Single Colour Droplet Digital PCR.",
+      "journal": "PLoS One. 2017;12(1):e0169846",
+      "doi": "10.1371/journal.pone.0169846"
+    }
+  }
+}

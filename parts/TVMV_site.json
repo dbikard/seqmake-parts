@@ -1,0 +1,57 @@
+{
+  "format": "2.0",
+  "slug": "TVMV_site",
+  "name": "TVMV site",
+  "synonyms": ["TVMV cleavage site", "TVMV protease site", "tvmvs", "ETVRFQS"],
+  "description": "Cutting site for TVMV protease, placed between a protein and its tag, or in a linker that should be cut inside cells. The protease cuts just before the final serine; glycine works there too. TEV protease does not cut it.",
+  "type": "linker_cleavage",
+  "subtypes": ["protease_site"],
+  "hosts": ["any"],
+  "links": {
+    "cognate": ["TVMV_protease"]
+  },
+  "genbank_type": "protein_domain",
+  "note": "The natural site between NIb and the coat protein of the virus.",
+  "role": "SO:0000417",
+  "records": ["UniProt:P09814"],
+  "molecule": "protein",
+  "sequence": "ETVRFQS",
+  "sequence_source": "UniProt P09814 (POLG_TVMV, Genome polyprotein) residues 2753..2759, identical over 7 aa.",
+  "statements": [
+    {
+      "id": "site",
+      "type": "recognition_specificity",
+      "says": "TVMV protease cuts ETVRFQ followed by G or S.",
+      "paper": "pmid:15477088",
+      "quote": "The tobacco vein mottling virus (TVMV) protease is a close relative of TEV protease with a distinct sequence specificity (ETVRFQG/S)",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "use",
+      "type": "application",
+      "says": "TVMV protease is useful when a protein holds a sequence like the TEV site, or when two proteases are needed.",
+      "paper": "pmid:15477088",
+      "quote": "TVMV protease may be a useful alternative to TEV protease when a recombinant protein happens to contain a sequence that is similar to a TEV protease recognition site or for protein expression strategies that involve the use of more than one protease",
+      "section": "abstract",
+      "read": "abstract",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-28"
+    }
+  ],
+  "references": ["pmid:15477088"],
+  "bibliography": {
+    "pmid:15477088": {
+      "authors": "Nallamsetty S, Kapust RB, Tözsér J, Cherry S, Tropea JE, Copeland TD, Waugh DS",
+      "title": "Efficient site-specific processing of fusion proteins by tobacco vein mottling virus protease in vivo and in vitro.",
+      "journal": "Protein Expr Purif. 2004;38(1):108-15",
+      "doi": "10.1016/j.pep.2004.08.016"
+    }
+  }
+}

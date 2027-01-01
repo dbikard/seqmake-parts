@@ -1,0 +1,124 @@
+{
+  "format": "2.0",
+  "slug": "RUBY",
+  "name": "RUBY",
+  "synonyms": ["RUBY reporter", "betalain reporter RUBY", "CYP76AD1-DODA-GT"],
+  "description": "Reporter that turns plant tissue bright red, seen by eye without equipment or added chemicals. One reading frame encodes three enzymes, separated by 2A peptides, that make the pigment betalain from tyrosine. It also marks transformed Arabidopsis and rice.",
+  "type": "reporter",
+  "hosts": ["plants"],
+  "links": {
+    "component": ["P2A"]
+  },
+  "genbank_type": "CDS",
+  "note": "Three plant enzymes in one reading frame, each pair joined by GSG and P2A. The 2A peptides let the ribosome release them as separate proteins. A version for DR5 constructs in rice has F2A peptides instead.",
+  "role": "SO:0000316",
+  "records": ["NCBI:UYI58482.1", "GenBank:OL411875.1"],
+  "molecule": "protein",
+  "sequence": "MDHATLAMILAIWFISFHFIKLLFSQQTTKLLPPGPKPLPIIGNILEVGKKPHRSFANLAKIHGPLISLRLGSVTTIVVSSADVAKEMFLKKDHPLSNRTIPNSVTAGDHHKLTMSWLPVSPKWRNFRKITAVHLLSPQRLDACQTFRHAKVQQLYEYVQECAQKGQAVDIGKAAFTTSLNLLSKLFFSVELAHHKSHTSQEFKELIWNIMEDIGKPNYADYFPILGCVDPSGIRRRLACSFDKLIAVFQGIICERLAPDSSTTTTTTTDDVLDVLLQLFKQNELTMGEINHLLVDIFDAGTDTTSSTFEWVMTELIRNPEMMEKAQEEIKQVLGKDKQIQESDIINLPYLQAIIKETLRLHPPTVFLLPRKADTDVELYGYIVPKDAQILVNLWAIGRDPNAWQNADIFSPERFIGCEIDVKGRDFGLLPFGAGRRICPGMNLAIRMLTLMLATLLQFFNWKLEGDISPKDLDMDEKFGIALQKTKPLKLIPIPRYGSGATNFSLLKQAGDVEENPGPMKMMNGEDANDQMIKESFFITHGNPILTVEDTHPLRPFFETWREKIFSKKPKAILIISGHWETVKPTVNAVHINDTIHDFDDYPAAMYQFKYPAPGEPELARKVEEILKKSGFETAETDQKRGLDHGAWVPLMLMYPEADIPVCQLSVQPHLDGTYHYNLGRALAPLKNDGVLIIGSGSATHPLDETPHYFDGVAPWAAAFDSWLRKALINGRFEEVNIYESKAPNWKLAHPFPEHFYPLHVVLGAAGEKWKAELIHSSWDHGTLCHGSYKFTSAGSGATNFSLLKQAGDVEENPGPMTAIKMNTNGEGETQHILMIPFMAQGHLRPFLELAMFLYKRSHVIITLLTTPLNAGFLRHLLHHHSYSSSGIRIVELPFNSTNHGLPPGIENTDKLTLPLVVSLFHSTISLDPHLRDYISRHFSPARPPLCVIHDVFLGWVDQVAKDVGSTGVVFTTGGAYGTSAYVSIWNDLPHQNYSDDQEFPLPGFPENHKFRRSQLHRFLRYADGSDDWSKYFQPQLRQSMKSFGWLCNSVEEIETLGFSILRNYTKLPIWGIGPLIASPVQHSSSDNNSTGAEFVQWLSLKEPDSVLYISFGSQNTISPTQMMELAAGLESSEKPFLWVIRAPFGFDINEEMRPEWLPEGFEERMKVKKQGKLVYKLGPQLEILNHESIGGFLTHCGWNSILESLREGVPMLGWPLAAEQAYNLKYLEDEMGVAVELARGLEGEISKEKVKRIVEMILERNEGSKGWEMKNRAVEMGKKLKDAVNEEKELKGSSVKAIDDFLDAVMQAKLEPSLQ",
+  "sequence_source": "GenBank OL411875.1 (cloning vector pCambia2300-RUBY) complement(831..4781), translated (protein UYI58482.1), 1316 aa; the reading frame printed in Supplemental Fig. 1 of He et al. 2020 (PMID 33024566) and PP558911.1 849..4796 encode the same protein.",
+  "features": [
+    {
+      "name": "CYP76AD1",
+      "type": "protein_domain",
+      "start": 0,
+      "end": 497,
+      "note": "Cytochrome P450 of beet: hydroxylates tyrosine to L-DOPA and turns L-DOPA into cyclo-DOPA. Identical to UniProt I3PFJ5.",
+      "role": "SO:0000417",
+      "records": ["UniProt:I3PFJ5"]
+    },
+    {
+      "name": "P2A",
+      "type": "protein_domain",
+      "start": 500,
+      "end": 519,
+      "role": "SO:0000417"
+    },
+    {
+      "name": "DODA1",
+      "type": "protein_domain",
+      "start": 519,
+      "end": 794,
+      "note": "L-DOPA 4,5-dioxygenase of beet: turns L-DOPA into betalamic acid. Identical to UniProt I3PFJ9.",
+      "role": "SO:0000417",
+      "records": ["UniProt:I3PFJ9"]
+    },
+    {
+      "name": "P2A",
+      "type": "protein_domain",
+      "start": 797,
+      "end": 816,
+      "role": "SO:0000417"
+    },
+    {
+      "name": "glucosyltransferase",
+      "type": "protein_domain",
+      "start": 816,
+      "end": 1316,
+      "note": "Glucosyltransferase of Mirabilis jalapa: adds a sugar to give the colored betalain. Identical to UniProt Q59J81.",
+      "role": "SO:0000417",
+      "records": ["UniProt:Q59J81"]
+    }
+  ],
+  "statements": [
+    {
+      "id": "visible",
+      "type": "detection",
+      "says": "RUBY makes the red pigment betalain from tyrosine; it is seen by eye, with no equipment and no chemical added.",
+      "value": {
+        "pigment": "betalain",
+        "substrate": "tyrosine (made by the cell)"
+      },
+      "paper": "pmid:33024566",
+      "quote": "we construct a new reporter RUBY that converts tyrosine to vividly red betalain, which is clearly visible to naked eyes without the need of using special equipment or chemical treatments",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "transformation",
+      "type": "selection_marker",
+      "says": "The red color shows which rice and Arabidopsis tissue is transformed.",
+      "value": {
+        "hosts": ["Oryza sativa", "Arabidopsis thaliana"],
+        "kind": "visible marker"
+      },
+      "paper": "pmid:33024566",
+      "quote": "RUBY is an effective selection marker for transformation events in both rice and Arabidopsis",
+      "section": "abstract",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "single_orf",
+      "type": "structure",
+      "says": "The three enzymes come from one transcript, so one promoter and one terminator are enough.",
+      "value": {
+        "enzymes": ["CYP76AD1", "DODA", "glucosyltransferase"],
+        "linker": "2A peptides"
+      },
+      "paper": "pmid:33024566",
+      "quote": "The three betalain biosynthetic genes were fused into a single open reading frame, which can be expressed using a single promoter and terminator.",
+      "section": "figure legend",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    }
+  ],
+  "references": ["pmid:33024566"],
+  "bibliography": {
+    "pmid:33024566": {
+      "authors": "He Y, Zhang T, Sun H, Zhan H, Zhao Y",
+      "title": "A reporter for noninvasively monitoring gene expression and plant transformation.",
+      "journal": "Hortic Res. 2020;7(1):152",
+      "doi": "10.1038/s41438-020-00390-1"
+    }
+  }
+}

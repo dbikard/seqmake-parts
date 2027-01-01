@@ -1,0 +1,130 @@
+{
+  "format": "2.0",
+  "slug": "SrpR",
+  "name": "SrpR",
+  "synonyms": ["srpR", "HTH-type transcriptional regulator SrpR"],
+  "description": "Repressor of the TetR family, used in genetic circuits with synthetic promoters that carry its binding site, such as PsrpR. It comes from Pseudomonas putida, where it was reported to do the opposite job: it binds the repressor SrpS and relieves repression.",
+  "type": "regulator",
+  "hosts": ["e_coli", "pseudomonas", "bacteria"],
+  "genbank_type": "CDS",
+  "note": "In P. putida S12 the solvent pump SrpABC is repressed by SrpS; SrpR was reported to bind SrpS and relieve that repression (Sun et al. 2011). Its use as a repressor in circuits rests on promoters built with its operator (Stanton et al. 2014).",
+  "role": "SO:0000316",
+  "records": ["UniProt:Q9R9T9", "NCBI:AAF16682.1"],
+  "papers": ["pmid:11094055", "pmid:24316737", "pmid:27034378", "pmid:21441510"],
+  "molecule": "protein",
+  "sequence": "MARKTAAEAEETRQRIIDAALEVFVAQGVSDATLDQIARKAGVTRGAVYWHFNGKLEVLQAVLASRQHPLELDFTPDLGIERSWEAVVVAMLDAVHSPQSKQFSEILIYQGLDESGLIHNRMVQASDRFLQYIHQVLRHAVTQGELPINLDLQTSIGVFKGLITGLLYEGLRSKDQQAQIIKVALGSFWALLREPPRFLLCEEAQIKQVKSFE",
+  "sequence_source": "GenBank AF061937 (Pseudomonas putida srpS and srpR genes) CDS 843..1484, protein AAF16682.1, identical over 213 aa to UniProt Q9R9T9; the same protein is encoded in pSeva221-SrpR-S1 (OP254179) and pMMRS (HQ215595).",
+  "statements": [
+    {
+      "id": "dynamic_range",
+      "type": "dynamic_range",
+      "says": "As a NOT gate in E. coli, SrpR and its promoter gave a 207-fold range.",
+      "value": {
+        "fold": 207,
+        "host": "E. coli"
+      },
+      "paper": "pmid:24316737",
+      "quote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR), with an average of 51.3-fold",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "add-part",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "growth_burden",
+      "type": "caveat",
+      "says": "SrpR was not among the repressors that slowed E. coli growth: of 20 tested as NOT gates, six cut growth by more than 25% when strongly expressed.",
+      "value": {
+        "host": "Escherichia coli",
+        "toxic_repressors": ["TarA", "ScbR", "ButR", "SmcR", "Orf2", "HapR"]
+      },
+      "paper": "pmid:24316737",
+      "quote": "Six repressors showed toxicity at high input levels: TarA, ScbR, ButR, SmcR, Orf2 and HapR (with toxicity defined as >25% reduction of growth)",
+      "section": "results",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "annotate-part-engine",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "works_in_pseudomonas",
+      "type": "host_range",
+      "says": "SrpR switches its promoter in genetic circuits in Pseudomonas protegens Pf-5 and Pseudomonas putida KT2440.",
+      "value": {
+        "hosts": ["Pseudomonas protegens Pf-5", "Pseudomonas putida KT2440"]
+      },
+      "paper": "pmid:41763221",
+      "quote": "model fits of the SrpR-based inverter variants in P. protegens Pf-5 (green) and P. putida KT2440 (red)",
+      "section": "full text",
+      "read": "full_text",
+      "confidence": "high",
+      "status": "verified",
+      "by": "ai-assistant",
+      "checked": "2026-12-24"
+    }
+  ],
+  "references": ["pmid:11094055", "pmid:24316737", "pmid:27034378", "pmid:21441510", "pmid:41763221"],
+  "uniprot_import": {
+    "fetched": "2026-12-28",
+    "accession": "UniProt:Q9R9T9",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 80
+  },
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 9,
+      "end": 70,
+      "name": "HTH tetR-type",
+      "role": "SO:0000417",
+      "description": "HTH tetR-type",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 32,
+      "end": 52,
+      "name": "Helix-turn-helix DNA-binding motif",
+      "role": "SO:0000417",
+      "description": "H-T-H motif",
+      "uniprot_type": "DNA binding"
+    }
+  ],
+  "bibliography": {
+    "pmid:11094055": {
+      "authors": "Wery J, Hidayat B, Kieboom J, de Bont JA",
+      "title": "An insertion sequence prepares Pseudomonas putida S12 for severe solvent stress.",
+      "journal": "J Biol Chem. 2001;276(8):5700-6",
+      "doi": "10.1074/jbc.m007687200"
+    },
+    "pmid:24316737": {
+      "authors": "Stanton BC, Nielsen AA, Tamsir A, Clancy K, Peterson T, Voigt CA",
+      "title": "Genomic mining of prokaryotic repressors for orthogonal logic gates.",
+      "journal": "Nat Chem Biol. 2014;10(2):99-105",
+      "doi": "10.1038/nchembio.1411"
+    },
+    "pmid:27034378": {
+      "authors": "Nielsen AA, Der BS, Shin J, Vaidyanathan P, Paralanov V, Strychalski EA, Ross D, Densmore D, Voigt CA",
+      "title": "Genetic circuit design automation.",
+      "journal": "Science. 2016;352(6281):aac7341",
+      "doi": "10.1126/science.aac7341"
+    },
+    "pmid:21441510": {
+      "authors": "Sun X, Zahir Z, Lynch KH, Dennis JJ",
+      "title": "An antirepressor, SrpR, is involved in transcriptional regulation of the SrpABC solvent tolerance efflux pump of Pseudomonas putida S12.",
+      "journal": "J Bacteriol. 2011;193(11):2717-25",
+      "doi": "10.1128/jb.00149-11"
+    },
+    "pmid:41763221": {
+      "authors": "Rico J, Japón P, Rubio LM, Goñi-Moreno Á",
+      "title": "Dynamics of genetic circuits in Pseudomonas protegens.",
+      "journal": "Cell Syst. 2026;17(3):101513",
+      "doi": "10.1016/j.cels.2025.101513"
+    }
+  }
+}
