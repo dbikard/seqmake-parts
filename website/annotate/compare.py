@@ -5,8 +5,7 @@ import re
 
 from seqmake.annotate.qualifiers import is_minor
 
-from record import (
-    _covered, _key, _label, _names, _overlap, _size, bounds, coverage_mask, own_label, slug_of, top_parts)
+from record import bounds, coverage_mask, _covered, _key, _label, _names, _overlap, own_label, _size, slug_of, top_parts
 
 
 _SKIP_OWN = {"source", "primer_bind", "primer", "gene", "misc_difference", "variation", "conflict",

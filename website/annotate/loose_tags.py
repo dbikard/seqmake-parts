@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from record import _called, _label, _names, _overlap_span, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import bounds, _called, finding, is_piece_of_part, _label, _names, _overlap_span, _size, slug_of, top_parts
 
 
 def _behind_stop(x, g, text: str, n: int, st: int, circular: bool) -> bool:
@@ -86,9 +86,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                 g is not f and _size(g) >= 90 and g.type not in ("misc_feature",) and (first(g) - shut % n) % n <= 300 and cards.get(slug_of(g), {}).get("feature_type") in ("terminator", "promoter", "rep_origin")
                 for g in top_parts(rec)):
             f.qualifiers["unfused"] = ["yes"]
-            out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 46,
-                        "title": f"A stop codon stands behind the {_names(c, slug_of(f))}",
-                        "text": f"The reading frame that holds it starts with an ATG and ends after {(shut - met) // 3} residues, so what follows is not fused to the tag."})
+            out.append(finding("unfused", slug_of(f), s, e, f"A stop codon stands behind the {_names(c, slug_of(f))}",
+                               f"The reading frame that holds it starts with an ATG and ends after {(shut - met) // 3} residues, so what follows is not fused to the tag.", 46, minor=True))
             continue
         if not near:
             # behind an insert no part explains: a frame of 100 residues or more ends shortly before the tag
@@ -110,10 +109,9 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                         and 0 <= (first(x) - first_met) % n < size for x in rec.features)     # another copy of the tag is on it
             away = at - i - 3
             f.qualifiers["unfused"] = ["yes"]
-            out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 44,
-                        "title": f"A stop codon lies before the {_names(c, slug_of(f))}" + (f" at {s:,}\u2013{e:,}" if again else ""),
-                        "text": "The open reading frame in front of it ends "
-                                + (f"{away:,} base{'s' * (away > 1)} before {'this copy of ' if again else ''}the {what}." if away else f"right before {'this copy of ' if again else ''}the {what}.")})
+            out.append(finding("unfused", slug_of(f), s, e, f"A stop codon lies before the {_names(c, slug_of(f))}" + (f" at {s:,}\u2013{e:,}" if again else ""),
+                               "The open reading frame in front of it ends "
+                               + (f"{away:,} base{'s' * (away > 1)} before {'this copy of ' if again else ''}the {what}." if away else f"right before {'this copy of ' if again else ''}the {what}."), 44, minor=True))
             continue
         if re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I):
             continue                    # no tag: it serves the protein it is read with
@@ -145,8 +143,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             gene, short = f"The reading frame of {gene}", gene
         else:
             short = gene
-        out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 45,
-                    "title": f"The {tag_name}{f' at {s:,}\u2013{e:,}' if again else ''} is not on {short}",
-                    "text": f"{gene} ends at its stop codon, " + (f"{gap:,} base{'s' * (gap > 1)}" if (gap := at - end - 3) else "right") + f" before {'this copy of ' if again else ''}the {what}."})
+        out.append(finding("unfused", slug_of(f), s, e, f"The {tag_name}{f' at {s:,}\u2013{e:,}' if again else ''} is not on {short}",
+                           f"{gene} ends at its stop codon, " + (f"{gap:,} base{'s' * (gap > 1)}" if (gap := at - end - 3) else "right") + f" before {'this copy of ' if again else ''}the {what}.", 45, minor=True))
     # copies of one tag in a row (3xFLAG) are told once
     return [x for k, x in enumerate(out) if not any(y["title"] == x["title"] and y["kind"] == "unfused" and abs(y["start"] - x["start"]) < 200 for y in out[:k])]

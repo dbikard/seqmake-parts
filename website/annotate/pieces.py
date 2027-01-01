@@ -11,8 +11,8 @@ from seqmake.annotate.qualifiers import is_minor
 
 from exons import first_exon, split_gene
 from record import (
-    _covered, _covered_by, _frame_before, _join, _names, _overlap, _overlap_span, _pct, _runs_in, _size, _stops_after, _translate, bounds, coverage_mask,
-    finding, glows, is_piece_of_part, MIN_PIECE_BP, slug_of, top_parts)
+    MIN_PIECE_BP, bounds, coverage_mask, _covered, _covered_by, finding, _frame_before, glows, is_piece_of_part, _join, _names, _overlap,
+    _overlap_span, _pct, _runs_in, _size, slug_of, _stops_after, top_parts, _translate)
 
 PERMUTED = ("cpEGFP", "cpsfGFP")       # parts that are circularly permuted already
 
@@ -154,11 +154,10 @@ def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
             gone = {(bounds(h, n), slug_of(h)) for h in inner}
             finds[:] = [z for z in finds if not (z["kind"] == "piece" and (z["slug"] == slug_of(f) and z["start"] in (s, x) or ((z["start"], z["end"]), z["slug"]) in gone))]
             rec.features = [h for h in rec.features if h not in inner]
-            finds.append({"kind": "piece", "tone": "found", "minor": False, "score": 64, "slug": slug_of(f), "start": lo, "end": hi,
-                          "title": "A circularly permuted fluorescent protein",
-                          "text": f"Its second half comes first: what matches {name} from residue {(a[0] + 2) // 3} on is at {s:,}\u2013{e:,}, "
-                                  f"and what matches its first half at {x:,}\u2013{y:,}, in one reading frame. Many fluorescent sensors are built this way. "
-                                  "Relatives of this protein have the same stretches, so the colour is not certain."})
+            finds.append(finding("piece", slug_of(f), lo, hi, "A circularly permuted fluorescent protein",
+                                 f"Its second half comes first: what matches {name} from residue {(a[0] + 2) // 3} on is at {s:,}\u2013{e:,}, "
+                                 f"and what matches its first half at {x:,}\u2013{y:,}, in one reading frame. Many fluorescent sensors are built this way. "
+                                 "Relatives of this protein have the same stretches, so the colour is not certain.", 64))
             return
 
 

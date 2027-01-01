@@ -6,7 +6,7 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from record import _join, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import bounds, is_piece_of_part, _join, _overlap, _size, slug_of, top_parts
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.

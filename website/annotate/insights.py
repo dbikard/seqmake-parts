@@ -26,7 +26,7 @@ from naming import (
     changes_in_fusions, counted_changes, full_names, link_to_named_part, lox_inside, name_by_what_fills_it, name_stretches, plain_children,
     published_names, reverse_tet, short_fusion_names, without_its_change)
 from pieces import _changes_of_piece, pieces, turned_glows
-from record import _join, _label, _names, _overlap, _size, bounds, finding, own_label, piece_range, rename, set_label, slug_of, top_parts
+from record import bounds, finding, _join, _label, _names, _overlap, own_label, piece_range, rename, set_label, _size, slug_of, top_parts
 from repeats import hairpin, repeats
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from tidying import eight_histidines, marks_that_hold, other_origins, starts_a_protein, tidy, waiting_tags
@@ -66,11 +66,9 @@ def kozak_starts(rec, cards: dict) -> list[dict]:
         name, opens = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])), first % n
         opens = opens + 1 if f.location.strand == 1 else n - opens
         begin = str((rec.seq[:0] + ring[first:own]).translate())
-        out.append({"kind": "kozak_start", "tone": "check", "minor": False, "slug": slug_of(f) or "", "score": 58,
-                    "start": opens if f.location.strand == 1 else e + 1, "end": s - 1 if f.location.strand == 1 else opens,
-                    "title": f"{more:,} more residues in front of {name}",
-                    "text": f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
-                            f"Read from there, the protein begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}."})
+        out.append(finding("kozak_start", slug_of(f) or "", opens if f.location.strand == 1 else e + 1, s - 1 if f.location.strand == 1 else opens, f"{more:,} more residues in front of {name}",
+                           f"{name} has its own start codon, but an earlier one, at {opens:,}, opens the same reading frame, right behind a full Kozak sequence (GCCACC). "
+                           f"Read from there, the protein begins with {begin[:24]}{'\u2026' if len(begin) > 24 else ''}.", 58, tone="check"))
     return out
 
 

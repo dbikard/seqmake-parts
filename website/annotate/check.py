@@ -12,7 +12,7 @@ import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, count_changes, rename, slug_of, top_parts
+from record import PART_IRI, bounds, count_changes, _drop_changes, finding, _is_whole, _overlap, rename, _set_span, _size, slug_of, top_parts
 
 
 def _protein(seqs: dict, slug: str) -> str:
@@ -58,9 +58,8 @@ def genes_of_the_file(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
         rename(rec, g, f"{c.get('name', slug)} (with introns)")
         k = len(parts) - 1
         common = c.get("common") or c.get("name", slug)
-        out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": lo + 1, "end": hi, "score": 50,
-                    "title": f"{common} with {k} intron{'s' if k > 1 else ''}",
-                    "text": f"Your file writes it in {k + 1} exons. Joined, they encode the catalog's protein exactly."})
+        out.append(finding("spliced", slug, lo + 1, hi, f"{common} with {k} intron{'s' if k > 1 else ''}",
+                           f"Your file writes it in {k + 1} exons. Joined, they encode the catalog's protein exactly.", 50, minor=True))
     return out
 
 

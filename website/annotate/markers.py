@@ -8,7 +8,7 @@ from seqmake.annotate.label_format import piece_range
 from design import is_read
 from pieces import _moved_end
 from record import (
-    _covered, _names, _overlap, _pct, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, slug_of, top_parts)
+    bounds, coverage_mask, _covered, finding, is_piece_of_part, _names, _overlap, own_label, _pct, _size, slug_of, top_parts, _translate)
 
 
 def another_code(rec, f) -> bool:
@@ -45,8 +45,8 @@ def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
                     continue
                 s, e = bounds(g, n)
                 if not any(x["slug"] == slug_of(g) for x in out):
-                    out.append({"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 85,
-                                "title": f"Your file calls this {own_label(f)}, but it is the normal form", "text": text})
+                    out.append(finding("design", slug_of(g), s, e, f"Your file calls this {own_label(f)}, but it is the normal form",
+                                       text, 85, tone="check"))
     return out
 
 
@@ -74,10 +74,9 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         if re.search("TACTAAC[ACGT]{2,60}[CT]AG[ACGT]{0,25}$", ahead):
             continue                    # the end of a yeast intron stands right before it: the start codon is in the exon before
         f.qualifiers["unread"] = ["yes"]
-        out.append({"kind": "broken", "tone": "found" if frt else "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 90,
-                    "title": f"{name} has no start codon here",
-                    "text": f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}." if frt else
-                            "In its reading frame a stop codon comes before it, with no start codon in between."})
+        out.append(finding("broken", slug_of(f), s, e, f"{name} has no start codon here",
+                           f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}." if frt else
+                           "In its reading frame a stop codon comes before it, with no start codon in between.", 90, tone="found" if frt else "check"))
     return out
 
 
@@ -121,9 +120,8 @@ def broken_markers(rec, cards: dict, own=(), seqs: dict | None = None) -> list[d
             continue
         if frac >= 0.9 and a == 1:      # a few codons short at its end: vectors carry such forms
             continue
-        out.append({"kind": "marker", "tone": "check", "slug": slug_of(f), "start": s, "end": e,
-                    "score": 95, "minor": False, "title": f"The only resistance gene found, {c['marker']}, is incomplete",
-                    "text": f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)})."})
+        out.append(finding("marker", slug_of(f), s, e, f"The only resistance gene found, {c['marker']}, is incomplete",
+                           f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)}).", 95, tone="check"))
         if moved := _moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
             out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1]}
     return out

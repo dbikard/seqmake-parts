@@ -7,9 +7,8 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs, unexplained_orfs
 
 from record import (
-    glows,
-    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _called, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
-    bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
+    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, bounds, _called, _cells, coverage_mask, finding, glows, is_piece_of_part, _join, _label, _names,
+    _overlap, _overlap_span, own_label, _size, slug_of, spans, top_parts, _translate)
 from compare import _SKIP_OWN
 
 
@@ -70,9 +69,8 @@ def silencing_hairpin(rec) -> list[dict]:
             a, b = m.start(1), m.end(2)
             if pairs >= 17 and a < n:
                 found[(a if way == 1 else n - b) % n] = (m[1], (b - 1) % n + 1 if way == 1 else (n - a - 1) % n + 1)
-    return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": a + 1, "end": e, "score": 80,
-             "title": "A hairpin in the backbone of miR-30a",
-             "text": f"Between the flanks of the microRNA miR-30a stand two arms of 21 bases that pair, with its loop between them. One arm reads {arm}."}
+    return [finding("design", "", a + 1, e, "A hairpin in the backbone of miR-30a",
+                    f"Between the flanks of the microRNA miR-30a stand two arms of 21 bases that pair, with its loop between them. One arm reads {arm}.", 80)
             for a, (arm, e) in sorted(found.items())][:2]
 
 
@@ -100,10 +98,9 @@ def coat_hairpins(rec) -> list[dict]:
                 x, y = (row[0], row[-1] + long) if st == 1 else (n - row[-1] - long, n - row[0])
                 if sum(x < e and s0 <= y for s0, e in known) >= 0.5 * len(row):
                     continue
-                out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": f"{who}_stem_loop", "start": x + 1, "end": y, "score": 72,
-                            "title": f"A row of {len(row)} hairpins that the {who} coat protein can bind",
-                            "text": f"Each has the shape it binds: a stem with an unpaired A, and {words}. The other bases of the stems vary from copy to copy. "
-                                    "In an RNA, such a row lets you follow or capture it with a fusion of the coat protein."})
+                out.append(finding("repeat", f"{who}_stem_loop", x + 1, y, f"A row of {len(row)} hairpins that the {who} coat protein can bind",
+                                   f"Each has the shape it binds: a stem with an unpaired A, and {words}. The other bases of the stems vary from copy to copy. "
+                                   "In an RNA, such a row lets you follow or capture it with a fusion of the coat protein.", 72))
     return out
 
 
@@ -126,9 +123,8 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         gal = [a - 20 + m.start() for m in re.finditer(r"(?=CGG.{11}CCG)", ring[a - 20:b + 20])] if a >= 20 else []
         gal = [x for i, x in enumerate(gal) if any(17 <= abs(x - y) <= 60 for y in gal[max(0, i - 2):i + 3])]
         if len(gal) >= 3 and gal[-1] - gal[0] <= 60 * len(gal):
-            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "GAL4_UAS", "start": gal[0] % n + 1, "end": (gal[-1] + 16) % n + 1, "score": 66,
-                        "title": f"A row of {len(gal)} GAL4 binding sites (UAS)",
-                        "text": "Each has the form of a GAL4 site: CGG, 11 bases, CCG."})
+            out.append(finding("repeat", "GAL4_UAS", gal[0] % n + 1, (gal[-1] + 16) % n + 1, f"A row of {len(gal)} GAL4 binding sites (UAS)",
+                               "Each has the form of a GAL4 site: CGG, 11 bases, CCG.", 66))
             continue
         for i in range(len(s) - 15):
             at.setdefault(s[i:i + 16], []).append(i)
@@ -160,10 +156,9 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         between = [ring[a + u + hi:a + v + lo] for u, v in zip(best, best[1:])]
         if 23 <= len(unit) <= 40 and max(apart) - min(apart) <= 2 and all(24 <= len(z) <= 50 for z in between) and len(set(between)) == len(between):
             size = f"{len(between[0])}" if len({*map(len, between)}) == 1 else f"{min(map(len, between))} to {max(map(len, between))}"
-            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 74,
-                        "title": f"This looks like a CRISPR array: {len(best)} repeats of {len(unit)} bases",
-                        "text": f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
-                                f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets."})
+            out.append(finding("repeat", "", x % n + 1, (y - 1) % n + 1, f"This looks like a CRISPR array: {len(best)} repeats of {len(unit)} bases",
+                               f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
+                               f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets.", 74))
             continue
         whole = unit
         # a shorter unit that stands there more often is the site itself
@@ -188,13 +183,11 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
             continue                    # repeats that belong to a part, such as the promoter beside them
         # all copies in one frame, and that frame codes for glycine and serine only
         if not any(v % 3 for v in apart) and any(set(_translated(z, k)) == {"G", "S"} for z in (whole, other) for k in range(3)):
-            out.append({"kind": "repeat", "tone": "found", "minor": True, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 40,
-                        "title": "A linker of glycines and serines",
-                        "text": f"The same {len(unit)} bases stand here {len(best)} times. In one frame they code for glycine and serine only."})
+            out.append(finding("repeat", "", x % n + 1, (y - 1) % n + 1, "A linker of glycines and serines",
+                               f"The same {len(unit)} bases stand here {len(best)} times. In one frame they code for glycine and serine only.", 40, minor=True))
             continue
-        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
-                    "title": f"The same {len(unit)} bases stand here {len(best)} times",
-                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand."})
+        out.append(finding("repeat", "", x % n + 1, (y - 1) % n + 1, f"The same {len(unit)} bases stand here {len(best)} times",
+                           f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand.", 62))
     return out
 
 

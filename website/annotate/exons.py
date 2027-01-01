@@ -8,8 +8,8 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    MAX_INTRON_BP, PART_IRI, PHAGE_GENE, _called, _cells, _join, _names, _overlap, _set_span, _size, _translate, bounds, finding, glows,
-    is_piece_of_part, rename, slug_of, top_parts)
+    MAX_INTRON_BP, PART_IRI, PHAGE_GENE, bounds, _called, _cells, finding, glows, is_piece_of_part, _join, _names, _overlap, rename,
+    _set_span, _size, slug_of, top_parts, _translate)
 from naming import colour
 
 
@@ -144,11 +144,10 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 f.type = "gene"
                 names = {raw}
                 rec.features = [h for h in rec.features if h is f or not names & set(map(str, h.qualifiers.get("parent", [])))]
-                out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": left + 1, "end": right, "score": 50,
-                            "title": f"{_names(c, slug)} is split by an intron",
-                            "text": f"The {_called(g, cards)} lies inside the gene. Joined, the two exons encode the whole protein."
-                                    + (" This copy of the intron is not the same as the catalog's, so check that it still splices."
-                                       if str(g.qualifiers["label"][0]) != cards[slug_of(g)].get("name", slug_of(g)) else "")})
+                out.append(finding("spliced", slug, left + 1, right, f"{_names(c, slug)} is split by an intron",
+                                   f"The {_called(g, cards)} lies inside the gene. Joined, the two exons encode the whole protein."
+                                   + (" This copy of the intron is not the same as the catalog's, so check that it still splices."
+                                   if str(g.qualifiers["label"][0]) != cards[slug_of(g)].get("name", slug_of(g)) else ""), 50, minor=True))
                 break
             else:
                 continue

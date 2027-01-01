@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 from guides import Frame, reverse_complement
-from record import _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import bounds, finding, is_piece_of_part, _size, slug_of, top_parts
 
 _ITR = re.compile(r"^AAV2_(vector_)?ITR")
 
@@ -19,9 +19,8 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
     if len(itr) != 2 or len(short) != 1 or {slug_of(f): _size(f) for f in itr} != {"AAV2_vector_ITR_119bp": 119, "AAV2_vector_ITR": 130}:
         return []
     s, e = bounds(short[0], len(rec.seq))
-    return [{"kind": "design", "tone": "found", "minor": True, "slug": slug_of(short[0]), "score": 50, "start": s, "end": e,
-             "title": "One ITR is 11 bp shorter than the other",
-             "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
+    return [finding("design", slug_of(short[0]), s, e, "One ITR is 11 bp shorter than the other",
+                    "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry.", 50, minor=True)]
 
 
 def joined_att(rec, cards: dict) -> list[dict]:
@@ -35,9 +34,8 @@ def joined_att(rec, cards: dict) -> list[dict]:
                 continue
             (a, b), (c, d) = fr.ends(f), fr.ends(g)
             if (c - a) % fr.n < (a - c) % fr.n and (c - a) % fr.n <= _size(f) + 2 and (d - b) % fr.n < fr.n // 2 and d != b:
-                out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(f), "score": 72, "start": a + 1, "end": (d - 1) % fr.n + 1,
-                            "title": f"A {phage.replace('_', ' ')} attL or attR site",
-                            "text": "Half of it is attP and half is attB, as in the sites an integrase leaves behind."})
+                out.append(finding("design", slug_of(f), a + 1, (d - 1) % fr.n + 1, f"A {phage.replace('_', ' ')} attL or attR site",
+                                   "Half of it is attP and half is attB, as in the sites an integrase leaves behind.", 72))
     return out
 
 
@@ -58,9 +56,8 @@ def tet_operators(rec, cards: dict) -> list[dict]:
     s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
     if len(ops) > 28:                   # an array to mark a place on a chromosome: no promoter
         return []
-    return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
-             "title": f"A row of {len(rows[0])} Tet operators",
-             "text": "The Tet operator is the binding site of TetR."}]
+    return [finding("design", "tetO2" if "tetO2" in cards else "", s, e, f"A row of {len(rows[0])} Tet operators",
+                    "The Tet operator is the binding site of TetR.", 58)]
 
 
 def is_read(f, rec) -> bool:

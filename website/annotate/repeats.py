@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from record import _called, _join, _overlap_span, _size, bounds, coverage_mask, is_piece_of_part, K, MIN_REPEAT_BP, slug_of, top_parts
+from record import K, MIN_REPEAT_BP, bounds, _called, coverage_mask, finding, is_piece_of_part, _join, _overlap_span, _size, slug_of, top_parts
 
 
 def hairpin(rec, cards: dict) -> list[dict]:
@@ -39,10 +39,9 @@ def hairpin(rec, cards: dict) -> list[dict]:
                and re.search("ITR|LTR|TIR|IRS|repeat|lox|FRT|att|promoter|terminator|polyA", slug_of(g) + g.type) for g in top_parts(rec) for x in (a, b)):
             continue
         name = _called(f, cards)
-        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": slug_of(f), "start": a + 1, "end": (b + size - 1) % n + 1, "score": 75,
-                    "title": f"The two arms of a hairpin around the {name}",
-                    "text": f"The same {size:,} bp start at {a + 1:,} and at {b + 1:,}, in opposite directions, with the intron between them. "
-                            "RNA read through both folds back on itself, the layout used to silence a gene by RNA interference."})
+        out.append(finding("repeat", slug_of(f), a + 1, (b + size - 1) % n + 1, f"The two arms of a hairpin around the {name}",
+                           f"The same {size:,} bp start at {a + 1:,} and at {b + 1:,}, in opposite directions, with the intron between them. "
+                           "RNA read through both folds back on itself, the layout used to silence a gene by RNA interference.", 75))
     return out[:1]
 
 
@@ -140,12 +139,9 @@ def repeats(rec, cards: dict) -> list[dict]:
                 lo -= 1
             while hi < n and seq[hi] == seq[hi - unit]:
                 hi += 1
-            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": lo + 1, "end": hi, "score": 60 + min(20, length / 100),
-                        "title": f"A unit of {unit:,} bp repeats {(hi - lo) // unit} times in a row",
-                        "text": f"From {lo + 1:,} to {hi:,} the sequence repeats itself every {unit:,} bp."})
+            out.append(finding("repeat", "", lo + 1, hi, f"A unit of {unit:,} bp repeats {(hi - lo) // unit} times in a row",
+                               f"From {lo + 1:,} to {hi:,} the sequence repeats itself every {unit:,} bp.", 60 + min(20, length / 100)))
             continue
-        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": a + 1,
-                    "end": (a + length - 1) % n + 1, "score": 60 + min(20, length / 100),
-                    "title": f"The same {length:,} bp appear {times}",
-                    "text": text})
+        out.append(finding("repeat", "", a + 1, (a + length - 1) % n + 1, f"The same {length:,} bp appear {times}",
+                           text, 60 + min(20, length / 100)))
     return out[:1]
