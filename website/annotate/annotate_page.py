@@ -99,10 +99,20 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
             raise InputError("This does not look like a complete SnapGene file. In SnapGene, "
                              "File > Export as GenBank gives one this page can read.") from e
         return _fresh(rec, name), notes, True
-    if data[:4] in (b"PK\x03\x04", b"%PDF") or data[:3] == b"ABI" or b"\x00" in data[:4000]:
-        raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
-                         "SnapGene (.dna) and plain text.")
-    text = data.decode("utf-8", errors="replace").lstrip("﻿")
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        try:
+            text = data.decode("utf-16")
+        except UnicodeDecodeError as e:
+            raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
+                             "SnapGene (.dna) and plain text.") from e
+        if "\x00" in text[:4000]:
+            raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
+                             "SnapGene (.dna) and plain text.")
+    else:
+        if data[:4] in (b"PK\x03\x04", b"%PDF") or data[:3] == b"ABI" or b"\x00" in data[:4000]:
+            raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
+                             "SnapGene (.dna) and plain text.")
+        text = data.decode("utf-8", errors="replace").lstrip("﻿")
     stripped = text.lstrip()
     if stripped.startswith("LOCUS"):
         from Bio import SeqIO
