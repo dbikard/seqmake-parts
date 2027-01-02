@@ -1,5 +1,6 @@
 // The protein of a gene or an open reading frame: compared with Swiss-Prot on this computer, or looked for at NCBI, each when asked.
 import { ask } from "./engine.js";
+import { yourCopy } from "./copy.js";
 import { framesWanted } from "./state.js";
 import { link, list } from "./text.js";
 const { esc, num, plural } = Site;
@@ -20,8 +21,9 @@ export function proteinAnswered({ id, error }) {
 }
 
 /** What a card says of its protein. */
-export function proteinText({ hit, protein }) {
-  if (hit?.accession) return closest(hit);
+export function proteinText(item) {
+  const { hit, protein } = item;
+  if (hit?.accession) return closest(hit, yourCopy(item, []));
   if (hit) return "<p>No protein like it in the reviewed proteins this page can search. NCBI compares it with many more.</p>";
   const search = lastSearch?.protein === protein ? lastSearch : null;
   if (search?.waiting) return "<p>Looking for it…</p>";
@@ -30,13 +32,15 @@ export function proteinText({ hit, protein }) {
     + "Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p></div>";
 }
 
-function closest(hit) {
+/** ``marks``: the line of changes, when the map shows them. */
+function closest(hit, marks) {
   const { changes, also } = hit, more = changes.length - 12, told = changes.slice(0, 12).map(difference).join(", ");
   return `<p><b>Closest protein in Swiss-Prot: ${esc(hit.name)}</b>${hit.gene ? `, ${esc(hit.gene)}` : ""}, from ${esc(hit.organism)}. `
     + `${num(hit.same)} of ${num(hit.aligned)} aligned residues are identical, `
     + `over residues ${num(hit.from)}–${num(hit.to)} of ${num(hit.length)}.</p>`
     + (also.length ? `<p>The protein of ${esc(list(also))} fits equally well.</p>` : "")
-    + (changes.length ? `<p>Differences: ${esc(told)}${more > 0 ? ` and ${num(more)} more` : ""}.</p>` : "")
+    + (marks || !changes.length ? "" : `<p>Differences: ${esc(told)}${more > 0 ? ` and ${num(more)} more` : ""}.</p>`)
+    + marks
     + `<p>${link(`https://www.uniprot.org/uniprotkb/${encodeURIComponent(hit.accession)}`, `UniProt ${hit.accession}`)}</p>`;
 }
 

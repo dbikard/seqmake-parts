@@ -599,3 +599,29 @@ def test_a_dna_part_that_differs_much_says_so_in_its_name(page):
     r = _annotate(page, _filler(300, 1103) + "".join(dna) + _filler(900, 1104))
     names = [f["label"] for f in r["molecule"]["features"] if "TDH3 promoter" in f["label"]]
     assert names and all(re.search(r"changes\)|\d+%", x) for x in names), names
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_protein_found_in_a_fusion_is_drawn_where_it_is(page, flip):
+    """The reading frame goes on before the fluorescent protein, where the fusion is drawn from: the protein found behind it, and
+    the residue that differs in it, are placed all the same."""
+    from Bio.Seq import Seq
+    rest = _protein(300, 7301)
+    copy, lead = rest[:99] + ("W" if rest[99] != "W" else "Y") + rest[100:], "M" + _protein(44, 7302)
+    dna = _turned(_filler(300, 7303) + _coded(lead + _part("EGFP").rstrip("*") + copy) + _filler(300, 7304), flip)
+    row = next(r for r in _annotate(page, dna)["orfs"] if copy in r["protein"])
+    at = row["protein"].index(copy)
+    page._named[row["protein"]] = {
+        "gene": "abcD", "name": "A protein", "organism": "Escherichia coli", "accession": "P00000", "identity": 299 / 300, "same": 299, "aligned": 300,
+        "start": at + 1, "end": at + 300, "from": 1, "to": 300, "length": 300,
+        "changes": [{"kind": "change", "at": 100, "frame_at": at + 100, "from": rest[99], "to": copy[99]}]}
+    try:
+        drawn = {f["label"]: f for f in page.with_frames()["molecule"]["features"]}
+    finally:
+        del page._named[row["protein"]]
+    def read(f):
+        bases = Seq(dna[f["start"]:f["end"]])
+        return str((bases.reverse_complement() if flip else bases).translate())
+    change = f"{rest[99]}100{copy[99]}"
+    assert read(drawn[f"abcD [{change}] (Escherichia coli)"]) == copy and read(drawn[change]) == copy[99]

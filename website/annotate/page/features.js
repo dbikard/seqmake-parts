@@ -46,7 +46,7 @@ export function prepare(result) {
   page.onMap = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
   for (const item of items) {
     const feature = page.onMap.get(item);
-    item.kids = !feature || item.fusion ? [] : subfeatures(feature, features, result.length);
+    item.kids = !feature ? [] : item.fusion ? foundIn(item, features) : subfeatures(feature, features, result.length);
     for (const kid of item.kids) kid.slug = parts.find((p) => sits(kid, p))?.slug;
   }
 }
@@ -75,7 +75,7 @@ function fileItems({ insights, genes = [] }) {
   if (!page.showFromFile) return [];
   return (insights.map_check?.only_yours || []).filter((x) => x.drawn).map(({ yours, start, end, inside }) => {
     const gene = genes.find((g) => g.label === yours && g.start === start && g.end === end);
-    return { own: true, label: yours, exact: yours, start, end, inside, ...(gene && { protein: gene.protein, known: gene.known, hit: gene.hit }) };
+    return { own: true, label: yours, exact: yours, start, end, inside, ...(gene && { protein: gene.protein, known: gene.known, hit: gene.hit, marked: gene.marked }) };
   });
 }
 
@@ -119,6 +119,9 @@ function tellStories(items, stories) {
     seen.add(story.key);
   }
 }
+
+/** The protein found in Swiss-Prot for the rest of a fusion, and where this copy differs from it. The parts in a fusion have their own cards. */
+const foundIn = (item, features) => item.marked ? features.filter((f) => f.label === item.marked || (f.differs && f.parent === item.marked)) : [];
 
 /** The sub-features of a feature, and theirs, in the order of the map: each place once, with how ``deep`` it lies. */
 function subfeatures(feature, features, length) {

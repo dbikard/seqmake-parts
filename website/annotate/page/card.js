@@ -57,12 +57,13 @@ function inside(item) {
   return item.drawn ? `<p>${esc(item.note)}</p>` : ofPart(item);
 }
 
-function ofFrame({ codons, strand, seq, at, yours, holds, hit, protein }) {
+function ofFrame(item) {
+  const { codons, strand, seq, at, yours, holds, protein } = item;
   return `<p>Open reading frame, ${num(codons)} codons, on the ${strand === "-" ? "reverse" : "forward"} strand: `
     + `from the ${esc(seq.slice(0, 3))} at ${num(at[0])} to the stop codon that ends at ${num(at[1])}.</p><p>`
     + (yours.length ? `Your file names a piece of it: ${esc(list(yours))}. ` : "")
     + (holds.length ? `The same frame holds ${esc(list(holds))}. No part here matches the rest.` : "No part here matches it.") + "</p>"
-    + proteinText({ hit, protein }) + searchNcbi("blastp", protein, "protein");
+    + proteinText(item) + searchNcbi("blastp", protein, "protein");
 }
 
 function ofFileFeature(item) {
