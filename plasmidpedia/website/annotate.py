@@ -181,7 +181,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     engine_version = meta["wheel"].split("-")[1]
     body = (ANNOTATE / "index.html").read_text(encoding="utf-8")
     for k, v in {
-        "{{N_PARTS}}": str(len(files)),
+        "{{N_PARTS}}": f"{len(files):,}",
         "{{PAGE_SCRIPT}}": f"{page_dir}/main.js",
         "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),

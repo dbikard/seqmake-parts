@@ -57,7 +57,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     code = set(zipfile.ZipFile(d / cfg["code"]).namelist())
     assert code == {f.name + "c" for f in paths.ANNOTATE.glob("*.py")} and "annotate_page.pyc" in code
     page = (d / "index.html").read_text(encoding="utf-8")
-    assert "{{" not in page and f"{n} parts" in page
+    assert "{{" not in page and f"{n:,} parts" in page
     for f in ("worker.js", "sw.js", "example-pUC19.fasta"):
         assert (d / f).exists()
     # every module of the page is served, and kept for a visit without a connection
