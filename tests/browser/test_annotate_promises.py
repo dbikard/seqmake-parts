@@ -255,7 +255,9 @@ def test_a_reading_frame_is_named_only_when_asked(site, site_copy):
         (root / "proteins").symlink_to(files)
     human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
     codon = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
-    dna = "TAACTAGCTAATTAG" * 20 + "".join(codon[a] for a in human["sequence"]) + "TAA" + "TAACTAGCTAATTAG" * 20
+    residues, was = human["sequence"], human["sequence"][99]
+    now = "W" if was != "W" else "Y"
+    dna = "TAACTAGCTAATTAG" * 20 + "".join(codon[a] for a in residues[:99] + now + residues[100:]) + "TAA" + "TAACTAGCTAATTAG" * 20
     page, asked, errors = browser.new_page(), [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.context.on("request", lambda r: asked.append(r.url) if "/proteins/" in r.url else None)
@@ -272,9 +274,13 @@ def test_a_reading_frame_is_named_only_when_asked(site, site_copy):
     assert 0 <= note["y"] - own["y"] - own["height"] < 10 and following["y"] - note["y"] - note["height"] >= 20
     page.click("[data-find]")
     page.wait_for_function("/Closest protein in Swiss-Prot/.test(document.getElementById('feats').innerText)", timeout=60000)
-    said = page.inner_text("#feats")
+    said, change = page.inner_text("#feats"), f"{was}100{now}"
+    # the residue that differs is a mark of the map, and a button of the card that says more
+    page.locator(".mine button", has_text=change).click()
+    page.wait_for_selector(".mine .told")
+    page.frame_locator(".map iframe").locator("svg text", has_text=change).first.wait_for()
     page.close()
-    assert human["name"] in said and (human["gene"] or human["name"]) in said
+    assert human["name"] in said and (human["gene"] or human["name"]) in said and change in said
     assert asked and all(re.search(r"/(fingerprints|p\d+)\.gz$", u) for u in asked) and not errors
 
 
@@ -305,10 +311,11 @@ def test_names_from_the_file_can_be_switched_off_and_their_proteins_looked_up_he
     ready = "document.getElementById('dlgb').hasAttribute('href')"
     switch = page.locator("#filenames")
     assert page.inner_text("#theirs") == "Show 1 only in your file" and "my gene" in names()
+    page.frame_locator(".map iframe").locator("svg text", has_text="my gene").first.wait_for()
     switch.click()
     page.wait_for_function("/ORF \\(/.test(document.getElementById('feats').innerText)")
     page.wait_for_function(ready)
-    assert "my gene" not in names() and "my gene" not in page.inner_text(".map") and "my gene" not in download() and not switch.is_checked()
+    assert "my gene" not in names() and page.frame_locator(".map iframe").locator("svg text", has_text="my gene").count() == 0 and "my gene" not in download() and not switch.is_checked()
     switch.click()
     page.wait_for_function("/my gene/.test(document.getElementById('feats').innerText)")
     page.wait_for_function(ready)

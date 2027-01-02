@@ -24,7 +24,7 @@ from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
 from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
-from seqmake.annotate.label_format import piece_range
+from seqmake.annotate.label_format import MAX_INLINE_CHANGES, piece_range
 from seqmake.annotate.qualifiers import feature_label, is_minor
 from seqmake.annotate.resolve import one_kind, same_element
 
@@ -217,7 +217,10 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
             if max(before, behind) >= 10:       # only a part of the frame is this protein: drawn where it lies
                 within = _inside(rec, row, hit)
         if where is None:
-            rec.features += [within] if within else []
+            if within:
+                rec.features.append(within)
+                mark_changes(rec, hit, within, hit["start"] - 1)
+                row["marked"] = within.qualifiers["label"][0]
             continue                    # the frame is drawn already
         if hit:
             row["label"] = protein_label(hit)
@@ -225,20 +228,26 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
             row["label"] = "-".join([f"[{before} aa]"] * (before > 0) + [row["label"]] + [f"[{behind} aa]"] * (behind > 0))
             within.qualifiers["parent"] = [row["label"]]
             rec.features.append(within)
+            mark_changes(rec, hit, within, hit["start"] - 1)
         for f in held:              # the file's genes in it are drawn as pieces of it; the record without frames keeps its own
             g = copy.copy(f)
             g.qualifiers = {**f.qualifiers, "parent": [row["label"]]}
             rec.features[next(i for i, x in enumerate(rec.features) if x is f)] = g
-        rec.features.append(SeqFeature(where, type="CDS", qualifiers={
+        frame = SeqFeature(where, type="CDS", qualifiers={
             "label": [row["label"]], "note": [protein_note(hit) if hit else ORF_NOTE], **({"db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"]} if hit else {}), "codon_start": ["1"], "translation": [row["protein"]],
-            **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
+            **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})})
+        rec.features.append(frame)
+        if hit and not within:
+            mark_changes(rec, hit, frame, 0)
+        row["marked"] = within.qualifiers["label"][0] if within else row["label"]
     return rows
 
 
 def _inside(rec: SeqRecord, row: dict, hit: dict) -> SeqFeature:
-    """The stretch of an open reading frame that is the protein found."""
-    n, forward = len(rec.seq), row["strand"] in ("+", 1)
-    lo = row["start"] - 1 + 3 * (hit["start"] - 1) if forward else row["end"] - 3 * hit["end"]
+    """The stretch of an open reading frame that is the protein found. Counted from where the frame starts: a fusion in it
+    may be drawn from further on."""
+    n, forward, first = len(rec.seq), row["strand"] in ("+", 1), row["at"][0]
+    lo = first - 1 + 3 * (hit["start"] - 1) if forward else first - 3 * hit["end"]
     f = SeqFeature(SimpleLocation(0, 1, 1 if forward else -1), type="CDS", qualifiers={
         "label": [protein_label(hit)], "note": [protein_note(hit)], "db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"], "parent": [row["label"]]})
     _set_span(f, lo, lo + 3 * (hit["end"] - hit["start"] + 1), n)
@@ -474,7 +483,10 @@ def file_genes(rec: SeqRecord) -> list[dict]:
                       and all(any(a <= s and e <= b for a, b in spans(f)) for s, e in spans(g))]
             a, b = bounds(f, len(rec.seq))
             out.append({"label": f.qualifiers["label"][0], "start": a, "end": b, "protein": protein,
-                        "known": [k for k in known_in(rec, protein, inside) if k[0] >= 0], "hit": _named.get(protein)})
+                        "known": [k for k in known_in(rec, protein, inside) if k[0] >= 0], "hit": (hit := _named.get(protein)),
+                        "marked": f.qualifiers["label"][0]})
+            if hit:
+                mark_changes(rec, hit, f, 0)
     return out
 
 
@@ -503,15 +515,44 @@ def rest() -> str:
 
 
 # ---------------------------------------------------------------- the protein of an open reading frame, when asked for
+MAX_MARKS = 12                        # changes listed in a card and marked on the map
 _named: dict[str, dict] = {}          # protein -> what it is like most ({}: nothing in the set)
 _prints = None
 _COMMON = {"Homo sapiens": "human", "Mus musculus": "mouse", "Rattus norvegicus": "rat"}
 
 
 def protein_label(hit: dict) -> str:
-    """Gene and organism; how alike it is unless every residue is."""
-    alike = "" if hit["same"] == hit["aligned"] and not hit["changes"] else f", {int(hit['identity'] * 1000) / 10:g}% identical"
-    return f"{hit['gene'] or hit['name']} ({_COMMON.get(hit['organism'], hit['organism'].split(' (')[0])}{alike})"
+    """Gene and organism, with every change as in the name of a part; how alike it is when they are many."""
+    changes = [change_name(c) for c in hit["changes"]]
+    told = f" [{', '.join(changes)}]" if 0 < len(changes) <= MAX_INLINE_CHANGES else ""
+    alike = f", {int(hit['identity'] * 1000) / 10:g}% identical" if len(changes) > MAX_INLINE_CHANGES else ""
+    return f"{hit['gene'] or hit['name']}{told} ({_COMMON.get(hit['organism'], hit['organism'].split(' (')[0])}{alike})"
+
+
+def change_name(change: dict) -> str:
+    """A change as the map names those of a part: A10G, 32insA, Δ5-8. Counted from the start of the protein in Swiss-Prot."""
+    at = change["at"]
+    if change["kind"] == "change":
+        return f"{change['from']}{at}{change['to']}"
+    if change["kind"] == "missing":
+        return f"Δ{at}" + (f"-{change['to']}" if change["to"] > at else "")
+    return f"{at}ins{change['residues'] if len(change['residues']) <= 5 else str(len(change['residues'])) + 'aa'}"
+
+
+def mark_changes(rec: SeqRecord, hit: dict, feature: SeqFeature, first: int) -> None:
+    """Where a protein differs from the one in Swiss-Prot, as marks inside the ``feature`` it is drawn as. ``first`` is the
+    residue of the protein the feature starts with, from 0. A protein with more changes than a card lists gets none."""
+    n, (start, end), strand = len(rec.seq), bounds(feature, len(rec.seq)), feature.location.strand
+    if len(hit["changes"]) > MAX_MARKS or (end - start) % n + 1 != len(feature.location):       # a gene in pieces
+        return
+    for c in hit["changes"]:
+        # what is missing is marked on the residue before the gap
+        at, size = c["frame_at"] - 1 - first, len(c.get("residues", "-"))
+        mark = SeqFeature(SimpleLocation(0, 1, strand), type="protein_domain" if c["kind"] == "extra" else "misc_feature", qualifiers={
+            "label": [change_name(c)], "note": [f"Differs from UniProt {hit['accession']}"], "parent": [feature.qualifiers["label"][0]]})
+        lo = start - 1 + 3 * at if strand == 1 else end - 3 * (at + size)
+        _set_span(mark, lo, lo + 3 * size, n)
+        rec.features.append(mark)
 
 
 def protein_note(hit: dict) -> str:

@@ -85,3 +85,48 @@ def test_unrelated_and_plain_sequences_name_nothing(made):
 def test_no_word_runs_over_two_proteins():
     h = proteins.words(np.frombuffer(b"ACDEFGHIKL", np.uint8))
     assert len(h) == 5 and len(proteins.words(np.frombuffer(b"ACDE", np.uint8))) == 0
+
+
+def _marks(strand: int, changes: list[dict], turn: int = 0) -> list[tuple]:
+    """(name, the residues it lies on) of each change marked on a protein that stands at 31..330 of a circle."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+
+    import annotate_page
+    from record import _set_span
+    gene = "".join(CODON[a] for a in PROTEIN)
+    dna = "T" * 30 + gene + "T" * 30
+    dna = str(Seq(dna).reverse_complement()) if strand == -1 else dna
+    rec = SeqRecord(Seq(dna[turn:] + dna[:turn]))
+    f = SeqFeature(SimpleLocation(0, 1, strand), type="CDS", qualifiers={"label": ["gene"]})
+    _set_span(f, 30 - turn, 30 - turn + len(gene), len(dna))
+    annotate_page.mark_changes(rec, {"accession": "P00000", "changes": changes}, f, 0)
+    return [(m.qualifiers["label"][0], str(m.extract(rec.seq).translate()), m.qualifiers["parent"]) for m in rec.features]
+
+
+CODON = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
+PROTEIN = "MACDEFGHIKLMNPQRSTVWY" + "ACDEFGHIKLMNPQRSTVWY" * 4
+
+
+@pytest.mark.parametrize("strand", [1, -1])
+@pytest.mark.parametrize("turn", [0, 45])
+def test_each_change_is_marked_where_it_is(strand, turn):
+    """Numbered as in Swiss-Prot, placed on the residue of this copy, on either strand and over the start of a circle."""
+    changes = [{"kind": "change", "at": 53, "frame_at": 7, "from": "A", "to": "G"},
+               {"kind": "extra", "at": 56, "frame_at": 11, "residues": "LM"},
+               {"kind": "missing", "at": 60, "to": 63, "frame_at": 15}]
+    assert _marks(strand, changes, turn) == [("A53G", "G", ["gene"]), ("56insLM", "LM", ["gene"]), ("Δ60-63", "Q", ["gene"])]
+
+
+def test_a_distant_relative_gets_no_marks():
+    assert _marks(1, [{"kind": "change", "at": i, "frame_at": i, "from": "A", "to": "G"} for i in range(1, 14)]) == []
+
+
+def test_a_protein_is_named_with_its_few_changes():
+    import annotate_page
+    hit = {"gene": "abcD", "name": "A protein", "organism": "Escherichia coli (strain K12)", "identity": 0.9987,
+           "changes": [{"kind": "change", "at": 10, "from": "A", "to": "G"}]}
+    assert annotate_page.protein_label(hit) == "abcD [A10G] (Escherichia coli)"
+    assert annotate_page.protein_label(hit | {"changes": []}) == "abcD (Escherichia coli)"
+    assert annotate_page.protein_label(hit | {"changes": hit["changes"] * 6}) == "abcD (Escherichia coli, 99.8% identical)"
