@@ -128,3 +128,15 @@ def test_the_details_of_a_cut_site_leave_its_line_in_view(page, width):
         assert before[0] > 0 and span(popup)[1] <= page.locator(".pseq iframe").bounding_box()["height"]
         assert where in popup.inner_text(timeout=3000)
         close.click(timeout=3000)
+
+
+@pytest.mark.parametrize("width", [390, 320])
+def test_the_table_of_cut_sites_fits_a_phone_and_breaks_no_word(pages, serve, browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 800})
+    page.goto(serve(pages) + "parts/MCS_pUC18_19/")
+    lines = page.evaluate("""() => [...document.querySelectorAll('.cuts th, .cuts td:first-child')].map((cell) => {
+      const r = document.createRange(); r.selectNodeContents(cell);
+      return [cell.textContent, new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size]; })""")
+    assert lines and all(n <= text.count(" ") + 1 for text, n in lines)
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    page.close()
