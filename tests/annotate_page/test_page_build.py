@@ -100,6 +100,32 @@ def test_read_input_formats(page):
 
 
 @engine
+def test_read_input_decodes_utf16_with_bom_and_refuses_other_null_bytes(page):
+    fasta = ">utf16_demo\r\nACGTACGT\r\n"
+    for enc in ("utf-16", "utf-16-le", "utf-16-be"):
+        raw = fasta.encode(enc) if enc == "utf-16" else ("\ufeff" + fasta).encode(enc)
+        assert b"\x00" in raw
+        rec, notes, known = page.read_input(raw, "saved_from_windows.fasta")
+        assert str(rec.seq) == "ACGTACGT" and not known and not notes
+
+    gb_utf16 = (
+        "LOCUS       demo          8 bp    DNA     circular SYN 01-JAN-2026\r\n"
+        "ORIGIN\r\n        1 acgtacgt\r\n//\r\n"
+    ).encode("utf-16")
+    rec_gb, _, known_gb = page.read_input(gb_utf16, "demo.gb")
+    assert known_gb and str(rec_gb.seq) == "ACGTACGT"
+
+    for bad_binary in (
+        b"ACGT\x00ACGT",
+        b">no_bom_utf16\x00\n\x00A\x00C\x00G\x00T\x00",
+        b"\xff\xfe\x00\x00A\x00\x00\x00",  # UTF-32 LE starts with FF FE 00 00
+        b"\xff\xfeA",  # truncated odd-byte UTF-16
+    ):
+        with pytest.raises(page.InputError, match="not a sequence file"):
+            page.read_input(bad_binary, "binary.dat")
+
+
+@engine
 @pytest.mark.parametrize("data,msg", [
     (b"hello world!", "Not a DNA sequence"), (b"   ", "empty"),
     (b"A" * 200_001, "up to 200,000 bp")])
